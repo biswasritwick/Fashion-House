@@ -1,0 +1,120 @@
+{% style %}
+  @media only screen and (max-width: 980px){
+    #main-{{ section.id }}-breadcrumb{
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+      }
+    }
+{% endstyle %}
+<section id="main-{{ section.id }}-breadcrumb" style="margin-top: {{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;">
+{% unless template == 'index' or template == 'cart' or template == 'list-collections' %}
+  <nav class="breadcrumb flex items-baseline gap-3 {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto" role="navigation" aria-label="breadcrumbs">
+    <a href="{{ routes.root_url }}" rel="nofollow" title="Home">{{ 'breadcrumb.nav.home' | t }}</a>
+
+    {% if template contains 'page' %}
+      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+
+      <span>{{ page.title }}</span>
+
+    {% elsif template contains 'product' %}
+      {% if collection.url %}
+        <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+
+        {{ collection.title | link_to: collection.url }}
+      {% endif %}
+
+      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+
+      <span>{{ product.title }}</span>
+
+    {% elsif template contains 'collection' and collection.handle %}
+      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+
+      {% if current_tags %}
+        {% capture url %}/collections/{{ collection.handle }}{% endcapture %}
+
+        {{ collection.title | link_to: url }}
+
+        <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+
+        <span>{{ current_tags | join: ' + ' }}</span>
+
+      {% else %}
+        <span>{{ collection.title }}</span>
+      {% endif %}
+
+    {% elsif template == 'blog' %}
+      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+
+      {% if current_tags %}
+        {{ blog.title | link_to: blog.url }}
+
+        <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+
+        <span>{{ current_tags | join: ' + ' }}</span>
+
+      {% else %}
+        <span>{{ blog.title }}</span>
+      {% endif %}
+
+    {% elsif template == 'article' %}
+      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+
+      {{ blog.title | link_to: blog.url }}
+
+      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+
+      <span>{{ article.title }}</span>
+
+    {% else %}
+      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+
+      <span>{{ page_title }}</span>
+    {% endif %}
+  </nav>
+{% endunless %}
+</section>
+
+{% schema %}
+{
+  "name": "t:section.breadcrumb.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "default": 40,
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "label": "Seciton Margin Top",
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "default": 40,
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "label": "Seciton Margin Bottom",
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "default": "#3A3A3A",
+      "label": "Text Color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:section.breadcrumb.presets.name",
+      "settings": {
+        "section_margin_top": 0,
+        "section_margin_bottom": 0,
+        "text_color": "#3A3A3A"
+      }
+    }
+  ]
+}
+{% endschema %}

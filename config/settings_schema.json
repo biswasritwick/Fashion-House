@@ -1,0 +1,1002 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Delta",
+    "theme_version": "1.0.0",
+    "theme_author": "Quadrant Technologies",
+    "theme_documentation_url": "https:\/\/help.shopify.com\/manual\/online-store\/themes",
+    "theme_support_url": "https:\/\/support.shopify.com\/"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 50,
+        "max": 220,
+        "step": 10,
+        "default": 100,
+        "unit": "px",
+        "label": "Logo Width"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_header",
+        "label": "Logo Header"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_footer",
+        "label": "Logo Footer"
+      }
+    ]
+  },
+  {
+    "name": "Layouts",
+    "settings": [
+      {
+        "type": "select",
+        "id": "container",
+        "label": "Choose Container Layout",
+        "options": [
+          {
+            "value": "boxed",
+            "label": "Box Width Layout"
+          },
+          {
+            "value": "full_width",
+            "label": "Full Width Layout"
+          }
+        ],
+        "default": "boxed"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Headings"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "default": "assistant_n4",
+        "label": "Font",
+        "info": "Selecting a different font can affect the speed of your store. [Learn more about system fonts.](https:\/\/help.shopify.com\/manual\/online-store\/os\/store-speed\/improving-speed#fonts)"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "min": 100,
+        "max": 150,
+        "step": 5,
+        "unit": "%",
+        "label": "Font size scale",
+        "default": 100
+      },
+      {
+        "type": "header",
+        "content": "Body"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "assistant_n4",
+        "label": "Font",
+        "info": "Selecting a different font can affect the speed of your store. [Learn more about system fonts.](https:\/\/help.shopify.com\/manual\/online-store\/os\/store-speed\/improving-speed#fonts)"
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "min": 100,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "label": "Font size scale",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "default": "scheme_1",
+        "label": "Color Scheme"
+      },
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "header",
+            "content": "Typography"
+          },
+          {
+            "type": "color",
+            "id": "color_header",
+            "label": "Title Text",
+            "default": "#253237"
+          },
+          {
+            "type": "color",
+            "id": "color_body_text",
+            "label": "Body Text",
+            "default": "#253237"
+          },
+          {
+            "type": "color",
+            "id": "color_error_text",
+            "label": "Error Text",
+            "default": "#FF6D6F"
+          },
+          {
+            "type": "header",
+            "content": "Background"
+          },
+          {
+            "type": "color",
+            "id": "body_background",
+            "label": "Body Background Color",
+            "default": "#fff"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "Gradient",
+            "info": "Background gradient replaces background where possible."
+          },
+          {
+            "type": "header",
+            "content": "Additional"
+          },
+          {
+            "type": "color",
+            "id": "primary_theme_color",
+            "label": "Primary Theme Color",
+            "default": "#E20000"
+          },
+          {
+            "type": "color",
+            "id": "secondary_theme_color",
+            "label": "Secondary Theme Color",
+            "default": "#5A9DE5"
+          },
+          {
+            "type": "color",
+            "id": "primary_button",
+            "label": "Primary Button",
+            "default": "#E20000"
+          },
+          {
+            "type": "color",
+            "id": "primary_button_text",
+            "label": "Primary Button Text",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button",
+            "label": "Secondary Button",
+            "default": "#403B3A"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_text",
+            "label": "Secondary Button Text",
+            "default": "#403B3A"
+          },
+          {
+            "type": "color",
+            "id": "color_text_field_text",
+            "label": "Form Label",
+            "default": "#686868"
+          },
+          {
+            "type": "color",
+            "id": "color_text_field_border",
+            "label": "Form Borders",
+            "default": "#686868"
+          }
+        ],
+        "role": {
+          "background": {
+            "solid": "body_background",
+            "gradient": "background_gradient"
+          },
+          "text": "color_body_text",
+          "primary_button": "primary_button",
+          "on_primary_button": "primary_button",
+          "primary_button_border": "primary_button_text",
+          "secondary_button": "secondary_button",
+          "on_secondary_button": "secondary_button",
+          "secondary_button_border": "secondary_button_text",
+          "icons": "color_body_text",
+          "links": "color_body_text"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      {
+        "type": "select",
+        "label": "Search only",
+        "id": "search_only",
+        "options": [
+          {
+            "value": "product",
+            "label": "Products"
+          },
+          {
+            "value": "product_page",
+            "label": "Products and pages"
+          },
+          {
+            "value": "product_article",
+            "label": "Products and articles"
+          },
+          {
+            "value": "product_page_article",
+            "label": "Products, articles and pages"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Page transition",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_page_transition",
+        "label": "Enable Animation",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "loader_opacity",
+        "label": "Page Loader Opacity",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "default": 6
+      },
+      {
+        "type": "color",
+        "id": "loader_color",
+        "label": "Loader Background Color",
+        "default": "#fff"
+      },
+      {
+        "type": "textarea",
+        "id": "loader_svg",
+        "label": "Overlay Logo - Paste SVG code"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Will be scaled down to 32 x 32px"
+      }
+    ]
+  },
+  {
+    "name": "Buttons",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "image_picker",
+        "id": "btn_primary_icon",
+        "label": "Primary button icon",
+        "info": "Recommended Image Size: 24px x 24px"
+      },
+      {
+        "type": "image_picker",
+        "id": "btn_secondary_icon",
+        "label": "Secondary button icon",
+        "info": "Recommended Image Size: 24px x 24px"
+      },
+      {
+        "type": "range",
+        "id": "buttons_border_thickness",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "label": "Border Thickness",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "buttons_opacity",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "label": "Button Opacity",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "buttons_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "Corner radius",
+        "default": 6
+      },
+      {
+        "type": "header",
+        "content": "Shadow"
+      },
+      {
+        "type": "range",
+        "id": "buttons_shadow_opacity",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "label": "Opacity",
+        "default": 5
+      },
+      {
+        "type": "range",
+        "id": "buttons_shadow_horizontal_offset",
+        "min": -12,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "label": "Horizontal offset",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "buttons_shadow_vertical_offset",
+        "min": -12,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "label": "Vertical offset",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "buttons_shadow_blur",
+        "min": 0,
+        "max": 24,
+        "step": 4,
+        "unit": "px",
+        "label": "Blur",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "Variant Pills",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Variant pills are one way of displaying your product variants. [Learn more](https:\/\/help.shopify.com\/en\/manual\/online-store\/themes\/theme-structure\/page-types#variant-picker-block)"
+      },
+      {
+        "type": "header",
+        "content": "Border"
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_border_thickness",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "label": "Thickness",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_border_opacity",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "label": "Opacity",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "Corner radius",
+        "default": 40
+      },
+      {
+        "type": "header",
+        "content": "Shadow"
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_shadow_opacity",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "label": "Opacity",
+        "default": 5
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_shadow_horizontal_offset",
+        "min": -12,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "label": "Horizontal offset",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_shadow_vertical_offset",
+        "min": -12,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "label": "Vertical offset",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_shadow_blur",
+        "min": 0,
+        "max": 20,
+        "step": 4,
+        "unit": "px",
+        "label": "Blur",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Social accounts"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter_link",
+        "label": "Twitter",
+        "default": "https:\/\/twitter.com\/shopify",
+        "info": "https:\/\/twitter.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook",
+        "default": "https:\/\/facebook.com\/shopify",
+        "info": "https:\/\/facebook.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest",
+        "default": "https:\/\/pinterest.com\/shopify",
+        "info": "https:\/\/pinterest.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram",
+        "default": "http:\/\/instagram.com\/shopify",
+        "info": "http:\/\/instagram.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "Tiktok",
+        "default": "#",
+        "info": "https:\/\/tiktok.com\/@shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_tumblr_link",
+        "label": "Tumblr",
+        "default": "#",
+        "info": "https:\/\/shopify.tumblr.com"
+      },
+      {
+        "type": "text",
+        "id": "social_snapchat_link",
+        "label": "Snapchat",
+        "default": "#",
+        "info": "https:\/\/www.snapchat.com\/add\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "Youtube",
+        "default": "https:\/\/www.youtube.com\/shopify",
+        "info": "https:\/\/www.youtube.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_vimeo_link",
+        "label": "Vimeo",
+        "default": "#",
+        "info": "https:\/\/vimeo.com\/shopify"
+      }
+    ]
+  },
+  {
+    "name": "Badges",
+    "settings": [
+      {
+        "type": "select",
+        "id": "badge_position",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "right",
+        "label": "Position on cards"
+      },
+      {
+        "type": "range",
+        "id": "badge_corner_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "Corner radius",
+        "default": 0
+      },
+      {
+        "type": "color",
+        "id": "sale_badge_color",
+        "default": "#5A9DE5",
+        "label": "Sale badge color"
+      },
+      {
+        "type": "color",
+        "id": "sale_badge_text_color",
+        "default": "#fff",
+        "label": "Sale badge text color"
+      }
+    ]
+  },
+  {
+    "name": "Product Cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "product_card_style",
+        "label": "Product Card Style",
+        "default": "hover",
+        "options": [
+          {
+            "value": "slider",
+            "label": "Slider"
+          },
+          {
+            "value": "hover",
+            "label": "Hover Effect"
+          },
+          {
+            "value": "default",
+            "label": "Default"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_swatch",
+        "label": "Enable Swatches",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_product_description",
+        "label": "Enable Product Description",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_product_range",
+        "label": "Enable Product Price Range",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "product_image_padding",
+        "min": 0,
+        "max": 20,
+        "step": 2,
+        "unit": "px",
+        "label": "Image padding",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "product_text_alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "center",
+        "label": "Text alignment"
+      },
+      {
+        "type": "header",
+        "content": "Border"
+      },
+      {
+        "type": "range",
+        "id": "product_border_thickness",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "label": "Thickness",
+        "default": 0
+      },
+      {
+        "type": "color",
+        "id": "product_border_color",
+        "label": "Border Color",
+        "default": "#000"
+      },
+      {
+        "type": "range",
+        "id": "product_corner_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "Corner radius",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Shadow"
+      },
+      {
+        "type": "range",
+        "id": "product_shadow_opacity",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "label": "Opacity",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "product_shadow_horizontal_offset",
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "label": "Horizontal offset",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "product_shadow_vertical_offset",
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "label": "Vertical offset",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "product_shadow_blur",
+        "min": 0,
+        "max": 40,
+        "step": 4,
+        "unit": "px",
+        "label": "Blur",
+        "default": 28
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ],
+        "default": "drawer",
+        "label": "Cart Type"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart_note",
+        "label": "Enable cart note",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping",
+        "label": "Free Shipping Amount",
+        "default": 1500
+      }
+    ]
+  },
+  {
+    "name": "Collection Cards",
+    "settings": [
+      {
+        "type": "range",
+        "id": "collection_card_image_padding",
+        "min": 0,
+        "max": 20,
+        "step": 2,
+        "unit": "px",
+        "label": "Image padding",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "collection_card_text_alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "center",
+        "label": "Text alignment"
+      },
+      {
+        "type": "header",
+        "content": "Content & Border"
+      },
+      {
+        "type": "range",
+        "id": "collection_card_border_thickness",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "label": "Thickness",
+        "default": 0
+      },
+      {
+        "type": "color",
+        "id": "collection_card_content_color",
+        "label": "Content Color",
+        "default": "#000"
+      },
+      {
+        "type": "range",
+        "id": "collection_card_corner_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "Corner radius",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Shadow"
+      },
+      {
+        "type": "range",
+        "id": "collection_card_shadow_opacity",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "label": "Opacity",
+        "default": 5
+      },
+      {
+        "type": "range",
+        "id": "collection_card_shadow_horizontal_offset",
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "label": "Horizontal offset",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "collection_card_shadow_vertical_offset",
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "label": "Vertical offset",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "collection_card_shadow_blur",
+        "min": 0,
+        "max": 40,
+        "step": 4,
+        "unit": "px",
+        "label": "Blur",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "Blog Cards",
+    "settings": [
+      {
+        "type": "range",
+        "id": "blog_card_image_padding",
+        "min": 0,
+        "max": 20,
+        "step": 2,
+        "unit": "px",
+        "label": "Image padding",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "blog_card_text_alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "left",
+        "label": "Text alignment"
+      },
+      {
+        "type": "header",
+        "content": "Border"
+      },
+      {
+        "type": "range",
+        "id": "blog_card_border_thickness",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "label": "Thickness",
+        "default": 0
+      },
+      {
+        "type": "color",
+        "id": "blog_card_border_color",
+        "label": "Border Color",
+        "default": "#000"
+      },
+      {
+        "type": "range",
+        "id": "blog_card_corner_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "Corner radius",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Shadow"
+      },
+      {
+        "type": "range",
+        "id": "blog_card_shadow_opacity",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "label": "Opacity",
+        "default": 5
+      },
+      {
+        "type": "range",
+        "id": "blog_card_shadow_horizontal_offset",
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "label": "Horizontal offset",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "blog_card_shadow_vertical_offset",
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "label": "Vertical offset",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "blog_card_shadow_blur",
+        "min": 0,
+        "max": 40,
+        "step": 5,
+        "unit": "px",
+        "label": "Blur",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "Currency",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Currency Switching"
+      },
+      {
+        "type": "paragraph",
+        "content": "Shows the currency dropdown in the header. You need to configure multi-currency settings in your payment. [Learn more](https:\/\/help.shopify.com\/en\/manual\/payments\/shopify-payments\/multi-currency\/testing-multiple-currencies)"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_currency_switch",
+        "label": "Enable Currency Switching",
+        "default": true
+      }
+    ]
+  }
+]

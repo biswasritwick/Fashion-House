@@ -1,0 +1,139 @@
+<section style="margin-top:{{ section.settings.margin_top }}px;margin-bottom:{{ section.settings.margin_bottom }}px;">
+  <div class="flex items-center h-auto lg:h-[450px] flex-col lg:flex-row flex-nowrap relative">
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'image_block' %}
+          <div class="{% if forloop.length > 2 %}lg:w-3/12 {% endif %} w-full h-[300px] lg:h-full lg:group/image">
+            <a href="{{ block.settings.link }}" rel="nofollow" class="h-full inline-block w-full">
+              <figure class="w-full overflow-hidden h-full">
+                {% if block.settings.image != blank %}
+                  {{
+                    block.settings.image
+                    | image_url: width: 1000
+                    | image_tag:
+                      class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out'
+                  }}
+                {% else %}
+                  {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-[#ccc]' }}
+                {% endif %}
+              </figure>
+            </a>
+          </div>
+        {% when 'text_block' %}
+          {% style %}
+            .insta_text_block svg.social_icon path {
+                fill:{{ block.settings.content_color }};
+            }
+          {% endstyle %}
+          <div class="{% if forloop.length > 2 %}lg:w-6/12 {% endif %} w-full insta_text_block h-[300px] lg:h-full relative overflow-hidden lg:group/image">
+            <a href="{{ block.settings.link }}" rel="nofollow" class="h-full inline-block w-full">
+              <div class="flex flex-col gap-[20px] items-center justify-center p-[40px] mx-auto text-left w-full h-full">
+                <figure class="absolute left-0 top-0 w-full h-full z-10 overflow-hidden">
+                  {% if block.settings.image != blank %}
+                    {{
+                      block.settings.image
+                      | image_url: width: 1000
+                      | image_tag:
+                        class: 'object-cover w-full h-full brightness-75 group-hover/image:scale-110 duration-500 ease-in-out'
+                    }}
+                  {% else %}
+                    {{ 'collection-2' | placeholder_svg_tag: 'w-full h-full bg-[#ccc]' }}
+                  {% endif %}
+                </figure>
+                <div class="flex flex-col gap-[15px] z-50 relative">
+                  <p class="flex items-center gap-[15px]" style="color:{{ block.settings.content_color }};">
+                    Follow us on Instagram
+
+                    {% render 'icon-instagram', class: 'w-[20px] h-[20px] social_icon' %}
+                  </p>
+                  <h3
+                    style="color:{{ block.settings.content_color }};"
+                    class="font-semibold relative leading-none !text-[3.5rem] md:!text-[4.5rem] 2xl:!text-[10.625rem]"
+                  >
+                    {{ block.settings.social_tag | escape }}
+                  </h3>
+                </div>
+              </div>
+            </a>
+          </div>
+        {% else %}
+
+      {% endcase %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Instagram Section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 10
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 10
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Image Block",
+      "type": "image_block",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Featured Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Social Link"
+        }
+      ]
+    },
+    {
+      "name": "Text Block",
+      "type": "text_block",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Featured Image"
+        },
+        {
+          "type": "text",
+          "id": "social_tag",
+          "label": "Social Handle",
+          "default": "@DBIKES"
+        },
+        {
+          "type": "color",
+          "id": "content_color",
+          "label": "Content Color",
+          "default": "#fff"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Social Link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

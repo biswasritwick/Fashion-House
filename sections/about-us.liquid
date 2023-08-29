@@ -1,0 +1,219 @@
+{% style %}
+  .gradient-text {
+    background: linear-gradient(100.38deg, #8841C5 33.56%, #FCB770 116.19%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+  }
+  @media only screen and (max-width: 980px) {
+    #about-us {
+      margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
+    }
+  }
+
+  .about-socials svg path{
+    fill:var(--global-font-color);
+  }
+  .about-socials svg.stroke path{
+    fill:none;
+    stroke:var(--global-font-color);
+  }
+
+  @media only screen and (max-width: 1023px)  {
+  .heading{
+    align-items: center;
+  }
+  }
+
+{% endstyle %}
+<section
+  class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+  id="about-us"
+  style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
+>
+  <div class="relative overflow-hidden flex lg:flex-row flex-col items-center gap-10 lg:h-[400px]">
+    <div class="relative z-10 flex flex-col gap-[15px] text-center w-full lg:px-[15px] heading {% case section.settings.background_position %}{% when "left" %}lg:text-right{% when "center" %}lg:text-center{% when "right" %}lg:text-left{% else %}{% endcase %}">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'title' %}
+            <div {{ block.shopify_attributes }}>
+              <h3 class="font-semibold">{{ block.settings.section_title | upcase }}</h3>
+            </div>
+          {% when 'heading' %}
+            <div class=" font-semibold" {{ block.shopify_attributes }}>
+              <h2 class="leading-[1] !text-[2.5rem] md:!text-[3.5rem] lg:!text-[6.5rem] 2xl:!text-[10.5rem]">
+                <span class="gradient-text">
+                  {% if block.settings.gradient_text != blank %}
+                    {{ block.settings.gradient_text | upcase }}
+                  {% else %}
+                    {{ 'about-us.title' | t }}
+                  {% endif %}
+                </span>
+                {{ block.settings.plain_text | upcase }}
+              </h2>
+            </div>
+          {% when 'links' %}
+            <div
+              class="about-socials flex gap-7 {% case section.settings.background_position %}{% when "left" %}md:justify-end{% when "center" %}md:justify-center{% when "right" %}md:justify-start{% else %}{% endcase %} justify-center"
+              {{ block.shopify_attributes }}
+            >
+              <a
+                href="{{ settings.social_instagram_link }}"
+                rel="nofollow"
+                class="hover:scale-90 ease-in-out duration-150 inline-flex"
+              >
+                {% render 'icon-instagram' -%}
+              </a>
+              <a
+                href="{{ settings.social_facebook_link }}"
+                rel="nofollow"
+                class="hover:scale-90 ease-in-out duration-150 inline-flex"
+              >
+                {% render 'icon-delta-facebook' -%}
+              </a>
+              <a
+                href="{{ settings.social_youtube_link }}"
+                rel="nofollow"
+                class="hover:scale-90 ease-in-out duration-150 inline-flex"
+              >
+                {% render 'icon-delta-youtube' %}
+              </a>
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+    <div class="flex lg:absolute relative lg:top-0 lg:left-0 w-full h-full {% case section.settings.background_position %}{% when 'right' %}justify-end{% when 'center' %}justify-center{% when 'left' %}justify-start{% else %}{% endcase %}">
+      <div class="{% if section.settings.background_position == "center" %}lg:w-full{% else %}lg:w-1/2{% endif %}  w-full">
+        {% if section.settings.image %}
+          {{
+            section.settings.image
+            | image_url: width: 1500
+            | image_tag:
+              loading: 'lazy',
+              sizes: '100',
+              widths: '165, 360, 535, 750, 1070, 1500',
+              class: 'object-cover lg:h-full h-[320px] w-full opacity-80 object-center'
+          }}
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'w-full h-full bg-[#ccc]' }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:section.about-us.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 80,
+      "step": 10,
+      "unit": "px",
+      "label": "t:section.about-us.settings.margin_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 10,
+      "unit": "px",
+      "label": "t:section.about-us.settings.margin_bottom",
+      "default": 40
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:section.about-us.settings.image.label",
+      "info": "t:section.about-us.settings.image.info"
+    },
+    {
+      "type": "select",
+      "id": "background_position",
+      "label": "t:section.about-us.settings.background_position.label",
+      "options": [
+        {
+          "label": "t:section.about-us.settings.background_position.options.right",
+          "value": "right"
+        },
+        {
+          "label": "t:section.about-us.settings.background_position.options.left",
+          "value": "left"
+        },
+        {
+          "label": "t:section.about-us.settings.background_position.options.center",
+          "value": "center"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Title",
+      "type": "title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "section_title",
+          "label": "Section Title",
+          "default": "Continue To"
+        }
+      ]
+    },
+    {
+      "name": "Heading",
+      "type": "heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "gradient_text",
+          "label": "Section Title",
+          "default": "Prove"
+        },
+        {
+          "type": "text",
+          "id": "plain_text",
+          "label": "Plain Text",
+          "default": "ourself"
+        }
+      ]
+    },
+    {
+      "name": "Links",
+      "type": "links",
+      "limit": 1,
+      "settings": []
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:section.about-us.presets.name",
+      "settings": {
+        "margin_top": 60,
+        "margin_bottom": 0,
+        "image": "shopify:\/\/shop_images\/about-us.jpg"
+      },
+      "blocks": [
+        {
+          "type": "title"
+        },
+        {
+          "type": "heading"
+        },
+        {
+          "type": "links"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

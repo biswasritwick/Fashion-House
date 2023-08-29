@@ -1,0 +1,198 @@
+{% if section.settings.enable_modal == true %}
+  {% style %}
+    .modal-form {
+      border: 1px solid var(--global-font-color);
+    }
+  {% endstyle %}
+
+  <section id="modal" class="hidden z-[9999] w-full h-full fixed top-0 left-0 justify-center items-center px-[15px]">
+    <!-- modal section -->
+    <div class="relative h-auto w-full max-w-[770px] max-h-[90%] lg:max-h-full mx-auto bg-body z-[99] overflow-auto">
+      <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex lg:flex-row flex-col-reverse !px-[0]">
+        <div class="absolute right-[20px] top-[20px] sm:z-50 z-50">
+          <button class="btn-close" type="button" aria-label="close modal">
+            {% render 'icon-close-thin', class: 'w-[20px] h-[20px] ease-in-out duration-150 hover:scale-90' %}
+          </button>
+        </div>
+        <div class="flex relative group w-full sm:h-[300px] h-[306px] lg:h-auto lg:w-1/2 z-20">
+          {% if section.settings.image != blank %}
+            {{
+              section.settings.image
+              | image_url: width: 1500
+              | image_tag:
+                loading: 'lazy',
+                sizes: '100',
+                widths: '165, 360, 535, 750, 1070, 1500',
+                class: 'w-full lg:h-fit absolute bottom-0 left-0 object-top lg:object-center object-contain sm:h-[300px] h-[275px]'
+            }}
+          {% else %}
+            {{ 'collection-1' | placeholder_svg_tag: 'w-full h-fit absolute bottom-0 left-0' }}
+          {% endif %}
+        </div>
+        <div class="flex flex-col justify-center lg:-translate-x-[3rem] px-[20px] sm:py-[40px] py-[20px] mt-[20px] lg:mt-0 text-left z-40 w-full lg:w-1/2">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'title' %}
+                <h3 class="font-semibold w-[90%]" {{ block.shopify_attributes }}>
+                  {{ block.settings.title_text }}
+                </h3>
+              {% when 'description' %}
+                <span class="mb-[20px]" {{ block.shopify_attributes }}>
+                  {{ block.settings.description_text }}
+                </span>
+
+              {% when 'form' %}
+                <span
+                  {{ block.shopify_attributes }}
+                  class="modal-form relative overflow-hidden border rounded-[6px]"
+                >
+                  {% form 'customer', class: 'newsletter-form w-full flex' %}
+                    <input
+                      type="hidden"
+                      name="contact[tags]"
+                      value="newsletter"
+                    >
+                    <input
+                      class="w-full !border-none px-4 py-3 h-[50px] focus:!outline-none"
+                      type="email"
+                      id="email"
+                      autocomplete="off"
+                      placeholder="Email"
+                    >
+
+                    <input
+                      type="submit"
+                      value=""
+                      class="bg-no-repeat bg-center hover:-translate-x-[5px] h-[50px] w-[50px] duration-200 ease-in-out !bg-transparent cursor-pointer !border-none"
+                      style="background-image:url({{ 'arrow-right.svg' | asset_url }});"
+                      title="Submit"
+                    >
+                  {% endform %}
+                </span>
+              {% else %}
+
+            {% endcase %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <!-- overlay -->
+    <div class="fixed top-0 bottom-0 left-0 right-0 w-full h-full  bg-[#00000060]"></div>
+    <!-- overlay -->
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:section.main-modal.name",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_modal",
+      "label": "t:section.main-modal.settings.enable_modal",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:section.main-modal.settings.image"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "t:section.main-modal.blocks.title.name",
+      "type": "title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_text",
+          "label": "t:section.main-modal.blocks.title.settings.title_text",
+          "default": "Join Us"
+        }
+      ]
+    },
+    {
+      "name": "t:section.main-modal.blocks.description.name",
+      "type": "description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "description_text",
+          "label": "t:section.main-modal.blocks.description.settings.description_text",
+          "default": "<p>Subscribe to score 10% off your first order, get notified about product launches, special offersand news.</p>"
+        }
+      ]
+    },
+    {
+      "name": "t:section.main-modal.blocks.form.name",
+      "type": "form",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "t:section.main-modal.blocks.form.settings.button_text",
+          "default": "Submit"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:section.main-modal.presets.name",
+      "settings": {
+        "image": "shopify:\/\/shop_images\/modal-main.jpg"
+      },
+      "blocks": [
+        {
+          "type": "title"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "form"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+{% javascript %}
+  const modal = document.querySelector('#modal');
+
+  if (modal) {
+    const closeModalBtn = modal.querySelector('.btn-close');
+    // close modal function
+    const closeModal = function () {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      console.log('Close Modal');
+      sessionStorage.setItem('modalStatus', 'hidden');
+    };
+
+    setTimeout(() => {
+      let status = sessionStorage.getItem('modalStatus');
+
+      if (status === 'hidden') {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      } else {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }, 5000);
+
+    // close the modal when the close button and overlay is clicked
+    closeModalBtn.addEventListener('click', closeModal);
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+  }
+{% endjavascript %}

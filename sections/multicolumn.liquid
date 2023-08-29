@@ -1,0 +1,162 @@
+{%- style -%}
+  .multicolumn {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    margin-bottom: {{ section.settings.margin_bottom }}px;
+  }
+  @media screen and (max-width:980px){
+     #multicolumn{
+      padding-top: {{ section.settings.padding_top | divided_by: 2 }}px !important;
+      padding-bottom: {{ section.settings.padding_bottom | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px;
+      }
+   }
+{%- endstyle -%}
+
+<section id="multicolumn" class="multicolumn w-full">
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
+    <h3 class="mb-[15px]">{{ section.settings.title }}</h3>
+    <div class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-[20px]">
+      {% if section.blocks != blank %}
+        {% for block in section.blocks %}
+          {%- case block.type -%}
+            {%- when 'collection_item' -%}
+              <div class="py-8 px-8 w-full mx-auto bg-white rounded-xl shadow-lg space-y-2 sm:py-4 sm:flex sm:space-y-0 sm:space-x-6">
+                {% if block.settings.multicolumn_images != blank %}
+                  <img
+                    class="block mx-auto mt-0 rounded-full sm:mx-0 sm:shrink-0 object-cover w-36 h-36"
+                    src="{{ block.settings.multicolumn_images | image_url }}"
+                    alt="Woman's Face"
+                    loading="lazy"
+                    width=""
+                    height=""
+                  >
+                {% else %}
+                  {{
+                    'collection-1'
+                    | placeholder_svg_tag: 'block mx-auto mt-0 rounded-full sm:mx-0 sm:shrink-0 w-36 h-36'
+                  }}
+                {% endif %}
+                <div class="text-center space-y-2 sm:text-left">
+                  <div class="space-y-0.5">
+                    <p>
+                      {% if block.settings.heading != blank %}
+                        {{ block.settings.heading }}
+                      {% else %}
+                        {{ 'multicolumn.heading_text' | t }}
+                      {% endif %}
+                    </p>
+                    <p class="text-slate-500 font-medium">
+                      {% if block.settings.paragraph != blank %}
+                        {{ block.settings.paragraph }}
+                      {% else %}
+                        {{ 'multicolumn.para_text' | t }}
+                      {% endif %}
+                    </p>
+                  </div>
+                </div>
+              </div>
+          {% endcase %}
+        {% endfor %}
+      {% else %}
+
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:section.multicolumn.name",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "t:section.multicolumn.settings.padding_top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "t:section.multicolumn.settings.padding_bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "t:section.multicolumn.settings.margin_bottom",
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:section.multicolumn.settings.title",
+      "default": "Features"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_item",
+      "name": "t:section.multicolumn.blocks.collection_item.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:section.multicolumn.blocks.collection_item.settings.heading.label",
+          "default": "Habitant",
+          "info": "t:section.multicolumn.blocks.collection_item.settings.heading.info",
+          "placeholder": "t:section.multicolumn.blocks.collection_item.settings.heading.placeholder"
+        },
+        {
+          "type": "text",
+          "id": "paragraph",
+          "label": "t:section.multicolumn.blocks.collection_item.settings.paragraph.label",
+          "default": "Dolor sit amet consectetur adipiscing elit pellentesque habitant adipiscing elit pellentesque habitant pellentesque habitant morbi adipiscing bibendum",
+          "info": "t:section.multicolumn.blocks.collection_item.settings.paragraph.info",
+          "placeholder": "t:section.multicolumn.blocks.collection_item.settings.paragraph.placeholder"
+        },
+        {
+          "type": "image_picker",
+          "id": "multicolumn_images",
+          "label": "t:section.multicolumn.blocks.collection_item.settings.multicolumn_images"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:section.multicolumn.presets.name",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_bottom": 0,
+        "title": "Section Title"
+      },
+      "blocks": [
+        {
+          "type": "collection_item"
+        },
+        {
+          "type": "collection_item"
+        },
+        {
+          "type": "collection_item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

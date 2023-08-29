@@ -1,0 +1,50 @@
+{% if pagination.pages > 0 %}
+  {% style %}
+    .pagi-active {
+      background-color: var(--global-font-color) !important;
+      color: var(--body-background) !important;
+    }
+  {% endstyle %}
+  <div class="flex justify-center mt-[20px]">
+    <nav>
+      <ul class="flex list-style-none items-center">
+        <li>
+          {% if pagination.previous %}
+            <a
+              rel="nofollow"
+              href="{{ pagination.previous.url }}"
+            >
+              {% render 'btn-swiper', class: 'rotate-180' %}
+            </a>
+          {% endif %}
+        </li>
+
+        <li class="relative py-1.5 px-[20px] font-normal text-base flex gap-[30px]">
+          {% for part in pagination.parts %}
+            {% if part.is_link %}
+              <a
+                rel="nofollow"
+                href="{{ part.url }}"
+                class="duration-150 ease-in-out hover:opacity-70 py-[3px] cursor-pointer"
+              >
+                {{- part.title -}}
+              </a>
+            {% else %}
+              <span class="duration-150 ease-in-out hover:opacity-70 px-[15px] py-[3px] rounded-full w-[40px] pagi-active flex justify-center items-center">
+                {{- part.title -}}
+              </span>
+            {% endif %}
+          {% endfor %}
+        </li>
+
+        <li>
+          {% if pagination.next %}
+            <a rel="nofollow" class="duration-150 ease-in-out hover:opacity-80" href="{{ pagination.next.url }}">
+              {% render 'btn-swiper' %}
+            </a>
+          {% endif %}
+        </li>
+      </ul>
+    </nav>
+  </div>
+{% endif %}

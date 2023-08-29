@@ -1,0 +1,286 @@
+{% style %}
+  @media screen and (max-width:980px){
+    #image-banner{
+      margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
+      }
+  }
+{% endstyle %}
+
+<section
+  id="image-banner"
+  class="!bg-cover !bg-center scroll-animation"
+  style="
+    margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px; {% if section.settings.background_image != blank %}
+      background: url('{{ section.settings.background_image | image_url }}');
+    {% endif %}
+  "
+>
+  {% assign sectionHeight = section.settings.banner_height %}
+  <div
+    class="flex justify-center relative overflow-hidden py-[60px]"
+    style="padding:{% case sectionHeight %}{% when "small" %}130px{% when "medium" %}150px{% when "large" %}200px{% else %}{% endcase %} 0;"
+  >
+    {% if section.settings.enabled_video == true and section.settings.video != blank %}
+      <div class="absolute top-0 left-0 w-full h-full z-20">
+        {{
+          section.settings.video
+          | video_tag: class: 'object-cover h-full w-full', autoplay: true, loop: true, muted: true, controls: false
+        }}
+      </div>
+    {% endif %}
+
+    <div
+      class="banner-overlay absolute left-0 top-0 w-full h-full z-30"
+      style="background-color:{{ section.settings.overlay_color }}; opacity:calc({{ section.settings.overlay_opacity }}/10);"
+    ></div>
+    <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative z-50">
+      <div
+        class="z-20 text-center relative flex justify-center flex-col h-full"
+        style="align-items: {% case section.settings.content_align %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %};"
+      >
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'banner_title' %}
+              <div
+                {{ block.shopify_attributes }}
+                class="flex flex-col"
+                style="align-items: {% case section.settings.content_align %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %};"
+              >
+                {% if block.settings.text_img != blank %}
+                  <span class="block -mb-[1rem] lg:-mb-[3rem] w-fit">
+                    {{
+                      block.settings.text_img
+                      | image_url: width: 1500
+                      | image_tag:
+                        alt: section.settings.background_image,
+                        loading: 'lazy',
+                        widths: '50,100,165, 360, 535, 750, 1070, 1500',
+                        class: 'object-contain max-h-[160px] w-fit '
+                    }}
+                  </span>
+                {% endif %}
+                <h2
+                  class="font-semibold relative leading-none !text-[3.5rem] md:!text-[4.5rem] xl:!text-[10.625rem]"
+                  style="color:{{ block.settings.banner_heading_color }};"
+                >
+                  {% if block.settings.banner_heading != blank %}
+                    {{ block.settings.banner_heading }}
+                  {% else %}
+                    {{ 'image-banner.banner_title' | t }}
+                  {% endif %}
+                </h2>
+              </div>
+            {% when 'banner_para' %}
+              <p
+                {{ block.shopify_attributes -}}
+                class="mb-10 font-medium"
+                style="color: {{ block.settings.banner_paragraph_color }}"
+              >
+                {% if block.settings.banner_paragraph != blank %}
+                  {{ block.settings.banner_paragraph }}
+                {% else %}
+                  {{ 'image-banner.banner_para' | t }}
+                {% endif %}
+              </p>
+
+            {% when 'banner_button' %}
+              <a href="{{ block.settings.banner_button_url }}" rel="nofollow" {{ block.shopify_attributes }}>
+                {% render 'btn-primary', src: block.settings.banner_button_text %}
+              </a>
+            {% else %}
+
+          {% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:section.image-banner.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 80,
+      "step": 10,
+      "unit": "px",
+      "label": "t:section.image-banner.settings.margin_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 10,
+      "unit": "px",
+      "label": "t:section.image-banner.settings.margin_bottom",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "content_align",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:section.image-banner.settings.content_align.options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:section.image-banner.settings.content_align.options.center"
+        },
+        {
+          "value": "right",
+          "label": "t:section.image-banner.settings.content_align.options.right"
+        }
+      ],
+      "default": "center",
+      "label": "t:section.image-banner.settings.content_align.label"
+    },
+    {
+      "type": "select",
+      "id": "banner_height",
+      "label": "t:section.image-banner.settings.banner_height.label",
+      "options": [
+        {
+          "label": "t:section.image-banner.settings.banner_height.options.small",
+          "value": "small"
+        },
+        {
+          "label": "t:section.image-banner.settings.banner_height.options.medium",
+          "value": "medium"
+        },
+        {
+          "label": "t:section.image-banner.settings.banner_height.options.large",
+          "value": "large"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "t:section.image-banner.settings.overlay_color",
+      "default": "#253237"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:section.image-banner.settings.overlay_opacity",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:section.image-banner.settings.background_image",
+      "info": "If this option is left blank, above background color will be enabled"
+    },
+    {
+      "type": "header",
+      "content": "t:section.image-banner.settings.header.video"
+    },
+    {
+      "type": "checkbox",
+      "id": "enabled_video",
+      "label": "t:section.image-banner.settings.enabled_video",
+      "info": "Enabling this option disables the 'Section Background Image' and adds the 'Section Video'"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:section.image-banner.settings.video"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "t:section.image-banner.blocks.banner_title.name",
+      "type": "banner_title",
+      "settings": [
+        {
+          "type": "text",
+          "id": "banner_heading",
+          "label": "t:section.image-banner.blocks.banner_title.settings.banner_heading",
+          "default": "UNEXPLORED"
+        },
+        {
+          "type": "color",
+          "id": "banner_heading_color",
+          "label": "t:section.image-banner.blocks.banner_title.settings.banner_heading_color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "image_picker",
+          "id": "text_img",
+          "label": "t:section.image-banner.blocks.banner_title.settings.text_img"
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "name": "t:section.image-banner.blocks.banner_para.name",
+      "type": "banner_para",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "banner_paragraph",
+          "label": "t:section.image-banner.blocks.banner_para.settings.banner_paragraph",
+          "default": "Triad X4 , Survive the urban"
+        },
+        {
+          "type": "color",
+          "id": "banner_paragraph_color",
+          "label": "t:section.image-banner.blocks.banner_para.settings.banner_paragraph_color",
+          "default": "#FFFFFF"
+        }
+      ],
+      "limit": 2
+    },
+    {
+      "name": "t:section.image-banner.blocks.banner_button.name",
+      "type": "banner_button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "banner_button_text",
+          "label": "t:section.image-banner.blocks.banner_button.settings.banner_button_text",
+          "default": "Explore Collection"
+        },
+        {
+          "type": "url",
+          "id": "banner_button_url",
+          "label": "t:section.image-banner.blocks.banner_button.settings.banner_button_url"
+        }
+      ],
+      "limit": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:section.image-banner.presets.name",
+      "settings": {
+        "banner_height": "small",
+        "overlay_color": "#000",
+        "overlay_opacity": 4
+      },
+      "blocks": [
+        {
+          "type": "banner_title"
+        },
+        {
+          "type": "banner_para"
+        },
+        {
+          "type": "banner_button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

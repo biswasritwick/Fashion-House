@@ -1,0 +1,114 @@
+{% style %}
+  .collection_card_content {
+    padding: var(--collection-card-padding);
+  }
+  .collection_card_main {
+    height: {{ section.settings.cards_height }}px;
+  }
+
+  @media only screen and (max-width: 767px) {
+    .collection_card_main {
+      height: 400px;
+    }
+  } */
+{% endstyle %}
+{% if card_collection != blank %}
+  <div class="collection_card_main group/collection block overflow-hidden bg-[#F4F3F2] ">
+    <div class="overflow-hidden relative h-full flex justify-center items-center bg-gray-[#F4F3F2]">
+      {% if image != blank %}
+        {{ image | image_url: width: 500 | image_tag: class: 'h-full w-full object-cover absolute left-0 bottom-0' }}
+      {% endif %}
+      <div
+        class="collection_card_content absolute w-full h-full left-0 bottom-0 z-[50]"
+      >
+        <div
+          class="collection_card_inner flex items-start h-full w-full"
+          style="justify-content: {% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %};"
+        >
+          <div class="flex flex-col justify-between pt-[80px] pb-[40px] px-[20px] h-full">
+            <span
+              class="w-full flex"
+              style="justify-content:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
+            >
+              <span
+                class="inline-block bg-white py-[5px] px-4 uppercase font-semibold"
+              >
+                {%- if card_collection.title != blank -%}
+                  <h5
+                    {% if settings.enable_hover_collection == true %}
+                      class="inline-block bg-white py-1 px-6 group-hover/collection:!text-2xl duration-200 ease-in-out !text-xl card-title "
+                    {% endif %}
+                  >
+                    {{- card_collection.title | escape -}}
+                  </h5>
+                {%- else -%}
+                  <h3
+                    {% if settings.enable_hover_collection == true %}
+                      class="inline-block bg-white py-1 px-6 group-hover/collection:!text-2xl duration-200 ease-in-out !text-xl card-title"
+                    {% endif %}
+                  >
+                    {{ 'card-collection.no_title' | t }}
+                  </h3>
+                {%- endif -%}
+                {%- if card_collection.description == blank -%}
+                  <p>{{ 'card-collection.no_description' | t }}</p>
+                {%- endif %}
+              </span>
+            </span>
+
+            <div class="lg:group-hover/collection:translate-y-0 lg:translate-y-[200px] duration-300 ease-in-out">
+              <a href="{{ card_collection.url }}" rel="nofollow">
+                {% render 'btn-primary', src: 'Shop Now', class: 'custom', wrapper: '.collection_card_main' %}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <div class="collection_card_main group/collection block overflow-hidden bg-[#ccc]">
+    <div class="overflow-hidden relative h-full flex justify-center items-center">
+      {% if settings.enable_hover_collection == true %}
+        <div class="absolute top-0 left-0 flex justify-center items-center w-full h-full z-[20]">
+          <span
+            class=" rounded-full w-0 h-0 block duration-500 ease-in-out group-hover/collection:w-[800px] group-hover/collection:h-[800px] group-hover/collection:rounded-none"
+            style="background-color: {{ section.settings.overlay_color }}; opacity:calc({{ section.settings.overlay_opacity }}/10);"
+          ></span>
+        </div>
+      {% endif %}
+      <div>
+        {{ 'collection-1' | placeholder_svg_tag: 'w-full' }}
+      </div>
+      <div
+        class="collection_card_content absolute w-full h-full left-0 bottom-0 z-[50]"
+      >
+        <div
+          class="collection_card_inner flex items-start h-full w-full"
+          style="justify-content: {% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %};"
+        >
+          <div class="flex flex-col justify-between pt-[80px] pb-[40px] px-[20px] h-full">
+            <span
+              class="w-full"
+              style="text-align:{% case settings.collection_card_text_alignment %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% else %}{% endcase %} !important;"
+            >
+              <h3
+                {% if settings.enable_hover_collection == true %}
+                  class="group-hover/collection:!text-2xl duration-200 ease-in-out !text-xl card-title"
+                {% endif %}
+              >
+                {{ 'card-collection.sample_title' | t }}
+              </h3>
+              <p>{{ 'card-collection.sample_description' | t }}</p>
+            </span>
+            <div class="lg:group-hover/collection:translate-y-0 lg:translate-y-[200px] duration-300 ease-in-out">
+              <a href="#" rel="nofollow">
+                {% render 'btn-primary', src: 'Shop Now', class: 'custom', wrapper: '.collection_card_main' %}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

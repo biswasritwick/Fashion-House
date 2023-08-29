@@ -1,0 +1,190 @@
+{% style %}
+    .marquee{
+    background:{{ section.settings.background }};
+    margin-top:{{ section.settings.section_margin_top }}px;
+    margin-bottom:{{ section.settings.section_margin_bottom }}px;
+  } 
+  @media screen and (max-width:980px){
+     #marquee{
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+      }
+   }
+{% endstyle %}
+
+<section id="marquee" class="marquee relative z-10 {% if section.settings.drop_shadow == true %} drop-shadow-xl {% endif %}" id="{{ section.id }}">
+  <div class="lg:container mx-auto lg:px-40">
+      <div class="py-[18px] overflow-hidden flex top-add">
+        <ul class="mini-add-loop flex text-primary font-inter">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'icons' %}
+            <li class="2xl:w-[18rem] xl:w-[16rem] w-[14rem] shrink-0">
+              <div class="flex items-center justify-center h-full">
+                {% if block.settings.icon_image != blank %}
+                  <span class="mr-4" width="23" height="30">
+                    {{
+                      block.settings.icon_image
+                      | image_url: width: 24
+                      | image_tag: loading: 'lazy', sizes: '100', widths: '32, 24,'
+                    }}
+                  </span>
+                {% else %}
+                  <div>{{ 'product-1' | placeholder_svg_tag: 'w-[80px]' }}</div>
+                {% endif %}
+                <p style="color:{{ section.settings.content_color }};">
+                  {{ block.settings.icon_text }}
+                </p>
+              </div>
+            </li>
+          {% else %}
+
+        {% endcase %}
+      {% endfor %}
+        </ul>
+        <ul class="mini-add-loop flex text-primary font-inter">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'icons' %}
+            <li class="2xl:w-[18rem] xl:w-[16rem] w-[14rem] shrink-0">
+              <div class="flex items-center justify-center h-full">
+                {% if block.settings.icon_image != blank %}
+                  <span class="mr-4" width="23" height="30">
+                    {{
+                      block.settings.icon_image
+                      | image_url: width: 24
+                      | image_tag: loading: 'lazy', sizes: '100', widths: '32, 24,'
+                    }}
+                  </span>
+                {% else %}
+                  <div>{{ 'product-1' | placeholder_svg_tag: 'w-[80px]' }}</div>
+                {% endif %}
+                <p style="color:{{ section.settings.content_color }};">
+                  {{ block.settings.icon_text }}
+                </p>
+              </div>
+            </li>
+          {% else %}
+
+        {% endcase %}
+      {% endfor %}
+        </ul>
+        <ul class="mini-add-loop flex text-primary font-inter">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'icons' %}
+            <li class="2xl:w-[18rem] xl:w-[16rem] w-[14rem] shrink-0">
+              <div class="flex items-center justify-center h-full">
+                {% if block.settings.icon_image != blank %}
+                  <span class="mr-4" width="23" height="30">
+                    {{
+                      block.settings.icon_image
+                      | image_url: width: 24
+                      | image_tag: loading: 'lazy', sizes: '100', widths: '32, 24,'
+                    }}
+                  </span>
+                {% else %}
+                  <div>{{ 'product-1' | placeholder_svg_tag: 'w-[80px]' }}</div>
+                {% endif %}
+                <p style="color:{{ section.settings.content_color }};">
+                  {{ block.settings.icon_text }}
+                </p>
+              </div>
+            </li>
+          {% else %}
+
+        {% endcase %}
+      {% endfor %}
+        </ul>
+      </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:section.marquee.name",
+  "settings": [
+    {
+      "type": "color_background",
+      "id": "background",
+      "label": "t:section.marquee.settings.background",
+      "default": "linear-gradient(98.87deg, #B1F1FF -4.11%, #A1E9F9 -4.1%, #DAFEF8 31.93%, #B8F0FC 103.99%)"
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "label": "t:section.marquee.settings.content_color",
+      "default": "#000"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "label": "t:section.marquee.settings.section_margin_top",
+      "max": 100,
+      "step": 10,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "label": "t:section.marquee.settings.section_margin_bottom",
+      "max": 100,
+      "step": 10,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "drop_shadow",
+      "label": "t:section.marquee.settings.drop_shadow",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "name": "t:section.marquee.blocks.icons.name",
+      "type": "icons",
+      "limit": 7,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "t:section.marquee.blocks.icons.settings.icon_image"
+        },
+        {
+          "type": "text",
+          "id": "icon_text",
+          "label": "t:section.marquee.blocks.icons.settings.icon_text",
+          "default": "Premium Products"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:section.marquee.presets.name",
+      "settings": {
+        "background": "linear-gradient(98.87deg, #B1F1FF -4.11%, #A1E9F9 -4.1%, #DAFEF8 31.93%, #B8F0FC 103.99%)",
+        "content_color": "#000",
+        "section_margin_top": 0,
+        "section_margin_bottom": 0
+      },
+      "blocks": [
+        {
+          "type": "icons"
+        },
+        {
+          "type": "icons"
+        },
+        {
+          "type": "icons"
+        },
+        {
+          "type": "icons"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

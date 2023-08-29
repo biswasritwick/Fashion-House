@@ -1,0 +1,128 @@
+{% style %}
+  @media screen and (max-width:980px) {
+    #main-blog{
+      margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
+      }
+  }
+{% endstyle %}
+
+<section>
+  <div
+    id="main-blog"
+    class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+    style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
+  >
+    {% if blog.articles.size > 0 %}
+      {%- paginate blog.articles by section.settings.number_of_blog_per_page -%}
+        <div class="lg:mt-[60px] mt-[40px]">
+          <div>
+            <h2 class="mb-[40px] uppercase font-semibold !text-[60px] lg:!text-[130px] !leading-none">
+              {{ blog.title | escape }}
+            </h2>
+
+            <ul class="grid grid-cols-12 sm:gap-[20px] gap-y-[40px] relative list-none">
+              {% if paginate.current_page == 1 %}
+                <div class="max-w-[260px] h-[80px] lg:h-[150px] overflow-hidden absolute top-[-80px] lg:top-[-150px] right-0">
+                  {% if section.settings.featured_image != blank %}
+                    {{
+                      section.settings.featured_image
+                      | image_url: width: 300
+                      | image_tag: class: 'w-full h-full object-cover'
+                    }}
+                  {% else %}
+                    {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-cover' }}
+                  {% endif %}
+                </div>
+              {% endif %}
+              {%- for article in blog.articles -%}
+                {% if forloop.index == 1 and paginate.current_page == 1 %}
+                  <li class="col-span-12">
+                    {%- render 'article-card',
+                      article: article,
+                      show_date: section.settings.show_date,
+                      show_author: section.settings.show_author,
+                      class: 'article-bg'
+                    %}
+                  </li>
+                {% else %}
+                  <li class="col-span-12 md:col-span-6 lg:col-span-4">
+                    {%- render 'article-card',
+                      article: article,
+                      show_date: section.settings.show_date,
+                      show_author: section.settings.show_author,
+                      class: 'article-card'
+                    %}
+                  </li>
+                {% endif %}
+              {%- endfor -%}
+            </ul>
+
+            <div class="max-w-6xl mx-auto">
+              {% render 'pagination', pagination: paginate %}
+            </div>
+          </div>
+        </div>
+      {% endpaginate %}
+    {% else %}
+      <h2 class="mb-[40px] uppercase font-semibold !text-[60px] lg:!text-[130px] !leading-none">
+        {{ blog.title | escape }}
+      </h2>
+      <h3>{{ 'main-blog.no_items' | t }}</h3>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:section.main-blog.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 80,
+      "step": 10,
+      "unit": "px",
+      "label": "t:section.main-blog.settings.margin_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 10,
+      "unit": "px",
+      "label": "t:section.main-blog.settings.margin_bottom",
+      "default": 40
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "t:section.main-blog.settings.featured_image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "default": true,
+      "label": "t:section.main-blog.settings.show_date"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "default": true,
+      "label": "t:section.main-blog.settings.show_author"
+    },
+    {
+      "type": "range",
+      "id": "number_of_blog_per_page",
+      "step": 1,
+      "min": 3,
+      "max": 12,
+      "label": "t:section.main-blog.settings.number_of_blog_per_page",
+      "default": 3
+    }
+  ]
+}
+{% endschema %}

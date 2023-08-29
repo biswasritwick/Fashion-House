@@ -1,0 +1,157 @@
+{% style %}
+  @media screen and (max-width:980px) {
+    #main-contact{
+      margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
+      } 
+  }
+{% endstyle %}
+
+<section>
+  <div
+  id="main-contact"
+    class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+    style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
+  >
+    <div class="relative overflow-hidden flex flex-col lg:flex-row gap-[40px]">
+      <iframe
+        class="lg:h-auto sm:h-[500px] h-[350px] lg:w-1/2 w-full"
+        src="{% if section.settings.contact_map != blank %}{{ section.settings.contact_map }}{% else %}https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3069.001037008358!2d-105.04277368436631!3d39.71715940581052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876b80a45e5b0fcf%3A0x6356045b1cb8a5df!2s28%20S%20Quitman%20St%2C%20Denver%2C%20CO%2080219%2C%20USA!5e0!3m2!1sen!2sin!4v1676972522769!5m2!1sen!2sin{% endif %}"
+        width="840"
+        height="auto"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+
+      <div class="lg:w-1/2 w-full">
+        {% form 'activate_customer_password' %}
+          <h2 class="uppercase xxs:max-xl:flex xxs:max-xl:flex-col xxs:max-xl:justify-center xxs:max-xl:items-center font-semibold lg:text-[40px] text-[32px]sm:pb-[32px] pb-[20px] ">
+            {{ section.settings.contact_title }}
+          </h2>
+          <div class="mb-[40px]">
+            <ul class="flex flex-col gap-8 xxs:max-sm:gap-5 px-[1px]">
+              <label for="firstname" class="hidden">{{ 'main-contact.first_name' | t }}</label>
+              <input
+                type="text"
+                id="fname"
+                name="name"
+                placeholder="Full Name"
+                class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                required
+              >
+              <label for="email" class="hidden">{{ 'main-contact.email' | t }}</label>
+              <input
+                type="email"
+                name="contact[email]"
+                id="fname"
+                name="name"
+                placeholder="Email"
+                class="pl-[30px] block p-3 rounded-md border border-spacing-2 border-Tertiary placeholder:text-Tertiary  w-full"
+                required
+              >
+              <label for="contact" class="hidden">{{ 'main-contact.phone_no' | t }}</label>
+              <input
+                type="tel"
+                name="contact[phone]"
+                id="fname"
+                name="name"
+                placeholder="Phone No."
+                class="pl-[30px] block p-3 rounded-md border border-spacing-2 border-Tertiary placeholder:text-Tertiary  w-full"
+                required
+              >
+              <label for="comment" class="hidden">{{ 'main-contact.message' | t }}</label>
+              <textarea
+                name="comment"
+                id=""
+                cols="30"
+                rows="5"
+                placeholder="Address"
+                contact[body]
+                class="pl-[30px] block p-3 rounded-md  border border-spacing-2 border-Tertiary placeholder:text-Tertiary pb-[132px]  w-full "
+              ></textarea>
+            </ul>
+          </div>
+          <div class="flex xl:justify-start justify-center items-center xxs:max-xl:place-content-center">
+            {% if section.settings.button_text != blank %}
+              {% assign buttonText = section.settings.button_text %}
+            {% else %}
+              {% assign buttonText = 'Submit' %}
+            {% endif %}
+            <button type="submit">
+              {% render 'btn-primary', src: buttonText %}
+            </button>
+          </div>
+          <ul>
+            {% for error in form.errors %}
+              <li class="error_main">
+                {% if error == 'form' %}
+                  {{ form.errors.messages[error] }}
+                {% else %}
+                  {{ form.errors.translated_fields[error] }} - {{ form.errors.messages[error] }}
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:section.main-contact.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 80,
+      "step": 10,
+      "unit": "px",
+      "label": "t:section.main-contact.settings.margin_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 10,
+      "unit": "px",
+      "label": "t:section.main-contact.settings.margin_bottom",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "contact_title",
+      "default": "Contact Us",
+      "label": "t:section.main-contact.settings.contact_title"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Send Message",
+      "label": "t:section.main-contact.settings.button_text"
+    },
+    {
+      "type": "textarea",
+      "id": "contact_map",
+      "label": "t:section.main-contact.settings.contact_map",
+      "default": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3069.001037008358!2d-105.04277368436631!3d39.71715940581052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876b80a45e5b0fcf%3A0x6356045b1cb8a5df!2s28%20S%20Quitman%20St%2C%20Denver%2C%20CO%2080219%2C%20USA!5e0!3m2!1sen!2sin!4v1676972522769!5m2!1sen!2sin"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:section.main-contact.presets.name",
+      "settings": {
+        "contact_title": "Contact Us",
+        "button_text": "Send Message",
+        "contact_map": "https:\/\/www.google.com\/maps\/embed?pb=!1m18!1m12!1m3!1d3069.001037008358!2d-105.04277368436631!3d39.71715940581052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876b80a45e5b0fcf%3A0x6356045b1cb8a5df!2s28%20S%20Quitman%20St%2C%20Denver%2C%20CO%2080219%2C%20USA!5e0!3m2!1sen!2sin!4v1676972522769!5m2!1sen!2sin"
+      }
+    }
+  ]
+}
+{% endschema %}
