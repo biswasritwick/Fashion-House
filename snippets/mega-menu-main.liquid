@@ -7,7 +7,7 @@
       fill: gold !important;
     }
   {% endstyle %}
-  <ul class="absolute top-full left-0 w-full z-20 hidden xl:block mega_menu_div">
+  <ul class="w-full relative z-20 mega_menu_div">
     {% for block in section.blocks limit: 8 %}
       {% case block.type %}
         {% when 'mega-item' %}
@@ -19,12 +19,278 @@
             class="bg-header left-0 top-0 absolute w-full pt-[40px] pb-[120px] mega-item-main scale-y-0 origin-top ease-in-out duration-200 z-10 hover:scale-y-100 hover:opacity-100"
           >
             <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-              <div class="grid grid-cols-12 justify-between gap-[20px]">
-                <div class="mega-left col-span-5">
-                  {% if block.settings.left_title != blank %}
-                    <h3 class="mb-5 uppercase">{{ block.settings.left_title }}</h3>
+              <div class="flex flex-col gap-6 justify-between">
+                <div class="mega-top">
+                  {% case block.settings.mega_top %}
+                    {% when 'top_banner' %}
+                      <div
+                        class="w-full h-[350px] flex items-center justify-center bg-center bg-no-repeat bg-cover p-[20px] relative"
+                        style="background-image:url('{{ block.settings.image | image_url }}');"
+                      >
+                        {% if block.settings.image == blank %}
+                          {{ 'lifestyle-1' | placeholder_svg_tag: 'absolute left-0 top-0 w-full h-full z-10' }}
+                        {% endif %}
+                        <span class="absolute left-0 top-0 w-full h-full bg-[#00000030] z-20"></span>
+                        <div
+                          class="flex flex-col gap-[20px] relative z-40"
+                          style="align-items: {% case block.settings.banner_text_align %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %};"
+                        >
+                          <h3 class="w-2/3 inline-block" style="text-align: {{ block.settings.banner_text_align }};">
+                            {{ block.settings.banner_title }}
+                          </h3>
+                          <a href="{{ block.settings.banner_button_url }}" rel="nofollow">
+                            {%- render 'btn-primary', src: block.settings.banner_button_text %}
+                          </a>
+                        </div>
+                      </div>
+
+                    {% when 'article' %}
+                      <div>
+                        {% assign article = block.settings.featured_article %}
+                        {% if block.settings.top_title != blank %}
+                          <h3 class="mb-5 uppercase ">{{ block.settings.top_title }}</h3>
+                        {% endif %}
+                        <div class="grid grid-cols-12 gap-5" data-handle="{{ article.handle }}">
+                          <div class="relative overflow-hidden max-w-[320px] max-h-[250px] col-span-4">
+                            {% if article.image != blank %}
+                              <a
+                                rel="nofollow"
+                                href="{{ article.url }}"
+                                class="w-full  inline-block"
+                                tabindex="-1"
+                              >
+                                <img
+                                  alt="{{ article.image.alt }}"
+                                  class="object-cover object-center w-full h-full"
+                                  src="{{ article.image | image_url }}"
+                                  loading="lazy"
+                                  width="100"
+                                  height="100"
+                                >
+                              </a>
+                            {% else %}
+
+                            {% endif %}
+                          </div>
+                          <div class="col-span-8">
+                            {% if article.image != blank %}
+                              <p
+                                class="font-normal tracking-[1px] opacity-80"
+                                style="text-align:{{ settings.blog_card_text_alignment }};"
+                              >
+                                {{ article.created_at | date: '%d %b %Y' -}}
+                              </p>
+                              <a rel="nofollow" href="{{ article.url }}">
+                                <h3
+                                  class="sm:mb-[12px] mb-[6px]"
+                                  style="text-align:{{ settings.blog_card_text_alignment }};"
+                                >
+                                  {{ article.title }}
+                                </h3>
+                              </a>
+
+                              <span class="font-normal mb-[20px] read_more_main">
+                                {{ article.excerpt_or_content | truncatewords: 25 }}
+                                {% capture read_more %} {{- 'header.mega-menu-main.read_article' | t -}} {% endcapture %}
+                                {% render 'hover-link', src: read_more, link: article.url, class: '!text-[#5A9DE5]' %}
+                              </span>
+                              <p class="font-normal text-base text-primary 2xl:mt-[20px] lg:mt-[10px]">
+                                By
+
+                                {{ article.author -}}
+                              </p>
+                            {% else %}
+
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+
+                    {% when 'products' %}
+                      <div class="flex items-center">
+                        {% assign collection = block.settings.products_slider %}
+
+                        <div class="swiper mega_products" id="megaProducts">
+                          <div class="swiper-wrapper">
+                            {% for product in collection.products %}
+                              <div class="swiper-slide">
+                                <div class="product_item_main relative overflow-hidden test">
+                                  {% if product != blank %}
+                                    {% if product.images[1] != blank and settings.enable_hover_image == true %}
+                                      <figure class="product-image relative overflow-hidden h-[220px] w-full group/item duration-150 ease-in-out bg-white">
+                                        <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
+                                          {% if product.images != blank %}
+                                            <img
+                                              src="{{ product.images[0] | image_url }}"
+                                              alt="{{ product.featured_image.alt }}"
+                                              class="relative w-full h-full object-contain duration-500 ease-in-out group-hover/item:opacity-0"
+                                              loading="lazy"
+                                              width="100"
+                                              height="100"
+                                            >
+                                            <img
+                                              src="{{ product.images[1] | image_url }}"
+                                              alt="{{ product.featured_image.alt }}"
+                                              class="w-full h-full object-contain duration-500 absolute left-0 top-0 z-[20] ease-in-out opacity-0 group-hover/item:opacity-100"
+                                              loading="lazy"
+                                              width="100"
+                                              height="100"
+                                            >
+                                          {% else %}
+                                            {{ 'product-1' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
+                                          {% endif %}
+                                        </a>
+                                        <div class="product-icons absolute bottom-0 left-0 duration-200 ease-in-out opacity-0 group-hover/item:opacity-100 w-full h-full flex justify-center z-[99]">
+                                          {% comment %}
+                                            <span class="absolute right-[10px] top-[10px] flex flex-col items-end gap-[20px] duration-300 ease-in-out translate-x-[200px] group-hover/item:translate-x-[0px]">
+                                            {% render 'icon-wishlist' %}
+                                            {% render 'icon-quick-view' %}
+                                            </span>
+                                          {% endcomment %}
+                                          <a
+                                            href="{{ product.url }}"
+                                            rel="nofollow"
+                                            tabindex="-1"
+                                            class=" removeIndex duration-300 ease-in-out translate-y-[200px] group-hover/item:translate-y-[0px] absolute bottom-[40px]"
+                                          >
+                                            {% render 'btn-primary', src: 'Shop Now' %}
+                                          </a>
+                                        </div>
+                                      </figure>
+                                    {% else %}
+                                      <figure class="product-image relative overflow-hidden h-[220px] group/item duration-150 ease-in-out w-full bg-white">
+                                        <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
+                                          {% if product.featured_image != blank %}
+                                            <img
+                                              src="{{ product.featured_image | image_url }}"
+                                              alt="{{ product.featured_image.alt }}"
+                                              class="relative w-full h-full object-contain"
+                                              loading="lazy"
+                                              width="100"
+                                              height="100"
+                                            >
+                                          {% else %}
+                                            {{ 'product-1' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
+                                          {% endif %}
+                                        </a>
+                                        <div class="product-icons absolute bottom-0 left-0 duration-200 ease-in-out opacity-0 group-hover/item:opacity-100 w-full h-full flex justify-center">
+                                          {% comment %}
+                                            <span class="absolute right-[10px] top-[10px] flex flex-col items-end gap-[20px] duration-300 ease-in-out translate-x-[200px] group-hover/item:translate-x-[0px]">
+                                            {% render 'icon-wishlist' %}
+                                            {% render 'icon-quick-view' %}
+                                            </span>
+                                          {% endcomment %}
+                                          <a
+                                            href="{{ product.url }}"
+                                            rel="nofollow"
+                                            tabindex="-1"
+                                            class="duration-300 ease-in-out translate-y-[200px] group-hover/item:translate-y-[0px] absolute bottom-[40px] testOne"
+                                          >
+                                            {% render 'btn-primary', src: 'Shop Now' %}
+                                          </a>
+                                        </div>
+                                      </figure>
+                                    {% endif %}
+                                    <div
+                                      class="flex flex-col justify-between gap-2"
+                                      style="text-align:{{ settings.product_text_alignment }};"
+                                    >
+                                      <div class="pt-[20px]">
+                                        <a rel="nofollow" href="{{ product.url }}">
+                                          <p class="text-lg  font-medium leading-[32.4px] pb-1">{{ product.title }}</p>
+                                        </a>
+                                        {% if product.metafields.reviews.rating.value != blank %}
+                                          <div
+                                            class="flex items-center justify-center gap-[10px]"
+                                          >
+                                            {% render 'icon-star', class: 'fill-[gold] star-icon' %}
+                                            {{- product.metafields.reviews.rating.value }}
+                                          </div>
+                                        {% endif %}
+                                        <div class="flex flex-col gap-2 mt-[7px]">
+                                          {% if product.price != blank %}
+                                            {% if product.price_varies or product.compare_at_price > product.price %}
+                                              <div
+                                                class="flex items-center gap-5"
+                                                style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+                                              >
+                                                <p class="line-through !text-[0.875rem]">
+                                                  {{ product.compare_at_price_max | money_with_currency }}
+                                                </p>
+                                                <p class="!text-[1rem] xl:!text-[1.125rem] font-medium ">
+                                                  {{- product.price | money_with_currency }}
+                                                </p>
+                                              </div>
+
+                                            {% else %}
+                                              <p class="!text-[1rem] xl:!text-[1.125rem] font-medium">
+                                                {{ product.price | money_with_currency }}
+                                              </p>
+                                            {% endif %}
+                                          {% else %}
+                                            <div
+                                              class="flex gap-5"
+                                              style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+                                            >
+                                              <p class="line-through">{{ 100 | money_with_currency }}</p>
+                                              <p class="text-lg  font-medium ">{{- 80 | money_with_currency }}</p>
+                                            </div>
+                                          {% endif %}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  {% else %}
+                                    <figure class="product-image relative overflow-hidden h-[220px] w-full group/item duration-150 ease-in-out">
+                                      <a href="{{ product.url }}" class="block h-full relative">
+                                        {{
+                                          'product-1'
+                                          | placeholder_svg_tag: 'relative w-full h-full object-cover duration-500 ease-in-out'
+                                        }}
+                                      </a>
+                                      <div class="product-icons absolute bottom-0 left-0 duration-200 ease-in-out opacity-0 group-hover/item:opacity-100 w-full h-full flex justify-center z-[99]">
+                                        {% comment %}
+                                          <span class="absolute right-[10px] top-[10px] flex flex-col items-end gap-[20px] duration-300 ease-in-out translate-x-[200px] group-hover/item:translate-x-[0px]">
+                                          {% render 'icon-wishlist' %}
+                                          {% render 'icon-quick-view' %}
+                                          </span>
+                                        {% endcomment %}
+                                        <a
+                                          href="#"
+                                          rel="nofollow"
+                                          tabindex="-1"
+                                          class=" removeIndex duration-300 ease-in-out translate-y-[200px] group-hover/item:translate-y-[0px] absolute bottom-[40px]"
+                                        >
+                                          {% render 'btn-primary', src: 'Shop Now' %}
+                                        </a>
+                                      </div>
+                                    </figure>
+                                    <div
+                                      class="flex flex-col justify-between gap-2"
+                                      style="text-align:{{ settings.product_text_alignment }};"
+                                    >
+                                      <div class="pt-[20px]">
+                                        <a rel="nofollow" href="#">
+                                          <p class="text-lg  font-medium leading-[32.4px] pb-1">Product Title</p>
+                                        </a>
+                                        <p class="opacity-80">Lorem Ipsum</p>
+                                      </div>
+                                    </div>
+                                  {% endif %}
+                                </div>
+                              </div>
+                            {% endfor %}
+                          </div>
+                        </div>
+                      </div>
+                    {% else %}
+
+                  {% endcase %}
+                </div>
+                <div class="mega-bottom">
+                  {% if block.settings.bottom_title != blank %}
+                    <h3 class="mb-5 uppercase">{{ block.settings.bottom_title }}</h3>
                   {% endif %}
-                  {% case block.settings.mega_left %}
+                  {% case block.settings.mega_bottom %}
                     {% when 'default' %}
                       {% assign link_index = block.settings.menu_index | plus: 0 %}
                       {% assign mega_link = linklists['main-menu'].links[link_index] %}
@@ -33,7 +299,10 @@
                         <ul class="relative grid grid-cols-2 gap-[20px] z-50 min-h-[100px] min-w-[200px] max-w-[400px] h-auto overflow-hidden">
                           {% for child_link in mega_link.links %}
                             <li class="menu-item py-[15px] lg:p-0 flex flex-col gap-[10px]">
-                              <a rel="nofollow" href="{{ child_link.url }}" class="menu-link lg:hover:opacity-80 ease-in-out duration-150 whitespace-nowrap flex items-center justify-between z-10 leading-6"
+                              <a
+                                rel="nofollow"
+                                href="{{ child_link.url }}"
+                                class="menu-link lg:hover:opacity-80 ease-in-out duration-150 whitespace-nowrap flex items-center justify-between z-10 leading-6"
                               >
                                 {{- child_link.title -}}
                                 {%- if child_link.links != blank -%}
@@ -162,265 +431,6 @@
                             <p class="text-sm">Contact Us</p>
                           </a>
                         </span>
-                      </div>
-                    {% else %}
-
-                  {% endcase %}
-                </div>
-                <div class="mega-right col-span-7">
-                  {% case block.settings.mega_right %}
-                    {% when 'right_banner' %}
-                      <div
-                        class="w-full h-[350px] flex items-center justify-center bg-center bg-no-repeat bg-cover p-[20px] relative"
-                        style="background-image:url('{{ block.settings.image | image_url }}');"
-                      >
-                        {% if block.settings.image == blank %}
-                          {{ 'lifestyle-1' | placeholder_svg_tag: 'absolute left-0 top-0 w-full h-full z-10' }}
-                        {% endif %}
-                        <span class="absolute left-0 top-0 w-full h-full bg-[#00000030] z-20"></span>
-                        <div
-                          class="flex flex-col gap-[20px] relative z-40"
-                          style="align-items: {% case block.settings.banner_text_align %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %};"
-                        >
-                          <h3 class="w-2/3 inline-block" style="text-align: {{ block.settings.banner_text_align }};">
-                            {{ block.settings.banner_title }}
-                          </h3>
-                          <a href="{{ block.settings.banner_button_url }}" rel="nofollow">
-                            {%- render 'btn-primary', src: block.settings.banner_button_text %}
-                          </a>
-                        </div>
-                      </div>
-
-                    {% when 'article' %}
-                      <div>
-                        {% assign article = block.settings.featured_article %}
-                        {% if block.settings.right_title != blank %}
-                          <h3 class="mb-5 uppercase ">{{ block.settings.right_title }}</h3>
-                        {% endif %}
-                        <div class="grid grid-cols-12 gap-5" data-handle="{{ article.handle }}">
-                          <div class="relative overflow-hidden max-w-[320px] max-h-[250px] col-span-4">
-                            {% if article.image != blank %}
-                              <a
-                                rel="nofollow"
-                                href="{{ article.url }}"
-                                class="w-full  inline-block"
-                                tabindex="-1"
-                              >
-                                <img
-                                  alt="{{ article.image.alt }}"
-                                  class="object-cover object-center w-full h-full"
-                                  src="{{ article.image | image_url }}"
-                                  loading="lazy"
-                                  width="100"
-                                  height="100"
-                                >
-                              </a>
-                            {% else %}
-
-                            {% endif %}
-                          </div>
-                          <div class="col-span-8">
-                            {% if article.image != blank %}
-                            <p
-                              class="font-normal tracking-[1px] opacity-80"
-                              style="text-align:{{ settings.blog_card_text_alignment }};"
-                            >
-                              {{ article.created_at | date: '%d %b %Y' -}}
-                            </p>
-                            <a rel="nofollow" href="{{ article.url }}">
-                              <h3
-                                class="sm:mb-[12px] mb-[6px]"
-                                style="text-align:{{ settings.blog_card_text_alignment }};"
-                              >
-                                {{ article.title }}
-                              </h3>
-                            </a>
-
-                            <span class="font-normal mb-[20px] read_more_main">
-                              {{ article.excerpt_or_content | truncatewords: 25 }}
-                              {% capture read_more %} {{- 'header.mega-menu-main.read_article' | t -}} {% endcapture %}
-                              {% render 'hover-link', src: read_more, link: article.url, class: '!text-[#5A9DE5]' %}
-                            </span>
-                            <p class="font-normal text-base text-primary 2xl:mt-[20px] lg:mt-[10px]">
-                              By
-
-                              {{ article.author -}}
-                            </p>
-                            {% else %}
-
-                          {% endif %}
-                          </div>
-                        </div>
-                      </div>
-
-
-                    {% when 'products' %}
-                      <div class="flex items-center">
-                        {% assign collection = block.settings.products_slider %}
-
-                        <div class="swiper mega_products" id="megaProducts">
-                          <div class="swiper-wrapper">
-                            {% for product in collection.products %}
-                              <div class="swiper-slide">
-                                <div class="product_item_main relative overflow-hidden test">
-                                  {% if product != blank %}
-                                    {% if product.images[1] != blank and settings.enable_hover_image == true %}
-                                      <figure class="product-image relative overflow-hidden h-[220px] w-full group/item duration-150 ease-in-out bg-white">
-                                        <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
-                                          <img
-                                            src="{{ product.images[0] | image_url }}"
-                                            alt="{{ product.featured_image.alt }}"
-                                            class="relative w-full h-full object-contain duration-500 ease-in-out group-hover/item:opacity-0"
-                                            loading="lazy"
-                                            width="100"
-                                            height="100"
-                                          >
-                                          <img
-                                            src="{{ product.images[1] | image_url }}"
-                                            alt="{{ product.featured_image.alt }}"
-                                            class="w-full h-full object-contain duration-500 absolute left-0 top-0 z-[20] ease-in-out opacity-0 group-hover/item:opacity-100"
-                                            loading="lazy"
-                                            width="100"
-                                            height="100"
-                                          >
-                                        </a>
-                                        <div class="product-icons absolute bottom-0 left-0 duration-200 ease-in-out opacity-0 group-hover/item:opacity-100 w-full h-full flex justify-center z-[99]">
-                                          {% comment %}
-                                            <span class="absolute right-[10px] top-[10px] flex flex-col items-end gap-[20px] duration-300 ease-in-out translate-x-[200px] group-hover/item:translate-x-[0px]">
-                                            {% render 'icon-wishlist' %}
-                                            {% render 'icon-quick-view' %}
-                                            </span>
-                                          {% endcomment %}
-                                          <a
-                                            href="{{ product.url }}"
-                                            rel="nofollow"
-                                            tabindex="-1"
-                                            class=" removeIndex duration-300 ease-in-out translate-y-[200px] group-hover/item:translate-y-[0px] absolute bottom-[40px]"
-                                          >
-                                            {% render 'btn-primary', src: 'Shop Now' %}
-                                          </a>
-                                        </div>
-                                      </figure>
-                                    {% else %}
-                                      <figure class="product-image relative overflow-hidden h-[220px] group/item duration-150 ease-in-out w-full bg-white">
-                                        <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
-                                          <img
-                                            src="{{ product.featured_image | image_url }}"
-                                            alt="{{ product.featured_image.alt }}"
-                                            class="relative w-full h-full object-contain"
-                                            loading="lazy"
-                                            width="100"
-                                            height="100"
-                                          >
-                                        </a>
-                                        <div class="product-icons absolute bottom-0 left-0 duration-200 ease-in-out opacity-0 group-hover/item:opacity-100 w-full h-full flex justify-center">
-                                          {% comment %}
-                                            <span class="absolute right-[10px] top-[10px] flex flex-col items-end gap-[20px] duration-300 ease-in-out translate-x-[200px] group-hover/item:translate-x-[0px]">
-                                            {% render 'icon-wishlist' %}
-                                            {% render 'icon-quick-view' %}
-                                            </span>
-                                          {% endcomment %}
-                                          <a
-                                            href="{{ product.url }}"
-                                            rel="nofollow"
-                                            tabindex="-1"
-                                            class="duration-300 ease-in-out translate-y-[200px] group-hover/item:translate-y-[0px] absolute bottom-[40px] testOne"
-                                          >
-                                            {% render 'btn-primary', src: 'Shop Now' %}
-                                          </a>
-                                        </div>
-                                      </figure>
-                                    {% endif %}
-                                    <div
-                                      class="flex flex-col justify-between gap-2"
-                                      style="text-align:{{ settings.product_text_alignment }};"
-                                    >
-                                      <div class="pt-[20px]">
-                                        <a rel="nofollow" href="{{ product.url }}">
-                                          <p class="text-lg  font-medium leading-[32.4px] pb-1">{{ product.title }}</p>
-                                        </a>
-                                        {% if product.metafields.reviews.rating.value != blank %}
-                                          <div
-                                            class="flex items-center justify-center gap-[10px]"
-                                          >
-                                            {% render 'icon-star', class: 'fill-[gold] star-icon' %}
-                                            {{- product.metafields.reviews.rating.value }}
-                                          </div>
-                                        {% endif %}
-                                        <div class="flex flex-col gap-2 mt-[7px]">
-                                          {% if product.price != blank %}
-                                            {% if product.price_varies or product.compare_at_price > product.price %}
-                                              <div
-                                                class="flex items-center gap-5"
-                                                style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
-                                              >
-                                                <p class="line-through !text-[0.875rem]">
-                                                  {{ product.compare_at_price_max | money_with_currency }}
-                                                </p>
-                                                <p class="!text-[1rem] xl:!text-[1.125rem] font-medium ">
-                                                  {{- product.price | money_with_currency }}
-                                                </p>
-                                              </div>
-
-                                            {% else %}
-                                              <p class="!text-[1rem] xl:!text-[1.125rem] font-medium">
-                                                {{ product.price | money_with_currency }}
-                                              </p>
-                                            {% endif %}
-                                          {% else %}
-                                            <div
-                                              class="flex gap-5"
-                                              style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
-                                            >
-                                              <p class="line-through">{{ 100 | money_with_currency }}</p>
-                                              <p class="text-lg  font-medium ">{{- 80 | money_with_currency }}</p>
-                                            </div>
-                                          {% endif %}
-                                        </div>
-                                      </div>
-                                    </div>
-                                  {% else %}
-                                    <figure class="product-image relative overflow-hidden h-[220px] w-full group/item duration-150 ease-in-out">
-                                      <a href="{{ product.url }}" class="block h-full relative">
-                                        {{
-                                          'product-1'
-                                          | placeholder_svg_tag: 'relative w-full h-full object-cover duration-500 ease-in-out'
-                                        }}
-                                      </a>
-                                      <div class="product-icons absolute bottom-0 left-0 duration-200 ease-in-out opacity-0 group-hover/item:opacity-100 w-full h-full flex justify-center z-[99]">
-                                        {% comment %}
-                                          <span class="absolute right-[10px] top-[10px] flex flex-col items-end gap-[20px] duration-300 ease-in-out translate-x-[200px] group-hover/item:translate-x-[0px]">
-                                          {% render 'icon-wishlist' %}
-                                          {% render 'icon-quick-view' %}
-                                          </span>
-                                        {% endcomment %}
-                                        <a
-                                          href="#"
-                                          rel="nofollow"
-                                          tabindex="-1"
-                                          class=" removeIndex duration-300 ease-in-out translate-y-[200px] group-hover/item:translate-y-[0px] absolute bottom-[40px]"
-                                        >
-                                          {% render 'btn-primary', src: 'Shop Now' %}
-                                        </a>
-                                      </div>
-                                    </figure>
-                                    <div
-                                      class="flex flex-col justify-between gap-2"
-                                      style="text-align:{{ settings.product_text_alignment }};"
-                                    >
-                                      <div class="pt-[20px]">
-                                        <a rel="nofollow" href="#">
-                                          <p class="text-lg  font-medium leading-[32.4px] pb-1">Product Title</p>
-                                        </a>
-                                        <p class="opacity-80">Lorem Ipsum</p>
-                                      </div>
-                                    </div>
-                                  {% endif %}
-                                </div>
-                              </div>
-                            {% endfor %}
-                          </div>
-                        </div>
                       </div>
                     {% else %}
 

@@ -992,6 +992,10 @@ video {
   grid-column: span 9 / span 9;
 }
 
+.col-span-full {
+  grid-column: 1 / -1;
+}
+
 .col-start-9 {
   grid-column-start: 9;
 }
@@ -1768,6 +1772,10 @@ video {
   height: 100vh;
 }
 
+.h-1\/2 {
+  height: 50%;
+}
+
 .max-h-\[100px\] {
   max-height: 100px;
 }
@@ -1831,10 +1839,6 @@ video {
 
 .max-h-px {
   max-height: 1px;
-}
-
-.max-h-\[350px\] {
-  max-height: 350px;
 }
 
 .min-h-\[100px\] {
@@ -2083,6 +2087,10 @@ video {
   width: 100%;
 }
 
+.w-\[1px\] {
+  width: 1px;
+}
+
 .\!min-w-\[14rem\] {
   min-width: 14rem !important;
 }
@@ -2279,6 +2287,10 @@ video {
 
 .origin-top {
   transform-origin: top;
+}
+
+.origin-bottom {
+  transform-origin: bottom;
 }
 
 .\!translate-x-0 {
@@ -3422,6 +3434,11 @@ video {
 .bg-white {
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity));
+}
+
+.bg-gray-300 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(209 213 219 / var(--tw-bg-opacity));
 }
 
 .bg-opacity-20 {
@@ -4834,6 +4851,18 @@ video {
   transition-delay: 100ms;
 }
 
+.delay-150 {
+  transition-delay: 150ms;
+}
+
+.delay-300 {
+  transition-delay: 300ms;
+}
+
+.delay-200 {
+  transition-delay: 200ms;
+}
+
 .duration-100 {
   transition-duration: 100ms;
 }
@@ -6090,6 +6119,10 @@ video {
     height: 100%;
   }
 
+  .lg\:max-h-\[350px\] {
+    max-height: 350px;
+  }
+
   .lg\:max-h-\[500px\] {
     max-height: 500px;
   }
@@ -6104,10 +6137,6 @@ video {
 
   .lg\:max-h-full {
     max-height: 100%;
-  }
-
-  .lg\:max-h-\[350px\] {
-    max-height: 350px;
   }
 
   .lg\:w-1\/2 {
@@ -6520,6 +6549,19 @@ video {
     width: auto;
   }
 
+  .xl\:w-\[80\%\] {
+    width: 80%;
+  }
+
+  .xl\:w-\[15\%\] {
+    width: 15%;
+  }
+
+  .xl\:w-fit {
+    width: -moz-fit-content;
+    width: fit-content;
+  }
+
   .xl\:min-w-\[150px\] {
     min-width: 150px;
   }
@@ -6528,8 +6570,18 @@ video {
     max-width: 300px;
   }
 
+  .xl\:translate-x-10 {
+    --tw-translate-x: 2.5rem;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  }
+
   .xl\:-rotate-90 {
     --tw-rotate: -90deg;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  }
+
+  .xl\:scale-x-0 {
+    --tw-scale-x: 0;
     transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   }
 

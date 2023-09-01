@@ -3,11 +3,11 @@
 /************** Global css ********************/
 
 :root{
-  --h1-font-size:10.563rem;
-  --h2-font-size:3rem;
-  --h3-font-size:2.5rem;
-  --h4-font-size:1.5rem;
-  --h5-font-size:1.125rem;
+  --h1-font-size:7rem;
+  --h2-font-size:12rem;
+  --h3-font-size:4.5rem;
+  --h4-font-size:2rem;
+  --h5-font-size:1.5rem;
   --h6-font-size:1.125rem;
   --p-font-size:1rem;
 
@@ -368,8 +368,41 @@ header#header_main.sticky-active{
     left: 0;
     top: 0;
     box-shadow: 1px 1px 15px #00000020;
-    background-color: var(--body-background);
     z-index: 999;
+}
+
+.mega_menu_item .menu-link:hover .link_text{
+  padding-left: 3rem;
+}
+
+.mega_menu_item .menu-link:hover .dropdown-icon svg{
+  transform: translateX(0);
+}
+
+#header_main:after{
+  position:absolute;
+  content:'';
+  left:0;
+  top:0;
+  height:100%;
+  width:100%;
+  transition:.3s ease;
+}
+
+header.hamburger-active{
+  height:100vh !important;
+}
+header.hamburger-active .nav-logo{
+  display:flex !important;
+}
+
+header.hamburger-active > nav{
+  align-items:flex-start !important;
+}
+
+header.hamburger-active #nav_link_list{
+   transform: scaleY(1) !important;
+   pointer-events: all;
 }
 
 /* Search */
@@ -554,6 +587,19 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
   font-size: var(--p-font-size);
 }
 
+.menu_btn{
+  border-radius: var(--button-radius);
+}
+
+.menu-link .link_text{
+  transform-origin: bottom;
+  transform: translateY(15rem);
+}
+
+.hamburger-active .menu-link .link_text{
+  transform: translateY(0);
+}
+
 .btn-1 {
   box-shadow: rgba(50, 50, 93, .1) 0 0 0 1px inset, rgba(50, 50, 93, .1) 0 2px 5px 0, rgba(0, 0, 0, .07) 0 1px 1px 0;
   height: 50px;
@@ -571,6 +617,24 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
   text-align: center;
   margin-left: 10px;
   margin: 0;
+}
+
+#nav_mobile_btn svg path{
+  transition:.5s ease;
+}
+
+.hamburger-active #nav_mobile_btn svg path:nth-child(1){
+   translate:-5rem;
+}
+.hamburger-active #nav_mobile_btn svg path:nth-child(2){
+  rotate: -50deg;
+  scale: 1.5;
+  translate: -20px 20px;
+}
+.hamburger-active #nav_mobile_btn svg path:nth-child(3){
+  rotate: 45deg;
+    scale: 1.5;
+    translate: 27px -23px
 }
 
 /* Announcement Bar */
