@@ -934,8 +934,9 @@
           products.forEach(function (product, index) {
             document.getElementById('search_results').innerHTML += `
               <div class="search-item-single">
-                <a rel="nofollow" href="${product.url}">                  
-                <img alt="${product.alt}" src="${product.image}"></a>
+                <a rel="nofollow" href="${product.url}">                                    
+                <img alt="${product.alt}" src="${product.image}">
+                </a>
                 <div>
                   <p>${product.title}</p>
                   <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>
