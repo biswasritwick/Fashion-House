@@ -56,14 +56,13 @@
     }
       /* Search Bar */
 
-      /* .search_bar_main svg path{
-        fill:{{ section.settings.header_content_color }} !important;
-      } */
       header.hamburger-active:after{
         opacity:1 !important;
         background:{{ section.settings.header_bg }};
               }
-
+       #megaBlogSwiper .article_card_main{
+        border-color:{{ section.settings.header_content_color }} !important;
+       }
 
       @media screen and (min-width: 1280px){
               .nav-main{
@@ -81,6 +80,7 @@
               #header_main:hover:after, header#header_main.sticky-active:after{
                 opacity:1 !important;
               }
+
               .menu-item > a > .dropdown-icon:not(.mobile-icon){
                 display:none !important;
               }
@@ -96,7 +96,7 @@
 {%- endstyle -%}
 
 <header
-  class="w-full py-[10px] duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header absolute top-0{% endif %} z-[899]"
+  class="w-full py-[10px] duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header absolute top-0{% else %}relative{% endif %} z-[899]"
   id="header_main"
 >
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">
@@ -130,7 +130,7 @@
       </h1>
     </div>
     <div
-      class="nav-main w-full xl:bg-transparent flex-col xl:flex-row xl:h-auto flex items-center justify-end z-[99]"
+      class="nav-main w-full xl:bg-transparent flex-row xl:h-auto flex items-center justify-end z-[99]"
       id="nav_mobile"
       x-data="{mobileMenuOpen: false, searchBarOpen: false}"
     >
@@ -140,10 +140,10 @@
       >
         <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
           <nav class="w-full grid grid-cols-12 gap-5">
-            <ul class="flex flex-col gap-5 col-span-6" id="nav_left">
+            <ul class="flex flex-col gap-5 col-span-12 xl:col-span-5" id="nav_left">
               {% for link in linklists['main-menu'].links limit: 8 %}
                 <li
-                  class="menu-item h-auto xl:h-full w-full xl:w-auto p-[20px] xl:p-0 items-start xl:items-center flex flex-col xl:flex-row relative group/item xl:hover:bg-transparent bg-transparent duration-150 ease-in-out"
+                  class="menu-item {% if link.links != blank -%}dropdown-item{%- endif %} h-auto xl:h-full w-full cursor-pointer xl:w-auto xl:p-0 items-start xl:items-center flex flex-col xl:flex-row relative group/item xl:hover:bg-transparent bg-transparent duration-150 ease-in-out"
                   data-menu="{{ forloop.index | minus: 1 }}"
                 >
                   <div class="flex items-center justify-between w-full gap-[15px]">
@@ -215,13 +215,13 @@
                     <a
                       rel="nofollow"
                       href="{{ link.url }}"
-                      class="menu-link inline-flex items-center gap-2 w-full justify-between xl:justify-start xl:w-auto hover:opacity-60 opacity-100 duration-300 ease-in-out overflow-hidden"
+                      class="menu-link inline-flex items-center gap-2 w-full justify-between xl:justify-start xl:w-auto duration-300 ease-in-out overflow-hidden"
                       aria-controls="{{ link.handle }}-id"
                     >
                       <h3 class="link_text duration-300 ease-in-out delay-200 flex items-center">
-                        <span class="w-1/2 {% if link.links != blank -%}flex{% else %}hidden{%- endif %} dropdown-icon h-[25px] xl:w-fit xl:h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn">
+                        <span class="w-1/2 {% if link.links != blank -%}mobile-icon flex{% else %}hidden{%- endif %} dropdown-icon w-fit h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn">
                           {%- render 'icon-arrow',
-                            class: 'w-5 h-auto ml-auto xl:ml-0 stroke ease-in-out duration-300 translate-x-10'
+                            class: 'w-3 xl:w-5 h-auto ml-0 stroke ease-in-out duration-300 translate-x-10'
                           -%}
                         </span>
                         {{- link.title -}}
@@ -230,7 +230,7 @@
                   </div>
                   {% if link.links != blank %}
                     <ul
-                      class="sub-menu hidden xl:group-hover/item:block xl:hover:block relative xl:absolute top-auto xl:top-full z-50 left-0 w-full xl:w-auto mt-[20px] xl:mt-0"
+                      class="sub-menu hidden relative top-auto z-50 left-0 w-full mt-[20px] xl:mt-0"
                       id="{{ link.handle }}-id"
                     >
                       {% for child_link in link.links %}
@@ -275,18 +275,18 @@
                 </li>
               {% endfor %}
             </ul>
-            <div class="col-span-6" id="nav_right">
+            <div class="xl:col-span-7 hidden xl:block" id="nav_right">
               {% render 'mega-menu-main', section: section %}
             </div>
           </nav>
         </div>
       </div>
-      <div class="xl:justify-end items-center flex p-5 gap-4 xl:p-0">
-        <ul class="flex justify-center align-middle items-center gap-[30px]">
+      <div class="xl:justify-end items-center flex gap-5 xl:p-0">
+        <ul class="flex justify-center align-middle items-center gap-7">
           <li>
             <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
               Search
-              {% render 'icon-search', class: 'hover:opacity-70 ease-in-out duration-150 w-[20px] h-[20px] stroke' %}
+              {% render 'icon-search', class: 'hover:opacity-70 ease-in-out duration-150 w-6 h-6 stroke' %}
             </button>
           </li>
           {%- if shop.customer_accounts_enabled -%}
@@ -301,7 +301,7 @@
                   title="Logout"
                   aria-label="Logout"
                 >
-                  {%- render 'icon-logout', class: 'w-[20px] h-[20px] stroke' -%}
+                  {%- render 'icon-logout', class: 'w-7 h-7 stroke' -%}
                 </a>
               </li>
             {%- else -%}
@@ -311,9 +311,7 @@
                   aria-label="Account Page"
                   href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
                 >
-                  {% render 'accounts-icon',
-                    class: 'hover:opacity-70 ease-in-out duration-150 w-[20px] h-[20px] stroke'
-                  %}
+                  {% render 'accounts-icon', class: 'hover:opacity-70 ease-in-out duration-150 w-6 h-6 stroke' %}
                 </a>
               </li>
             {%- endif -%}
@@ -328,7 +326,7 @@
               {% endif %}
               {% if settings.cart_type == 'page' %}
                 <a href="{{ routes.cart_url }}" rel="nofollow" class="!text-[0px] flex items-center z-20">
-                  {% render 'icon-cart', class: 'hover:opacity-70 ease-in-out duration-150 w-[20px] h-[20px] stroke' %}
+                  {% render 'icon-cart', class: 'hover:opacity-70 ease-in-out duration-150 w-7 h-7 stroke' %}
                   Cart
                 </a>
               {% elsif settings.cart_type == 'drawer' %}
@@ -338,7 +336,7 @@
                   rel="nofollow"
                   aria-controls="cartDrawer"
                 >
-                  {% render 'icon-cart', class: 'hover:opacity-70 ease-in-out duration-150 w-[20px] h-[20px] stroke' -%}
+                  {% render 'icon-cart', class: 'hover:opacity-70 ease-in-out duration-150 w-6 h-6 stroke' -%}
                   Cart
                 </a>
               {% endif %}
@@ -348,11 +346,11 @@
         <button
           type="button"
           aria-label="Navigation Menu"
-          class="cursor-pointer menu_btn border px-4 py-2 flex items-center gap-2"
+          class="cursor-pointer menu_btn border xl:px-4 px-2 xl:py-0 py-2 flex items-center gap-2"
           id="nav_mobile_btn"
         >
-          {% render 'icon-menu', class: 'w-[20px] h-[20px] duration-200 ease-in-out' %}
-          Menu
+          {% render 'icon-menu', class: 'w-6 h-6 duration-200 ease-in-out' %}
+          <h4 class="xl:inline-block hidden">Menu</h4>
         </button>
       </div>
     </div>
@@ -500,17 +498,17 @@
         {
           "type": "select",
           "id": "mega_top",
-          "default": "products",
+          "default": "top_banner",
           "label": "t:section.header.blocks.mega-item.settings.mega_top.label",
           "info": "t:section.header.blocks.mega-item.settings.mega_top.info",
           "options": [
             {
-              "label": "t:section.header.blocks.mega-item.settings.mega_top.options.slider",
-              "value": "products"
+              "label": "Map",
+              "value": "map"
             },
             {
-              "label": "t:section.header.blocks.mega-item.settings.mega_top.options.article",
-              "value": "article"
+              "label": "t:section.header.blocks.mega-item.settings.mega_top.options.blog",
+              "value": "blog"
             },
             {
               "label": "t:section.header.blocks.mega-item.settings.mega_top.options.banner",
@@ -525,6 +523,10 @@
           "label": "t:section.header.blocks.mega-item.settings.mega_bottom.label",
           "info": "Select the type of content you want to display on the Bottom Panel of this Mega Menu",
           "options": [
+            {
+              "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.none",
+              "value": "none"
+            },
             {
               "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.navigation",
               "value": "default"
@@ -554,22 +556,22 @@
           "default": "Trending News"
         },
         {
+          "type": "blog",
+          "id": "featured_blog",
+          "label": "t:section.header.blocks.mega-item.settings.featured_article.label",
+          "info": "t:section.header.blocks.mega-item.settings.featured_article.info"
+        },
+        {
+          "type": "textarea",
+          "id": "map_embed",
+          "label": "t:section.header.blocks.mega-item.settings.map.label",
+          "info": "t:section.header.blocks.mega-item.settings.map.info"
+        },
+        {
           "type": "image_picker",
           "id": "image",
           "label": "t:section.header.blocks.mega-item.settings.image.label",
           "info": "t:section.header.blocks.mega-item.settings.image.info"
-        },
-        {
-          "type": "collection",
-          "id": "products_slider",
-          "label": "t:section.header.blocks.mega-item.settings.products_slider.label",
-          "info": "t:section.header.blocks.mega-item.settings.products_slider.info"
-        },
-        {
-          "type": "article",
-          "id": "featured_article",
-          "label": "t:section.header.blocks.mega-item.settings.featured_article.label",
-          "info": "t:section.header.blocks.mega-item.settings.featured_article.info"
         },
         {
           "type": "text",
@@ -579,35 +581,8 @@
           "info": "t:section.header.blocks.mega-item.settings.banner_title.info"
         },
         {
-          "type": "select",
-          "id": "banner_text_align",
-          "default": "center",
-          "label": "t:section.header.blocks.mega-item.settings.banner_text_align.label",
-          "options": [
-            {
-              "label": "t:section.header.blocks.mega-item.settings.banner_text_align.options.left",
-              "value": "left"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.banner_text_align.options.center",
-              "value": "center"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.banner_text_align.options.right",
-              "value": "right"
-            }
-          ]
-        },
-        {
-          "type": "text",
-          "id": "banner_button_text",
-          "label": "t:section.header.blocks.mega-item.settings.banner_button_text.label",
-          "default": "Contact Us",
-          "info": "t:section.header.blocks.mega-item.settings.banner_button_text.info"
-        },
-        {
           "type": "url",
-          "id": "banner_button_url",
+          "id": "banner_url",
           "label": "t:section.header.blocks.mega-item.settings.banner_button_url.label",
           "info": "t:section.header.blocks.mega-item.settings.banner_button_url.info"
         },
@@ -715,7 +690,6 @@
     });
     window.addEventListener('keyup', (e) => {
       if (e.key === 'Escape') {
-        header.classList.add('hamburger-active');
         currencyModal.classList.remove('scale-y-100');
         currencyModal.classList.add('scale-y-0');
       }
@@ -760,11 +734,13 @@
         menuLink.setAttribute('aria-controls', `${indexOfMega}-mega-item`);
         menuItem.addEventListener('mouseenter', (e) => {
           menuLink.setAttribute('aria-expanded', 'true');
+          item.classList.add(`mega_item_active`);
           item.classList.remove(`scale-y-0`);
           item.classList.remove(`opacity-0`);
         });
         menuItem.addEventListener('mouseleave', (e) => {
           menuLink.setAttribute('aria-expanded', 'false');
+          item.classList.remove(`mega_item_active`);
           item.classList.add(`scale-y-0`);
           item.classList.add(`opacity-0`);
         });
@@ -772,11 +748,13 @@
         menuLink.addEventListener('keyup', (e) => {
           if (e.key === 'ArrowDown') {
             menuLink.setAttribute('aria-expanded', 'true');
+            item.classList.add(`mega_item_active`);
             item.classList.remove(`scale-y-0`);
             item.classList.remove(`opacity-0`);
             megaTabStatus('false', item);
           } else if (e.key === 'ArrowUp') {
             menuLink.setAttribute('aria-expanded', 'false');
+            item.classList.remove(`mega_item_active`);
             item.classList.add(`scale-y-0`);
             item.classList.add(`opacity-0`);
             megaTabStatus('true', item);
@@ -785,6 +763,15 @@
       }
     });
   }
+
+  // Close Hamburger
+
+  document.addEventListener('keyup', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelector('header').classList.remove('hamburger-active');
+      console.log('Close Hamburger');
+    }
+  });
 
   let clickItems = document.querySelectorAll('.menu-link');
 
@@ -824,7 +811,7 @@
 
   // Mega Links Open
 
-  let menuItems = document.querySelectorAll('.mega-left .menu-item');
+  let menuItems = document.querySelectorAll('.mega-bottom .menu-item');
   if (menuItems) {
     menuItems.forEach((item) => {
       if (item.querySelector('.sub-menu')) {
@@ -850,21 +837,38 @@
       }
     });
   }
-  if (document.querySelector('#megaProducts')) {
-    new Swiper('#megaProducts', {
-      slidesPerView: 3,
+
+  let hoverMegaItems = document.querySelectorAll('.mega-item-main');
+  if (hoverMegaItems) {
+    hoverMegaItems.forEach((item) => {
+      item.addEventListener('mouseenter', (e) => {
+        item.classList.add('mega_item_active');
+      });
+      item.addEventListener('mouseleave', (e) => {
+        item.classList.remove('mega_item_active');
+      });
+    });
+  }
+
+  if (document.querySelector('#megaBlogSwiper')) {
+    new Swiper('#megaBlogSwiper', {
+      slidesPerView: 2,
       spaceBetween: 20,
       loop: true,
       autoplay: {
         delay: 2000,
       },
+      navigation: {
+        nextEl: '.megaBlogSwiper .swiper-button-next',
+        prevEl: '.megaBlogSwiper .swiper-button-prev',
+      },
       breakpoints: {
-        1024: {
-          slidesPerView: 2,
+        0: {
+          slidesPerView: 1,
           spaceBetween: 20,
         },
-        1366: {
-          slidesPerView: 3,
+        1024: {
+          slidesPerView: 2,
           spaceBetween: 20,
         },
       },
