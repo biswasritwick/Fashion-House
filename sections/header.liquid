@@ -96,16 +96,19 @@
 {%- endstyle -%}
 
 <header
-  class="w-full py-[10px] duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header absolute top-0{% else %}relative{% endif %} z-[899]"
+  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header absolute top-0{% else %}relative{% endif %} z-[899]"
   id="header_main"
 >
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">
-    <div class="nav-logo xl:w-[15%] w-[50%] xl:hidden flex align-middle justify-start items-center z-[299] relative">
+    <div class="nav-logo xl:w-[15%] w-[50%] xl:hidden flex align-middle justify-start items-center z-[299] relative h-7">
       <h1 class="!text-[1.2rem] !sm:text-[1.54rem] leading-normal">
         <a
           href="{{ routes.root_url }}"
           rel="nofollow"
-          class="{%- if settings.logo_header != blank -%} w-[{{ settings.logo_width }}px]{% endif %} text-[1.2rem] sm:text-[1.54rem] flex items-center"
+          class="text-[1.2rem] sm:text-[1.54rem] flex items-center max-w-[120px] xl:max-w-full"
+          {%- if settings.logo_header != blank -%}
+            style="width:{{ settings.logo_width }}px;"
+          {% endif %}
         >
           {%- if settings.logo_header != blank -%}
             {%- assign logo_alt = settings.logo_header.alt | default: shop.name | escape -%}
@@ -138,7 +141,7 @@
         class="w-full h-full absolute left-0 top-0 scale-y-0 pointer-events-none pt-20 overflow-auto"
         id="nav_link_list"
       >
-        <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
+        <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-[350px] xl:h-full overflow-auto">
           <nav class="w-full grid grid-cols-12 gap-5">
             <ul class="flex flex-col gap-5 col-span-12 xl:col-span-5" id="nav_left">
               {% for link in linklists['main-menu'].links limit: 8 %}
@@ -221,7 +224,7 @@
                       <h3 class="link_text duration-300 ease-in-out delay-200 flex items-center">
                         <span class="w-1/2 {% if link.links != blank -%}mobile-icon flex{% else %}hidden{%- endif %} dropdown-icon w-fit h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn">
                           {%- render 'icon-arrow',
-                            class: 'w-3 xl:w-5 h-auto ml-0 stroke ease-in-out duration-300 translate-x-10'
+                            class: 'w-4 xl:w-5 h-auto ml-0 stroke ease-in-out duration-300 xl:translate-x-10 rotate-90 xl:rotate-0'
                           -%}
                         </span>
                         {{- link.title -}}
@@ -230,15 +233,15 @@
                   </div>
                   {% if link.links != blank %}
                     <ul
-                      class="sub-menu hidden relative top-auto z-50 left-0 w-full mt-[20px] xl:mt-0"
+                      class="sub-menu hidden relative top-auto z-50 left-0 w-full flex-col gap-3 mt-[20px] xl:mt-0"
                       id="{{ link.handle }}-id"
                     >
                       {% for child_link in link.links %}
-                        <li class="bg-header p-[15px] xl:p-0 relative min-w-full max-w-full xl:min-w-[150px] xl:max-w-[300px] flex flex-col gap-[10px] group/submenu">
+                        <li class="p-0 relative min-w-full max-w-full xl:min-w-[150px] xl:max-w-[300px] flex flex-col gap-[10px] group/submenu">
                           <a
                             rel="nofollow"
                             href="{{ child_link.url }}"
-                            class="sub-link p-0 xl:px-5 xl:py-2 xl:hover:opacity-80 ease-in-out duration-150 whitespace-nowrap flex items-center justify-between"
+                            class="sub-link p-0 xl:hover:opacity-80 ease-in-out duration-150 whitespace-nowrap flex items-center justify-between"
                             aria-controls="{{ child_link.handle }}-id"
                           >
                             {{- child_link.title -}}
@@ -256,11 +259,11 @@
                               id="{{ child_link.handle }}-id"
                             >
                               {% for grandchild_link in child_link.links %}
-                                <li class="bg-header relative min-w-full max-w-full xl:min-w-[150px] xl:max-w-[300px] flex flex-col gap-[10px]">
+                                <li class="relative min-w-full max-w-full xl:min-w-[150px] xl:max-w-[300px] flex flex-col gap-[10px]">
                                   <a
                                     rel="nofollow"
                                     href="{{ grandchild_link.url }}"
-                                    class="px-5 py-2 border-b-[#ccc] whitespace-nowrap hover:bg-transparent xl:hover:opacity-80 ease-in-out duration-150"
+                                    class="px-3 border-b-[#ccc] whitespace-nowrap hover:bg-transparent xl:hover:opacity-80 ease-in-out duration-150"
                                   >
                                     {{- grandchild_link.title -}}
                                   </a>
@@ -280,13 +283,91 @@
             </div>
           </nav>
         </div>
+        <div class="flex flex-col xl:hidden items-center absolute bottom-0 gap-5 left-0 border-t py-6 w-full">
+          <div class="flex flex-col items-center">
+            <p>Follow Us:</p>
+            <ul class="flex items-center justify-center gap-4">
+              {% if settings.social_instagram_link != blank %}
+                <li>
+                  <a href="{{ settings.social_instagram_link }}" rel="nofollow">
+                    {%- render 'icon-instagram', class: 'w-6 h-6' -%}
+                  </a>
+                </li>
+              {% endif %}
+              {% if settings.social_facebook_link != blank %}
+                <li>
+                  <a href="{{ settings.social_facebook_link }}" rel="nofollow">
+                    {%- render 'icon-facebook', class: 'w-6 h-6' -%}
+                  </a>
+                </li>
+              {% endif %}
+              {% if settings.social_youtube_link != blank %}
+                <li>
+                  <a href="{{ settings.social_youtube_link }}" rel="nofollow">
+                    {%- render 'icon-youtube', class: 'w-6 h-6' -%}
+                  </a>
+                </li>
+              {% endif %}
+            </ul>
+          </div>
+          {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
+            <div class="modal-body">
+              <localization-form class="relative z-[299] w-[250px] inline-block border rounded-md">
+                {% form 'localization', id: 'modal_localization_form' %}
+                  <div class="disclosure mx-auto lg:mx-0 select relative px-3 py-2 z-[99]">
+                    <button
+                      type="button"
+                      class="disclosure__button flex items-center justify-between w-full"
+                      aria-expanded="false"
+                      aria-controls="CountryList"
+                    >
+                      {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
+                      {{ localization.country.currency.symbol }})
+
+                      {% render 'icon-arrow-down', class: 'w-[16px] h-[16px]' %}
+                    </button>
+
+                    <ul
+                      id="CountryList"
+                      role="list"
+                      class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
+                      hidden
+                    >
+                      {% for country in localization.available_countries %}
+                        <li class="disclosure__item" tabindex="-1">
+                          <a
+                            href="#"
+                            class="text-[14px] flex items-baseline"
+                            {% if country.iso_code == localization.country.iso_code %}
+                              aria-current="true"
+                            {% endif %}
+                            data-value="{{ country.iso_code }}"
+                          >
+                            {{ country | image_url: width: 16 | image_tag }} - {{ country.name }} (
+                            {{- country.currency.iso_code -}}
+                            {{- country.currency.symbol -}}
+                            )
+                          </a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+
+                    <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+                  </div>
+                {% endform %}
+              </localization-form>
+            </div>
+          {% endif %}
+        </div>
       </div>
       <div class="xl:justify-end items-center flex gap-5 xl:p-0">
-        <ul class="flex justify-center align-middle items-center gap-7">
+        <ul class="flex justify-center align-middle items-center gap-6 xl:gap-7">
           <li>
             <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
               Search
-              {% render 'icon-search', class: 'hover:opacity-70 ease-in-out duration-150 w-6 h-6 stroke' %}
+              {% render 'icon-search',
+                class: 'hover:opacity-70 ease-in-out duration-150 w-5 h-5 xl:w-6 xl:h-6 stroke'
+              %}
             </button>
           </li>
           {%- if shop.customer_accounts_enabled -%}
@@ -301,7 +382,7 @@
                   title="Logout"
                   aria-label="Logout"
                 >
-                  {%- render 'icon-logout', class: 'w-7 h-7 stroke' -%}
+                  {%- render 'icon-logout', class: 'xl:w-6 xl:h-6 w-5 h-5 stroke' -%}
                 </a>
               </li>
             {%- else -%}
@@ -311,7 +392,9 @@
                   aria-label="Account Page"
                   href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
                 >
-                  {% render 'accounts-icon', class: 'hover:opacity-70 ease-in-out duration-150 w-6 h-6 stroke' %}
+                  {% render 'accounts-icon',
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                  %}
                 </a>
               </li>
             {%- endif -%}
@@ -326,7 +409,9 @@
               {% endif %}
               {% if settings.cart_type == 'page' %}
                 <a href="{{ routes.cart_url }}" rel="nofollow" class="!text-[0px] flex items-center z-20">
-                  {% render 'icon-cart', class: 'hover:opacity-70 ease-in-out duration-150 w-7 h-7 stroke' %}
+                  {% render 'icon-cart',
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                  %}
                   Cart
                 </a>
               {% elsif settings.cart_type == 'drawer' %}
@@ -336,7 +421,9 @@
                   rel="nofollow"
                   aria-controls="cartDrawer"
                 >
-                  {% render 'icon-cart', class: 'hover:opacity-70 ease-in-out duration-150 w-6 h-6 stroke' -%}
+                  {% render 'icon-cart',
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                  -%}
                   Cart
                 </a>
               {% endif %}
@@ -349,7 +436,7 @@
           class="cursor-pointer menu_btn border xl:px-4 px-2 xl:py-0 py-2 flex items-center gap-2"
           id="nav_mobile_btn"
         >
-          {% render 'icon-menu', class: 'w-6 h-6 duration-200 ease-in-out' %}
+          {% render 'icon-menu', class: 'w-5 h-5 duration-200 ease-in-out' %}
           <h4 class="xl:inline-block hidden">Menu</h4>
         </button>
       </div>
@@ -647,6 +734,7 @@
       icon.addEventListener('click', (e) => {
         e.preventDefault();
         subMenu.classList.toggle('hidden');
+        subMenu.classList.toggle('flex');
       });
     }
     if (subMenu) {

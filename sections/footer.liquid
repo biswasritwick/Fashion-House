@@ -35,13 +35,8 @@
 {%- endstyle -%}
 <footer class="text-center sm:text-left w-full" style="background: {{ section.settings.background_color }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-    <div
-      class="
-        grid grid-cols-12 gap-x-5 gap-y-10 pt-[40px] pb-[20px] relative
-        {% if section.settings.border_top == true %}border-b border-t border-[#E4E1DF30] {% else %}{% endif %}
-      "
-    >
-      <div class="col-span-12 xl:col-span-4 xl:text-left text-center">
+    <div class="grid grid-cols-12 relative">
+      <div class="col-span-12 xl:col-span-6 xl:text-left text-center border-r py-10 xl:pr-10">
         {% if settings.logo_footer != blank %}
           <h2 class="pb-3 flex items-center justify-center xl:justify-start">
             <a href="{{ shop.url }}" rel="nofollow" aria-label="{{ shop.title }}">
@@ -83,7 +78,7 @@
         </span>
       </div>
 
-      <div class="col-span-12 xl:col-span-8 footer_menu_div mt-[40px] lg:mt-0">
+      <div class="col-span-12 xl:col-span-6 footer_menu_div mt-[40px] lg:mt-0 py-10 xl:pl-10">
         <ul class="text-center md:text-left grid md:grid-cols-4 grid-cols-1 gap-x-5 gap-y-8">
           {% for block in section.blocks %}
             {% case block.type %}
@@ -168,13 +163,15 @@
                       {{- shop.phone -}}
                     </a>
                   </span>
-                  {% comment %} <span class="flex flex-col gap-2">
-                    <a rel="nofollow" href="{{ shop.url }}/pages/contact" rel="nofollow">
-                      <p class="text-sm opacity-70 hover:translate-x-2 duration-150 ease-in-out">
-                        {{ 'footer.contact_us' | t }}
-                      </p>
-                    </a>
-                  </span> {% endcomment %}
+                  {% comment %}
+                    <span class="flex flex-col gap-2">
+                      <a rel="nofollow" href="{{ shop.url }}/pages/contact" rel="nofollow">
+                        <p class="text-sm opacity-70 hover:translate-x-2 duration-150 ease-in-out">
+                          {{ 'footer.contact_us' | t }}
+                        </p>
+                      </a>
+                    </span>
+                  {% endcomment %}
                 </div>
                 <div class="flex flex-col mt-[40px]">
                   <p class="text-sm opacity-70 hover:translate-x-2 duration-150 ease-in-out">Follow us :</p>
@@ -217,39 +214,137 @@
       </div>
     </div>
   </div>
-  <div
-    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
-    style="border-color: {{ section.settings.content_color }}"
-  >
-    <div class="py-[30px]">
-      <div class="flex items-center flex-col lg:flex-row justify-between gap-[20px]">
-        <div class="flex items-center gap-[20px] flex-col lg:flex-row">
-          <span class="" style="color: {{ section.settings.content_color }}"
-            >&copy; {{ 'copyright.copyright' | t }}
-            {{ 'now' | date: '%Y' }}
-            {{ shop.name }}. {{ 'footer.all_rights_reserved' | t -}}
-          </span>
-          <span class="flex flex-wrap gap-[5px] justify-center lg:justify-start">
-            {% for type in shop.enabled_payment_types -%}
-              {{ type | payment_type_svg_tag: class: 'w-[40px]' }}
-            {% endfor %}
-          </span>
-        </div>
-        <div>
-          <span class="flex items-center gap-[20px] mt-[30px] lg:mt-0">
-            <p class="opacity-60">{{ 'footer.back_to_top' | t }}</p>
-            <button
-              type="button"
-              aria-label="Go to Top"
-              class="go_to_top w-[40px] h-[40px] overflow-hidden flex justify-center items-center rounded-full p-[5px] relative cursor-pointer group/btn"
-            >
-              <span
-                class="absolute left-0 top-0 w-full h-full opacity-20 z-10"
-                style="background:{{ section.settings.content_color }};"
-              ></span>
-              {% render 'icon-arrow-top', class: 'z-20 group-hover/btn:scale-75 ease-in-out duration-200' %}
-            </button>
-          </span>
+  <div class="relative border-t">
+    <div
+      class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
+      style="border-color: {{ section.settings.content_color }}"
+    >
+      <div class="py-[30px]">
+        <div class="flex items-center flex-col lg:flex-row justify-between gap-[20px]">
+          <div class="flex items-center gap-[20px] flex-col lg:flex-row">
+            <span class="" style="color: {{ section.settings.content_color }}"
+              >&copy; {{ 'copyright.copyright' | t }}
+              {{ 'now' | date: '%Y' }}
+              {{ shop.name }}. {{ 'footer.all_rights_reserved' | t -}}
+            </span>
+            <ul class="flex flex-col lg:flex-row items-center gap-3">
+              {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
+                <li class="modal-body">
+                  <localization-form class="relative z-[299] w-[250px] inline-block border rounded-md">
+                    {% form 'localization', id: 'modal_localization_form' %}
+                      <div class="disclosure mx-auto lg:mx-0 select relative px-3 py-2 z-[99]">
+                        <button
+                          type="button"
+                          class="disclosure__button flex items-center justify-between w-full"
+                          aria-expanded="false"
+                          aria-controls="CountryList"
+                        >
+                          {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
+                          {{ localization.country.currency.symbol }})
+
+                          {% render 'icon-arrow-down', class: 'w-[16px] h-[16px]' %}
+                        </button>
+
+                        <ul
+                          id="CountryList"
+                          role="list"
+                          class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
+                          hidden
+                        >
+                          {% for country in localization.available_countries %}
+                            <li class="disclosure__item" tabindex="-1">
+                              <a
+                                href="#"
+                                class="text-[14px] flex items-baseline"
+                                {% if country.iso_code == localization.country.iso_code %}
+                                  aria-current="true"
+                                {% endif %}
+                                data-value="{{ country.iso_code }}"
+                              >
+                                {{ country | image_url: width: 16 | image_tag }} - {{ country.name }} (
+                                {{- country.currency.iso_code -}}
+                                {{- country.currency.symbol -}}
+                                )
+                              </a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+
+                        <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+                      </div>
+                    {% endform %}
+                  </localization-form>
+                </li>
+              {% endif %}
+              {% if localization.available_languages.size > 1 %}
+                <li class="modal-body">
+                  <localization-form class="w-[250px] inline-block border rounded-md">
+                    {% form 'localization' %}
+                      <div class="disclosure select relative px-3 py-2 z-[99]">
+                        <button
+                          type="button"
+                          class="disclosure__button flex items-center justify-between w-full"
+                          aria-expanded="false"
+                          aria-controls="LanguageList"
+                        >
+                          {{ localization.language.endonym_name | capitalize }}
+
+                          {% render 'icon-arrow-down', class: 'w-[16px] h-[16px]' %}
+                        </button>
+
+                        <ul
+                          id="LanguageList"
+                          role="list"
+                          class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
+                          hidden
+                        >
+                          {% for language in localization.available_languages %}
+                            <li class="disclosure__item" tabindex="-1">
+                              <a
+                                href="#"
+                                class="text-[14px]"
+                                {% if language.iso_code == localization.language.iso_code %}
+                                  aria-current="true"
+                                {% endif %}
+                                hreflang="{{ language.iso_code }}"
+                                lang="{{ language.iso_code }}"
+                                data-value="{{ language.iso_code }}"
+                              >
+                                {{ language.endonym_name | capitalize }}
+                              </a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+
+                        <input type="hidden" name="language_code" value="{{ localization.language.iso_code }}">
+                      </div>
+                    {% endform %}
+                  </localization-form>
+                </li>
+              {% endif %}
+            </ul>
+            <span class="flex flex-wrap gap-[5px] justify-center lg:justify-start">
+              {% for type in shop.enabled_payment_types -%}
+                {{ type | payment_type_svg_tag: class: 'w-[40px]' }}
+              {% endfor %}
+            </span>
+          </div>
+          <div>
+            <span class="flex items-center gap-[20px] mt-[30px] lg:mt-0">
+              <p class="opacity-60">{{ 'footer.back_to_top' | t }}</p>
+              <button
+                type="button"
+                aria-label="Go to Top"
+                class="go_to_top w-[40px] h-[40px] overflow-hidden flex justify-center items-center rounded-full p-[5px] relative cursor-pointer group/btn"
+              >
+                <span
+                  class="absolute left-0 top-0 w-full h-full opacity-20 z-10"
+                  style="background:{{ section.settings.content_color }};"
+                ></span>
+                {% render 'icon-arrow-top', class: 'z-20 group-hover/btn:scale-75 ease-in-out duration-200' %}
+              </button>
+            </span>
+          </div>
         </div>
       </div>
     </div>
