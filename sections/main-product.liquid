@@ -6,7 +6,10 @@
       }
    }
 {% endstyle %}
-<section id="main-product" style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;">
+<section
+  id="main-product"
+  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;"
+>
   {% render 'product-template-one', section: section %}
 </section>
 {% schema %}
@@ -152,7 +155,7 @@
     spaceBetween: 20,
     observer: true,
     observeParents: true,
-    loop: true,
+    loop: false,
     navigation: {
       nextEl: '.singleProductSwiper .swiper-button-next',
       prevEl: '.singleProductSwiper .swiper-button-prev',
@@ -171,12 +174,12 @@
   if (variantBtns && variantDropdowns) {
     variantBtns.forEach((btn) => {
       btn.addEventListener('click', (e) => {
-        swiperSingle.slideTo(1);
+        swiperSingle.slideTo(0);
       });
     });
     variantDropdowns.forEach((select) => {
       select.addEventListener('change', (e) => {
-        swiperSingle.slideTo(1);
+        swiperSingle.slideTo(0);
       });
     });
   }

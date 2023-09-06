@@ -840,6 +840,9 @@ svg.prev-arrow{
 }
 
 /* Newsletter */
+.newsletter-form input{
+  background-color: transparent !important;
+}
 .newsletter-submit{
   background-size: 20px;
   background-repeat: no-repeat;
@@ -962,7 +965,7 @@ svg.prev-arrow{
 }
 
 .product-variant-option label{
-  padding: 10px 15px;
+  padding: 10px 24px;
   border-radius: var(--variant-pill-radius);
   border: var(--variant-pill-border-thickness) solid var(--primary-btn-bg);
   transition: .3s ease;
@@ -1017,8 +1020,8 @@ svg.prev-arrow{
   scrollbar-width:thin;
 }
 .color_swatch{
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   overflow: hidden;
   position: relative;
   display: inline-block;
@@ -1036,7 +1039,7 @@ svg.prev-arrow{
 }
 
 .color_swatch label{
-  padding: 3px;
+  padding: 3px 3px 12px;
   cursor: pointer;
   transition: .3s ease;
 }
@@ -1047,16 +1050,31 @@ svg.prev-arrow{
   display: block;
   font-size: 0 !important;
   border-radius: 100%;
+  margin: auto;
   overflow: hidden;
   transition: .3s ease;
 }
 
 .color_swatch label .label-inner{
   outline: 1px solid #828282;
+  width: 25px;
+  height: 25px;
 }
 
-.color_swatch input:hover ~ label,.color_swatch input:checked ~ label{
-  border: 1px solid var(--global-font-color);
+.color_swatch input ~ label:after{
+ height: 3px;
+ width: 50%;
+ padding: 0 5px;
+ background-color: var(--global-font-color);
+ content: '';
+ display: none;
+ position: absolute;
+ left: 25%;
+ bottom: 0;
+}
+
+.color_swatch input:hover ~ label:after,.color_swatch input:checked ~ label:after{
+ display: block;
 }
 
 

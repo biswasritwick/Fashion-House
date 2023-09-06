@@ -43,14 +43,14 @@
       color: {{ section.settings.header_content_color }} !important;
     }
 
-    .modal-body select,.modal-body .select{
+    header .modal-body select,header .modal-body .select{
   background-color:{{ section.settings.header_bg }} !important;
     }
 
-    .modal-body svg path{
+    header .modal-body svg path{
       fill:{{ section.settings.header_content_color }} !important;
     }
-    .modal-body svg.stroke path{
+    header .modal-body svg.stroke path{
       fill:none;
       stroke:{{ section.settings.header_content_color }} !important;
     }
@@ -96,7 +96,7 @@
 {%- endstyle -%}
 
 <header
-  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header absolute top-0{% else %}relative{% endif %} z-[899]"
+  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true and template.name == "index" %}sticky-header absolute top-0{% else %}relative{% endif %} z-[899]"
   id="header_main"
 >
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">
@@ -360,7 +360,7 @@
           {% endif %}
         </div>
       </div>
-      <div class="xl:justify-end items-center flex gap-5 xl:p-0">
+      <div class="xl:justify-end items-center flex gap-5 xl:p-0 nav-right">
         <ul class="flex justify-center align-middle items-center gap-6 xl:gap-7">
           <li>
             <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">

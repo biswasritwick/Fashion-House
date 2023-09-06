@@ -76,7 +76,7 @@
       >
         <div class="filter_inner flex flex-col gap-[30px] pt-[80px] max-h-[700px] h-full overflow-auto lg:pr-[40px] pr-[20px]">
           <div class="sidebar-title flex items-center justify-between absolute pt-[20px] pl-[20px] xl:pl-0 pr-[20px] lg:pr-[40px] left-0 top-0 w-full z-40">
-            <h3 class="uppercase">Filters</h3>
+            <h4>Filters</h4>
             <span class="cursor-pointer" id="sidebar_close">
               {% render 'icon-close-thin', class: 'w-[20px] h-[20px]' %}
             </span>
@@ -156,7 +156,7 @@
     <div class="flex flex-col gap-[40px] w-full ">
       <div class="flex gap-[40px] flex-col">
         <div>
-          <h2 class="uppercase font-semibold sm:text-left text-center" id="collectionTitle">{{ collection.title }}</h2>
+          <h4 class="uppercase font-semibold sm:text-left text-center" id="collectionTitle">{{ collection.title }}</h4>
         </div>
         {% if collection.products.size > 0 %}
           <div class="flex items-center justify-between gap-[15px] filter_btn_group">

@@ -38,12 +38,20 @@
     class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
     id="single_product_div"
   >
-    <div class="grid grid-cols-12 sm:gap-[30px] gap-[20px]">
-      <div class=" col-span-12 lg:col-span-6">
-        <div class="">
+    <div class="grid grid-cols-12 sm:gap-7 gap-5">
+      <div class="col-span-12 lg:col-span-6">
+        <div>
           <div class="swiper singleProductSwiper md:!py-[20px] overflow-hidden mb-6 h-[300px] lg:h-[600px]">
             <div class="swiper-wrapper">
-              <div class="swiper-slide" id="variant_slide"></div>
+              <div class="swiper-slide" id="variant_slide">
+                <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
+                  {{
+                    product.featured_image
+                    | image_url: width: 2048, height: 2048
+                    | image_tag: class: 'w-full h-full max-h-[300px] lg:max-h-[520px]'
+                  }}
+                </div>
+              </div>
               {% for media in product.media %}
                 <div class="swiper-slide">
                   {% case media.media_type %}
@@ -570,33 +578,10 @@
         </div>
       </div>
     </div>
-
-    
   </div>
 </section>
 
 <script defer>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   
   
   
@@ -609,8 +594,6 @@
   // Populate Selections
   let newImg = document.createElement("img")
 let newSlide = document.querySelector("#variant_slide")
-
-newSlide.style.display = "none"
 
 document.querySelectorAll("#product_options input[type='radio'], select.product-variant-dropdown").forEach(radio => {
 radio.addEventListener('change',()=>{
@@ -657,7 +640,6 @@ newImg.setAttribute("loading","lazy")
 newImg.setAttribute("height","100")
 newImg.setAttribute("width","100")
 
-newSlide.style.display = "block"
 newSlide.innerHTML = newImg.outerHTML
 
 }
@@ -814,6 +796,14 @@ for(let i = 0; i < rating; i++){
 
 
 
+
+
+
+
+
+
+
+
 </script>
 
 <script defer>
@@ -916,6 +906,3 @@ for(let i = 0; i < rating; i++){
   }
   customElements.define('pickup-availability-drawer', PickupAvailabilityDrawer);
 </script>
-
-
-
