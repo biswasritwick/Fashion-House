@@ -1,16 +1,38 @@
 {% style %}
-  @media screen and (max-width:980px){
-     #main-product{
-      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
-      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
-      }
-   }
+  #product_sticky_main *{
+      color:{{ section.settings.bar_content }};
+    }
+    #product_sticky_main .btn-secondary{
+      border: var(--button-border-thickness) solid {{ section.settings.bar_content }}!important;
+      color: {{ section.settings.bar_content }}!important;
+      background:transparent !important;
+    }
+    #product_sticky_main select{
+      border: var(--button-border-thickness) solid {{ section.settings.bar_content }}!important;
+      color: {{ section.settings.bar_content }}!important;
+      background:{{ section.settings.bar_bg }} !important;
+    }
+    #product_sticky_main .quantity-counter .wrapper{
+      border:1px solid {{ section.settings.bar_content }};
+    }
+    #product_sticky_main svg path{
+      stroke:{{ section.settings.bar_content }} !important;
+    }
+    @media screen and (max-width:980px){
+       #main-product{
+        margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+        margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+        }
+     }
 {% endstyle %}
 <section
   id="main-product"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;"
 >
   {% render 'product-template-one', section: section %}
+  {% if section.settings.enable_sticky_bar == true %}
+    {% render 'product_sticky' %}
+  {% endif %}
 </section>
 {% schema %}
 {
@@ -44,6 +66,28 @@
       "min": 2,
       "step": 1,
       "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Sticky Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_bar",
+      "default": true,
+      "label": "Enable Sticky Bar"
+    },
+    {
+      "type": "color",
+      "id": "bar_bg",
+      "default": "#000",
+      "label": "Sticky Bar Background Color"
+    },
+    {
+      "type": "color",
+      "id": "bar_content",
+      "default": "#fff",
+      "label": "Sticky Bar Content Color"
     }
   ],
   "blocks": [
@@ -144,6 +188,29 @@
 }
 {% endschema %}
 {% javascript %}
+  // Sticky Product
+
+  let stickyBar = document.querySelector('#product_sticky_main');
+  if (stickyBar) {
+    let stickyTop = stickyBar.getBoundingClientRect().top;
+    let stickyHeight = stickyBar.getBoundingClientRect().height;
+
+    if (window.pageYOffset > stickyTop + stickyHeight) {
+      stickyBar.style.display = 'flex';
+    } else {
+      stickyBar.style.display = 'none';
+    }
+    window.addEventListener('scroll', (e) => {
+      if (window.pageYOffset > stickyTop + stickyHeight) {
+        stickyBar.style.display = 'flex';
+      } else {
+        stickyBar.style.display = 'none';
+      }
+    });
+  }
+
+  // Sliders
+
   const swiperSingleThumbs = new Swiper('.singleProductThumbs', {
     slidesPerView: document.getElementById('single_product_thumbs').getAttribute('data-col'),
     spaceBetween: 10,
@@ -167,6 +234,8 @@
       swiper: swiperSingleThumbs,
     },
   });
+
+  // Variant Option for Slider
 
   let variantBtns = document.querySelectorAll("#product_options input[type='radio']");
   let variantDropdowns = document.querySelectorAll('select.product-variant-dropdown');

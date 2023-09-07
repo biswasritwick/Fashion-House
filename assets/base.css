@@ -904,10 +904,10 @@ svg.prev-arrow{
 /* wrapper */
 
 .quantity-counter .wrapper {
-  height: 50px;
-  width: 145px;
+  height: 40px;
+  width: 200px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   border: 1px solid var(--global-font-color);
   border-radius: var(--button-radius);
 }
@@ -937,6 +937,12 @@ svg.prev-arrow{
 }
 
 /* Product Page */
+
+#variant_slide img{
+  height: 520px;
+  width: 100%;
+  object-fit: contain;
+}
 
 .product_item_main .product-image {
   border-radius: var(--product-item-border-radius);
@@ -1162,19 +1168,12 @@ display: none;
   height: 50px;
 }
 
-.decrease {
-  width: 40%;
+.decrease,.increase {
+  width: fit-content;
   cursor: pointer;
   display: flex;
   justify-content: center;
-  align-items: center;
-}
-
-.increase {
-  width: 40%;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
+  padding: 0 10px;
   align-items: center;
 }
 

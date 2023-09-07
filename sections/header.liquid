@@ -14,6 +14,10 @@
         opacity:calc({{ section.settings.header_bg_opacity }}/10);
       }
 
+      #header_main.header_2:after{
+        opacity:calc({{ section.settings.header_bg_opacity | divided_by: 2  }}/10);
+      }
+
        #header_main:hover:after,header#header_main.sticky-active:after{
           background:{{ section.settings.header_bg }};
        }
@@ -29,15 +33,28 @@
       header svg path{
         fill:{{ section.settings.header_content_color }} !important;
       }
-
+      header svg.stroke path{
+        fill:transparent !important;
+        stroke: {{ section.settings.header_content_color }} !important;
+      }
+      .header_2 .nav-right *:not(input),
+      .header_2 .nav-logo *:not(input){
+        color: var(--global-font-color) !important;
+        border-color:var(--global-font-color);
+      }
+      .header_2 .nav-logo h1{
+        filter:brightness(.5);
+      }
+      .header_2 .nav-right svg path{
+       fill:var(--global-font-color) !important;
+      }
+      .header_2 .nav-right svg.stroke path{
+        fill:transparent !important;
+        stroke: var(--global-font-color) !important;
+      }
     .icon path{
       fill: #000!important;
     }
-
-      header svg.stroke path{
-        fill:transparent;
-        stroke: {{ section.settings.header_content_color }} !important;
-      }
 
       .modal-body *{
       color: {{ section.settings.header_content_color }} !important;
@@ -96,11 +113,11 @@
 {%- endstyle -%}
 
 <header
-  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true and template.name == "index" %}sticky-header absolute top-0{% else %}relative{% endif %} z-[899]"
+  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header{% endif %} {% if template.name != "index" %}header_2 relative{% else %}absolute top-0{% endif %} z-[899]"
   id="header_main"
 >
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">
-    <div class="nav-logo xl:w-[15%] w-[50%] xl:hidden flex align-middle justify-start items-center z-[299] relative h-7">
+    <div class="nav-logo xl:w-[15%] w-[50%] {% if template.name == "index" %}xl:hidden{% endif %} flex align-middle justify-start items-center z-[299] relative h-7">
       <h1 class="!text-[1.2rem] !sm:text-[1.54rem] leading-normal">
         <a
           href="{{ routes.root_url }}"
@@ -436,7 +453,7 @@
           class="cursor-pointer menu_btn border xl:px-4 px-2 xl:py-0 py-2 flex items-center gap-2"
           id="nav_mobile_btn"
         >
-          {% render 'icon-menu', class: 'w-5 h-5 duration-200 ease-in-out' %}
+          {% render 'icon-menu', class: 'w-5 h-5 duration-200 ease-in-out stroke' %}
           <h4 class="xl:inline-block hidden">Menu</h4>
         </button>
       </div>
@@ -703,7 +720,10 @@
 }
 {% endschema %}
 
-{% javascript %}
+<script defer="defer">
+  
+  
+  
   // Sticky Nav
   let headerDiv = document.querySelector('header#header_main');
 
@@ -722,7 +742,11 @@
   let hamburgerBtn = document.querySelector('#nav_mobile_btn');
   let navMobile = document.querySelector('#nav_mobile');
   let header = document.querySelector('header');
+
   hamburgerBtn.addEventListener('click', (e) => {
+    {% if template.name != "index" %}
+    header.classList.toggle('header_2');
+ {% endif %}
     header.classList.toggle('hamburger-active');
   });
 
@@ -939,7 +963,7 @@
   }
 
   if (document.querySelector('#megaBlogSwiper')) {
-    new Swiper('#megaBlogSwiper', {
+   const megaBlogSwiper = new Swiper('#megaBlogSwiper', {
       slidesPerView: 2,
       spaceBetween: 20,
       loop: true,
@@ -962,14 +986,14 @@
       },
     });
   }
-{% endjavascript %}
+
+</script>
 
 <script defer="defer">
   // Get the search icon and search bar elements
   const searchIcon = document.querySelectorAll('.search-icon');
   const searchBar = document.getElementById('search-bar');
   const searchClose = document.getElementById('close-btn');
-  const header = document.querySelector('header');
 
   if (searchIcon) {
     // Add a click event listener to the search icon

@@ -151,33 +151,34 @@
         if (recommendations && recommendations.innerHTML.trim().length) {
           productRecommendationsSection.innerHTML = recommendations.innerHTML;
         }
-
-        var swiper = new Swiper('.recommendedSwiper', {
-          slidesPerView: document.querySelector('.recommendedSwiper').getAttribute('data-count'),
-          spaceBetween: 20,
-          pagination: {
-            el: '.swiper-pagination',
-            clickable: true,
-          },
-          navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-          },
-          breakpoints: {
-            0: {
-              slidesPerView: 1,
-              spaceBetween: 20,
+        if (document.querySelector('.recommendedSwiper')) {
+          var swiper = new Swiper('.recommendedSwiper', {
+            slidesPerView: document.querySelector('.recommendedSwiper').getAttribute('data-count'),
+            spaceBetween: 20,
+            pagination: {
+              el: '.swiper-pagination',
+              clickable: true,
             },
-            767: {
-              slidesPerView: 2,
-              spaceBetween: 20,
+            navigation: {
+              nextEl: '.swiper-button-next',
+              prevEl: '.swiper-button-prev',
             },
-            1280: {
-              slidesPerView: document.querySelector('.recommendedSwiper').getAttribute('data-count'),
-              spaceBetween: 20,
+            breakpoints: {
+              0: {
+                slidesPerView: 1,
+                spaceBetween: 20,
+              },
+              767: {
+                slidesPerView: 2,
+                spaceBetween: 20,
+              },
+              1280: {
+                slidesPerView: document.querySelector('.recommendedSwiper').getAttribute('data-count'),
+                spaceBetween: 20,
+              },
             },
-          },
-        });
+          });
+        }
       })
       .catch((e) => {
         console.error(e);

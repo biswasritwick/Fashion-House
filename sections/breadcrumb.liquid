@@ -6,73 +6,80 @@
       }
     }
 {% endstyle %}
-<section id="main-{{ section.id }}-breadcrumb" style="margin-top: {{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;">
-{% unless template == 'index' or template == 'cart' or template == 'list-collections' %}
-  <nav class="breadcrumb flex items-baseline gap-3 {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto" role="navigation" aria-label="breadcrumbs">
-    <a href="{{ routes.root_url }}" rel="nofollow" title="Home">{{ 'breadcrumb.nav.home' | t }}</a>
+<section
+  id="main-{{ section.id }}-breadcrumb"
+  style="margin-top: {{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;"
+>
+  {% unless template == 'index' or template == 'cart' or template == 'list-collections' %}
+    <nav
+      class="breadcrumb flex items-baseline gap-3 {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+      role="navigation"
+      aria-label="breadcrumbs"
+    >
+      <a href="{{ routes.root_url }}" rel="nofollow" title="Home">{{ 'breadcrumb.nav.home' | t }}</a>
 
-    {% if template contains 'page' %}
-      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+      {% if template contains 'page' %}
+        <span aria-hidden="true"> / </span>
 
-      <span>{{ page.title }}</span>
+        <span>{{ page.title }}</span>
 
-    {% elsif template contains 'product' %}
-      {% if collection.url %}
-        <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+      {% elsif template contains 'product' %}
+        {% if collection.url %}
+          <span aria-hidden="true"> / </span>
 
-        {{ collection.title | link_to: collection.url }}
-      {% endif %}
+          {{ collection.title | link_to: collection.url }}
+        {% endif %}
 
-      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+        <span aria-hidden="true"> / </span>
 
-      <span>{{ product.title }}</span>
+        <span>{{ product.title }}</span>
 
-    {% elsif template contains 'collection' and collection.handle %}
-      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+      {% elsif template contains 'collection' and collection.handle %}
+        <span aria-hidden="true"> / </span>
 
-      {% if current_tags %}
-        {% capture url %}/collections/{{ collection.handle }}{% endcapture %}
+        {% if current_tags %}
+          {% capture url %}/collections/{{ collection.handle }}{% endcapture %}
 
-        {{ collection.title | link_to: url }}
+          {{ collection.title | link_to: url }}
 
-        <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+          <span aria-hidden="true"> / </span>
 
-        <span>{{ current_tags | join: ' + ' }}</span>
+          <span>{{ current_tags | join: ' + ' }}</span>
 
-      {% else %}
-        <span>{{ collection.title }}</span>
-      {% endif %}
+        {% else %}
+          <span>{{ collection.title }}</span>
+        {% endif %}
 
-    {% elsif template == 'blog' %}
-      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+      {% elsif template == 'blog' %}
+        <span aria-hidden="true"> / </span>
 
-      {% if current_tags %}
+        {% if current_tags %}
+          {{ blog.title | link_to: blog.url }}
+
+          <span aria-hidden="true"> / </span>
+
+          <span>{{ current_tags | join: ' + ' }}</span>
+
+        {% else %}
+          <span>{{ blog.title }}</span>
+        {% endif %}
+
+      {% elsif template == 'article' %}
+        <span aria-hidden="true"> / </span>
+
         {{ blog.title | link_to: blog.url }}
 
-        <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
+        <span aria-hidden="true"> / </span>
 
-        <span>{{ current_tags | join: ' + ' }}</span>
+        <span>{{ article.title }}</span>
 
       {% else %}
-        <span>{{ blog.title }}</span>
+        <span aria-hidden="true"> / </span>
+
+        <span>{{ page_title }}</span>
       {% endif %}
-
-    {% elsif template == 'article' %}
-      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
-
-      {{ blog.title | link_to: blog.url }}
-
-      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
-
-      <span>{{ article.title }}</span>
-
-    {% else %}
-      <span aria-hidden="true"> {% render 'breadcrumb-arrow' %} </span>
-
-      <span>{{ page_title }}</span>
-    {% endif %}
-  </nav>
-{% endunless %}
+    </nav>
+  {% endunless %}
 </section>
 
 {% schema %}
