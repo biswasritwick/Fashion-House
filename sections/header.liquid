@@ -113,7 +113,7 @@
 {%- endstyle -%}
 
 <header
-  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header{% endif %} {% if template.name != "index" %}header_2 relative{% else %}absolute top-0{% endif %} z-[899]"
+  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header{% endif %} {% if template.name != "index" %}header_2 relative header_2_active{% else %}absolute top-0{% endif %} z-[899]"
   id="header_main"
 >
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">
@@ -450,7 +450,7 @@
         <button
           type="button"
           aria-label="Navigation Menu"
-          class="cursor-pointer menu_btn border xl:px-4 px-2 xl:py-0 py-2 flex items-center gap-2"
+          class="cursor-pointer menu_btn border xl:px-4 px-2 xl:py-1 py-2 flex items-center gap-2"
           id="nav_mobile_btn"
         >
           {% render 'icon-menu', class: 'w-5 h-5 duration-200 ease-in-out stroke' %}
@@ -720,10 +720,7 @@
 }
 {% endschema %}
 
-<script defer="defer">
-  
-  
-  
+{% javascript %}
   // Sticky Nav
   let headerDiv = document.querySelector('header#header_main');
 
@@ -744,10 +741,10 @@
   let header = document.querySelector('header');
 
   hamburgerBtn.addEventListener('click', (e) => {
-    {% if template.name != "index" %}
-    header.classList.toggle('header_2');
- {% endif %}
     header.classList.toggle('hamburger-active');
+    if (header.classList.contains('header_2_active')) {
+      header.classList.toggle('header_2');
+    }
   });
 
   let menuItem = navMobile.querySelectorAll('.menu-item');
@@ -963,7 +960,7 @@
   }
 
   if (document.querySelector('#megaBlogSwiper')) {
-   const megaBlogSwiper = new Swiper('#megaBlogSwiper', {
+    const megaBlogSwiper = new Swiper('#megaBlogSwiper', {
       slidesPerView: 2,
       spaceBetween: 20,
       loop: true,
@@ -986,8 +983,7 @@
       },
     });
   }
-
-</script>
+{% endjavascript %}
 
 <script defer="defer">
   // Get the search icon and search bar elements

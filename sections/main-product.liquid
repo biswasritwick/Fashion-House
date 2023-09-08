@@ -3,9 +3,10 @@
       color:{{ section.settings.bar_content }};
     }
     #product_sticky_main .btn-secondary{
-      border: var(--button-border-thickness) solid {{ section.settings.bar_content }}!important;
-      color: {{ section.settings.bar_content }}!important;
-      background:transparent !important;
+      background: {{ section.settings.bar_content }} !important;
+    }
+    #product_sticky_main .btn-secondary *{
+      color: {{ section.settings.bar_bg }}!important;
     }
     #product_sticky_main select{
       border: var(--button-border-thickness) solid {{ section.settings.bar_content }}!important;
@@ -17,6 +18,9 @@
     }
     #product_sticky_main svg path{
       stroke:{{ section.settings.bar_content }} !important;
+    }
+    #product_sticky_main .btn-secondary svg path{
+      stroke:{{ section.settings.bar_bg }} !important;
     }
     @media screen and (max-width:980px){
        #main-product{
@@ -105,6 +109,16 @@
       "name": "t:section.main-product.blocks.description",
       "limit": 1,
       "type": "description"
+    },
+    {
+      "name": "t:section.main-product.blocks.features",
+      "limit": 1,
+      "type": "features"
+    },
+    {
+      "name": "t:section.main-product.blocks.share",
+      "limit": 1,
+      "type": "share"
     },
     {
       "name": "t:section.main-product.blocks.options.name",

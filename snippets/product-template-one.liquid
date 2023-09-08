@@ -211,13 +211,6 @@
                               </div>
                             {% endif %}
                           </div>
-                          <div class="flex space-x-10">
-                            <span
-                              class="cursor-pointer hover:scale-90 duration-150 ease-in-out share_main"
-                            >
-                              {% render 'icon-share', class: 'w-[30px] h-[30px] stroke ' %}
-                            </span>
-                          </div>
                         </div>
 
                       {% when 'vendor' %}
@@ -229,15 +222,37 @@
                         </div>
 
                       {% when 'description' %}
-                        <span {{ block.shopify_attributes }}>
-                          {% if product.description != blank %}
-                            <h4 class=" font-semibold">{{ 'main-product.product_description' | t }}</h4>
-                            <p class="sm:w-3/4 w-full  !text-[1rem] ">
-                              {{ product.description | truncatewords: 50 }}
-                            </p>
+                        <div {{ block.shopify_attributes }}>
+                          {% if product.metafields.custom.product_info.value != blank %}
+                            <div class="flex flex-col gap-5">
+                              {% for item in product.metafields.custom.product_info.value %}
+                                <div class="info_div w-full border-b">
+                                  <h5 class="info_title w-full text-left relative font-semibold md:text-lg text-base cursor-pointer">
+                                    {{ item.info_title }}
+                                  </h5>
+                                  <span class="info_desc">
+                                    {{ item.info_desc | metafield_tag }}
+                                  </span>
+                                </div>
+                              {% endfor %}
+                            </div>
                           {% endif %}
-                        </span>
-
+                        </div>
+                      {% when 'share' %}
+                        <div {{ block.shopify_attributes }} class="flex items-center gap-5">
+                          <span
+                            class="cursor-pointer duration-150 ease-in-out flex items-center gap-3 underline"
+                          >
+                            {% render 'icon-question', class: 'w-5 h-5 stroke' %}
+                            Ask a Question
+                          </span>
+                          <span
+                            class="cursor-pointer duration-150 ease-in-out share_main flex items-center gap-3 underline"
+                          >
+                            {% render 'icon-share', class: 'w-5 h-5 stroke' %}
+                            Share
+                          </span>
+                        </div>
                       {% when 'options' %}
                         <div {{ block.shopify_attributes }} class="flex flex-col gap-[20px]">
                           <input
@@ -522,7 +537,7 @@
                       {% when 'payment' %}
                         <div class="single-product-purchase" {{ block.shopify_attributes }}>
                           <div
-                            class="button-wrap flex flex-col gap-[20px] sm:w-[50%] w-full"
+                            class="button-wrap flex flex-col gap-5 w-full"
                             {% if settings.cart_settings == 'page' %}
                               data-cart="page"
                             {% endif %}
@@ -618,6 +633,18 @@
 <script defer>
   
   
+  
+  
+const infoDivs = document.querySelectorAll('.info_div');
+
+if(infoDivs){
+  infoDivs.forEach(div =>{
+    div.querySelector('.info_title').addEventListener('click',() =>{
+      div.classList.toggle('active');
+    })
+  })
+}
+
     
 
   // Product Form Variants
@@ -807,6 +834,63 @@ if(ratingDiv){
     stars[i].classList.add("rating-active");
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
