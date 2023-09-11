@@ -1,96 +1,157 @@
 {%- style -%}
-  footer {
-    margin-top: {{ section.settings.margin_top }}px;
-  }
-  #social_footer .social-icon:not(.stroke) path {
-    fill: {{ section.settings.content_color }};
-  }
-  #social_footer .social-icon.stroke path {
-    stroke: {{ section.settings.content_color }};
-  }
-  .currency-div .select{
-    background:{{ section.settings.background_color }};
-  }
-  .currency-div .select > ul{
-    border:1px solid {{ section.settings.content_color }};
-  }
-  .currency-div .select *{
-    color:{{ section.settings.content_color }};
-  }
-  .currency-div .select svg path{
-    fill:{{ section.settings.content_color }};
-  }
-  footer *{
-    color: {{ section.settings.content_color }};
-  }
-  .currency-div svg path{
-    fill:var(--global-font-color);
-  }
-
-  @media only screen and (max-width:767px){
-    footer ul li a{
-      font-size:14px;
+    footer {
+      margin-top: {{ section.settings.margin_top }}px;
     }
-  }
-{%- endstyle -%}
-<footer class="text-center sm:text-left w-full" style="background: {{ section.settings.background_color }}">
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-    <div
-      class="
-        grid grid-cols-12 gap-x-5 gap-y-10 pt-[40px] pb-[20px] relative
-        {% if section.settings.border_top == true %}border-b border-t border-[#E4E1DF30] {% else %}{% endif %}
-      "
-    >
-      <div class="col-span-12 xl:col-span-4 xl:text-left text-center">
-        {% if settings.logo_footer != blank %}
-          <h2 class="pb-3 flex items-center justify-center xl:justify-start">
-            <a href="{{ shop.url }}" rel="nofollow" aria-label="{{ shop.title }}">
-              <img
-                src="
-                  {{ settings.logo_footer
-                  | image_url: width: 100 }}
-                "
-                alt="{{ settings.logo_footer.alt }}"
-                loading="lazy"
-                width="{{ settings.logo_footer.width }}"
-                height="{{ settings.logo_footer.height }}"
-                class="object-cover max-w-[150px]"
-              >
-            </a>
-          </h2>
-        {% else %}
-          <a href="{{ shop.url }}" rel="nofollow">
-            <h2 class="!text-[1.54rem]" style="color:{{ section.settings.content_color }}">{{ shop.name }}</h2>
-          </a>
-        {% endif %}
-        {% if section.settings.description %}
-          <div class="flex flex-col gap-[5px]">
-            <p class="tex-sm opacity-70">{{ 'footer.visit_store' | t }}</p>
-            <p>
-              {{ shop.address.address1 }}
-            </p>
-            <a
-              href="{{ shop.url }}/pages/contact"
-              rel="nofollow"
-              class="flex items-center xl:justify-start justify-center"
-              ><span class="underline"> {{ 'footer.view_map' | t }} </span>
-              {% render 'icon-arrow-up-right', class: 'w-[24px] h-[24px] duration-200 ease-in-out' -%}
-            </a>
-          </div>
-        {% endif %}
-        <span class="mt-[15px]">
-          {{ shop | login_button: action: 'follow' }}
-        </span>
-      </div>
+  footer svg:not(.stroke,.app_payments) path {
+      fill: {{ section.settings.content_color }};
+    }
+    footer svg.stroke path,footer svg.stroke rect {
+      stroke: {{ section.settings.content_color }};
+    }
+    footer .newsletter-form{
+      border-color:{{ section.settings.content_color }} !important;
+    }
+    footer .modal-body select,footer .modal-body .select{
+      background:{{ section.settings.background_color }} !important;
+    }
+    footer .modal-body *{
+      color:{{ section.settings.content_color }} !important;
+    }
+    .currency-div .select{
+      background:{{ section.settings.background_color }};
+    }
+    .currency-div .select > ul{
+      border:1px solid {{ section.settings.content_color }};
+    }
+    .currency-div .select *{
+      color:{{ section.settings.content_color }};
+    }
+    .currency-div .select svg path{
+      fill:{{ section.settings.content_color }};
+    }
+    footer *{
+      color: {{ section.settings.content_color }};
+    }
+    .currency-div svg path{
+      fill:var(--global-font-color);
+    }
 
-      <div class="col-span-12 xl:col-span-8 footer_menu_div mt-[40px] lg:mt-0">
-        <ul class="text-center md:text-left grid md:grid-cols-4 grid-cols-1 gap-x-5 gap-y-8">
+    footer input::placeholder{
+      color:{{ section.settings.content_color }};
+    }
+
+    @media only screen and (max-width:767px){
+      footer ul li a{
+        font-size:14px;
+      }
+    }
+{%- endstyle -%}
+<footer class="text-center sm:text-left w-full border-t" style="background: {{ section.settings.background_color }}">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
+    <div class="grid grid-cols-12 relative">
+      <ul class="col-span-12 xl:col-span-6 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-16">
+        <li>
+          <h3>
+            {{ section.settings.footer_title }}
+          </h3>
+        </li>
+        <li>
+          <div class="sm:w-2/3 xl:w-1/2 xl:mx-0 mx-auto relative">
+            <p class="font-bold">Subscribe to the newsletter</p>
+            {% form 'customer', class: 'newsletter-form w-full flex mt-4 border rounded-lg' %}
+              <input
+                type="hidden"
+                name="contact[tags]"
+                value="newsletter"
+              >
+              <div class="overflow-hidden w-full flex">
+                <input
+                  id="NewsletterForm--{{ section.id }}"
+                  name="contact[email]"
+                  class="newsletter-input block pl-4 py-[15px] w-full text-sm !rounded-none !border-none focus:!outline-none"
+                  placeholder="Your email here"
+                  type="email"
+                  value="{{ form.email }}"
+                  aria-required="true"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  style="border-radius:0 !important;color:{{ section.settings.content_color }};"
+                  autocomplete="email"
+                  required
+                >
+                <span class="relative w-[50px] h-[50px]">
+                  {% render 'right-arrow-white', class: 'w-full h-full left-0 top-0 absolute p-2 stroke' %}
+                  <input
+                    type="submit"
+                    value=""
+                    class="newsletter-submit cursor-pointer relative z-20 !border-none w-full"
+                    style="padding:0 !important;"
+                  >
+                </span>
+              </div>
+              {%- if form.errors -%}
+                <small id="Newsletter-error--{{ section.id }}" class="error_main">
+                  {{- form.errors.translated_fields.email | capitalize }}
+                  {{ form.errors.messages.email -}}
+                </small>
+              {%- endif -%}
+              {%- if form.posted_successfully? -%}
+                <h5
+                  id="Newsletter-success--{{ section.id }}"
+                  class="absolute top-[60px] w-full text-center"
+                  tabindex="-1"
+                  autofocus
+                >
+                  {{ 'newsletter.success' | t }}
+                </h5>
+              {%- endif -%}
+            {% endform %}
+          </div>
+        </li>
+        <li>
+          {{ shop | login_button: action: 'follow' }}
+        </li>
+        <li>
+          <ul class="flex gap-7 justify-center xl:justify-start" id="social_footer">
+            {% if settings.social_facebook_link != blank %}
+              <li>
+                <a href="{{ settings.social_facebook_link }}" rel="nofollow" class="inline-flex">
+                  {% render 'icon-facebook',
+                    class: 'w-7 h-7 duration-150 ease-in-out opacity-80 hover:opacity-100 social-icon'
+                  %}
+                </a>
+              </li>
+            {% endif %}
+            {% if settings.social_instagram_link != blank %}
+              <li>
+                <a href="{{ settings.social_instagram_link }}" rel="nofollow" class="inline-flex">
+                  {% render 'icon-instagram',
+                    class: 'w-7 h-7 duration-150 ease-in-out opacity-80 hover:opacity-100 social-icon'
+                  %}
+                </a>
+              </li>
+            {% endif %}
+            {% if settings.social_youtube_link != blank %}
+              <li>
+                <a href="{{ settings.social_youtube_link }}" rel="nofollow" class="inline-flex">
+                  {% render 'icon-youtube',
+                    class: 'w-7 h-7 duration-150 ease-in-out opacity-80 hover:opacity-100 social-icon'
+                  -%}
+                </a>
+              </li>
+            {% endif %}
+          </ul>
+        </li>
+      </ul>
+
+      <div class="col-span-12 xl:col-span-6 footer_menu_div pb-10 pt-0 xl:pl-24 xl:pt-24">
+        <ul class="text-left grid md:grid-cols-4 grid-cols-2 gap-x-5 gap-y-8 md:px-0 px-5">
           {% for block in section.blocks %}
             {% case block.type %}
               {% when 'page_links' %}
-                <li class="" {{ block.shopify_attributes }}>
+                <li {{ block.shopify_attributes }}>
                   <p
-                    class="mb-6"
+                    class="mb-3"
                     style="color:{{ section.settings.content_color }}"
                   >
                     {{ block.settings.title }}
@@ -99,7 +160,7 @@
                   <ul class="list-none mb-0 footer_menu">
                     {% assign menu_list = block.settings.menu_links %}
                     {% for link in linklists[menu_list].links limit: block.settings.link_limit %}
-                      <li class="pb-5 hover:translate-x-2 duration-150 ease-in-out opacity-70">
+                      <li class="pb-3 hover:translate-x-2 duration-150 ease-in-out opacity-70">
                         <a
                           href="{{ link.url }}"
                           rel="nofollow"
@@ -114,16 +175,16 @@
                   </ul>
                 </li>
               {% when 'collection_links' %}
-                <li class="" {{ block.shopify_attributes }}>
+                <li {{ block.shopify_attributes }}>
                   <p
-                    class=" mb-6"
+                    class="mb-3"
                     style="color:{{ section.settings.content_color }}"
                   >
                     {{ block.settings.title }}
                   </p>
 
                   <ul class="list-none mb-0 footer_menu">
-                    <li class="pb-5 hover:translate-x-2 duration-150 ease-in-out opacity-70">
+                    <li class="pb-3 hover:translate-x-2 duration-150 ease-in-out opacity-70">
                       <a
                         href="{{ routes.all_products_collection_url }}"
                         rel="nofollow"
@@ -133,7 +194,7 @@
                     </li>
                     {% for collection in block.settings.collection_list limit: block.settings.link_limit %}
                       {% if collection != blank %}
-                        <li class="pb-5 hover:translate-x-2 duration-150 ease-in-out opacity-70">
+                        <li class="pb-3 hover:translate-x-2 duration-150 ease-in-out opacity-70">
                           <a
                             href="{{ collection.url }}"
                             rel="nofollow"
@@ -146,110 +207,153 @@
                     {% endfor %}
                   </ul>
                 </li>
+              {% when 'quick_links' %}
+                <div>
+                  <p class="mb-3">Quick Links</p>
+                  <ul>
+                    <li class="pb-3 opacity-70 hover:translate-x-2 duration-150 ease-in-out">
+                      <a href="{{ routes.cart_url }}" rel="nofollow">Cart</a>
+                    </li>
+                    <li class="hover:translate-x-2 duration-150 ease-in-out pb-3 opacity-70">
+                      <a href="{{ routes.account_url }}" rel="nofollow">Account</a>
+                    </li>
+                  </ul>
+                </div>
               {% else %}
 
             {% endcase %}
-            {% if forloop.last %}
-              <li class="">
-                <div class="flex flex-col gap-[20px] col-span-12 lg:col-span-3">
-                  <span class="flex flex-col gap-2">
-                    <p class="text-sm opacity-70 hover:translate-x-2 duration-150 ease-in-out">
-                      {{ 'footer.product_queries' | t }}
-                    </p>
-                    <a href="mailto:{{ shop.email }}" class="hover:underline" rel="nofollow">
-                      {{- shop.email -}}
-                    </a>
-                  </span>
-                  <span class="flex flex-col gap-2">
-                    <p class="text-sm opacity-70 hover:translate-x-2 duration-150 ease-in-out">
-                      {{ 'footer.call_us' | t }}
-                    </p>
-                    <a href="tel:{{ shop.phone }}" class="hover:underline" rel="nofollow">
-                      {{- shop.phone -}}
-                    </a>
-                  </span>
-                  {% comment %} <span class="flex flex-col gap-2">
-                    <a rel="nofollow" href="{{ shop.url }}/pages/contact" rel="nofollow">
-                      <p class="text-sm opacity-70 hover:translate-x-2 duration-150 ease-in-out">
-                        {{ 'footer.contact_us' | t }}
-                      </p>
-                    </a>
-                  </span> {% endcomment %}
-                </div>
-                <div class="flex flex-col mt-[40px]">
-                  <p class="text-sm opacity-70 hover:translate-x-2 duration-150 ease-in-out">Follow us :</p>
-                  <div>
-                    <ul class="flex gap-8 justify-center md:justify-start" id="social_footer">
-                      {% if settings.social_instagram_link != blank %}
-                        <li>
-                          <a href="{{ settings.social_instagram_link }}" rel="nofollow" class="inline-flex">
-                            {% render 'icon-instagram',
-                              class: 'w-5 duration-150 ease-in-out hover:scale-125 opacity-80 hover:opacity-100 social-icon'
-                            %}
-                          </a>
-                        </li>
-                      {% endif %}
-                      {% if settings.social_facebook_link != blank %}
-                        <li>
-                          <a href="{{ settings.social_facebook_link }}" rel="nofollow" class="inline-flex">
-                            {% render 'icon-facebook',
-                              class: 'w-5 duration-150 ease-in-out hover:scale-125 opacity-80 hover:opacity-100 social-icon'
-                            %}
-                          </a>
-                        </li>
-                      {% endif %}
-                      {% if settings.social_youtube_link != blank %}
-                        <li>
-                          <a href="{{ settings.social_youtube_link }}" rel="nofollow" class="inline-flex">
-                            {% render 'icon-youtube',
-                              class: 'w-5 duration-150 ease-in-out hover:scale-125 opacity-80 hover:opacity-100 social-icon'
-                            -%}
-                          </a>
-                        </li>
-                      {% endif %}
-                    </ul>
-                  </div>
-                </div>
-              </li>
-            {% endif %}
           {% endfor %}
         </ul>
       </div>
     </div>
   </div>
-  <div
-    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
-    style="border-color: {{ section.settings.content_color }}"
-  >
-    <div class="py-[30px]">
-      <div class="flex items-center flex-col lg:flex-row justify-between gap-[20px]">
-        <div class="flex items-center gap-[20px] flex-col lg:flex-row">
-          <span class="" style="color: {{ section.settings.content_color }}"
-            >&copy; {{ 'copyright.copyright' | t }}
-            {{ 'now' | date: '%Y' }}
-            {{ shop.name }}. {{ 'footer.all_rights_reserved' | t -}}
-          </span>
-          <span class="flex flex-wrap gap-[5px] justify-center lg:justify-start">
-            {% for type in shop.enabled_payment_types -%}
-              {{ type | payment_type_svg_tag: class: 'w-[40px]' }}
-            {% endfor %}
-          </span>
-        </div>
-        <div>
-          <span class="flex items-center gap-[20px] mt-[30px] lg:mt-0">
-            <p class="opacity-60">{{ 'footer.back_to_top' | t }}</p>
-            <button
-              type="button"
-              aria-label="Go to Top"
-              class="go_to_top w-[40px] h-[40px] overflow-hidden flex justify-center items-center rounded-full p-[5px] relative cursor-pointer group/btn"
-            >
-              <span
-                class="absolute left-0 top-0 w-full h-full opacity-20 z-10"
-                style="background:{{ section.settings.content_color }};"
-              ></span>
-              {% render 'icon-arrow-top', class: 'z-20 group-hover/btn:scale-75 ease-in-out duration-200' %}
-            </button>
-          </span>
+  <div class="relative border-t">
+    <div
+      class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
+      style="border-color: {{ section.settings.content_color }}"
+    >
+      <div class="py-10">
+        <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-5">
+          <div class="flex items-center gap-8 flex-col xl:flex-row">
+            <span style="color: {{ section.settings.content_color }}"
+              >&copy; {{ 'copyright.copyright' | t }}
+              {{ 'now' | date: '%Y' }}
+              {{ shop.name }}. {{ 'footer.all_rights_reserved' | t -}}
+            </span>
+            <ul class="flex flex-col lg:flex-row items-center gap-3">
+              {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
+                <li class="modal-body">
+                  <localization-form class="relative z-[299] w-[250px] inline-block border rounded-md">
+                    {% form 'localization', id: 'modal_localization_form' %}
+                      <div class="disclosure mx-auto lg:mx-0 select relative px-3 py-2 z-[99]">
+                        <button
+                          type="button"
+                          class="disclosure__button flex items-center justify-between w-full"
+                          aria-expanded="false"
+                          aria-controls="CountryList"
+                        >
+                          {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
+                          {{ localization.country.currency.symbol }})
+
+                          {% render 'icon-arrow-down', class: 'w-4 h-4' %}
+                        </button>
+
+                        <ul
+                          id="CountryList"
+                          role="list"
+                          class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
+                          hidden
+                        >
+                          {% for country in localization.available_countries %}
+                            <li class="disclosure__item" tabindex="-1">
+                              <a
+                                href="#"
+                                class="text-[14px] flex items-baseline"
+                                {% if country.iso_code == localization.country.iso_code %}
+                                  aria-current="true"
+                                {% endif %}
+                                data-value="{{ country.iso_code }}"
+                              >
+                                {{ country | image_url: width: 16 | image_tag }} - {{ country.name }} (
+                                {{- country.currency.iso_code -}}
+                                {{- country.currency.symbol -}}
+                                )
+                              </a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+
+                        <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+                      </div>
+                    {% endform %}
+                  </localization-form>
+                </li>
+              {% endif %}
+              {% if localization.available_languages.size > 1 %}
+                <li class="modal-body">
+                  <localization-form class="w-[250px] inline-block border rounded-md">
+                    {% form 'localization' %}
+                      <div class="disclosure select relative px-3 py-2 z-[99]">
+                        <button
+                          type="button"
+                          class="disclosure__button flex items-center justify-between w-full"
+                          aria-expanded="false"
+                          aria-controls="LanguageList"
+                        >
+                          {{ localization.language.endonym_name | capitalize }}
+
+                          {% render 'icon-arrow-down', class: 'w-4 h-4' %}
+                        </button>
+
+                        <ul
+                          id="LanguageList"
+                          role="list"
+                          class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
+                          hidden
+                        >
+                          {% for language in localization.available_languages %}
+                            <li class="disclosure__item" tabindex="-1">
+                              <a
+                                href="#"
+                                class="text-[14px]"
+                                {% if language.iso_code == localization.language.iso_code %}
+                                  aria-current="true"
+                                {% endif %}
+                                hreflang="{{ language.iso_code }}"
+                                lang="{{ language.iso_code }}"
+                                data-value="{{ language.iso_code }}"
+                              >
+                                {{ language.endonym_name | capitalize }}
+                              </a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+
+                        <input type="hidden" name="language_code" value="{{ localization.language.iso_code }}">
+                      </div>
+                    {% endform %}
+                  </localization-form>
+                </li>
+              {% endif %}
+            </ul>
+          </div>
+          <div class="flex xl:flex-row flex-col items-center gap-10">
+            <span class="flex flex-wrap gap-[5px] justify-center lg:justify-start">
+              {% for type in shop.enabled_payment_types -%}
+                {{ type | payment_type_svg_tag: class: 'w-[40px] app_payments' }}
+              {% endfor %}
+            </span>
+            <span class="flex items-center gap-2 go_to_top cursor-pointer">
+              <p>{{ 'footer.back_to_top' | t }}</p>
+              <button
+                type="button"
+                aria-label="Go to Top"
+                class="w-5 h-5 overflow-hidden flex justify-center items-center relative group/btn"
+              >
+                {% render 'icon-chevron-right', class: 'z-20 -rotate-90 ease-in-out duration-200 stroke' %}
+              </button>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -270,16 +374,16 @@
       "label": "t:section.footer.settings.margin_top"
     },
     {
+      "type": "text",
+      "id": "footer_title",
+      "label": "Footer Title",
+      "default": "Faucibus pulvinar elementum integer"
+    },
+    {
       "type": "checkbox",
       "id": "border_top",
       "label": "t:section.footer.settings.border_top",
       "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "description",
-      "default": true,
-      "label": "t:section.footer.settings.description"
     },
     {
       "type": "link_list",
@@ -303,7 +407,7 @@
     {
       "type": "page_links",
       "name": "t:section.footer.blocks.page_links.name",
-      "limit": 3,
+      "limit": 4,
       "settings": [
         {
           "type": "text",
@@ -354,6 +458,11 @@
           "step": 1
         }
       ]
+    },
+    {
+      "type": "quick_links",
+      "name": "Quick Links",
+      "limit": 1
     }
   ],
   "max_blocks": 4

@@ -20,7 +20,7 @@
     color: var(--theme-secondary-color);
     display: inline-block;
   }
-  
+
   /* .blog{
     transition-timing-function: ease-in-out;
     transition-duration: 0.5s;
@@ -103,30 +103,28 @@
         </h3>
       </a>
 
-
       {% if show_author == true %}
-      <div class="flex items-center gap-5 xl:mb-[60px] sm:mb-[40px] sm:mt-[30px] mt-[20px] mb-[30px]"> 
-        <div>
-          {% if article.metafields.author_image.value.value %}
-            {{
-              article.metafields.author_image.value.value
-              | image_url: width: 100
-              | image_tag:
-                class: 'w-[50px] h-[50px] rounded-full object-cover',
-                widths: '50,100,165, 360, 535, 750, 1070, 1500',
-                sizes: '(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw'
-            }}
-          {% else %}
-            {{ 'image' | placeholder_svg_tag: 'w-[120px]' }}
-          {% endif %}
+        <div class="flex items-center gap-5 xl:mb-[60px] sm:mb-[40px] sm:mt-[30px] mt-[20px] mb-[30px]">
+          <div>
+            {% if article.metafields.author_image.value.value %}
+              {{
+                article.metafields.author_image.value.value
+                | image_url: width: 100
+                | image_tag:
+                  class: 'w-[50px] h-[50px] rounded-full object-cover',
+                  widths: '50,100,165, 360, 535, 750, 1070, 1500',
+                  sizes: '(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw'
+              }}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'w-[120px]' }}
+            {% endif %}
+          </div>
+          <div>
+            <h5 class="font-semibold">{{ article.author }}</h5>
+            <p>Editor</p>
+          </div>
         </div>
-        <div>
-          <h5 class="font-semibold">{{ article.author }}</h5>
-          <p>Editor</p>
-        </div>
-      </div>
-    {%- endif -%}
-
+      {%- endif -%}
 
       <a href="{{ article.url }}" style="display: contents;">
         {% render 'btn-primary', src: 'Read More', icon: 'icon-blog.svg', class: 'w-fit' %}
@@ -168,29 +166,26 @@
       {% endif %}
     </div>
     <div class="relative article_card" style="text-align:{{ settings.blog_card_text_alignment }};">
-      <p class="opacity-80 article_date" style="text-align:{{ settings.blog_card_text_alignment }};">
-        {% if show_date %}
-          {{ article.created_at | date: '%d %b %Y' -}}
-        {%- endif %}
-      </p>
       <a rel="nofollow" href="{{ article.url }}">
-        <h3 class="font-semibold">
+        <p class="font-semibold">
           {{ article.title }}
-        </h3>
+        </p>
       </a>
-      <div class="pb-[20px] opacity-80 md:text-base text-[16px]">
-        {{ article.excerpt_or_content | truncatewords: 20 }}
-        {% capture read_more %}
-          {{ 'article-card.read_more' | t }}
-        {% endcapture %}
-        {% render 'hover-link', src: read_more , link: article.url %}
-      </div>
-      <p class="font-normal text-base text-primary">
-        
+      {% if article.excerpt_or_content != blank %}
+        <p class="opacity-80">
+          {{ article.excerpt_or_content | truncatewords: 20 }}
+        </p>
+      {% endif %}
+      <div class="flex items-center justify-between">
+        <p class="opacity-80 article_date">
+          {% if show_date %}
+            {{ article.created_at | date: '%d %b %Y' -}}
+          {%- endif %}
+        </p>
         {% if show_author == true %}
-        By {{ article.author -}}
+          <p class="font-normal text-base text-primary">By {{ article.author -}}</p>
         {%- endif -%}
-      </p>
+      </div>
     </div>
   </div>
 {% endif %}

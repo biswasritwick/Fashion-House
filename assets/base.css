@@ -116,6 +116,10 @@ a,p{
   font-size: calc(var(--p-font-size)*var(--body-font-scale)/100);
 }
 
+.header-font{
+  font-family: var(--header-font-family);
+}
+
 .body-font{
   font-family: var(--body-font-family);
 }
@@ -371,12 +375,16 @@ header#header_main.sticky-active{
     z-index: 999;
 }
 
-.mega_menu_item .menu-link:hover .link_text{
+.mega_menu_item:hover .menu-link .link_text{
   padding-left: 3rem;
 }
 
-.mega_menu_item .menu-link:hover .dropdown-icon svg{
+.mega_menu_item:hover .menu-link .dropdown-icon svg{
   transform: translateX(0);
+}
+
+.menu-item:hover .menu-link{
+  opacity: .6;
 }
 
 #header_main:after{
@@ -556,13 +564,8 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
 /* Button Secondary */
 
 .btn-secondary{
-  border: var(--button-border-thickness) solid var(--secondary-btn-bg);
+  background-color: var(--secondary-btn-bg) !important;
   border-radius: var(--button-radius);
-  color:var(--secondary-btn-text) !important;
-}
-
-.btn-secondary:not(.custom){
-  border: var(--button-border-thickness) solid var(--secondary-btn-bg) !important;
   color:var(--secondary-btn-text) !important;
 }
 
@@ -571,15 +574,6 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
 }
 .btn-secondary:not(.custom) svg.stroke path{
   stroke:var(--secondary-btn-text) !important;
-}
-
-.btn-secondary .btn-overlay{
-  background-color: var(--secondary-btn-bg) !important;
-  width: 0;
-  opacity:  .3;
-}
-.btn-secondary:hover .btn-overlay{
-  width: 100%;
 }
 
 .btn-secondary .btn-text{
@@ -755,6 +749,18 @@ summary::marker{
   display: none !important;
 }
 
+/* Mega Menu */
+
+.mega-map iframe{
+  pointer-events: none;
+  opacity: 0;
+}
+
+.mega_item_active .mega-map iframe{
+  pointer-events: all;
+  opacity: 1;
+}
+
 /* Scrollbar None */
 
 .scrollbar-none{
@@ -834,6 +840,9 @@ svg.prev-arrow{
 }
 
 /* Newsletter */
+.newsletter-form input{
+  background-color: transparent !important;
+}
 .newsletter-submit{
   background-size: 20px;
   background-repeat: no-repeat;
@@ -895,10 +904,10 @@ svg.prev-arrow{
 /* wrapper */
 
 .quantity-counter .wrapper {
-  height: 50px;
-  width: 145px;
+  height: 40px;
+  width: 200px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   border: 1px solid var(--global-font-color);
   border-radius: var(--button-radius);
 }
@@ -929,6 +938,12 @@ svg.prev-arrow{
 
 /* Product Page */
 
+#variant_slide img{
+  height: 520px;
+  width: 100%;
+  object-fit: contain;
+}
+
 .product_item_main .product-image {
   border-radius: var(--product-item-border-radius);
 }
@@ -956,7 +971,7 @@ svg.prev-arrow{
 }
 
 .product-variant-option label{
-  padding: 10px 15px;
+  padding: 10px 24px;
   border-radius: var(--variant-pill-radius);
   border: var(--variant-pill-border-thickness) solid var(--primary-btn-bg);
   transition: .3s ease;
@@ -1011,8 +1026,8 @@ svg.prev-arrow{
   scrollbar-width:thin;
 }
 .color_swatch{
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   overflow: hidden;
   position: relative;
   display: inline-block;
@@ -1030,7 +1045,7 @@ svg.prev-arrow{
 }
 
 .color_swatch label{
-  padding: 3px;
+  padding: 3px 3px 12px;
   cursor: pointer;
   transition: .3s ease;
 }
@@ -1041,16 +1056,31 @@ svg.prev-arrow{
   display: block;
   font-size: 0 !important;
   border-radius: 100%;
+  margin: auto;
   overflow: hidden;
   transition: .3s ease;
 }
 
 .color_swatch label .label-inner{
   outline: 1px solid #828282;
+  width: 25px;
+  height: 25px;
 }
 
-.color_swatch input:hover ~ label,.color_swatch input:checked ~ label{
-  border: 1px solid var(--global-font-color);
+.color_swatch input ~ label:after{
+ height: 3px;
+ width: 50%;
+ padding: 0 5px;
+ background-color: var(--global-font-color);
+ content: '';
+ display: none;
+ position: absolute;
+ left: 25%;
+ bottom: 0;
+}
+
+.color_swatch input:hover ~ label:after,.color_swatch input:checked ~ label:after{
+ display: block;
 }
 
 
@@ -1138,19 +1168,12 @@ display: none;
   height: 50px;
 }
 
-.decrease {
-  width: 40%;
+.decrease,.increase {
+  width: fit-content;
   cursor: pointer;
   display: flex;
   justify-content: center;
-  align-items: center;
-}
-
-.increase {
-  width: 40%;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
+  padding: 0 10px;
   align-items: center;
 }
 

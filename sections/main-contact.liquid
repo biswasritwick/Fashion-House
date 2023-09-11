@@ -3,13 +3,13 @@
     #main-contact{
       margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
-      } 
+      }
   }
 {% endstyle %}
 
 <section>
   <div
-  id="main-contact"
+    id="main-contact"
     class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
     style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
   >
@@ -27,9 +27,9 @@
 
       <div class="lg:w-1/2 w-full">
         {% form 'activate_customer_password' %}
-          <h2 class="uppercase xxs:max-xl:flex xxs:max-xl:flex-col xxs:max-xl:justify-center xxs:max-xl:items-center font-semibold lg:text-[40px] text-[32px]sm:pb-[32px] pb-[20px] ">
+          <h4 class="uppercase xxs:max-xl:flex xxs:max-xl:flex-col xxs:max-xl:justify-center xxs:max-xl:items-center font-semibold lg:text-[40px] text-[32px]sm:pb-[32px] pb-[20px] ">
             {{ section.settings.contact_title }}
-          </h2>
+          </h4>
           <div class="mb-[40px]">
             <ul class="flex flex-col gap-8 xxs:max-sm:gap-5 px-[1px]">
               <label for="firstname" class="hidden">{{ 'main-contact.first_name' | t }}</label>

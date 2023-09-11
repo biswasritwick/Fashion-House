@@ -1,0 +1,143 @@
+{% style %}
+  #product_sticky_main.minimize_sticky {
+    width: 40px;
+    display: flex;
+    height: 40px;
+    bottom: 60px;
+    right: 20px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+  }
+  #product_sticky_main.minimize_sticky form {
+    display: none;
+  }
+  #product_sticky_main.minimize_sticky .close_sticky {
+    transform: rotate(45deg);
+    position: relative;
+    top: auto;
+    right: auto;
+  }
+
+  @media screen and (max-width: 980px) {
+    #product_sticky_main {
+      display: none !important;
+    }
+  }
+{% endstyle %}
+<div
+  id="product_sticky_main"
+  class="fixed flex justify-center items-center py-4 bottom-0 right-0 w-full z-[999]"
+  style="background-color: {{ section.settings.bar_bg }};"
+>
+  {% render 'icon-close-thin',
+    class: 'w-4 h-4 absolute right-4 top-4 cursor-pointer close_sticky ease-in-out duration-150'
+  %}
+  {% form 'product', product, class: 'w-full' %}
+    <div
+      class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto flex items-center justify-between"
+    >
+      <div class="flex items-center gap-6">
+        <figure class="w-[80px] h-[100px] overflow-hidden relative">
+          {% if product.featured_image != blank %}
+            {{ product.featured_image | image_url: width: 100 | image_tag: class: 'w-full h-full object-cover' }}
+          {% else %}
+            {{ 'product-1' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
+          {% endif %}
+        </figure>
+        <div class="flex flex-col gap-3">
+          <h4 class="!text-lg">
+            {{ product.title }}
+          </h4>
+          <p>
+            {{ product.selected_or_first_available_variant.price | money_with_currency }}
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+        <div>
+          <input
+            id="product_id_sticky"
+            type="hidden"
+            name="id"
+            value="{{ product.selected_or_first_available_variant.id }}"
+          >
+          <select
+            name="id"
+            id="variant_select_sticky"
+            class="!h-[40px]"
+          >
+            {% for variant in product.variants %}
+              <option
+                value="{{ variant.id }}"
+                {% if variant == product.selected_or_first_available_variant %}
+                  selected="selected"
+                {% endif %}
+              >
+                {{ variant.title }} - {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div id="quantity_sticky">
+          {% render 'quantity-box' %}
+        </div>
+        <button
+          type="submit"
+          id="sticky_add"
+          class="flex items-center font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary min-w-[240px] h-[52px]"
+        >
+          <span class="inner_text">
+            {% if product.selected_or_first_available_variant.available == true %}
+              {{ 'main-product.add_cart' | t }}
+            {% else %}
+              {{ 'main-product.out_of_stock' | t }}
+            {% endif %}
+          </span>
+          <span class="pl-4 relative">
+            {% for i in (1..2) %}
+              {% liquid
+                if forloop.index == 1
+                  assign class = 'absolute top-0 left-0 opacity-0 group-hover/btn-secondary:left-6 group-hover/btn-secondary:opacity-100 duration-300 w-[24px] h-[24px] ease-in-out stroke'
+                else
+                  assign class = 'group-hover/btn-secondary:opacity-0 group-hover/btn-secondary:translate-x-10 duration-300 ease-in-out stroke w-[24px] h-[24px]'
+                endif
+              %}
+              {% if settings.btn_secondary_icon != blank %}
+                <span>
+                  {{ settings.btn_secondary_icon | image_url: width: 100 | image_tag: class: class }}
+                </span>
+              {% else %}
+                {% render 'icon-cart', class: class %}
+              {% endif %}
+            {% endfor %}
+          </span>
+        </button>
+      </div>
+    </div>
+  {% endform %}
+</div>
+<script>
+  let variantSelect = document.querySelector('#variant_select_sticky');
+  let variantVal = '';
+  variantSelect.addEventListener('change', (e) => {
+    variantVal = e.target.value;
+    let stickyMatchVariant = product.variants.find((variant) => {
+      return variant.id == variantVal;
+    });
+    if (stickyMatchVariant.available != true) {
+      document.querySelector('#sticky_add').setAttribute('disabled', 'disabled');
+      document.querySelector('#sticky_add .inner_text').innerText = 'Out of Stock';
+      document.querySelector('#sticky_add').style.opacity = 0.7;
+    } else {
+      document.querySelector('#sticky_add').removeAttribute('disabled');
+      document.querySelector('#sticky_add').style.opacity = 1;
+      document.querySelector('#sticky_add .inner_text').innerText = 'Add to Cart';
+    }
+  });
+  let closeSticky = document.querySelector('.close_sticky');
+
+  closeSticky.addEventListener('click', (e) => {
+    document.querySelector('#product_sticky_main').classList.toggle('minimize_sticky');
+  });
+</script>

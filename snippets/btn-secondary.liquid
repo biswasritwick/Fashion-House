@@ -1,23 +1,8 @@
-{% if color != blank %}
-  {% style %}
-     {{ wrapper }} .btn-secondary {
-      border: var(--button-border-thickness) solid {{ color }} !important;
-      color:{{ color }} !important;
-    }
-     {{ wrapper }} .btn-secondary svg:not(.stroke) path{
-      fill:{{ color }} !important;
-    }
-     {{ wrapper }} .btn-secondary svg.stroke path{
-      stroke:{{ color }} !important;
-    }
-  {% endstyle %}
-{% endif %}
-
 <button
   type="{% if type == 'submit' %}submit{% else %}button{% endif %}"
   {{ attr }}
   data-wrapper="{{ wrapper }}"
-  class="{{ class }} border flex items-center justify-center py-[12px] px-[32px] sm:font-medium font-semibold duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary h-[52px]"
+  class="{{ class }} flex items-center justify-center py-[12px] px-[32px] sm:font-medium font-semibold duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary h-[52px]"
 >
   {{ src }}
   <span class="pl-4 relative">

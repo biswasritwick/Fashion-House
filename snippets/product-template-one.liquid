@@ -1,10 +1,6 @@
 {% style %}
   .price-wrap p {
-    font-size: calc(var(--h4-font-size) * var(--heading-font-scale) / 100) !important;
-    font-weight: 500;
-  }
-  .price-wrap .product-compare-price {
-    font-size: calc(var(--h5-font-size) * var(--heading-font-scale) / 100) !important;
+    font-weight: 600;
   }
   .single_product_main svg:not(.stroke) path {
     fill: var(--global-font-color);
@@ -21,29 +17,27 @@
     margin-top: 20px;
     opacity: 0.5;
   }
-  .single_product_main .btn-secondary {
-    border: var(--button-border-thickness) solid var(--global-font-color) !important;
-    color: var(--global-font-color) !important;
-  }
-  .single_product_main .btn-secondary svg:not(.stroke) path {
-    fill: var(--global-font-color) !important;
-  }
-  .single_product_main .btn-secondary svg.stroke path {
-    stroke: var(--global-font-color) !important;
-  }
 {% endstyle %}
 <!-- Single Product -->
-<section class="single_product_main">
+<section class="single_product_main border-t border-b">
   <div
     class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
     id="single_product_div"
   >
-    <div class="grid grid-cols-12 sm:gap-[30px] gap-[20px]">
-      <div class=" col-span-12 lg:col-span-6">
-        <div class="">
+    <div class="grid grid-cols-12">
+      <div class="col-span-12 lg:col-span-6 xl:border-r xl:p-10">
+        <div class="xl:hidden">
           <div class="swiper singleProductSwiper md:!py-[20px] overflow-hidden mb-6 h-[300px] lg:h-[600px]">
             <div class="swiper-wrapper">
-              <div class="swiper-slide" id="variant_slide"></div>
+              <div class="swiper-slide" id="variant_slide">
+                <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
+                  {{
+                    product.featured_image
+                    | image_url: width: 2048, height: 2048
+                    | image_tag: class: 'w-full h-full max-h-[300px] lg:max-h-[520px]'
+                  }}
+                </div>
+              </div>
               {% for media in product.media %}
                 <div class="swiper-slide">
                   {% case media.media_type %}
@@ -112,8 +106,57 @@
             </div>
           </div>
         </div>
+        <div class="product_images grid-cols-12 gap-5 hidden xl:grid">
+          {% for media in product.media %}
+            <div class="{% if forloop.first %}col-span-12{% else %}col-span-6{% endif %}">
+              {% case media.media_type %}
+                {% when 'image' %}
+                  {% if forloop.first %}
+                    <div
+                      id="variant_slide"
+                      class="product-single__media relative h-full overflow-hidden"
+                      data-media-id="{{ media.id }}"
+                    >
+                      {{
+                        media
+                        | image_url: width: 2048, height: 2048
+                        | image_tag: class: 'w-full h-full max-h-[300px] lg:max-h-[520px]'
+                      }}
+                    </div>
+                  {% else %}
+                    <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
+                      {{
+                        media
+                        | image_url: width: 2048, height: 2048
+                        | image_tag: class: 'w-full h-full max-h-[300px] lg:max-h-[520px]'
+                      }}
+                    </div>
+                  {% endif %}
+                {% when 'external_video' %}
+                  <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
+                    {{ media | external_video_tag: class: 'w-full h-full max-h-[300px] lg:max-h-[520px]' }}
+                  </div>
+                {% when 'video' %}
+                  <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
+                    {{ media | video_tag: controls: true, class: 'w-full h-full bg-black' }}
+                  </div>
+                {% when 'model' %}
+                  <div
+                    class="product-single__media model_div relative h-full overflow-hidden"
+                    data-media-id="{{ media.id }}"
+                  >
+                    {{ media | model_viewer_tag: class: 'w-full h-[300px] lg:h-[520px]' }}
+                  </div>
+                {% else %}
+                  <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
+                    {{ media | media_tag | image_url: width: 2048, height: 2048 | image_tag: class: 'w-full' }}
+                  </div>
+              {% endcase %}
+            </div>
+          {% endfor %}
+        </div>
       </div>
-      <div class="col-span-12 lg:col-span-6 flex justify-start flex-col text-left">
+      <div class="col-span-12 lg:col-span-6 flex justify-start flex-col text-left xl:p-10">
         <div>
           <div class="single_product_div flex flex-col gap-[20px] sm:text-left text-center">
             <!-- form content -->
@@ -168,13 +211,6 @@
                               </div>
                             {% endif %}
                           </div>
-                          <div class="flex space-x-10">
-                            <span
-                              class="cursor-pointer hover:scale-90 duration-150 ease-in-out share_main"
-                            >
-                              {% render 'icon-share', class: 'w-[30px] h-[30px] stroke ' %}
-                            </span>
-                          </div>
                         </div>
 
                       {% when 'vendor' %}
@@ -186,15 +222,37 @@
                         </div>
 
                       {% when 'description' %}
-                        <span {{ block.shopify_attributes }}>
-                          {% if product.description != blank %}
-                            <h4 class=" font-semibold">{{ 'main-product.product_description' | t }}</h4>
-                            <p class="sm:w-3/4 w-full  !text-[1rem] ">
-                              {{ product.description | truncatewords: 50 }}
-                            </p>
+                        <div {{ block.shopify_attributes }}>
+                          {% if product.metafields.custom.product_info.value != blank %}
+                            <div class="flex flex-col gap-5">
+                              {% for item in product.metafields.custom.product_info.value %}
+                                <div class="info_div w-full border-b">
+                                  <h5 class="info_title w-full text-left relative font-semibold md:text-lg text-base cursor-pointer">
+                                    {{ item.info_title }}
+                                  </h5>
+                                  <span class="info_desc">
+                                    {{ item.info_desc | metafield_tag }}
+                                  </span>
+                                </div>
+                              {% endfor %}
+                            </div>
                           {% endif %}
-                        </span>
-
+                        </div>
+                      {% when 'share' %}
+                        <div {{ block.shopify_attributes }} class="flex items-center gap-5">
+                          <span
+                            class="cursor-pointer duration-150 ease-in-out flex items-center gap-3 underline"
+                          >
+                            {% render 'icon-question', class: 'w-5 h-5 stroke' %}
+                            Ask a Question
+                          </span>
+                          <span
+                            class="cursor-pointer duration-150 ease-in-out share_main flex items-center gap-3 underline"
+                          >
+                            {% render 'icon-share', class: 'w-5 h-5 stroke' %}
+                            Share
+                          </span>
+                        </div>
                       {% when 'options' %}
                         <div {{ block.shopify_attributes }} class="flex flex-col gap-[20px]">
                           <input
@@ -214,7 +272,7 @@
                                 {% case block.settings.option_style %}
                                   {% when 'pill' %}
                                     <fieldset
-                                      class=" flex flex-col gap-3 {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
+                                      class="flex flex-col gap-3 {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
                                     >
                                       <div class="flex sm:justify-start justify-center">
                                         <legend class="!text-[1rem] font-semibold">
@@ -383,10 +441,7 @@
                           </div>
                         {% endif %}
                       {% when 'price' %}
-                        <div
-                          class="price-review"
-                          {{ block.shopify_attributes }}
-                        >
+                        <div class="price-review" {{ block.shopify_attributes }}>
                           <div
                             id="product-price"
                             class="price-wrap flex flex-wrap items-center sm:justify-start justify-center gap-[10px]"
@@ -417,9 +472,9 @@
                               </p>
 
                             {% else %}
-                              <h4 class="product-price body-font">
+                              <p class="product-price body-font">
                                 {{ variant.price | money }}
-                              </h4>
+                              </p>
                             {% endif %}
                             {% if variant.unit_price_measurement %}
                               {{ variant.unit_price | money }}
@@ -446,48 +501,50 @@
                           </p>
                         </div>
                       {% when 'pickup' %}
-                        <div {{ block.shopify_attributes }}>
-                          {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
-                          {%- assign pick_up_availabilities = product.selected_or_first_available_variant.store_availabilities
-                            | where: 'pick_up_enabled', true
-                          -%}
-                          <pickup-availability
-                            class="product__pickup-availabilities no-js-hidden sm:text-left text-center flex flex-col sm:items-start items-center"
-                            {% if product.selected_or_first_available_variant.available
-                              and pick_up_availabilities.size > 0
-                            %}
-                              available
-                            {% endif %}
-                            data-base-url="{{ shop.url }}{{ routes.root_url }}"
-                            data-variant-id="{{ product.selected_or_first_available_variant.id }}"
-                            data-has-only-default-variant="{{ product.has_only_default_variant }}"
-                          >
-                            <template>
-                              <pickup-availability-preview class="pickup-availability-preview">
-                                <div class="pickup-availability-info">
-                                  <p class="caption-large">
-                                    {% render 'icon-unavailable' -%}
-                                    {{ 'main-product.unavailable' | t }}
-                                  </p>
-                                  <button class="pickup-availability-button link link--text underlined-link text-btn">
-                                    <a rel="nofollow" href="#hover">{{ 'main-product.unavailable' | t }}</a>
-                                  </button>
-                                </div>
-                              </pickup-availability-preview>
-                            </template>
-                          </pickup-availability>
-                        </div>
+                        {% if pick_up_availabilities.size > 0 %}
+                          <div {{ block.shopify_attributes }}>
+                            {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
+                            {%- assign pick_up_availabilities = product.selected_or_first_available_variant.store_availabilities
+                              | where: 'pick_up_enabled', true
+                            -%}
+                            <pickup-availability
+                              class="product__pickup-availabilities no-js-hidden sm:text-left text-center flex flex-col sm:items-start items-center"
+                              {% if product.selected_or_first_available_variant.available
+                                and pick_up_availabilities.size > 0
+                              %}
+                                available
+                              {% endif %}
+                              data-base-url="{{ shop.url }}{{ routes.root_url }}"
+                              data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                              data-has-only-default-variant="{{ product.has_only_default_variant }}"
+                            >
+                              <template>
+                                <pickup-availability-preview class="pickup-availability-preview">
+                                  <div class="pickup-availability-info">
+                                    <p class="caption-large">
+                                      {% render 'icon-unavailable' -%}
+                                      {{ 'main-product.unavailable' | t }}
+                                    </p>
+                                    <button class="pickup-availability-button link link--text underlined-link text-btn">
+                                      <a rel="nofollow" href="#hover">{{ 'main-product.unavailable' | t }}</a>
+                                    </button>
+                                  </div>
+                                </pickup-availability-preview>
+                              </template>
+                            </pickup-availability>
+                          </div>
+                        {% endif %}
                       {% when 'payment' %}
-                        <div class="single-product-purchase mt-6" {{ block.shopify_attributes }}>
+                        <div class="single-product-purchase" {{ block.shopify_attributes }}>
                           <div
-                            class="button-wrap flex flex-col gap-[20px] sm:w-[50%] w-full"
+                            class="button-wrap flex flex-col gap-5 w-full"
                             {% if settings.cart_settings == 'page' %}
                               data-cart="page"
                             {% endif %}
                           >
                             <button
                               type="submit"
-                              class="border flex items-center font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary min-w-[240px] h-[52px]"
+                              class="flex items-center font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary min-w-[240px] h-[52px]"
                             >
                               <span class="product-add">
                                 {% if variant.available == true %}
@@ -570,8 +627,6 @@
         </div>
       </div>
     </div>
-
-    
   </div>
 </section>
 
@@ -580,37 +635,24 @@
   
   
   
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+const infoDivs = document.querySelectorAll('.info_div');
+
+if(infoDivs){
+  infoDivs.forEach(div =>{
+    div.querySelector('.info_title').addEventListener('click',() =>{
+      div.classList.toggle('active');
+    })
+  })
+}
+
+    
 
   // Product Form Variants
   var product = {{ product | json }}
 
   // Populate Selections
   let newImg = document.createElement("img")
-let newSlide = document.querySelector("#variant_slide")
-
-newSlide.style.display = "none"
+let newSlide = document.querySelectorAll("#variant_slide")
 
 document.querySelectorAll("#product_options input[type='radio'], select.product-variant-dropdown").forEach(radio => {
 radio.addEventListener('change',()=>{
@@ -657,8 +699,10 @@ newImg.setAttribute("loading","lazy")
 newImg.setAttribute("height","100")
 newImg.setAttribute("width","100")
 
-newSlide.style.display = "block"
-newSlide.innerHTML = newImg.outerHTML
+newSlide.forEach(slide=>{
+
+  slide.innerHTML = newImg.outerHTML
+})
 
 }
 
@@ -782,12 +826,48 @@ btn.addEventListener("click", async () => {
 
 
 let ratingDiv = document.querySelector(".star-rating");
-let rating = Number(ratingDiv.getAttribute("data-star"));
-let stars = ratingDiv.querySelectorAll("svg")  
-
-for(let i = 0; i < rating; i++){
-  stars[i].classList.add("rating-active");
+if(ratingDiv){
+  let rating = Number(ratingDiv.getAttribute("data-star"));
+  let stars = ratingDiv.querySelectorAll("svg")  
+  
+  for(let i = 0; i < rating; i++){
+    stars[i].classList.add("rating-active");
+  }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -916,6 +996,3 @@ for(let i = 0; i < rating; i++){
   }
   customElements.define('pickup-availability-drawer', PickupAvailabilityDrawer);
 </script>
-
-
-

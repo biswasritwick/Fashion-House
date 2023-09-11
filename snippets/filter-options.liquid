@@ -82,16 +82,18 @@
         </summary>
 
         <div>
-          {% comment %} <div>
-            <span>{{ filter.active_values.size }}</span>
-          </div> {% endcomment %}
+          {% comment %}
+            <div>
+              <span>{{ filter.active_values.size }}</span>
+            </div>
+          {% endcomment %}
 
           {%- case filter.type -%}
             {%- when 'boolean', 'list' -%}
               <ul class="flex {% if filter.label == 'Color' %}flex-row gap-[10px]{% else %}flex-col gap-[20px]{% endif %}  my-[20px] flex-wrap">
                 {%- for filter_value in filter.values -%}
                   <li
-                    class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}radio-filter{% endif %}"
+                    class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}checkbox-filter{% endif %}"
                     tabindex="0"
                   >
                     {% assign color_swatch = filter_value.label | append: '.jpg' %}
@@ -238,7 +240,7 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
-    <div class="flex flex-col gap-[15px] items-center space-x-4 py-[20px] px-[30px] bg-[#F7F6F6] filter_clear">
+    <div class="flex flex-col gap-[15px] items-center space-x-4 py-[20px] filter_clear">
       <a
         rel="nofollow"
         href="{{ collection.url }}?sort_by={{ collection.sort_by }}"
