@@ -8,24 +8,36 @@
   .single_product_main svg.stroke path {
     stroke: var(--global-font-color);
   }
-  .product-block-wrapper form > div > div:nth-child(2):after {
+  .product-block-wrapper form > div > div:nth-last-child(2):before {
     background-color: var(--global-font-color);
     height: 1px;
     width: 100%;
     display: block;
     content: '';
-    margin-top: 20px;
+    margin-bottom: 20px;
     opacity: 0.5;
+  }
+  .info_div .info_desc {
+    display: none;
+  }
+  .info_div .info_desc.active {
+    display: block;
+  }
+  .info_div .info_title {
+    opacity: 0.5;
+  }
+  .info_div .info_title.active {
+    opacity: 1;
   }
 {% endstyle %}
 <!-- Single Product -->
-<section class="single_product_main border-t border-b">
+<section class="single_product_main xl:py-0 py-5 border-t border-b">
   <div
     class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
     id="single_product_div"
   >
     <div class="grid grid-cols-12">
-      <div class="col-span-12 lg:col-span-6 xl:border-r xl:p-10">
+      <div class="col-span-12 xl:col-span-6 xl:border-r xl:p-10">
         <div class="xl:hidden">
           <div class="swiper singleProductSwiper md:!py-[20px] overflow-hidden mb-6 h-[300px] lg:h-[600px]">
             <div class="swiper-wrapper">
@@ -156,7 +168,7 @@
           {% endfor %}
         </div>
       </div>
-      <div class="col-span-12 lg:col-span-6 flex justify-start flex-col text-left xl:p-10">
+      <div class="col-span-12 xl:col-span-6 flex justify-start flex-col text-left xl:p-10">
         <div>
           <div class="single_product_div flex flex-col gap-[20px] sm:text-left text-center">
             <!-- form content -->
@@ -220,20 +232,34 @@
                             {{ product.vendor }}
                           </p>
                         </div>
-
-                      {% when 'description' %}
-                        <div {{ block.shopify_attributes }}>
-                          {% if product.metafields.custom.product_info.value != blank %}
-                            <div class="flex flex-col gap-5">
-                              {% for item in product.metafields.custom.product_info.value %}
-                                <div class="info_div w-full border-b">
-                                  <h5 class="info_title w-full text-left relative font-semibold md:text-lg text-base cursor-pointer">
-                                    {{ item.info_title }}
-                                  </h5>
-                                  <span class="info_desc">
-                                    {{ item.info_desc | metafield_tag }}
-                                  </span>
+                      {% when 'features' %}
+                        <div {{ block.shopify_attributes }} class="features_div flex items-center">
+                          {% if product.metafields.custom.product_features.value != blank %}
+                            <div class="flex gap-7 w-full overflow-x-scroll">
+                              {% for item in product.metafields.custom.product_features.value limit: 6 %}
+                                <div class="flex items-center gap-3">
+                                  {{ item.image | image_url: width: 100 | image_tag: class: 'w-5 h-5 object-contain' }}
+                                  <p>{{ item.title }}</p>
                                 </div>
+                              {% endfor %}
+                            </div>
+                          {% endif %}
+                        </div>
+                      {% when 'description' %}
+                        <div {{ block.shopify_attributes }} class="info_div">
+                          {% if product.metafields.custom.product_info.value != blank %}
+                            <div class="flex gap-10 w-full overflow-x-scroll pb-3">
+                              {% for item in product.metafields.custom.product_info.value limit: 6 %}
+                                <h5 class="info_title {% if forloop.first %}active{% endif %} text-left whitespace-nowrap relative font-semibold !text-base cursor-pointer body-font">
+                                  {{ item.info_title }}
+                                </h5>
+                              {% endfor %}
+                            </div>
+                            <div class="w-full">
+                              {% for item in product.metafields.custom.product_info.value %}
+                                <p class="info_desc {% if forloop.first %}active{% endif %}">
+                                  {{ item.info_desc | metafield_tag }}
+                                </p>
                               {% endfor %}
                             </div>
                           {% endif %}
@@ -635,12 +661,63 @@
   
   
   
-const infoDivs = document.querySelectorAll('.info_div');
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+const infoDivs = document.querySelectorAll('.info_title');
 
 if(infoDivs){
-  infoDivs.forEach(div =>{
-    div.querySelector('.info_title').addEventListener('click',() =>{
-      div.classList.toggle('active');
+  infoDivs.forEach((div,index) =>{
+    div.addEventListener('click',() =>{ 
+      infoDivs.forEach(el=>{
+        if(el.classList.contains("active")){
+          el.classList.remove("active")
+        }
+      })  
+      div.classList.add("active")   
+      document.querySelectorAll(`.info_desc`).forEach(el=>{
+        if(el.classList.contains("active")){
+
+          el.classList.remove("active")
+        }
+      })
+      document.querySelector(`.info_desc:nth-child(${index + 1})`).classList.add("active")
     })
   })
 }
@@ -834,14 +911,6 @@ if(ratingDiv){
     stars[i].classList.add("rating-active");
   }
 }
-
-
-
-
-
-
-
-
 
 
 

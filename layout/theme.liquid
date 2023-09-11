@@ -11,7 +11,6 @@
       href="https://cdn.shopify.com"
       crossorigin
     >
-    
 
     {% comment %} favicon {% endcomment %}
 
@@ -87,8 +86,14 @@
         --header-font-family: {{ settings.type_header_font.family }}, {{ settings.type_body_font.fallback_families }};
         --body-font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
 
-        --heading-font-scale: {{ settings.heading_scale }};
-        --body-font-scale: {{ settings.body_scale }};
+        /* Font Sizes */
+
+        --page-title-font-size: {{ settings.page_title_font_size }}px;
+        --section-title-font-size: {{ settings.section_title_font_size }}px;
+        --heading-font-size: {{ settings.heading_font_size }}px;
+        --sub-heading-font-size: {{ settings.sub_heading_font_size }}px;
+        --body-font-size: {{ settings.body_font_size }}px;
+        --caption-font-size: {{ settings.caption_font_size }}px;
 
         --button-opacity: {{ settings.buttons_opacity }};
         --button-border-thickness: {{ settings.buttons_border_thickness }}px;
@@ -157,16 +162,11 @@
     {{ 'tailwind_output.css' | asset_url | stylesheet_tag }}
     {{ 'swiper.css' | asset_url | stylesheet_tag }}
 
-    
-
     {% comment %} Global JS {% endcomment %}
     <script src="{{ 'alpine.min.js' | asset_url }}" defer></script>
     <script src="{{ 'swiper.js' | asset_url }}" defer></script>
     <script src="{{ 'url-parse.min.js' | asset_url }}" defer></script>
     <script src="{{ 'global.js' | asset_url }}" defer></script>
-
-
-    
 
     {{ content_for_header }}
 
@@ -237,9 +237,6 @@
     {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
       {% section 'cart-drawer' %}
     {% endif %}
-
-    
-
 
     <main
       id="MainContent"

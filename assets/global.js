@@ -223,53 +223,59 @@ window.addEventListener("load",(e)=>{
 
 function quantityCounter(){
   const quantityCounters = document.querySelectorAll('.quantity-counter');
-  quantityCounters.forEach((counter) => {
-    const decreaseButton = counter.querySelector('.decrease');
-    const increaseButton = counter.querySelector('.increase');
-    const quantityInput = counter.querySelector('.quantity');
-
-    const totalCount = document.getElementById('total-count');
-    const incrementCount = document.getElementById('increment-count');
-    const decrementCount = document.getElementById('decrement-count');
-
-    var count = 1;
-    totalCount.innerHTML = count;
-
-    const handleIncrement = () => {
-      count++;
-      totalCount.innerHTML = count;
-    };
-
-    const handleDecrement = () => {
-      count--;
-      totalCount.innerHTML = count;
-    };
-
-    incrementCount.addEventListener('click', handleIncrement);
-    decrementCount.addEventListener('click', handleDecrement);
-
-    decreaseButton.addEventListener('click', () => {
-      let quantity = parseInt(quantityInput.value);
-      quantity = Math.max(1, quantity - 1);
-      quantityInput.value = quantity;
-      toggleButtonState(quantity, decreaseButton, increaseButton);
-    });
-
-    increaseButton.addEventListener('click', () => {
-      let quantity = parseInt(quantityInput.value);
-      quantity = Math.min(100, quantity + 1);
-      quantityInput.value = quantity;
-      toggleButtonState(quantity, decreaseButton, increaseButton);
-      //quantitySpan.innerText = quantity;
-    });
-
-    quantityInput.addEventListener('input', () => {
+  if(quantityCounters){
+    quantityCounters.forEach((counter) => {
+      const decreaseButton = counter.querySelector('.decrease');
+      const increaseButton = counter.querySelector('.increase');
+      const quantityInput = counter.querySelector('.quantity');
+  
+      let totalCount = document.getElementById('total-count');
+      const incrementCount = document.getElementById('increment-count');
+      const decrementCount = document.getElementById('decrement-count');
+  
+      let handleIncrement = ""
+      let handleDecrement = ""   
+         if(totalCount){
+        var count = 1;
+        totalCount.innerHTML = count;
+    
+       handleIncrement = () => {
+          count++;
+          totalCount.innerHTML = count;
+        };
+    
+        handleDecrement = () => {
+          count--;
+          totalCount.innerHTML = count;
+        };
+        
+        incrementCount.addEventListener('click', handleIncrement);
+        decrementCount.addEventListener('click', handleDecrement);
+      }
+  
+      decreaseButton.addEventListener('click', () => {
+        let quantity = parseInt(quantityInput.value);
+        quantity = Math.max(1, quantity - 1);
+        quantityInput.value = quantity;
+        toggleButtonState(quantity, decreaseButton, increaseButton);
+      });
+  
+      increaseButton.addEventListener('click', () => {
+        let quantity = parseInt(quantityInput.value);
+        quantity = Math.min(100, quantity + 1);
+        quantityInput.value = quantity;
+        toggleButtonState(quantity, decreaseButton, increaseButton);
+        //quantitySpan.innerText = quantity;
+      });
+  
+      quantityInput.addEventListener('input', () => {
+        toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton);
+        //quantitySpan.innerText = quantityInput.value;
+      });
+  
       toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton);
-      //quantitySpan.innerText = quantityInput.value;
     });
-
-    toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton);
-  });
+  }
 
   function toggleButtonState(quantity, decreaseButton, increaseButton) {
     decreaseButton.disabled = quantity <= 1;

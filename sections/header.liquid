@@ -37,18 +37,18 @@
         fill:transparent !important;
         stroke: {{ section.settings.header_content_color }} !important;
       }
-      .header_2 .nav-right *:not(input),
-      .header_2 .nav-logo *:not(input){
+      .header_2:not(:hover,.sticky-active) .nav-right *:not(input),
+      .header_2:not(:hover,.sticky-active) .nav-logo *:not(input){
         color: var(--global-font-color) !important;
         border-color:var(--global-font-color);
       }
-      .header_2 .nav-logo h1{
+      .header_2:not(:hover,.sticky-active) .nav-logo h1{
         filter:brightness(.5);
       }
-      .header_2 .nav-right svg path{
+      .header_2:not(:hover,.sticky-active) .nav-right svg path{
        fill:var(--global-font-color) !important;
       }
-      .header_2 .nav-right svg.stroke path{
+      .header_2:not(:hover,.sticky-active) .nav-right svg.stroke path{
         fill:transparent !important;
         stroke: var(--global-font-color) !important;
       }
@@ -94,7 +94,10 @@
             }
 
             @media screen and (max-width: 1200px){
-              #header_main:hover:after, header#header_main.sticky-active:after{
+              #header_main:not(.hamburger-active):hover:after, header#header_main.sticky-active:after{
+                opacity:1 !important;
+              }
+              header#header_main.sticky-active.hamburger-active:after{
                 opacity:1 !important;
               }
 
@@ -158,7 +161,7 @@
         class="w-full h-full absolute left-0 top-0 scale-y-0 pointer-events-none pt-20 overflow-auto"
         id="nav_link_list"
       >
-        <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-[350px] xl:h-full overflow-auto">
+        <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto sm:h-[200px] h-[350px] md:h-[350px] xl:h-full overflow-auto">
           <nav class="w-full grid grid-cols-12 gap-5">
             <ul class="flex flex-col gap-5 col-span-12 xl:col-span-5" id="nav_left">
               {% for link in linklists['main-menu'].links limit: 8 %}
@@ -301,7 +304,7 @@
           </nav>
         </div>
         <div class="flex flex-col xl:hidden items-center absolute bottom-0 gap-5 left-0 border-t py-6 w-full">
-          <div class="flex flex-col items-center">
+          <div class="flex flex-col gap-3 items-center">
             <p>Follow Us:</p>
             <ul class="flex items-center justify-center gap-4">
               {% if settings.social_instagram_link != blank %}
