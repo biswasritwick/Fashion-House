@@ -1,0 +1,126 @@
+{% style %}
+.shopify-section-{{ section.id }}{
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100dvh;
+    margin-top: {{ section.settings.section_margin_top }};
+    margin-bottom: {{ section.settings.section_margin_bottom }};
+}
+.text-alignment{
+    justify-content: {{ section.settings.text_alignment }};
+    align-items: center;
+}
+.page-title{
+    color: {{ block.settings.color }} !important;
+}
+.overlay-span{
+    background: {{ section.settings.overlay_color }};
+    opacity: calc({{ section.settings.overlay_range }}/10);
+}
+{% endstyle %}
+<section class="shopify-section-{{ section.id }}" style="{% if section.settings.background_image != blank %} background: url('{{ section.settings.background_image | image_url }}');{% endif %}">
+    <span class=" overlay-span absolute top-0 left-0 w-full h-full pointer-events-none"></span>
+    {% if section.settings.background_image == blank %}
+        <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">{{ 'lifestyle-2' | placeholder_svg_tag: 'w-full' }}</span>
+    {% endif %}
+    <div class="container mx-auto h-full">
+        <div class="h-full flex text-alignment">
+            {% for block in section.blocks %}
+                {% case block.type %}
+                    {% when 'title' %}
+                        {% if block.settings.title != blank %}
+                            <h2 class="z-10" style="color:{{ block.settings.color }}!important;">{{ block.settings.title }}</h2>
+                            {% else %}
+                                <h2>Title</h2>
+                        {% endif %}
+                    {% else %}
+                {% endcase %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% schema %}
+    {
+        "name": "hero-section",
+        "settings": [
+            {
+              "type": "range",
+              "id": "section_margin_top",
+              "default": 0,
+              "max": 100,
+              "min": 0,
+              "step": 10,
+              "label": "Section Margin Top"
+            },
+            {
+              "type": "range",
+              "id": "section_margin_bottom",
+              "default": 0,
+              "max": 100,
+              "min": 0,
+              "step": 10,
+              "label": "Section Margin bottom",
+              "unit": "px"
+            },
+            {
+                "type": "image_picker",
+                "id": "background_image",
+                "label": "Background Image"
+            },
+            {
+                "type": "select",
+                "id": "text_alignment",
+                "label": "Text Alignment",
+                "default": "center",
+                "options": [
+                    {
+                        "label": "Left", 
+                        "value": "left"
+                    },
+                    {
+                        "label": "Center", 
+                        "value": "center"
+                    },
+                    {
+                        "label": "Right", 
+                        "value": "right"
+                    }
+                ]
+            },
+            {
+                "type": "color",
+                "id": "overlay_color",
+                "label": "Overlay Color"
+            },
+            {
+                "type": "range",
+                "id": "overlay_range",
+                "label": "Overlay Range",
+                "max": 10,
+                "min": 0,
+                "step": 1,
+                "default": 4,
+                "unit": "px"
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Title",
+                "type": "title",
+                "limit": 1,
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "title",
+                        "label": "Title"
+                    },
+                    {
+                        "type": "color",
+                        "id": "color",
+                        "label": "Text Color"
+                    }
+                ]
+            }
+        ]
+    }
+{% endschema %}
