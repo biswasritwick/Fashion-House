@@ -1,4 +1,8 @@
 {% style %}
+  .overlay{
+    background-color: {{ section.settings.overlay_color }};
+    opacity: calc({{ section.settings.overlay_value }}/10);
+  }
   @media only screen and (max-width: 980px){
     #announcement-bar{
       margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
@@ -18,10 +22,7 @@
       {{- 'lifestyle-1' | placeholder_svg_tag: 'w-full' -}}
     </span>
   {% endif %}
-  <span
-    class="overlay absolute left-0 top-0 w-full h-full"
-    style="background-color: {{ section.settings.overlay_color }}{{ section.settings.overlay_value }} ;"
-  ></span>
+  <span class="overlay absolute left-0 top-0 w-full h-full"></span>
   <div class="close-btn h-full absolute top-0 sm:right-[20px] right-[10px] flex items-center cursor-pointer duration-150 ease-in- z-50">
     {% render 'icon-close', color: section.settings.content_color, class: 'w-[20px] h-[20px]' %}
   </div>
@@ -41,8 +42,7 @@
                     widths: '165, 360, 535, 750, 1070, 1500',
                     class: 'object-cover w-auto sm:translate-x-[20px] h-full w-full'
                 }}
-              {% else %}
-                {{ 'product-3' | placeholder_svg_tag: 'w-[100px] translate-y-[-34px]' }}
+              {% else %}                
               {% endif %}
             </li>
           {% when 'text' %}
@@ -95,18 +95,18 @@
     },
     {
       "type": "color",
+      "label": "t:section.announcement-bar.settings.overlay_color",
       "id": "overlay_color",
-      "default": "#000",
-      "label": "t:section.announcement-bar.settings.overlay_color"
+      "default": "#000"
     },
     {
       "type": "range",
       "id": "overlay_value",
       "label": "t:section.announcement-bar.settings.overlay_value",
-      "max": 90,
+      "max": 10,
       "min": 0,
-      "default": 20,
-      "step": 10
+      "step": 1,
+      "default": 10
     },
     {
       "type": "color",
@@ -166,7 +166,7 @@
       "settings": {
         "top_bar_bg": "shopify:\/\/shop_images\/announcement.jpg",
         "overlay_color": "#000000",
-        "overlay_value": 20,
+        "overlay_value": 10,
         "content_color": "#ffffff"
       },
       "blocks": [

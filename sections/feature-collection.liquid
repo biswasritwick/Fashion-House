@@ -43,13 +43,13 @@
     <span class=" absolute top-0 left-0 w-full h-full" style="background:{{ section.settings.side_banner_color }};"></span>
   </div>
   <div class="absolute top-0 left-0 h-full w-full flex items-center justify-end gap-5 flex-col py-[40px] px-[15px]">
-    <h2 class="text-center duration-300 ease" style="color:{{ section.settings.banner_content_color }};">
+    <h4 class="text-center duration-300 ease" style="color:{{ section.settings.banner_content_color }};">
        {% if section.settings.side_banner_title != blank %}
        {{ section.settings.side_banner_title }}
         {% else %}
         {{ 'feature-collection.card_title' | t }}
        {% endif %}
-      </h2>
+      </h4>
     <a class="duration-300 ease-in" href="">
       {% render 'btn-secondary' src: 'View Collection', class: 'side-banner-button custom', color: section.settings.banner_content_color %}
     </a>

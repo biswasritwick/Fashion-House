@@ -26,11 +26,7 @@
           >
         </span>
       {% else %}
-        {% if settings.btn_secondary_icon != blank %}
-          {{ settings.btn_secondary_icon | image_url: width: 100 | image_tag: class: class }}
-        {% else %}
-          {% render 'icon-chevron-right', class: class %}
-        {% endif %}
+
       {% endif %}
     {% endfor %}
   </span>
