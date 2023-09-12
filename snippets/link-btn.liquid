@@ -1,12 +1,19 @@
 <a
   rel="nofollow"
   href="{{ href }}"
-  class="
-  font-normal
-  {% if text-base == true %}text-base
+  class="{{ class }} inline-flex items-center gap-3 font-normal link-btn relative w-fit cursor-pointer underline group/link-btn"
+  {% if color != blank %}
+    style="color:{{ color }};"
+  {% endif %}
+>
+  {% if text != blank %}
+    {{- text -}}
   {% else %}
-    text-lg{% endif %}
-  link-btn relative w-fit inline-block cursor-pointer">
-  {{- text -}}
-  <div class="link_line"></div>
+    Shop Now
+  {% endif %}
+  {% if icon != blank %}
+    <span class="duration-200 ease-in-out group-hover/link-btn:translate-x-2">
+      {{ icon | image_url: width: 100 | image_tag: class: 'w-4 h-4 object-contain' }}
+    </span>
+  {% endif %}
 </a>

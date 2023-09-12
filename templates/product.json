@@ -77,13 +77,45 @@
       ],
       "settings": {
         "section_margin_top": 0,
-        "section_margin_bottom": 40,
+        "section_margin_bottom": 60,
         "products_per_row": 3,
         "enable_sticky_bar":true,
         "bar_bg":"#000",
         "bar_content":"#fff"
       }
     },      
+    "image-banner":{
+      "type":"image-banner",
+      "settings":{
+        "margin_top":0,
+        "margin_bottom": 60,
+        "height":800,
+        "overlay_color":"#000",
+        "overlay_opacity":4,
+        "featured_image":"shopify:\/\/shop_images\/image-banner.jpg",
+        "content_color":"#fff"
+      },
+      "blocks":{
+        "title":{
+          "type":"title",
+          "settings":{
+            "title_text":"Formal wears Up to 30% Off"
+          }
+        },
+        "button":{
+          "type":"button",
+          "settings":{
+            "button_icon":"shopify:\/\/shop_images\/image-banner-icon.svg",
+            "button_text":"Shop Now",
+            "button_url":"shopify:\/\/collections"
+          }
+        }
+      },
+      "block_order":[
+        "title",
+        "button"
+      ]
+    },
     "product-review": {
       "type": "product-review",
       "blocks": {
@@ -134,6 +166,7 @@
   "order": [
     "breadcrumb",
     "main-product",
+    "image-banner",
     "product-review",
     "related-product"
   ]

@@ -1,0 +1,170 @@
+{% style %}
+  #{{ section.id }}.image-banner-main{
+    min-height:{{ section.settings.height }}px;
+  }
+
+  @media screen and (max-width:767px){
+    #{{ section.id }}.image-banner-main{
+    min-height:550px;
+  }
+  }
+{% endstyle %}
+<section
+  style="margin-top:{{ section.settings.margin_top }}px;margin-bottom:{{ section.settings.margin_bottom }}px;background-image: url('{{ section.settings.featured_image | image_url: width: 1000 }}');"
+  class="relative bg-cover bg-no-repeat flex items-center justify-center image-banner-main"
+  id="{{ section.id }}"
+>
+  <span
+    class="absolute left-0 top-0 h-full w-full z-10"
+    style="background-color: {{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
+  ></span>
+  <div
+    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto py-10 relative z-30 flex flex-col gap-3"
+    style="align-items: {% case section.settings.text_align %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %};"
+  >
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'title' %}
+          <h3
+            class="!text-[2.5rem] lg:!text-[4rem]"
+            style="color:{{ section.settings.content_color }};text-align:{{ section.settings.text_align }};"
+          >
+            {{ block.settings.title_text | escape }}
+          </h3>
+        {% when 'button' %}
+          {% if block.settings.button_url != blank %}
+            {% render 'link-btn',
+              text: block.settings.button_text,
+              href: block.settings.button_url,
+              icon: block.settings.button_icon,
+              color: section.settings.content_color
+            %}
+          {% endif %}
+        {% else %}
+
+      {% endcase %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image Banner",
+  "settings": [
+    {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "id": "margin_top",
+      "step": 10,
+      "label": "Margin Top",
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "id": "margin_bottom",
+      "step": 10,
+      "label": "Margin Bottom",
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "min": 500,
+      "max": 800,
+      "id": "height",
+      "step": 50,
+      "label": "Section Height",
+      "default": 500,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000"
+    },
+    {
+      "type": "range",
+      "min": 0,
+      "max": 10,
+      "id": "overlay_opacity",
+      "step": 1,
+      "label": "Overlay Opacity",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text Align",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "Featured Image"
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "label": "Content Color",
+      "default": "#fff"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Title",
+      "type": "title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_text",
+          "label": "Title Text",
+          "default": "Formal wears Up to 30% Off"
+        }
+      ]
+    },
+    {
+      "name": "Button",
+      "type": "button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "button_icon",
+          "label": "Button Icon"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button URL"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
