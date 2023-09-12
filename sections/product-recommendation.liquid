@@ -12,9 +12,9 @@
             assign items_row = section.settings.post_row_limit | plus: 0
           %}
           {% if product_view == 'grid' %}
-            <h2 class=" lg:mb-[40px] sm:mb-[32px] mb-[20px] sm:text-left text-center">
+            <h4 class=" lg:mb-[40px] sm:mb-[32px] mb-[20px] sm:text-left text-center">
               {{ section.settings.section_title }}
-            </h2>
+            </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 {% case items_row %}{% when '1' %}lg:grid-cols-1{% when '2' %}lg:grid-cols-2{% when '3' %}lg:grid-cols-3{% when '4' %}lg:grid-cols-4{% endcase %}  gap-[20px]">
               {% for product in recommendations.products limit: items_number %}
                 {% if product.available %}
@@ -30,7 +30,7 @@
               data-count="{{ items_row }}"
               id="recommendations-swiper"
             >
-              <h2 class="sm:text-left text-center mb-[40px]">{{ section.settings.section_title }}</h2>
+              <h4 class="sm:text-left text-center mb-[40px]">{{ section.settings.section_title }}</h4>
               <div class="swiper-wrapper pb-10">
                 {% for product in recommendations.products limit: items_number %}
                   {% if product.available %}
