@@ -664,6 +664,10 @@ video {
   top: auto !important;
 }
 
+.-bottom-16 {
+  bottom: -4rem;
+}
+
 .-bottom-52 {
   bottom: -13rem;
 }
@@ -678,6 +682,10 @@ video {
 
 .bottom-12 {
   bottom: 3rem;
+}
+
+.bottom-16 {
+  bottom: 4rem;
 }
 
 .bottom-2 {
@@ -870,26 +878,6 @@ video {
 
 .top-full {
   top: 100%;
-}
-
-.bottom-\[-5rem\] {
-  bottom: -5rem;
-}
-
-.bottom-16 {
-  bottom: 4rem;
-}
-
-.-bottom-16 {
-  bottom: -4rem;
-}
-
-.bottom-\[-4\.5rem\] {
-  bottom: -4.5rem;
-}
-
-.bottom-\[-4rem\] {
-  bottom: -4rem;
 }
 
 .-z-10 {
@@ -1758,6 +1746,10 @@ video {
   height: 700px;
 }
 
+.h-\[70px\] {
+  height: 70px;
+}
+
 .h-\[80px\] {
   height: 80px;
 }
@@ -1786,10 +1778,6 @@ video {
 
 .h-screen {
   height: 100vh;
-}
-
-.h-\[70px\] {
-  height: 70px;
 }
 
 .max-h-\[100px\] {
@@ -2107,10 +2095,6 @@ video {
   min-width: 14rem !important;
 }
 
-.min-w-\[20\%\] {
-  min-width: 20%;
-}
-
 .min-w-\[200px\] {
   min-width: 200px;
 }
@@ -2310,6 +2294,16 @@ video {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)) !important;
 }
 
+.-translate-y-12 {
+  --tw-translate-y: -3rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-y-16 {
+  --tw-translate-y: -4rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
 .-translate-y-20 {
   --tw-translate-y: -5rem;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
@@ -2412,21 +2406,6 @@ video {
 
 .translate-y-\[-50px\] {
   --tw-translate-y: -50px;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-
-.-translate-y-16 {
-  --tw-translate-y: -4rem;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-
-.-translate-y-12 {
-  --tw-translate-y: -3rem;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-
-.-translate-y-\[-70px\] {
-  --tw-translate-y: 70px;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -3282,9 +3261,19 @@ video {
   --tw-border-opacity: 0.5;
 }
 
+.\!bg-\[\#27272A\] {
+  --tw-bg-opacity: 1 !important;
+  background-color: rgb(39 39 42 / var(--tw-bg-opacity)) !important;
+}
+
 .\!bg-\[\#a4a4a4\] {
   --tw-bg-opacity: 1 !important;
   background-color: rgb(164 164 164 / var(--tw-bg-opacity)) !important;
+}
+
+.\!bg-black {
+  --tw-bg-opacity: 1 !important;
+  background-color: rgb(0 0 0 / var(--tw-bg-opacity)) !important;
 }
 
 .\!bg-transparent {
@@ -3456,16 +3445,6 @@ video {
 .bg-white {
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity));
-}
-
-.\!bg-black {
-  --tw-bg-opacity: 1 !important;
-  background-color: rgb(0 0 0 / var(--tw-bg-opacity)) !important;
-}
-
-.\!bg-\[\#27272A\] {
-  --tw-bg-opacity: 1 !important;
-  background-color: rgb(39 39 42 / var(--tw-bg-opacity)) !important;
 }
 
 .bg-opacity-20 {
@@ -4593,6 +4572,11 @@ video {
   color: rgb(255 255 255 / var(--tw-text-opacity)) !important;
 }
 
+.\!text-white {
+  --tw-text-opacity: 1 !important;
+  color: rgb(255 255 255 / var(--tw-text-opacity)) !important;
+}
+
 .text-\[\#5A9DE5\] {
   --tw-text-opacity: 1;
   color: rgb(90 157 229 / var(--tw-text-opacity));
@@ -4646,11 +4630,6 @@ video {
 .text-white {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity));
-}
-
-.\!text-white {
-  --tw-text-opacity: 1 !important;
-  color: rgb(255 255 255 / var(--tw-text-opacity)) !important;
 }
 
 .text-opacity-50 {
@@ -5101,21 +5080,8 @@ video {
   left: 1.5rem;
 }
 
-.group\/product-item:hover .group-hover\/product-item\:bottom-\[-5rem\] {
-  bottom: -5rem;
-}
-
 .group\/collection:hover .group-hover\/collection\:h-\[800px\] {
   height: 800px;
-}
-
-.group\/product-item:hover .group-hover\/product-item\:h-full {
-  height: 100%;
-}
-
-.group\/product-item:hover .group-hover\/product-item\:h-fit {
-  height: -moz-fit-content;
-  height: fit-content;
 }
 
 .group\/collection:hover .group-hover\/collection\:w-\[800px\] {
@@ -5147,6 +5113,11 @@ video {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
+.group\/product-item:hover .group-hover\/product-item\:translate-y-0 {
+  --tw-translate-y: 0px;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
 .group:hover .group-hover\:translate-x-\[0rem\] {
   --tw-translate-x: 0rem;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
@@ -5154,11 +5125,6 @@ video {
 
 .group:hover .group-hover\:translate-x-\[10rem\] {
   --tw-translate-x: 10rem;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-
-.group\/product-item:hover .group-hover\/product-item\:translate-y-0 {
-  --tw-translate-y: 0px;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
