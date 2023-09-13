@@ -1,0 +1,75 @@
+
+<section style="margin-top:{{ section.settings.section_margin_top }}px;margin-bottom:{{ section.settings.section_margin_bottom }}px;">
+    <div class="container mx-auto ">
+        <div class="mb-5"><h2 class="text-center">{{ section.settings.section_heading }}</h2></div>
+        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-10 sm:gap-20">
+            {% for block in section.blocks %}
+                {% case block.type %}
+                    {% when 'icon' %}
+                        <div>
+                            <figure class="w-full overflow-hidden h-full">
+                                {% if block.settings.icon != blank %}
+                                  {{
+                                    block.settings.icon
+                                    | image_url: width: 1400
+                                    | image_tag:
+                                      class: ' object-contain w-auto h-auto  mx-auto'
+                                  }}
+                                {% else %}
+                                  {{ 'collection-1' | placeholder_svg_tag: 'h-full w-[200px] bg-[#ccc]' }}
+                                {% endif %}
+                            </figure>
+                        </div>
+                    {% else %}
+                        
+                {% endcase %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% schema %}
+    {
+        "name": "Brands",
+        "settings": [
+            {
+              "type": "range",
+              "id": "section_margin_top",
+              "default": 0,
+              "max": 100,
+              "min": 0,
+              "step": 10,
+              "label": "Margin Top",
+              "unit": "px"
+            },
+            {
+              "type": "range",
+              "id": "section_margin_bottom",
+              "default": 60,
+              "max": 100,
+              "min": 0,
+              "step": 10,
+              "label": "Margin Bottom",
+              "unit": "px"
+            },
+            {
+                "type": "text",
+                "id": "section_heading",
+                "label": "Section Heading"
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Icon",
+                "limit": 10,
+                "type": "icon",
+                "settings": [
+                    {
+                        "type": "image_picker",
+                        "id": "icon",
+                        "label": "Logo"
+                    }
+                ]
+            }
+        ]
+    }
+{% endschema %}

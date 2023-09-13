@@ -34,49 +34,37 @@
       {{ 'lifestyle-2' | placeholder_svg_tag: ' mx-auto w-full bg-white' }}
     </div>
   {% endif %}
-  <span
-    class="
-      absolute
-      top-0 left-0 w-full h-full z-20
-"
-    style="background:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
-  ></span>
-  <div
-    class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40"
-    style="padding-top:{{ section.settings.section_padding }}px;padding-bottom:{{ section.settings.section_padding }}px;"
-  >
+  <span class=" absolute top-0 left-0 w-full h-full z-20" style="background:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"></span>
+  <div class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40"
+    style="padding-top:{{ section.settings.section_padding }}px;padding-bottom:{{ section.settings.section_padding }}px;">
     {% assign collection = section.settings.collection %}
 
-    <div
-      class="flex flex-col gap-[20px] banner-inner"
-      style="
-        text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
-        align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
-      "
-      data-handle="{{ collection.handle }}"
-    >
-      <h2
-        style="color:{{ section.settings.text_color }};"
-        class="font-semibold text-center leading-none{% if section.settings.text_align == "center" %} md:text-center {% elsif section.settings.text_align == "right" %} md:text-right {% else %} md:text-left {% endif %} "
-      >
-        {% if collection.title %}
-          {{ collection.title | upcase }}
-        {% else %}
-          {{ 'collection-banner.title' | t }}
-        {% endif %}
-      </h2>
-
-      <span class="max-w-[34rem] inline-block md:text-base text-sm" style="color:{{ section.settings.text_color }};">
-        {% if collection.description %}
-          {{ collection.description | truncatewords: 25 }}
-        {% else %}
-          {{ 'collection-banner.text' | t }}
-        {% endif %}
-      </span>
-
-      <a href="{{ collection.url }}" rel="nofollow" class="w-fit block mt-[40px]">
-        {% render 'btn-primary', class: 'collection-banner-button', src: 'Explore Collection' %}
-      </a>
+    <div class="flex flex-col gap-[20px] banner-inner"
+     style="text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
+        align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+      data-handle="{{ collection.handle }}">
+      {% if section.settings.custome_title != blank %}
+        <h3 style="color:{{ section.settings.text_color }};">{{ section.settings.custome_title }}</h3>
+      {% endif %}
+      {% if section.settings.title == true %}
+        <h2 style="color:{{ section.settings.text_color }};" class="font-semibold text-center leading-none{% if section.settings.text_align == "center" %} md:text-center {% elsif section.settings.text_align == "right" %} md:text-right {% else %} md:text-left {% endif %} ">
+          {% if collection.title %}
+            {{ collection.title | upcase }}
+          {% else %}
+            {{ 'collection-banner.title' | t }}
+          {% endif %}
+        </h2>
+      {% endif %}
+      {% if section.settings.description == true %}
+        <span class="max-w-[34rem] inline-block md:text-base text-sm" style="color:{{ section.settings.text_color }};">
+            {% if collection.description %}
+              {{ collection.description | truncatewords: 25 }}
+            {% else %}
+              {{ 'collection-banner.text' | t }}
+            {% endif %}
+        </span>
+      {% endif %}
+      <a href="{{ collection.url }}" rel="nofollow" class="w-fit block mt-[40px]"> {% render 'btn-primary', class: 'collection-banner-button', src: 'Explore Collection' %}</a>
     </div>
   </div>
 </section>
@@ -112,6 +100,22 @@
       "default": 60,
       "label": "t:section.collection-banner.settings.section_padding",
       "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "custome_title",
+      "label": "Custome Title",
+      "default": "Formal wears Up to 30% Off"
+    },
+    {
+      "type": "checkbox",
+      "id": "title",
+      "label": "Show Collection Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "description",
+      "label": "Show Collection Description"
     },
     {
       "type": "collection",

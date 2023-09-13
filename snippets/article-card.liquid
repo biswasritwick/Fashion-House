@@ -53,16 +53,8 @@
   <div class="group/article article-card grid grid-cols-12 w-full sm:gap-[30px] {{ class }} xl:p-[50px] px-[20px] py-[30px] sm:p-[40px] lg:py-[60px] lg:px-[60px] border border-[#403B3A] rounded-[10px] mb-[40px]">
     <div class="lg:mb-4 relative col-span-12 xl:col-span-6">
       {% if article.image != blank %}
-        <a
-          rel="nofollow"
-          href="{{ article.url }}"
-          class="overflow-hidden h-[250px] sm:h-[300px] lg:h-[500px] block relative"
-        >
-          <img
-            alt="{{ article.image.alt }}"
-            class="object-cover w-full h-full hover:scale-110 blog"
-            src="{{ article.image | image_url }}"
-            loading="lazy"
+        <a rel="nofollow" href="{{ article.url }}" class="overflow-hidden h-[250px] sm:h-[300px] lg:h-[500px] block relative">
+          <img alt="{{ article.image.alt }}" class="object-cover w-full h-full hover:scale-110 blog" src="{{ article.image | image_url }}" loading="lazy"
             srcset="
               {%- if article.image.width >= 100 -%}{{ article.image | image_url: width: 100 }} 100w,{%- endif -%}
               {%- if article.image.width >= 375 -%}{{ article.image | image_url: width: 375 }} 375w,{%- endif -%}
@@ -79,8 +71,7 @@
             widths="50,100,165, 360, 535, 750, 1070, 1500"
             sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
             width="{{ article.image.width }}"
-            height="auto"
-          >
+            height="auto">
         </a>
       {% else %}
         <div class="overflow-hidden h-[250px] lg:h-[500px] block relative">
@@ -165,7 +156,7 @@
         </div>
       {% endif %}
     </div>
-    <div class="relative article_card" style="text-align:{{ settings.blog_card_text_alignment }};">
+    <div class="relative article_card" style="color: {{ section.settings.content_color }}; text-align:{{ settings.blog_card_text_alignment }};">
       <a rel="nofollow" href="{{ article.url }}">
         <p class="font-semibold">
           {{ article.title }}
@@ -183,7 +174,7 @@
           {%- endif %}
         </p>
         {% if show_author == true %}
-          <p class="font-normal text-base text-primary">By {{ article.author -}}</p>
+          <p class="font-normal text-base">By {{ article.author -}}</p>
         {%- endif -%}
       </div>
     </div>
