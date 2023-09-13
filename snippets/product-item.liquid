@@ -28,7 +28,7 @@
             <img
               src="{{ product.images[0] | image_url }}"
               alt="{{ product.images[0].alt }}"
-              class="relative w-full h-full object-contain duration-500 ease-in-out group-hover/item:opacity-0"
+              class="relative w-full h-full object-cover duration-500 ease-in-out group-hover/item:opacity-0"
               loading="lazy"
               sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
               srcset="
@@ -50,7 +50,7 @@
             <img
               src="{{ product.images[1] | image_url }}"
               alt="{{ product.images[1].alt }}"
-              class="w-full h-full object-contain duration-500 absolute left-0 top-0 z-[20] ease-in-out opacity-0 group-hover/item:opacity-100"
+              class="w-full h-full object-cover duration-500 absolute left-0 top-0 z-[20] ease-in-out opacity-0 group-hover/item:opacity-100"
               sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
               srcset="
                             {%- if product.images[1].width >= 100 -%}{{ product.images[1] | image_url: width: 100 }} 100w,{%- endif -%}
@@ -127,7 +127,7 @@
                         {%- if image.width >= 3840 -%}{{ image | image_url: width: 3840 }} 3840w,{%- endif -%}
                         {{ image | image_url }} {{ image.width }}w
                       "
-                      class="relative w-full h-full object-contain"
+                      class="relative w-full h-full object-cover"
                       loading="lazy"
                       width="{{ image.width }}"
                       height="auto"
@@ -196,7 +196,7 @@
                 {%- if product.featured_image.width >= 3840 -%}{{ product.featured_image | image_url: width: 3840 }} 3840w,{%- endif -%}
                 {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
               "
-              class="relative w-full h-full object-contain"
+              class="relative w-full h-full object-cover"
               loading="lazy"
               width="{{ product.featured_image.width }}"
               height="auto"
@@ -254,7 +254,7 @@
               {%- if product.featured_image.width >= 3840 -%}{{ product.featured_image | image_url: width: 3840 }} 3840w,{%- endif -%}
               {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
             "
-            class="relative w-full h-full object-contain"
+            class="relative w-full h-full object-cover"
             loading="lazy"
             width="{{ product.featured_image.width }}"
             height="auto"
@@ -477,7 +477,7 @@
           newImg.setAttribute('loading', 'lazy');
           newImg.setAttribute('height', '100');
           newImg.setAttribute('width', '100');
-          newImg.setAttribute('class', 'w-full h-full object-contain');
+          newImg.setAttribute('class', 'w-full h-full object-cover');
 
           newSlide.forEach(slide=>{
             slide.style.display = 'block';

@@ -178,6 +178,31 @@ let productSlider = document.querySelectorAll(".productSwiper");
     })
   }
 
+  if(document.querySelector(".productZoomSwiper")){
+    const productZoomSwiper = new Swiper(`.productZoomSwiper`, {
+      slidesPerView: 2,
+      spaceBetween: 20,
+      navigation: {
+        nextEl: '.productZoomSwiper .swiper-button-next',
+        prevEl: '.productZoomSwiper .swiper-button-prev',
+      },
+      pagination: {
+        el: '.productZoomSwiper .swiper-pagination', 
+        type: 'progressbar'   
+      },
+      breakpoints: {
+        0: {
+          slidesPerView: 1,
+          spaceBetween: 20,
+        },
+        768: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+        }
+      },
+    }); 
+  }
+  
   let blogSwiper = document.querySelectorAll('.homeBlogSwiper');
 
   if(blogSwiper){
