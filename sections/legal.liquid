@@ -1,6 +1,6 @@
 <section class="mb-[60px]">
   <div class="flex flex-col gap-[60px]">
-    <div class="flex flex-row relative">
+    {% comment %} <div class="flex flex-row relative">
       {% if page.handle == 'refund' %}
         <div class="flex w-full py-3 items-center justify-center">
           <ol class="list-reset flex items-center justify-center flex-wrap gap-[2.5rem] md:gap-[7rem]">
@@ -17,7 +17,7 @@
             </li>
 
             <li>
-              <a href="/pages/faq" class="text-primary md:text-xl font-medium"> {{ 'legal.FAQ' | t }} </a>
+              <a href="/pages/faqs" class="text-primary md:text-xl font-medium"> {{ 'legal.FAQ' | t }} </a>
             </li>
             <li>
               <a href="/pages/privacy-policy" class="text-primary md:text-xl font-medium">
@@ -34,7 +34,7 @@
             </li>
 
             <li>
-              <a href="/pages/faq" class="text-primary md:text-xl font-medium"> {{ 'legal.FAQ' | t }} </a>
+              <a href="/pages/faqs" class="text-primary md:text-xl font-medium"> {{ 'legal.FAQ' | t }} </a>
             </li>
             <li>
               <a
@@ -55,13 +55,13 @@
 
             <li>
               <a
-                href="/pages/faq"
+                href="/pages/faqs"
                 class="
                   text-white md:text-xl font-medium px-6 py-3 bg-primary leading-tight flex-shrink-0
                   rounded-full shadow-md hover:bg-breadcrumb hover:shadow-lg active:bg-primary active:shadow-lg transition duration-150 ease-in-out
                 "
               >
-                {{- pages.faq.title -}}
+                {{- pages.faqs.title -}}
               </a>
             </li>
             <li>
@@ -72,48 +72,85 @@
           </ol>
         </div>
       {% endif %}
-    </div>
+    </div> {% endcomment %}
 
     {% if page.handle == 'refund' %}
-      <div class="md:text-left text-center  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
-        <h2 class="font-semibold mb-[20px]">
+      <div class=" text-center  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
+        <h3 class=" mb-[20px] ">
           {{ pages.refund.title }}
-        </h2>
+        </h3>
         <span>
-          {{ shop.refund_policy }}
+          {{ pages.refund.content }}
         </span>
-        <div class="flex flex-col mt-[40px]">
-          <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
-          <span class="" style="color: {{ section.settings.content_color }}"
-            >&copy; {{ 'copyright.copyright' | t }}
-            {{ 'now' | date: '%Y' }}
-            {{ shop.name }}.</span
+        <div class="flex flex-col items-center gap-2 mt-[40px]">
+          {% if section.settings.logo_icon != blank %}
+                {{
+                  section.settings.logo_icon
+                  | image_url: width: 100
+                  | image_tag: class: 'min-w-[200px] object-contain'
+                }}
+          {% else %}
+                <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
+            {% endif %}
+          <span class="font-semibold" style="color: {{ section.settings.content_color }}">
+           &copy; {{ 'now' | date: '%Y' }} {{ 'copyright.copyright' | t }}</span
           >
         </div>
       </div>
 
     {% elsif page.handle == 'privacy-policy' %}
       <div class="md:text-left text-center  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
-        <h2 class="font-semibold mb-[20px]">
-          {{ pages['privacy-policy'].title }}
-        </h2>
+        <h3 class="font-semibold mb-[20px]">
+          {{ pages.privacy-policy.title }}
+        </h3>
 
         <span>
-          {{ shop.privacy_policy }}
+          {{ pages.privacy_policy.content }}
         </span>
-        <div class="flex  flex-col   mt-[40px]">
-          <h2 class="!text-[1.5rem]">{{ shop.name }}</h2>
-          <span class="" style="color: {{ section.settings.content_color }}"
-            >&copy; {{ 'copyright.copyright' | t }}
-            {{ 'now' | date: '%Y' }}
-            {{ shop.name }}.</span
+        <div class="flex flex-col items-center gap-2 mt-[40px]">
+          {% if section.settings.logo_icon != blank %}
+                {{
+                  section.settings.logo_icon
+                  | image_url: width: 100
+                  | image_tag: class: 'min-w-[200px] object-contain'
+                }}
+          {% else %}
+                <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
+            {% endif %}
+          <span class="font-semibold" style="color: {{ section.settings.content_color }}">
+           &copy; {{ 'now' | date: '%Y' }} {{ 'copyright.copyright' | t }}</span
           >
         </div>
       </div>
 
-    {% elsif page.handle == 'faq' %}
+    {% elsif page.handle == 'faqs' %}
       <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
         <h2 class="font-semibold md:text-left text-center">{{ pages.faq.title }}</h2>
+      </div>
+
+      {% elsif page.handle == 'terms-of-services' %}
+      <div class="md:text-left text-center  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
+        <h3 class="font-semibold mb-[20px]">
+          {{ pages.terms-of-services.title }}
+        </h3>
+
+        <span>
+          {{ pages.terms-of-services.content }}
+        </span>
+        <div class="flex flex-col items-center gap-2 mt-[40px]">
+          {% if section.settings.logo_icon != blank %}
+                {{
+                  section.settings.logo_icon
+                  | image_url: width: 100
+                  | image_tag: class: 'min-w-[200px] object-contain'
+                }}
+          {% else %}
+                <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
+            {% endif %}
+          <span class="font-semibold" style="color: {{ section.settings.content_color }}">
+           &copy; {{ 'now' | date: '%Y' }} {{ 'copyright.copyright' | t }}</span
+          >
+        </div>
       </div>
     {% endif %}
   </div>
@@ -121,6 +158,13 @@
 
 {% schema %}
 {
-  "name": "t:section.legal.name"
+  "name": "t:section.legal.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo_icon",
+      "label": "Logo"
+    }
+  ]
 }
 {% endschema %}
