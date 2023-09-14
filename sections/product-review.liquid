@@ -14,8 +14,12 @@
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     <div class="grid grid-cols-12 xl:gap-12 gap-0">
-      <div id="shopify-product-reviews" class="xl:col-span-6 col-span-12" data-id="{{ product.id }}">
-        {{ product.metafields.spr.reviews }}
+      <div
+        id="judgeme_product_reviews"
+        class="jdgm-widget jdgm-review-widget xl:col-span-6 col-span-12"
+        data-id="{{ product.id }}"
+      >
+        {{ product.metafields.judgeme.widget }}
       </div>
 
       <div class="xl:col-span-6 col-span-12 xl:mb-0 mb-[30px]">
