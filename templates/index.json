@@ -59,11 +59,11 @@
     "feature-collection": {
       "type": "feature-collection",
       "settings": {
-        "title": "BICYCLES",
+        "title": "arrivals",
         "section_margin_top": 80,
         "section_margin_bottom": 0,
         "padding": 0,
-        "collection": "bicycles",
+        "collection": "t-shirts",
         "background_color": "",
         "product_view": "slider",
         "products_to_show": 6,
@@ -123,6 +123,58 @@
         "container_height": 600,
         "margin_top": 0,
         "margin_bottom": 80
+      }
+    },
+    "collection-card": {
+      "type": "main-collection-card",
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "collection": "formal-wears",
+            "featured_image": "shopify:\/\/shop_images\/Mask_group_00d21a0f-73d9-4e04-9ffc-72c899499e8b.jpg",
+            "image_position": "right"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "collection": "jackets",
+            "featured_image": "shopify:\/\/shop_images\/Mask_group-1.jpg",
+            "image_position": "right"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "collection": "jeans",
+            "featured_image": "shopify:\/\/shop_images\/Mask_group-3.jpg",
+            "image_position": "right"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "collection": "t-shirts",
+            "featured_image": "shopify:\/\/shop_images\/Mask_group-2.jpg",
+            "image_position": "right"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ],
+      "settings": {
+        "margin_top": 0,
+        "margin_bottom": 80,
+        "cards_height": 550,
+        "overlay_color": "#f4f3f2",
+        "overlay_opacity": 10,
+        "cards_to_show": 2,
+        "slider_arrows": true
       }
     },
     "brands": {
@@ -432,64 +484,42 @@
     "testimonial": {
       "type": "testimonial",
       "blocks": {
-        "item1": {
-          "type": "item",
+        "slide-one":{
+          "type": "slide",
           "settings": {
-            "customer_image": "shopify:\/\/shop_images\/customer1.png",
-            "item_bg": "linear-gradient(180deg, rgba(237, 245, 254, 1), rgba(255, 242, 242, 1) 100%)",
-            "text_color": "#000000",
-            "rating": 4,
-            "title": "Loved it!!",
-            "text": "<p>Nisl pretium fusce id velit ut tortor pretium. Nunc sed velit dignissim sodales ut eu sem integer. Lacus vestibulum sed arcu non odio euismod lacinia at. Nunc sed velit dignissim<\/p>",
-            "customer": "William Dafoe",
-            "date": "22 Dec,2022"
+            "text_content": "<h3>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa.<h3>"
           }
         },
-        "item2": {
-          "type": "item",
+        "slide-two":{
+          "type": "slide",
           "settings": {
-            "customer_image": "shopify:\/\/shop_images\/customer1.png",
-            "item_bg": "linear-gradient(180deg, rgba(237, 245, 254, 1), rgba(255, 242, 242, 1) 100%)",
-            "text_color": "#000000",
-            "rating": 4,
-            "title": "Loved it!!",
-            "text": "<p>Nisl pretium fusce id velit ut tortor pretium. Nunc sed velit dignissim sodales ut eu sem integer. Lacus vestibulum sed arcu non odio euismod lacinia at. Nunc sed velit dignissim<\/p>",
-            "customer": "William Dafoe",
-            "date": "22 Dec,2022"
+            "text_content": "<h3>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa.<h3>"
           }
         },
-        "item3": {
-          "type": "item",
+        "slide-three":{
+          "type": "slide",
           "settings": {
-            "customer_image": "shopify:\/\/shop_images\/customer1.png",
-            "item_bg": "linear-gradient(180deg, rgba(237, 245, 254, 1), rgba(255, 242, 242, 1) 100%)",
-            "text_color": "#000000",
-            "rating": 4,
-            "title": "Loved it!!",
-            "text": "<p>Nisl pretium fusce id velit ut tortor pretium. Nunc sed velit dignissim sodales ut eu sem integer. Lacus vestibulum sed arcu non odio euismod lacinia at. Nunc sed velit dignissim<\/p>",
-            "customer": "William Dafoe",
-            "date": "22 Dec,2022"
+            "text_content": "<h3>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa.<h3>"
+          }
+        },
+        "slide-four":{
+          "type": "slide",
+          "settings": {
+            "text_content": "<h3>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa.<h3>"
           }
         }
       },
-      "block_order": [
-        "item1",
-        "item2",
-        "item3"
-      ],
+      "block_order": ["slide-one", "slide-two", "slide-three", "slide-four"],
       "settings": {
-        "margin_top": 80,
-        "margin_bottom": 80,
-        "padding": 60,
-        "style": "style1",
-        "featured_image": "shopify:\/\/shop_images\/testimonial_vector.svg"
+        "section_margin_top": 80,
+        "section_margin_bottom": 100
       }
     },
     "home_blog": {
       "type": "home-blog",
       "settings": {
         "section_margin_top": 0,
-        "section_margin_bottom": 60,
+        "section_margin_bottom": 80,
         "background_color": "#ffffff",
         "featured_blog": "news",
         "show_date": true,
@@ -531,7 +561,7 @@
       ],
       "settings": {
         "margin_top": 0,
-        "margin_bottom": 0,
+        "margin_bottom": 80,
         "section_heading": "Instagram"
       }
     }
@@ -542,6 +572,7 @@
     "feature-collection",
     "main-banner-1",
     "video",
+    "collection-card",
     "brands",
     "collection-banner",
     "trending-collection",

@@ -1,440 +1,109 @@
 {% style %}
-  .slide2 .shape {
-    clip-path: polygon(100% 0, 0 0, 0 100%);
+  .testimonial .card{
+    padding:{{ section.settings.section_height }}px 10%;
   }
-  .testimonial-shape {
-    -webkit-mask-image: url({{ 'vector-comment.png' | asset_url }});
-    -webkit-mask-size: 100% 95%;
-    mask-image: url({{ 'vector-comment.png' | asset_url }});
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    mask-size: 100% 95%;
+  .swiper-pagination-progressbar .swiper-pagination-progressbar-fill{
+    background: var(--primary-btn-bg) !important;
   }
-  @media screen and (max-width:980px){
-     #testimonial{
-      margin-top:{{ section.settings.margin_top | divided_by: 2 }}px !important;
-      margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px !important;
-      }
-   }
+  .swiper-pagination-progressbar{
+    background: #52525240 !important;
+  }
+  .{{ section.id }}{
+    margin-top:{{ section.settings.section_margin_top }}px;
+    margin-bottom:{{ section.settings.section_margin_bottom }}px;
+  }
+  @media only screen and (max-width:980px){
+    .{{ section.id }}{
+      margin-top:{{ section.settings.section_margin_top | divided_by: 2 }}px;
+      margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
+    }
+  } 
 {% endstyle %}
-<section
-  id="testimonial"
-  style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;padding:{{ section.settings.padding }}px 0;"
-  class="testimonial_main duration-300 ease-in-out"
->
-  <div
-    class="{% if settings.container == 'boxed' %}container{% else %}container-fluid {% endif %} mx-auto relative"
-    {% if section.settings.style == 'style2' %}
-      style="padding-bottom:60px !important;"
-    {% endif %}
-  >
-    {% if section.settings.style == 'style2' %}
-      <h3 class="uppercase font-medium pb-[30px] relative z-20">{{ 'testimonial.title' | t }}</h3>
-    {% endif %}
-    <div
-      class="swiper testimonialSwiper"
-      style="{% if section.settings.style == "style2" %}max-width:1280px !important;{% endif %}"
-      data-count="{% case section.settings.style %}{% when "style1" %}1{% when "style2" %}2{% else %}{% endcase %}"
-    >
-      {% if section.settings.style == 'style1' %}
-        {% if section.settings.featured_image != blank %}
-          {{
-            section.settings.featured_image
-            | image_url: width: 100
-            | image_tag: class: 'h-[140px] mx-auto -mb-[6rem] max-w-[400px] w-full', loading: 'lazy'
-          }}
-
-        {% else %}
-          {{ 'lifestyle-1' | placeholder_svg_tag: 'h-[140px] mx-auto -mb-[6rem]' }}
-        {% endif %}
-      {% endif %}
-      <div
-        class="swiper-wrapper z-40"
-      >
+<section class="{{ section.id }}">
+  <div class="container mx-auto">
+    <div></div>
+    <div class="swiper relative testimonial">
+      <div class="swiper-wrapper">
         {% for block in section.blocks %}
           {% case block.type %}
-            {% when 'item' %}
-              {% case section.settings.style %}
-                {% when 'style1' %}
-                  <div class="swiper-slide slide1" data-slide="{{ block.settings.item_bg }}">
-                    <div class="flex flex-col items-center gap-[15px] py-[80px]">
-                      <div class="flex items-center gap-[20px]">
-                        <figure class="w-[80px] h-[80px] rounded-full">
-                          {% if block.settings.customer_image != blank %}
-                            {{
-                              block.settings.customer_image
-                              | image_url: width: 100
-                              | image_tag: class: 'object-cover', loading: 'lazy'
-                            }}
-                          {% else %}
-                            {{ 'image' | placeholder_svg_tag: 'w-[80px] scale-[3]' }}
-                          {% endif %}
-                        </figure>
-                        <div>
-                          <h3 style="color:{{ block.settings.text_color }};">
-                            {% if block.settings.title != blank %}
-                              {{ block.settings.title }}
-                            {% else %}
-                              {{ 'testimonial.item_title' | t }}
-                            {% endif %}
-                          </h3>
-
-                          {% if block.settings.rating != blank %}
-                            <div
-                              class="flex items-center gap-[5px] star-rating"
-                              data-star="{{ block.settings.rating }}"
-                              style="color:{{ block.settings.text_color }};"
-                            >
-                              {% render 'icon-star' %}
-                              {% render 'icon-star' %}
-                              {% render 'icon-star' %}
-                              {% render 'icon-star' %}
-                              {% render 'icon-star' %}
-
-                              {{- block.settings.rating -}}
-                            </div>
-                          {% endif %}
-                        </div>
-                      </div>
-                      <span class="max-w-3xl mx-auto text-center" style="color:{{ block.settings.text_color }};">
-                        {% if block.settings.text != blank %}
-                          {{ block.settings.text }}
-                        {% else %}
-                          {{ 'testimonial.para' | t }}
-                        {% endif %}
-                      </span>
-                      <div class="flex justify-center items-center" style="color:{{ block.settings.text_color }};">
-                        <p>
-                          {% if block.settings.customer != blank %}
-                            {{ block.settings.customer }}
-                          {% else %}
-                            {{ 'testimonial.customer' | t }}
-                          {% endif %}
-                          {% if block.settings.date != blank %}
-                            , {{ block.settings.date }}
-                          {% else %}
-                            , {{ 'testimonial.date' | t }}
-                          {% endif %}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                {% when 'style2' %}
-                  <div class="swiper-slide slide2">
-                    <div
-                      class="flex flex-col gap-[15px] p-[30px] !pb-[100px] rounded-[10px] relative slide-inner overflow-hidden"
-                    >
-                      <span
-                        class="testimonial-shape absolute z-10 left-0 top-0 w-full h-full bg-[#D9D9D9]"
-                        data-gradient="{{ block.settings.item_bg }}"
-                      ></span>
-                      <div class="relative z-40 flex flex-col gap-5">
-                        <div class="flex items-center gap-[20px] relative">
-                          <figure class="w-[80px] h-[80px] rounded-full">
-                            {% if block.settings.customer_image != blank %}
-                              {{
-                                block.settings.customer_image
-                                | image_url: width: 100
-                                | image_tag: class: 'object-cover', loading: 'lazy'
-                              }}
-                            {% else %}
-                              {{ 'image' | placeholder_svg_tag: 'w-[80px] scale-[3]' }}
-                            {% endif %}
-                          </figure>
-                          <div>
-                            {% if block.settings.title != blank %}
-                              <h3 style="color:{{ block.settings.text_color }};">
-                                {% if block.settings.title != blank %}
-                                  {{ block.settings.title }}
-                                {% else %}
-                                  {{ 'testimonial.item_title' | t }}
-                                {% endif %}
-                              </h3>
-                            {% endif %}
-                            {% if block.settings.rating != blank %}
-                              <div
-                                class="flex items-center gap-[5px] star-rating"
-                                data-star="{{ block.settings.rating }}"
-                                style="color:{{ block.settings.text_color }};"
-                              >
-                                {% render 'icon-star' %}
-                                {% render 'icon-star' %}
-                                {% render 'icon-star' %}
-                                {% render 'icon-star' %}
-                                {% render 'icon-star' %}
-
-                                {{- block.settings.rating -}}
-                              </div>
-                            {% endif %}
-                          </div>
-                        </div>
-                        <span class="max-w-3xl mx-auto" style="color:{{ block.settings.text_color }};">
-                          {% if block.settings.text != blank %}
-                            {{ block.settings.text }}
-                          {% else %}
-                            {{ 'testimonial.para' | t }}
-                          {% endif %}
-                        </span>
-                        <div class="flex items-center" style="color:{{ block.settings.text_color }};">
-                          <p class="font-semibold">
-                            {% if block.settings.customer != blank %}
-                              {{ block.settings.customer }}
-                            {% else %}
-                              {{ 'testimonial.customer' | t }}
-                            {% endif %}
-                            {% if block.settings.date != blank %}
-                              , {{ block.settings.date }}
-                            {% else %}
-                              , {{ 'testimonial.date' | t }}
-                            {% endif %}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                {% else %}
-
-              {% endcase %}
+            {% when 'slide' %}
+              <div class="swiper-slide">
+                <div class="card text-center">
+                  <div class="mb-10">{{ block.settings.text_content }}</div>
+                  <p class="mb-4">Duis aute irure dolor</p>
+                  <p>star</p>
+                </div>
+              </div>
             {% else %}
-
           {% endcase %}
         {% endfor %}
       </div>
-    </div>
-    <div class="sliderBtn testimonialNav absolute w-full h-full left-0 top-0 pb-[60px]">
-      {% case section.settings.style %}
-        {% when 'style1' %}
-          <div class="flex items-center md:justify-between justify-center gap-[20px] absolute bottom-0 w-full px-[15px]">
-            <div class="swiper-pagination !relative !w-fit flex-shrink-0 !bottom-auto  md:block hidden"></div>
-            <span class="h-[1px] w-full bg-body-text bg-[#686868] bg-opacity-50 md:block hidden"></span>
-            <div class="flex items-center md:gap-[20px] gap-[30px] flex-shrink-0">
-              <div class="swiper-button-prev !relative !left-auto !right-auto !top-0 !mt-0 !w-fit">
-                {% render 'btn-swiper', class: 'rotate-180' %}
-              </div>
-              <div class="swiper-button-next !relative !left-auto !right-auto !top-0 !mt-0 !w-fit">
-                {% render 'btn-swiper' %}
-              </div>
-            </div>
-          </div>
 
-        {% when 'style2' %}
-          <div class="swiper-button-prev !left-[30px]">
-            {% render 'btn-swiper', class: 'rotate-180' %}
-          </div>
-          <div class="swiper-button-next !right-[30px]">
-            {% render 'btn-swiper' %}
-          </div>
-          <div class="swiper-pagination"></div>
-
-        {% else %}
-
-      {% endcase %}
-    </div>
+    <div class="swiper-button-next">{% render 'btn-swiper' %}</div>
+    <div class="swiper-button-prev">{% render 'btn-swiper', class: 'rotate-180' %}</div>
+    <div class="progress-bar flex justify-center relative h-[5px] w-full"><div class="swiper-pagination !relative"></div></div> 
+  </div>
   </div>
 </section>
-
 {% schema %}
-{
-  "name": "t:section.testimonial.name",
-  "settings": [
-    {
-      "type": "range",
-      "id": "margin_top",
-      "min": 0,
-      "max": 80,
-      "step": 10,
-      "unit": "px",
-      "label": "t:section.testimonial.settings.margin_top",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "margin_bottom",
-      "min": 0,
-      "max": 80,
-      "step": 10,
-      "unit": "px",
-      "label": "t:section.testimonial.settings.margin_bottom",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "padding",
-      "min": 0,
-      "max": 80,
-      "step": 10,
-      "unit": "px",
-      "label": "t:section.testimonial.settings.padding",
-      "default": 40
-    },
-    {
-      "type": "select",
-      "id": "style",
-      "label": "t:section.testimonial.settings.style.label",
-      "options": [
-        {
-          "label": "t:section.testimonial.settings.style.options.style1",
-          "value": "style1"
-        },
-        {
-          "label": "t:section.testimonial.settings.style.options.style2",
-          "value": "style2"
-        }
-      ],
-      "default": "style1"
-    },
-    {
-      "type": "image_picker",
-      "id": "featured_image",
-      "label": "t:section.testimonial.settings.featured_image",
-      "info": "Only applies for 'Style 1'"
-    }
-  ],
-  "blocks": [
-    {
-      "name": "t:section.testimonial.blocks.item.name",
-      "type": "item",
-      "limit": 6,
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "customer_image",
-          "label": "t:section.testimonial.blocks.item.settings.customer_image"
-        },
-        {
-          "type": "color_background",
-          "id": "item_bg",
-          "label": "t:section.testimonial.blocks.item.settings.item_bg",
-          "default": "linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%)"
-        },
-        {
-          "type": "color",
-          "id": "text_color",
-          "label": "t:section.testimonial.blocks.item.settings.text_color",
-          "default": "#000"
-        },
-        {
-          "type": "range",
-          "id": "rating",
-          "label": "t:section.testimonial.blocks.item.settings.rating",
-          "default": 4,
-          "max": 5,
-          "min": 0,
-          "step": 1
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "default": "Loved it!!",
-          "label": "t:section.testimonial.blocks.item.settings.title"
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "t:section.testimonial.blocks.item.settings.text",
-          "default": "<p>Nisl pretium fusce id velit ut tortor pretium. Nunc sed velit dignissim sodales ut eu sem integer. Lacus vestibulum sed arcu non odio euismod lacinia at. Nunc sed velit dignissim</p>"
-        },
-        {
-          "type": "text",
-          "id": "customer",
-          "label": "t:section.testimonial.blocks.item.settings.customer",
-          "default": "William Dafoe"
-        },
-        {
-          "type": "text",
-          "id": "date",
-          "label": "t:section.testimonial.blocks.item.settings.date",
-          "default": "22 Dec,2022"
-        }
-      ]
-    }
-  ],
-  "presets": [
-    {
-      "name": "t:section.testimonial.presets.name",
-      "settings": {
-        "margin_top": 0,
-        "margin_bottom": 0,
-        "padding": 60,
-        "style": "style1",
-        "featured_image": "shopify:\/\/shop_images\/testimonial_vector.svg"
+  {
+    "name": "Testimonial",
+    "settings": [
+      {
+        "type": "range",
+        "id": "section_margin_top",
+        "default": 0,
+        "max": 100,
+        "min": 0,
+        "step": 10,
+        "label": "Section Margin Top"
       },
-      "blocks": [
-        {
-          "type": "item"
-        },
-        {
-          "type": "item"
-        },
-        {
-          "type": "item"
-        },
-        {
-          "type": "item"
-        }
-      ]
-    }
-  ]
-}
+      {
+        "type": "range",
+        "id": "section_margin_bottom",
+        "default": 0,
+        "max": 100,
+        "min": 0,
+        "step": 10,
+        "label": "Section Margin bottom",
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "section_height",
+        "label": "Section Height",
+        "max": 100,
+        "min": 10,
+        "step": 10,
+        "unit": "px",
+        "default": 40
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Slide",
+        "limit": 5,
+        "type": "slide",
+        "settings": [
+          {
+            "type": "text",
+            "id": "text_content",
+            "label": "Text Content"
+          }
+        ]
+      }
+    ]
+  }
 {% endschema %}
 {% javascript %}
-  var testimonialSwiper = new Swiper('.testimonialSwiper', {
-    slidesPerView: document.querySelector('.testimonialSwiper').getAttribute('data-count'),
-    spaceBetween: 20,
-    pagination: {
-      el: '.testimonialNav .swiper-pagination',
-      clickable: true,
-    },
-    navigation: {
-      nextEl: '.testimonialNav .swiper-button-next',
-      prevEl: '.testimonialNav .swiper-button-prev',
-    },
-    breakpoints: {
-      0: {
-        slidesPerView: 1,
+   var swiper = new Swiper(".testimonial", {
+      pagination: {
+        el: ".swiper-pagination",
+        type: "progressbar",
       },
-      1024: {
-        slidesPerView: document.querySelector('.testimonialSwiper').getAttribute('data-count'),
-        spaceBetween: 30,
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
       },
-    },
-  });
-  let ratingGroup = document.querySelectorAll('.star-rating');
-  ratingGroup.forEach((ratingDiv) => {
-    let rating = Number(ratingDiv.getAttribute('data-star'));
-    let stars = ratingDiv.querySelectorAll('svg');
-    for (let i = 0; i < rating; i++) {
-      stars[i].classList.add('rating-active');
-    }
-  });
-
-  let slide1 = document.querySelectorAll('.slide1');
-  if (slide1) {
-    slide1.forEach((slide) => {
-      let sectionBg = slide.closest('.testimonial_main');
-      sectionBg.style.background = slide1[0].getAttribute('data-slide');
-      testimonialSwiper.on('slideChange', function () {
-        let bgColor = slide1[testimonialSwiper.activeIndex].getAttribute('data-slide');
-        sectionBg.setAttribute('data-bg', bgColor);
-        sectionBg.style.background = bgColor;
-      });
     });
-  }
-
-  // Hover Gradient
-
-  let colorSlides = document.querySelectorAll('.testimonialSwiper .slide2');
-
-  if (colorSlides) {
-    colorSlides.forEach((slide) => {
-      let gradient = slide.querySelector('.testimonial-shape').getAttribute('data-gradient');
-      slide.addEventListener('mouseenter', (e) => {
-        slide.querySelector('.testimonial-shape').style.background = gradient;
-      });
-      slide.addEventListener('mouseleave', (e) => {
-        slide.querySelector('.testimonial-shape').style.background = '';
-        slide.querySelector('.testimonial-shape').style.backgroundColor = '#D9D9D9';
-      });
-    });
-  }
 {% endjavascript %}
