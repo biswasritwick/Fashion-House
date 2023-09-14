@@ -762,27 +762,6 @@
 <script defer>
   
   
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
 const infoDivs = document.querySelectorAll('.info_title');
 
 if(infoDivs){
@@ -1032,7 +1011,7 @@ let zoomClose = document.querySelector(".product_zoom_main .zoom-close")
 if(productImages){
   productImages.forEach(image=>{
     image.addEventListener("click",(e)=>{
-      zoomModal.classList.add("zoom-active")   
+      zoomModal.classList.add("zoom-active")
       })
       
       zoomClose.addEventListener("click",(e)=>{
@@ -1062,11 +1041,19 @@ if(productImages){
   })
 
 
+    window.addEventListener("scroll",(e)=>{
+      if(zoomModal.classList.contains("zoom-active")){
+          window.scrollTo(0,0)  
+          console.log(e)     
+      }
+    })
+    
 
 };
 };
 
 productZoomFeature();
+
 
 
 </script>
