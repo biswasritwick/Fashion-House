@@ -29,9 +29,20 @@
             {% when 'slide' %}
               <div class="swiper-slide">
                 <div class="card text-center">
-                  <div class="mb-10">{{ block.settings.text_content }}</div>
-                  <p class="mb-4">Duis aute irure dolor</p>
-                  <p>star</p>
+                  <div class="mb-10"><h3>{{ block.settings.text_content }}</h3></div>
+                  <p class="mb-4">{{ block.settings.name }}</p>
+                  <div class="flex justify-center">
+                    {% if block.settings.rating != blank %}
+                      <div class="flex items-center gap-[5px] star-rating" data-star="{{ block.settings.rating }}" style="color:{{ block.settings.text_color }};">
+                        {% render 'icon-star' %}
+                        {% render 'icon-star' %}
+                        {% render 'icon-star' %}
+                        {% render 'icon-star' %}
+                        {% render 'icon-star' %}
+                        {{- block.settings.rating -}}
+                      </div>
+                    {% endif %}
+                  </div>
                 </div>
               </div>
             {% else %}
@@ -89,6 +100,21 @@
             "type": "text",
             "id": "text_content",
             "label": "Text Content"
+          },
+          {
+            "type": "range",
+            "id": "rating",
+            "label": "t:section.testimonial.blocks.item.settings.rating",
+            "default": 4,
+            "max": 5,
+            "min": 0,
+            "step": 1 
+          },
+          {
+            "type": "text",
+            "id": "name",
+            "label": "Name",
+            "default": "Duis aute irure dolor "
           }
         ]
       }
@@ -106,4 +132,13 @@
         prevEl: ".swiper-button-prev",
       },
     });
+
+    let ratingGroup = document.querySelectorAll('.star-rating');
+    ratingGroup.forEach((ratingDiv) => {
+    let rating = Number(ratingDiv.getAttribute('data-star'));
+    let stars = ratingDiv.querySelectorAll('svg');
+    for (let i = 0; i < rating; i++) {
+      stars[i].classList.add('rating-active');
+    }
+    });  
 {% endjavascript %}

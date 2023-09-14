@@ -23,7 +23,7 @@
         {% case block.type %}
           {% when 'image_block' %}
             <div class="image-block {% if forloop.index == 2 %}flex justify-center items-center flex-col {% elsif forloop.index == 3 %} pl-0 md:pl-10{% else %}{% endif %}">
-              <figure class="overflow-hidden duration-300 ease {% if forloop.index == 2 %}rounded-none hover:rounded-[100px] hover:md:rounded-[16px] hover:xl:rounded-[240px] {% elsif forloop.index != 2 %} h-full {% endif %}">
+              <figure class="overflow-hidden duration-300 ease grayscale-0 hover:grayscale rounded-none hover:rounded-[100px] hover:md:rounded-[16px] hover:xl:rounded-[240px] {% if forloop.index != 2 %} h-full {% endif %}">
                 {% if block.settings.image != blank %}
                   {{
                     block.settings.image
