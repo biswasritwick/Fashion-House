@@ -1,5 +1,5 @@
 {
-  "sections": {   
+  "sections": {
     "breadcrumb": {
       "type": "breadcrumb",
       "settings": {
@@ -15,7 +15,7 @@
           "type": "title",
           "settings": {
           }
-        },      
+        },
         "price": {
           "type": "price",
           "settings": {
@@ -23,21 +23,6 @@
         },
         "pickup": {
           "type": "pickup",
-          "settings": {
-          }
-        },
-        "description": {
-          "type": "description",
-          "settings": {
-          }
-        },
-        "features": {
-          "type": "features",
-          "settings": {
-          }
-        },
-        "share": {
-          "type": "share",
           "settings": {
           }
         },
@@ -61,11 +46,26 @@
           "type": "payment",
           "settings": {
           }
+        },
+        "features": {
+          "type": "features",
+          "settings": {
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+          }
         }
       },
       "block_order": [
         "title",
-        "price",  
+        "price",
         "pickup",
         "options",
         "quantity",
@@ -79,42 +79,44 @@
         "section_margin_top": 0,
         "section_margin_bottom": 60,
         "products_per_row": 3,
-        "enable_sticky_bar":true,
-        "bar_bg":"#000",
-        "bar_content":"#fff"
+        "enable_sticky_bar": true,
+        "bar_bg": "#000000",
+        "bar_content": "#ffffff",
+        "enable_zoom_feature": true
       }
-    },      
-    "image-banner":{
-      "type":"image-banner",
-      "settings":{
-        "margin_top":0,
-        "margin_bottom": 60,
-        "height":800,
-        "overlay_color":"#000",
-        "overlay_opacity":4,
-        "featured_image":"shopify:\/\/shop_images\/image-banner.jpg",
-        "content_color":"#fff"
-      },
-      "blocks":{
-        "title":{
-          "type":"title",
-          "settings":{
-            "title_text":"Formal wears Up to 30% Off"
+    },
+    "image-banner": {
+      "type": "image-banner",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_text": "Formal wears Up to 30% Off"
           }
         },
-        "button":{
-          "type":"button",
-          "settings":{
-            "button_icon":"shopify:\/\/shop_images\/image-banner-icon.svg",
-            "button_text":"Shop Now",
-            "button_url":"shopify:\/\/collections"
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_icon": "shopify:\/\/shop_images\/image-banner-icon.svg",
+            "button_text": "Shop Now",
+            "button_url": "shopify:\/\/collections"
           }
         }
       },
-      "block_order":[
+      "block_order": [
         "title",
         "button"
-      ]
+      ],
+      "settings": {
+        "margin_top": 0,
+        "margin_bottom": 60,
+        "height": 800,
+        "overlay_color": "#000000",
+        "overlay_opacity": 4,
+        "text_align": "center",
+        "featured_image": "shopify:\/\/shop_images\/image-banner.jpg",
+        "content_color": "#ffffff"
+      }
     },
     "product-review": {
       "type": "product-review",
@@ -122,7 +124,6 @@
         "image": {
           "type": "featured_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/vector-black.svg"
           }
         },
         "title": {
@@ -147,7 +148,6 @@
       "settings": {
         "section_margin_top": 0,
         "section_margin_bottom": 80,
-        "background_image": "shopify:\/\/shop_images\/product_review_banner.jpg",
         "text_color": "#ffffff"
       }
     },
@@ -161,6 +161,22 @@
         "post_row_limit": 4,
         "slider_arrows": true
       }
+    },
+    "16946675778e0aa360": {
+      "type": "apps",
+      "blocks": {
+        "bfed95c9-326c-436d-9535-8485fa08d0e4": {
+          "type": "shopify:\/\/apps\/judge-me-product-reviews\/blocks\/review_widget\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+          }
+        }
+      },
+      "block_order": [
+        "bfed95c9-326c-436d-9535-8485fa08d0e4"
+      ],
+      "settings": {
+        "include_padding": true
+      }
     }
   },
   "order": [
@@ -168,6 +184,7 @@
     "main-product",
     "image-banner",
     "product-review",
-    "related-product"
+    "related-product",
+    "16946675778e0aa360"
   ]
 }
