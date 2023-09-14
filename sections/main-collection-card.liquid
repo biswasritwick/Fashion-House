@@ -14,11 +14,8 @@
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'card' %}
-              <div
-                class="swiper-slide {% if forloop.length > section.settings.cards_to_show %}mb-[60px]{% endif %}"
-                {{ block.shopify_attributes }}
-                data-handle="{{ block.settings.collection.handle }}"
-              >
+              <div class="swiper-slide {% if forloop.length > section.settings.cards_to_show %}mb-[60px]{% endif %}"
+                {{ block.shopify_attributes }}data-handle="{{ block.settings.collection.handle }}">
                 {% render 'custom_collection',
                   card_collection: block.settings.collection,
                   section: section,
@@ -39,7 +36,7 @@
           {% render 'btn-swiper' %}
         </div>
       {% endif %}
-      <div class="swiper-pagination !relative mt-[40px]"></div>
+      <div class="swiper-pagination !relative m-auto"></div>
     </div>
   </div>
 </section>
@@ -190,8 +187,8 @@
     slidesPerView: document.querySelector('.collectionCardSwiper').getAttribute('data-count'),
     spaceBetween: 20,
     pagination: {
-      el: '.swiper-pagination',
-      clickable: true,
+      el: ".swiper-pagination",
+      type: "progressbar",
     },
     navigation: {
       nextEl: '.swiper-button-next',

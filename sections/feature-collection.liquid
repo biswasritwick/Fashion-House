@@ -58,11 +58,7 @@
 {% endcapture %}
 
 {% assign featured_collection = section.settings.collection %}
-<section
-  id="feature-{{ section.id }}-collection"
-  class="featured-collection-main xl:pt-0 lg:pt-0 pt-20"
-  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
->
+<section id="feature-{{ section.id }}-collection" class="featured-collection-main xl:pt-0 lg:pt-0 pt-20" style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;">
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
     <div class="relative">
       <h3 class="lg:absolute pointer-events-none lg:top-0 top-[-60px] left-0 z-20 font-semibold uppercase  w-full lg:text-left text-center">
@@ -79,10 +75,7 @@
         {% endif %}
         {% if featured_collection != blank %}
           {% if section.settings.product_view == 'slider' %}
-            <div
-              class="swiper productSwiper relative !p-[0px] sm:!p-[20px]"
-              data-col="{% if section.settings.side_banner_enable == true %}2{% else %}{{ section.settings.products_per_row }}{% endif %}"
-            >
+            <div class="swiper productSwiper relative !p-[0px] sm:!p-[20px]" data-col="{% if section.settings.side_banner_enable == true %}2{% else %}{{ section.settings.products_per_row }}{% endif %}">
               <div class="swiper-wrapper relative">
                 {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
                   <div class="swiper-slide">
