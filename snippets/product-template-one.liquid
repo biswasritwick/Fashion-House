@@ -189,9 +189,9 @@
             </div>
           {% endfor %}
         </div>
-        <div class="product_zoom_main fixed left-0 top-0 pointer-events-none w-full h-full opacity-0 duration-300 ease-in-out z-[999] flex items-center justify-center">
+        <div class="product_zoom_main fixed left-0 top-0 pointer-events-none w-full h-full opacity-0 duration-300 ease-in-out z-[999] flex items-center justify-center p-5">
           <span class="absolute left-0 top-0 z-10 w-full h-full bg-black opacity-40"></span>
-          <div class="zoom_modal bg-body p-10 w-2/3 z-40 relative">
+          <div class="zoom_modal bg-body px-4 md:px-10 !pt-10 md:pt-0 py-5 md:!py-10 w-full md:w-2/3 z-40 relative">
             {% render 'icon-close-thin',
               class: 'absolute right-4 top-4 w-6 h-6 hover:scale-90 ease-in-out duration-200 zoom-close cursor-pointer'
             %}
@@ -212,7 +212,7 @@
                               {{
                                 media
                                 | image_url: width: 2048, height: 2048
-                                | image_tag: class: 'w-full h-full max-h-[300px] lg:max-h-[520px]'
+                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px]'
                               }}
                             </div>
                           {% else %}
@@ -223,7 +223,7 @@
                               {{
                                 media
                                 | image_url: width: 2048, height: 2048
-                                | image_tag: class: 'w-full h-full max-h-[300px] lg:max-h-[520px]'
+                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px]'
                               }}
                             </div>
                           {% endif %}
@@ -232,7 +232,7 @@
                             class="product-single__media relative h-full overflow-hidden"
                             data-media-id="{{ media.id }}"
                           >
-                            {{ media | external_video_tag: class: 'w-full h-full max-h-[300px] lg:max-h-[520px]' }}
+                            {{ media | external_video_tag: class: 'w-full h-full h-[300px] lg:h-[520px]' }}
                           </div>
                         {% when 'video' %}
                           <div
@@ -260,10 +260,10 @@
                   </div>
                 {% endfor %}
               </div>
-              <div class="swiper-button-next pb-4">
+              <div class="swiper-button-next pb-4 !right-0">
                 {% render 'btn-swiper' %}
               </div>
-              <div class="swiper-button-prev pb-4">
+              <div class="swiper-button-prev pb-4 !left-0">
                 {% render 'btn-swiper', class: 'rotate-180' %}
               </div>
               <div class="swiper-pagination"></div>
@@ -368,13 +368,17 @@
                           {% endif %}
                         </div>
                       {% when 'share' %}
-                        <div {{ block.shopify_attributes }} class="flex items-center gap-5">
+                        <div
+                          {{ block.shopify_attributes }}
+                          class="flex items-center justify-center lg:justify-start gap-5"
+                        >
                           <span
-                            class="cursor-pointer duration-150 ease-in-out flex items-center gap-3 underline"
+                            class="cursor-pointer duration-150 ease-in-out flex items-center gap-3 underline question_btn"
                           >
                             {% render 'icon-question', class: 'w-5 h-5 stroke' %}
                             Ask a Question
                           </span>
+
                           <span
                             class="cursor-pointer duration-150 ease-in-out share_main flex items-center gap-3 underline"
                           >
@@ -751,6 +755,7 @@
                   {% endfor %}
                 </div>
               {% endform %}
+              {% render 'question_form' %}
             </div>
           </div>
         </div>
@@ -760,6 +765,43 @@
 </section>
 
 <script defer>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
 const infoDivs = document.querySelectorAll('.info_title');
@@ -1004,7 +1046,7 @@ productScroll();
 
 function productZoomFeature(){
 
-let productImages = document.querySelectorAll(".mobile_images .swiper-wrappper > *, .product_images > *")
+let productImages = document.querySelectorAll(".mobile_images .swiper-wrapper > *, .product_images > *")
 let zoomModal = document.querySelector(".product_zoom_main")
 let zoomClose = document.querySelector(".product_zoom_main .zoom-close")
 
@@ -1012,6 +1054,13 @@ if(productImages){
   productImages.forEach(image=>{
     image.addEventListener("click",(e)=>{
       zoomModal.classList.add("zoom-active")
+      if(zoomModal.classList.contains("zoom-active")){
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: 'instant',
+        });       
+      }
       })
       
       zoomClose.addEventListener("click",(e)=>{
@@ -1043,8 +1092,11 @@ if(productImages){
 
     window.addEventListener("scroll",(e)=>{
       if(zoomModal.classList.contains("zoom-active")){
-          window.scrollTo(0,0)  
-          console.log(e)     
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: 'instant',
+        });       
       }
     })
     
@@ -1053,6 +1105,30 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

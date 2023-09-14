@@ -648,6 +648,22 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
   object-fit: contain !important;
 }
 
+/* Question Modal */
+
+.question_form.modal_active{
+  opacity: 1 !important;
+  pointer-events: all !important;
+}
+
+.question_form .question_modal{
+  opacity: 0;
+  transform: translateX(5rem);
+}
+
+.question_form.modal_active .question_modal{
+  transform: translateX(0);
+  opacity: 1;
+}
 
 /* Sidebar Active */
 

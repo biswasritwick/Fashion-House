@@ -461,3 +461,21 @@ const observer = new IntersectionObserver(entries => {
 animationSection.forEach(section => {
   observer.observe(section);
 })
+
+
+// Product Question Form
+
+let questionBtn = document.querySelector(".question_btn");
+
+if(questionBtn){
+  let questionForm = document.querySelector(".question_form")
+  let questionClose = questionForm.querySelector(".question_close")
+  questionBtn.addEventListener("click",(e)=>{
+      questionForm.classList.add("modal_active")
+    })
+    
+    questionClose.addEventListener("click",(e)=>{
+    questionForm.classList.remove("modal_active")
+  })
+
+}
