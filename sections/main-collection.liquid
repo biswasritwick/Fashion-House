@@ -17,9 +17,6 @@
         background-color:var(--body-background);
        }
 
-       .sidebar-active ~ div .product-image{
-        height:300px;
-       }
 
       @media screen and (max-width:1440px){
       .sidebar-active{
@@ -175,16 +172,14 @@
         {% endif %}
       </div>
       <div id="productGridContainer">
-        {% paginate collection.products by 9 %}
+        {% paginate collection.products by 12 %}
           {% if collection.products.size > 0 %}
             <div
               class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-[20px] gap-[40px]"
               id="collection_grid"
             >
               {% for product in collection.products %}
-                {% if product.available %}
-                  {% render 'product-item', product: product %}
-                {% endif %}
+                {% render 'product-item', product: product %}
               {% endfor %}
             </div>
           {% else %}

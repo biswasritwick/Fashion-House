@@ -161,14 +161,17 @@ input::placeholder,textarea::placeholder{
   color: var(--global-font-color);
 }
 
-.bg-body-text{
-  background-color: var(--global-font-color);
-}
 .body-text{
   color: var(--global-font-color) !important;
 }
+.body-bg-text{
+  color: var(--body-background) !important;
+}
 .bg-body{
   background-color: var(--body-background);
+}
+.background-font-color{
+  background-color: var(--global-font-color);
 }
 .bg-secondary{
   background-color: var(--theme-secondary-color) !important;
@@ -995,6 +998,11 @@ svg.prev-arrow{
   width: 100%;
   object-fit: contain;
   background-color: var(--body-background);
+}
+
+.product-item-content svg.star-icon path{
+  fill:var(--body-background) !important;
+  stroke:var(--body-background) !important;
 }
 
 .product_item_main .product-image {

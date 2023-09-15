@@ -55,7 +55,7 @@
                         {% endif %}
                         <div class="swiper" id="megaBlogSwiper" data-handle="{{ blog.handle }}">
                           <div class="swiper-wrapper">
-                            {% for article in blog.articles %}
+                            {% for article in blog.articles limit: 4 %}
                               <div class="swiper-slide">
                                 {%- render 'article-card',
                                   article: article,
@@ -70,9 +70,6 @@
                           <div class="swiper-button-prev"></div>
                           <div class="swiper-button-next"></div>
                         </div>
-                        <a href="{{ blog.url }}" rel="nofollow" class="inline-block">
-                          {% render 'btn-secondary', src: 'View Blog' %}
-                        </a>
                       </div>
                     {% when 'map' %}
                       <div class="mega-map h-[300px] w-full relative overflow-hidden">
