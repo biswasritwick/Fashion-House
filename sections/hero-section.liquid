@@ -18,25 +18,60 @@
     background: {{ section.settings.overlay_color }};
     opacity: calc({{ section.settings.overlay_range }}/10);
 }
+.heroSwiper .swiper-slide .card{
+    background-size: cover !important;
+    background-position: center top !important;
+    height: 0;
+    transition: 1s ease;
+    transition-delay: 1s;
+    overflow: hidden;
+    position: relative;
+}
+.heroSwiper .swiper-slide-active .card{
+    height: 100dvh;
+}
 {% endstyle %}
-<section class="shopify-section-{{ section.id }}" style="{% if section.settings.background_image != blank %} background: url('{{ section.settings.background_image | image_url }}');{% endif %}">
+<section class=" test-section  shopify-section-{{ section.id }}" style="{% if section.settings.background_image != blank %} background: url('{{ section.settings.background_image | image_url }}');{% endif %}">
     <span class=" overlay-span absolute top-0 left-0 w-full h-full pointer-events-none"></span>
-    {% if section.settings.background_image == blank %}
-        <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">{{ 'lifestyle-2' | placeholder_svg_tag: 'w-full' }}</span>
-    {% endif %}
-    <div class="container mx-auto h-full">
-        <div class="h-full flex text-alignment">
+    <div class="h-full">
+        <div class="h-full swiper heroSwiper ">
+            <div class="swiper-wrapper">
             {% for block in section.blocks %}
                 {% case block.type %}
                     {% when 'title' %}
-                        {% if block.settings.title != blank %}
-                            <h2 class="z-10" style="color:{{ block.settings.color }}!important;">{{ block.settings.title }}</h2>
-                            {% else %}
-                                <h2>Title</h2>
-                        {% endif %}
+                        <div class="swiper-slide">
+                            {% if block.settings.title != blank %}
+                                <div class="card flex h-full items-center justify-center" style="background: url('{{ block.settings.card_background | image_url }}');">
+                                    <h2 class="z-10 px-10" style="color:{{ block.settings.color }}!important;">{{ block.settings.title }}</h2>
+                                    {% if block.settings.card_background == blank %}
+                                        <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">{{ 'lifestyle-2' | placeholder_svg_tag: 'w-full' }}</span>
+                                    {% endif %}
+                                </div>    
+                            {% endif %}
+                        </div>
+                    {% when 'video' %}
+                        <div class="swiper-slide">
+                            <div class="card">
+                            {% if block.settings.video != blank %}
+                                {{ section.settings.demo_video | video_tag: class: 'lg:object-cover h-full w-full', loop: true, autoplay: true, controls: true }}
+                                {% else %}
+                                    {% if section.settings.video_url.id != blank %}
+                                        {% if section.settings.video_url.type == 'youtube' %}
+                                          <iframe src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}?loop=1" frameborder="0" width="100" height="100" class="w-full h-full" loading="lazy"></iframe>
+                                          {% else %}
+                                          <iframe src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}" frameborder="0" width="100" height="100" allow="autoplay" loading="lazy" class="w-full h-full"></iframe>
+                                        {% endif %}
+                                    {% else %}
+                                    <video src="{{ 'test-video.mp4' | asset_url }}" loop="true" autoplay="true" controls="true" loading="lazy" class="lg:object-cover h-full w-full"></video>
+                                    {% endif %}
+                            {% endif %}
+                            </div>
+                        </div>       
                     {% else %}
                 {% endcase %}
             {% endfor %}
+            </div>
+            {% comment %} <div class="swiper-pagination"></div> {% endcomment %}
         </div>
     </div>
 </section>
@@ -108,7 +143,7 @@
             {
                 "name": "Title",
                 "type": "title",
-                "limit": 1,
+                "limit": 2,
                 "settings": [
                     {
                         "type": "text",
@@ -119,9 +154,63 @@
                         "type": "color",
                         "id": "color",
                         "label": "Text Color"
+                    },
+                    {
+                        "type": "image_picker",
+                        "id": "card_background",
+                        "label": "Background Image"
+                    }
+                ]
+            },
+            {
+                "name": "Video",
+                "type": "video",
+                "limit": 1,
+                "settings": [
+                    {
+                        "type": "video",
+                        "id": "vidoe",
+                        "label": "Vidoe"
+                    },
+                    {
+                      "type": "video_url",
+                      "id": "video_url",
+                      "label": "t:section.video.settings.demo_video",
+                      "accept": ["youtube", "vimeo"],
+                      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
                     }
                 ]
             }
         ]
     }
 {% endschema %}
+
+{% javascript %}
+    var swiper = new Swiper(".heroSwiper", {
+      direction: "vertical",
+      slidesPerView: 1,
+      speed: 1000,
+      spaceBetween: 0,
+      mousewheel: true,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+    });
+    
+    swiper.on('reachEnd', function(){
+        swiper.disable();
+        let section = document.querySelector('.test-section');
+        section.addEventListener('wheel', function(event){
+        if (event.deltaY < 0)
+           {
+            swiper.enable();
+            console.log('scrolling up');
+           }
+           else if (event.deltaY > 0)
+           {
+            console.log('scrolling down');
+           }
+        })
+    })
+{% endjavascript %}
