@@ -85,7 +85,8 @@
         "section_margin_bottom": 0,
         "content_color": "#fff",
         "background_color": "#27272A",
-        "banner-text": "Modern"
+        "banner-text": "Modern",
+        "button_text": "View Our Collection"
       },
       "blocks": {
         "image-block-1": {
@@ -264,26 +265,34 @@
         "text_align": "center"
       }
     },
-    "trending-collection": {
-      "type": "feature-collection",
+    "focal-banner": {
+      "type": "focal-banner",
+      "blocks": {
+        "focal-point": {
+          "type": "focal_point",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/focal-1.jpg",
+            "focal_product": "high-rise-straight-jeans"
+          }
+        },
+        "focal-point-two": {
+          "type": "focal_point",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/focal-2.jpg",
+            "focal_product": "cotton-solid-t-shirt"
+          }
+        }
+      },
+      "block_order": [
+        "focal-point",
+        "focal-point-two"
+      ],
       "settings": {
-        "title": "TRENDING",
-        "section_margin_top": 0,
-        "section_margin_bottom": 0,
-        "padding": 0,
-        "collection": "bicycles",
-        "background_color": "",
-        "product_view": "slider",
-        "products_to_show": 3,
-        "products_per_row": 4,
-        "side_banner_enable": true,
-        "image": "shopify:\/\/shop_images\/girl.jpg",
-        "side_banner_color": "linear-gradient(0deg, rgba(64, 59, 58, 1), rgba(64, 59, 58, 0) 100%)",
-        "banner_content_color": "#ffffff",
-        "side_banner_title": "25% OFF ON ACCESSORIES",
-        "banner_button_text": "View Collection",
-        "url": "shopify:\/\/collections\/trending-stock",
-        "enable_collection_button": false
+        "margin-top": 0,
+        "margin-bottom": 80,
+        "background_image": "shopify:\/\/shop_images\/main-focal-img.jpg",
+        "overlay_color": "#253237",
+        "overlay_opacity": 3
       }
     },
     "new-marquee": {
@@ -428,47 +437,17 @@
         "content_color": "#fff"
       }
     },
-    "focal-banner": {
-      "type": "focal-banner",
-      "blocks": {
-        "focal-point": {
-          "type": "focal_point",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/focal-1.jpg",
-            "focal_product": "high-rise-straight-jeans"
-          }
-        },
-        "focal-point-two": {
-          "type": "focal_point",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/focal-2.jpg",
-            "focal_product": "cotton-solid-t-shirt"
-          }
-        }
-      },
-      "block_order": [
-        "focal-point",
-        "focal-point-two"
-      ],
-      "settings": {
-        "margin-top": 0,
-        "margin-bottom": 80,
-        "background_image": "shopify:\/\/shop_images\/main-focal-img.jpg",
-        "overlay_color": "#253237",
-        "overlay_opacity": 3
-      }
-    },
-    "new-arrivals": {
+    "latest-collection": {
       "type": "feature-collection",
       "settings": {
-        "title": "NEW ARRIVALS",
+        "title": "TRENDING",
         "section_margin_top": 0,
-        "section_margin_bottom": 80,
+        "section_margin_bottom": 0,
         "padding": 0,
-        "collection": "bicycles",
+        "collection": "t-shirts",
         "background_color": "",
         "product_view": "slider",
-        "products_to_show": 4,
+        "products_to_show": 5,
         "products_per_row": 4,
         "side_banner_enable": false,
         "image": "shopify:\/\/shop_images\/girl.jpg",
@@ -476,8 +455,22 @@
         "banner_content_color": "#ffffff",
         "side_banner_title": "25% OFF ON ACCESSORIES",
         "banner_button_text": "View Collection",
-        "url": "shopify:\/\/collections\/new-arrival",
-        "enable_collection_button": true
+        "url": "shopify:\/\/collections\/trending-stock",
+        "enable_collection_button": false
+      }
+    },
+    "home_blog": {
+      "type": "home-blog",
+      "settings": {
+        "section_margin_top": 0,
+        "section_margin_bottom": 80,
+        "background_color": "#ffffff",
+        "featured_blog": "news",
+        "show_date": true,
+        "show_author": true,
+        "post_row_limit": 2,
+        "slider_or_grid": "grid",
+        "product_limit": 9
       }
     },
     "testimonial": {
@@ -512,20 +505,6 @@
       "settings": {
         "section_margin_top": 80,
         "section_margin_bottom": 100
-      }
-    },
-    "home_blog": {
-      "type": "home-blog",
-      "settings": {
-        "section_margin_top": 0,
-        "section_margin_bottom": 80,
-        "background_color": "#ffffff",
-        "featured_blog": "news",
-        "show_date": true,
-        "show_author": true,
-        "post_row_limit": 2,
-        "slider_or_grid": "grid",
-        "product_limit": 9
       }
     },
     "instagram": {
@@ -574,13 +553,12 @@
     "collection-card",
     "brands",
     "collection-banner",
-    "trending-collection",
+    "focal-banner",
     "new-marquee",
     "new-marquee-two",
-    "focal-banner",
-    "new-arrivals",
-    "testimonial",
+    "latest-collection",    
     "home_blog",
+    "testimonial",
     "instagram"
   ]
 }
