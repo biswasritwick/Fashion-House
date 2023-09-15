@@ -5,6 +5,10 @@
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
       }
    }
+
+   .jdgm-write-rev-link.jdgm-write-rev-link::before{
+    background-image:url('{{ 'icon-write.svg' | asset_url }}');
+   }
 {% endstyle %}
 <link rel="stylesheet" href="{{ 'review.css' | asset_url }}">
 
@@ -12,56 +16,12 @@
   id="review_main"
   style="margin-top:{{ section.settings.section_margin_top }}; margin-bottom: {{ section.settings.section_margin_bottom }};"
 >
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-    <div class="grid grid-cols-12 xl:gap-12 gap-0">
-      <div id="shopify-product-reviews" class="xl:col-span-6 col-span-12" data-id="{{ product.id }}">
-        {{ product.metafields.spr.reviews }}
-      </div>
-
-      <div class="xl:col-span-6 col-span-12 xl:mb-0 mb-[30px]">
-        <div
-          class=" sm:py-[100px] py-[60px] px-[15px] bg-cover bg-no-repeat bg-center relative"
-          style="background-image:url('{{ section.settings.background_image | image_url }}');"
-        >
-          {% if section.settings.background_image == blank %}
-            {{
-              'collection-2'
-              | placeholder_svg_tag: 'object-cover h-full w-full absolute left-0 top-0 bg-[#ccc] z-10'
-            }}
-          {% endif %}
-          <div class="flex flex-col gap-[20px] items-center sm:max-w-[60%] mx-auto text-center relative z-40">
-            {% for block in section.blocks %}
-              {% case block.type %}
-                {% when 'featured_image' %}
-                  <figure class="relative overflow-hidden">
-                    {% if block.settings.image != blank %}
-                      {{ block.settings.image | image_url: width: 100 | image_tag: class: 'w-[240px]' }}
-                    {% else %}
-                      {% render 'vector-black', class: 'w-[240px]' %}
-                    {% endif %}
-                  </figure>
-                {% when 'title' %}
-                  {% if block.settings.title_text != blank %}
-                    <h4 class="body-font uppercase" style="color:{{ section.settings.text_color }};">
-                      {{ block.settings.title_text }}
-                    </h4>
-                  {% endif %}
-                {% when 'button' %}
-                  <a href="{{ block.settings.btn_url }}" rel="nofollow">
-                    {% render 'btn-secondary',
-                      src: block.settings.btn_text,
-                      color: section.settings.text_color,
-                      class: 'custom'
-                    %}
-                  </a>
-                {% else %}
-
-              {% endcase %}
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-    </div>
+  <div
+    id="judgeme_product_reviews"
+    class="jdgm-widget jdgm-review-widget"
+    data-id="{{ product.id }}"
+  >
+    {{ product.metafields.judgeme.widget }}
   </div>
 </section>
 

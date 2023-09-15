@@ -1,17 +1,26 @@
-<div class="product_item_main relative test group/product-item" data-id="{{ product.id }}"
+<div
+  class="product_item_main relative test group/product-item mb-10"
+  data-id="{{ product.id }}"
   {% if product.selected_or_first_available_variant.featured_image.src != blank %}
     data-slider="true"
-  {% endif %}>
+  {% endif %}
+>
   {% if product.images[1] != blank %}
     {% if settings.product_card_style == 'hover' %}
-      <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] w-full group/item duration-150 ease-in-out">
+      <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] w-full group/item duration-150 ease-in-out z-40">
         <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
           {% if product.available == true and product.type != blank %}
-            <span class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase" style="{{ settings.badge_position }}:10px;">
+            <span
+              class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+              style="{{ settings.badge_position }}:10px;"
+            >
               {{ product.type }}
             </span>
           {% elsif product.available != true %}
-            <span class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase" style="{{ settings.badge_position }}:10px;">
+            <span
+              class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+              style="{{ settings.badge_position }}:10px;"
+            >
               Sold Out
             </span>
           {% endif %}
@@ -67,17 +76,21 @@
           {% endif %}
           <div class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"></div>
         </a>
-        <div class="product-icons absolute bottom-0 left-0 duration-200 ease-in-out opacity-0 group-hover/item:opacity-100 w-full h-full flex justify-center z-[99]">
-        </div>
       </figure>
     {% elsif settings.product_card_style == 'slider' %}
-      <div class="swiper productItemSlider h-[300px] 2xl:h-[500px]">
+      <div class="swiper productItemSlider h-[300px] 2xl:h-[500px] z-40 relative">
         {% if product.available == true and product.type != blank %}
-          <span class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase" style="{{ settings.badge_position }}:10px;">
+          <span
+            class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+            style="{{ settings.badge_position }}:10px;"
+          >
             {{- product.type -}}
           </span>
         {% elsif product.available != true %}
-          <span class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase" style="{{ settings.badge_position }}:10px;">
+          <span
+            class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+            style="{{ settings.badge_position }}:10px;"
+          >
             Sold Out
           </span>
         {% endif %}
@@ -117,14 +130,6 @@
                       ></div>
                     {% endif %}
                   </a>
-                  <div class="product-icons absolute bottom-0 left-0 duration-200 ease-in-out opacity-0 group-hover/item:opacity-100 w-full h-full flex justify-center z-40">
-                    {% comment %}
-                      <span class="absolute right-[10px] top-[10px] flex flex-col items-end gap-[20px] duration-300 ease-in-out translate-x-[200px] group-hover/item:translate-x-[0px]">
-                      {% render 'icon-wishlist' %}
-                      {% render 'icon-quick-view' %}
-                      </span>
-                    {% endcomment %}
-                  </div>
                 </figure>
               </div>
             {% endfor %}
@@ -140,7 +145,7 @@
         <div class="swiper-button-next" tabindex="-1"></div>
       </div>
     {% elsif settings.product_card_style == 'default' %}
-      <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full">
+      <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full z-40">
         <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
           {% if product.available == true and product.type != blank %}
             <span
@@ -187,18 +192,10 @@
           {% endif %}
           <div class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"></div>
         </a>
-        <div class="product-icons absolute bottom-0 left-0 duration-200 ease-in-out opacity-0 group-hover/item:opacity-100 w-full h-full flex justify-center z-40">
-          {% comment %}
-            <span class="absolute right-[10px] top-[10px] flex flex-col items-end gap-[20px] duration-300 ease-in-out translate-x-[200px] group-hover/item:translate-x-[0px]">
-            {% render 'icon-wishlist' %}
-            {% render 'icon-quick-view' %}
-            </span>
-          {% endcomment %}
-        </div>
       </figure>
     {% endif %}
   {% else %}
-    <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full">
+    <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full z-40">
       <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
         {% if product.available == true and product.type != blank %}
           <span
@@ -245,14 +242,6 @@
         {% endif %}
         <div class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"></div>
       </a>
-      <div class="product-icons absolute bottom-0 left-0 duration-200 ease-in-out opacity-0 group-hover/item:opacity-100 w-full h-full flex justify-center z-40">
-        {% comment %}
-          <span class="absolute right-[10px] top-[10px] flex flex-col items-end gap-[20px] duration-300 ease-in-out translate-x-[200px] group-hover/item:translate-x-[0px]">
-          {% render 'icon-wishlist' %}
-          {% render 'icon-quick-view' %}
-          </span>
-        {% endcomment %}
-      </div>
     </figure>
   {% endif %}
   <div
