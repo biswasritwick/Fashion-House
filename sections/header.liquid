@@ -116,7 +116,7 @@
 {%- endstyle -%}
 
 <header
-  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header{% endif %} {% if template.name != "index" %}header_2 relative header_2_active{% else %}absolute top-0{% endif %} z-[899]"
+  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header{% endif %} {% if template.name != "index" %}{% if template.name == "collection" and request.path != routes.all_products_collection_url %}absolute top-0{% else %}header_2 relative header_2_active{% endif %}{% else %}absolute top-0{% endif %} z-[899]"
   id="header_main"
 >
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">
@@ -161,7 +161,7 @@
         class="w-full h-full absolute left-0 top-0 scale-y-0 pointer-events-none pt-20 overflow-auto"
         id="nav_link_list"
       >
-        <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto sm:h-[200px] h-[350px] md:h-[350px] xl:h-full overflow-auto">
+        <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto sm:h-[200px] h-[350px] md:h-[350px] xl:h-full overflow-auto pb-10">
           <nav class="w-full grid grid-cols-12 gap-5">
             <ul class="flex flex-col gap-5 col-span-12 xl:col-span-5" id="nav_left">
               {% for link in linklists['main-menu'].links limit: 8 %}
@@ -303,7 +303,7 @@
             </div>
           </nav>
         </div>
-        <div class="flex flex-col xl:hidden items-center absolute bottom-0 gap-5 left-0 border-t py-6 w-full">
+        <div class="flex flex-col xl:hidden items-center gap-5 border-t py-6 w-full bg-header">
           <div class="flex flex-col gap-3 items-center">
             <p>Follow Us:</p>
             <ul class="flex items-center justify-center gap-4">

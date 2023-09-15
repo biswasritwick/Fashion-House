@@ -1,8 +1,4 @@
 {%- style -%}
-      .collection-main {
-        margin-top: {{ section.settings.margin_top }}px;
-        margin-bottom: {{ section.settings.margin_bottom }}px;
-      }
       .sidebar-active{
         left:0;
       }
@@ -16,6 +12,7 @@
        .sidebar-title{
         background-color:var(--body-background);
        }
+
 
 
       @media screen and (max-width:1440px){
@@ -44,6 +41,9 @@
           opacity:1;
           visibility:visible;
         }
+        .collection-main aside{
+          padding:0 !important;
+       }
       }
 
        @media screen and (min-width:768px){
@@ -61,18 +61,19 @@
        }
 {%- endstyle -%}
 
-<section class="collection-main">
-  <div class="{% if settings.container == 'boxed' %}container {% else %}container-fluid{% endif %} mx-auto flex">
+<section class="collection-main border-t border-b border-font">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto flex">
     <aside
       id="collection_sidebar"
       class="sidebar sidebar-hidden overflow-hidden z-10 h-auto duration-500 ease-in-out flex-shrink-0"
+      style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
     >
       <div
         class="relative w-full md:w-[400px] z-10 p-[20px] xl:p-0"
         id="sidebar_inner"
       >
-        <div class="filter_inner flex flex-col gap-[30px] pt-[80px] max-h-[700px] h-full overflow-auto lg:pr-[40px] pr-[20px]">
-          <div class="sidebar-title flex items-center justify-between absolute pt-[20px] pl-[20px] xl:pl-0 pr-[20px] lg:pr-[40px] left-0 top-0 w-full z-40">
+        <div class="filter_inner flex flex-col gap-7 max-h-[700px] h-full overflow-auto lg:pr-10 pr-5">
+          <div class="sidebar-title flex items-center justify-between pl-5 xl:pl-0 w-full z-40 -mb-5">
             <h4>Filters</h4>
             <span class="cursor-pointer" id="sidebar_close">
               {% render 'icon-close-thin', class: 'w-[20px] h-[20px]' %}
@@ -150,21 +151,27 @@
         </div>
       </div>
     </aside>
-    <div class="flex flex-col gap-[40px] w-full ">
-      <div class="flex gap-[40px] flex-col">
-        <div>
-          <h4 class="uppercase font-semibold sm:text-left text-center" id="collectionTitle">{{ collection.title }}</h4>
-        </div>
+    <div
+      class="flex flex-col gap-10 w-full"
+      style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
+    >
+      <div class="flex flex-col">
         {% if collection.products.size > 0 %}
           <div class="flex items-center justify-between gap-[15px] filter_btn_group">
-            <button
-              type="button"
-              id="collection_options"
-              class="flex items-center gap-[10px] cursor-pointer font-semibold text-lg tracking-[1.5px]"
-            >
-              {%- render 'icon-filter', class: 'w-[20px] h-[20px]' -%}
-              {{- 'main-collection.filter' | t -}}
-            </button>
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                id="collection_options"
+                class="flex items-center gap-[10px] cursor-pointer font-semibold text-lg tracking-[1.5px]"
+              >
+                {%- render 'icon-filter', class: 'w-[20px] h-[20px]' -%}
+                {{- 'main-collection.filter' | t -}}
+              </button>
+              <p class="sm:text-left text-center hidden lg:block" id="collectionTitle">
+                {{ collection.products_count }}
+                {{ collection.products_count | pluralize: 'Product', 'Products' }}
+              </p>
+            </div>
             {% render 'sort-options' %}
           </div>
         {% else %}
@@ -206,7 +213,7 @@
   "settings": [
     {
       "type": "range",
-      "id": "margin_top",
+      "id": "padding_top",
       "min": 0,
       "max": 100,
       "step": 10,
@@ -216,7 +223,7 @@
     },
     {
       "type": "range",
-      "id": "margin_bottom",
+      "id": "padding_bottom",
       "min": 0,
       "max": 100,
       "step": 10,
