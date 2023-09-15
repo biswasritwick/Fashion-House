@@ -1,22 +1,30 @@
+{% style %}
+/* Add this CSS to your stylesheet */
+.accordion-button:last-child {
+  border-bottom: 1px solid #737373; /* Adjust the color as needed */
+}
+
+{% endstyle %}
+
 <article>
   <div>
     <button
-      class="accordion-button bg-[#F3F1F0]  w-full  rounded-md sm:py-[32px] py-[30px] lg:px-[80px] sm:px-[60px] px-[30px]"
+class="accordion-button bg-[#Fff] info_item w-full  sm:py-[32px] py-[30px] lg:px-[80px] sm:px-[60px] px-[30px] border-t border-[#737373]"
       onclick="toggleAccordion(this)"
       data-bgColor="bg-[#E4E1DF]"
       aria-controls="{{ block.id }}"
     >
       <div class="flex justify-between items-center">
-        <h3 class="sm:font-medium lg:text-[40px] sm:text-[30px] text-[22px] leading-none md:tracking-[0.08em] sm:tracking-wider text-left">
+        <h4 class="leading-none md:tracking-[0.08em] sm:tracking-wider text-left">
           {{ block.settings.faq_title }}
-        </h3>
-        <span class="accordion-icon  font-normal sm:text-[40px] text-[30px] leading-none">+</span>
+        </h4>
+        <span class="accordion-icon  font-normal text-[32px] leading-none border border-[#27272A] rounded-full w-[36px] h-[36px]">+</span>
       </div>
     </button>
     <div
       style="display: none;"
       id="{{ block.id }}"
-      class="accordion-content hidden p-6 w-full lg:px-[80px] sm:px-[60px] px-[30px] bg-opacity-20 overflow-hidden active:bg-white focus:bg-white"
+      class="accordion-content hidden pb-10 pt-3 w-full lg:px-[80px] sm:px-[60px] px-[30px] bg-opacity-20 overflow-hidden active:bg-white focus:bg-white"
     >
       <p class="text-base text-[#686868] font-normal">
         {{ block.settings.faq_text }}
@@ -25,11 +33,11 @@
   </div>
 </article>
 
-<script>
+{% comment %} <script>
   function toggleAccordion(button) {
     const accordionContent = button.nextElementSibling;
     const accordionIcon = button.querySelector('.accordion-icon');
-    const originalBgColor = '#F3F1F0';
+    const originalBgColor = '#FFF';
 
     // Store original background color in a data attribute
 
@@ -64,4 +72,93 @@
       button.style.backgroundColor = originalBgColor; // Revert button background color
     }
   }
+</script> {% endcomment %}
+
+{% comment %} <script>
+  function toggleAccordion(button) {
+  const accordionContent = button.nextElementSibling;
+  const accordionIcon = button.querySelector('.accordion-icon');
+  const originalBgColor = '#FFF';
+  const originalBorderColor = '#737373'; // Define the original border color
+
+  // Close all other accordions
+  const allAccordions = document.querySelectorAll('.accordion-content');
+  const allAccordionIcons = document.querySelectorAll('.accordion-icon');
+  const allAccordionButtons = document.querySelectorAll('.accordion-button');
+  allAccordions.forEach((content) => {
+    if (content !== accordionContent) {
+      content.style.display = 'none';
+    }
+  });
+  allAccordionIcons.forEach((icon) => {
+    if (icon !== accordionIcon) {
+      icon.textContent = '+';
+    }
+  });
+  allAccordionButtons.forEach((accordionButton) => {
+    if (accordionButton !== button) {
+      accordionButton.style.backgroundColor = originalBgColor;
+      accordionButton.style.borderColor = originalBorderColor; // Reset button border color
+    }
+  });
+
+  // Toggle the clicked accordion
+  if (accordionContent.style.display === 'none') {
+    accordionContent.style.display = 'block';
+    accordionIcon.textContent = '-';
+    button.style.backgroundColor = 'white'; // Change button background color
+    button.style.borderColor = 'white'; // Change button border color
+  } else {
+    accordionContent.style.display = 'none';
+    accordionIcon.textContent = '+';
+    button.style.backgroundColor = originalBgColor;
+    button.style.borderColor = originalBorderColor; // Revert button border color
+  }
+}
+
+</script> {% endcomment %}
+
+
+<script>
+  function toggleAccordion(button) {
+  const accordionContent = button.nextElementSibling;
+  const accordionIcon = button.querySelector('.accordion-icon');
+  const originalBgColor = '#FFF';
+
+  // Close all other accordions
+  const allAccordions = document.querySelectorAll('.accordion-content');
+  const allAccordionIcons = document.querySelectorAll('.accordion-icon');
+  const allAccordionButtons = document.querySelectorAll('.accordion-button');
+  allAccordions.forEach((content) => {
+    if (content !== accordionContent) {
+      content.style.display = 'none';
+    }
+  });
+  allAccordionIcons.forEach((icon) => {
+    if (icon !== accordionIcon) {
+      icon.textContent = '+';
+    }
+  });
+  allAccordionButtons.forEach((accordionButton) => {
+    if (accordionButton !== button) {
+      accordionButton.style.backgroundColor = originalBgColor;
+      accordionButton.style.borderTop = '1px solid #737373'; // Remove border
+    }
+  });
+
+  // Toggle the clicked accordion
+  if (accordionContent.style.display === 'none') {
+    accordionContent.style.display = 'block';
+    accordionIcon.textContent = '-';
+    button.style.backgroundColor = 'white';
+    button.style.borderTop = '1px solid #737373'; // Remove border
+  } else {
+    accordionContent.style.display = 'none';
+    accordionIcon.textContent = '+';
+    button.style.backgroundColor = originalBgColor;
+    button.style.borderTop = '1px solid #737373'; // Revert border
+  }
+}
+
 </script>
+
