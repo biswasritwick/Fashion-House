@@ -1,40 +1,18 @@
 {% style %}
-  #info_grid_cols {
-    {% case section.settings.grid_cols %}
-      {% when '3' %}
-      grid-template-columns: auto auto auto;
-      {% when '4' %}
-      grid-template-columns: auto auto auto auto;
-    {% endcase %}
-  }
-
-   .related_single{
-    background-color:var(--theme-primary-color);
-   }
-
-  @media screen and (max-width:1200px) {
-    #info_grid_cols {
-      grid-template-columns: auto auto;
-    }
-  }
   @media screen and (max-width:980px) {
     #main-article{
       margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
       }
   }
-  @media screen and (max-width:540px) {
-    #info_grid_cols {
-      grid-template-columns: auto;
-    }
-  }
+
   .share-btn svg path{
     fill:var(--global-font-color);
   }
 {% endstyle %}
 
 <section>
-  <div
+  {% comment %} <div
     id="main-article"
     style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
   >
@@ -212,6 +190,145 @@
         </div>
       </div>
     </div>
+  </div> {% endcomment %}
+
+  <div id="main-article" style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;">
+    <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
+      <article>
+      <div class="flex flex-col gap-5">
+    <div class="flex lg:flex-row flex-col gap-10">
+              <div class="lg:w-1/2 w-auto flex flex-col justify-center lg:items-start items-center lg:text-left text-center" >
+                <a href="{{ article.url }}" {{ block.shopify_attributes }} rel="nofollow">
+                  <h3
+                    class=" mt-[40px] mb-[32px]"
+                    style="color:{{ block.settings.article_heading_color }};"
+                  >
+                    {{ article.title | escape }}
+                  </h3>
+                </a>
+
+                {% if section.settings.enable_date == true and section.settings.enable_author == true %}
+                <span
+                  class="flex items-center md:justify-start justify-center gap-[10px]"
+                  {{ block.shopify_attributes }}
+                >
+                  {% if section.settings.enable_date == true %}
+                    <time
+                      class="lg:text-left text-center font-normal tracking-[1px] opacity-80"
+                      style="color:{{ block.settings.date_color }};"
+                      datetime="{{ article.published_at | date: '%d %b %Y' }}"
+                    >
+                      {{- article.published_at | date: '%d %b %Y' }},
+                    </time>
+
+                  {% endif %}
+                  {% if section.settings.enable_author == true %}
+                    <span
+                      class="lg:text-left text-center font-normal tracking-[1px] opacity-80"
+                      style="color:{{ block.settings.author_color }};"
+                    >
+                      {{- article.author -}}
+                    </span>
+                  {% endif %}
+                </span>
+              {% endif %}
+              </div>
+
+      {% if article.image != blank %}
+        <figure class="sm:h-[500px] h-auto">
+          {{
+            article.image
+            | image_url: width: 1500
+            | image_tag:
+              loading: 'lazy',
+              sizes: '100',
+              widths: '165, 360, 535, 750, 1070, 1500',
+              class: 'w-full h-full object-cover'
+          }}
+        </figure>
+      {% else %}
+        {{ 'lifestyle-1' | placeholder_svg_tag }}
+      {% endif %}
+      </div>
+
+      <p
+        class="lg:text-left text-center opacity-80 my-[32px]"
+        style="color: {{ block.settings.content_color }};"
+        {{ block.shopify_attributes }}
+        >
+        {{ article.excerpt_or_content }}
+      </p>
+      </div>
+      </article>
+      <div class="my-5">
+        {% if blog.comments_enabled? %}
+          {% if article.comments_count > 0 %}
+            <div>
+              {% paginate article.comments by 5 %}
+                {% for comments in article.comments %}
+                  <div class="border-b py-3 mb-3">
+                    <h4 class=" ">{{ comments.author }}</h4>
+                    <span class="opacity-80 my-3  inline-block">
+                      {{- comments.created_at | date: format: 'default' -}}
+                    </span>
+                    <div class=""><p>{{ comments.content }}</p></div>
+                  </div>
+                {% endfor %}
+                {% if paginate.pages > 1 %}
+                  {% render 'pagination', pagination: paginate %}
+                {% endif %}
+              {% endpaginate %}
+            </div>
+          {% else %}
+            <p class=" text-center">{{ 'main-article.no_comment' | t }}</p>
+          {% endif %}
+        {% endif %}
+      </div>
+      <div class="mt-10">
+        <h3 class="mb-[40px]  lg:text-left text-center">{{ 'main-article.post_comments' | t }}</h3>
+        {% form 'new_comment', article %}
+          <div class="flex justify-center md:flex-row flex-col gap-[15px] items-center">
+            <div class="w-full">
+              <label for="firstname" class="">{{ 'main-contact.first_name' | t }}</label>
+              <input
+                class="w-full pl-4 py-[12px] rounded-[6px] mt-2"
+                id="comment_author"
+                name="comment[author]"
+                type="text"
+                placeholder="Full Name"
+                required
+              >
+            </div>
+            <div class="w-full ">
+              <label for="email" class="">{{ 'main-contact.email' | t }}</label>
+              <input
+                class="w-full pl-4 py-[12px] rounded-[6px] mt-2"
+                id="comment_email"
+                name="comment[email]"
+                type="email"
+                placeholder="Email"
+                required
+              >
+            </div>
+          </div>
+          <div class="my-5">
+            <label for="comment" class="">{{ 'main-article.comment' | t }}</label>
+            <textarea
+              class="w-full border pl-4 pt-4 mt-2"
+              name="comment[body]"
+              id="comment_content"
+              cols="100"
+              rows="4"
+              placeholder="Write a review"
+              required
+            ></textarea>
+          </div>
+          <div class="flex md:justify-start justify-center">
+            {% render 'btn-primary', type: 'submit', src: 'Post comments', class: '' %}
+          </div>
+        {% endform %}
+      </div>
+    </div>
   </div>
 </section>
 
@@ -291,17 +408,8 @@
 {% endschema %}
 
 <script defer>
-  
-  
-  
-  
-  
-   
-  
 let article = {{ article | json }}
-
 console.log(article)
-
   const shareData = {
     title: '',
     text: `${article.title}`,
@@ -315,10 +423,4 @@ console.log(article)
       console.log(`Error: ${err}`);
     }
   });
-
-
-
-
-
-
 </script>

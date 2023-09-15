@@ -1,128 +1,204 @@
 {% style %}
-  @media screen and (max-width:980px) {
-    #main-blog{
-      margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
-      margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
-      }
+  .blog.swiper-button-next {
+    left: 80px;
   }
+  .card-list .article_card_main:hover{
+    border-color: white;
+  } 
+  .card-list .article_card_main:hover .article_card_image img{
+    filter: grayscale(1);
+  }
+  @media only screen and (min-width: 767px){
+    {% if section.settings.post_row_limit != 1 %}
+    .card-box .card-list:nth-child(even){
+      margin-top: 80px;
+    }
+    {% endif %}
+  }
+  @media only screen and (max-width: 980px){
+    #home-blog{
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+      }
+    }
 {% endstyle %}
-
-<section>
-  <div
-    id="main-blog"
-    class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
-    style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
-  >
-    {% if blog.articles.size > 0 %}
-      {%- paginate blog.articles by section.settings.number_of_blog_per_page -%}
-        <div class="lg:mt-[60px] mt-[40px]">
-          <div>
-            <h2 class="mb-[40px] uppercase font-semibold !text-[60px] lg:!text-[130px] !leading-none">
-              {{ blog.title | escape }}
-            </h2>
-
-            <ul class="grid grid-cols-12 sm:gap-[20px] gap-y-[40px] relative list-none">
-              {% if paginate.current_page == 1 %}
-                <div class="max-w-[260px] h-[80px] lg:h-[150px] overflow-hidden absolute top-[-80px] lg:top-[-150px] right-0">
-                  {% if section.settings.featured_image != blank %}
-                    {{
-                      section.settings.featured_image
-                      | image_url: width: 300
-                      | image_tag: class: 'w-full h-full object-cover'
-                    }}
-                  {% else %}
-                    {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-cover' }}
-                  {% endif %}
+{% assign blog = section.settings.featured_blog %}
+<section id="home-blog" class="{% if section.settings.slider_or_grid == 'grid' %}bg-[#fff] h-[100dvh] overflow-auto {% endif %}" style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;">
+  <div class="container mx-auto py-10">
+    {% if blog != blank %}
+      <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
+        {% assign item_number = section.settings.post_row_limit | plus: 0 %}
+        {% comment %} <h2 class="mb-[20px] absolute left-0 top-0 z-20 hidden font-semibold sm:w-0 w-full sm:text-left text-center">{{ blog.title | escape }}</h2> {% endcomment %}
+        {% if section.settings.slider_or_grid == 'grid' %}
+          <div class="flex-container flex lg:flex-row flex-col">
+            {% if section.settings.post_row_limit <= 2 %}
+              <div class=" w-full lg:w-1/3 my-10 sm:mx-5 relative">
+                <div class="left-0 stickey-content w-full sticky top-32">
+                  <h3 class="mb-5" style="color:{{ section.settings.content_color }}">{{ section.settings.stickey_content }}</h3>
+                  <a class="block" href="{{ article.url }}">{% render 'btn-secondary', src: 'View all our Blogs' %}</a>
                 </div>
-              {% endif %}
-              {%- for article in blog.articles -%}
-                {% if forloop.index == 1 and paginate.current_page == 1 %}
-                  <li class="col-span-12">
-                    {%- render 'article-card',
-                      article: article,
-                      show_date: section.settings.show_date,
-                      show_author: section.settings.show_author,
-                      class: 'article-bg'
-                    %}
-                  </li>
-                {% else %}
-                  <li class="col-span-12 md:col-span-6 lg:col-span-4">
-                    {%- render 'article-card',
-                      article: article,
-                      show_date: section.settings.show_date,
-                      show_author: section.settings.show_author,
-                      class: 'article-card'
-                    %}
-                  </li>
-                {% endif %}
-              {%- endfor -%}
+              </div>
+            {% endif %}
+            <ul class="card-box {% if section.settings.post_row_limit <= 2 %} w-full lg:w-2/3 {% endif %} grid gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}md:grid-cols-2 grid-cols-1 mx-0{%elsif item_number == 3 %}lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mx-0{% endif %}">
+              {% for article in blog.articles %}
+                <li class="card-list col-span-1">
+                  {%- render 'article-card',
+                    article: article,
+                    show_date: section.settings.show_date,
+                    show_author: section.settings.show_author,
+                    class: 'article-card'
+                  %}
+                </li>
+              {% endfor %}
             </ul>
-
-            <div class="max-w-6xl mx-auto">
-              {% render 'pagination', pagination: paginate %}
-            </div>
           </div>
-        </div>
-      {% endpaginate %}
+        {% elsif section.settings.slider_or_grid == 'slider' %}
+          <div class="swiper homeBlogSwiper !pb-[80px] lg:!pb-[60px] !pt-[60px] lg:!pt-[80px]" data-count="{{ item_number }}">
+            <div class="swiper-wrapper">
+              {% for article in blog.articles %}
+                <div class="swiper-slide">
+                  {%- render 'article-card',
+                    article: article,
+                    show_date: section.settings.show_date,
+                    show_author: section.settings.show_author,
+                    class: 'article-card'
+                  %}
+                </div>
+              {% endfor %}
+            </div>
+            <div class="absolute blog-btn  justify-between md:justify-start top-[25%] md:top-[30px]  md:right-0 w-full md:w-auto flex items-center gap-[15px] pr-[5px] h-[32px] slider-5">
+              <div class="slider-2-button swiper-button-prev !left-[2px] !top-auto !relative">
+                {% render 'btn-swiper', class: 'rotate-180' %}
+              </div>
+              <div class="slider-2-button swiper-button-next !right-auto !top-auto !relative">
+                {% render 'btn-swiper' %}
+              </div>
+            </div>
+            <div class="swiper-pagination mt-[40px]"></div>
+          </div>
+        {% endif %}
+      </div>
     {% else %}
-      <h2 class="mb-[40px] uppercase font-semibold !text-[60px] lg:!text-[130px] !leading-none">
-        {{ blog.title | escape }}
-      </h2>
-      <h3>{{ 'main-blog.no_items' | t }}</h3>
+      <h2> {{ 'home-blog.no_blogs' | t }} </h2>
     {% endif %}
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "t:section.main-blog.name",
+  "name": "t:section.home-blog.name",
   "settings": [
     {
       "type": "range",
-      "id": "margin_top",
+      "id": "section_margin_top",
+      "max": 100,
       "min": 0,
-      "max": 80,
       "step": 10,
-      "unit": "px",
-      "label": "t:section.main-blog.settings.margin_top",
-      "default": 40
+      "default": 0,
+      "label": "t:section.home-blog.settings.section_margin_top"
     },
     {
       "type": "range",
-      "id": "margin_bottom",
+      "id": "section_margin_bottom",
+      "max": 100,
       "min": 0,
-      "max": 80,
       "step": 10,
-      "unit": "px",
-      "label": "t:section.main-blog.settings.margin_bottom",
-      "default": 40
+      "default": 60,
+      "label": "t:section.home-blog.settings.section_margin_bottom"
     },
     {
-      "type": "image_picker",
-      "id": "featured_image",
-      "label": "t:section.main-blog.settings.featured_image"
+      "type": "color",
+      "id": "background_color",
+      "label": "t:section.home-blog.settings.background_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "blog",
+      "id": "featured_blog",
+      "label": "t:section.home-blog.settings.featured_blog"
     },
     {
       "type": "checkbox",
       "id": "show_date",
       "default": true,
-      "label": "t:section.main-blog.settings.show_date"
+      "label": "t:section.home-blog.settings.show_date"
     },
     {
       "type": "checkbox",
       "id": "show_author",
       "default": true,
-      "label": "t:section.main-blog.settings.show_author"
+      "label": "t:section.home-blog.settings.show_author"
     },
     {
       "type": "range",
-      "id": "number_of_blog_per_page",
+      "id": "post_row_limit",
+      "label": "t:section.home-blog.settings.post_row_limit",
+      "min": 1,
+      "max": 3,
       "step": 1,
-      "min": 3,
-      "max": 12,
-      "label": "t:section.main-blog.settings.number_of_blog_per_page",
       "default": 3
+    },
+    {
+      "type": "header",
+      "content": "t:section.home-blog.settings.product_view.content"
+    },
+    {
+      "type": "radio",
+      "id": "slider_or_grid",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:section.home-blog.settings.slider_or_grid.options.grid"
+        },
+        {
+          "value": "slider",
+          "label": "t:section.home-blog.settings.slider_or_grid.options.slider"
+        }
+      ],
+      "label": "t:section.home-blog.settings.slider_or_grid.label"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "min": 2,
+      "max": 9,
+      "step": 1,
+      "default": 9,
+      "label": "t:section.home-blog.settings.product_limit"
+    },
+    {
+      "type": "header",
+      "content": "Stickey Content"
+    },
+    {
+      "type": "text",
+      "id": "stickey_content",
+      "label": "Stickey Content",
+      "info": "Stickey content will only visible when a.Blog in Grid Row = 2 and b.Products show settings = grid settings",
+      "default": "Read what excites you more, visit our blog"
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "default": "#fff",
+      "label": "Content Color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:section.home-blog.settings.presets.name",
+      "settings": {
+        "background_color": "#FFFFFF",
+        "featured_blog": "news",
+        "show_date": true,
+        "show_author": true,
+        "post_row_limit": 3,
+        "slider_or_grid": "slider",
+        "product_limit": 9
+      }
     }
   ]
 }
 {% endschema %}
+
+

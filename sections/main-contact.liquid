@@ -1,12 +1,11 @@
 {% style %}
   .contact_map {
     filter: grayscale(100%) invert(92%) contrast(83%);
-    height: calc(100% - 300px);
+    height: calc(100% - 250px);
   }
   .contact_details {
-    height: 300px;
+    height: 250px;
   }
-
   @media screen and (max-width: 1200px) {
     .contact_map {
       height: 400px;
@@ -15,8 +14,15 @@
       height: auto;
     }
   }
+  @media screen and (max-width: 639px) {
+    .contact_map {
+      height: 320px;
+    }
+    .contact_details {
+      height: auto;
+    }
+  }
 {% endstyle %}
-
 <section
   class="relative contact_main"
   style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
@@ -24,12 +30,15 @@
   <div class="contact-section border-t border-b border-[#737373] flex justify-start gap-20 items-start">
     <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
       <div class="grid grid-cols-12">
-        <div class="xl:col-span-6 col-span-12 my-12">
-          {% form 'contact' %}
-            <h3 class="xxs:max-xl:flex xxs:max-xl:flex-col xxs:max-xl:justify-center xxs:max-xl:items-center sm:pb-[32px] pb-[20px] ">
+        <div class="xl:col-span-6 col-span-12 md:my-12 my-6">
+          {% form 'activate_customer_password', class: '' %}
+            <h3 class="md:leading-none md:text-left text-center">
               {{ section.settings.contact_title }}
             </h3>
-            <div class="mb-[40px]">
+            <p class="lg:py-5 py-4 md:text-left text-center">
+              {{ section.settings.contact_subtext }}
+            </p>
+            <div class="mb-[40px] xl:w-5/6 w-full">
               <ul class="flex flex-col gap-8 xxs:max-sm:gap-5 px-[1px]">
                 <li>
                   <label for="firstname" class="">{{ 'main-contact.first_name' | t }}</label>
@@ -80,7 +89,7 @@
                 </li>
               </ul>
             </div>
-            <div class="flex xl:justify-start justify-center items-center xxs:max-xl:place-content-center">
+            <div class="flex xl:justify-start justify-center items-center xxs:max-xl:place-content-center xl:w-5/6 w-full">
               {% if section.settings.button_text != blank %}
                 {% assign buttonText = section.settings.button_text %}
               {% else %}
@@ -103,7 +112,7 @@
             </ul>
           {% endform %}
         </div>
-        <div class="xl:absolute xl:right-0 xl:top-0 xl:w-1/2 h-full xl:pl-10 xl:col-span-6 col-span-12">
+        <div class="xl:absolute xl:right-0 xl:top-0 xl:w-1/2 h-full 2xl:pl-20 xl:col-span-6 col-span-12">
           <div class="relative h-full flex flex-col justify-between">
             <iframe
               class="contact_map w-full"
@@ -115,23 +124,21 @@
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
             ></iframe>
-
-            <div class="border-l contact_details border-[#737373] flex items-center lg:px-10 py-5 lg:py-10 h-full gap-5 w-full">
+            <div class="md:border-l xl:border-r-0 md:border-r contact_details border-[#737373] flex items-center md:justify-start justify-center px-5 lg:px-10 py-5 sm:py-10 h-full gap-5 w-full">
               <div>
-                <h4>Visit Our Store</h4>
-
-                <div class="flex gap-14">
-                  <div class=" flex flex-col gap-2">
-                    <div class="flex flex-row items-center gap-2">
+                <h4 class="leading-none mb-5 md:text-left text-center">Visit Our Store</h4>
+                <div class="flex md:flex-row flex-col md:gap-14 gap-5">
+                  <div class=" flex flex-col justify-center gap-2">
+                    <div class="flex flex-row items-center md:justify-start justify-center gap-2">
                       {% render 'icon-location', class: '' %}
-                      <p>915 Heath Drive, Montgomery, AL 36108, USA</p>
+                      <p>915 Heath Dr, Montgomery, AL 36108</p>
                     </div>
-                    <div class="flex flex-row items-center gap-2">
+                    <div class="flex flex-row items-center md:justify-start justify-center gap-2">
                       {% render 'icon-contact', class: '' %}
                       <p>+91-876-543</p>
                     </div>
                   </div>
-                  <div class="flex flex-col gap-2">
+                  <div class="flex flex-col md:items-start items-center gap-2">
                     <p>Monday - Friday : 10AM to 9PM</p>
                     <p>Saturday - Sunday : 11AM to 8PM</p>
                   </div>
@@ -144,7 +151,6 @@
     </div>
   </div>
 </section>
-
 {% schema %}
 {
   "name": "t:section.main-contact.name",
@@ -194,12 +200,27 @@
       "default": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3069.001037008358!2d-105.04277368436631!3d39.71715940581052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876b80a45e5b0fcf%3A0x6356045b1cb8a5df!2s28%20S%20Quitman%20St%2C%20Denver%2C%20CO%2080219%2C%20USA!5e0!3m2!1sen!2sin!4v1676972522769!5m2!1sen!2sin"
     }
   ],
+  "blocks": [
+    {
+      "name": "t:section.main-contact.blocks.card.name",
+      "limit": 1,
+      "type": "text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Question & Queries",
+          "label": "t:section.main-page-banner.blocks.text.settings.text"
+        }
+      ]
+    }
+  ],
   "presets": [
     {
       "name": "t:section.main-contact.presets.name",
       "settings": {
         "contact_title": "Contact Us",
-        "button_text": "Send Message",
+        "button_text": "Submit",
         "contact_map": "https:\/\/www.google.com\/maps\/embed?pb=!1m18!1m12!1m3!1d3069.001037008358!2d-105.04277368436631!3d39.71715940581052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876b80a45e5b0fcf%3A0x6356045b1cb8a5df!2s28%20S%20Quitman%20St%2C%20Denver%2C%20CO%2080219%2C%20USA!5e0!3m2!1sen!2sin!4v1676972522769!5m2!1sen!2sin"
       }
     }
