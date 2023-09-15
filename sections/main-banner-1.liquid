@@ -22,8 +22,8 @@
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image_block' %}
-            <div class="image-block {% if forloop.index == 2 %}flex justify-center items-center flex-col {% elsif forloop.index == 3 %} pl-0 md:pl-10{% else %}{% endif %}">
-              <figure class="overflow-hidden duration-300 ease {% if forloop.index == 2 %}rounded-none hover:rounded-[100px] hover:md:rounded-[16px] hover:xl:rounded-[240px] {% elsif forloop.index != 2 %} h-full {% endif %}">
+            <div class="image-block {% if forloop.index == 2 %}flex justify-center items-center flex-col {% elsif forloop.index == 3 %} pl-0 md:pl-10{% else %}{% endif %}" {{ block.shopify_attributes }}>
+              <figure class="overflow-hidden duration-300 ease grayscale-0 hover:grayscale rounded-none hover:rounded-[100px] hover:md:rounded-[16px] hover:xl:rounded-[240px] {% if forloop.index != 2 %} h-full {% endif %}">
                 {% if block.settings.image != blank %}
                   {{
                     block.settings.image
@@ -42,7 +42,7 @@
                       {% else %}
                         <p style="color: {{ section.settings.content_color }}!important">Text Content</p>
                     {% endif %}
-                    {% render 'btn-primary', src: 'View Our Collection' %}
+                    <a data-hadel="{{ section.settings.url }}" href="{{ section.settings.url }}" rel="nofollow">{% render 'btn-primary', src: section.settings.button_text %}</a>
                   </div>
                 {% endif %}
             </div>
@@ -92,12 +92,28 @@
           "type": "text",
           "id":"banner-text",
           "label": "Banner Text"
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Button"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
         }
     ],
     "blocks": [
       {
         "name": "Image block",
         "type": "image_block",
+        "limit": 3,
         "settings": [
           {
             "type": "image_picker",
@@ -108,6 +124,24 @@
             "type": "text",
             "id": "text-content",
             "label": "Text Content"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Main Banner 1",
+        "settings": {
+        "section_margin_top": 0,
+        "section_margin_bottom": 0,
+        "content_color": "#fff",
+        "background_color": "#27272A",
+        "banner-text": "Modern",
+        "button_text": "View Our Collection"
+        },
+        "blocks": [
+          {
+            "type": "image_block"
           }
         ]
       }

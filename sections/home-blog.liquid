@@ -40,16 +40,18 @@
               </div>
             {% endif %}
             <ul class="card-box {% if section.settings.post_row_limit <= 2 %} w-full lg:w-2/3 {% endif %} grid gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}md:grid-cols-2 grid-cols-1 mx-0{%elsif item_number == 3 %}lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mx-0{% endif %}">
-              {% for article in blog.articles %}
-                <li class="card-list col-span-1">
-                  {%- render 'article-card',
-                    article: article,
-                    show_date: section.settings.show_date,
-                    show_author: section.settings.show_author,
-                    class: 'article-card'
-                  %}
-                </li>
-              {% endfor %}
+              {% paginate blog.articles by section.settings.product_limit %}
+                {% for article in blog.articles %}
+                  <li class="card-list col-span-1">
+                    {%- render 'article-card',
+                      article: article,
+                      show_date: section.settings.show_date,
+                      show_author: section.settings.show_author,
+                      class: 'article-card'
+                    %}
+                  </li>
+                {% endfor %}
+              {% endpaginate %}
             </ul>
           </div>
         {% elsif section.settings.slider_or_grid == 'slider' %}
@@ -161,7 +163,7 @@
       "type": "range",
       "id": "product_limit",
       "min": 2,
-      "max": 9,
+      "max": 20,
       "step": 1,
       "default": 9,
       "label": "t:section.home-blog.settings.product_limit"
