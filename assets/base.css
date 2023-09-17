@@ -11,6 +11,8 @@
   --h6-font-size:var(--sub-heading-font-size);
   --p-font-size:var(--body-font-size);
 
+  --progress-bar-height: 8px;
+
   /* Default */
 
    --button-bg-default: #9F7979;
@@ -333,8 +335,8 @@ input[type="range"]::-ms-fill-upper {
   background-color: var(--theme-secondary-color);
 }
 
-progress::-moz-progress-bar,progress::-webkit-progress-bar { background: #d6d6d6; border-radius: 100px; height: 5px !important; }
-progress::-webkit-progress-value { background: var(--theme-secondary-color); border-radius: 100px; height: 5px !important;}
+progress::-moz-progress-bar,progress::-webkit-progress-bar,progress { background-color: #e3e3e3; border-radius: 100px; height: var(--progress-bar-height) !important; }
+progress::-webkit-progress-value { background-color: var(--global-font-color); border-radius: 100px; height: var(--progress-bar-height) !important;}
 
 svg.stroke path{
   fill:none !important;
@@ -400,6 +402,9 @@ header#header_main.sticky-active{
 
 header.hamburger-active{
   height:100vh !important;
+}
+header.search-active:after{
+  opacity: 1 !important;
 }
 header.hamburger-active .nav-logo{
   display:flex !important;
@@ -1223,10 +1228,14 @@ display: none;
 .quantity-counter {
   display: flex;
   justify-content: start;
+  width: 200px;
 }
-.wrapper {
+.quantity-counter .wrapper,.quantity-counter-main .wrapper,.quantity-counter .main {
   border: 1px solid var(--global-font-color);
-  height: 50px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .decrease,.increase {
@@ -1250,5 +1259,4 @@ input[type="number"] {
   text-align: center;
   border: none;
   border-inline: inherit;
-  margin-block: 8px;
 }

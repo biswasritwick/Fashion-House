@@ -993,6 +993,7 @@
   const searchIcon = document.querySelectorAll('.search-icon');
   const searchBar = document.getElementById('search-bar');
   const searchClose = document.getElementById('close-btn');
+  const header = document.querySelector('header');
 
   if (searchIcon) {
     // Add a click event listener to the search icon
@@ -1001,6 +1002,7 @@
         // Toggle the hidden class of the search bar
         searchBar.classList.toggle('hidden');
         header.classList.remove('hamburger-active');
+        header.classList.toggle('search-active');
         //  document.body.style.backgroundColor = "rgba(0,0,0,0.4)";
       });
     });
@@ -1018,6 +1020,7 @@
       searchBar.classList.toggle('hidden');
       //  document.body.style.backgroundColor = "rgba(0,0,0,0.4)";
       header.classList.add('hamburger-active');
+      header.classList.remove('search-active');
     });
   }
   var predictiveSearchInput = document.getElementById('searchInputField');

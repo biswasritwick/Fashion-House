@@ -3,13 +3,13 @@
     #main404{
       margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
-      } 
+      }
   }
 {% endstyle %}
 
 <section>
   <div
-  id="main404"
+    id="main404"
     class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
   >
@@ -18,22 +18,26 @@
         {% case block.type %}
           {% when 'featured_image' %}
             <div {{ block.shopify_attributes }}>
-              {{
-                block.settings.image
-                | image_url: width: 1500
-                | image_tag:
-                  loading: 'lazy',
-                  sizes: '100',
-                  widths: '165, 360, 535, 750, 1070, 1500',
-                  class: 'sm:h-[200px] object-contain md:object-cover sm:w-full w-auto'
-              }}
+              {% if block.settings.image != blank %}
+                {{
+                  block.settings.image
+                  | image_url: width: 1500
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: '100',
+                    widths: '165, 360, 535, 750, 1070, 1500',
+                    class: 'sm:h-[200px] object-contain md:object-cover sm:w-full w-auto'
+                }}
+              {% else %}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'max-w-6xl w-full h-full' }}
+              {% endif %}
             </div>
           {% when '404_title' %}
             <div class=" leading-none mt-[40px] " {{ block.shopify_attributes }}>
               {% if section.settings.enable_title %}
-                <h2 class="font-medium" style="color:{{ block.settings.error_heading_color }};">
+                <h3 class="font-medium" style="color:{{ block.settings.error_heading_color }};">
                   {{ block.settings.error_heading }}
-                </h2>
+                </h3>
               {% endif %}
             </div>
 
