@@ -151,10 +151,14 @@ let productSlider = document.querySelectorAll(".productSwiper");
       const productSwiper = new Swiper(`#${sliderId}`, {
        slidesPerView: document.getElementById(`${sliderId}`).getAttribute('data-col'),
        spaceBetween: 20,
-       allowTouchMove:false,
+       pagination: {
+        el: ".swiper-pagination",
+        type: "progressbar",
+      },
+       allowTouchMove: false,
        navigation: {
-         nextEl: '.productSwiper > .product-btn .swiper-button-next',
-         prevEl: '.productSwiper > .product-btn .swiper-button-prev',
+         nextEl: '.productSwiper .swiper-button-next',
+         prevEl: '.productSwiper .swiper-button-prev',
        },
       //  autoplay: {
       //    delay: 3000,
