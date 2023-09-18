@@ -42,6 +42,8 @@
           class="h-full w-full object-cover z-[10] brightness-75"
           style="object-position: {{ section.settings.image_position }}%;"
         >
+      {% else %}
+        {{ 'collection-2' | placeholder_svg_tag: 'w-full h-full brightness-75 bg-gray-300' }}
       {%- endif -%}
       <div
         class="collection_card_content absolute w-full h-full left-0 bottom-0 z-[50]"
