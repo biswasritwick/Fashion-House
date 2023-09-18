@@ -74,13 +74,16 @@
       >
         <div class="filter_inner flex flex-col gap-7 max-h-[700px] h-full overflow-auto lg:pr-10 pr-5">
           <div class="sidebar-title flex items-center justify-between pl-5 xl:pl-0 w-full z-40 -mb-5">
-            <h4>Filters</h4>
+            <p class="flex items-center gap-2 !text-lg font-semibold">
+              {%- render 'icon-filter', class: 'w-5 h-5 stroke' -%}
+              Filters
+            </p>
             <span class="cursor-pointer" id="sidebar_close">
               {% render 'icon-close-thin', class: 'w-[20px] h-[20px]' %}
             </span>
           </div>
           <div
-            class="border-t pt-[40px] border-[#c4c4c4]"
+            class="pt-10"
             x-data="
                       {
                         loading: false,
@@ -116,7 +119,7 @@
               <details>
                 <summary class="flex items-center justify-between">
                   <div>
-                    <span class="font-medium text-[1.25rem]">{{ 'main-collection.filter_collection' | t }}:</span>
+                    <span class="font-bold">{{ 'main-collection.filter_collection' | t }}:</span>
                   </div>
                   {% render 'icon-arrow-down', class: 'w-[14px] h-[14px]' %}
                 </summary>
@@ -164,7 +167,7 @@
                 id="collection_options"
                 class="flex items-center gap-[10px] cursor-pointer font-semibold text-lg tracking-[1.5px]"
               >
-                {%- render 'icon-filter', class: 'w-[20px] h-[20px]' -%}
+                {%- render 'icon-filter', class: 'w-5 h-5 stroke' -%}
                 {{- 'main-collection.filter' | t -}}
               </button>
               <p class="sm:text-left text-center hidden lg:block" id="collectionTitle">
@@ -249,12 +252,14 @@
   if (filterBtn != null) {
     filterBtn.addEventListener('click', () => {
       sidebar.classList.toggle('sidebar-active');
+      filterBtn.classList.add('hidden');
     });
   }
 
   if (filterCloseBtn) {
     filterCloseBtn.addEventListener('click', () => {
       sidebar.classList.remove('sidebar-active');
+      filterBtn.classList.remove('hidden');
     });
   }
 {% endjavascript %}

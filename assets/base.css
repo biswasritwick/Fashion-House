@@ -312,31 +312,41 @@ input[type='range'] {
 }
 
 input[type='range']::-webkit-slider-runnable-track {
-  color: var(--theme-secondary-color) !important;
+  color: var(--global-font-color) !important;
 }
 
 input[type='range']::-webkit-slider-thumb {
-  background: var(--theme-secondary-color) !important;
+  background: var(--global-font-color) !important;
   cursor: pointer;
 }
 
 /** FF*/
 input[type="range"]::-moz-range-progress {
-  background-color: var(--theme-secondary-color); 
+  background-color: var(--global-font-color); 
 }
 input[type="range"]::-moz-range-track {  
   background-color: transparent;
 }
 /* IE*/
 input[type="range"]::-ms-fill-lower {
-  background-color: var(--theme-secondary-color); 
+  background-color: var(--global-font-color); 
 }
 input[type="range"]::-ms-fill-upper {  
-  background-color: var(--theme-secondary-color);
+  background-color: var(--global-font-color);
+}
+progress{
+  -webkit-appearance: none;
+}
+::-webkit-progress-bar {
+  background-color: #e4e4e4;
+}
+::-moz-progress-bar {
+  background-color: #e4e4e4;
 }
 
-progress::-moz-progress-bar,progress::-webkit-progress-bar,progress { background-color: #e3e3e3; border-radius: 100px; height: var(--progress-bar-height) !important; }
-progress::-webkit-progress-value { background-color: var(--global-font-color); border-radius: 100px; height: var(--progress-bar-height) !important;}
+::-webkit-progress-value {
+  background-color: var(--global-font-color);
+}
 
 svg.stroke path{
   fill:none !important;
@@ -1240,8 +1250,8 @@ svg.prev-arrow{
 /* Collection Page */
 
 #collection_filter_main .color-swatch{
-  width: 40px;
-  height: 40px;
+  width: 35px;
+  height: 35px;
   padding: 5px;
   border-radius: 100%;
   position: relative;
@@ -1272,9 +1282,19 @@ svg.prev-arrow{
 display: none;
 }
 
-#collection_filter_main .color-swatch .filter-check-box input:checked ~ span{
-  outline: 1px solid var(--global-font-color);
-  border: 4px solid var(--body-background);
+#collection_filter_main .color-swatch .filter-check-box span:before{
+  content: '';
+  height: 3px;
+  width: 50%;
+  background-color: var(--global-font-color);
+  position: absolute;
+  left: 25%;
+  bottom: -10px;
+  display: none;
+}
+
+#collection_filter_main .color-swatch .filter-check-box input:checked ~ span:before{
+  display: block;
 }
 
 /* Blog Page */

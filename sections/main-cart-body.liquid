@@ -78,154 +78,158 @@
         <!-- cart & total -->
         <div class="flex flex-col gap-5 lg:gap-10 w-full">
           <!-- products -->
-          <div class="max-h-[500px] overflow-y-auto">
-            <table
-              class="w-full {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
-              id="cart_table"
-            >
-              <thead class="text-left">
-                <tr>
-                  <th class="py-5">Product</th>
-                  <th class="py-5">Price</th>
-                  <th class="py-5">Quantity</th>
-                  <th class="py-5">Total</th>
-                  <th class="py-5"></th>
-                </tr>
-              </thead>
-              <tbody>
-                {% for item in cart.items %}
-                  <tr
-                    class="cart-item-main border-t {% if forloop.last%}border-b{% endif%} border-font"
-                    data-key="{{ item.key }}"
-                  >
-                    <td class="flex gap-3 relative py-5">
-                      <figure class="relative">
-                        <a href="{{ item.url }}" rel="nofollow">
-                          {% if item.image %}
-                            {{
-                              item.image
-                              | image_url: width: 1500
-                              | image_tag:
-                                loading: 'lazy',
-                                sizes: '100',
-                                widths: '165, 360, 535, 750, 1070, 1500',
-                                class: 'object-contain w-full max-w-[110px] max-h-[130px]'
-                            }}
-                          {% else %}
-                            {{ 'product-1' | placeholder_svg_tag: 'w-20 h-20 object-cover border' }}
-                          {% endif %}
-                        </a>
-                      </figure>
-                      <div class="flex flex-col gap-2">
-                        <h5>
-                          <a class="!text-lg font-semibold" href="{{ item.url }}" rel="nofollow">
-                            {{- item.product.title | truncatewords: 6 -}}
-                          </a>
-                        </h5>
-
-                        <p class="text-sm md:text-base">{{ item.variant.title }}</p>
-                        {% if item.variant.available %}
-                          <p class="flex items-center gap-2 font-semibold">
-                            {% render 'icon-stock', class: 'w-5 h-5' %} In Stock
-                          </p>
-                        {% else %}
-                          <p class="font-semibold">Out of Stock</p>
-                        {% endif %}
-                      </div>
-                    </td>
-                    <td class="py-5">
-                      <div class="flex flex-col gap-2">
-                        <p>
-                          {% if item.original_price != item.final_price %}
-                            <s class="line-through">{{ item.original_price | money }}</s>
-                            <p>{{ item.final_price | money }}</p>
-                          {% else %}
-                            <p>{{ item.final_price | money }}</p>
-                          {% endif %}
-                        </p>
-                        <p>
-                          {% if item.unit_price_measurement %}
-                            {{ item.unit_price | money }}
-
-                            {% if item.unit_price_measurement.reference_value != 1 %}
-                              {{ item.unit_price_measurement.reference_value }}
-                            {% endif %}
-
-                            {{ item.unit_price_measurement.reference_unit }}
-                          {% endif %}
-                        </p>
-                        <div>
-                          {% if item.line_level_discount_allocations.size > 0 %}
-                            <strong> {{ 'main-cart-body.discounts' | t }}: </strong>
-                            <ul>
-                              {% for discount_allocation in item.line_level_discount_allocations %}
-                                <li class="total-discount">
-                                  {{ discount_allocation.discount_application.title }}
-                                </li>
-                              {% endfor %}
-                            </ul>
-                          {% endif %}
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-5">
-                      <div class="quantity-counter-main w-full max-w-[200px]">
-                        <div class="wrapper">
-                          <button
-                            type="button"
-                            class="decrease bg-transparent outline-none inline-flex h-full"
-                          >
-                            <span class="aria-label !text-[0px] !leading-[0px]">Decrease Quantity</span>
-                            {% render 'icon-minus' %}
-                          </button>
-                          <input
-                            class="quantity max-w-[40px] h-full !m-0 !border-none"
-                            type="number"
-                            name="updates[]"
-                            value="{{ item.quantity }}"
-                            min="1"
-                            max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
-                          >
-                          <button
-                            type="button"
-                            class="increase h-full bg-transparent outline-none inline-flex"
-                          >
-                            <span class="aria-label !text-[0px] !leading-[0px]">Increase Quantity</span>
-                            {% render 'icon-plus' %}
-                          </button>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-5">
-                      <span class="line_item_price font-semibold text-[18px] md:text-[20px]">
-                        {{ item.final_price | money }}
-                      </span>
-                    </td>
-                    <td class="py-5">
-                      <div class="flex justify-end trash-item">
-                        <a
-                          href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
-                          rel="nofollow"
-                          aria-label="Delete {{ item.product.title }}"
-                          class="flex items-center gap-2 font-semibold"
-                        >
-                          {%- render 'icon-trash', class: 'stroke w-5 h-5' -%}
-                          Remove
-                        </a>
-                      </div>
-                    </td>
+          <div
+            class="w-full {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
+          >
+            <div class="max-h-[500px] overflow-y-auto">
+              <table
+                id="cart_table"
+                class="w-full"
+              >
+                <thead class="text-left">
+                  <tr>
+                    <th class="py-5">Product</th>
+                    <th class="py-5">Price</th>
+                    <th class="py-5">Quantity</th>
+                    <th class="py-5">Total</th>
+                    <th class="py-5"></th>
                   </tr>
-                {% endfor %}
-              </tbody>
-            </table>
-            <!-- product -->
+                </thead>
+                <tbody>
+                  {% for item in cart.items %}
+                    <tr
+                      class="cart-item-main border-t {% if forloop.last%}border-b{% endif%} border-font"
+                      data-key="{{ item.key }}"
+                    >
+                      <td class="flex gap-3 relative py-5">
+                        <figure class="relative">
+                          <a href="{{ item.url }}" rel="nofollow">
+                            {% if item.image %}
+                              {{
+                                item.image
+                                | image_url: width: 1500
+                                | image_tag:
+                                  loading: 'lazy',
+                                  sizes: '100',
+                                  widths: '165, 360, 535, 750, 1070, 1500',
+                                  class: 'object-cover xl:object-contain w-full max-w-[200px] xl:max-w-[110px] xl:max-h-[130px]'
+                              }}
+                            {% else %}
+                              {{ 'product-1' | placeholder_svg_tag: 'w-20 h-20 object-cover border' }}
+                            {% endif %}
+                          </a>
+                        </figure>
+                        <div class="flex flex-col gap-2">
+                          <h5>
+                            <a class="!text-lg font-semibold" href="{{ item.url }}" rel="nofollow">
+                              {{- item.product.title | truncatewords: 6 -}}
+                            </a>
+                          </h5>
+
+                          <p class="text-sm md:text-base">{{ item.variant.title }}</p>
+                          {% if item.variant.available %}
+                            <p class="flex items-center gap-2 font-semibold">
+                              {% render 'icon-stock', class: 'w-5 h-5' %} In Stock
+                            </p>
+                          {% else %}
+                            <p class="font-semibold">Out of Stock</p>
+                          {% endif %}
+                        </div>
+                      </td>
+                      <td class="py-5">
+                        <div class="flex flex-col gap-2">
+                          <p>
+                            {% if item.original_price != item.final_price %}
+                              <s class="line-through">{{ item.original_price | money }}</s>
+                              <p>{{ item.final_price | money }}</p>
+                            {% else %}
+                              <p>{{ item.final_price | money }}</p>
+                            {% endif %}
+                          </p>
+                          <p>
+                            {% if item.unit_price_measurement %}
+                              {{ item.unit_price | money }}
+
+                              {% if item.unit_price_measurement.reference_value != 1 %}
+                                {{ item.unit_price_measurement.reference_value }}
+                              {% endif %}
+
+                              {{ item.unit_price_measurement.reference_unit }}
+                            {% endif %}
+                          </p>
+                          <div>
+                            {% if item.line_level_discount_allocations.size > 0 %}
+                              <strong> {{ 'main-cart-body.discounts' | t }}: </strong>
+                              <ul>
+                                {% for discount_allocation in item.line_level_discount_allocations %}
+                                  <li class="total-discount">
+                                    {{ discount_allocation.discount_application.title }}
+                                  </li>
+                                {% endfor %}
+                              </ul>
+                            {% endif %}
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-5">
+                        <div class="quantity-counter-main w-full max-w-[200px]">
+                          <div class="wrapper">
+                            <button
+                              type="button"
+                              class="decrease bg-transparent outline-none inline-flex h-full"
+                            >
+                              <span class="aria-label !text-[0px] !leading-[0px]">Decrease Quantity</span>
+                              {% render 'icon-minus' %}
+                            </button>
+                            <input
+                              class="quantity max-w-[40px] h-full !m-0 !border-none"
+                              type="number"
+                              name="updates[]"
+                              value="{{ item.quantity }}"
+                              min="1"
+                              max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
+                            >
+                            <button
+                              type="button"
+                              class="increase h-full bg-transparent outline-none inline-flex"
+                            >
+                              <span class="aria-label !text-[0px] !leading-[0px]">Increase Quantity</span>
+                              {% render 'icon-plus' %}
+                            </button>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-5">
+                        <div class="line_item_price font-semibold text-[1.125rem]">
+                          <span class="xl:hidden">Total:</span>{{ item.final_price | money }}
+                        </div>
+                      </td>
+                      <td class="py-5">
+                        <div class="flex justify-end trash-item">
+                          <a
+                            href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
+                            rel="nofollow"
+                            aria-label="Delete {{ item.product.title }}"
+                            class="flex items-center gap-2 font-semibold"
+                          >
+                            {%- render 'icon-trash', class: 'stroke w-5 h-5' -%}
+                            Remove
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              <!-- product -->
+            </div>
           </div>
 
           <!-- billing section -->
           <div class="mt-10">
             <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
               <div class="flex lg:flex-row flex-col justify-between gap-5">
-                <div class="flex flex-col gap-4 w-full max-w-[300px]">
+                <div class="flex flex-col gap-4 w-full lg:max-w-[300px]">
                   {% if settings.show_cart_note != false %}
                     <!-- leave a note -->
                     <div class="bg-opacity-20 w-full rounded-t-md accordion">
@@ -247,15 +251,15 @@
                 </div>
 
                 <div>
-                  <div class="flex flex-col gap-3">
+                  <div class="flex flex-col gap-3 lg:text-left text-center lg:items-start items-center">
                     <p>
                       <strong>{{ 'main-cart-body.discount' | t }}:</strong>
                       <span id="total-discount">{{ cart.total_discount | money }}</span>
                     </p>
-                    <p>
-                      <strong>{{ 'main-cart-body.total' | t }}:</strong>
+                    <h5>
+                      {{ 'main-cart-body.total' | t }}:
                       <span id="total-price">{{ cart.total_price | money }}</span>
-                    </p>
+                    </h5>
                     {% if item.line_level_discount_allocations.size > 0 %}
                       {{ 'main-cart-body.discounts' | t }}:
                       <ul>
@@ -270,7 +274,7 @@
                   </div>
 
                   <div class="flex flex-col justify-center mt-[20px]">
-                    <p class="opacity-80">{{ 'main-cart-body.shipping_msg' | t }}</p>
+                    <p class="opacity-80 lg:text-left text-center mb-4">{{ 'main-cart-body.shipping_msg' | t }}</p>
 
                     {% render 'btn-primary',
                       attr: "name='checkout'",
@@ -278,9 +282,9 @@
                       type: 'submit',
                       class: 'w-full'
                     %}
-                    <div class="pt-[40px] flex flex-col gap-[15px]">
+                    <div class="pt-10 flex flex-col lg:text-left text-center lg:items-start items-center gap-[15px]">
                       <p class="!text-sm">{{ 'main-cart-body.accepted_payment' | t }}</p>
-                      <span class="flex flex-wrap gap-[5px] justify-center lg:justify-start">
+                      <span class="flex flex-wrap gap-3 justify-center lg:justify-start">
                         {% for type in shop.enabled_payment_types -%}
                           {{ type | payment_type_svg_tag: class: 'w-[40px]' }}
                         {% endfor %}

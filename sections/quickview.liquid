@@ -31,7 +31,7 @@
   data-money-quickview="{{ shop.money_format }}"
 >
   <div
-    class="md:max-w-[600px] w-full p-10 lg:absolute lg:right-0 lg:top-0 h-full quickbar overflow-auto"
+    class="md:max-w-[600px] w-full p-5 lg:p-10 lg:absolute lg:right-0 lg:top-0 h-full quickbar overflow-auto"
     style="background-color: {{ section.settings.bg_color }};"
   >
     {% render 'icon-close-thin',
@@ -103,7 +103,8 @@
         <div class="product_description"></div>
         {% render 'btn-secondary', src: 'Buy Now', type: 'submit', class: 'product-buy' %}
         <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold">
-          {% render 'icon-cart', class: 'w-5 h-5 stroke' %}Add to Cart
+          {% render 'icon-cart', class: 'w-5 h-5 stroke' %}
+          <span class="text">Add to Cart</span>
         </button>
       </div>
     </form>

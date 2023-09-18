@@ -13,6 +13,29 @@
 
 
 @media screen and (max-width:1200px){
+  /* Cart Table */
+
+#cart_table thead{
+ display: none; 
+}
+#cart_table tbody tr{
+  display: flex;
+  flex-wrap: wrap; 
+  padding: 20px;
+ }
+ #cart_table tbody tr td{
+  padding: 0 !important;
+ }
+ #cart_table tbody tr td:nth-child(1){
+  width: 100%;
+ }
+ #cart_table .quantity-counter-main{
+  margin-left: auto;
+  margin-right: 0 !important;
+ }
+ #cart_table tbody tr td:nth-child(n+2){
+  width: calc(50% - .5rem);
+ }
   #product_main_right.scroll_active,#product_main_right.scroll_bottom{
     position: relative;
     top: auto;
@@ -110,6 +133,9 @@
     }
 
     @media screen and (max-width:767px){
+      #cart_table tbody tr{
+        gap: 1rem;
+      }
       .swiper-pagination-bullet{
         margin: 0 10px!important;
         width: 10px !important;

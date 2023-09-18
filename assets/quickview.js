@@ -82,6 +82,19 @@ function quickView(product_handle){
         }else{
             stock.innerText = "Out of Stock"            
         }
+        let add = document.querySelector("#quickView .product-add");
+        let buy = document.querySelector("#quickView .product-buy");
+        if(product.available){
+            add.querySelector(".text").textContent = "Add to Cart"
+            buy.textContent = "Buy Now"               
+            buy.disabled = false;
+            add.disabled = false;
+            }else{
+            add.querySelector(".text").textContent = "Out of Stock"
+            add.disabled = true;
+            buy.textContent = "Out of Stock"
+            buy.disabled = true;                
+            }
         variantSelect.innerHTML = ""
         product.variants.forEach(variant=>{
             let option = document.createElement("option")
@@ -153,18 +166,15 @@ function quickView(product_handle){
                 
                 compareAtPrice.innerText = formatMoney(matchedVariant.compare_at_price,format);                  
                 
-                // Change Variant
-                
-                let add = document.querySelector("#quickView .product-add");
-                let buy = document.querySelector("#quickView .product-buy");
+                // Change Variant                                
                 
                 if(matchedVariant.available){
-                add.textContent = "Add to Cart"
+                add.querySelector(".text").textContent = "Add to Cart"
                 buy.textContent = "Buy Now"               
                 buy.disabled = false;
                 add.disabled = false;
                 }else{
-                add.textContent = "Out of Stock"
+                add.querySelector(".text").textContent = "Out of Stock"
                 add.disabled = true;
                 buy.textContent = "Out of Stock"
                 buy.disabled = true;                
