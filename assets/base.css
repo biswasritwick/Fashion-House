@@ -824,7 +824,7 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
 }
 
 .filter-check-box span{
-  background-color:var(--body-background) ;
+  background-color:transparent ;
   display: flex;
   justify-content: center;
   z-index: 50;
@@ -844,8 +844,19 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
   visibility: hidden;
 }
 
+.filter-check-box input:checked ~ span{
+  background-color:var(--global-font-color) !important;
+}
+
 .filter-check-box input:checked ~ span svg{
   opacity: 1;
+}
+.filter-check-box input:checked ~ span svg path{
+  fill: var(--body-background) !important;
+}
+.filter-check-box input:checked ~ span svg.stroke path{
+  fill: transparent;
+  stroke: var(--body-background) !important;
 }
 
 /* Radio Filter */
@@ -864,6 +875,18 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
   border-radius: 100%;
 position: relative;
 opacity: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.radio-filter .filter-check-box span:before{
+  content: '';
+  width: 10px;
+  height: 10px;
+  position: relative;
+  background-color: var(--body-background);
+  border-radius: 100%;
 }
 
 .radio-filter .filter-check-box input:checked ~ span{
