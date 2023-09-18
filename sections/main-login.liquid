@@ -2,19 +2,20 @@
   .reset-password-container {
     background-color: var(--body-background);
   }
-  #section-{{ section.id }}-banner{
+  .{{ section.id }}{
     margin-top: {{ section.settings.margin_top }}px;
     margin-bottom: {{ section.settings.margin_bottom }}px;
   }
-  @media screen and (max-width:980px) {
-    #section-{{ section.id }}-banner{
-    margin-top: {{ section.settings.margin_top | divided_by: 2 }}px;
-    margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px;
-  }
+
+    @media screen and (max-width:980px) {
+      .{{ section.id }}{
+      margin-top: {{ section.settings.margin_top | divided_by: 2 }}px;
+      margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px;
+    }
   }
 {% endstyle %}
 
-<section class="main-login relative mx-auto w-full" id="section-{{ section.id }}-banner">
+<section class="main-login relative mx-auto w-full {{ section.id }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     <div class="w-full flex lg:flex-row flex-col-reverse justify-around items-center gap-[20px] lg:gap-[80px]">
       {% for block in section.blocks %}
@@ -44,10 +45,7 @@
             <div {{ block.shopify_attributes }} class="lg:w-1/2 w-full">
               <div class="w-full relative overflow-hidden px-[1px]" id="login_form">
                 <div class="flex flex-col gap-2 lg:gap-3 lg:max-w-lg text-left">
-                  <h4 class="text-[1.5rem] md:!text-[2rem]  xl:!text-[2.5rem] ">
-                    {{ block.settings.title }}
-                  </h4>
-                  {{ block.settings.description }}
+                  <h3 class=""> {{ block.settings.title }}</h3> {{ block.settings.description }}
                 </div>
 
                 {%- form 'customer_login',
@@ -95,14 +93,10 @@
                     </div>
                   {%- endif -%}
                   <div class="mt-[40px] md:flex justify-end block">
-                    {% render 'btn-primary', src: 'Login', class: 'md:w-auto w-full', type: 'submit' %}
+                    {% render 'btn-primary', src: 'Submin', class: 'w-full', type: 'submit' %}
                   </div>
-                  {% capture forgot_pw %} {{ 'main-login.forgot_pw' | t }} {% endcapture %}
-                  <div class="flex lg:justify-end justify-center py-6">
-                    {% render 'hover-link', src: forgot_pw, id: 'forget-button', class: 'inline-block font-semibold' %}
-                  </div>
-                  <div class="flex items-baseline gap-[15px] lg:justify-end justify-center flex-row flex-wrap">
-                    <span class="register_link opacity-80 text-sm md:text-base">
+                  <div class="mt-5 mb-3 flex items-baseline gap-4 justify-center flex-row flex-wrap">
+                    <span class="register_link  text-sm md:text-base">
                       {{- 'main-login.new_customer' | t -}}
                     </span>
                     {% capture create_new %}
@@ -114,9 +108,16 @@
                       link: routes.account_register_url
                     %}
                   </div>
+                  {% capture forgot_pw %} {{ 'main-login.forgot_pw' | t }} {% endcapture %}
+                  <div class="flex mb-5 gap-4 justify-center">
+                    <span class="register_link text-sm md:text-base">
+                      {{- 'main-login.Forgot_Your_Password' | t -}}
+                    </span>
+                    {% render 'hover-link', src: forgot_pw, id: 'forget-button', class: 'inline-block font-semibold' %}
+                  </div>
                 {%- endform -%}
               </div>
-              <div class="reset-password-container hidden w-full h-full z-[99] md:px-0 py-[20px] lg:max-w-md">
+              <div class="reset-password-container hidden w-full h-full z-[99] md:px-0 py-[20px] lg:max-w-lg">
                 {% form 'recover_customer_password' %}
                   <h3 class="text-[1.5rem] md:text-[2rem] lg:text-[2.5rem] mb-4">
                     {{ 'main-login.forgot_pw' | t }}
@@ -134,10 +135,13 @@
                     required
                   >
                   <div class="w-full lg:flex justify-end">
-                    {% render 'btn-primary', src: 'Reset Password', class: 'md:w-auto w-full', type: 'submit' %}
+                    {% render 'btn-primary', src: 'Reset Password', class: 'w-full', type: 'submit' %}
                   </div>
-                  <div class="flex justify-center lg:justify-end mt-[20px]">
-                    {% render 'hover-link', class: 'font-semibold', src: 'Back To Login', id: 'back-to-login' %}
+                  <div class="flex justify-center gap-4 mt-[20px]">
+                    <span class="register_link text-sm md:text-base">
+                      {{- 'main-login.Already_have_an_account' | t -}}
+                    </span>
+                    {% render 'hover-link', class: 'font-semibold', src: 'Sign In', id: 'back-to-login' %}
                   </div>
                 {% endform %}
               </div>
@@ -194,14 +198,14 @@
         {
           "type": "text",
           "id": "title",
-          "default": "Log In",
+          "default": "Sign In and get going",
           "label": "t:section.main-login.blocks.form.settings.title"
         },
         {
           "type": "richtext",
           "id": "description",
           "label": "t:section.main-login.blocks.form.settings.description",
-          "default": "<p>If You have created  an account with us, Please log in</p>"
+          "default": "<p>Sign in to your account</p>"
         }
       ]
     }

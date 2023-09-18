@@ -52,19 +52,11 @@
                     {% when 'video' %}
                         <div class="swiper-slide">
                             <div class="card">
-                            {% if block.settings.video != blank %}
-                                {{ section.settings.demo_video | video_tag: class: 'lg:object-cover h-full w-full', loop: true, autoplay: true, controls: true }}
-                                {% else %}
-                                    {% if section.settings.video_url.id != blank %}
-                                        {% if section.settings.video_url.type == 'youtube' %}
-                                          <iframe src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}?loop=1" frameborder="0" width="100" height="100" class="w-full h-full" loading="lazy"></iframe>
-                                          {% else %}
-                                          <iframe src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}" frameborder="0" width="100" height="100" allow="autoplay" loading="lazy" class="w-full h-full"></iframe>
-                                        {% endif %}
+                                {% if block.settings.video != blank %}
+                                    {{ block.settings.video | video_tag: class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: true }}
                                     {% else %}
-                                    <video src="{{ 'test-video.mp4' | asset_url }}" loop="true" autoplay="true" controls="true" loading="lazy" class="lg:object-cover h-full w-full"></video>
-                                    {% endif %}
-                            {% endif %}
+                                        <video src="{{ 'test-video.mp4' | asset_url }}" loop="true" autoplay="true" controls="true" loading="lazy" class="lg:object-cover h-full w-full"></video>
+                                {% endif %}
                             </div>
                         </div>       
                     {% else %}
@@ -169,15 +161,8 @@
                 "settings": [
                     {
                         "type": "video",
-                        "id": "vidoe",
+                        "id": "video",
                         "label": "Vidoe"
-                    },
-                    {
-                      "type": "video_url",
-                      "id": "video_url",
-                      "label": "t:section.video.settings.demo_video",
-                      "accept": ["youtube", "vimeo"],
-                      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
                     }
                 ]
             }
