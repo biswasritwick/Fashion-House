@@ -1,6 +1,6 @@
 <section class="main-register">
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
-    <div class="w-full flex lg:flex-row flex-col-reverse justify-around items-center">
+    <div class="w-full flex lg:flex-row flex-col-reverse justify-around items-center gap-10">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image' %}
@@ -25,9 +25,7 @@
           {% when 'form' %}
             <div class="w-full lg:w-1/2 mt-[60px] lg:mt-0">
               <div class="lg:max-w-lg flex flex-col gap-[20px] text-center lg:text-left">
-                <h2 class="text-[1.5rem] md:text-[2rem] font-semibold  xl:text-[2.5rem] uppercase">
-                  {{ block.settings.title }}
-                </h2>
+                <h3 class=""> {{ block.settings.title }} </h3>
                 <span>{{ block.settings.description }}</span>
                 {%- form 'create_customer', novalidate: 'novalidate', class: 'flex flex-col gap-[24px]' -%}
                   {%- if form.errors -%}
@@ -127,7 +125,7 @@
                     {% render 'btn-primary', src: 'Submit', type: 'submit', class: 'w-full' %}
                   </span>
                   {% capture sign_in %} {{ 'main-register.sign_in' | t }} {% endcapture %}
-                  <div class="m-auto   w-full flex items-center gap-3">
+                  <div class="m-auto justify-center w-full flex items-center gap-3">
                    <span class="opacity-80 text-sm md:text-base">{{ 'main-register.account_status' | t }}</span> 
                    {% render 'hover-link', src: sign_in, link: routes.account_login_url %} 
                   </div>
@@ -186,14 +184,14 @@
         {
           "type": "text",
           "id": "title",
-          "default": "Register",
+          "default": "Create an account ",
           "label": "t:section.main-register.blocks.form.settings.title"
         },
         {
           "type": "richtext",
           "id": "description",
           "label": "t:section.main-register.blocks.form.settings.description",
-          "default": "<p>Please Enter Your Email and Password</p>"
+          "default": "<p>Create an account, and start your journey </p>"
         }
       ]
     }
