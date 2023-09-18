@@ -167,7 +167,12 @@
                   </div>
                 {% when 'video' %}
                   <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                    {{ media | video_tag: controls: true, class: 'w-full h-full bg-black cursor-pointer' }}
+                    {{
+                      media
+                      | video_tag:
+                        controls: true,
+                        class: 'w-full h-full bg-black cursor-pointer max-h-[300px] lg:max-h-[520px]'
+                    }}
                   </div>
                 {% when 'model' %}
                   <div
@@ -239,7 +244,7 @@
                             class="product-single__media relative h-full overflow-hidden"
                             data-media-id="{{ media.id }}"
                           >
-                            {{ media | video_tag: controls: true, class: 'w-full h-full bg-black' }}
+                            {{ media | video_tag: controls: true, class: 'w-full bg-black h-[300px] lg:h-[520px]' }}
                           </div>
                         {% when 'model' %}
                           <div
@@ -804,6 +809,9 @@
   
   
   
+  
+  
+  
 const infoDivs = document.querySelectorAll('.info_title');
 
 if(infoDivs){
@@ -1105,6 +1113,9 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
+
 
 
 

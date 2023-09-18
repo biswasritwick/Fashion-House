@@ -1,23 +1,21 @@
-{% style %}
-  @media screen and (max-width:980px) {
-    #main-collection-card{
-      margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
-      margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
-      } 
-  }
-{% endstyle %}
-
-<section id="main-collection-card" style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;">
+<section
+  id="main-collection-card"
+  class="border-font"
+  style="padding-bottom: {{ section.settings.padding_bottom }}px; padding-top: {{ section.settings.padding_top }}px;{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
+>
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-    <div><h2 class="text-center !leading-[0.6]">{{ section.settings.section_heading }}</h2></div>
+    <h4 class="text-center mb-5">{{ section.settings.section_heading }}</h4>
     <div class="swiper collectionCardSwiper" data-count="{{ section.settings.cards_to_show }}">
       <div class="swiper-wrapper">
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'card' %}
-              <div class="swiper-slide {% if forloop.length > section.settings.cards_to_show %}mb-[60px]{% endif %}"
-                {{ block.shopify_attributes }}data-handle="{{ block.settings.collection.handle }}">
-                {% render 'custom_collection',
+              <div
+                class="swiper-slide {% if forloop.length > section.settings.cards_to_show %}mb-[60px]{% endif %}"
+                {{ block.shopify_attributes -}}
+                data-handle="{{ block.settings.collection.handle }}"
+              >
+                {% render 'card-collection2',
                   card_collection: block.settings.collection,
                   section: section,
                   block: block,
@@ -30,10 +28,10 @@
         {% endfor %}
       </div>
       {% if section.settings.slider_arrows == true %}
-        <div class="swiper-button-prev !top-[42%]">
+        <div class="swiper-button-prev !top-[40%]">
           {% render 'btn-swiper', class: 'rotate-180' %}
         </div>
-        <div class="swiper-button-next !top-[42%]">
+        <div class="swiper-button-next !top-[40%]">
           {% render 'btn-swiper' %}
         </div>
       {% endif %}
@@ -48,23 +46,23 @@
   "settings": [
     {
       "type": "range",
-      "id": "margin_top",
+      "id": "padding_top",
       "min": 0,
       "max": 100,
       "step": 10,
       "unit": "px",
-      "label": "t:section.main-collection-card.settings.margin_top",
-      "default": 60
+      "label": "t:section.main-collection-card.settings.padding_top",
+      "default": 40
     },
     {
       "type": "range",
-      "id": "margin_bottom",
+      "id": "padding_bottom",
       "min": 0,
       "max": 100,
       "step": 10,
       "unit": "px",
-      "label": "t:section.main-collection-card.settings.margin_bottom",
-      "default": 0
+      "label": "t:section.main-collection-card.settings.padding_bottom",
+      "default": 40
     },
     {
       "type": "text",
@@ -73,13 +71,19 @@
       "default": "Section Heading"
     },
     {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "Enable Border Top",
+      "default": true
+    },
+    {
       "type": "range",
       "id": "cards_height",
       "label": "t:section.main-collection-card.settings.cards_height",
-      "max": 600,
-      "min": 100,
-      "step": 50,
-      "default": 450
+      "max": 350,
+      "min": 200,
+      "step": 10,
+      "default": 220
     },
     {
       "type": "color",
@@ -159,9 +163,9 @@
     {
       "name": "t:section.main-collection-card.presets.name",
       "settings": {
-        "margin_top": 80,
-        "margin_bottom": 0,
-        "cards_height": 450,
+        "padding_top": 80,
+        "padding_bottom": 0,
+        "cards_height": 220,
         "overlay_color": "#000000",
         "overlay_opacity": 0,
         "cards_to_show": 4,
@@ -194,8 +198,8 @@
     slidesPerView: document.querySelector('.collectionCardSwiper').getAttribute('data-count'),
     spaceBetween: 20,
     pagination: {
-      el: ".swiper-pagination",
-      type: "progressbar",
+      el: '.swiper-pagination',
+      type: 'progressbar',
     },
     navigation: {
       nextEl: '.swiper-button-next',

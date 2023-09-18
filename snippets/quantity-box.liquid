@@ -7,13 +7,13 @@
   <div class="inner-wrapper">
     <button
       type="button"
-      class="decrease rounded-l-lg bg-transparent outline-none cursor-pointer"
+      class="decrease h-full bg-transparent outline-none cursor-pointer"
       id="decrement-count"
     >
       {% render 'icon-minus' %}
     </button>
     <input
-      class="quantity max-w-[40px] !border-none !bg-transparent"
+      class="quantity max-w-[40px] !border-none !bg-transparent h-full !m-0"
       type="number"
       name="{% if name != blank %}{{ name }}{% else %}quantity{% endif %}"
       value="1"
@@ -22,7 +22,7 @@
     >
     <button
       type="button"
-      class="increase rounded-r-lg bg-transparent outline-none cursor-pointer"
+      class="increase h-full bg-transparent outline-none cursor-pointer"
       id="increment-count"
     >
       {% render 'icon-plus' %}
