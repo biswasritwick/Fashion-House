@@ -297,6 +297,7 @@
                     {% case block.type %}
                       {% when 'title' %}
                         <div
+                          id="{{ product.id }}"
                           class="flex sm:justify-start justify-center sm:flex-row flex-col 2xl:gap-[60px] xl:gap-[20px] lg:gap-[10px] gap-[30px] items-center"
                           {{ block.shopify_attributes }}
                         >
@@ -812,6 +813,7 @@
   
   
   
+  
 const infoDivs = document.querySelectorAll('.info_title');
 
 if(infoDivs){
@@ -1113,6 +1115,7 @@ if(productImages){
 };
 
 productZoomFeature();
+
 
 
 

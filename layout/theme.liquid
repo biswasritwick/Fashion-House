@@ -164,8 +164,13 @@
 
     {% comment %} Global JS {% endcomment %}
     <script src="{{ 'alpine.min.js' | asset_url }}" defer></script>
+    <script
+      src="{{ 'jquery-3.7.1.min.js' | asset_url }}"
+      defer
+    ></script>
     <script src="{{ 'swiper.js' | asset_url }}" defer></script>
     <script src="{{ 'url-parse.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'quickview.js' | asset_url }}" defer></script>
     <script src="{{ 'global.js' | asset_url }}" defer></script>
 
     {{ content_for_header }}
@@ -231,6 +236,7 @@
       {{- 'general.accessibility.skip_to_content' | t -}}
     </a>
     {% section 'main-modal' %}
+    {% section 'quickview' %}
 
     {% sections 'header-group' %}
 
