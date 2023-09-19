@@ -103,7 +103,6 @@ document.querySelectorAll(".drawer-trash-item").forEach(remove => {
         const totalPrice = cartDrawerMoneyFormat(res.data.total_price,format)
         document.querySelector(".cart-drawer-empty").classList.remove("drawer_empty_main")
         freeDeliveryDrawer(res.data.total_price,format)
-        document.querySelector("#drawer-item-count").textContent = itemsQuantity
         document.querySelector("#drawer-total-price").textContent = totalPrice
         document.querySelector("#drawer-total-discount").textContent = totalDiscount
         item.remove();
@@ -164,7 +163,6 @@ function changeItemQuantity(key,quantity){
       const item = res.data.items.find(item => item.key === key)
       const itemPrice = cartDrawerMoneyFormat(item.final_line_price,format)
       freeDeliveryDrawer(res.data.total_price,format)
-      document.querySelector("#drawer-item-count").textContent = itemQuantity
       document.querySelector("#drawer-total-price").textContent = totalPrice
       document.querySelector("#drawer-total-discount").textContent = totalDiscount
       document.querySelector(`[data-key="${key}"] .drawer_line_item_price`).textContent = itemPrice      

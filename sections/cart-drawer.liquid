@@ -11,7 +11,27 @@
   }
 
   .cart-drawer-inner {
-    background-color: var(--body-background);
+    background-color: {{ section.settings.cart_bg }};
+  }
+  .cart-drawer-inner *{
+    color:{{ section.settings.cart_content_color }};
+    border-color:{{ section.settings.cart_content_color }} !important;
+  }
+  .cart-drawer-inner svg path{
+    fill:{{ section.settings.cart_content_color }};
+  }
+  .cart-drawer-inner svg.stroke path{
+    fill:transparent;
+    stroke:{{ section.settings.cart_content_color }};
+  }
+  .cart-drawer-inner .cart-billing{
+    background-color:{{ section.settings.cart_total_bg }};
+  }
+  .cart-drawer-inner .cart-billing *{
+    color:{{ section.settings.cart_total_content }};
+  }
+  .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
+    background-color:{{ section.settings.cart_content_color }};
   }
   .cart-drawer-inner::-webkit-scrollbar {
     width: 0px !important;
@@ -27,20 +47,19 @@
   id="cartDrawer"
   class=" hidden cart_drawer_main fixed top-0 left-0 w-full h-full bg-[#00000040] sm:p-[20px] lg:p-0 z-[8999]"
 >
-  <aside class="cart-drawer-inner h-full w-full lg:w-[520px] overflow-auto lg:overflow-hidden ml-auto p-[20px] relative">
+  <aside class="cart-drawer-inner h-full w-full lg:w-[440px] overflow-auto lg:overflow-hidden ml-auto p-5 relative">
     <span id="cartClose">
       {% render 'icon-close-thin',
-        class: 'cursor-pointer w-[20px] h-[20px] absolute lg:top-[36px] top-[28px] right-[20px] ease-in-out duration-150 hover:scale-90'
+        class: 'cursor-pointer w-5 h-5 absolute lg:top-7 top-7 right-5 ease-in-out duration-150 hover:scale-90 stroke'
       %}
     </span>
     {% if cart.item_count > 0 %}
       <div class="cart-drawer-header">
-        <h3>
-          {{ 'cart-drawer.cart' | t }}
-          <span class="font-normal text-base opacity-80"
-            >(<span id="drawer-item-count">{{ cart.item_count }}</span> items)</span
-          >
-        </h3>
+        <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
+          <h4>
+            {{ 'cart-drawer.cart' | t }}
+          </h4>
+        </div>
       </div>
 
       <div class="cart" data-money-format="{{ shop.money_format }}">
@@ -80,52 +99,53 @@
                 <div class="h-auto overflow-y-auto">
                   {% for item in cart.items %}
                     <div class="cart-item-drawer" data-key="{{ item.key }}">
-                      <div class="border-b border-[#66666650] sm:pb-3 sm:mb-3 pb-5 mb-5">
-                        <div class="grid sm:grid-cols-2 sm:gap-3 gap-4">
-                          <div class=" col-span-1">
-                            <a href="{{ item.url }}" rel="nofollow">
-                              {% if item.image %}
-                                {{
-                                  item.image
-                                  | image_url: width: 1500
-                                  | image_tag:
-                                    loading: 'lazy',
-                                    sizes: '100',
-                                    widths: '165, 360, 535, 750, 1070, 1500',
-                                    class: 'object-contain block mx-auto md:mx-0 w-full h-[200px]'
-                                }}
-                              {% else %}
-                                {{ 'product-1' | placeholder_svg_tag: 'w-20 h-20 object-cover border' }}
-                              {% endif %}
-                            </a>
-                          </div>
-                          <div class=" col-span-1 flex justify-center sm:gap-5 gap-3 flex-col items-center sm:items-start text-center">
-                            <div class="">
-                              <h4 class=" ">
-                                <a class="text-[1.2rem] font-semibold" href="{{ item.url }}" rel="nofollow">
+                      <div class="{% unless forloop.last %}border-b{% endunless %} sm:pb-3 sm:mb-3 pb-5 mb-5">
+                        <div class="flex flex-col gap-3">
+                          <div class="flex md:flex-row flex-col gap-4">
+                            <figure class="relative md:w-[90px] w-full h-[180px] md:h-[120px] overflow-hidden">
+                              <a href="{{ item.url }}" rel="nofollow">
+                                {% if item.image %}
+                                  {{
+                                    item.image
+                                    | image_url: width: 1500
+                                    | image_tag:
+                                      loading: 'lazy',
+                                      sizes: '100',
+                                      widths: '165, 360, 535, 750, 1070, 1500',
+                                      class: 'object-cover w-full h-full'
+                                  }}
+                                {% else %}
+                                  {{ 'product-1' | placeholder_svg_tag: 'w-20 h-20 object-cover border' }}
+                                {% endif %}
+                              </a>
+                            </figure>
+                            <div class="flex justify-center py-3 md:py-0 gap-2 flex-col items-center sm:items-start text-center w-full">
+                              <p>
+                                <a href="{{ item.url }}" rel="nofollow">
                                   {{- item.product.title | truncatewords: 6 -}}
                                 </a>
-                              </h4>
-                            </div>
-                            <div class=" variant-title">
-                              <p class="theme-color">
-                                {{ item.variant.inventory_quantity }}
-                                {{ 'cart-drawer.in_stock' | t }}
                               </p>
-                              <p class="text-sm md:text-base sm:text-left text-center">{{ item.variant.title }}</p>
+                              <div class="variant-title">
+                                <p class="text-sm md:text-base sm:text-left text-center">{{ item.variant.title }}</p>
+                              </div>
+                              <p class="drawer_line_item_price">
+                                {{ item.final_line_price | money }}
+                              </p>
                             </div>
-                            <div>
-                              <div class="quantity-counter-drawer">
-                                <div class="inner-wrapper !h-[50px]">
+                          </div>
+                          <div class="sm:col-span-2">
+                            <div class="flex items-center justify-between gap-3">
+                              <div class="quantity-counter-drawer quantity-counter-bg">
+                                <div class="inner-wrapper !border-none !h-[40px]">
                                   <button
                                     type="button"
-                                    class="decrease rounded-l-lg bg-transparent outline-none inline-flex"
+                                    class="decrease bg-transparent outline-none inline-flex z-20"
                                   >
                                     <span class="aria-label !text-[0px] !leading-[0px]">Decrease Quantity</span>
-                                    {% render 'icon-minus' %}
+                                    {% render 'icon-minus', class: 'stroke' %}
                                   </button>
                                   <input
-                                    class="quantity max-w-[40px]"
+                                    class="quantity max-w-[40px] !border-none !bg-transparent z-20 relative"
                                     type="number"
                                     name="updates[]"
                                     value="{{ item.quantity }}"
@@ -134,32 +154,23 @@
                                   >
                                   <button
                                     type="button"
-                                    class="increase rounded-r-lg bg-transparent outline-none inline-flex"
+                                    class="increase bg-transparent outline-none inline-flex z-20"
                                   >
                                     <span class="aria-label !text-[0px] !leading-[0px]">Increase Quantity</span>
-                                    {% render 'icon-plus' %}
+                                    {% render 'icon-plus', class: 'stroke' %}
                                   </button>
                                 </div>
                               </div>
-                            </div>
-                          </div>
-                          <div class=" sm:col-span-2 px-3">
-                            <div class="flex justify-between flex-col">
-                              <div class="flex justify-between items-center sm:flex-row flex-col gap-3 ">
-                                <h4 class="drawer_line_item_price font-semibold">
-                                  {{ item.final_line_price | money }}
-                                </h4>
-                                <div class="drawer-trash-item sm:w-auto w-full flex justify-center gap-2 py-2 sm:py-0">
-                                  <a
-                                    class=" sm:block flex justify-center items-center gap-2"
-                                    href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
-                                    rel="nofollow"
-                                    aria-label="Delete {{ item.product.title }}"
-                                  >
-                                    <span class="text-base sm:hidden ">Remove Item</span>
-                                    {%- render 'icon-trash', class: 'stroke ' -%}
-                                  </a>
-                                </div>
+                              <div class="drawer-trash-item sm:w-auto w-full flex justify-center gap-2 py-2 sm:py-0">
+                                <a
+                                  class="flex justify-center items-center gap-2"
+                                  href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
+                                  rel="nofollow"
+                                  aria-label="Delete {{ item.product.title }}"
+                                >
+                                  {%- render 'icon-trash', class: 'stroke w-5 h-5' -%}
+                                  <span class="underline">Remove</span>
+                                </a>
                               </div>
                             </div>
                           </div>
@@ -175,17 +186,16 @@
               <div class="lg:mb-0 col-span-12 lg:absolute lg:bottom-0 lg:left-0 w-full">
                 <div
                   class="cart-billing py-[20px] px-[30px] mt-[20px]"
-                  style="background-color:{{ section.settings.cart_total_bg }};"
                 >
                   <div class="flex flex-col gap-[10px]">
                     <p>
-                      <strong> {{ 'cart-drawer.discount' | t }} </strong>
+                      {{ 'cart-drawer.discount' | t }}
                       <span id="drawer-total-discount">{{ cart.total_discounts | money }}</span>
                     </p>
-                    <p>
-                      <strong> {{ 'cart-drawer.total' | t }} </strong>
+                    <h4>
+                      {{ 'cart-drawer.total' | t }}
                       <span id="drawer-total-price">{{ cart.total_price | money }}</span>
-                    </p>
+                    </h4>
                   </div>
                   <div class="flex flex-col justify-center cart-drawer-bottom">
                     <p class="opacity-80">{{ 'cart-drawer.checkout_calculation' | t }}</p>
@@ -201,7 +211,7 @@
                               aria-label="Add a note"
                               aria-controls="cartDrawerNote"
                             >
-                              {%- render 'icon-plus', class: 'accor-plus-img transition duration-300 ease' -%}
+                              {%- render 'icon-plus', class: 'accor-plus-img transition duration-300 ease stroke' -%}
                             </button>
                           </div>
                         </div>
@@ -239,8 +249,7 @@
 
       <div class="items-center justify-start flex-col h-full cart-drawer-empty {% if cart.item_count == 0 %}drawer_empty_main{% endif %}">
         <div class="flex gap-3 w-full items-center">
-          <h3 class="font-semibold">YOUR CART</h3>
-          <p>(0 itmes)</p>
+          <h4>YOUR CART</h4>
         </div>
         <div class="flex flex-col gap-[15px] w-full h-full justify-center">
           {% render 'icon-empty-cart', class: 'w-[60px] stroke mx-auto' %}
@@ -256,8 +265,7 @@
     {% else %}
       <div class="flex items-center justify-start h-full flex-col cart-drawer-empty {% if cart.item_count == 0 %}drawer_empty_main{% endif %}">
         <div class="flex gap-3 w-full items-center">
-          <h3 class="font-semibold">YOUR CART</h3>
-          <p>(0 itmes)</p>
+          <h4 class="font-semibold">YOUR CART</h4>
         </div>
         <div class="flex flex-col gap-[15px] w-full h-full justify-center">
           {% render 'icon-empty-cart', class: 'w-[60px] stroke mx-auto' %}
@@ -295,9 +303,27 @@
     },
     {
       "type": "color",
+      "id": "cart_bg",
+      "default": "#27272A",
+      "label": "t:section.cart-drawer.settings.cart_bg"
+    },
+    {
+      "type": "color",
+      "id": "cart_content_color",
+      "default": "#27272A",
+      "label": "t:section.cart-drawer.settings.cart_content_color"
+    },
+    {
+      "type": "color",
       "id": "cart_total_bg",
       "default": "#F2F2F2",
       "label": "t:section.cart-drawer.settings.cart_total_bg"
+    },
+    {
+      "type": "color",
+      "id": "cart_total_content",
+      "default": "#27272A",
+      "label": "t:section.cart-drawer.settings.cart_total_content"
     }
   ]
 }
