@@ -81,6 +81,11 @@
             {{ article.excerpt_or_content }}
           </p>
         </div>
+
+        <div class="flex items-center gap-2 share_main cursor-pointer w-fit">
+          {% render 'icon-share-btn' %}
+                <p class="underline font-semibold">Share this blog</p>
+              </div>
       </article>
       <div class="my-5">
         {% if blog.comments_enabled? %}
