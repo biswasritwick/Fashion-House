@@ -1,4 +1,13 @@
 {% style %}
+  .section-background{
+    background: url('{{ section.settings.background | image_url }}');
+    background-size: cover;
+    background-position: center top;
+    height: 120%;
+  }
+  #main404{
+    padding:{{ section.settings.section_padding }}px 0px;
+  }
   @media screen and (max-width:980px) {
     #main404{
       margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
@@ -7,12 +16,10 @@
   }
 {% endstyle %}
 
-<section>
-  <div
-    id="main404"
-    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
-    style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
-  >
+<section class="relative">
+  <span class="section-background w-full bottom-0 absolute left-0 pointer-events-none"></span>
+  <div id="main404" class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} z-10 relative mx-auto"
+    style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;">
     <div class="flex flex-col items-center text-center">
       {% for block in section.blocks %}
         {% case block.type %}
@@ -42,23 +49,33 @@
             </div>
 
           {% when 'subtext_title' %}
-            <div
-              class="xl:w-4/12 lg:w-[50%] md:w-[60%] sm:w-[70%] w-full text-center pt-[20px] pb-[40px] "
-              {{ block.shopify_attributes }}
-            >
+            <div class="xl:w-4/12 lg:w-[50%] md:w-[60%] sm:w-[70%] w-full text-center pt-[20px] pb-[40px] "
+              {{ block.shopify_attributes }}>
               {% if section.settings.enable_subtext_title %}
                 <p style="color: {{ block.settings.error_paragraph_color }}">{{ block.settings.error_paragraph }}</p>
               {% endif %}
             </div>
 
           {% when 'banner_button' %}
-            <span {{ block.shopify_attributes }}>
+            {% style %}
+              .back-to-collection a{
+                color: {{ block.settings.color }};
+              }
+              .hover-link::before{
+                background: var(--body-background) !important;
+              }
+            {% endstyle %}
+            <div {{ block.shopify_attributes }} class="flex items-center gap-10">
               {% if section.settings.enable_button %}
                 <a href="{{ routes.root_url }}" rel="nofollow">
-                  {% render 'btn-primary', src: block.settings.banner_button_text %}
+                  {% render 'btn-secondary', src: block.settings.banner_button_text %}
                 </a>
+                <div class="flex items-center justify-center gap-3 back-to-collection">
+                  {% render 'icon-cart-f', color: 'white' %}
+                  {% render 'hover-link', src: 'Back To Shopping' %}
+                </div>                
               {% endif %}
-            </span>
+            </div>
         {% endcase %}
       {% endfor %}
     </div>
@@ -88,6 +105,21 @@
       "unit": "px",
       "label": "t:section.main-404.settings.margin_bottom",
       "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section Padding",
+      "max": 200,
+      "min": 0,
+      "step": 10,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "image_picker",
+      "id": "background",
+      "label": "Background"
     },
     {
       "type": "checkbox",
@@ -168,6 +200,12 @@
           "id": "banner_button_text",
           "label": "t:section.main-404.blocks.banner_button.settings.banner_button_text",
           "default": "Back to News"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Text Color",
+          "default": "#fff"
         }
       ],
       "limit": 1
