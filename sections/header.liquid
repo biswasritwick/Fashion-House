@@ -138,11 +138,11 @@
 >
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">
     <div class="nav-logo xl:w-[15%] w-[50%] {% if template.name == "index" %}xl:hidden{% endif %} flex align-middle justify-start items-center z-[299] relative h-7">
-      <h1 class="!text-[1.2rem] !sm:text-[1.54rem] leading-normal">
+      <h1 class="leading-normal">
         <a
           href="{{ routes.root_url }}"
           rel="nofollow"
-          class="text-[1.2rem] sm:text-[1.54rem] flex items-center max-w-[120px] xl:max-w-full"
+          class="flex items-center max-w-[120px] xl:max-w-full"
           {%- if settings.logo_header != blank -%}
             style="width:{{ settings.logo_width }}px;"
           {% endif %}
@@ -481,7 +481,6 @@
   </nav>
 
   {% render 'search-bar', section: section %}
-  {% render 'currency-modal', section: section %}
 </header>
 
 {% schema %}
