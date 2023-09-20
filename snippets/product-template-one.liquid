@@ -53,7 +53,7 @@
     class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
     id="single_product_div"
   >
-    <div class="grid grid-cols-12">
+    <div class="grid grid-cols-12 gap-5 xl:gap-0">
       <div class="col-span-12 xl:col-span-6 xl:border-r xl:p-10" id="product_main_left">
         <div class="xl:hidden mobile_images">
           <div class="swiper singleProductSwiper md:!py-[20px] overflow-hidden mb-6 h-[300px] lg:h-[600px]">
@@ -143,39 +143,36 @@
                   {% if forloop.first %}
                     <div
                       id="variant_slide"
-                      class="product-single__media relative h-full overflow-hidden cursor-pointer"
+                      class="product-single__media relative overflow-hidden cursor-pointer h-[300px] lg:h-[520px]"
+                      data-media-id="{{ media.id }}"
+                    >
+                      {{ media | image_url: width: 2048, height: 2048 | image_tag: class: 'w-full h-full' }}
+                    </div>
+                  {% else %}
+                    <div
+                      class="product-single__media relative h-[300px] lg:h-[520px] overflow-hidden"
                       data-media-id="{{ media.id }}"
                     >
                       {{
                         media
                         | image_url: width: 2048, height: 2048
-                        | image_tag: class: 'w-full h-full max-h-[300px] lg:max-h-[520px]'
-                      }}
-                    </div>
-                  {% else %}
-                    <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                      {{
-                        media
-                        | image_url: width: 2048, height: 2048
-                        | image_tag: class: 'w-full h-full max-h-[300px] lg:max-h-[520px] cursor-pointer'
+                        | image_tag: class: 'w-full h-full  cursor-pointer'
                       }}
                     </div>
                   {% endif %}
                 {% when 'external_video' %}
-                  <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                    {{
-                      media
-                      | external_video_tag: class: 'w-full h-full max-h-[300px] lg:max-h-[520px] cursor-pointer'
-                    }}
+                  <div
+                    class="product-single__media relative overflow-hidden h-[300px] lg:h-[520px]"
+                    data-media-id="{{ media.id }}"
+                  >
+                    {{ media | external_video_tag: class: 'w-full h-full cursor-pointer' }}
                   </div>
                 {% when 'video' %}
-                  <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                    {{
-                      media
-                      | video_tag:
-                        controls: true,
-                        class: 'w-full h-full bg-black cursor-pointer max-h-[300px] lg:max-h-[520px]'
-                    }}
+                  <div
+                    class="product-single__media relative overflow-hidden h-[300px] lg:h-[520px]"
+                    data-media-id="{{ media.id }}"
+                  >
+                    {{ media | video_tag: controls: true, class: 'w-full h-full bg-black cursor-pointer' }}
                   </div>
                 {% when 'model' %}
                   <div
@@ -185,12 +182,15 @@
                     {{ media | model_viewer_tag: class: 'w-full h-[300px] lg:h-[520px] cursor-pointer' }}
                   </div>
                 {% else %}
-                  <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
+                  <div
+                    class="product-single__media relative h-[300px] lg:h-[520px] overflow-hidden"
+                    data-media-id="{{ media.id }}"
+                  >
                     {{
                       media
                       | media_tag
                       | image_url: width: 2048, height: 2048
-                      | image_tag: class: 'w-full cursor-pointer'
+                      | image_tag: class: 'w-full h-full cursor-pointer'
                     }}
                   </div>
               {% endcase %}
@@ -811,13 +811,6 @@
   
   
   
-  
-  
-  
-  
-  
-  
-  
 const infoDivs = document.querySelectorAll('.info_title');
 
 if(infoDivs){
@@ -1037,11 +1030,11 @@ function productScroll(){
 
   window.addEventListener("scroll",(e)=>{
     if(productLeft.getBoundingClientRect().height > (productRight.getBoundingClientRect().height + 300)){
- 
-    if(window.pageYOffset >= productDiv.getBoundingClientRect().top && window.pageYOffset < (productDiv.getBoundingClientRect().bottom - (productRight.getBoundingClientRect().height / 2))){
+     
+    if(window.pageYOffset >= productDiv.getBoundingClientRect().top && window.pageYOffset < (productDiv.getBoundingClientRect().top + productDiv.getBoundingClientRect().height) ){
       productRight.classList.add("scroll_active")
       productRight.classList.remove("scroll_bottom")
-      }else if(window.pageYOffset > (productDiv.getBoundingClientRect().bottom - (productRight.getBoundingClientRect().height / 2))){
+      }else if(window.pageYOffset > (productDiv.getBoundingClientRect().top + productDiv.getBoundingClientRect().height)){
         productRight.classList.remove("scroll_active")
         productRight.classList.add("scroll_bottom")  
       }
@@ -1119,6 +1112,12 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
+
+
+
+
 
 
 
