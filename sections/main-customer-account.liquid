@@ -78,8 +78,7 @@
 
 <section>
   <div id="main-customer-account" class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
-    style="margin-bottom:{{ section.settings.margin_bottom }}px; margin-top:{{ section.settings.margin_top }}px;"
-  >
+    style="margin-bottom:{{ section.settings.margin_bottom }}px; margin-top:{{ section.settings.margin_top }}px;">
     <div class="mb-10">
       <div class="breadcrumb mb-4 inline-block">
         <ul class="flex items-center justify-center gap-5">
@@ -151,8 +150,9 @@
                 <h6 class="font-semibold mb-4">Order History</h6>
                 <div class="h-[440px] overflow-y-auto">
                   <div class=" tabel-border rounded-md">
+                  {% assign number_of_orders = customer.orders | size %}
+                  {% if number_of_orders > 0 %}
                    <table class="w-full border-collapse overflow-x-auto">
-                    {% assign number_of_orders = customer.orders | size %}
                     <thead class="">
                       <tr class="">
                           <th class="text-left font-semibold">Order</th>
@@ -161,69 +161,8 @@
                           <th class="text-left font-semibold">Fulfillment Status</th>
                           <th class="text-left font-semibold">Total Amount</th>
                       </tr>
-                    </thead>
-                    {% if number_of_orders > 0 %}
+                    </thead>       
                     {% for order in customer.orders %}
-                      {% comment %} <div class="grid lg:grid-cols-8 sm:grid-cols-3 xs:grid-cols-2 grid-cols-1 gap-5 pr-3 grid-rows-auto py-7 border-b [&>*:nth-last-child(1)]:border-b-0 xs:text-left text-center">
-                        <div class="flex justify-center items-center">
-                          {% if order.line_items.first.image %}
-                            {{
-                              order.line_items.first.image
-                              | image_url: width: 1500
-                              | image_tag:
-                                loading: 'lazy',
-                                sizes: '100',
-                                widths: '165, 360, 535, 750, 1070, 1500',
-                                class: 'w-full h-[100px] object-contain'
-                            }}
-                          {% else %}
-                            {{ 'product-1' | placeholder_svg_tag: 'w-full h-[100px] object-cover' }}
-                          {% endif %}
-                        </div>
-                        <div class="lg:col-span-2 flex justify-center flex-col">
-                          <a
-                            rel="nofollow"
-                            href="{{ order.customer_url }}"
-                            aria-label="{{ order.line_items.first.title }} Order Details"
-                          >
-                            <h5>{{ order.line_items.first.title }}</h5>
-                          </a>
-                          <p class=" ">
-                           main-customer-account.order' | t }} : <span class="secondary">{{ order.name }}</span>
-                          
-                        </div>
-                        <div class=" flex justify-center items-center md:itmes-start flex-col">
-                          <h5>{{ 'main-customer-account.price' | t }}</h5>
-                          <p class="font-semibold">{{ order.total_price | money }}</p>
-                        </div>
-                        <div class=" flex justify-center items-center">
-                          <span class="px-[15px] py-[7px] rounded-full relative overflow-hidden {% if order.fulfillment_status_label == "Fulfilled" %} bg-secondary text-white{% endif %}">
-                            {% if order.fulfillment_status_label != 'Fulfilled' -%}
-                              <span class="bg-secondary absolute left-0 top-0 w-full h-full z-10 opacity-50"></span>
-                            {%- endif %}
-                            <span class="relative z-20 text-sm">
-                              {{- order.fulfillment_status_label -}}
-                            </span>
-                          </span>
-                        </div>
-                        <div class=" flex items-center text-left justify-center flex-col">
-                          <h5>{{ 'main-customer-account.status' | t }}</h5>
-                          <p
-                            {% if order.financial_status_label == 'Paid' %}
-                              style="color:#01A674;"
-                            {% else %}
-                              style="color:red;"
-                            {% endif %}
-                          >
-                            {{ order.financial_status_label }}
-                          </p>
-                        </div>
-                        <div class=" lg:col-span-2 flex justify-center items-center">
-                          <a rel="nofollow" href="{{ order.customer_url }}">
-                            {% render 'btn-secondary', src: 'View Order' %}
-                          </a>
-                        </div>
-                      </div> {% endcomment %}
                       <tbody>
                         <tr class="">
                           <td class="">
@@ -254,7 +193,6 @@
                       </tbody>
                     {% endfor %}
                     </table>
-                  </div>
                   {% else %}
                     <div class="flex justify-center items-center gap-5 h-full flex-col">
                       <h5>{{ 'main-customer-account.no_orders' | t }}</h5>
@@ -262,7 +200,8 @@
                         {% render 'btn-secondary', src: 'Add Item' %}
                       </a>
                     </div>
-                  {% endif %}
+                  {% endif %} 
+                  </div>
                 </div>
               </div>
           {% endcase %}
@@ -276,7 +215,7 @@
       </a>
       <div class="flex items-center gap-3">
         {% render 'icon-cart-f' %}
-        {% render 'hover-link', src: 'Back To Shopping', href: '#' %}
+        {% render 'hover-link', src: 'Back To Shopping', link: routes.collections_url %}
       </div>
     </div>
   </div>
