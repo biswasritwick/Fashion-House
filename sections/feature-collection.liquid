@@ -75,7 +75,7 @@
         {% endif %}
         {% if featured_collection != blank %}
           {% if section.settings.product_view == 'slider' %}
-            <div class="swiper productSwiper relative !p-[0px] sm:!p-[20px]" data-col="{% if section.settings.side_banner_enable == true %}2{% else %}{{ section.settings.products_per_row }}{% endif %}">
+            <div class="swiper productSwiper relative " data-col="{% if section.settings.side_banner_enable == true %}2{% else %}{{ section.settings.products_per_row }}{% endif %}">
               <div class="swiper-wrapper relative">
                 {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
                   <div class="swiper-slide">
@@ -83,11 +83,11 @@
                   </div>
                 {%- endfor -%}
               </div>
-              <div class="absolute product-btn justify-between xl:justify-start top-[40%]  xl:!top-[30px] md:right-0 xl:pl-0 pl-[2px] w-full xl:w-auto flex items-center gap-[15px] pr-[5px] h-[32px]">
-                <div class="slider-2-button swiper-button-prev sm:!left-auto !left-[2px] !top-auto !mt-0 !relative">
+              <div class="absolute product-btn justify-between  top-[45%]   pl-[2px] w-full  flex items-center gap-[15px] pr-[2px] h-[32px]">
+                <div class="slider-2-button swiper-button-prev  !left-[2px] !top-auto !mt-0 !relative">
                   {% render 'btn-swiper', class: 'rotate-180' %}
                 </div>
-                <div class="slider-2-button swiper-button-next  !top-auto !mt-0 !relative md:!right-auto sm:!right-[24px] !right-[2px]">
+                <div class="slider-2-button swiper-button-next  !top-auto !mt-0 !relative  !right-[2px]">
                   {% render 'btn-swiper' %}
                 </div>
               </div>

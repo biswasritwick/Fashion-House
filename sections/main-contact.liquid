@@ -27,7 +27,7 @@
   class="relative contact_main"
   style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
 >
-  <div class="contact-section border-t border-b border-[#737373] flex justify-start gap-20 items-start">
+  <div class="contact-section border-t border-b  flex justify-start gap-20 items-start" style="border-color: {{ section.settings.border_color }}">
     <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
       <div class="grid grid-cols-12">
         <div class="xl:col-span-6 col-span-12 md:my-12 my-6">
@@ -124,26 +124,32 @@
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
             ></iframe>
-            <div class="md:border-l xl:border-r-0 md:border-r contact_details border-[#737373] flex items-center md:justify-start justify-center px-5 lg:px-10 py-5 sm:py-10 h-full gap-5 w-full">
-              <div>
-                <h4 class="leading-none mb-5 md:text-left text-center">Visit Our Store</h4>
+            <div class="md:border-l xl:border-r-0 md:border-r contact_details  flex items-center 
+            md:justify-start justify-center px-5 lg:px-10 py-5 sm:py-10 h-full gap-5 w-full" style="border-color: {{ section.settings.border_color }}">
+              {% for block in section.blocks %}
+                {% case block.type %}
+                  {% when 'card' %}
+            <div>
+                <h4 class="leading-none mb-5 md:text-left text-center">{{ block.settings.card_title }}</h4>
                 <div class="flex md:flex-row flex-col md:gap-14 gap-5">
                   <div class=" flex flex-col justify-center gap-2">
                     <div class="flex flex-row items-center md:justify-start justify-center gap-2">
                       {% render 'icon-location', class: '' %}
-                      <p>915 Heath Dr, Montgomery, AL 36108</p>
+                      <p>{{ block.settings.shop_address }}</p>
                     </div>
                     <div class="flex flex-row items-center md:justify-start justify-center gap-2">
                       {% render 'icon-contact', class: '' %}
-                      <p>+91-876-543</p>
+                      <p>{{ block.settings.contact }}</p>
                     </div>
                   </div>
                   <div class="flex flex-col md:items-start items-center gap-2">
-                    <p>Monday - Friday : 10AM to 9PM</p>
-                    <p>Saturday - Sunday : 11AM to 8PM</p>
+                    <p>{{ block.settings.timing_one }}</p>
+                    <p>{{ block.settings.timing_two }}</p>
                   </div>
                 </div>
               </div>
+                  {% endcase %}
+                {% endfor %}
             </div>
           </div>
         </div>
@@ -176,6 +182,12 @@
       "default": 40
     },
     {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#737373"
+    },
+    {
       "type": "text",
       "id": "contact_title",
       "default": "Contact Us",
@@ -202,15 +214,39 @@
   ],
   "blocks": [
     {
+      "type": "card",
       "name": "t:section.main-contact.blocks.card.name",
       "limit": 1,
-      "type": "text",
       "settings": [
         {
           "type": "text",
-          "id": "text",
-          "default": "Question & Queries",
-          "label": "t:section.main-page-banner.blocks.text.settings.text"
+          "id": "card_title",
+          "label": "t:section.main-contact.blocks.card.settings.card_title",
+          "default": "Visit Our Store"
+        },
+        {
+          "type": "text",
+          "id": "shop_address",
+          "label": "t:section.main-contact.blocks.card.settings.title",
+          "default": "915 Heath Dr, Montgomery, AL 36108"
+        },
+        {
+          "type": "text",
+          "id": "contact",
+          "label": "t:section.main-contact.blocks.card.settings.title",
+          "default": "+91-876-543"
+        },
+        {
+          "type": "text",
+          "id": "timing_one",
+          "label": "t:section.main-contact.blocks.card.settings.title",
+          "default": "Monday - Friday : 10AM to 9PM"
+        },
+        {
+          "type": "text",
+          "id": "timing_two",
+          "label": "t:section.main-contact.blocks.card.settings.title",
+          "default": "Monday - Friday : 10AM to 9PM"
         }
       ]
     }
@@ -222,7 +258,12 @@
         "contact_title": "Contact Us",
         "button_text": "Submit",
         "contact_map": "https:\/\/www.google.com\/maps\/embed?pb=!1m18!1m12!1m3!1d3069.001037008358!2d-105.04277368436631!3d39.71715940581052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876b80a45e5b0fcf%3A0x6356045b1cb8a5df!2s28%20S%20Quitman%20St%2C%20Denver%2C%20CO%2080219%2C%20USA!5e0!3m2!1sen!2sin!4v1676972522769!5m2!1sen!2sin"
-      }
+      },
+      "blocks": [
+        {
+          "type": "card"
+        }
+      ]
     }
   ]
 }
