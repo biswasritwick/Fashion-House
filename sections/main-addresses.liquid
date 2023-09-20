@@ -11,10 +11,6 @@
   .address_main .fixed > div{
     border-radius:var(--button-radius);
   }
-
-   .border{
-    border-radius:var(--button-radius);
-   }
     @media screen and (max-width:1200px) {
       #info_grid_cols {
         grid-template-columns: auto auto;
@@ -34,27 +30,20 @@
 {% endstyle %}
 
 <section class="address_main">
-  <div
-    id="main-addersses"
-    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
-    style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
-  >
+  <div id="main-addersses" class="" style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;">
     <div class="mb-10">
-      <h2 class="mb-10">{{ 'main-addresses.addresses' | t }}</h2>
+      <h3 class="mb-10 text-center">{{ 'main-addresses.addresses' | t }}</h3>
       {% paginate customer.addresses by 6 %}
-        <div class="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-5">
+        <div class="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1">
           {% for address in customer.addresses %}
             {% if address != customer.default_address %}
-              <div
-                class="border-[#8E8B8750] border md:py-10 py-5 addressItem"
-                style="background-color:{{ section.settings.address_bg }}30;"
-              >
+              <div class="border-[#8E8B8750] border md:py-10 py-5 addressItem">
                 <div class="flex flex-col justify-between relative 2xl:mx-12 mx-5 h-full">
                   <div class="address_single overflow-auto flex flex-col gap-[15px] mb-[20px]">
                     {% if address.name != blank %}
                       <div>
                         <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-[10px]">
-                          <span class="font-normal sm:text-base text-sm leading-7 opacity-80">
+                          <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm leading-7 opacity-80">
                             <strong> {{ 'main-addresses.name' | t }} </strong>
                           </span>
                           {{- address.first_name }}
@@ -65,7 +54,7 @@
                     {% if address.phone != blank %}
                       <div>
                         <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-[10px]">
-                          <span class="font-normal sm:text-base text-sm  leading-7 opacity-80">
+                          <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
                             <strong> {{ 'main-addresses.phone_number' | t }} </strong></span
                           >
                           {{- address.phone }}
@@ -75,7 +64,7 @@
                     {% if address.company != blank %}
                       <div>
                         <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-[10px]">
-                          <span class="font-normal sm:text-base text-sm  leading-7 opacity-80">
+                          <span class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
                             <strong> {{ 'main-addresses.company_name' | t }} </strong>
                           </span>
                           {{- address.company }}
@@ -84,8 +73,8 @@
                     {% endif %}
 
                     <div class="text-center md:text-left flex flex-col gap-[10px]">
-                      <p class="font-normal sm:text-base text-sm leading-7 opacity-80 text-Tertiary">
-                        <strong> {{ 'main-addresses.shipping_addresses' | t }} </strong>
+                      <p class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm leading-7 opacity-80 text-Tertiary">
+                        <strong > {{ 'main-addresses.shipping_addresses' | t }} </strong>
                       </p>
                       {% if address.address1 != blank %}
                         <p class="font-medium leading-8">{{ address.address1 }}</p>
@@ -94,35 +83,31 @@
                         <p class="font-medium leading-8">{{ address.address2 }}</p>
                       {% endif %}
                       {% if address.city != blank %}
-                        <p class="font-medium leading-8">
-                          <strong> {{ 'main-addresses.city' | t }} </strong> {{ address.city }}
+                        <p class=" font-medium leading-8">
+                          <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}"> {{ 'main-addresses.city' | t }} </strong> {{ address.city }}
                         </p>
                       {% endif %}
                       {% if address.country != blank %}
                         <p class="font-medium leading-8">
-                          <strong> {{ 'main-addresses.country' | t }} </strong> {{ address.country }}
+                          <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}"> {{ 'main-addresses.country' | t }} </strong> {{ address.country }}
                         </p>
                       {% endif %}
                       {% if address.country != blank %}
                         <p class="font-medium leading-8">
-                          <strong> {{ 'main-addresses.zip' | t }} </strong> {{ address.zip }}
+                          <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}"> {{ 'main-addresses.zip' | t }} </strong> {{ address.zip }}
                         </p>
                       {% endif %}
                     </div>
                   </div>
 
                   <div class="flex items-center gap-[20px] flex-wrap justify-center md:justify-start">
-                    <div class="editDetails">
-                      {% render 'btn-tertiary', src: 'Edit Details', class: 'min-w-[200px]', icon: 'edit-icon.svg' %}
+                    <div class="editDetails flex items-center gap-3">
+                      {% render 'icon-edit' %}
+                      {% render 'hover-link', src: 'Edit Address', buttonType: 'button' %}
                     </div>
                     <form class="address-delete-form" method="post" action="/account/addresses/{{ address.id }}">
                       <input type="hidden" name="_method" value="delete">
-                      {% render 'btn-secondary',
-                        src: 'Delete',
-                        icon: 'icon-trash.svg',
-                        class: 'deleteButton min-w-[200px]',
-                        type: 'submit'
-                      %}
+                      <div class="flex items-center gap-3">{% render 'icon-trash' %} {% render 'hover-link', src: 'Delete Address', buttonType: 'button', type: 'submit' %}</div>
                     </form>
                   </div>
                 </div>
@@ -234,7 +219,7 @@
                           <button type="reset" class="closeDetails">{{ 'main-addresses.cancel' | t }}</button>
                         </li>
                         <li class="list-none">
-                          {% render 'btn-primary', src: 'Save Changes', type: 'submit' %}
+                          {% render 'btn-secondary', src: 'Save Changes', type: 'submit' %}
                         </li>
                       </div>
                     </div>
@@ -244,42 +229,36 @@
             {% endif %}
           {% endfor %}
 
-          <div
-            class="flex justify-center items-center min-h-[420px] border-[#8E8B8750] border"
-            style="background-color:{{ section.settings.address_bg }}30;"
-          >
+          <div class="flex justify-center items-center min-h-[420px] border-[#8E8B8750] border" style="background-color:{{ section.settings.address_bg }}30;">
             <div class="add-new-address">
-              {% render 'btn-secondary', src: 'Add New Address', icon: 'icon-address-dark.svg' %}
+              <div class="flex justify-center items-center gap-3">
+                {% render 'icon-cart-f' %}
+                {% render 'hover-link', src: 'Add New Address', buttonType: 'button' %}
+              </div>
             </div>
           </div>
           {% for block in section.blocks %}
             {% case block.type %}
               {% when 'card' %}
-                <div
-                  class=" bg-no-repeat bg-cover rounded-md relative"
-                  style="background-image: url('{{ block.settings.image | image_url }}');"
-                  {{ block.shopify_attributes }}
-                >
+                <div class=" bg-no-repeat bg-cover rounded-md relative" style="background-image: {{ block.settings.background_color }} url('{{ block.settings.image | image_url }}');"
+                  {{ block.shopify_attributes }}>
                   {% if block.settings.image == blank %}
                     {{ 'collection-2' | placeholder_svg_tag: 'absolute left-0 top-0 w-full h-full bg-[#ccc] z-10' }}
                   {% endif %}
                   <div class="flex justify-center items-center flex-col h-full py-24 relative z-40">
-                    <div class="max-w-[280px]">
-                      <img
-                        class="w-full object-cover h-full"
-                        src="{{ block.settings.logo | image_url }}"
-                        alt="{{ block.settings.image.alt }}"
-                        loading="lazy"
-                        width="200"
-                        height="100"
-                      >
-                    </div>
-                    <div>
-                      <h2 style="color:{{ block.settings.text_color }}">{{ block.settings.sale }}</h2>
-                    </div>
-                    <div>
-                      <h2 style="color:{{ block.settings.text_color }}">{{ block.settings.discount }}</h2>
-                    </div>
+                    {% if block.settings.logo != blank %}
+                        <div class="max-w-[280px]">
+                          <img class="w-full object-cover h-full" src="{{ block.settings.logo | image_url }}" alt="{{ block.settings.image.alt }}" loading="lazy" width="200" height="100">
+                        </div>
+                    {% endif %}
+                    {% if block.settings.sale != blank %}
+                      <div> <h4 style="color:{{ block.settings.text_color }}">{{ block.settings.sale }}</h4></div>
+                      {% else %}
+                    {% endif %}
+                    {% if block.settings.discount != blank %}
+                      <div><h4 style="color:{{ block.settings.text_color }}">{{ block.settings.discount }}</h4></div>
+                      {% else %}
+                    {% endif %}
                     <div class="my-10">
                       {%
                         render 'btn-secondary',
@@ -300,7 +279,7 @@
 
     <div class="flex justify-center">
       <a rel="nofollow" href="{{ routes.account_url }}">
-        {% render 'btn-primary', src: 'Back To Account' %}
+        {% render 'btn-secondary', src: 'Back To Account' %}
       </a>
     </div>
   </div>
@@ -411,7 +390,7 @@
             <button type="reset" class="close">{{ 'main-addresses.cancel' | t }}</button>
           </li>
           <li class="list-none">
-            {% render 'btn-primary', src: 'Save Changes', type: 'submit' %}
+            {% render 'btn-secondary', src: 'Save Changes', type: 'submit' %}
           </li>
         </div>
       {% endform %}
@@ -447,6 +426,12 @@
       "id": "address_bg",
       "default": "#ccc",
       "label": "t:section.main-addresses.settings.address_bg"
+    },
+    {
+      "type": "checkbox",
+      "id": "title_enable",
+      "label": "Title Enable",
+      "default": false
     }
   ],
   "blocks": [
