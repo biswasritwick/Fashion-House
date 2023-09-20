@@ -1,93 +1,64 @@
-{% style %}
-  .collection-title, .collection-text{
-    color:{{ section.settings.text_color }};
-  }
-  @media screen and (max-width:980px) {
-    #collection-{{ section.id }}-banner{
-      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
-      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
-      }
-  }
-  @media screen and (max-width:767px){
-    .collection-banner .banner_img{
-      object-position:70%;
-    }
-  }
-{% endstyle %}
 <section
-  id="collection-banner"
-  class="collection-banner"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
+  id="productBanner"
 >
-  <div class="relative h-[500px]" id="productBanner">
-    <div class="flex items-center h-full">
-      <div class="w-full h-full absolute top-0 left-0 z-10">
-        {% if collection.image != blank %}
-          {{
-            collection.image
-            | image_url: width: 1500
-            | image_tag:
-              loading: 'lazy',
-              sizes: '100',
-              widths: '165, 360, 535, 750, 1070, 1500',
-              class: 'object-cover w-full h-full banner_img'
-          }}
-        {% else %}
-          {% if section.settings.banner_image != blank %}
-            {{
-              section.settings.banner_image
-              | image_url: width: 1500
-              | image_tag:
-                loading: 'lazy',
-                sizes: '100',
-                widths: '165, 360, 535, 750, 1070, 1500',
-                class: 'object-cover h-full w-full banner_img'
-            }}
-          {% else %}
-            <div class="h-full flex">{{ 'lifestyle-2' | placeholder_svg_tag: ' mx-auto w-full' }}</div>
+  {% if request.path == routes.all_products_collection_url %}
+    {% render 'breadcrumb' %}
+    <div class="{% if settings.container == 'boxed' %}container {% else %}container-fluid{% endif %} mx-auto">
+      <div class="relative mt-5 lg:mt-10">
+        <div class="lg:absolute lg:left-0 lg:top-0 w-full lg:h-full flex items-center lg:justify-center lg:text-center mb-5 lg:mb-0 z-50">
+          <h2>{{ section.settings.title }}</h2>
+        </div>
+        <div class="grid grid-cols-12 gap-5 lg:gap-10">
+          {% if section.settings.image1 == blank or section.settings.image2 == blank %}
+            {% assign singleCol = true %}
           {% endif %}
-        {% endif %}
-      </div>
-      <span
-        class="absolute top-0 left-0 w-full h-full z-20"
-        style="background:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
-      ></span>
-      <div class=" mx-auto z-40 {% if settings.container == 'boxed' %}container{% else %}container-fluid {% endif %}">
-        <div class="flex {% if section.settings.text_align == "center" %} justify-center {% elsif section.settings.text_align == "right" %} justify-end{% endif %}">
-          <div class="flex flex-col gap-[10px]">
-            {% for block in section.blocks %}
-              {% case block.type %}
-                {% when 'banner-title' %}
-                  <h2
-                    class="collection-title text-left font-semibold {% if section.settings.text_align == "center" %} text-center {% else %} md:text-left text-center {% endif %}"
-                    {{ block.shopify_attributes }}
-                  >
-                    {% if collection.title %}
-                      {{ collection.title | upcase }}
-                    {% else %}
-                      <span>{{ block.settings.banner_title }}</span>
-                    {% endif %}
-                  </h2>
-                {% when 'banner-text' %}
-                  <div
-                    class="collection-text max-w-xl {% if section.settings.text_align == "center" %} text-center {% else %} md:text-left text-center {% endif %}"
-                    {{ block.shopify_attributes }}
-                  >
-                    {% if collection.description %}
-                      <p class="">
-                        {{ collection.description | truncatewords: 25 }}
-                      </p>
-                    {% else %}
-                      <span>{{ block.settings.banner_text }}</span>
-                    {% endif %}
-                  </div>
-              {% endcase %}
-            {% endfor %}
-          </div>
+          {% if section.settings.image1 != blank %}
+            <div class="{% if singleCol == true %}col-span-12{% else %}col-span-12 lg:col-span-6{% endif %}">
+              <figure class="w-full relative">
+                {% if singleCol == true %}
+                  <span class="absolute left-0 top-0 w-full h-full bg-white opacity-20 z-20"></span>
+                {% endif %}
+                {{
+                  section.settings.image1
+                  | image_url: width: 1000
+                  | image_tag: class: 'object-cover w-full h-[300px] lg:h-[600px] object-top relative'
+                }}
+              </figure>
+            </div>
+          {% endif %}
+          {% if section.settings.image2 != blank %}
+            <div class="{% if singleCol == true %}col-span-12{% else %}col-span-12 lg:col-span-6 lg:mt-[200px]{% endif %}">
+              <figure class="w-full relative">
+                {% if singleCol == true %}
+                  <span class="absolute left-0 top-0 w-full h-full bg-white opacity-20 z-20"></span>
+                {% endif %}
+                {{
+                  section.settings.image2
+                  | image_url: width: 1000
+                  | image_tag: class: 'object-cover w-full h-[300px] lg:h-[600px] object-top  relative'
+                }}
+              </figure>
+            </div>
+          {% endif %}
         </div>
       </div>
     </div>
-  </div>
+
+  {% else %}
+    <div class="w-full">
+      <figure class="relative w-full h-screen">
+        {{
+          collection.featured_image
+          | image_url: width: 1000
+          | image_tag: class: 'w-full h-full object-cover object-top brightness-90'
+        }}
+        <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center">
+          <h2 class="!text-white">{{ collection.title | escape }}</h2>
+        </div>
+      </figure>
+    </div>
+  {% endif %}
 </section>
 
 {% schema %}
@@ -97,125 +68,47 @@
     {
       "type": "range",
       "id": "section_margin_top",
+      "default": 0,
       "max": 100,
       "min": 0,
       "step": 10,
-      "default": 0,
-      "label": "t:section.main-collection-banner.settings.section_margin_top"
+      "label": "Seciton Margin Top",
+      "unit": "px"
     },
     {
       "type": "range",
       "id": "section_margin_bottom",
+      "default": 0,
       "max": 100,
       "min": 0,
       "step": 10,
-      "default": 0,
-      "label": "t:section.main-collection-banner.settings.section_margin_bottom"
+      "label": "Seciton Margin Bottom",
+      "unit": "px"
     },
     {
-      "type": "image_picker",
-      "id": "banner_image",
-      "label": "t:section.main-collection-banner.settings.banner_image"
-    },
-    {
-      "type": "color",
-      "id": "overlay_color",
-      "label": "t:section.main-collection-banner.settings.overlay_color",
-      "default": "#000"
-    },
-    {
-      "type": "range",
-      "id": "overlay_opacity",
-      "label": "t:section.main-collection-banner.settings.overlay_opacity",
-      "max": 10,
-      "min": 0,
-      "step": 1,
-      "default": 4
-    },
-    {
-      "type": "select",
-      "id": "text_align",
-      "label": "t:section.main-collection-banner.settings.text_align.label",
-      "options": [
-        {
-          "label": "t:section.main-collection-banner.settings.text_align.options.left",
-          "value": "left"
-        },
-        {
-          "label": "t:section.main-collection-banner.settings.text_align.options.center",
-          "value": "center"
-        },
-        {
-          "label": "t:section.main-collection-banner.settings.text_align.options.right",
-          "value": "right"
-        }
-      ]
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "t:section.main-collection-banner.settings.text_color",
-      "default": "#fff"
-    },
-    {
-      "type": "url",
-      "id": "btn_link",
-      "label": "t:section.main-collection-banner.settings.btn_link"
+      "type": "header",
+      "content": "All Collections Page"
     },
     {
       "type": "text",
-      "id": "btn_text",
-      "label": "t:section.main-collection-banner.settings.btn_text",
-      "default": "Explore Collection"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "banner-title",
-      "name": "t:section.main-collection-banner.blocks.banner-title.name",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "text",
-          "id": "banner_title",
-          "label": "t:section.main-collection-banner.blocks.banner-title.settings.banner_title",
-          "default": "Banner Title"
-        }
-      ]
+      "id": "title",
+      "label": "Section Title",
+      "default": "Shop"
     },
     {
-      "type": "banner-text",
-      "name": "t:section.main-collection-banner.blocks.banner-text.name",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "textarea",
-          "id": "banner_text",
-          "label": "t:section.main-collection-banner.blocks.banner-text.settings.banner_text",
-          "default": "Aliquet lectus proin nibh nisl condimentum id. Vel quam elementum pulvinar etiam non quam lacus suspendisse aliquet lectus "
-        }
-      ]
+      "type": "image_picker",
+      "id": "image1",
+      "label": "Featured Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image2",
+      "label": "Featured Image 2"
     }
   ],
   "presets": [
     {
-      "name": "t:section.main-collection-banner.presets.name",
-      "settings": {
-        "section_margin_top": 0,
-        "section_margin_bottom": 0,
-        "overlay_color": "#000000",
-        "overlay_opacity": 4,
-        "text_align": "center",
-        "text_color": "#fff"
-      },
-      "blocks": [
-        {
-          "type": "banner-title"
-        },
-        {
-          "type": "banner-text"
-        }
-      ]
+      "name": "t:section.main-collection-banner.presets.name"
     }
   ]
 }

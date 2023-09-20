@@ -3,22 +3,14 @@
     fill: transparent !important;
     stroke: var(--global-font-color) !important;
   }
-  .btn-swiper svg.body path {
-    fill: transparent !important;
-    stroke: var(--body-background) !important;
-  }
 
   .btn-swiper {
-    border-color: var(--global-font-color) !important;
-    background-color: var(--body-background) !important;
-  }
-  .btn-swiper:hover {
-    background-color: var(--global-font-color) !important;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, var(--body-background) 70%) !important;
   }
 {% endstyle %}
-<div class="{{ class }} btn-swiper px-[16px] py-[16px] rounded-full flex items-center justify-center border relative group transition duration-300 ease overflow-hidden w-[60px] flex-shrink-0">
+<div class="{{ class }} btn-swiper px-[16px] py-[16px] rounded-full flex items-center justify-center relative group transition duration-300 shadow-lg ease overflow-hidden w-[60px] flex-shrink-0">
   {% render 'icon-swiper', class: 'group-hover:translate-x-[10rem] transition duration-300 ease' %}
   {% render 'icon-swiper',
-    class: 'absolute top-[16px] translate-x-[-10rem] group-hover:translate-x-[0rem] transition duration-300 ease body'
+    class: 'absolute top-[16px] translate-x-[-10rem] group-hover:translate-x-[0rem] transition duration-300 ease'
   %}
 </div>

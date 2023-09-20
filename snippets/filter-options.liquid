@@ -72,7 +72,7 @@
       <details>
         <summary class="flex items-center justify-between l">
           <div>
-            <span class="font-medium text-[1.25rem]">{{ filter.label }}</span>
+            <span class="font-bold">{{ filter.label }}</span>
 
             {%- if filter.active_values.size > 0 -%}
               <span>({{ filter.active_values.size }})</span>
@@ -82,12 +82,6 @@
         </summary>
 
         <div>
-          {% comment %}
-            <div>
-              <span>{{ filter.active_values.size }}</span>
-            </div>
-          {% endcomment %}
-
           {%- case filter.type -%}
             {%- when 'boolean', 'list' -%}
               <ul class="flex {% if filter.label == 'Color' %}flex-row gap-[10px]{% else %}flex-col gap-[20px]{% endif %}  my-[20px] flex-wrap">
@@ -116,7 +110,7 @@
                           style="background:url('{{ color_swatch | file_img_url }}');"
                         {% endif -%}
                       >
-                        {%- render 'icon-check', class: 'w-[20px] h-[20px]' -%}
+                        {%- render 'icon-check', class: 'w-3 h-3' -%}
                       </span>
                     </div>
 
@@ -133,9 +127,9 @@
                   class="price-slider"
                   data-max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                 >
-                  <div class="py-[40px]">
+                  <div class="py-8">
                     <div class="slider h-[5px] rounded-full relative bg-[#ccc]">
-                      <div class="progress h-[5px] rounded-xl absolute z-10 bg-secondary left-0 right-0"></div>
+                      <div class="progress h-[5px] rounded-xl absolute z-10 background-font-color left-0 right-0"></div>
                     </div>
                     <div class="range-input relative z-30">
                       <input
@@ -157,9 +151,9 @@
                     </div>
                   </div>
 
-                  <div class="flex justify-between items-center price-input gap-x-[10px]">
+                  <div class="flex justify-between items-center price-input gap-x-3">
                     <span class="price-min">
-                      <div class="rounded-[5px] border border-spacing-1 py-[10px] px-[15px] w-[100%]">
+                      <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
                         <div class="flex items-center justify-between">
                           <span>{{ cart.currency.symbol }}</span>
 
@@ -183,7 +177,7 @@
                     <span class="price-max">
                       <div>
                         {% comment %} <label for="Filter-{{ filter.max_value.param_name }}">To:</label> {% endcomment %}
-                        <div class="rounded-[5px] border border-spacing-1 py-[10px] px-[15px] w-[100%]">
+                        <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
                           <div class="flex items-center justify-between">
                             <span>{{ cart.currency.symbol }}</span>
 
@@ -240,7 +234,7 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
-    <div class="flex flex-col gap-[15px] items-center space-x-4 py-[20px] filter_clear">
+    <div class="flex flex-col gap-4 items-center px-5 py-5 lg:px-0 filter_clear">
       <a
         rel="nofollow"
         href="{{ collection.url }}?sort_by={{ collection.sort_by }}"

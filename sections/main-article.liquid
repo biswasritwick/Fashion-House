@@ -12,22 +12,25 @@
 {% endstyle %}
 
 <section>
-  <div id="main-article" style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;">
+  <div
+    id="main-article"
+    style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
+  >
     <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
       <article>
-      <div class="flex flex-col gap-5">
-    <div class="flex lg:flex-row flex-col gap-10">
-              <div class="lg:w-1/2 w-auto flex flex-col justify-center lg:items-start items-center lg:text-left text-center" >
-                <a href="{{ article.url }}" {{ block.shopify_attributes }} rel="nofollow">
-                  <h3
-                    class=" mt-[40px] mb-[32px]"
-                    style="color:{{ block.settings.article_heading_color }};"
-                  >
-                    {{ article.title | escape }}
-                  </h3>
-                </a>
+        <div class="flex flex-col gap-5">
+          <div class="flex lg:flex-row flex-col gap-10">
+            <div class="lg:w-1/2 w-auto flex flex-col justify-center lg:items-start items-center lg:text-left text-center">
+              <a href="{{ article.url }}" {{ block.shopify_attributes }} rel="nofollow">
+                <h3
+                  class=" mt-[40px] mb-[32px]"
+                  style="color:{{ block.settings.article_heading_color }};"
+                >
+                  {{ article.title | escape }}
+                </h3>
+              </a>
 
-                {% if section.settings.enable_date == true and section.settings.enable_author == true %}
+              {% if section.settings.enable_date == true and section.settings.enable_author == true %}
                 <span
                   class="flex items-center md:justify-start justify-center gap-[10px]"
                   {{ block.shopify_attributes }}
@@ -40,7 +43,6 @@
                     >
                       {{- article.published_at | date: '%d %b %Y' }},
                     </time>
-
                   {% endif %}
                   {% if section.settings.enable_author == true %}
                     <span
@@ -52,33 +54,33 @@
                   {% endif %}
                 </span>
               {% endif %}
-              </div>
+            </div>
 
-      {% if article.image != blank %}
-        <figure class="sm:h-[500px] h-auto">
-          {{
-            article.image
-            | image_url: width: 1500
-            | image_tag:
-              loading: 'lazy',
-              sizes: '100',
-              widths: '165, 360, 535, 750, 1070, 1500',
-              class: 'w-full h-full object-cover'
-          }}
-        </figure>
-      {% else %}
-        {{ 'lifestyle-1' | placeholder_svg_tag }}
-      {% endif %}
-      </div>
+            {% if article.image != blank %}
+              <figure class="sm:h-[500px] h-auto">
+                {{
+                  article.image
+                  | image_url: width: 1500
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: '100',
+                    widths: '165, 360, 535, 750, 1070, 1500',
+                    class: 'w-full h-full object-cover'
+                }}
+              </figure>
+            {% else %}
+              {{ 'lifestyle-1' | placeholder_svg_tag }}
+            {% endif %}
+          </div>
 
-      <p
-        class="lg:text-left text-center opacity-80 my-[32px]"
-        style="color: {{ block.settings.content_color }};"
-        {{ block.shopify_attributes }}
-        >
-        {{ article.excerpt_or_content }}
-      </p>
-      </div>
+          <p
+            class="lg:text-left text-center opacity-80 my-[32px]"
+            style="color: {{ block.settings.content_color }};"
+            {{ block.shopify_attributes }}
+          >
+            {{ article.excerpt_or_content }}
+          </p>
+        </div>
       </article>
       <div class="my-5">
         {% if blog.comments_enabled? %}
@@ -91,7 +93,9 @@
                     <span class="opacity-80 my-3  inline-block">
                       {{- comments.created_at | date: format: 'default' -}}
                     </span>
-                    <div class=""><p>{{ comments.content }}</p></div>
+                    <div class="">
+                      <p>{{ comments.content }}</p>
+                    </div>
                   </div>
                 {% endfor %}
                 {% if paginate.pages > 1 %}
@@ -228,6 +232,8 @@
 {% endschema %}
 
 <script defer>
+  
+  
 let article = {{ article | json }}
 console.log(article)
   const shareData = {
@@ -243,4 +249,6 @@ console.log(article)
       console.log(`Error: ${err}`);
     }
   });
+
+
 </script>

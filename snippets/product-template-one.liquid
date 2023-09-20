@@ -43,6 +43,9 @@
     cursor: zoom-out;
     scale: 1.5;
   }
+  .zoom_modal .swiper-pagination-progressbar {
+    left: calc(50% - 150px) !important;
+  }
 {% endstyle %}
 <!-- Single Product -->
 <section class="single_product_main xl:py-0 py-5 border-t border-b">
@@ -167,7 +170,12 @@
                   </div>
                 {% when 'video' %}
                   <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                    {{ media | video_tag: controls: true, class: 'w-full h-full bg-black cursor-pointer' }}
+                    {{
+                      media
+                      | video_tag:
+                        controls: true,
+                        class: 'w-full h-full bg-black cursor-pointer max-h-[300px] lg:max-h-[520px]'
+                    }}
                   </div>
                 {% when 'model' %}
                   <div
@@ -239,7 +247,7 @@
                             class="product-single__media relative h-full overflow-hidden"
                             data-media-id="{{ media.id }}"
                           >
-                            {{ media | video_tag: controls: true, class: 'w-full h-full bg-black' }}
+                            {{ media | video_tag: controls: true, class: 'w-full bg-black h-[300px] lg:h-[520px]' }}
                           </div>
                         {% when 'model' %}
                           <div
@@ -292,6 +300,7 @@
                     {% case block.type %}
                       {% when 'title' %}
                         <div
+                          id="{{ product.id }}"
                           class="flex sm:justify-start justify-center sm:flex-row flex-col 2xl:gap-[60px] xl:gap-[20px] lg:gap-[10px] gap-[30px] items-center"
                           {{ block.shopify_attributes }}
                         >
@@ -804,6 +813,11 @@
   
   
   
+  
+  
+  
+  
+  
 const infoDivs = document.querySelectorAll('.info_title');
 
 if(infoDivs){
@@ -1105,6 +1119,11 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
+
+
+
 
 
 

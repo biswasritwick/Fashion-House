@@ -13,6 +13,29 @@
 
 
 @media screen and (max-width:1200px){
+  /* Cart Table */
+
+#cart_table thead{
+ display: none; 
+}
+#cart_table tbody tr{
+  display: flex;
+  flex-wrap: wrap; 
+  padding: 20px;
+ }
+ #cart_table tbody tr td{
+  padding: 0 !important;
+ }
+ #cart_table tbody tr td:nth-child(1){
+  width: 100%;
+ }
+ #cart_table .quantity-counter-main{
+  margin-left: auto;
+  margin-right: 0 !important;
+ }
+ #cart_table tbody tr td:nth-child(n+2){
+  width: calc(50% - .5rem);
+ }
   #product_main_right.scroll_active,#product_main_right.scroll_bottom{
     position: relative;
     top: auto;
@@ -54,43 +77,43 @@
       }
     
     body {
-      font-size: calc(var(--p-font-size)*var(--body-font-scale)/100);
+      font-size: var(--p-font-size);
     }
     
     h1{
       font-family: var(--header-font-family);
-      font-size: calc(var(--h1-font-size)*var(--heading-font-scale)/100) !important;
+      font-size: var(--h1-font-size) !important;
       font-weight: 400;
     }
     h2{
       font-family: var(--header-font-family);
-      font-size: calc(var(--h2-font-size)*var(--heading-font-scale)/100) !important;
+      font-size: var(--h2-font-size) !important;
       font-weight: 400;
     }
     h3{
       font-family: var(--header-font-family);
-      font-size: calc(var(--h3-font-size)*var(--heading-font-scale)/100);
+      font-size: var(--h3-font-size);
       font-weight: 500;
     }
     h4{
       font-family: var(--header-font-family);
-      font-size: calc(var(--h4-font-size)*var(--heading-font-scale)/100) ;
+      font-size: var(--h4-font-size) ;
       font-weight: 500;
     }
     h5{
       font-family: var(--header-font-family);
-      font-size: calc(var(--h5-font-size)*var(--heading-font-scale)/100) !important;
+      font-size: var(--h5-font-size) !important;
       font-weight: 400;
     }
     h6{
       font-family: var(--body-font-family);
-      font-size: calc(var(--h6-font-size)*var(--heading-font-scale)/100) !important;
+      font-size: var(--h6-font-size) !important;
       font-weight: 600;
     }
     
     a,p{
       font-family: var(--body-font-family);
-      font-size: calc(var(--p-font-size)*var(--body-font-scale)/100);
+      font-size: var(--p-font-size);
     }
 
     #variant_slide img{
@@ -110,6 +133,9 @@
     }
 
     @media screen and (max-width:767px){
+      #cart_table tbody tr{
+        gap: 1rem;
+      }
       .swiper-pagination-bullet{
         margin: 0 10px!important;
         width: 10px !important;

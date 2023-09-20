@@ -1,32 +1,36 @@
 {% unless template == 'index' or template == 'cart' or template == 'list-collections' %}
-  <nav class="breadcrumb" role="navigation" aria-label="breadcrumbs">
-    <a href="/" title="Home">Home</a>
+  <nav
+    class="breadcrumb flex items-baseline gap-3 {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+    role="navigation"
+    aria-label="breadcrumbs"
+  >
+    <a href="{{ routes.root_url }}" rel="nofollow" title="Home">{{ 'breadcrumb.nav.home' | t }}</a>
 
-    {% if template contains 'page' %}
-      <span aria-hidden="true">&rsaquo;</span>
+    {% if template contains 'pages' %}
+      <span aria-hidden="true"> / </span>
 
       <span>{{ page.title }}</span>
 
     {% elsif template contains 'product' %}
       {% if collection.url %}
-        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-hidden="true"> / </span>
 
         {{ collection.title | link_to: collection.url }}
       {% endif %}
 
-      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-hidden="true"> / </span>
 
       <span>{{ product.title }}</span>
 
     {% elsif template contains 'collection' and collection.handle %}
-      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-hidden="true"> / </span>
 
       {% if current_tags %}
         {% capture url %}/collections/{{ collection.handle }}{% endcapture %}
 
         {{ collection.title | link_to: url }}
 
-        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-hidden="true"> / </span>
 
         <span>{{ current_tags | join: ' + ' }}</span>
 
@@ -35,12 +39,12 @@
       {% endif %}
 
     {% elsif template == 'blog' %}
-      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-hidden="true"> / </span>
 
       {% if current_tags %}
         {{ blog.title | link_to: blog.url }}
 
-        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-hidden="true"> / </span>
 
         <span>{{ current_tags | join: ' + ' }}</span>
 
@@ -49,16 +53,16 @@
       {% endif %}
 
     {% elsif template == 'article' %}
-      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-hidden="true"> / </span>
 
       {{ blog.title | link_to: blog.url }}
 
-      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-hidden="true"> / </span>
 
       <span>{{ article.title }}</span>
 
     {% else %}
-      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-hidden="true"> / </span>
 
       <span>{{ page_title }}</span>
     {% endif %}

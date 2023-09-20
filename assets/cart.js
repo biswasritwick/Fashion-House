@@ -68,7 +68,7 @@ sellingPlanSelectors.forEach(function (element, index) {
 
 // Quantity Update
 
-const cartBtns = document.querySelectorAll('.quantity-counter button');
+const cartBtns = document.querySelectorAll('.quantity-counter-main button');
 let form = document.querySelector('.cart-form-main');
 
 cartBtns.forEach((btn) => {
@@ -121,7 +121,6 @@ document.querySelectorAll(".trash-item").forEach(remove => {
         const totalDiscount = cartMoneyFormat(res.data.total_discount,format)
         const totalPrice = cartMoneyFormat(res.data.total_price,format)  
         freeDelivery(res.data.total_price,format)  
-        document.querySelector("#item-count").textContent = itemsQuantity
         document.querySelector("#total-price").textContent = totalPrice
         document.querySelector("#total-discount").textContent = totalDiscount
         item.remove();
@@ -182,7 +181,6 @@ function changeItemQuantity(key,quantity){
       const item = res.data.items.find(item => item.key === key)
       const itemPrice = cartMoneyFormat(item.final_line_price,format)
       freeDelivery(res.data.total_price,format) 
-      document.querySelector("#item-count").textContent = itemQuantity
       document.querySelector("#total-price").textContent = totalPrice
       document.querySelector("#total-discount").textContent = totalDiscount
       document.querySelector(`[data-key="${key}"] .line_item_price`).textContent = itemPrice      
@@ -195,7 +193,7 @@ let cartItems = document.querySelectorAll(".cart-item-main")
 
 cartItems.forEach(item => {
   let key = item.getAttribute("data-key")
-  let quantity = item.querySelector(".quantity-counter input").value
+  let quantity = item.querySelector(".quantity-counter-main input").value
 
   changeItemQuantity(key,quantity)
 

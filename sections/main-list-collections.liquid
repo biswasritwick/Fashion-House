@@ -24,7 +24,9 @@
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
-    <h3 class="leading-none  mb-[30px] uppercase font-semibold sm:text-left text-center">{{ section.settings.heading }}</h3>
+    <h3 class="leading-none  mb-[30px] uppercase font-semibold sm:text-left text-center">
+      {{ section.settings.heading }}
+    </h3>
     {%- liquid
       case section.settings.sort
         when 'products_high', 'products_low'
@@ -126,7 +128,7 @@
       "type": "range",
       "id": "cards_height",
       "label": "t:section.main-list-collections.settings.cards_height",
-      "max": 600,
+      "max": 700,
       "min": 400,
       "step": 50,
       "default": 450

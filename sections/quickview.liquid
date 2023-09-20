@@ -1,0 +1,131 @@
+{% style %}
+  #quickView *:not(.product-buy){
+      color:{{ section.settings.content_color }} !important;
+      border-color:{{ section.settings.content_color }} !important;
+  }
+  #quickView svg path{
+      fill:{{ section.settings.content_color }};
+  }
+  #quickView svg.stroke path{
+    fill:transparent !important;
+      stroke:{{ section.settings.content_color }};
+  }
+  #quickView .radio_input label,#quickView .radio_input label{
+    color:{{ section.settings.content_color }};
+  }
+  #quickView .radio_input label:before,#quickView .radio_input label:before{
+    background-color:{{ section.settings.content_color }};
+    opacity:0.3;
+  }
+  #quickView .radio_input input:hover ~ label .val,#quickView .radio_input input:checked ~ label .val{
+       color:{{ section.settings.bg_color }} !important;
+  }
+  #quickView .radio_input input:hover ~ label:before,#quickView .radio_input input:checked ~ label:before{
+       opacity:1;
+  }
+{% endstyle %}
+
+<section
+  id="quickView"
+  class="fixed top-0 left-0 w-full h-full z-[1999] bg-[#00000050] ease-in-out duration-300 lg:p-0 p-5 flex justify-center items-center"
+  data-money-quickview="{{ shop.money_format }}"
+>
+  <div
+    class="md:max-w-[600px] w-full p-5 lg:p-10 lg:absolute lg:right-0 lg:top-0 h-full quickbar overflow-auto"
+    style="background-color: {{ section.settings.bg_color }};"
+  >
+    {% render 'icon-close-thin',
+      class: 'w-6 h-6 absolute right-10 top-10 modal-close stroke hover:scale-90 ease-in-out duration-300 cursor-pointer'
+    %}
+    <form
+      method="post"
+      action="/cart/add"
+      accept-charset="UTF-8"
+      class="shopify-product-form"
+      enctype="multipart/form-data"
+    >
+      <input type="hidden" name="form_type" value="product">
+      <input
+        id="quickview_product_id"
+        type="hidden"
+        name="id"
+      >
+      <div class="flex flex-col gap-7">
+        <h4>Select Options</h4>
+        <div class="flex lg:flex-row flex-col gap-6">
+          <figure class="h-[220px] w-full lg:w-[190px] relative overflow-hidden">
+            <img src="" alt="" width="100" height="100" loading="lazy" class="product_image w-full h-full object-cover">
+          </figure>
+          <div class="flex flex-col gap-2 lg:pr-10">
+            <h4 class="product_title"></h4>
+            <p class="flex items-center gap-3 product_price"></p>
+            <p class="flex items-center gap-2">
+              {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
+              <span class="product_stock"></span>
+            </p>
+          </div>
+        </div>
+        <div class="product_options" id="quickview_options">
+          <select name="id" class="hidden" id="quickview_variant_select"></select>
+          <div class="product_options_list"></div>
+        </div>
+
+        <div class="quantity-counter">
+          <div class="inner-wrapper !border-none">
+            <span
+              class="absolute w-full h-full left-0 top-0 opacity-40"
+              style="background-color: {{ section.settings.content_color }};"
+            ></span>
+            <button
+              type="button"
+              class="decrease h-full bg-transparent outline-none cursor-pointer"
+              id="decrement-count"
+            >
+              {% render 'icon-minus', class: 'stroke' %}
+            </button>
+            <input
+              class="quantity max-w-[40px] !border-none !bg-transparent h-full !m-0"
+              type="number"
+              name="quantity"
+              value="1"
+              min="1"
+              max=""
+            >
+            <button
+              type="button"
+              class="increase h-full bg-transparent outline-none cursor-pointer"
+              id="increment-count"
+            >
+              {% render 'icon-plus', class: 'stroke' %}
+            </button>
+          </div>
+        </div>
+        <div class="product_description"></div>
+        {% render 'btn-secondary', src: 'Buy Now', type: 'submit', class: 'product-buy' %}
+        <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold">
+          {% render 'icon-cart', class: 'w-5 h-5 stroke' %}
+          <span class="text">Add to Cart</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Quick View",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Modal Background Color",
+      "default": "#27272A"
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "label": "Modal Content Color",
+      "default": "#fff"
+    }
+  ]
+}
+{% endschema %}
