@@ -4,11 +4,18 @@
 >
   {% if request.path == routes.all_products_collection_url %}
     {% render 'breadcrumb' %}
+    {% if section.settings.image1 == blank and section.settings.image2 == blank %}
+      {% assign noCol = true %}
+    {% endif %}
     <div class="{% if settings.container == 'boxed' %}container {% else %}container-fluid{% endif %} mx-auto">
       <div class="relative mt-5 lg:mt-10">
-        <div class="lg:absolute lg:left-0 lg:top-0 w-full lg:h-full flex items-center lg:justify-center lg:text-center mb-5 lg:mb-0 z-50">
-          <h2>{{ section.settings.title }}</h2>
-        </div>
+        {% if noCol != true %}
+          <div class="lg:absolute lg:left-0 lg:top-0 w-full lg:h-full flex items-center lg:justify-center lg:text-center mb-5 lg:mb-0 z-50">
+            <h2>{{ section.settings.title }}</h2>
+          </div>
+        {% else %}
+          <h3 class="lg:text-center mb-5 lg:mb-0 z-50">{{ section.settings.title }}</h3>
+        {% endif %}
         <div class="grid grid-cols-12 gap-5 lg:gap-10">
           {% if section.settings.image1 == blank or section.settings.image2 == blank %}
             {% assign singleCol = true %}
