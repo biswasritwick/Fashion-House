@@ -1,20 +1,20 @@
 {% style %}
-.shopify-section-{{ section.id }}{
-  background: #27272A;
-  margin-top: {{ section.settings.section_margin_top }};
-  margin-bottom: {{ section.settings.section_margin_bottom }};
-}
-.image-grid .image-block:nth-child(2){
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  gap: 40px;
-}
-@media only screen and (max-width: 767px){
+  .shopify-section-{{ section.id }}{
+    background: #27272A;
+    margin-top: {{ section.settings.section_margin_top }};
+    margin-bottom: {{ section.settings.section_margin_bottom }};
+  }
   .image-grid .image-block:nth-child(2){
-    grid-column: 1;
-    grid-row: auto;
-  }  
-}
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    gap: 40px;
+  }
+  @media only screen and (max-width: 767px){
+    .image-grid .image-block:nth-child(2){
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
 {% endstyle %}
 <section class="shopify-section-{{ section.id }}">
   <div class=" relative container py-10 mx-auto">
@@ -22,7 +22,10 @@
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image_block' %}
-            <div class="image-block {% if forloop.index == 2 %}flex justify-center items-center flex-col {% elsif forloop.index == 3 %} pl-0 md:pl-10{% else %}{% endif %}" {{ block.shopify_attributes }}>
+            <div
+              class="image-block {% if forloop.index == 2 %}flex justify-center items-center flex-col {% elsif forloop.index == 3 %} pl-0 md:pl-10{% else %}{% endif %}"
+              {{ block.shopify_attributes }}
+            >
               <figure class="overflow-hidden duration-300 ease grayscale-0 hover:grayscale rounded-none hover:rounded-[100px] hover:md:rounded-[16px] hover:xl:rounded-[240px] {% if forloop.index != 2 %} h-full {% endif %}">
                 {% if block.settings.image != blank %}
                   {{
@@ -35,116 +38,123 @@
                   {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-[#ccc]' }}
                 {% endif %}
               </figure>
-                {% if forloop.index == 2 %}
-                  <div class="relative">
-                    {% if block.settings.text-content != blank and forloop.index == 2 %}
-                      <p class="mr-10" style="color: {{ section.settings.content_color }}!important">{{ block.settings.text-content }}</p>
-                      {% else %}
-                        <p style="color: {{ section.settings.content_color }}!important">Text Content</p>
-                    {% endif %}
-                    <a data-hadel="{{ section.settings.url }}" href="{{ section.settings.url }}" rel="nofollow">{% render 'btn-primary', src: section.settings.button_text %}</a>
-                  </div>
-                {% endif %}
+              {% if forloop.index == 2 %}
+                <div class="relative flex flex-col gap-5">
+                  {% if block.settings['text-content'] != blank and forloop.index == 2 %}
+                    <p class="mr-10" style="color: {{ section.settings.content_color }}!important">
+                      {{ block.settings['text-content'] }}
+                    </p>
+                  {% else %}
+                    <p style="color: {{ section.settings.content_color }}!important">Text Content</p>
+                  {% endif %}
+                  <a href="{{ section.settings.url }}" rel="nofollow" class="w-fit">
+                    {%- render 'btn-secondary', src: section.settings.button_text -%}
+                  </a>
+                </div>
+              {% endif %}
             </div>
           {% else %}
+
         {% endcase %}
       {% endfor %}
     </div>
     <div class="absolute pointer-events-none top-0 left-0 w-full h-full flex justify-center items-center">
-      <h2 class="" style="color: {{ section.settings.content_color }} !important;">{{ section.settings.banner-text }}</h2>
+      <h2 class="" style="color: {{ section.settings.content_color }} !important;">
+        {{ section.settings['banner-text'] }}
+      </h2>
     </div>
   </div>
 </section>
 {% schema %}
-  {
-    "name": "Main Banner 1",
-    "settings": [
-      {
-          "type": "range",
-          "id": "section_margin_top",
-          "default": 0,
-          "max": 100,
-          "min": 0,
-          "step": 10,
-          "label": "Section Margin Top"
-        },
+{
+  "name": "Main Banner 1",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "default": 0,
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "label": "Section Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "default": 0,
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "label": "Section Margin bottom",
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "label": "Content Color"
+    },
+    {
+      "type": "text",
+      "id": "banner-text",
+      "label": "Banner Text"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Button"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Url"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Image block",
+      "type": "image_block",
+      "limit": 3,
+      "settings": [
         {
-          "type": "range",
-          "id": "section_margin_bottom",
-          "default": 0,
-          "max": 100,
-          "min": 0,
-          "step": 10,
-          "label": "Section Margin bottom",
-          "unit": "px"
-        },
-        {
-          "type": "color",
-          "id": "background_color",
-          "label": "Background Color"
-        },
-        {
-          "type": "color",
-          "id": "content_color",
-          "label": "Content Color"
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
         },
         {
           "type": "text",
-          "id":"banner-text",
-          "label": "Banner Text"
-        },
-        {
-          "type": "header",
-          "content": "Button"
-        },
-        {
-          "type": "text",
-          "id": "button_text",
-          "label": "Button Text",
-          "default": "Button"
-        },
-        {
-          "type": "url",
-          "id": "url",
-          "label": "Url"
+          "id": "text-content",
+          "label": "Text Content"
         }
-    ],
-    "blocks": [
-      {
-        "name": "Image block",
-        "type": "image_block",
-        "limit": 3,
-        "settings": [
-          {
-            "type": "image_picker",
-            "id": "image",
-            "label": "Image"
-          },
-          {
-            "type": "text",
-            "id": "text-content",
-            "label": "Text Content"
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "name": "Main Banner 1",
-        "settings": {
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main Banner 1",
+      "settings": {
         "section_margin_top": 0,
         "section_margin_bottom": 0,
         "content_color": "#fff",
         "background_color": "#27272A",
         "banner-text": "Modern",
         "button_text": "View Our Collection"
-        },
-        "blocks": [
-          {
-            "type": "image_block"
-          }
-        ]
-      }
-    ]
-  }
+      },
+      "blocks": [
+        {
+          "type": "image_block"
+        }
+      ]
+    }
+  ]
+}
 {% endschema %}
