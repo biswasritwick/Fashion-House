@@ -20,8 +20,10 @@
   }
 {% endstyle %}
 
-{% if buttonType == "button" %}
+{% if buttonType == 'button' %}
   <button type="{{ type }}" id="{{ id }}" class="{{ class }} hover-link relative">{{ src }}</button>
-  {% else %}
-    <a id="{{ id }}" class="{{ class }} hover-link relative" href="{{ link }}" rel="nofollow">{{ src }}</a>
+{% else %}
+  <a id="{{ id }}" class="{{ class }} hover-link relative" href="{{ link }}" rel="nofollow">
+    {{- src -}}
+  </a>
 {% endif %}

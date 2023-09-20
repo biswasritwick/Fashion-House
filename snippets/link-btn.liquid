@@ -15,5 +15,7 @@
     <span class="duration-200 ease-in-out group-hover/link-btn:translate-x-2">
       {{ icon | image_url: width: 100 | image_tag: class: 'w-4 h-4 object-contain' }}
     </span>
+  {% else %}
+    {% render 'icon-cart', class: 'stroke w-5 h-5' %}
   {% endif %}
 </a>
