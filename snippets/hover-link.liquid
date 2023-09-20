@@ -8,17 +8,20 @@
     content: '';
     display: block;
     position: absolute;
-    bottom: -5px;
     left: 0;
     width: 0%;
     height: 2px;
     background: var(--title-text-color);
     transition: 0.3s ease;
+    {% if buttonType == "button" %} bottom: 0; {% else %} bottom: -5px; {% endif %}
   }
   .hover-link:hover::before {
     width: 100%;
   }
 {% endstyle %}
 
-
-<a id="{{ id }}" class="{{ class }} hover-link relative" href="{{ link }}" rel="nofollow">{{ src }}</a>
+{% if buttonType == "button" %}
+  <button type="{{ type }}" id="{{ id }}" class="{{ class }} hover-link relative" rel="nofollow">{{ src }}</button>
+  {% else %}
+    <a id="{{ id }}" class="{{ class }} hover-link relative" href="{{ link }}" rel="nofollow">{{ src }}</a>
+{% endif %}

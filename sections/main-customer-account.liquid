@@ -270,10 +270,14 @@
       </div>
     </div>
 
-    <div class="flex justify-center mb-[60px]">
+    <div class="flex items-center gap-10 justify-center mb-[60px]">
       <a rel="nofollow" href="/account/logout">
-        {% render 'btn-secondary', src: 'Log Out', icon: 'log-out.svg' %}
+        {% render 'btn-secondary', src: 'Log Out' %}
       </a>
+      <div class="flex items-center gap-3">
+        {% render 'icon-cart-f' %}
+        {% render 'hover-link', src: 'Back To Shopping', href: '#' %}
+      </div>
     </div>
   </div>
 </section>
