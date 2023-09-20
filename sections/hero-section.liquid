@@ -50,7 +50,7 @@
                     </h2>
                     {% if block.settings.card_background == blank %}
                       <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">
-                        {{- 'lifestyle-2' | placeholder_svg_tag: 'w-full' -}}
+                        {{- 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' -}}
                       </span>
                     {% endif %}
                   </div>
@@ -182,6 +182,30 @@
           "type": "video",
           "id": "video",
           "label": "Vidoe"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Section",
+      "settings": {
+        "section_margin_top": 0,
+        "section_margin_bottom": 0,
+        "background_image": "",
+        "text_alignment": "center",
+        "overlay_color": "#000000",
+        "overlay_range": 2
+      },
+      "blocks": [
+        {
+          "type": "title"
+        },
+        {
+          "type": "title"
+        },
+        {
+          "type": "video"
         }
       ]
     }

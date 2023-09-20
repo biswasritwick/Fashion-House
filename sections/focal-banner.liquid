@@ -1,84 +1,102 @@
 {% style %}
-  .focal-content{
-        display: none;
+  .focal-content {
+    display: none;
   }
-  @media screen and (min-width:767px){
-        .focal-active .focal-content{
-        display: block;
-        }
+  @media screen and (min-width: 767px) {
+    .focal-active .focal-content {
+      display: block;
+    }
   }
 {% endstyle %}
 
-<section id="focal-{{ section.id }}-banner" style="margin-top:{{ section.settings.margin-top }}px; margin-bottom:{{ section.settings.margin-bottom }}px;">
+<section
+  id="focal-{{ section.id }}-banner"
+  style="margin-top:{{ section.settings.margin-top }}px; margin-bottom:{{ section.settings.margin-bottom }}px;"
+>
   <div class="container mx-auto grid grid-cols-12 gap-5 lg:gap-10">
     <div class="relative col-span-12 md:col-span-7">
       <div class="relative h-full max-h-[820px] z-20">
-          {% if section.settings.background_image != blank %}
-            {{
-              section.settings.background_image
-              | image_url: width: 1500
-              | image_tag:
-                loading: 'lazy',
-                sizes: '100',
-                widths: '165, 360, 535, 750, 1070, 1500',
-                class: 'object-cover w-full h-full'
-            }}
-            {% else %}
-              {{ 'lifestyle-1' | placeholder_svg_tag: 'w-full h-full' }}
-          {% endif %}
-          <div class="banner-overlay absolute left-0 top-0 w-full h-full pointer-events-none" style="background-color:{{ section.settings.overlay_color }}; opacity:calc({{ section.settings.overlay_opacity }}/10);"></div>
+        {% if section.settings.background_image != blank %}
+          {{
+            section.settings.background_image
+            | image_url: width: 1500
+            | image_tag:
+              loading: 'lazy',
+              sizes: '100',
+              widths: '165, 360, 535, 750, 1070, 1500',
+              class: 'object-cover w-full h-full'
+          }}
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'w-full h-full' }}
+        {% endif %}
+        <div
+          class="banner-overlay absolute left-0 top-0 w-full h-full pointer-events-none"
+          style="background-color:{{ section.settings.overlay_color }}; opacity:calc({{ section.settings.overlay_opacity }}/10);"
+        ></div>
       </div>
       <div class="focal_points_main w-full h-full absolute left-0 top-0 z-50">
-      <!-- focal image -->
-      {% if section.settings.enabled_video == false %}
-        {% for block in section.blocks %}
-          {% case block.type %}
-            {% when 'focal_point' %}
-              {% comment %} focal point {% endcomment %}
-              {% assign product = block.settings.focal_product %}
-              <div class="z-50 absolute focal_outer" style="top :{{ block.settings.image.presentation.focal_point.y }}%; left :{{ block.settings.image.presentation.focal_point.x }}%;">
-                <div class="relative focal-point min-w-10 min-h-10 rounded-full">
-                  <button class="relative focal_button"> {% render 'focal-icon' %}
-                    <a href="{{ product.url }}" class=" w-[40px] h-[40px] bg-red-400 block opacity-0 pointer-events-auto md:pointer-events-none left-0 absolute top-0"></a>
-                  </button>
-                  <div class="bg-white  lg:p-[10px] md:p-[6px] focal-content lg:w-[292px] md:w-[250px] lg:h-[120px] md:h-[100px] absolute {% if block.settings.image.presentation.focal_point.x >= 50 %}right-0{% endif %} {% if block.settings.image.presentation.focal_point.y >= 50 %} bottom-0 translate-y-[-50px] translate-x-[-50px] {% endif %}" focal-handel="{{ product.handle }}">
-                    <div class="flex lg:gap-[10px] md:gap-[10px] items-center lg:h-[100px] md:h-[88px]">
-                      <div class="block ">
-                        {% if product.images != blank %}
-                          {{
-                            product.images[0]
-                            | image_url: width: 1500
-                            | image_tag:
-                              loading: 'lazy',
-                              sizes: '100',
-                              widths: '165, 360, 535, 750, 1070, 1500',
-                              class: ' object-contain lg:w-[100px] md:w-[80px] max-h-[100px] h-full'
-                          }}
-                        {% else %}
-                          {{ 'product-1' | placeholder_svg_tag: 'w-[100px]' }}
-                        {% endif %}
-                      </div>
-                      <div class="flex flex-col justify-around gap-[6px]">
-                        <p class="block lg:!text-[.900rem] md:!text-[0.875rem]">
-                          {{ product.title | truncatewords: 3 }}
-                        </p>
-                        <p class="lg:!text-[1rem] md:!text-[0.875rem]">{{ product.price | money_with_currency }}</p>
-                        <div class="flex items-center gap-2">
-                          <a class=" text-[#5A9DE5] lg:!text-[1rem] md:!text-[0.875rem]" href="{{ product.url }}">View Product</a>
-                          {% render 'icon-focal-arrow' %}
+        <!-- focal image -->
+        {% if section.settings.enabled_video == false %}
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'focal_point' %}
+                {% comment %} focal point {% endcomment %}
+                {% assign product = block.settings.focal_product %}
+                <div
+                  class="z-50 absolute focal_outer"
+                  style="top :{{ block.settings.image.presentation.focal_point.y }}%; left :{{ block.settings.image.presentation.focal_point.x }}%;"
+                >
+                  <div class="relative focal-point min-w-10 min-h-10 rounded-full">
+                    <button class="relative focal_button">
+                      {% render 'focal-icon' %}
+                      <a
+                        href="{{ product.url }}"
+                        class=" w-[40px] h-[40px] bg-red-400 block opacity-0 pointer-events-auto md:pointer-events-none left-0 absolute top-0"
+                      ></a>
+                    </button>
+                    <div
+                      class="bg-white  lg:p-[10px] md:p-[6px] focal-content lg:w-[292px] md:w-[250px] lg:h-[120px] md:h-[100px] absolute {% if block.settings.image.presentation.focal_point.x >= 50 %}right-0{% endif %} {% if block.settings.image.presentation.focal_point.y >= 50 %} bottom-0 translate-y-[-50px] translate-x-[-50px] {% endif %}"
+                      focal-handel="{{ product.handle }}"
+                    >
+                      <div class="flex lg:gap-[10px] md:gap-[10px] items-center lg:h-[100px] md:h-[88px]">
+                        <div class="block ">
+                          {% if product.images != blank %}
+                            {{
+                              product.images[0]
+                              | image_url: width: 1500
+                              | image_tag:
+                                loading: 'lazy',
+                                sizes: '100',
+                                widths: '165, 360, 535, 750, 1070, 1500',
+                                class: ' object-contain lg:w-[100px] md:w-[80px] max-h-[100px] h-full'
+                            }}
+                          {% else %}
+                            {{ 'product-1' | placeholder_svg_tag: 'w-[100px]' }}
+                          {% endif %}
+                        </div>
+                        <div class="flex flex-col justify-around gap-[6px]">
+                          <p class="block lg:!text-[.900rem] md:!text-[0.875rem]">
+                            {{ product.title | truncatewords: 3 }}
+                          </p>
+                          <p class="lg:!text-[1rem] md:!text-[0.875rem]">{{ product.price | money_with_currency }}</p>
+                          <div class="flex items-center gap-2">
+                            <a class=" text-[#5A9DE5] lg:!text-[1rem] md:!text-[0.875rem]" href="{{ product.url }}"
+                              >View Product</a
+                            >
+                            {% render 'icon-focal-arrow' %}
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              {% comment %} focal point {% endcomment %}
-            {% else %}
+                {% comment %} focal point {% endcomment %}
+              {% else %}
 
-          {% endcase %}
-        {% endfor %}
-      {% endif %}
-      <!-- focal image -->
+            {% endcase %}
+          {% endfor %}
+        {% endif %}
+        <!-- focal image -->
       </div>
     </div>
     <div class="col-span-12 md:col-span-5">
@@ -89,11 +107,12 @@
               {% when 'focal_point' %}
                 <div class="swiper-slide" {{ block.shopify_attributes }}>
                   {% assign product = block.settings.focal_product %}
-                  {% render 'product-item' product: product %}
+                  {% render 'product-item', product: product %}
                 </div>
-                {% else %}
-              {% endcase %}
-              {% endfor %}
+              {% else %}
+
+            {% endcase %}
+          {% endfor %}
         </div>
         <div class="swiper-button-prev !top-[42%]">
           {% render 'btn-swiper', class: 'rotate-180' %}
@@ -157,7 +176,7 @@
       "id": "enabled_video",
       "label": "enabled_video",
       "info": "Enabling this option disables the 'Section Background Image and focal Point' adds the 'Section Video'"
-    }   
+    }
   ],
   "blocks": [
     {
@@ -179,6 +198,26 @@
       "limit": 5
     }
   ],
+  "presets": [
+    {
+      "name": "Focal Banner",
+      "settings": {
+        "margin-top": 0,
+        "margin-bottom": 80,
+        "background_image": "shopify:\/\/shop_images\/main-focal-img.jpg",
+        "overlay_color": "#253237",
+        "overlay_opacity": 3
+      },
+      "blocks": [
+        {
+          "type": "focal_point"
+        },
+        {
+          "type": "focal_point"
+        }
+      ]
+    }
+  ],
   "limit": 1
 }
 {% endschema %}
@@ -186,26 +225,24 @@
 {% javascript %}
   let focalPoints = document.querySelectorAll('.focal-point');
   const focalSwiper = new Swiper(`.focalSwiper`, {
-       slidesPerView: 1,
-       spaceBetween: 20,
-       pagination: {
-         el: ".swiper-pagination",
-         type: "progressbar",
-         },
-       navigation: {
-         nextEl: '.focalSwiper .swiper-button-next',
-         prevEl: '.focalSwiper .swiper-button-prev',
-       }
-     }); 
+    slidesPerView: 1,
+    spaceBetween: 20,
+    pagination: {
+      el: '.swiper-pagination',
+      type: 'progressbar',
+    },
+    navigation: {
+      nextEl: '.focalSwiper .swiper-button-next',
+      prevEl: '.focalSwiper .swiper-button-prev',
+    },
+  });
 
   if (focalPoints) {
-    focalPoints.forEach((focalpoint,index) => {
+    focalPoints.forEach((focalpoint, index) => {
       focalpoint.querySelector('.focal_button').addEventListener('click', () => {
         focalpoint.classList.toggle('focal-active');
-        focalSwiper.slideTo(index)
-      });      
-
+        focalSwiper.slideTo(index);
+      });
     });
   }
-
 {% endjavascript %}

@@ -78,7 +78,10 @@
         </a>
       {% else %}
         <div class="overflow-hidden h-[250px] lg:h-[500px] block relative">
-          {{ 'collection-1' | placeholder_svg_tag: class: 'w-full h-full hover:scale-110 duration-200 ease-in-out' }}
+          {{
+            'collection-1'
+            | placeholder_svg_tag: 'w-full h-full hover:scale-110 duration-200 ease-in-out bg-gray-300'
+          }}
         </div>
       {% endif %}
     </div>
@@ -155,7 +158,10 @@
         </a>
       {% else %}
         <div class="overflow-hidden h-[300px] block relative">
-          {{ 'collection-1' | placeholder_svg_tag: class: 'w-full h-full hover:scale-110 duration-200 ease-in-out' }}
+          {{
+            'collection-1'
+            | placeholder_svg_tag: 'w-full h-full hover:scale-110 duration-200 ease-in-out bg-gray-300'
+          }}
         </div>
       {% endif %}
     </div>

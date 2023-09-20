@@ -14,12 +14,19 @@
   class="relative bg-cover bg-no-repeat flex items-center justify-center image-banner-main"
   id="{{ section.id }}"
 >
+  {% if section.settings.featured_image == blank %}
+    <span
+      class="absolute left-0 top-0 h-full w-full"
+    >
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' }}
+    </span>
+  {% endif %}
   <span
-    class="absolute left-0 top-0 h-full w-full z-10"
+    class="absolute left-0 top-0 h-full w-full z-20"
     style="background-color: {{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
   ></span>
   <div
-    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto py-10 relative z-30 flex flex-col gap-3"
+    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto py-10 relative z-40 flex flex-col gap-3"
     style="align-items: {% case section.settings.text_align %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %};"
   >
     {% for block in section.blocks %}
@@ -162,6 +169,29 @@
           "type": "url",
           "id": "button_url",
           "label": "Button URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Banner",
+      "settings": {
+        "margin_top": 0,
+        "margin_bottom": 60,
+        "height": 800,
+        "overlay_color": "#000000",
+        "overlay_opacity": 4,
+        "text_align": "center",
+        "featured_image": "shopify:\/\/shop_images\/image-banner.jpg",
+        "content_color": "#ffffff"
+      },
+      "blocks": [
+        {
+          "type": "title"
+        },
+        {
+          "type": "button"
         }
       ]
     }

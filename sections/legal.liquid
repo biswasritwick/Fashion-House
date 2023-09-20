@@ -1,79 +1,5 @@
 <section class="mb-[60px]">
   <div class="flex flex-col gap-10">
-    {% comment %} <div class="flex flex-row relative">
-      {% if page.handle == 'refund' %}
-        <div class="flex w-full py-3 items-center justify-center">
-          <ol class="list-reset flex items-center justify-center flex-wrap gap-[2.5rem] md:gap-[7rem]">
-            <li>
-              <a
-                href="/pages/refund"
-                class="
-                  text-white md:text-xl font-medium px-6 py-3 bg-primary leading-tight flex-shrink-0
-                  rounded-full shadow-md hover:bg-breadcrumb hover:shadow-lg active:bg-primary active:shadow-lg transition duration-150 ease-in-out
-                "
-              >
-                {{- pages.refund.title -}}
-              </a>
-            </li>
-
-            <li>
-              <a href="/pages/faqs" class="text-primary md:text-xl font-medium"> {{ 'legal.FAQ' | t }} </a>
-            </li>
-            <li>
-              <a href="/pages/privacy-policy" class="text-primary md:text-xl font-medium">
-                {{ 'legal.privacy_policy' | t }}
-              </a>
-            </li>
-          </ol>
-        </div>
-      {% elsif page.handle == 'privacy-policy' %}
-        <div class="flex w-full py-3 items-center justify-center">
-          <ol class="list-reset flex items-center justify-center flex-wrap gap-[2.5rem] md:gap-[7rem]">
-            <li>
-              <a href="/pages/refund" class="text-primary md:text-xl font-medium">{{ pages.refund.title }}</a>
-            </li>
-
-            <li>
-              <a href="/pages/faqs" class="text-primary md:text-xl font-medium"> {{ 'legal.FAQ' | t }} </a>
-            </li>
-            <li>
-              <a
-                href="/pages/privacy-policy"
-                class=" text-white md:text-xl font-medium px-6 py-3 bg-primary leading-tight flex-shrink-0  rounded-full shadow-md hover:bg-breadcrumb hover:shadow-lg active:bg-primary active:shadow-lg transition duration-150 ease-in-out"
-              >
-                {{ 'legal.privacy_policy' | t }}
-              </a>
-            </li>
-          </ol>
-        </div>
-      {% else %}
-        <div class="flex w-full py-3 items-center justify-center">
-          <ol class="list-reset flex items-center justify-center flex-wrap gap-[2.5rem] md:gap-[7rem]">
-            <li>
-              <a href="/pages/refund" class="text-primary md:text-xl font-medium">{{ pages.refund.title }}</a>
-            </li>
-
-            <li>
-              <a
-                href="/pages/faqs"
-                class="
-                  text-white md:text-xl font-medium px-6 py-3 bg-primary leading-tight flex-shrink-0
-                  rounded-full shadow-md hover:bg-breadcrumb hover:shadow-lg active:bg-primary active:shadow-lg transition duration-150 ease-in-out
-                "
-              >
-                {{- pages.faqs.title -}}
-              </a>
-            </li>
-            <li>
-              <a href="/pages/privacy-policy" class="md:text-xl font-medium">
-                {{- pages['privacy-policy'].title -}}
-              </a>
-            </li>
-          </ol>
-        </div>
-      {% endif %}
-    </div> {% endcomment %}
-
     {% if page.handle == 'refund' %}
       <div class=" text-center  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
         <h3 class=" mb-[20px] ">
@@ -85,42 +11,36 @@
       </div>
       <div class="flex flex-col items-center gap-2 border-t border-[#737373] pt-10">
         {% if section.settings.logo_icon != blank %}
-              {{
-                section.settings.logo_icon
-                | image_url: width: 100
-                | image_tag: class: 'min-w-[200px] object-contain'
-              }}
+          {{ section.settings.logo_icon | image_url: width: 100 | image_tag: class: 'min-w-[200px] object-contain' }}
         {% else %}
-              <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
-          {% endif %}
+          <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
+        {% endif %}
         <span class="font-semibold" style="color: {{ section.settings.content_color }}">
-         &copy; {{ 'now' | date: '%Y' }} {{ 'copyright.copyright' | t }}</span
-        >
+          &copy; {{ 'now' | date: '%Y' }}
+          {{ 'copyright.copyright' | t -}}
+        </span>
       </div>
 
     {% elsif page.handle == 'privacy-policy' %}
       <div class=" text-center  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
         <h3 class=" mb-[20px]">
-          {{ pages.privacy-policy.title }}
+          {{ pages['privacy-policy'].title }}
         </h3>
 
         <span>
-          {{ pages.privacy-policy.content }}
+          {{ pages['privacy-policy'].content }}
         </span>
       </div>
       <div class="flex flex-col items-center gap-2 border-t border-[#737373] pt-10">
         {% if section.settings.logo_icon != blank %}
-              {{
-                section.settings.logo_icon
-                | image_url: width: 100
-                | image_tag: class: 'min-w-[200px] object-contain'
-              }}
+          {{ section.settings.logo_icon | image_url: width: 100 | image_tag: class: 'min-w-[200px] object-contain' }}
         {% else %}
-              <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
-          {% endif %}
+          <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
+        {% endif %}
         <span class="font-semibold" style="color: {{ section.settings.content_color }}">
-         &copy; {{ 'now' | date: '%Y' }} {{ 'copyright.copyright' | t }}</span
-        >
+          &copy; {{ 'now' | date: '%Y' }}
+          {{ 'copyright.copyright' | t -}}
+        </span>
       </div>
 
     {% elsif page.handle == 'faqs' %}
@@ -128,29 +48,26 @@
         <h2 class=" font-medium text-center">{{ pages.faqs.title }}</h2>
       </div>
 
-      {% elsif page.handle == 'terms-of-services' %}
+    {% elsif page.handle == 'terms-of-services' %}
       <div class="text-center  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
         <h3 class="mb-[20px]">
-          {{ pages.terms-of-services.title }}
+          {{ pages['terms-of-services'].title }}
         </h3>
 
         <span>
-          {{ pages.terms-of-services.content }}
+          {{ pages['terms-of-services'].content }}
         </span>
       </div>
       <div class="flex flex-col items-center gap-2 border-t border-[#737373] pt-10">
         {% if section.settings.logo_icon != blank %}
-              {{
-                section.settings.logo_icon
-                | image_url: width: 100
-                | image_tag: class: 'min-w-[200px] object-contain'
-              }}
+          {{ section.settings.logo_icon | image_url: width: 100 | image_tag: class: 'min-w-[200px] object-contain' }}
         {% else %}
-              <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
-          {% endif %}
+          <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
+        {% endif %}
         <span class="font-semibold" style="color: {{ section.settings.content_color }}">
-         &copy; {{ 'now' | date: '%Y' }} {{ 'copyright.copyright' | t }}</span
-        >
+          &copy; {{ 'now' | date: '%Y' }}
+          {{ 'copyright.copyright' | t -}}
+        </span>
       </div>
     {% endif %}
   </div>

@@ -1,13 +1,15 @@
 {% style %}
-  @media only screen and (min-width: 640px){
-    .card-container .card:nth-child(even){
+  @media only screen and (min-width: 640px) {
+    .card-container .card:nth-child(even) {
       margin-top: 80px;
     }
   }
 {% endstyle %}
 <section style="margin-top:{{ section.settings.margin_top }}px;margin-bottom:{{ section.settings.margin_bottom }}px;">
   <div class="container mx-auto">
-    <div class="flex justify-center items-center"><h2 class="sm:!leading-[0.6]">{{ section.settings.section_heading }}</h2></div>
+    <div class="flex justify-center items-center">
+      <h2 class="sm:!leading-[0.6]">{{ section.settings.section_heading }}</h2>
+    </div>
     <div class="card-container z-10 flex sm:flex-row flex-col lg:gap-10 gap-5 h-auto relative">
       {% for block in section.blocks %}
         {% case block.type %}
@@ -23,12 +25,13 @@
                         class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out'
                     }}
                   {% else %}
-                    {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-[#ccc]' }}
+                    {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-gray-300 brightness-75' }}
                   {% endif %}
                 </figure>
               </a>
             </div>
           {% else %}
+
         {% endcase %}
       {% endfor %}
     </div>
@@ -38,7 +41,7 @@
         <a class="font-semibold underline" rel="nofollow" href="{{ settings.social_instagram_link }}">@Womenswearr</a>
       </div>
     </div>
-  </div>  
+  </div>
 </section>
 
 {% schema %}

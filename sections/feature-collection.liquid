@@ -6,7 +6,15 @@
   .{{ section.id }} .swiper-slide:nth-child(even) .product_item_main{
     margin-top: 60px;
   }
+
+  @media screen and (max-width:1200px){
+    .{{ section.id }} .product_item_main{
+    margin-top: 0 !important;
+  }
+  }
+
   @media only screen and (max-width: 980px){
+
   .{{ section.id }}{
     margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
     margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
@@ -15,26 +23,30 @@
 {% endstyle %}
 
 {% assign featured_collection = section.settings.collection %}
-<section class="{{ section.id }} featured-collection-main xl:pt-0 lg:pt-0 pt-20" style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;">
+<section
+  class="{{ section.id }} featured-collection-main xl:pt-0 lg:pt-0 pt-20"
+  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
+>
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
     <div class="relative">
       <h2 class=" leading-[0.6] text-center">{{ section.settings.title }}</h2>
-      <div class="">
-            <div class="swiper productSwiper relative" data-col="{{ section.settings.products_per_row }}">
-              <div class="swiper-wrapper relative">
-                {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
-                  <div class="swiper-slide"> {% render 'product-item', product: product, section: section %}</div>
-                {%- endfor -%}
-              </div>
-              <div class="swiper-button-prev">{% render 'btn-swiper', class: 'rotate-180' %}</div>
-              <div class="swiper-button-next" >{% render 'btn-swiper' %}</div>
-              <div class="swiper-pagination !relative m-auto"></div>
-            </div>
+      <div>
+        <div class="swiper productSwiper relative" data-col="{{ section.settings.products_per_row }}">
+          <div class="swiper-wrapper relative">
+            {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
+              <div class="swiper-slide">{% render 'product-item', product: product, section: section %}</div>
+            {%- endfor -%}
+          </div>
+          <div class="swiper-button-prev !top-[33%] lg:!top-[40%]">{% render 'btn-swiper', class: 'rotate-180' %}</div>
+          <div class="swiper-button-next !top-[33%] lg:!top-[40%]">{% render 'btn-swiper' %}</div>
+          <div class="swiper-pagination !relative m-auto"></div>
+        </div>
       </div>
       {% if section.settings.enable_collection_button == true %}
-          <div class="flex justify-center my-20"> <a href="{{ section.settings.url }}">{% render 'btn-secondary', src: section.settings.button_text %}</a></div>
-      {% endif %}    
-    </div>
+        <div class="flex justify-center my-20">
+          <a href="{{ section.settings.url }}">{% render 'btn-secondary', src: section.settings.button_text %}</a>
+        </div>
+      {% endif %}
     </div>
   </div>
 </section>
@@ -134,13 +146,16 @@
     {
       "name": "t:section.feature-collection.presets.name",
       "settings": {
-        "title": "Featured Collection",
-        "section_margin_top": 60,
-        "section_margin_bottom": 60,
+        "title": "Latest",
+        "section_margin_top": 0,
+        "section_margin_bottom": 80,
+        "padding": 0,
         "collection": "t-shirts",
-        "background_color": "#ffffff",
-        "products_to_show": 4,
-        "products_per_row": 4
+        "background_color": "",
+        "products_to_show": 5,
+        "products_per_row": 3,
+        "enable_collection_button": true,
+        "button_text": "Shop Collection"
       }
     }
   ]
