@@ -52,39 +52,36 @@
           class="collection_card_inner flex items-start h-full w-full"
         >
           <div
-            class="flex flex-col justify-between pt-[80px] pb-[40px] px-[20px] h-full w-full"
+            class="flex flex-col items-center justify-center gap-5 px-5 h-full w-full"
             style="{% case settings.collection_card_text_alignment %}{% when 'left' %}align-items: flex-start;text-align:left;{% when 'center' %}align-items: center;text-align:center;{% when 'right' %}align-items: flex-end;text-align:right;{% else %}{% endcase %}"
           >
             <span
               class="w-full flex"
               style="justify-content:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
             >
-              <span class="inline-block bg-white py-[5px] px-4 uppercase font-semibold">
+              <span class="inline-block px-4 uppercase">
                 {%- if card_collection.title != blank -%}
-                  <h5
-                    class="duration-200 ease-in-out card-title "
+                  <h4
+                    class="card-title"
+                    style="color:{{ settings.collection_card_content_color }};"
                   >
                     {{- card_collection.title | escape -}}
-                  </h5>
+                  </h4>
                 {%- else -%}
-                  <h3
+                  <h4
                     {% if settings.enable_hover_collection == true %}
-                      class="group-hover/collection:!text-2xl duration-200 ease-in-out !text-xl card-title uppercase"
+                      class="card-title"
                     {% endif %}
+                    style="color:{{ settings.collection_card_content_color }};"
                   >
                     {{ 'card-collection.no_title' | t }}
-                  </h3>
+                  </h4>
                 {%- endif -%}
               </span>
             </span>
-            <div class="lg:group-hover/collection:translate-y-0 lg:translate-y-[200px] duration-300 ease-in-out">
+            <div class="lg:group-hover/collection:translate-y-0 lg:group-hover/collection:opacity-100 lg:translate-y-[200px] lg:opacity-0 duration-300 ease-in-out">
               <a href="{{ card_collection.url }}" rel="nofollow">
-                {% render 'btn-primary',
-                  src: 'Shop Now',
-                  class: 'custom',
-                  wrapper: '.collection_card_main',
-                  color: section.settings.button_color
-                %}
+                {% render 'btn-secondary', src: 'Shop Now' %}
               </a>
             </div>
           </div>

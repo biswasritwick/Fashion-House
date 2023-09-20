@@ -8,9 +8,11 @@
     background: linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, var(--body-background) 70%) !important;
   }
 {% endstyle %}
-<div class="{{ class }} btn-swiper px-[16px] py-[16px] rounded-full flex items-center justify-center relative group transition duration-300 shadow-lg ease overflow-hidden w-[60px] flex-shrink-0">
-  {% render 'icon-swiper', class: 'group-hover:translate-x-[10rem] transition duration-300 ease' %}
+<div class="{{ class }} btn-swiper px-2 py-2 lg:px-4 lg:py-4 rounded-full flex items-center justify-center relative group transition duration-300 shadow-lg ease overflow-hidden h-[40px] w-[40px] lg:w-[60px] lg:h-[60px] flex-shrink-0">
   {% render 'icon-swiper',
-    class: 'absolute top-[16px] translate-x-[-10rem] group-hover:translate-x-[0rem] transition duration-300 ease'
+    class: 'group-hover:translate-x-[10rem] transition duration-300 ease w-4 h-4 lg:w-auto lg:h-auto'
+  %}
+  {% render 'icon-swiper',
+    class: 'absolute lg:top-4 translate-x-[-10rem] group-hover:translate-x-[0rem] w-4 h-4 lg:w-auto lg:h-auto transition duration-300 ease'
   %}
 </div>
