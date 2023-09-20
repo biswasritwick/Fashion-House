@@ -1,10 +1,27 @@
+{% style %}
+  .collection-card-title * {
+    line-height: 0.6;
+  }
+{% endstyle %}
 <section
   id="main-collection-card"
   class="border-font"
   style="padding-bottom: {{ section.settings.padding_bottom }}px; padding-top: {{ section.settings.padding_top }}px;{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-    <h4 class="text-center mb-5">{{ section.settings.section_heading }}</h4>
+    {% case section.settings.heading_style %}
+      {% when 'style1' %}
+        <span class="text-center collection-card-title">
+          {{ section.settings.section_heading }}
+        </span>
+      {% when 'style2' %}
+        <span class="text-center mb-5">
+          {{ section.settings.section_heading }}
+        </span>
+      {% else %}
+
+    {% endcase %}
+
     <div class="swiper collectionCardSwiper" data-count="{{ section.settings.cards_to_show }}">
       <div class="swiper-wrapper">
         {% for block in section.blocks %}
@@ -65,10 +82,26 @@
       "default": 40
     },
     {
-      "type": "text",
+      "type": "select",
+      "id": "heading_style",
+      "options": [
+        {
+          "value": "style1",
+          "label": "Style 1"
+        },
+        {
+          "value": "style2",
+          "label": "Style 2"
+        }
+      ],
+      "default": "style1",
+      "label": "Heading Style"
+    },
+    {
+      "type": "richtext",
       "id": "section_heading",
       "label": "Section Heading",
-      "default": "Section Heading"
+      "default": "<h4>Shop by Collection</h4>"
     },
     {
       "type": "checkbox",
