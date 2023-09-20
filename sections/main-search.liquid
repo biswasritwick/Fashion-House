@@ -107,7 +107,7 @@
                     {% endif %}
                   {% endfor %}
                 </div>
-                
+
                 <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px] pt-[40px]">
                   {%- for item in search.results -%}
                     {% assign articleClass = 'article-card' %}
@@ -149,10 +149,6 @@
                 </ul>
               </div>
 
-
-
-
-
             {% when 'product_page_article' %}
               <div class="flex flex-col gap-[20px] mb-[60px]">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
@@ -162,11 +158,6 @@
                     {% endif %}
                   {% endfor %}
                 </div>
-
-
-
-
-                
                 {% assign hasArticles = false %}
 
                 {% for item in search.results %}
@@ -196,9 +187,6 @@
                     {% endif %}
                   {%- endfor -%}
                 </ul>
-
-
-
 
                 <ul class="list-none flex flex-col gap-[10px]">
                   {%- for item in search.results -%}

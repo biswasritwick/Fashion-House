@@ -16,6 +16,7 @@
     id="main-article"
     style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
   >
+    {% assign full_url = request.host | append: request.path %}
     <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
       <article>
         <div class="flex flex-col gap-5">
@@ -234,6 +235,7 @@
 <script defer>
   
   
+
 let article = {{ article | json }}
 console.log(article)
   const shareData = {
