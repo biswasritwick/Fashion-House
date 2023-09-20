@@ -409,17 +409,33 @@
           </li>
           {%- if shop.customer_accounts_enabled -%}
             {%- if customer -%}
-              <li class="flex items-center gap-[10px]">
-                <a rel="nofollow" href="{{ routes.account_url }}" title="Account Page" aria-label="Account Page">
+              <li class="flex items-center gap-3">
+                <a
+                  rel="nofollow"
+                  href="{{ routes.account_url }}"
+                  title="Account Page"
+                  aria-label="Account Page"
+                  class="lg:inline-block hidden"
+                >
                   {{- customer.first_name -}}
                 </a>
                 <a
                   href="/account/logout/"
-                  class="logout hover:scale-90 ease-in-out duration-150"
+                  class="logout hover:scale-90 ease-in-out duration-150 lg:inline-block hidden"
                   title="Logout"
                   aria-label="Logout"
                 >
                   {%- render 'icon-logout', class: 'xl:w-6 xl:h-6 w-5 h-5 stroke' -%}
+                </a>
+                <a
+                  rel="nofollow"
+                  class="lg:hidden"
+                  aria-label="Account Page"
+                  href="{{ routes.account_url }}"
+                >
+                  {% render 'accounts-icon',
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                  %}
                 </a>
               </li>
             {%- else -%}
@@ -792,37 +808,6 @@
   });
 
   // Close Hamburger
-
-  // Currency Modal
-
-  let currencyBtn = document.querySelectorAll('.currency_btn');
-
-  if (currencyBtn) {
-    let currencyModal = document.querySelector('#currency_modal');
-    let currencyClose = document.querySelector('#currency_close');
-    currencyBtn.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        currencyModal.classList.toggle('scale-y-0');
-        header.classList.remove('hamburger-active');
-        btn.querySelector('svg').classList.toggle('rotate-180');
-      });
-
-      currencyClose.addEventListener('click', (e) => {
-        btn.querySelector('svg').classList.remove('rotate-180');
-      });
-    });
-    currencyClose.addEventListener('click', (e) => {
-      header.classList.add('hamburger-active');
-      currencyModal.classList.remove('scale-y-100');
-      currencyModal.classList.add('scale-y-0');
-    });
-    window.addEventListener('keyup', (e) => {
-      if (e.key === 'Escape') {
-        currencyModal.classList.remove('scale-y-100');
-        currencyModal.classList.add('scale-y-0');
-      }
-    });
-  }
 
   // --------- Mega Menu
 

@@ -20,6 +20,8 @@
   }
   .heroSwiper .swiper-slide .card{
       background-size: cover !important;
+      height:100%;
+      width:100%
       background-position: center top !important;
       transition: 1s ease;
       overflow: hidden;
@@ -207,11 +209,9 @@
 
   section.addEventListener('wheel', function (e) {
     if (e.deltaY < 0) {
-      console.log(e);
       heroSwiper.enable();
       window.scrollTo(section.scrollTop, 0);
     } else {
-      console.log(e);
     }
   });
 {% endjavascript %}
