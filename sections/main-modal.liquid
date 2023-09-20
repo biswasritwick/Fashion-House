@@ -5,16 +5,16 @@
     }
   {% endstyle %}
 
-  <section id="modal" class="hidden z-[9999] w-full h-full fixed top-0 left-0 justify-center items-center px-[15px]">
+  <section id="modal" class="hidden z-[9999] w-full h-full absolute bottom-0 right-0 justify-end items-center px-[15px]">
     <!-- modal section -->
-    <div class="relative h-auto w-full max-w-[770px] max-h-[90%] lg:max-h-full mx-auto bg-body z-[99] overflow-auto">
-      <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex lg:flex-row flex-col-reverse !px-[0]">
+    <div class="absolute flex justify-end items-end h-auto w-full max-w-[480px] max-h-[90%]  mx-auto bg-body z-[99] overflow-auto">
+      <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
         <div class="absolute right-[20px] top-[20px] sm:z-50 z-50">
           <button class="btn-close" type="button" aria-label="close modal">
             {% render 'icon-close-thin', class: 'w-[20px] h-[20px] ease-in-out duration-150 hover:scale-90' %}
           </button>
         </div>
-        <div class="flex relative group w-full sm:h-[300px] h-[306px] lg:h-auto lg:w-1/2 z-20">
+        <div class="flex relative group w-full h-fit z-20">
           {% if section.settings.image != blank %}
             {{
               section.settings.image
@@ -23,50 +23,47 @@
                 loading: 'lazy',
                 sizes: '100',
                 widths: '165, 360, 535, 750, 1070, 1500',
-                class: 'w-full lg:h-fit absolute bottom-0 left-0 object-top lg:object-center object-contain sm:h-[300px] h-[275px]'
+                class: 'w-full bottom-0 left-0   object-contain h-fit'
             }}
           {% else %}
             {{ 'collection-1' | placeholder_svg_tag: 'w-full h-fit absolute bottom-0 left-0' }}
           {% endif %}
         </div>
-        <div class="flex flex-col justify-center lg:-translate-x-[3rem] px-[20px] sm:py-[40px] py-[20px] mt-[20px] lg:mt-0 text-left z-40 w-full lg:w-1/2">
+        <div class="flex flex-col justify-center  px-[20px] sm:py-[40px] py-[20px] mt-[20px] lg:mt-0 text-center z-40 w-full ">
           {% for block in section.blocks %}
             {% case block.type %}
               {% when 'title' %}
-                <h3 class="font-semibold w-[90%]" {{ block.shopify_attributes }}>
+                <h4 class="" {{ block.shopify_attributes }}>
                   {{ block.settings.title_text }}
-                </h3>
+                </h4>
               {% when 'description' %}
                 <span class="mb-[20px]" {{ block.shopify_attributes }}>
                   {{ block.settings.description_text }}
                 </span>
 
-              {% when 'form' %}
-                <span
-                  {{ block.shopify_attributes }}
-                  class="modal-form relative overflow-hidden border rounded-[6px]"
-                >
-                  {% form 'customer', class: 'newsletter-form w-full flex' %}
-                    <input
-                      type="hidden"
-                      name="contact[tags]"
-                      value="newsletter"
+                {% when 'form' %}
+                  {% form 'customer', class: 'newsletter-form w-full flex flex-col' %}
+                    <span
+                      {{ block.shopify_attributes }}
+                      class="modal-form border rounded-[6px] w-full"
                     >
-                    <input
-                      class="w-full !border-none px-4 py-3 h-[50px] focus:!outline-none"
-                      type="email"
-                      id="email"
-                      autocomplete="off"
-                      placeholder="Email"
-                    >
-
-                    <input
-                      type="submit"
-                      value=""
-                      class="bg-no-repeat bg-center hover:-translate-x-[5px] h-[50px] w-[50px] duration-200 ease-in-out !bg-transparent cursor-pointer !border-none"
-                      style="background-image:url({{ 'arrow-right.svg' | asset_url }});"
-                      title="Submit"
-                    >
+                      <input
+                        type="hidden"
+                        name="contact[tags]"
+                        value="newsletter"
+                      >
+                      <input
+                        class="w-full !border-none px-4 py-3 h-[50px] focus:!outline-none newsletter-input"
+                        type="email"
+                        id="email"
+                        autocomplete="off"
+                        placeholder="Email"
+                      >
+                    </span>
+  
+                    <div class="submit form-input">
+                      {% render 'btn-primary', src: 'Submit', class: 'w-full mt-[20px]', type: 'submit' %}
+                    </div>
                   {% endform %}
                 </span>
               {% else %}
