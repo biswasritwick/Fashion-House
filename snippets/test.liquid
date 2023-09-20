@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsletter Modal</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        .newsletter-modal {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            max-width: 400px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Open Modal Button -->
+    <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" id="openModal">Open Modal</button>
+    
+    <!-- Newsletter Modal -->
+    <div class="newsletter-modal" id="newsletterModal">
+        <div class="flex justify-end">
+            <button class="text-gray-700 hover:text-gray-900" id="closeModal">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <h2 class="text-xl font-bold mb-4">Subscribe to our Newsletter</h2>
+        <form class="mb-4">
+            <input type="email" class="bg-gray-100 border border-gray-300 rounded py-2 px-4 w-full" placeholder="Your Email">
+            <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-4">Subscribe</button>
+        </form>
+    </div>
+
+    <script>
+        // JavaScript to toggle modal visibility
+        const openModalBtn = document.getElementById('openModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const newsletterModal = document.getElementById('newsletterModal');
+
+        openModalBtn.addEventListener('click', () => {
+            newsletterModal.style.display = 'block';
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            newsletterModal.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
