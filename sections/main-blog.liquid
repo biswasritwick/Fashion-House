@@ -22,10 +22,10 @@
 {% assign blog = section.settings.featured_blog %}
 <section
   id="home-blog"
-  class="{% if section.settings.slider_or_grid == 'grid' %}bg-[#fff] h-[100dvh] overflow-auto {% endif %}"
+  class="{% if section.settings.slider_or_grid == 'grid' %}bg-[#fff] h-[100dvh] scrollbar-none overflow-auto {% endif %}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
-  <div class="container mx-auto py-10">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-10">
     {% if blog != blank %}
       <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
