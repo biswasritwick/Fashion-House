@@ -42,7 +42,9 @@
     <div class="mt-10 flex justify-center items-center">
       <div class="text-center">
         <p>Follow us on Instagram</p>
-        <a class="font-semibold underline" rel="nofollow" href="{{ settings.social_instagram_link }}">@Womenswearr</a>
+        <a class="font-semibold underline" rel="nofollow" href="{{ section.settings.social_url }}">
+          {{- section.settings.social_tag -}}
+        </a>
       </div>
     </div>
   </div>
@@ -73,7 +75,19 @@
     {
       "type": "text",
       "id": "section_heading",
-      "label": "Section Heading"
+      "label": "Section Heading",
+      "default": "Instagram"
+    },
+    {
+      "type": "text",
+      "id": "social_tag",
+      "label": "Instagram Handle",
+      "default": "@womenswear"
+    },
+    {
+      "type": "url",
+      "id": "social_url",
+      "label": "Social Handle URL"
     }
   ],
   "blocks": [
@@ -91,6 +105,29 @@
           "type": "url",
           "id": "link",
           "label": "Social Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instagram",
+      "settings": {
+        "margin_top": 0,
+        "margin_bottom": 80,
+        "section_heading": "Instagram",
+        "social_tag": "@womenswear",
+        "social_url": "https://www.instagram.com/"
+      },
+      "blocks": [
+        {
+          "type": "image_block"
+        },
+        {
+          "type": "image_block"
+        },
+        {
+          "type": "image_block"
         }
       ]
     }

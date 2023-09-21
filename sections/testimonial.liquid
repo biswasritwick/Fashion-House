@@ -1,27 +1,29 @@
 {% style %}
-  .testimonial .card{
-    padding:{{ section.settings.section_height }}px 10%;
+  .testimonial-{{ section.id }} .card{
+    padding:{{ section.settings.item_padding }}px;
   }
-  .swiper-pagination-progressbar .swiper-pagination-progressbar-fill{
-    background: var(--primary-btn-bg) !important;
-  }
-  .swiper-pagination-progressbar{
-    background: #52525240 !important;
-  }
-  .{{ section.id }}{
-    margin-top:{{ section.settings.section_margin_top }}px;
-    margin-bottom:{{ section.settings.section_margin_bottom }}px;
-  }
-  @media only screen and (max-width:980px){
-    .{{ section.id }}{
-      margin-top:{{ section.settings.section_margin_top | divided_by: 2 }}px;
-      margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
+    .testimonial-{{ section.id }}{
+      margin-top:{{ section.settings.section_margin_top }}px;
+      margin-bottom:{{ section.settings.section_margin_bottom }}px;
     }
-  } 
+    @media only screen and (max-width:980px){
+      .testimonial-{{ section.id }}{
+        margin-top:{{ section.settings.section_margin_top | divided_by: 2 }}px;
+        margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
+      }
+      .testimonial-{{ section.id }} .card{
+    padding:0;
+  }
+    }
+
+    @media screen and (max-width:767px){
+      .testimonial_main .swiper-slide .text{
+      font-size:1.5rem !important;
+    }
+    }
 {% endstyle %}
-<section class="{{ section.id }}">
+<section class="testimonial-{{ section.id }} testimonial_main">
   <div class="container mx-auto">
-    <div></div>
     <div class="swiper relative testimonial">
       <div class="swiper-wrapper">
         {% for block in section.blocks %}
@@ -29,11 +31,17 @@
             {% when 'slide' %}
               <div class="swiper-slide">
                 <div class="card text-center">
-                  <div class="mb-10"><h3>{{ block.settings.text_content }}</h3></div>
+                  <div class="mb-5 lg:mb-10">
+                    <h3 class="text">{{ block.settings.text_content }}</h3>
+                  </div>
                   <p class="mb-4">{{ block.settings.name }}</p>
                   <div class="flex justify-center">
                     {% if block.settings.rating != blank %}
-                      <div class="flex items-center gap-[5px] star-rating" data-star="{{ block.settings.rating }}" style="color:{{ block.settings.text_color }};">
+                      <div
+                        class="flex items-center gap-[5px] star-rating"
+                        data-star="{{ block.settings.rating }}"
+                        style="color:{{ block.settings.text_color }};"
+                      >
                         {% render 'icon-star' %}
                         {% render 'icon-star' %}
                         {% render 'icon-star' %}
@@ -46,99 +54,101 @@
                 </div>
               </div>
             {% else %}
+
           {% endcase %}
         {% endfor %}
       </div>
 
-    <div class="swiper-button-next !top-[35%]">{% render 'btn-swiper' %}</div>
-    <div class="swiper-button-prev !top-[35%]">{% render 'btn-swiper', class: 'rotate-180' %}</div>
-    <div class="swiper-pagination !relative m-auto"></div>
-  </div>
+      <div class="swiper-button-next !top-[35%]">{% render 'btn-swiper' %}</div>
+      <div class="swiper-button-prev !top-[35%]">{% render 'btn-swiper', class: 'rotate-180' %}</div>
+      <div class="swiper-pagination !relative m-auto"></div>
+    </div>
   </div>
 </section>
 {% schema %}
-  {
-    "name": "Testimonial",
-    "settings": [
-      {
-        "type": "range",
-        "id": "section_margin_top",
-        "default": 0,
-        "max": 100,
-        "min": 0,
-        "step": 10,
-        "label": "Section Margin Top"
-      },
-      {
-        "type": "range",
-        "id": "section_margin_bottom",
-        "default": 0,
-        "max": 100,
-        "min": 0,
-        "step": 10,
-        "label": "Section Margin bottom",
-        "unit": "px"
-      },
-      {
-        "type": "range",
-        "id": "section_height",
-        "label": "Section Height",
-        "max": 100,
-        "min": 10,
-        "step": 10,
-        "unit": "px",
-        "default": 40
-      }
-    ],
-    "blocks": [
-      {
-        "name": "Slide",
-        "limit": 5,
-        "type": "slide",
-        "settings": [
-          {
-            "type": "text",
-            "id": "text_content",
-            "label": "Text Content"
-          },
-          {
-            "type": "range",
-            "id": "rating",
-            "label": "t:section.testimonial.blocks.item.settings.rating",
-            "default": 4,
-            "max": 5,
-            "min": 0,
-            "step": 1 
-          },
-          {
-            "type": "text",
-            "id": "name",
-            "label": "Name",
-            "default": "Duis aute irure dolor "
-          }
-        ]
-      }
-    ]
-  }
+{
+  "name": "Testimonial",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "default": 40,
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "label": "Section Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "default": 40,
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "label": "Section Margin bottom",
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "item_padding",
+      "label": "Slide Item Padding",
+      "max": 100,
+      "min": 10,
+      "step": 10,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Slide",
+      "limit": 5,
+      "type": "slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text_content",
+          "label": "Text Content"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "t:section.testimonial.blocks.item.settings.rating",
+          "default": 4,
+          "max": 5,
+          "min": 0,
+          "step": 1
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Duis aute irure dolor "
+        }
+      ]
+    }
+  ]
+}
 {% endschema %}
 {% javascript %}
-   var swiper = new Swiper(".testimonial", {
-      pagination: {
-        el: ".swiper-pagination",
-        type: "progressbar",
-      },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-    });
+  var swiper = new Swiper('.testimonial', {
+    speed: 1000,
+    pagination: {
+      el: '.testimonial .swiper-pagination',
+      type: 'progressbar',
+    },
+    navigation: {
+      nextEl: '.testimonial .swiper-button-next',
+      prevEl: '.testimonial .swiper-button-prev',
+    },
+  });
 
-    let ratingGroup = document.querySelectorAll('.star-rating');
-    ratingGroup.forEach((ratingDiv) => {
+  let ratingGroup = document.querySelectorAll('.star-rating');
+  ratingGroup.forEach((ratingDiv) => {
     let rating = Number(ratingDiv.getAttribute('data-star'));
     let stars = ratingDiv.querySelectorAll('svg');
     for (let i = 0; i < rating; i++) {
       stars[i].classList.add('rating-active');
     }
-    });  
+  });
 {% endjavascript %}

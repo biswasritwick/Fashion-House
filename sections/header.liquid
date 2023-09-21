@@ -175,10 +175,10 @@
       x-data="{mobileMenuOpen: false, searchBarOpen: false}"
     >
       <div
-        class="w-full h-full absolute left-0 top-0 scale-y-0 pointer-events-none pt-20 overflow-auto"
+        class="w-full h-full absolute left-0 top-0 scale-y-0 pointer-events-none pt-20 flex flex-col justify-between overflow-auto"
         id="nav_link_list"
       >
-        <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto sm:h-[200px] h-[350px] md:h-[350px] xl:h-full overflow-auto pb-10">
+        <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto sm:h-[200px] w-full h-[350px] md:h-[350px] xl:h-full overflow-auto pb-10">
           <nav class="w-full grid grid-cols-12 gap-5">
             <ul class="flex flex-col gap-5 col-span-12 xl:col-span-5" id="nav_left">
               {% for link in linklists['main-menu'].links limit: 8 %}

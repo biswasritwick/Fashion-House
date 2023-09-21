@@ -137,7 +137,11 @@
   <div class="{{ class }} article_card_main hover:grayscale flex flex-col gap-6">
     <div class="relative ">
       {% if article.image != blank %}
-        <a rel="nofollow" href="{{ article.url }}" class="overflow-hidden h-[300px] md:h-[350px] h-auto block relative">
+        <a
+          rel="nofollow"
+          href="{{ article.url }}"
+          class="overflow-hidden h-[300px] 2xl:h-[350px] block relative"
+        >
           <img
             alt="{{ article.image.alt }}"
             class="object-cover w-full h-full article_image"

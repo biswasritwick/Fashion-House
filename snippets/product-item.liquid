@@ -8,7 +8,7 @@
   <div>
     {% if product.images[1] != blank %}
       {% if settings.product_card_style == 'hover' %}
-        <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] w-full group/item duration-150 ease-in-out z-40">
+        <figure class="product-image relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} w-full group/item duration-150 ease-in-out z-40">
           <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
             {% if product.available == true and product.type != blank %}
               <span
@@ -79,7 +79,7 @@
           </a>
         </figure>
       {% elsif settings.product_card_style == 'slider' %}
-        <div class="swiper productItemSlider h-[300px] 2xl:h-[500px] z-40 relative">
+        <div class="swiper productItemSlider h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} z-40 relative">
           {% if product.available == true and product.type != blank %}
             <span
               class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
@@ -101,7 +101,7 @@
               {% for image in product.images %}
                 <!-- Slides -->
                 <div class="swiper-slide">
-                  <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full">
+                  <figure class="product-image relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full">
                     <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
                       <img
                         src="{{ image | image_url }}"
@@ -146,7 +146,7 @@
           <div class="swiper-button-next" tabindex="-1"></div>
         </div>
       {% elsif settings.product_card_style == 'default' %}
-        <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full z-40">
+        <figure class="product-image relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full z-40">
           <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
             {% if product.available == true and product.type != blank %}
               <span
@@ -195,7 +195,7 @@
         </figure>
       {% endif %}
     {% else %}
-      <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full z-40">
+      <figure class="product-image relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full z-40">
         <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
           {% if product.available == true and product.type != blank %}
             <span
