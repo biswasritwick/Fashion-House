@@ -12,10 +12,10 @@
           <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
             {% if product.available == true and product.type != blank %}
               <span
-                class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+                class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
                 style="{{ settings.badge_position }}:10px;"
               >
-                {{ product.type }}
+                <p>{{- product.type -}}</p>
               </span>
             {% elsif product.available != true %}
               <span
@@ -82,10 +82,10 @@
         <div class="swiper productItemSlider h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} z-40 relative">
           {% if product.available == true and product.type != blank %}
             <span
-              class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+              class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
               style="{{ settings.badge_position }}:10px;"
             >
-              {{- product.type -}}
+              <p>{{- product.type -}}</p>
             </span>
           {% elsif product.available != true %}
             <span
@@ -150,9 +150,10 @@
           <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
             {% if product.available == true and product.type != blank %}
               <span
-                class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase left-5"
+                class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
+                style="{{ settings.badge_position }}:10px;"
               >
-                {{- product.type -}}
+                <p>{{- product.type -}}</p>
               </span>
             {% elsif product.available != true %}
               <span
@@ -199,10 +200,10 @@
         <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
           {% if product.available == true and product.type != blank %}
             <span
-              class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+              class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
               style="{{ settings.badge_position }}:10px;"
             >
-              {{- product.type -}}
+              <p>{{- product.type -}}</p>
             </span>
           {% elsif product.available != true %}
             <span

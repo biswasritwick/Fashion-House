@@ -39,9 +39,9 @@
                 {% endif %}
               </figure>
               {% if forloop.index == 2 %}
-                <div class="relative flex flex-col gap-5">
+                <div class="relative flex flex-col gap-5 md:items-start items-center md:justify-start justify-center md:text-left text-center">
                   {% if block.settings['text-content'] != blank and forloop.index == 2 %}
-                    <p class="mr-10" style="color: {{ section.settings.content_color }}!important">
+                    <p class="md:mr-10" style="color: {{ section.settings.content_color }}!important">
                       {{ block.settings['text-content'] }}
                     </p>
                   {% else %}

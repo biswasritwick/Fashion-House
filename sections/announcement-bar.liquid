@@ -26,7 +26,7 @@
   <div class="close-btn h-full absolute top-0 sm:right-[20px] right-[10px] flex items-center cursor-pointer duration-150 ease-in- z-50">
     {% render 'icon-close', color: section.settings.content_color, class: 'w-[20px] h-[20px]' %}
   </div>
-  <div class="container mx-auto h-full z-40 relative">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full z-40 relative">
     <ul class="flex justify-center whitespace-nowrap h-full items-center overflow-x-auto sm:overflow-x-hidden scrollbar-none sm:gap-[15px] py-[10px]">
       {% for block in section.blocks %}
         {% case block.type %}
