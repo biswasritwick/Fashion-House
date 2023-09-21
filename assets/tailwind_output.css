@@ -1300,12 +1300,12 @@ video {
   margin-bottom: 2rem;
 }
 
-.mb-\[-10rem\] {
-  margin-bottom: -10rem;
-}
-
 .mb-\[-1px\] {
   margin-bottom: -1px;
+}
+
+.mb-\[-2rem\] {
+  margin-bottom: -2rem;
 }
 
 .mb-\[10px\] {
@@ -1506,18 +1506,6 @@ video {
 
 .mt-auto {
   margin-top: auto;
-}
-
-.mb-\[-5rem\] {
-  margin-bottom: -5rem;
-}
-
-.mb-\[-7rem\] {
-  margin-bottom: -7rem;
-}
-
-.mb-\[-2rem\] {
-  margin-bottom: -2rem;
 }
 
 .block {
@@ -1776,6 +1764,10 @@ video {
   height: 480px;
 }
 
+.h-\[48px\] {
+  height: 48px;
+}
+
 .h-\[50px\] {
   height: 50px;
 }
@@ -1824,14 +1816,6 @@ video {
 
 .h-screen {
   height: 100vh;
-}
-
-.h-\[48px\] {
-  height: 48px;
-}
-
-.h-\[120px\] {
-  height: 120px;
 }
 
 .max-h-\[100px\] {
@@ -4727,6 +4711,11 @@ video {
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 
+.drop-shadow-md {
+  --tw-drop-shadow: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
 .grayscale {
   --tw-grayscale: grayscale(100%);
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
@@ -4880,6 +4869,10 @@ video {
   }
 }
 
+.hover\:mb-16:hover {
+  margin-bottom: 4rem;
+}
+
 .hover\:translate-x-2:hover {
   --tw-translate-x: 0.5rem;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
@@ -4948,6 +4941,11 @@ video {
   --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.hover\:drop-shadow-md:hover {
+  --tw-drop-shadow: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 
 .hover\:grayscale:hover {
@@ -5722,6 +5720,10 @@ video {
     margin-bottom: 1rem;
   }
 
+  .lg\:mb-\[-7rem\] {
+    margin-bottom: -7rem;
+  }
+
   .lg\:mb-\[40px\] {
     margin-bottom: 40px;
   }
@@ -5736,10 +5738,6 @@ video {
 
   .lg\:mt-\[200px\] {
     margin-top: 200px;
-  }
-
-  .lg\:mb-\[-7rem\] {
-    margin-bottom: -7rem;
   }
 
   .lg\:block {
@@ -5774,6 +5772,10 @@ video {
     height: 120px;
   }
 
+  .lg\:h-\[200px\] {
+    height: 200px;
+  }
+
   .lg\:h-\[300px\] {
     height: 300px;
   }
@@ -5804,10 +5806,6 @@ video {
 
   .lg\:h-full {
     height: 100%;
-  }
-
-  .lg\:h-\[200px\] {
-    height: 200px;
   }
 
   .lg\:max-h-\[350px\] {
@@ -5880,6 +5878,16 @@ video {
 
   .lg\:translate-y-\[200px\] {
     --tw-translate-y: 200px;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  }
+
+  .lg\:translate-y-\[-70px\] {
+    --tw-translate-y: -70px;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  }
+
+  .lg\:scale-y-0 {
+    --tw-scale-y: 0;
     transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   }
 
@@ -6089,11 +6097,20 @@ video {
     opacity: 0;
   }
 
+  .hover\:lg\:mb-16:hover {
+    margin-bottom: 4rem;
+  }
+
   .lg\:hover\:opacity-80:hover {
     opacity: 0.8;
   }
 
   .group\/collection:hover .lg\:group-hover\/collection\:translate-y-0 {
+    --tw-translate-y: 0px;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  }
+
+  .group\/product-item:hover .group-hover\/product-item\:lg\:translate-y-0 {
     --tw-translate-y: 0px;
     transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   }
