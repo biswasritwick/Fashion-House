@@ -186,72 +186,7 @@
                   class="menu-item {% if link.links != blank -%}dropdown-item{%- endif %} h-auto xl:h-full w-full cursor-pointer xl:w-auto xl:p-0 items-start xl:items-center flex flex-col xl:flex-row relative group/item xl:hover:bg-transparent bg-transparent duration-150 ease-in-out"
                   data-menu="{{ forloop.index | minus: 1 }}"
                 >
-                  <div class="flex items-center justify-between w-full gap-[15px]">
-                    {% if forloop.index == 1 %}
-                      {% if section.settings.link_icon_1 != blank %}
-                        {{
-                          section.settings.link_icon_1
-                          | image_url: width: 100
-                          | image_tag: class: 'h-[24px] w-[24px] object-contain xl:hidden'
-                        }}
-                      {% endif %}
-                    {% elsif forloop.index == 2 %}
-                      {% if section.settings.link_icon_2 != blank %}
-                        {{
-                          section.settings.link_icon_2
-                          | image_url: width: 100
-                          | image_tag: class: 'h-[24px] w-[24px] object-contain xl:hidden'
-                        }}
-                      {% endif %}
-                    {% elsif forloop.index == 3 %}
-                      {% if section.settings.link_icon_3 != blank %}
-                        {{
-                          section.settings.link_icon_3
-                          | image_url: width: 100
-                          | image_tag: class: 'h-[24px] w-[24px] object-contain xl:hidden'
-                        }}
-                      {% endif %}
-                    {% elsif forloop.index == 4 %}
-                      {% if section.settings.link_icon_4 != blank %}
-                        {{
-                          section.settings.link_icon_4
-                          | image_url: width: 100
-                          | image_tag: class: 'h-[24px] w-[24px] object-contain xl:hidden'
-                        }}
-                      {% endif %}
-                    {% elsif forloop.index == 5 %}
-                      {% if section.settings.link_icon_5 != blank %}
-                        {{
-                          section.settings.link_icon_5
-                          | image_url: width: 100
-                          | image_tag: class: 'h-[24px] w-[24px] object-contain xl:hidden'
-                        }}
-                      {% endif %}
-                    {% elsif forloop.index == 6 %}
-                      {% if section.settings.link_icon_6 != blank %}
-                        {{
-                          section.settings.link_icon_6
-                          | image_url: width: 100
-                          | image_tag: class: 'h-[24px] w-[24px] object-contain xl:hidden'
-                        }}
-                      {% endif %}
-                    {% elsif forloop.index == 7 %}
-                      {% if section.settings.link_icon_7 != blank %}
-                        {{
-                          section.settings.link_icon_7
-                          | image_url: width: 100
-                          | image_tag: class: 'h-[24px] w-[24px] object-contain xl:hidden'
-                        }}
-                      {% endif %}
-                    {% elsif forloop.index == 8 %}
-                      {% if section.settings.link_icon_8 != blank %}
-                        {{
-                          section.settings.link_icon_8
-                          | image_url: width: 100
-                          | image_tag: class: 'h-[24px] w-[24px] object-contain xl:hidden'
-                        }}
-                      {% endif %}
-                    {% endif %}
+                  <div class="flex items-center w-full gap-4">
                     <a
                       rel="nofollow"
                       href="{{ link.url }}"
@@ -267,6 +202,71 @@
                         {{- link.title -}}
                       </h3>
                     </a>
+                    {% if forloop.index == 1 %}
+                      {% if section.settings.link_icon_1 != blank %}
+                        {{
+                          section.settings.link_icon_1
+                          | image_url: width: 100
+                          | image_tag: class: 'h-6 w-auto max-w-[120px] object-contain'
+                        }}
+                      {% endif %}
+                    {% elsif forloop.index == 2 %}
+                      {% if section.settings.link_icon_2 != blank %}
+                        {{
+                          section.settings.link_icon_2
+                          | image_url: width: 100
+                          | image_tag: class: 'h-6 w-auto max-w-[120px] object-contain'
+                        }}
+                      {% endif %}
+                    {% elsif forloop.index == 3 %}
+                      {% if section.settings.link_icon_3 != blank %}
+                        {{
+                          section.settings.link_icon_3
+                          | image_url: width: 100
+                          | image_tag: class: 'h-6 w-auto max-w-[120px] object-contain'
+                        }}
+                      {% endif %}
+                    {% elsif forloop.index == 4 %}
+                      {% if section.settings.link_icon_4 != blank %}
+                        {{
+                          section.settings.link_icon_4
+                          | image_url: width: 100
+                          | image_tag: class: 'h-6 w-auto max-w-[120px] object-contain'
+                        }}
+                      {% endif %}
+                    {% elsif forloop.index == 5 %}
+                      {% if section.settings.link_icon_5 != blank %}
+                        {{
+                          section.settings.link_icon_5
+                          | image_url: width: 100
+                          | image_tag: class: 'h-6 w-auto max-w-[120px] object-contain'
+                        }}
+                      {% endif %}
+                    {% elsif forloop.index == 6 %}
+                      {% if section.settings.link_icon_6 != blank %}
+                        {{
+                          section.settings.link_icon_6
+                          | image_url: width: 100
+                          | image_tag: class: 'h-6 w-auto max-w-[120px] object-contain'
+                        }}
+                      {% endif %}
+                    {% elsif forloop.index == 7 %}
+                      {% if section.settings.link_icon_7 != blank %}
+                        {{
+                          section.settings.link_icon_7
+                          | image_url: width: 100
+                          | image_tag: class: 'h-6 w-auto max-w-[120px] object-contain'
+                        }}
+                      {% endif %}
+                    {% elsif forloop.index == 8 %}
+                      {% if section.settings.link_icon_8 != blank %}
+                        {{
+                          section.settings.link_icon_8
+                          | image_url: width: 100
+                          | image_tag: class: 'h-6 w-auto max-w-[120px] object-contain xl:hidden'
+                        }}
+                      {% endif %}
+                    {% endif %}
                   </div>
                   {% if link.links != blank %}
                     <ul
@@ -799,7 +799,6 @@
         if (subIcon) {
           subIcon.addEventListener('click', (subEvent) => {
             subEvent.preventDefault();
-            console.log('SubItem Clicked!!');
             subItem.querySelector('.sub-menu2').classList.toggle('hidden');
           });
         }
@@ -882,7 +881,6 @@
   document.addEventListener('keyup', (e) => {
     if (e.key === 'Escape') {
       document.querySelector('header').classList.remove('hamburger-active');
-      console.log('Close Hamburger');
     }
   });
 
@@ -1043,8 +1041,6 @@
     fetch(`/search/suggest.json?q=${predictiveSearchInput.value}&resources[type]=product`)
       .then((resp) => resp.json())
       .then((data) => {
-        console.log(data);
-
         var products = data.resources.results.products;
         document.getElementById('search_results').innerHTML = '';
         if (products.length > 0) {

@@ -85,8 +85,8 @@
 
         <div class="flex items-center gap-2 share_main cursor-pointer w-fit">
           {% render 'icon-share-btn' %}
-                <p class="underline font-semibold">Share this blog</p>
-              </div>
+          <p class="underline font-semibold">Share this blog</p>
+        </div>
       </article>
       <div class="my-5">
         {% if blog.comments_enabled? %}
@@ -240,9 +240,9 @@
 <script defer>
   
   
+  
 
 let article = {{ article | json }}
-console.log(article)
   const shareData = {
     title: '',
     text: `${article.title}`,
@@ -256,6 +256,7 @@ console.log(article)
       console.log(`Error: ${err}`);
     }
   });
+
 
 
 </script>

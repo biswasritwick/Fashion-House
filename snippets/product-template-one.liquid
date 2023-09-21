@@ -811,6 +811,7 @@
   
   
   
+  
 const infoDivs = document.querySelectorAll('.info_title');
 
 if(infoDivs){
@@ -1006,7 +1007,6 @@ let options = document.querySelectorAll(".option_main")
 btn.addEventListener("click", async () => {
   try {
     await navigator.share(shareData);
-    console.log(product);
   } catch (err) {
     console.log(`Error: ${err}`);
   }
@@ -1112,6 +1112,7 @@ if(productImages){
 };
 
 productZoomFeature();
+
 
 
 
