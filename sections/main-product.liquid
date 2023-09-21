@@ -2,15 +2,19 @@
   #product_sticky_main *{
       color:{{ section.settings.bar_content }};
     }
-    #product_sticky_main .btn-secondary{
-      background: {{ section.settings.bar_content }} !important;
-    }
+
     #product_sticky_main .btn-secondary *{
       color: {{ section.settings.bar_bg }}!important;
     }
     #product_sticky_main select{
       color: {{ section.settings.bar_content }}!important;
-      background:{{ section.settings.bar_bg }} !important;
+      background:transparent !important;
+    }
+    #product_sticky_main select option{
+      background:{{ section.settings.bar_bg }}!important;
+    }
+    #main-product .sticky_content{
+      background:{{ section.settings.bar_content }} !important;
     }
     #product_sticky_main .quantity-counter .inner-wrapper{
       border:1px solid {{ section.settings.bar_content }};

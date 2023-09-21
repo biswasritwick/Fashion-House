@@ -12,6 +12,7 @@
   --p-font-size:var(--body-font-size);
 
   --progress-bar-height: 8px;
+  --form-input-radius: 6px;
 
   /* Default */
 
@@ -137,13 +138,16 @@ button{
 
 select{
   background-color: var(--body-background);
-  border-radius: var(--button-radius);
+  border-radius: var(--form-input-radius);
   width: 200px;
 }
 
 .select{
   background-color: var(--body-background);
-  border-radius: var(--button-radius);
+}
+
+.form-radius{
+  border-radius: var(--form-input-radius);
 }
 
 input,input[type="submit"],textarea{
@@ -1145,7 +1149,7 @@ svg.prev-arrow{
   justify-content: space-between;
   overflow: hidden;
   border: 1px solid var(--global-font-color);
-  border-radius: var(--button-radius);
+  border-radius: var(--form-input-radius);
 }
 
 .wrapper span {
@@ -1191,7 +1195,7 @@ svg.prev-arrow{
   position: absolute;
   bottom: 0;
   top: auto;
-  width: 100%;
+  width: 90%;
   padding: 0 0 40px;
 }
 

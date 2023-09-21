@@ -20,6 +20,9 @@
     .currency-div .select{
       background:{{ section.settings.background_color }};
     }
+    .footer_content{
+      background-color:{{ section.settings.content_color }};
+    }
     .currency-div .select > ul{
       border:1px solid {{ section.settings.content_color }};
     }
@@ -64,11 +67,12 @@
                 name="contact[tags]"
                 value="newsletter"
               >
-              <div class="overflow-hidden w-full flex border rounded-lg newsletter-form">
+              <div class="overflow-hidden w-full flex relative rounded-lg newsletter-form">
+                <span class="footer_content absolute left-0 top-0 w-full h-full opacity-30"></span>
                 <input
                   id="NewsletterForm--{{ section.id }}"
                   name="contact[email]"
-                  class="newsletter-input block pl-4 py-[15px] w-full text-sm !rounded-none !border-none focus:!outline-none"
+                  class="newsletter-input block pl-4 py-[15px] w-full text-sm !rounded-none !border-none focus:!outline-none relative z-20"
                   placeholder="Your email here"
                   type="email"
                   value="{{ form.email }}"
@@ -79,7 +83,7 @@
                   autocomplete="email"
                   required
                 >
-                <span class="relative w-[50px] h-[50px]">
+                <span class="relative w-[50px] h-[50px] z-20">
                   {% render 'right-arrow-white', class: 'w-full h-full left-0 top-0 absolute p-2 stroke' %}
                   <input
                     type="submit"
@@ -241,15 +245,16 @@
             <ul class="flex flex-col lg:flex-row items-center gap-3">
               {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
                 <li class="modal-body">
-                  <localization-form class="relative z-[299] w-[250px] inline-block border rounded-md">
+                  <localization-form class="relative z-[299] w-[250px] inline-block rounded-md">
                     {% form 'localization', id: 'modal_localization_form' %}
-                      <div class="disclosure mx-auto lg:mx-0 select relative px-3 py-2 z-[99]">
+                      <div class="disclosure mx-auto lg:mx-0 select relative z-[99]">
                         <button
                           type="button"
-                          class="disclosure__button flex items-center justify-between w-full"
+                          class="disclosure__button flex items-center justify-between w-full px-3 py-2 overflow-hidden relative form-radius"
                           aria-expanded="false"
                           aria-controls="CountryList"
                         >
+                          <span class="absolute footer_content left-0 top-0 w-full h-full opacity-30"></span>
                           {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
                           {{ localization.country.currency.symbol }})
 
@@ -291,13 +296,14 @@
                 <li class="modal-body">
                   <localization-form class="w-[250px] inline-block border rounded-md">
                     {% form 'localization' %}
-                      <div class="disclosure select relative px-3 py-2 z-[99]">
+                      <div class="disclosure select relative z-[99]">
                         <button
                           type="button"
-                          class="disclosure__button flex items-center justify-between w-full"
+                          class="disclosure__button flex items-center justify-between w-full px-3 py-2 overflow-hidden form-radius relative"
                           aria-expanded="false"
                           aria-controls="LanguageList"
                         >
+                          <span class="absolute footer_content left-0 top-0 w-full h-full opacity-30"></span>
                           {{ localization.language.endonym_name | capitalize }}
 
                           {% render 'icon-arrow-down', class: 'w-4 h-4' %}

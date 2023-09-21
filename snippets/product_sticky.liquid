@@ -27,15 +27,15 @@
 {% endstyle %}
 <div
   id="product_sticky_main"
-  class="fixed flex justify-center items-center py-4 bottom-0 right-0 w-full z-[999]"
+  class="fixed flex justify-center items-center py-5 bottom-0 right-0 w-full z-[999]"
   style="background-color: {{ section.settings.bar_bg }};"
 >
   {% render 'icon-close-thin',
-    class: 'w-4 h-4 absolute right-4 top-4 cursor-pointer close_sticky ease-in-out duration-150'
+    class: 'w-4 h-4 absolute right-5 top-5 cursor-pointer close_sticky z-50 ease-in-out duration-150'
   %}
-  {% form 'product', product, class: 'w-full' %}
+  {% form 'product', product, class: 'w-full relative' %}
     <div
-      class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto flex items-center justify-between"
+      class="container mx-auto flex items-center justify-between"
     >
       <div class="flex items-center gap-6">
         <figure class="w-[80px] h-[100px] overflow-hidden relative">
@@ -62,25 +62,54 @@
             name="id"
             value="{{ product.selected_or_first_available_variant.id }}"
           >
-          <select
-            name="id"
-            id="variant_select_sticky"
-            class="!h-[40px]"
-          >
-            {% for variant in product.variants %}
-              <option
-                value="{{ variant.id }}"
-                {% if variant == product.selected_or_first_available_variant %}
-                  selected="selected"
-                {% endif %}
-              >
-                {{ variant.title }} - {{ variant.price | money }}
-              </option>
-            {% endfor %}
-          </select>
+          <span class="relative inline-flex overflow-hidden form-radius">
+            <select
+              name="id"
+              id="variant_select_sticky"
+              class="!h-[40px] !border-none z-20 relative"
+            >
+              {% for variant in product.variants %}
+                <option
+                  value="{{ variant.id }}"
+                  {% if variant == product.selected_or_first_available_variant %}
+                    selected="selected"
+                  {% endif %}
+                >
+                  {{ variant.title }} - {{ variant.price | money }}
+                </option>
+              {% endfor %}
+            </select>
+            <span class="absolute left-0 top-0 w-full h-full sticky_content opacity-30"></span>
+          </span>
         </div>
         <div id="quantity_sticky">
-          {% render 'quantity-box' %}
+          <div class="quantity-counter">
+            <div class="inner-wrapper !border-none">
+              <span class="sticky_content absolute left-0 top-0 w-full h-full opacity-30"></span>
+              <button
+                type="button"
+                class="decrease h-full bg-transparent outline-none cursor-pointer relative z-20"
+                id="decrement-count"
+              >
+                {% render 'icon-minus' %}
+              </button>
+              <input
+                class="quantity max-w-[40px] !border-none !bg-transparent h-full !m-0 relative z-20"
+                type="number"
+                name="{% if name != blank %}{{ name }}{% else %}quantity{% endif %}"
+                value="1"
+                min="1"
+                max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
+              >
+              <button
+                type="button"
+                class="increase h-full bg-transparent outline-none cursor-pointer z-20 relative"
+                id="increment-count"
+              >
+                {% render 'icon-plus' %}
+              </button>
+            </div>
+          </div>
         </div>
         <button
           type="submit"
