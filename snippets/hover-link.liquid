@@ -1,8 +1,8 @@
 {% style %}
     .hover-link {
-    color: var(--title-text-color);
     font-weight: 600;
     font-size: 18px;
+    color: {% if color != blank %} {{ color }} {% else %} var(--title-text-color) {% endif %};
     }
     .hover-link::before {
     content: '';
@@ -11,8 +11,8 @@
     left: 0;
     width: 0%;
     height: 2px;
-    background: var(--title-text-color);
     transition: 0.3s ease;
+    background: {% if color != blank %} {{ color }} {% else %} var(--title-text-color) {% endif %};
     {% if buttonType == "button" %} bottom: 0; {% else %} bottom: -5px; {% endif %}
   }
   .hover-link:hover::before {
@@ -21,9 +21,7 @@
 {% endstyle %}
 
 {% if buttonType == 'button' %}
-  <button type="{{ type }}" id="{{ id }}" class="{{ class }} hover-link relative">{{ src }}</button>
+  <button type="{{ type }}" id="{{ id }}" class="{{ class }} hover-link relative cursor-pointer">{{ src }}</button>
 {% else %}
-  <a id="{{ id }}" class="{{ class }} hover-link relative" href="{{ link }}" rel="nofollow">
-    {{- src -}}
-  </a>
+  <p id="{{ id }}" class="{{ class }} hover-link relative" href="{{ link }}" rel="nofollow">{{ src }}</p>
 {% endif %}

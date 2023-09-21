@@ -8,7 +8,12 @@
     margin-right: auto;
   {% endif %}
   }
-
+  .shop-button a{
+    color: {{ section.settings.text_color }}!important;
+  }
+  .shop-button a::before{
+    background: {{ section.settings.text_color }}!important;
+  }
   @media only screen and (max-width: 980px){
     #collection-{{ section.id }}-banner{
       margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
@@ -76,9 +81,11 @@
           {% endif %}
         </span>
       {% endif %}
-      <a href="{{ collection.url }}" rel="nofollow" class="w-fit block mt-[40px]">
-        {% render 'btn-primary', class: 'collection-banner-button', src: 'Explore Collection' -%}
-      </a>
+      <div class="shop-button"> 
+        <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
+          {% render 'hover-link', src: 'Shop Now', color: 'white' %} {% render 'fashion-arrow' %}
+        </a>  
+      </div>
     </div>
   </div>
 </section>

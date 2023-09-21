@@ -126,8 +126,8 @@
                   </span>
                   {% capture sign_in %} {{ 'main-register.sign_in' | t }} {% endcapture %}
                   <div class="m-auto justify-center w-full flex items-center gap-3">
-                   <span class="opacity-80 text-sm md:text-base">{{ 'main-register.account_status' | t }}</span> 
-                   {% render 'hover-link', src: sign_in, link: routes.account_login_url %} 
+                   <span class="opacity-80 text-sm md:text-base">{{ 'main-register.account_status' | t }}</span>
+                   <a href="{{ routes.account_login_url }}" rel="nofollow">{% render 'hover-link', src: sign_in %}</a>  
                   </div>
                 {%- endform -%}
               </div>
