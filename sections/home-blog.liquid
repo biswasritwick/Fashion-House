@@ -25,7 +25,7 @@
   class=" {% if section.settings.slider_or_grid == 'grid' %}bg-[#27272A] h-[100dvh] overflow-auto {% endif %}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
-  <div class="container mx-auto py-10">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-10">
     {% if blog != blank %}
       <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
@@ -38,7 +38,7 @@
                   <h3 class="mb-5" style="color:{{ section.settings.content_color }}">
                     {{ section.settings.stickey_content }}
                   </h3>
-                  <a class="block" href="{{ article.url }}">{% render 'btn-secondary', src: 'View all our Blogs' %}</a>
+                  <a class="block" href="{{ blog.url }}">{% render 'btn-secondary', src: 'View all our Blogs' %}</a>
                 </div>
               </div>
             {% endif %}

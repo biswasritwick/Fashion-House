@@ -26,6 +26,12 @@
     transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .article_image{
+    transform-origin: center;
+    transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+
   @media only screen and (max-width: 420px) {
     .article {
       text-align: center !important;
@@ -129,13 +135,13 @@
     </div>
   </div>
 {% elsif class == 'article-card' %}
-  <div class="group/article {{ class }} article_card_main">
-    <div class="mb-4 relative article_card_image">
+  <div class="{{ class }} article_card_main hover:grayscale flex flex-col gap-6">
+    <div class="relative ">
       {% if article.image != blank %}
-        <a rel="nofollow" href="{{ article.url }}" class="overflow-hidden h-[200px] lg:h-[300px] block relative">
+        <a rel="nofollow" href="{{ article.url }}" class="overflow-hidden md:h-[500px] h-auto block relative">
           <img
             alt="{{ article.image.alt }}"
-            class="object-cover w-full h-full hover:scale-110 blog"
+            class="object-cover w-full h-full article_image"
             src="{{ article.image | image_url }}"
             loading="lazy"
             sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
@@ -166,7 +172,7 @@
       {% endif %}
     </div>
     <div
-      class="relative article_card"
+      class="relative article_card flex flex-col gap-6"
       style="color: {{ section.settings.content_color }}; text-align:{{ settings.blog_card_text_alignment }};"
     >
       <a rel="nofollow" href="{{ article.url }}">
