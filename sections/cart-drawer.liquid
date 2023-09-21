@@ -65,7 +65,7 @@
       <div class="cart" data-money-format="{{ shop.money_format }}">
         <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-drawer-form">
           <!-- cart section -->
-          <div class="container mx-auto mt-[20px]">
+          <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto mt-[20px]">
             <!-- cart & total -->
             <div class="flex flex-col justify-between gap-[20px] lg:gap-[40px] w-full">
               <!-- products -->

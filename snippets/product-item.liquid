@@ -11,12 +11,12 @@
         <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] w-full group/item duration-150 ease-in-out z-40">
           <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
             {% if product.available == true and product.type != blank %}
-              <span
-                class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
-                style="{{ settings.badge_position }}:10px;"
-              >
-                {{ product.type }}
-              </span>
+            <span
+            class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
+            style="{{ settings.badge_position }}:10px;"
+          >
+            <p>{{- product.type -}}</p>
+          </span>
             {% elsif product.available != true %}
               <span
                 class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
@@ -81,12 +81,12 @@
       {% elsif settings.product_card_style == 'slider' %}
         <div class="swiper productItemSlider h-[300px] 2xl:h-[500px] z-40 relative">
           {% if product.available == true and product.type != blank %}
-            <span
-              class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
-              style="{{ settings.badge_position }}:10px;"
-            >
-              {{- product.type -}}
-            </span>
+          <span
+          class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
+          style="{{ settings.badge_position }}:10px;"
+        >
+          <p>{{- product.type -}}</p>
+        </span>
           {% elsif product.available != true %}
             <span
               class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
@@ -149,11 +149,12 @@
         <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full z-40">
           <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
             {% if product.available == true and product.type != blank %}
-              <span
-                class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase left-5"
-              >
-                {{- product.type -}}
-              </span>
+            <span
+            class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
+            style="{{ settings.badge_position }}:10px;"
+          >
+            <p>{{- product.type -}}</p>
+          </span>
             {% elsif product.available != true %}
               <span
                 class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
@@ -195,14 +196,14 @@
         </figure>
       {% endif %}
     {% else %}
-      <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full z-40">
+      <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px]  group/item duration-150 ease-in-out w-full z-40">
         <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
           {% if product.available == true and product.type != blank %}
             <span
-              class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+              class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
               style="{{ settings.badge_position }}:10px;"
             >
-              {{- product.type -}}
+              <p>{{- product.type -}}</p>
             </span>
           {% elsif product.available != true %}
             <span

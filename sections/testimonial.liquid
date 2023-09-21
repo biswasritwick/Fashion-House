@@ -20,7 +20,7 @@
   } 
 {% endstyle %}
 <section class="{{ section.id }}">
-  <div class="container mx-auto">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     <div></div>
     <div class="swiper relative testimonial">
       <div class="swiper-wrapper">

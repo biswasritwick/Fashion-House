@@ -13,7 +13,7 @@
 {% endstyle %}
 
 <section id="marquee" class="marquee relative z-10 {% if section.settings.drop_shadow == true %} drop-shadow-xl {% endif %}" id="{{ section.id }}">
-  <div class="lg:container mx-auto lg:px-40">
+  <div class="{% if settings.container == 'boxed' %} lg:container{% else %}container-fluid{% endif %} lg:mx-auto lg:px-40">
       <div class="py-[18px] overflow-hidden flex top-add">
         <ul class="mini-add-loop flex text-primary font-inter">
       {% for block in section.blocks %}

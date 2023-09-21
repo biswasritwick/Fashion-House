@@ -1,7 +1,7 @@
 {% style %}
-/* Add this CSS to your stylesheet */
-.accordion-button:last-child {
-  border-bottom: 1px solid #737373; /* Adjust the color as needed */
+
+.accordion-button {
+  transition: 0.4s;
 }
 
 {% endstyle %}
@@ -9,7 +9,7 @@
 <article>
   <div>
     <button
-class="accordion-button bg-[#Fff] info_item w-full  sm:py-[32px] py-[30px] lg:px-[80px] sm:px-[60px] px-[30px] border-t border-[#737373]"
+class="accordion-button bg-[#Fff] info_item w-full  sm:py-[32px] py-[30px] lg:px-[80px] sm:px-[60px] px-[30px] border-t border-[#737373] "
       onclick="toggleAccordion(this)"
       data-bgColor="bg-[#E4E1DF]"
       aria-controls="{{ block.id }}"
@@ -22,7 +22,7 @@ class="accordion-button bg-[#Fff] info_item w-full  sm:py-[32px] py-[30px] lg:px
       </div>
     </button>
     <div
-      style="display: none;"
+      style="display: none; transition: max-height 0.2s ease-out;"
       id="{{ block.id }}"
       class="accordion-content hidden pb-10 pt-3 w-full lg:px-[80px] sm:px-[60px] px-[30px] bg-opacity-20 overflow-hidden active:bg-white focus:bg-white"
     >
@@ -33,90 +33,7 @@ class="accordion-button bg-[#Fff] info_item w-full  sm:py-[32px] py-[30px] lg:px
   </div>
 </article>
 
-{% comment %} <script>
-  function toggleAccordion(button) {
-    const accordionContent = button.nextElementSibling;
-    const accordionIcon = button.querySelector('.accordion-icon');
-    const originalBgColor = '#FFF';
 
-    // Store original background color in a data attribute
-
-    // Close all other accordions
-    const allAccordions = document.querySelectorAll('.accordion-content');
-    const allAccordionIcons = document.querySelectorAll('.accordion-icon');
-    const allAccordionButtons = document.querySelectorAll('.accordion-button');
-    allAccordions.forEach((content) => {
-      if (content !== accordionContent) {
-        content.style.display = 'none';
-      }
-    });
-    allAccordionIcons.forEach((icon) => {
-      if (icon !== accordionIcon) {
-        icon.textContent = '+';
-      }
-    });
-    allAccordionButtons.forEach((accordionButton) => {
-      if (accordionButton !== button) {
-        accordionButton.style.backgroundColor = originalBgColor; // Reset button background color
-      }
-    });
-
-    // Toggle the clicked accordion
-    if (accordionContent.style.display === 'none') {
-      accordionContent.style.display = 'block';
-      accordionIcon.textContent = '-';
-      button.style.backgroundColor = 'white'; // Change button background color
-    } else {
-      accordionContent.style.display = 'none';
-      accordionIcon.textContent = '+';
-      button.style.backgroundColor = originalBgColor; // Revert button background color
-    }
-  }
-</script> {% endcomment %}
-
-{% comment %} <script>
-  function toggleAccordion(button) {
-  const accordionContent = button.nextElementSibling;
-  const accordionIcon = button.querySelector('.accordion-icon');
-  const originalBgColor = '#FFF';
-  const originalBorderColor = '#737373'; // Define the original border color
-
-  // Close all other accordions
-  const allAccordions = document.querySelectorAll('.accordion-content');
-  const allAccordionIcons = document.querySelectorAll('.accordion-icon');
-  const allAccordionButtons = document.querySelectorAll('.accordion-button');
-  allAccordions.forEach((content) => {
-    if (content !== accordionContent) {
-      content.style.display = 'none';
-    }
-  });
-  allAccordionIcons.forEach((icon) => {
-    if (icon !== accordionIcon) {
-      icon.textContent = '+';
-    }
-  });
-  allAccordionButtons.forEach((accordionButton) => {
-    if (accordionButton !== button) {
-      accordionButton.style.backgroundColor = originalBgColor;
-      accordionButton.style.borderColor = originalBorderColor; // Reset button border color
-    }
-  });
-
-  // Toggle the clicked accordion
-  if (accordionContent.style.display === 'none') {
-    accordionContent.style.display = 'block';
-    accordionIcon.textContent = '-';
-    button.style.backgroundColor = 'white'; // Change button background color
-    button.style.borderColor = 'white'; // Change button border color
-  } else {
-    accordionContent.style.display = 'none';
-    accordionIcon.textContent = '+';
-    button.style.backgroundColor = originalBgColor;
-    button.style.borderColor = originalBorderColor; // Revert button border color
-  }
-}
-
-</script> {% endcomment %}
 
 
 <script>
