@@ -66,19 +66,22 @@
       }
       .order-table tbody td {
         padding: 14px 20px 8px 20px;
-      }  
-  } 
+      }
+  }
   @media screen and (max-width:980px) {
     #main-customer-account{
       margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
-      }   
+      }
   }
 {% endstyle %}
 
 <section>
-  <div id="main-customer-account" class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
-    style="margin-bottom:{{ section.settings.margin_bottom }}px; margin-top:{{ section.settings.margin_top }}px;">
+  <div
+    id="main-customer-account"
+    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
+    style="margin-bottom:{{ section.settings.margin_bottom }}px; margin-top:{{ section.settings.margin_top }}px;"
+  >
     <div class="mb-10">
       <div class="breadcrumb mb-4 inline-block">
         <ul class="flex items-center justify-center gap-5">
@@ -99,9 +102,11 @@
           {% case block.type %}
             {% when 'account' %}
               <div class="xl:col-span-3 col-span-12 relative" {{ block.shopify_attributes }}>
-                <h6 class="font-semibold" >Account Details</h6>
-                <div class="py-8 flex justify-center flex-col text-left items-start"
-                  style="background-color:{{ section.settings.customer_card_bg }}30;">
+                <h6 class="font-semibold">Account Details</h6>
+                <div
+                  class="py-8 flex justify-center flex-col text-left items-start"
+                  style="background-color:{{ section.settings.customer_card_bg }}30;"
+                >
                   <div class="mb-2">
                     <p class="hidden font-normal sm:text-base text-sm  leading-7 opacity-70">
                       {{ 'main-customer-account.name' | t }}
@@ -122,7 +127,6 @@
                         {{ 'main-customer-account.phone_no' | t }}
                       </p>
                       <p class="font-medium sm:text-lg text-base leading-8 ">{{ customer.default_address.phone }}</p>
-                      
                     </div>
                   {% endif %}
 
@@ -150,57 +154,61 @@
                 <h6 class="font-semibold mb-4">Order History</h6>
                 <div class="h-[440px] overflow-y-auto">
                   <div class=" tabel-border rounded-md">
-                  {% assign number_of_orders = customer.orders | size %}
-                  {% if number_of_orders > 0 %}
-                   <table class="w-full border-collapse overflow-x-auto">
-                    <thead class="">
-                      <tr class="">
-                          <th class="text-left font-semibold">Order</th>
-                          <th class="text-left font-semibold">Name</th>
-                          <th class="text-left font-semibold">Date</th>
-                          <th class="text-left font-semibold">Fulfillment Status</th>
-                          <th class="text-left font-semibold">Total Amount</th>
-                      </tr>
-                    </thead>       
-                    {% for order in customer.orders %}
-                      <tbody>
-                        <tr class="">
-                          <td class="">
-                            <p class="lg:hidden block font-semibold">Order</p>
-                            {{ order.name }}
-                            </td>
-                          <td class="">
-                          <p class="lg:hidden block font-semibold">Name</p>  
-                          <a rel="nofollow" href="{{ order.customer_url }}" aria-label="{{ order.line_items.first.title }} Order Details">
-                            <p>{{ order.line_items.first.title | truncatewords: 4 }}</p>
-                          </a>
-                          </td>
-                          <td class="">
-                            <p class="lg:hidden block font-semibold">date</p>  
-                            {{ order.created_at | truncatewords }}
-                            </td>
-                          <td class="">
-                            <p class="lg:hidden block font-semibold">Fulfillment Status</p>
-                            <span class="relative z-20 text-sm">
-                              {{- order.fulfillment_status_label -}}
-                            </span>
-                          </td>
-                          <td class="">
-                            <p class="lg:hidden block font-semibold">Total Amount</p>  
-                             {{ order.total_price }}
-                            </td>
-                        </tr>
-                      </tbody>
-                    {% endfor %}
-                    </table>
-                  {% else %}
-                    <div class="flex justify-center items-center gap-5 h-full flex-col">
-                      <h5>{{ 'main-customer-account.no_orders' | t }}</h5>
-                      <a href="{{ routes.collections_url }}" rel="nofollow">
-                        {% render 'btn-secondary', src: 'Add Item' %}
-                      </a>
-                    </div>
-                  {% endif %} 
+                    {% assign number_of_orders = customer.orders | size %}
+                    {% if number_of_orders > 0 %}
+                      <table class="w-full border-collapse overflow-x-auto">
+                        <thead class="">
+                          <tr class="">
+                            <th class="text-left font-semibold">Order</th>
+                            <th class="text-left font-semibold">Name</th>
+                            <th class="text-left font-semibold">Date</th>
+                            <th class="text-left font-semibold">Fulfillment Status</th>
+                            <th class="text-left font-semibold">Total Amount</th>
+                          </tr>
+                        </thead>
+                        {% for order in customer.orders %}
+                          <tbody>
+                            <tr class="">
+                              <td class="">
+                                <p class="lg:hidden block font-semibold">Order</p>
+                                {{ order.name }}
+                              </td>
+                              <td class="">
+                                <p class="lg:hidden block font-semibold">Name</p>
+                                <a
+                                  rel="nofollow"
+                                  href="{{ order.customer_url }}"
+                                  aria-label="{{ order.line_items.first.title }} Order Details"
+                                >
+                                  <p>{{ order.line_items.first.title | truncatewords: 4 }}</p>
+                                </a>
+                              </td>
+                              <td class="">
+                                <p class="lg:hidden block font-semibold">date</p>
+                                {{ order.created_at | truncatewords }}
+                              </td>
+                              <td class="">
+                                <p class="lg:hidden block font-semibold">Fulfillment Status</p>
+                                <span class="relative z-20 text-sm">
+                                  {{- order.fulfillment_status_label -}}
+                                </span>
+                              </td>
+                              <td class="">
+                                <p class="lg:hidden block font-semibold">Total Amount</p>
+                                {{ order.total_price }}
+                              </td>
+                            </tr>
+                          </tbody>
+                        {% endfor %}
+                      </table>
+                    {% else %}
+                      <div class="flex justify-center items-center gap-5 h-full flex-col">
+                        <h5>{{ 'main-customer-account.no_orders' | t }}</h5>
+                        <a href="{{ routes.collections_url }}" rel="nofollow">
+                          {% render 'btn-secondary', src: 'Add Item' %}
+                        </a>
+                      </div>
+                    {% endif %}
                   </div>
                 </div>
               </div>
@@ -268,5 +276,3 @@
   ]
 }
 {% endschema %}
-
-

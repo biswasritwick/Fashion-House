@@ -1,8 +1,5 @@
 {% style %}
   .section-background{
-    background: url('{{ section.settings.background | image_url }}');
-    background-size: cover;
-    background-position: center top;
     height: 120%;
   }
   #main404{
@@ -17,14 +14,23 @@
 {% endstyle %}
 
 <section class="relative">
-  <span class="section-background w-full bottom-0 absolute left-0 pointer-events-none"></span>
-  <div id="main404" class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} z-10 relative mx-auto"
-    style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;">
-    <div class="flex flex-col items-center text-center">
+  <span class="section-background w-full bottom-0 absolute left-0 pointer-events-none">
+    {{
+      section.settings.background
+      | image_url: width: 1000
+      | image_tag: class: 'w-full h-full object-cover brightness-75'
+    }}
+  </span>
+  <div
+    id="main404"
+    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} z-10 relative mx-auto"
+    style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
+  >
+    <div class="flex flex-col gap-5 items-center text-center">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'featured_image' %}
-            <div {{ block.shopify_attributes }}>
+            <div {{ block.shopify_attributes }} class="mb-[-2rem] lg:mb-[-7rem]">
               {% if block.settings.image != blank %}
                 {{
                   block.settings.image
@@ -33,48 +39,59 @@
                     loading: 'lazy',
                     sizes: '100',
                     widths: '165, 360, 535, 750, 1070, 1500',
-                    class: 'sm:h-[200px] object-contain md:object-cover sm:w-full w-auto'
+                    class: 'lg:h-[200px] h-[80px] object-contain sm:w-full w-auto'
                 }}
               {% else %}
                 {{ 'lifestyle-1' | placeholder_svg_tag: 'max-w-6xl w-full h-full' }}
               {% endif %}
             </div>
           {% when '404_title' %}
-            <div class=" leading-none mt-[40px] " {{ block.shopify_attributes }}>
-              {% if section.settings.enable_title %}
-                <h3 class="font-medium" style="color:{{ block.settings.error_heading_color }};">
-                  {{ block.settings.error_heading }}
-                </h3>
-              {% endif %}
+            <div {{ block.shopify_attributes }}>
+              <h2 class="!leading-none" style="color:{{ block.settings.error_heading_color }};">
+                {{ block.settings.error_heading }}
+              </h2>
             </div>
 
           {% when 'subtext_title' %}
-            <div class="xl:w-4/12 lg:w-[50%] md:w-[60%] sm:w-[70%] w-full text-center pt-[20px] pb-[40px] "
-              {{ block.shopify_attributes }}>
-              {% if section.settings.enable_subtext_title %}
-                <p style="color: {{ block.settings.error_paragraph_color }}">{{ block.settings.error_paragraph }}</p>
-              {% endif %}
+            <div
+              class="md:max-w-4xl w-full text-center relative"
+              style="color: {{ block.settings.error_paragraph_color }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.error_paragraph }}
             </div>
 
           {% when 'banner_button' %}
-            {% style %}
-              .back-to-collection a{
-                color: {{ block.settings.color }};
-              }
-              .hover-link::before{
-                background: var(--body-background) !important;
-              }
-            {% endstyle %}
             <div {{ block.shopify_attributes }} class="flex items-center gap-10">
-              {% if section.settings.enable_button %}
-                <a href="{{ routes.root_url }}" rel="nofollow">
-                  {% render 'btn-secondary', src: block.settings.banner_button_text %}
+              {% style %}
+                .back-to-collection a{
+                  color: {{ block.settings.color }};
+                }
+                .back-to-collection svg path{
+                  fill: {{ block.settings.color }};
+                }
+                .back-to-collection svg.stroke path{
+                  fill:transparent;
+                  stroke: {{ block.settings.color }};
+                }
+                .hover-link::before{
+                  background: var(--body-background) !important;
+                }
+              {% endstyle %}
+
+              <a href="{{ routes.root_url }}" rel="nofollow">
+                {% render 'btn-secondary', src: block.settings.banner_button_text %}
+              </a>
+              <div class="flex items-center justify-center gap-3 back-to-collection">
+                <a
+                  href="{{ routes.all_products_collection_url }}"
+                  rel="nofollow"
+                  class="underline flex items-center gap-3"
+                >
+                  {% render 'icon-cart', class: 'stroke w-5 h-5' %}
+                  Back to Shopping
                 </a>
-                <div class="flex items-center justify-center gap-3 back-to-collection">
-                  {% render 'icon-cart-f', color: 'white' %}
-                  {% render 'hover-link', src: 'Back To Shopping' %}
-                </div>                
-              {% endif %}
+              </div>
             </div>
         {% endcase %}
       {% endfor %}
@@ -110,34 +127,16 @@
       "type": "range",
       "id": "section_padding",
       "label": "Section Padding",
-      "max": 200,
+      "max": 140,
       "min": 0,
       "step": 10,
       "unit": "px",
-      "default": 140
+      "default": 100
     },
     {
       "type": "image_picker",
       "id": "background",
       "label": "Background"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_title",
-      "default": true,
-      "label": "t:section.main-404.settings.enable_title"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_subtext_title",
-      "default": true,
-      "label": "t:section.main-404.settings.enable_subtext_title"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_button",
-      "label": "t:section.main-404.settings.enable_button",
-      "default": true
     }
   ],
   "blocks": [
