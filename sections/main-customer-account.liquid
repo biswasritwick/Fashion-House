@@ -139,9 +139,11 @@
                       -{{ customer.default_address.zip }}
                     </p>
                   </div>
-                  <div class="md:mt-10 mt-5 flex items-center gap-3">
-                    {% render 'icon-home' %}
-                    {% render 'hover-link', src: 'View Addresses', link: routes.account_addresses_url %}
+                  <div class="md:mt-10 mt-5">
+                    <a class="flex items-center gap-3" href="{{ routes.account_addresses_url }}" rel="nofollow">
+                      {% render 'icon-home' %}
+                      {% render 'hover-link', src: 'View Addresses' %}
+                    </a>
                   </div>
                 </div>
               </div>
@@ -194,7 +196,7 @@
                     {% endfor %}
                     </table>
                   {% else %}
-                    <div class="flex justify-center items-center gap-5 h-full flex-col">
+                    <div class="flex justify-center items-center gap-5 flex-col min-h-[240px]">
                       <h5>{{ 'main-customer-account.no_orders' | t }}</h5>
                       <a href="{{ routes.collections_url }}" rel="nofollow">
                         {% render 'btn-secondary', src: 'Add Item' %}
@@ -213,9 +215,11 @@
       <a rel="nofollow" href="/account/logout">
         {% render 'btn-secondary', src: 'Log Out' %}
       </a>
-      <div class="flex items-center gap-3">
-        {% render 'icon-cart-f' %}
-        {% render 'hover-link', src: 'Back To Shopping', link: routes.collections_url %}
+      <div class="">
+        <a class="flex items-center gap-3" href="{{ routes.collections_url }}" rel="nofollow">
+          {% render 'icon-cart-f' %}
+          {% render 'hover-link', src: 'Back To Shopping' %}
+        </a>
       </div>
     </div>
   </div>

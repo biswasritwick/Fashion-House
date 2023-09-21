@@ -102,14 +102,12 @@
                     {% capture create_new %}
                     {{ 'main-login.create_new' | t }}
                   {% endcapture %}
-                    {% render 'hover-link',
-                      src: create_new,
-                      class: 'font-semibold',
-                      link: routes.account_register_url
-                    %}
+                  <a href="{{ routes.account_register_url }}" rel="nofollow">
+                    {% render 'hover-link', src: create_new, class: 'font-semibold' %}
+                  </a>
                   </div>
                   {% capture forgot_pw %} {{ 'main-login.forgot_pw' | t }} {% endcapture %}
-                  <div class="flex mb-5 gap-4 justify-center">
+                  <div class="flex mb-5 gap-4 justify-center items-center">
                     <span class="register_link text-sm md:text-base">
                       {{- 'main-login.Forgot_Your_Password' | t -}}
                     </span>
@@ -137,7 +135,7 @@
                   <div class="w-full lg:flex justify-end">
                     {% render 'btn-primary', src: 'Reset Password', class: 'w-full', type: 'submit' %}
                   </div>
-                  <div class="flex justify-center gap-4 mt-[20px]">
+                  <div class="flex justify-center gap-4 mt-[20px] items-center">
                     <span class="register_link text-sm md:text-base">
                       {{- 'main-login.Already_have_an_account' | t -}}
                     </span>
