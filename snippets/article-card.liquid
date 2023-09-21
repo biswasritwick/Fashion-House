@@ -26,11 +26,10 @@
     transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .article_image{
+  .article_image {
     transform-origin: center;
     transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
-
 
   @media only screen and (max-width: 420px) {
     .article {
@@ -138,7 +137,7 @@
   <div class="{{ class }} article_card_main hover:grayscale flex flex-col gap-6">
     <div class="relative ">
       {% if article.image != blank %}
-        <a rel="nofollow" href="{{ article.url }}" class="overflow-hidden md:h-[500px] h-auto block relative">
+        <a rel="nofollow" href="{{ article.url }}" class="overflow-hidden h-[300px] md:h-[350px] h-auto block relative">
           <img
             alt="{{ article.image.alt }}"
             class="object-cover w-full h-full article_image"

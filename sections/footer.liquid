@@ -58,13 +58,13 @@
         <li>
           <div class="sm:w-2/3 xl:w-1/2 xl:mx-0 mx-auto relative">
             <p class="font-bold">Subscribe to the newsletter</p>
-            {% form 'customer', class: 'newsletter-form w-full flex mt-4 border rounded-lg' %}
+            {% form 'customer', class: 'w-full flex flex-col gap-2 mt-4' %}
               <input
                 type="hidden"
                 name="contact[tags]"
                 value="newsletter"
               >
-              <div class="overflow-hidden w-full flex">
+              <div class="overflow-hidden w-full flex border rounded-lg newsletter-form">
                 <input
                   id="NewsletterForm--{{ section.id }}"
                   name="contact[email]"
@@ -96,14 +96,12 @@
                 </small>
               {%- endif -%}
               {%- if form.posted_successfully? -%}
-                <h5
+                <p
                   id="Newsletter-success--{{ section.id }}"
-                  class="absolute top-[60px] w-full text-center"
-                  tabindex="-1"
-                  autofocus
+                  class="w-full lg:text-left text-center"
                 >
                   {{ 'newsletter.success' | t }}
-                </h5>
+                </p>
               {%- endif -%}
             {% endform %}
           </div>

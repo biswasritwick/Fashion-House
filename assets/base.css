@@ -762,6 +762,45 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
   gap: 1.5rem;
 }
 
+.quickview_icon .icon1 .eye{
+  stroke: var(--global-font-color);
+}
+.quickview_icon .icon1 .circle{
+  fill: var(--body-background);
+}
+.quickview_icon .icon2{
+  opacity: 0;
+}
+.quickview_icon .icon2 .eye{
+  fill: var(--global-font-color);
+}
+.quickview_icon .icon2 .eye_inner{
+  fill: var(--body-background);
+}
+
+.quickview_icon:hover .icon2{
+  opacity: 1;
+}
+
+.quickview_icon .icon2::after{
+content: '';
+width: 100%;
+height: 100%;
+background-color: var(--body-background);
+position: absolute;
+left:0;
+top: 0;
+border-radius: 100%;
+opacity: .5;
+transform: scale(0);
+transition: .5s;
+}
+.quickview_icon:hover .icon2::after{
+  transform: scale(1);
+}
+
+/* Quickview */
+
 .radio_input{
   border-radius:var(--variant-pill-radius);
   padding: 10px 20px;
