@@ -6,7 +6,7 @@
 <section
   id="main-collection-card"
   class="border-font"
-  style="padding-bottom: {{ section.settings.padding_bottom }}px; padding-top: {{ section.settings.padding_top }}px;{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
+  style="margin-bottom: {{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.padding_top }}px;{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     {% case section.settings.heading_style %}
@@ -116,22 +116,8 @@
       "max": 600,
       "min": 250,
       "step": 50,
-      "default": 500
-    },
-    {
-      "type": "color",
-      "id": "overlay_color",
-      "default": "#000",
-      "label": "t:section.main-collection-card.settings.overlay_color"
-    },
-    {
-      "type": "range",
-      "id": "overlay_opacity",
-      "default": 4,
-      "max": 10,
-      "min": 0,
-      "step": 1,
-      "label": "t:section.main-collection-card.settings.overlay_opacity"
+      "default": 500,
+      "unit": "px"
     },
     {
       "type": "header",
@@ -199,8 +185,6 @@
         "padding_top": 80,
         "padding_bottom": 0,
         "cards_height": 500,
-        "overlay_color": "#000000",
-        "overlay_opacity": 0,
         "cards_to_show": 4,
         "slider_arrows": true
       },
