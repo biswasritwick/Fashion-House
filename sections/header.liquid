@@ -18,7 +18,7 @@
           opacity:calc({{ section.settings.header_bg_opacity | divided_by: 2 }}/10);
         }
 
-         #header_main:hover:after,header#header_main.sticky-active:after{
+         #header_main:hover:after,header#header_main.sticky-active:after,header.search-active:after{
             background:{{ section.settings.header_bg }};
          }
 
@@ -44,18 +44,18 @@
         header .search_bar_main .search-box:before{
           background-color:{{ section.settings.header_content_color }};
         }
-        .header_2:not(:hover,.sticky-active) .nav-right *:not(input),
-        .header_2:not(:hover,.sticky-active) .nav-logo *:not(input){
+        .header_2:not(:hover,.sticky-active,.search-active) .nav-right *:not(input),
+        .header_2:not(:hover,.sticky-active,.search-active) .nav-logo *:not(input){
           color: var(--global-font-color) !important;
           border-color:var(--global-font-color);
         }
-        .header_2:not(:hover,.sticky-active) .nav-logo h1{
+        .header_2:not(:hover,.sticky-active,.search-active) .nav-logo h1{
           filter:brightness(.5);
         }
-        .header_2:not(:hover,.sticky-active) .nav-right svg path{
+        .header_2:not(:hover,.sticky-active,.search-active) .nav-right svg path{
          fill:var(--global-font-color) !important;
         }
-        .header_2:not(:hover,.sticky-active) .nav-right svg.stroke path{
+        .header_2:not(:hover,.sticky-active,.search-active) .nav-right svg.stroke path{
           fill:transparent !important;
           stroke: var(--global-font-color) !important;
         }
@@ -178,9 +178,9 @@
         class="w-full h-full absolute left-0 top-0 scale-y-0 pointer-events-none pt-20 flex flex-col justify-between overflow-auto"
         id="nav_link_list"
       >
-        <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto sm:h-[200px] w-full h-[350px] md:h-[350px] xl:h-full overflow-auto pb-10">
+        <div class="container mx-auto sm:h-[200px] w-full h-[350px] md:h-[350px] xl:h-full overflow-auto pb-10">
           <nav class="w-full grid grid-cols-12 gap-5">
-            <ul class="flex flex-col gap-5 col-span-12 xl:col-span-5" id="nav_left">
+            <ul class="flex flex-col justify-center gap-5 col-span-12 xl:col-span-5 lg:pt-[120px]" id="nav_left">
               {% for link in linklists['main-menu'].links limit: 8 %}
                 <li
                   class="menu-item {% if link.links != blank -%}dropdown-item{%- endif %} h-auto xl:h-full w-full cursor-pointer xl:w-auto xl:p-0 items-start xl:items-center flex flex-col xl:flex-row relative group/item xl:hover:bg-transparent bg-transparent duration-150 ease-in-out"

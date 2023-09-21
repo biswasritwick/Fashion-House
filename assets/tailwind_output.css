@@ -624,8 +624,8 @@ video {
   left: 0px;
 }
 
-.\!bottom-\[10\%\] {
-  bottom: 10% !important;
+.\!bottom-0 {
+  bottom: 0px !important;
 }
 
 .\!bottom-auto {
@@ -658,10 +658,6 @@ video {
 
 .\!top-1 {
   top: 0.25rem !important;
-}
-
-.\!top-\[27\%\] {
-  top: 27% !important;
 }
 
 .\!top-\[33\%\] {
@@ -1238,6 +1234,10 @@ video {
 
 .\!mt-5 {
   margin-top: 1.25rem !important;
+}
+
+.\!mt-\[-5px\] {
+  margin-top: -5px !important;
 }
 
 .-mb-5 {
@@ -2458,6 +2458,12 @@ video {
 .scale-125 {
   --tw-scale-x: 1.25;
   --tw-scale-y: 1.25;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.scale-50 {
+  --tw-scale-x: .5;
+  --tw-scale-y: .5;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -3876,6 +3882,14 @@ video {
   padding-bottom: 70px;
 }
 
+.\!pb-0 {
+  padding-bottom: 0px !important;
+}
+
+.\!pb-6 {
+  padding-bottom: 1.5rem !important;
+}
+
 .\!pb-\[80px\] {
   padding-bottom: 80px !important;
 }
@@ -5172,12 +5186,12 @@ video {
     height: 300px;
   }
 
-  .sm\:h-\[500px\] {
-    height: 500px;
+  .sm\:h-\[40px\] {
+    height: 40px;
   }
 
-  .sm\:h-\[60px\] {
-    height: 60px;
+  .sm\:h-\[500px\] {
+    height: 500px;
   }
 
   .sm\:w-0 {
@@ -5611,10 +5625,6 @@ video {
     position: absolute;
   }
 
-  .lg\:\!bottom-\[15\%\] {
-    bottom: 15% !important;
-  }
-
   .lg\:\!top-\[40\%\] {
     top: 40% !important;
   }
@@ -5847,6 +5857,12 @@ video {
     transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   }
 
+  .lg\:scale-50 {
+    --tw-scale-x: .5;
+    --tw-scale-y: .5;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  }
+
   .lg\:scale-y-0 {
     --tw-scale-y: 0;
     transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
@@ -6021,6 +6037,10 @@ video {
     padding-top: 0px;
   }
 
+  .lg\:pt-\[120px\] {
+    padding-top: 120px;
+  }
+
   .lg\:text-left {
     text-align: left;
   }
@@ -6075,6 +6095,12 @@ video {
     transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   }
 
+  .group\/collection:hover .lg\:group-hover\/collection\:scale-100 {
+    --tw-scale-x: 1;
+    --tw-scale-y: 1;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  }
+
   .group\/collection:hover .lg\:group-hover\/collection\:opacity-100 {
     opacity: 1;
   }
@@ -6083,10 +6109,6 @@ video {
 @media (min-width: 1280px) {
   .xl\:absolute {
     position: absolute;
-  }
-
-  .xl\:\!bottom-\[30\%\] {
-    bottom: 30% !important;
   }
 
   .xl\:left-0 {

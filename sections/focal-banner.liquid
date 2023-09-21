@@ -36,7 +36,6 @@
       </div>
       <div class="focal_points_main w-full h-full absolute left-0 top-0 z-50">
         <!-- focal image -->
-        {% if section.settings.enabled_video == false %}
           {% for block in section.blocks %}
             {% case block.type %}
               {% when 'focal_point' %}
@@ -95,7 +94,6 @@
 
             {% endcase %}
           {% endfor %}
-        {% endif %}
         <!-- focal image -->
       </div>
     </div>
@@ -114,13 +112,13 @@
             {% endcase %}
           {% endfor %}
         </div>
-        <div class="swiper-button-prev !top-[27%]">
+        <div class="swiper-button-prev !top-[40%]">
           {% render 'btn-swiper', class: 'rotate-180' %}
         </div>
-        <div class="swiper-button-next !top-[27%]">
+        <div class="swiper-button-next !top-[40%]">
           {% render 'btn-swiper' %}
         </div>
-        <div class="swiper-pagination xl:!bottom-[30%] lg:!bottom-[15%] !bottom-[10%] m-auto !relative"></div>
+        <div class="swiper-pagination !bottom-0 mx-auto pt-10 lg:pt-0 !mt-[-5px] !relative"></div>
       </div>
     </div>
   </div>
@@ -170,12 +168,6 @@
       "max": 10,
       "step": 1,
       "default": 4
-    },
-    {
-      "type": "checkbox",
-      "id": "enabled_video",
-      "label": "enabled_video",
-      "info": "Enabling this option disables the 'Section Background Image and focal Point' adds the 'Section Video'"
     }
   ],
   "blocks": [
@@ -240,7 +232,7 @@
   if (focalPoints) {
     focalPoints.forEach((focalpoint, index) => {
       focalpoint.querySelector('.focal_button').addEventListener('click', () => {
-        focalpoint.classList.toggle('focal-active');
+        // focalpoint.classList.toggle('focal-active');
         focalSwiper.slideTo(index);
       });
     });
