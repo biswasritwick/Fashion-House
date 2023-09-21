@@ -55,7 +55,6 @@ btns.forEach(btn=>{
 function quickView(product_handle){    
     jQuery.getJSON('/products/' + product_handle + '.js', function(product) {      
         
-        console.log(product)
         let quickViewModal = document.querySelector("#quickView") 
         let format = quickViewModal.getAttribute("data-money-quickview")
         let form = quickViewModal.querySelector("form")
