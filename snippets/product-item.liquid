@@ -1,20 +1,91 @@
 <div
-  class="product_item_main relative group/product-item mb-16 h-fit"
+  class="product_item_main relative group/product-item hover:lg:mb-16 mb-16 lg:mb-0 h-fit"
   data-id="{{ product.id }}"
   {% if product.selected_or_first_available_variant.featured_image.src != blank %}
     data-slider="true"
   {% endif %}
 >
-  {% if product.images[1] != blank %}
-    {% if settings.product_card_style == 'hover' %}
-      <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] w-full group/item duration-150 ease-in-out z-40">
-        <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
+  <div>
+    {% if product.images[1] != blank %}
+      {% if settings.product_card_style == 'hover' %}
+        <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] w-full group/item duration-150 ease-in-out z-40">
+          <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
+            {% if product.available == true and product.type != blank %}
+              <span
+                class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+                style="{{ settings.badge_position }}:10px;"
+              >
+                {{ product.type }}
+              </span>
+            {% elsif product.available != true %}
+              <span
+                class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+                style="{{ settings.badge_position }}:10px;"
+              >
+                Sold Out
+              </span>
+            {% endif %}
+            {% if product.images.size > 0 %}
+              <img
+                src="{{ product.images[0] | image_url }}"
+                alt="{{ product.images[0].alt }}"
+                class="relative w-full h-full object-cover duration-500 ease-in-out group-hover/item:opacity-0"
+                loading="lazy"
+                sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
+                srcset="
+                              {%- if product.images[0].width >= 100 -%}{{ product.images[0] | image_url: width: 100 }} 100w,{%- endif -%}
+                  {%- if product.images[0].width >= 375 -%}{{ product.images[0] | image_url: width: 375 }} 375w,{%- endif -%}
+                  {%- if product.images[0].width >= 550 -%}{{ product.images[0] | image_url: width: 550 }} 550w,{%- endif -%}
+                  {%- if product.images[0].width >= 750 -%}{{ product.images[0] | image_url: width: 750 }} 750w,{%- endif -%}
+                  {%- if product.images[0].width >= 1100 -%}{{ product.images[0] | image_url: width: 1100 }} 1100w,{%- endif -%}
+                  {%- if product.images[0].width >= 1500 -%}{{ product.images[0] | image_url: width: 1500 }} 1500w,{%- endif -%}
+                  {%- if product.images[0].width >= 1780 -%}{{ product.images[0] | image_url: width: 1780 }} 1780w,{%- endif -%}
+                  {%- if product.images[0].width >= 2000 -%}{{ product.images[0] | image_url: width: 2000 }} 2000w,{%- endif -%}
+                  {%- if product.images[0].width >= 3000 -%}{{ product.images[0] | image_url: width: 3000 }} 3000w,{%- endif -%}
+                  {%- if product.images[0].width >= 3840 -%}{{ product.images[0] | image_url: width: 3840 }} 3840w,{%- endif -%}
+                  {{ product.images[0] | image_url }} {{ product.images[0].width }}w
+                "
+                width="{{ product.images[0].width }}"
+                height="auto"
+              >
+              <img
+                src="{{ product.images[1] | image_url }}"
+                alt="{{ product.images[1].alt }}"
+                class="w-full h-full object-cover duration-500 absolute left-0 top-0 z-[20] ease-in-out opacity-0 group-hover/item:opacity-100"
+                sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
+                srcset="
+                              {%- if product.images[1].width >= 100 -%}{{ product.images[1] | image_url: width: 100 }} 100w,{%- endif -%}
+                  {%- if product.images[1].width >= 375 -%}{{ product.images[1] | image_url: width: 375 }} 375w,{%- endif -%}
+                  {%- if product.images[1].width >= 550 -%}{{ product.images[1] | image_url: width: 550 }} 550w,{%- endif -%}
+                  {%- if product.images[1].width >= 750 -%}{{ product.images[1] | image_url: width: 750 }} 750w,{%- endif -%}
+                  {%- if product.images[1].width >= 1100 -%}{{ product.images[1] | image_url: width: 1100 }} 1100w,{%- endif -%}
+                  {%- if product.images[1].width >= 1500 -%}{{ product.images[1] | image_url: width: 1500 }} 1500w,{%- endif -%}
+                  {%- if product.images[1].width >= 1780 -%}{{ product.images[1] | image_url: width: 1780 }} 1780w,{%- endif -%}
+                  {%- if product.images[1].width >= 2000 -%}{{ product.images[1] | image_url: width: 2000 }} 2000w,{%- endif -%}
+                  {%- if product.images[1].width >= 3000 -%}{{ product.images[1] | image_url: width: 3000 }} 3000w,{%- endif -%}
+                  {%- if product.images[1].width >= 3840 -%}{{ product.images[1] | image_url: width: 3840 }} 3840w,{%- endif -%}
+                  {{ product.images[1] | image_url }} {{ product.images[1].width }}w
+                "
+                loading="lazy"
+                width="{{ product.images[1].width }}"
+                height="auto"
+              >
+            {% else %}
+              <div class="placeholder-div">
+                {{ 'product-1' | placeholder_svg_tag }}
+              </div>
+            {% endif %}
+            <div class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"></div>
+          </a>
+        </figure>
+      {% elsif settings.product_card_style == 'slider' %}
+        <div class="swiper productItemSlider h-[300px] 2xl:h-[500px] z-40 relative">
           {% if product.available == true and product.type != blank %}
             <span
               class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
               style="{{ settings.badge_position }}:10px;"
             >
-              {{ product.type }}
+              {{- product.type -}}
             </span>
           {% elsif product.available != true %}
             <span
@@ -24,132 +95,112 @@
               Sold Out
             </span>
           {% endif %}
-          {% if product.images.size > 0 %}
-            <img
-              src="{{ product.images[0] | image_url }}"
-              alt="{{ product.images[0].alt }}"
-              class="relative w-full h-full object-cover duration-500 ease-in-out group-hover/item:opacity-0"
-              loading="lazy"
-              sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
-              srcset="
-                            {%- if product.images[0].width >= 100 -%}{{ product.images[0] | image_url: width: 100 }} 100w,{%- endif -%}
-                {%- if product.images[0].width >= 375 -%}{{ product.images[0] | image_url: width: 375 }} 375w,{%- endif -%}
-                {%- if product.images[0].width >= 550 -%}{{ product.images[0] | image_url: width: 550 }} 550w,{%- endif -%}
-                {%- if product.images[0].width >= 750 -%}{{ product.images[0] | image_url: width: 750 }} 750w,{%- endif -%}
-                {%- if product.images[0].width >= 1100 -%}{{ product.images[0] | image_url: width: 1100 }} 1100w,{%- endif -%}
-                {%- if product.images[0].width >= 1500 -%}{{ product.images[0] | image_url: width: 1500 }} 1500w,{%- endif -%}
-                {%- if product.images[0].width >= 1780 -%}{{ product.images[0] | image_url: width: 1780 }} 1780w,{%- endif -%}
-                {%- if product.images[0].width >= 2000 -%}{{ product.images[0] | image_url: width: 2000 }} 2000w,{%- endif -%}
-                {%- if product.images[0].width >= 3000 -%}{{ product.images[0] | image_url: width: 3000 }} 3000w,{%- endif -%}
-                {%- if product.images[0].width >= 3840 -%}{{ product.images[0] | image_url: width: 3840 }} 3840w,{%- endif -%}
-                {{ product.images[0] | image_url }} {{ product.images[0].width }}w
-              "
-              width="{{ product.images[0].width }}"
-              height="auto"
-            >
-            <img
-              src="{{ product.images[1] | image_url }}"
-              alt="{{ product.images[1].alt }}"
-              class="w-full h-full object-cover duration-500 absolute left-0 top-0 z-[20] ease-in-out opacity-0 group-hover/item:opacity-100"
-              sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
-              srcset="
-                            {%- if product.images[1].width >= 100 -%}{{ product.images[1] | image_url: width: 100 }} 100w,{%- endif -%}
-                {%- if product.images[1].width >= 375 -%}{{ product.images[1] | image_url: width: 375 }} 375w,{%- endif -%}
-                {%- if product.images[1].width >= 550 -%}{{ product.images[1] | image_url: width: 550 }} 550w,{%- endif -%}
-                {%- if product.images[1].width >= 750 -%}{{ product.images[1] | image_url: width: 750 }} 750w,{%- endif -%}
-                {%- if product.images[1].width >= 1100 -%}{{ product.images[1] | image_url: width: 1100 }} 1100w,{%- endif -%}
-                {%- if product.images[1].width >= 1500 -%}{{ product.images[1] | image_url: width: 1500 }} 1500w,{%- endif -%}
-                {%- if product.images[1].width >= 1780 -%}{{ product.images[1] | image_url: width: 1780 }} 1780w,{%- endif -%}
-                {%- if product.images[1].width >= 2000 -%}{{ product.images[1] | image_url: width: 2000 }} 2000w,{%- endif -%}
-                {%- if product.images[1].width >= 3000 -%}{{ product.images[1] | image_url: width: 3000 }} 3000w,{%- endif -%}
-                {%- if product.images[1].width >= 3840 -%}{{ product.images[1] | image_url: width: 3840 }} 3840w,{%- endif -%}
-                {{ product.images[1] | image_url }} {{ product.images[1].width }}w
-              "
-              loading="lazy"
-              width="{{ product.images[1].width }}"
-              height="auto"
-            >
-          {% else %}
-            <div class="placeholder-div">
-              {{ 'product-1' | placeholder_svg_tag }}
-            </div>
-          {% endif %}
-          <div class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"></div>
-        </a>
-      </figure>
-    {% elsif settings.product_card_style == 'slider' %}
-      <div class="swiper productItemSlider h-[300px] 2xl:h-[500px] z-40 relative">
-        {% if product.available == true and product.type != blank %}
-          <span
-            class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
-            style="{{ settings.badge_position }}:10px;"
-          >
-            {{- product.type -}}
-          </span>
-        {% elsif product.available != true %}
-          <span
-            class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
-            style="{{ settings.badge_position }}:10px;"
-          >
-            Sold Out
-          </span>
-        {% endif %}
-        <!-- Additional required wrapper -->
-        <div class="swiper-wrapper">
-          {% if product.images.size > 0 %}
-            {% for image in product.images %}
-              <!-- Slides -->
+          <!-- Additional required wrapper -->
+          <div class="swiper-wrapper">
+            {% if product.images.size > 0 %}
+              {% for image in product.images %}
+                <!-- Slides -->
+                <div class="swiper-slide">
+                  <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full">
+                    <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
+                      <img
+                        src="{{ image | image_url }}"
+                        alt="{{ image.alt }}"
+                        sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
+                        srcset="
+                          {%- if image.width >= 100 -%}{{ image | image_url: width: 100 }} 100w,{%- endif -%}
+                          {%- if image.width >= 375 -%}{{ image | image_url: width: 375 }} 375w,{%- endif -%}
+                          {%- if image.width >= 550 -%}{{ image | image_url: width: 550 }} 550w,{%- endif -%}
+                          {%- if image.width >= 750 -%}{{ image | image_url: width: 750 }} 750w,{%- endif -%}
+                          {%- if image.width >= 1100 -%}{{ image | image_url: width: 1100 }} 1100w,{%- endif -%}
+                          {%- if image.width >= 1500 -%}{{ image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                          {%- if image.width >= 1780 -%}{{ image | image_url: width: 1780 }} 1780w,{%- endif -%}
+                          {%- if image.width >= 2000 -%}{{ image | image_url: width: 2000 }} 2000w,{%- endif -%}
+                          {%- if image.width >= 3000 -%}{{ image | image_url: width: 3000 }} 3000w,{%- endif -%}
+                          {%- if image.width >= 3840 -%}{{ image | image_url: width: 3840 }} 3840w,{%- endif -%}
+                          {{ image | image_url }} {{ image.width }}w
+                        "
+                        class="relative w-full h-full object-cover"
+                        loading="lazy"
+                        width="{{ image.width }}"
+                        height="auto"
+                      >
+                      {% if forloop.first %}
+                        <div
+                          class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"
+                        ></div>
+                      {% endif %}
+                    </a>
+                  </figure>
+                </div>
+              {% endfor %}
+            {% else %}
               <div class="swiper-slide">
-                <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full">
-                  <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
-                    <img
-                      src="{{ image | image_url }}"
-                      alt="{{ image.alt }}"
-                      sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
-                      srcset="
-                        {%- if image.width >= 100 -%}{{ image | image_url: width: 100 }} 100w,{%- endif -%}
-                        {%- if image.width >= 375 -%}{{ image | image_url: width: 375 }} 375w,{%- endif -%}
-                        {%- if image.width >= 550 -%}{{ image | image_url: width: 550 }} 550w,{%- endif -%}
-                        {%- if image.width >= 750 -%}{{ image | image_url: width: 750 }} 750w,{%- endif -%}
-                        {%- if image.width >= 1100 -%}{{ image | image_url: width: 1100 }} 1100w,{%- endif -%}
-                        {%- if image.width >= 1500 -%}{{ image | image_url: width: 1500 }} 1500w,{%- endif -%}
-                        {%- if image.width >= 1780 -%}{{ image | image_url: width: 1780 }} 1780w,{%- endif -%}
-                        {%- if image.width >= 2000 -%}{{ image | image_url: width: 2000 }} 2000w,{%- endif -%}
-                        {%- if image.width >= 3000 -%}{{ image | image_url: width: 3000 }} 3000w,{%- endif -%}
-                        {%- if image.width >= 3840 -%}{{ image | image_url: width: 3840 }} 3840w,{%- endif -%}
-                        {{ image | image_url }} {{ image.width }}w
-                      "
-                      class="relative w-full h-full object-cover"
-                      loading="lazy"
-                      width="{{ image.width }}"
-                      height="auto"
-                    >
-                    {% if forloop.first %}
-                      <div
-                        class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"
-                      ></div>
-                    {% endif %}
-                  </a>
-                </figure>
+                <div class="placeholder-div">
+                  {{ 'product-1' | placeholder_svg_tag }}
+                </div>
               </div>
-            {% endfor %}
-          {% else %}
-            <div class="swiper-slide">
+            {% endif %}
+          </div>
+          <div class="swiper-button-prev" tabindex="-1"></div>
+          <div class="swiper-button-next" tabindex="-1"></div>
+        </div>
+      {% elsif settings.product_card_style == 'default' %}
+        <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full z-40">
+          <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
+            {% if product.available == true and product.type != blank %}
+              <span
+                class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase left-5"
+              >
+                {{- product.type -}}
+              </span>
+            {% elsif product.available != true %}
+              <span
+                class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+                style="{{ settings.badge_position }}:10px;"
+              >
+                Sold Out
+              </span>
+            {% endif %}
+            {% if product.featured_image != blank %}
+              <img
+                src="{{ product.featured_image | image_url }}"
+                alt="{{ product.featured_image.alt }}"
+                sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
+                srcset="
+                  {%- if product.featured_image.width >= 100 -%}{{ product.featured_image | image_url: width: 100 }} 100w,{%- endif -%}
+                  {%- if product.featured_image.width >= 375 -%}{{ product.featured_image | image_url: width: 375 }} 375w,{%- endif -%}
+                  {%- if product.featured_image.width >= 550 -%}{{ product.featured_image | image_url: width: 550 }} 550w,{%- endif -%}
+                  {%- if product.featured_image.width >= 750 -%}{{ product.featured_image | image_url: width: 750 }} 750w,{%- endif -%}
+                  {%- if product.featured_image.width >= 1100 -%}{{ product.featured_image | image_url: width: 1100 }} 1100w,{%- endif -%}
+                  {%- if product.featured_image.width >= 1500 -%}{{ product.featured_image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                  {%- if product.featured_image.width >= 1780 -%}{{ product.featured_image | image_url: width: 1780 }} 1780w,{%- endif -%}
+                  {%- if product.featured_image.width >= 2000 -%}{{ product.featured_image | image_url: width: 2000 }} 2000w,{%- endif -%}
+                  {%- if product.featured_image.width >= 3000 -%}{{ product.featured_image | image_url: width: 3000 }} 3000w,{%- endif -%}
+                  {%- if product.featured_image.width >= 3840 -%}{{ product.featured_image | image_url: width: 3840 }} 3840w,{%- endif -%}
+                  {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
+                "
+                class="relative w-full h-full object-cover"
+                loading="lazy"
+                width="{{ product.featured_image.width }}"
+                height="auto"
+              >
+            {% else %}
               <div class="placeholder-div">
                 {{ 'product-1' | placeholder_svg_tag }}
               </div>
-            </div>
-          {% endif %}
-        </div>
-        <div class="swiper-button-prev" tabindex="-1"></div>
-        <div class="swiper-button-next" tabindex="-1"></div>
-      </div>
-    {% elsif settings.product_card_style == 'default' %}
+            {% endif %}
+            <div class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"></div>
+          </a>
+        </figure>
+      {% endif %}
+    {% else %}
       <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full z-40">
         <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
           {% if product.available == true and product.type != blank %}
             <span
-              class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase left-5"
+              class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+              style="{{ settings.badge_position }}:10px;"
             >
               {{- product.type -}}
             </span>
@@ -165,7 +216,7 @@
             <img
               src="{{ product.featured_image | image_url }}"
               alt="{{ product.featured_image.alt }}"
-              sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
+              sizes="(max-width: 320px) 100px,(max-width: 640px) 200px,20vw"
               srcset="
                 {%- if product.featured_image.width >= 100 -%}{{ product.featured_image | image_url: width: 100 }} 100w,{%- endif -%}
                 {%- if product.featured_image.width >= 375 -%}{{ product.featured_image | image_url: width: 375 }} 375w,{%- endif -%}
@@ -185,7 +236,7 @@
               height="auto"
             >
           {% else %}
-            <div class="placeholder-div">
+            <div class="placeholder-div scale-[1.5]">
               {{ 'product-1' | placeholder_svg_tag }}
             </div>
           {% endif %}
@@ -193,58 +244,16 @@
         </a>
       </figure>
     {% endif %}
-  {% else %}
-    <figure class="product-image relative overflow-hidden h-[300px] 2xl:h-[500px] group/item duration-150 ease-in-out w-full z-40">
-      <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
-        {% if product.available == true and product.type != blank %}
-          <span
-            class="product-badge px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
-            style="{{ settings.badge_position }}:10px;"
-          >
-            {{- product.type -}}
-          </span>
-        {% elsif product.available != true %}
-          <span
-            class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
-            style="{{ settings.badge_position }}:10px;"
-          >
-            Sold Out
-          </span>
-        {% endif %}
-        {% if product.featured_image != blank %}
-          <img
-            src="{{ product.featured_image | image_url }}"
-            alt="{{ product.featured_image.alt }}"
-            sizes="(max-width: 320px) 100px,(max-width: 640px) 200px,20vw"
-            srcset="
-              {%- if product.featured_image.width >= 100 -%}{{ product.featured_image | image_url: width: 100 }} 100w,{%- endif -%}
-              {%- if product.featured_image.width >= 375 -%}{{ product.featured_image | image_url: width: 375 }} 375w,{%- endif -%}
-              {%- if product.featured_image.width >= 550 -%}{{ product.featured_image | image_url: width: 550 }} 550w,{%- endif -%}
-              {%- if product.featured_image.width >= 750 -%}{{ product.featured_image | image_url: width: 750 }} 750w,{%- endif -%}
-              {%- if product.featured_image.width >= 1100 -%}{{ product.featured_image | image_url: width: 1100 }} 1100w,{%- endif -%}
-              {%- if product.featured_image.width >= 1500 -%}{{ product.featured_image | image_url: width: 1500 }} 1500w,{%- endif -%}
-              {%- if product.featured_image.width >= 1780 -%}{{ product.featured_image | image_url: width: 1780 }} 1780w,{%- endif -%}
-              {%- if product.featured_image.width >= 2000 -%}{{ product.featured_image | image_url: width: 2000 }} 2000w,{%- endif -%}
-              {%- if product.featured_image.width >= 3000 -%}{{ product.featured_image | image_url: width: 3000 }} 3000w,{%- endif -%}
-              {%- if product.featured_image.width >= 3840 -%}{{ product.featured_image | image_url: width: 3840 }} 3840w,{%- endif -%}
-              {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
-            "
-            class="relative w-full h-full object-cover"
-            loading="lazy"
-            width="{{ product.featured_image.width }}"
-            height="auto"
-          >
-        {% else %}
-          <div class="placeholder-div scale-[1.5]">
-            {{ 'product-1' | placeholder_svg_tag }}
-          </div>
-        {% endif %}
-        <div class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"></div>
-      </a>
-    </figure>
-  {% endif %}
+    <button
+      type="button"
+      data-handle="{{ product.handle }}"
+      class="absolute right-3 top-3 z-[99] quick_view_btn drop-shadow-lg hover:drop-shadow-md"
+    >
+      {% render 'icon-quickview', class: 'w-12 h-12' %}
+    </button>
+  </div>
   <div
-    class="product_item_bottom flex flex-col justify-between gap-2 absolute left-0 bottom-0 group-hover/product-item:scale-y-100 origin-bottom scale-y-0 ease-in-out duration-200 z-[99] w-full"
+    class="product_item_bottom flex flex-col justify-between gap-2 absolute left-0 bottom-0 group-hover/product-item:scale-y-100 origin-bottom scale-y-100 lg:scale-y-0 ease-in-out duration-200 z-[99] w-full"
     style="text-align:{{ settings.product_text_alignment }};"
   >
     <div class="product-item-content p-4 relative z-30 background-font-color">
@@ -276,7 +285,7 @@
         {% endif %}
       {% endif %}
     </div>
-    <div class="text-xl h-[70px] font-medium pt-2 leading-normal z-10 w-full delay-100 flex justify-between items-center absolute top-full ease-in-out duration-200 translate-y-[-70px] left-0 group-hover/product-item:translate-y-0">
+    <div class="text-xl h-[70px] font-medium pt-2 leading-normal z-10 w-full delay-100 flex justify-between items-center absolute top-full ease-in-out duration-200 translate-y-0 lg:translate-y-[-70px] left-0 group-hover/product-item:lg:translate-y-0">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
         {% form 'product', product %}
           <div class="product_option">

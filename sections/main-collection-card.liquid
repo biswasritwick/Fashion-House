@@ -28,7 +28,7 @@
           {% case block.type %}
             {% when 'card' %}
               <div
-                class="swiper-slide {% if forloop.length > section.settings.cards_to_show %}mb-[60px]{% endif %}"
+                class="swiper-slide"
                 {{ block.shopify_attributes -}}
                 data-handle="{{ block.settings.collection.handle }}"
               >
