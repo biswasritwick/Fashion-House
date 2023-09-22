@@ -9,7 +9,7 @@
   }
 {% endstyle %}
 <section class="shopify-section-{{ section.id }} main-banner-1">
-  <div class="relative container py-10 mx-auto">
+  <div class="relative {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} py-10 mx-auto">
     <div class="lg:grid lg:grid-cols-12 flex flex-col gap-10 w-full">
       <div class="lg:col-span-6 col-span-12 flex flex-col lg:gap-10 gap-5">
         {% for block in section.blocks %}
