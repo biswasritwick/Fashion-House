@@ -1,6 +1,6 @@
 {% style %}
   .testimonial-{{ section.id }} .card{
-    padding:{{ section.settings.section_height }}px 8%;
+    padding:{{ section.settings.section_height }}px 60px;
   }
     .testimonial-{{ section.id }}{
       margin-top:{{ section.settings.section_margin_top }}px;
@@ -18,7 +18,7 @@
       font-size:1.5rem !important;
       }
       .testimonial-{{ section.id }} .card{
-        padding:{{ section.settings.section_height | divided_by: 2 }}px 8%;
+        padding:{{ section.settings.section_height | divided_by: 2 }}px 0;
       }
     }
 {% endstyle %}
@@ -37,7 +37,11 @@
                   <p class="mb-4">{{ block.settings.name }}</p>
                   <div class="flex justify-center">
                     {% if block.settings.rating != blank %}
-                      <div class="flex items-center gap-[5px] star-rating"  data-star="{{ block.settings.rating }}" style="color:{{ block.settings.text_color }};">
+                      <div
+                        class="flex items-center gap-[5px] star-rating"
+                        data-star="{{ block.settings.rating }}"
+                        style="color:{{ block.settings.text_color }};"
+                      >
                         {% render 'icon-star' %}
                         {% render 'icon-star' %}
                         {% render 'icon-star' %}
