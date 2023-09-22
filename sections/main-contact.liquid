@@ -30,15 +30,15 @@
   <div class="contact-section border-t border-b  flex justify-start gap-20 items-start" style="border-color: {{ section.settings.border_color }}">
     <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
       <div class="grid grid-cols-12">
-        <div class="xl:col-span-6 col-span-12 md:my-12 my-6">
+        <div class="xl:col-span-6 col-span-12 md:my-12 my-6 2xl:w-4/5 xl:w-[90%]">
           {% form 'contact' %}
             <h3 class="md:leading-none md:text-left text-center">
               {{ section.settings.contact_title }}
             </h3>
-            <p class="lg:py-5 py-4 md:text-left text-center">
+            <p class="lg:py-5 py-4 md:text-left text-center 2xl:w-4/5">
               {{ section.settings.contact_subtext }}
             </p>
-            <div class="mb-[40px] xl:w-5/6 w-full">
+            <div class="mb-[40px] w-full">
               <ul class="flex flex-col gap-8 xxs:max-sm:gap-5 px-[1px]">
                 <li>
                   <label for="firstname" class="">{{ 'main-contact.first_name' | t }}</label>
@@ -89,7 +89,7 @@
                 </li>
               </ul>
             </div>
-            <div class="flex xl:justify-start justify-center items-center xxs:max-xl:place-content-center xl:w-5/6 w-full">
+            <div class="flex xl:justify-start justify-center items-center xxs:max-xl:place-content-center  w-full">
               {% if section.settings.button_text != blank %}
                 {% assign buttonText = section.settings.button_text %}
               {% else %}
@@ -110,7 +110,7 @@
             </ul>
           {% endform %}
         </div>
-        <div class="xl:absolute xl:right-0 xl:top-0 xl:w-1/2 h-full 2xl:pl-20 xl:col-span-6 col-span-12">
+        <div class="xl:absolute xl:right-0 xl:top-0 xl:w-1/2 h-full  xl:col-span-6 col-span-12">
           <div class="relative h-full flex flex-col justify-between">
             <iframe
               class="contact_map w-full"
