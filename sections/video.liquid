@@ -37,7 +37,7 @@
       {% if section.settings.demo_video != blank %}
         {{
           section.settings.demo_video
-          | video_tag: class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: true
+          | video_tag: class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: false
         }}
       {% else %}
         {% if section.settings.video_url.id != blank %}
