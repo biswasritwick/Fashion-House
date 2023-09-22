@@ -98,7 +98,7 @@
               {% else %}
                 {% assign buttonText = 'Submit' %}
               {% endif %}
-                {% render 'btn-primary', src: buttonText, class: 'w-full rounded-full', type: 'submit' %}
+              {% render 'btn-primary', src: buttonText, class: 'w-full rounded-full', type: 'submit' %}
             </div>
             <ul>
               {% for error in form.errors %}
@@ -140,11 +140,11 @@
                       <div class="flex md:flex-row flex-col md:gap-14 gap-5">
                         <div class=" flex flex-col justify-center gap-2">
                           <div class="flex flex-row items-center md:justify-start justify-center gap-2">
-                            {% render 'icon-location', class: '' %}
+                            {% render 'icon-location', class: 'stroke' %}
                             <p>{{ block.settings.shop_address }}</p>
                           </div>
                           <div class="flex flex-row items-center md:justify-start justify-center gap-2">
-                            {% render 'icon-contact', class: '' %}
+                            {% render 'icon-contact', class: 'stroke' %}
                             <p>{{ block.settings.contact }}</p>
                           </div>
                         </div>
