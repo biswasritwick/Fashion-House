@@ -9,7 +9,10 @@
   .cart_drawer_main svg path {
     fill: var(--global-font-color);
   }
-
+  .scroll-cart::-webkit-scrollbar-thumb,
+  .scroll-cart::-webkit-scrollbar-thumb:hover{
+    background-color:{{ section.settings.cart_total_content }};
+  }
   .cart-drawer-inner {
     background-color: {{ section.settings.cart_bg }};
   }
@@ -69,7 +72,7 @@
             <!-- cart & total -->
             <div class="flex flex-col justify-between gap-[20px] lg:gap-[40px] w-full">
               <!-- products -->
-              <div class="flex flex-col h-[480px] overflow-auto">
+              <div class="flex flex-col h-fit overflow-auto">
                 <div class="cart-drawer-goal" data-free="{{ settings.free_shipping | times: 100 }}">
                   {% if cart.requires_shipping == true %}
                     {% assign cart_total = cart.total_price %}
@@ -96,13 +99,13 @@
                     </div>
                   {% endif %}
                 </div>
-                <div class="h-auto overflow-y-auto">
+                <div class="2xl:h-[400px] h-[300px] overflow-y-auto scroll-cart">
                   {% for item in cart.items %}
                     <div class="cart-item-drawer" data-key="{{ item.key }}">
                       <div class="{% unless forloop.last %}border-b{% endunless %} sm:pb-3 sm:mb-3 pb-5 mb-5">
-                        <div class="flex flex-col gap-3">
-                          <div class="flex md:flex-row flex-col gap-4">
-                            <figure class="relative md:w-[90px] w-full h-[180px] md:h-[120px] overflow-hidden">
+                        <div class="flex flex-col gap-5">
+                          <div class="flex gap-4">
+                            <figure class="relative w-[120px] h-[180px] shrink-0 overflow-hidden">
                               <a href="{{ item.url }}" rel="nofollow">
                                 {% if item.image %}
                                   {{
@@ -119,14 +122,14 @@
                                 {% endif %}
                               </a>
                             </figure>
-                            <div class="flex justify-center py-3 md:py-0 gap-2 flex-col items-center sm:items-start text-center w-full">
+                            <div class="flex gap-2 flex-col w-full">
                               <p>
                                 <a href="{{ item.url }}" rel="nofollow">
                                   {{- item.product.title | truncatewords: 6 -}}
                                 </a>
                               </p>
                               <div class="variant-title">
-                                <p class="text-sm md:text-base sm:text-left text-center">{{ item.variant.title }}</p>
+                                <p>{{ item.variant.title }}</p>
                               </div>
                               <p class="drawer_line_item_price">
                                 {{ item.final_line_price | money }}
@@ -161,7 +164,7 @@
                                   </button>
                                 </div>
                               </div>
-                              <div class="drawer-trash-item sm:w-auto w-full flex justify-center gap-2 py-2 sm:py-0">
+                              <div class="drawer-trash-item sm:w-auto w-full flex justify-end gap-2 py-2 sm:py-0">
                                 <a
                                   class="flex justify-center items-center gap-2"
                                   href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"

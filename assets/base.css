@@ -574,15 +574,38 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
   font-size: var(--p-font-size);
 }
 
+.btn-main .overlay{
+  position: absolute;
+  left: 0; 
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transition: .5s;
+}
+.btn-main .text{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap:5px;
+  z-index: 50;
+  transition: .5s;
+}
+button[disabled]{
+  filter:grayscale(100%)
+}
 /* Button Primary */
-
-.btn-primary{
-  background-color: var(--primary-btn-bg) !important;
+.btn-primary .text,.btn-primary .text *{
   color: var(--primary-btn-text) !important;
   font-size: var(--p-font-size) !important;
 }
-.btn-tertiary{
-  background-color: var(--button-tertiary) !important;
+.btn-primary .overlay{
+  background-color: var(--primary-btn-bg) !important;
+  filter:invert(0);
+}
+.btn-primary:hover .overlay{
+  filter:invert(0.5);
 }
 
 .btn-primary:hover,.btn-secondary:hover,.btn-tertiary:hover{
@@ -596,21 +619,23 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
 /* Button Secondary */
 
 .btn-secondary{
-  background-color: var(--secondary-btn-bg) !important;
   border-radius: var(--button-radius);
+}
+.btn-secondary .text,.btn-secondary .text *{
   color:var(--secondary-btn-text) !important;
 }
-
+.btn-secondary .overlay{
+  background-color: var(--secondary-btn-bg) !important;
+  filter:sepia(1)
+}
+.btn-secondary:hover .overlay{
+  filter:sepia(0)
+}
 .btn-secondary svg.stroke path{
   stroke:var(--secondary-btn-text) !important;
 }
 .btn-secondary:not(.custom) svg.stroke path{
   stroke:var(--secondary-btn-text) !important;
-}
-
-.btn-secondary .btn-text{
-  color: var(--secondary-btn-text);
-  font-size: var(--p-font-size);
 }
 
 .menu_btn{

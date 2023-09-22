@@ -1,5 +1,5 @@
 {% style %}
-  #quickView *:not(.product-buy){
+  #quickView *:not(.product-buy,.product-buy *){
       color:{{ section.settings.content_color }} !important;
       border-color:{{ section.settings.content_color }} !important;
   }
@@ -113,6 +113,7 @@
 {% schema %}
 {
   "name": "Quick View",
+  "limit": 1,
   "settings": [
     {
       "type": "color",

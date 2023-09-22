@@ -5,7 +5,10 @@
     }
   {% endstyle %}
 
-  <section id="modal" class="hidden z-[9999] w-full h-full fixed bottom-0 right-0 sm:justify-end justify-center sm:items-end items-center p-5">
+  <section
+    id="modal"
+    class="hidden z-[9999] w-full h-full fixed bottom-0 right-0 sm:justify-end justify-center sm:items-end items-center p-5"
+  >
     <!-- modal section -->
     <div class="absolute flex justify-end items-end h-auto w-full 2xl:max-w-[480px] sm:max-w-[375px] max-w-[320px] max-h-[90%]  mx-auto bg-body z-[99] overflow-auto">
       <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
@@ -23,7 +26,7 @@
                 loading: 'lazy',
                 sizes: '100',
                 widths: '165, 360, 535, 750, 1070, 1500',
-                class: 'w-full bottom-0 left-0   object-contain h-fit'
+                class: 'w-full bottom-0 left-0 object-contain h-fit'
             }}
           {% else %}
             {{ 'collection-1' | placeholder_svg_tag: 'w-full h-fit absolute bottom-0 left-0' }}
@@ -41,10 +44,10 @@
                   {{ block.settings.description_text }}
                 </span>
 
-                {% when 'form' %}
+              {% when 'form' %}
+                <div {{ block.shopify_attributes }}>
                   {% form 'customer', class: 'newsletter-form w-full flex flex-col' %}
                     <span
-                      {{ block.shopify_attributes }}
                       class="modal-form border rounded-[6px] w-full"
                     >
                       <input
@@ -60,12 +63,12 @@
                         placeholder="Email"
                       >
                     </span>
-  
+
                     <div class="submit form-input">
                       {% render 'btn-primary', src: 'Submit', class: 'w-full mt-[20px]', type: 'submit' %}
                     </div>
                   {% endform %}
-                </span>
+                </div>
               {% else %}
 
             {% endcase %}
@@ -141,6 +144,7 @@
     {
       "name": "t:section.main-modal.presets.name",
       "settings": {
+        "enable_modal": true,
         "image": "shopify:\/\/shop_images\/modal-main.jpg"
       },
       "blocks": [

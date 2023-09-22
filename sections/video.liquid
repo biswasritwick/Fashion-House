@@ -33,7 +33,7 @@
       style="background-color:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
     ></span>
 
-<div class="absolute left-0 top-0 h-full w-full video-container opacity-0 {% if section.settings.enable_banner == false %} video_active {% endif %} ">
+    <div class="absolute left-0 top-0 h-full w-full video-container opacity-0 {% if section.settings.enable_banner == false %} video_active {% endif %} ">
       {% if section.settings.demo_video != blank %}
         {{
           section.settings.demo_video
@@ -98,7 +98,7 @@
       "type": "range",
       "id": "container_height",
       "step": 10,
-      "max": 700,
+      "max": 800,
       "min": 100,
       "unit": "px",
       "label": "t:section.video.settings.container_height",
@@ -143,13 +143,13 @@
       "type": "checkbox",
       "id": "enable_banner",
       "label": "Enable Banner",
-      "default": false 
+      "default": false
     },
     {
       "type": "image_picker",
       "id": "background_image",
       "label": "t:section.video.settings.background_image"
-    },    
+    },
     {
       "type": "video",
       "id": "demo_video",
@@ -162,7 +162,6 @@
       "accept": ["youtube", "vimeo"],
       "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
     }
-    
   ],
   "presets": [
     {
@@ -173,7 +172,7 @@
         "overlay_color": "#000000",
         "demo_video": "",
         "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
-        "container_height": 600,
+        "container_height": 800,
         "margin_top": 0,
         "margin_bottom": 0
       }
