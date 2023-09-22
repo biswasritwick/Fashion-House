@@ -22,7 +22,7 @@
     width: 5px;
     border-radius: 20px;
   }
-  
+
   /* Track */
   .overflow-y-scroll::-webkit-scrollbar-track {
     background: #f2f2f2;
@@ -78,7 +78,7 @@
         <!-- cart & total -->
         <div class="flex flex-col gap-5 lg:gap-10 w-full">
           <!-- products -->
-          <div class="w-full {% if settings.container == 'boxed' %} container {% else %} container-fluid px-0 {% endif %} mx-auto" >
+          <div class="w-full {% if settings.container == 'boxed' %} container {% else %} container-fluid px-0 {% endif %} mx-auto">
             <div class="max-h-[500px] overflow-y-auto">
               <table
                 id="cart_table"
@@ -95,7 +95,10 @@
                 </thead>
                 <tbody>
                   {% for item in cart.items %}
-                    <tr class="cart-item-main border-t {% if forloop.last %}border-b{% endif %} border-font" data-key="{{ item.key }}">
+                    <tr
+                      class="cart-item-main border-t {% if forloop.last %}border-b{% endif %} border-font"
+                      data-key="{{ item.key }}"
+                    >
                       <td class="flex gap-3 relative p-5">
                         <figure class="relative">
                           <a href="{{ item.url }}" rel="nofollow">
@@ -121,7 +124,9 @@
                             </a>
                           </h5>
 
-                          <p class="text-sm md:text-base"> <span class="font-semibold">Size / color: </span> {{ item.variant.title }}</p>
+                          <p class="text-sm md:text-base">
+                            <span class="font-semibold">Size / color: </span> {{ item.variant.title }}
+                          </p>
                           {% if item.variant.available %}
                             <p class="flex items-center gap-2 font-semibold">
                               {% render 'icon-stock', class: 'w-5 h-5' %} In Stock
@@ -168,7 +173,7 @@
                       </td>
                       <td class="p-5">
                         <div class="quantity-counter-main w-full max-w-[200px]">
-                          <div class="wrapper">
+                          <div class="inner-wrapper">
                             <button
                               type="button"
                               class="decrease bg-transparent outline-none inline-flex h-full"
