@@ -22,7 +22,7 @@
     width: 5px;
     border-radius: 20px;
   }
-
+  
   /* Track */
   .overflow-y-scroll::-webkit-scrollbar-track {
     background: #f2f2f2;
@@ -78,9 +78,7 @@
         <!-- cart & total -->
         <div class="flex flex-col gap-5 lg:gap-10 w-full">
           <!-- products -->
-          <div
-            class="w-full {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
-          >
+          <div class="w-full {% if settings.container == 'boxed' %} container {% else %} container-fluid px-0 {% endif %} mx-auto" >
             <div class="max-h-[500px] overflow-y-auto">
               <table
                 id="cart_table"
@@ -88,20 +86,17 @@
               >
                 <thead class="text-left">
                   <tr>
-                    <th class="py-5">Product</th>
-                    <th class="py-5">Price</th>
-                    <th class="py-5">Quantity</th>
-                    <th class="py-5">Total</th>
-                    <th class="py-5"></th>
+                    <th class="p-5">Product</th>
+                    <th class="p-5">Price</th>
+                    <th class="p-5">Quantity</th>
+                    <th class="p-5">Total</th>
+                    <th class="p-5"></th>
                   </tr>
                 </thead>
                 <tbody>
                   {% for item in cart.items %}
-                    <tr
-                      class="cart-item-main border-t {% if forloop.last %}border-b{% endif %} border-font"
-                      data-key="{{ item.key }}"
-                    >
-                      <td class="flex gap-3 relative py-5">
+                    <tr class="cart-item-main border-t {% if forloop.last %}border-b{% endif %} border-font" data-key="{{ item.key }}">
+                      <td class="flex gap-3 relative p-5">
                         <figure class="relative">
                           <a href="{{ item.url }}" rel="nofollow">
                             {% if item.image %}
@@ -126,7 +121,7 @@
                             </a>
                           </h5>
 
-                          <p class="text-sm md:text-base">{{ item.variant.title }}</p>
+                          <p class="text-sm md:text-base"> <span class="font-semibold">Size / color: </span> {{ item.variant.title }}</p>
                           {% if item.variant.available %}
                             <p class="flex items-center gap-2 font-semibold">
                               {% render 'icon-stock', class: 'w-5 h-5' %} In Stock
@@ -136,7 +131,7 @@
                           {% endif %}
                         </div>
                       </td>
-                      <td class="py-5">
+                      <td class="p-5">
                         <div class="flex flex-col gap-2">
                           <p>
                             {% if item.original_price != item.final_price %}
@@ -171,7 +166,7 @@
                           </div>
                         </div>
                       </td>
-                      <td class="py-5">
+                      <td class="p-5">
                         <div class="quantity-counter-main w-full max-w-[200px]">
                           <div class="wrapper">
                             <button
@@ -199,18 +194,18 @@
                           </div>
                         </div>
                       </td>
-                      <td class="py-5">
+                      <td class="p-5">
                         <div class="line_item_price font-semibold text-[1.125rem]">
                           <span class="xl:hidden">Total:</span>{{ item.final_price | money }}
                         </div>
                       </td>
-                      <td class="py-5">
+                      <td class="p-5">
                         <div class="flex justify-end trash-item">
                           <a
                             href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
                             rel="nofollow"
                             aria-label="Delete {{ item.product.title }}"
-                            class="flex items-center gap-2 font-semibold"
+                            class="flex items-center gap-2 font-semibold underline"
                           >
                             {%- render 'icon-trash', class: 'stroke w-5 h-5' -%}
                             Remove

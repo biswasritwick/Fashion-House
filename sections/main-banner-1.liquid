@@ -8,6 +8,7 @@
     color:{{ section.settings.content_color }};
   }
 {% endstyle %}
+<<<<<<< HEAD
 <section class="shopify-section-{{ section.id }} main-banner-1">
   <div class="relative container py-10 mx-auto">
     <div class="lg:grid lg:grid-cols-12 flex flex-col gap-10 w-full">
@@ -27,6 +28,36 @@
                       | image_tag:
                         class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out'
                     }}
+=======
+<section class="shopify-section-{{ section.id }}">
+  <div class=" relative {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-10">
+    <div class="grid gap-10 image-grid">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'image_block' %}
+            <div
+              class="image-block {% if forloop.index == 2 %}flex justify-center items-center flex-col {% elsif forloop.index == 3 %} pl-0 md:pl-10{% else %}{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              <figure class="overflow-hidden duration-300 ease grayscale-0 hover:grayscale rounded-none hover:rounded-[100px] hover:md:rounded-[16px] hover:xl:rounded-[240px] {% if forloop.index != 2 %} h-full {% endif %}">
+                {% if block.settings.image != blank %}
+                  {{
+                    block.settings.image
+                    | image_url: width: 1000
+                    | image_tag:
+                      class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out'
+                  }}
+                {% else %}
+                  {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-[#ccc]' }}
+                {% endif %}
+              </figure>
+              {% if forloop.index == 2 %}
+                <div class="relative flex flex-col gap-5 md:items-start items-center md:justify-start justify-center md:text-left text-center">
+                  {% if block.settings['text-content'] != blank and forloop.index == 2 %}
+                    <p class="md:mr-10" style="color: {{ section.settings.content_color }}!important">
+                      {{ block.settings['text-content'] }}
+                    </p>
+>>>>>>> krishan-dev
                   {% else %}
                     {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-gray-300' }}
                   {% endif %}
