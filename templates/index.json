@@ -40,32 +40,9 @@
     },
     "announcement-bar": {
       "type": "announcement-bar",
-      "blocks": {
-        "logo": {
-          "type": "logo",
-          "settings": {
-          }
-        },
-        "top-text": {
-          "type": "text",
-          "settings": {
-            "top_text": "New Drop coming"
-          }
-        },
-        "link-text": {
-          "type": "link",
-          "settings": {
-            "link_url": "",
-            "link_text": "- 1.00pm EST"
-          }
-        }
-      },
-      "block_order": [
-        "logo",
-        "top-text",
-        "link-text"
-      ],
       "settings": {
+        "bar_height": 60,
+        "top_text": "New Drop coming - 1.00pm EST",
         "overlay_color": "#27272a",
         "overlay_value": 10,
         "content_color": "#ffffff"
@@ -127,14 +104,15 @@
     },
     "video": {
       "type": "video",
-      "settings": {
-        "container_height": 600,
-        "margin_top": 80,
-        "margin_bottom": 80,
+      "settings": {     
         "overlay_opacity": 4,
         "overlay_color": "#000000",
-        "background_image": "shopify:\/\/shop_images\/video-feature-img.jpg",
-        "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc"
+        "enable_banner": false,
+        "demo_video": "shopify:\/\/files\/videos\/hero_section_video.mp4",
+        "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+        "container_height": 800,
+        "margin_top": 100,
+        "margin_bottom": 100
       }
     },
     "collection-card": {
@@ -157,14 +135,14 @@
         "card-3": {
           "type": "card",
           "settings": {
-            "collection": "shapewear",
+            "collection": "swimwear",
             "image_position": "right"
           }
         },
         "card-4": {
           "type": "card",
           "settings": {
-            "collection": "trousers",
+            "collection": "shapewear",
             "image_position": "right"
           }
         }
@@ -181,7 +159,7 @@
         "heading_style": "style1",
         "section_heading": "<h2>Collection<\/h2>",
         "border_top": false,
-        "cards_height": 500,
+        "cards_height": 800,      
         "cards_to_show": 2,
         "slider_arrows": true,
         "button_text": "Shop Collection"
@@ -264,7 +242,8 @@
         "custome_title": "Formal wears Up to 30% Off",
         "title": false,
         "description": false,
-        "collection": "swimwear",
+        "image": "",
+        "collection": "",
         "text_color": "#ffffff",
         "overlay_color": "#3a3a3a",
         "overlay_opacity": 2,
