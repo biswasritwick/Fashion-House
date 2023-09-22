@@ -812,6 +812,8 @@
   
   
   
+  
+  
 const infoDivs = document.querySelectorAll('.info_title');
 
 if(infoDivs){
@@ -1031,10 +1033,10 @@ function productScroll(){
   window.addEventListener("scroll",(e)=>{
     if(productLeft.getBoundingClientRect().height > (productRight.getBoundingClientRect().height + 300)){
      
-    if(window.pageYOffset >= productDiv.getBoundingClientRect().top && window.pageYOffset < (productDiv.getBoundingClientRect().top + productDiv.getBoundingClientRect().height) ){
+    if(window.pageYOffset >= productDiv.getBoundingClientRect().top && window.pageYOffset < (productDiv.getBoundingClientRect().top + (productDiv.getBoundingClientRect().height - 200)) ){
       productRight.classList.add("scroll_active")
       productRight.classList.remove("scroll_bottom")
-      }else if(window.pageYOffset > (productDiv.getBoundingClientRect().top + productDiv.getBoundingClientRect().height)){
+      }else if(window.pageYOffset > (productDiv.getBoundingClientRect().top + (productDiv.getBoundingClientRect().height - 200))){
         productRight.classList.remove("scroll_active")
         productRight.classList.add("scroll_bottom")  
       }
@@ -1112,6 +1114,8 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
 
 
 

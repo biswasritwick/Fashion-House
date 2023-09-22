@@ -19,7 +19,7 @@
         }
 
          #header_main:hover:after,header#header_main.sticky-active:after,header.search-active:after{
-            background:{{ section.settings.header_bg }};
+            background-color:{{ section.settings.header_bg }};
          }
 
          #nav_link_list::-webkit-scrollbar{
@@ -82,7 +82,7 @@
 
         header.hamburger-active:after{
           opacity:1 !important;
-          background:{{ section.settings.header_bg }};
+          background-color:{{ section.settings.header_bg }};
                 }
          #megaBlogSwiper .article_card_main{
           border-color:{{ section.settings.header_content_color }} !important;
@@ -403,7 +403,7 @@
             <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
               Search
               {% render 'icon-search',
-                class: 'hover:opacity-70 ease-in-out duration-150 w-5 h-5 xl:w-6 xl:h-6 stroke'
+                class: 'hover:opacity-50 opacity-80 ease-in-out duration-150 w-5 h-5 xl:w-6 xl:h-6 stroke'
               %}
             </button>
           </li>

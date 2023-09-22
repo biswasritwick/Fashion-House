@@ -19,7 +19,7 @@
             class="bg-header left-0 top-0 absolute w-full pt-[40px] pb-[120px] mega-item-main scale-y-0 origin-top ease-in-out duration-200 z-10 hover:scale-y-100 hover:opacity-100"
           >
             <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-              <div class="flex flex-col gap-6 justify-between">
+              <div class="flex flex-col gap-10 justify-between">
                 <div class="mega-top">
                   {% case block.settings.mega_top %}
                     {% when 'top_banner' %}
@@ -70,6 +70,9 @@
                           <div class="swiper-button-prev"></div>
                           <div class="swiper-button-next"></div>
                         </div>
+                        <a href="{{ blog.url }}" rel="nofollow" class="inline-block mt-5">
+                          {% render 'btn-secondary', src: 'View Blog' %}
+                        </a>
                       </div>
                     {% when 'map' %}
                       <div class="mega-map h-[300px] w-full relative overflow-hidden">
@@ -208,9 +211,9 @@
                         </ul>
                       {% endif %}
                     {% when 'collection_list' %}
-                      <ul class="grid grid-cols-2 gap-[20px]">
+                      <ul class="grid grid-cols-12 w-1/3 gap-x-4 gap-y-2 w-fit">
                         {% for collection in block.settings.featured_collections limit: 8 %}
-                          <li>
+                          <li class="w-fit col-span-6">
                             <a href="{{ collection.url }}" rel="nofollow">
                               <p class="!text-lg duration-150 ease-in-out hover:opacity-80">{{ collection.title }}</p>
                             </a>
@@ -220,9 +223,12 @@
                     {% when 'contact_info' %}
                       <div>
                         <p>Contact Us</p>
-                        <div class="flex flex-col gap-1 mt-3">
+                        <div class="flex flex-col gap-3 mt-5">
                           {% if shop.address != blank %}
-                            <p>{{ shop.address.summary }}</p>
+                            <p class="flex items-center gap-3">
+                              {% render 'icon-location', class: 'w-4 h-4 stroke' -%}
+                              {{- shop.address.summary }}
+                            </p>
                           {% endif %}
                           {% if shop.phone != blank %}
                             <a href="tel:{{ shop.phone }}" class="text-sm hover:underline" rel="nofollow">
