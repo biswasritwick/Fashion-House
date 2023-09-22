@@ -32,7 +32,9 @@
 <section
   id="collection-{{ section.id }}-banner"
   class="section collection-banner relative overflow-hidden bg-center bg-cover bg-no-repeat scroll-animation"
-  style="background-image: url('{{ collection.image | image_url }}'); margin-top: {{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
+  style="{% if section.settings.image != blank %} background-image: url('{{ section.settings.image | image_url }}'); {% else %}
+  background-image: url('{{ collection.image | image_url }}'); {% endif %} margin-top: {{ section.settings.section_margin_top }}px;
+  margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
   {% if collection.image == blank %}
     <div class="w-full h-full absolute top-0 left-0 z-10">
@@ -113,6 +115,11 @@
       "default": 0,
       "label": "t:section.collection-banner.settings.section_margin_bottom",
       "unit": "px"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Select Image"
     },
     {
       "type": "range",

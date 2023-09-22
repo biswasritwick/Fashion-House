@@ -20,15 +20,15 @@
   style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
 >
   <div class="relative  flex xl:flex-row flex-col items-center gap-10 2xl:h-[800px] xl:h-[600px]">
-    <div class="relative z-10 flex flex-col gap-[15px] text-center xl:items-start items-center w-full xl:px-[15px] heading {% case section.settings.background_position %}{% when "left" %}xl:text-right{% when "center" %}xl:text-center{% when "right" %}xl:text-left{% else %}{% endcase %}">
+    <div class="relative z-10 flex flex-col gap-[15px] text-center xl:items-start items-center w-full xl:px-[15px] heading xl:text-left">
       
             <h2 class="leading-none">{{ page.title }}</h2>
             <p class="2xl:w-1/4 lg:w-1/2 w-full">
               {{ page.content }}
             </p>
     </div>
-    <div class="flex xl:absolute relative xl:top-0 xl:left-0 w-full h-full {% case section.settings.background_position %}{% when 'right' %}justify-end{% when 'center' %}justify-center{% when 'left' %}justify-start{% else %}{% endcase %}">
-      <div class="{% if section.settings.background_position == "center" %}xl:w-full{% else %}xl:w-4/6{% endif %}  w-full">
+    <div class="flex xl:absolute relative xl:top-0 xl:left-0 w-full h-full justify-end">
+      <div class="xl:w-4/6  w-full">
         {% if section.settings.image %}
           {{
             section.settings.image
@@ -47,7 +47,7 @@
   </div>
 
   <div class="flex justify-center items-center text-center md:mt-20 mt-10">
-    <h3>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa.</h3>
+    <h3>{{ section.settings.text_content }}</h3>
   </div>
 </section>
 
@@ -76,30 +76,16 @@
       "default": 40
     },
     {
-      "type": "select",
-      "id": "background_position",
-      "label": "t:section.about-us.settings.background_position.label",
-      "options": [
-        {
-          "label": "t:section.about-us.settings.background_position.options.right",
-          "value": "right"
-        },
-        {
-          "label": "t:section.about-us.settings.background_position.options.left",
-          "value": "left"
-        },
-        {
-          "label": "t:section.about-us.settings.background_position.options.center",
-          "value": "center"
-        }
-      ]
-    },
-    {
           "type": "image_picker",
           "id": "image",
-          "label": "t:section.about-us.settings.image.label",
-          "info": "t:section.about-us.settings.image.info"
-        }
+          "label": "t:section.about-us.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "text_content",
+      "label": "t:section.about-us.settings.text_content",
+      "default": "Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa."
+    }
   ],
   "presets": [
     {
