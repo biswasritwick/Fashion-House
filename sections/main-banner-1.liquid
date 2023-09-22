@@ -17,7 +17,7 @@
   }
 {% endstyle %}
 <section class="shopify-section-{{ section.id }}">
-  <div class=" relative container py-10 mx-auto">
+  <div class=" relative {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-10">
     <div class="grid gap-10 image-grid">
       {% for block in section.blocks %}
         {% case block.type %}

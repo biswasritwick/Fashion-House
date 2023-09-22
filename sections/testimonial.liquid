@@ -1,6 +1,6 @@
 {% style %}
   .testimonial-{{ section.id }} .card{
-    padding:{{ section.settings.item_padding }}px;
+    padding:{{ section.settings.section_height }}px 8%;
   }
     .testimonial-{{ section.id }}{
       margin-top:{{ section.settings.section_margin_top }}px;
@@ -11,15 +11,15 @@
         margin-top:{{ section.settings.section_margin_top | divided_by: 2 }}px;
         margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
       }
-      .testimonial-{{ section.id }} .card{
-    padding:0;
-  }
     }
 
     @media screen and (max-width:767px){
       .testimonial_main .swiper-slide .text{
       font-size:1.5rem !important;
-    }
+      }
+      .testimonial-{{ section.id }} .card{
+        padding:{{ section.settings.section_height | divided_by: 2 }}px 8%;
+      }
     }
 {% endstyle %}
 <section class="testimonial-{{ section.id }} testimonial_main">
@@ -37,11 +37,7 @@
                   <p class="mb-4">{{ block.settings.name }}</p>
                   <div class="flex justify-center">
                     {% if block.settings.rating != blank %}
-                      <div
-                        class="flex items-center gap-[5px] star-rating"
-                        data-star="{{ block.settings.rating }}"
-                        style="color:{{ block.settings.text_color }};"
-                      >
+                      <div class="flex items-center gap-[5px] star-rating"  data-star="{{ block.settings.rating }}" style="color:{{ block.settings.text_color }};">
                         {% render 'icon-star' %}
                         {% render 'icon-star' %}
                         {% render 'icon-star' %}

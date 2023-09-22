@@ -3,25 +3,29 @@
     background-color: var(--body-background);
   }
   .{{ section.id }}{
-    margin-top: {{ section.settings.margin_top }}px;
-    margin-bottom: {{ section.settings.margin_bottom }}px;
+    border-top: 1px solid var(--form-border-color);
+    border-bottom: 1px solid var(--form-border-color);
+    margin-top: {{ section.settings.section_margin_top }}px;
+    margin-bottom: {{ section.settings.section_margin_bottom }}px;
   }
-
+  .{{ section.id }} .form-image{
+    border-left: 1px solid var(--form-border-color);
+  }
     @media screen and (max-width:980px) {
       .{{ section.id }}{
-      margin-top: {{ section.settings.margin_top | divided_by: 2 }}px;
-      margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px;
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px;
     }
   }
 {% endstyle %}
 
 <section class="main-login relative mx-auto w-full {{ section.id }}">
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-    <div class="w-full flex lg:flex-row flex-col-reverse justify-around items-center gap-[20px] lg:gap-[80px]">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid px-0{% endif %} mx-auto">
+    <div class="w-full flex lg:flex-row flex-col-reverse justify-around items-center">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image' %}
-            <div class="lg:w-1/2 w-full" {{ block.shopify_attributes }}>
+            <div class="lg:w-1/2 w-full form-image" {{ block.shopify_attributes }}>
               <div>
                 {% if block.settings.form_image %}
                   {{
@@ -31,7 +35,7 @@
                       loading: 'lazy',
                       sizes: '100',
                       widths: '165, 360, 535, 750, 1070, 1500',
-                      class: 'object-contain w-full lg:h-[700px] md:h-[400px] h-[320px]'
+                      class: 'lg:object-cover object-contain w-full lg:h-[700px] md:h-[400px] h-[320px]'
                   }}
                 {% else %}
                   {{
@@ -43,14 +47,14 @@
             </div>
           {% when 'form' %}
             <div {{ block.shopify_attributes }} class="lg:w-1/2 w-full">
-              <div class="w-full relative overflow-hidden px-[1px]" id="login_form">
-                <div class="flex flex-col gap-2 lg:gap-3 lg:max-w-lg text-left">
+              <div class="w-full relative overflow-hidden max-w-[760px] mx-auto px-5 md:px-10" id="login_form">
+                <div class="flex flex-col gap-2 lg:gap-3  text-left">
                   <h3 class=""> {{ block.settings.title }}</h3> {{ block.settings.description }}
                 </div>
 
                 {%- form 'customer_login',
                   novalidate: 'novalidate',
-                  class: 'flex flex-col my-[20px] w-full lg:max-w-lg'
+                  class: 'flex flex-col my-[20px] w-full '
                 -%}
                   {% if form.errors %}
                     <span class="mb-[20px] error_main">
@@ -115,7 +119,7 @@
                   </div>
                 {%- endform -%}
               </div>
-              <div class="reset-password-container hidden w-full h-full z-[99] md:px-0 py-[20px] lg:max-w-lg">
+              <div class="reset-password-container hidden max-w-[760px] mx-auto w-full h-full z-[99] px-5 md:px-10 py-[20px]">
                 {% form 'recover_customer_password' %}
                   <h3 class="text-[1.5rem] md:text-[2rem] lg:text-[2.5rem] mb-4">
                     {{ 'main-login.forgot_pw' | t }}
@@ -156,7 +160,7 @@
   "settings": [
     {
       "type": "range",
-      "id": "margin_top",
+      "id": "section_margin_top",
       "min": 0,
       "max": 100,
       "step": 10,
@@ -166,7 +170,7 @@
     },
     {
       "type": "range",
-      "id": "margin_bottom",
+      "id": "section_margin_bottom",
       "min": 0,
       "max": 100,
       "step": 10,

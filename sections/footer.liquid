@@ -342,7 +342,7 @@
             </ul>
           </div>
           <div class="flex xl:flex-row flex-col items-center gap-10">
-            <span class="flex flex-wrap gap-[5px] justify-center lg:justify-start">
+            <span class="flex flex-wrap gap-7 justify-center lg:justify-start">
               {% for type in shop.enabled_payment_types -%}
                 {{ type | payment_type_svg_tag: class: 'w-[40px] app_payments' }}
               {% endfor %}
