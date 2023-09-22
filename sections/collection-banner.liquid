@@ -29,19 +29,36 @@
 {% endstyle %}
 
 {% assign collection = section.settings.collection %}
-<section id="collection-{{ section.id }}-banner" class="section collection-banner relative overflow-hidden bg-center bg-cover bg-no-repeat scroll-animation"
-  style="background-image: url('{{ collection.image | image_url }}'); margin-top: {{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;">
+<section
+  id="collection-{{ section.id }}-banner"
+  class="section collection-banner relative overflow-hidden bg-center bg-cover bg-no-repeat scroll-animation"
+  style="
+    {% if section.settings.image != blank %} background-image: url('{{ section.settings.image | image_url }}'); {% else %}
+    background-image: url('{{ collection.image | image_url }}'); {% endif %} margin-top: {{ section.settings.section_margin_top }}px;
+    margin-bottom:{{ section.settings.section_margin_bottom }}px;
+  "
+>
   {% if collection.image == blank %}
     <div class="w-full h-full absolute top-0 left-0 z-10">
       {{ 'lifestyle-2' | placeholder_svg_tag: ' mx-auto w-full bg-white' }}
     </div>
   {% endif %}
-  <span class=" absolute top-0 left-0 w-full h-full z-20" style="background:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"></span>
-  <div class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40" style="padding-top:{{ section.settings.section_padding }}px;padding-bottom:{{ section.settings.section_padding }}px;">
+  <span
+    class=" absolute top-0 left-0 w-full h-full z-20"
+    style="background:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
+  ></span>
+  <div
+    class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40"
+    style="padding-top:{{ section.settings.section_padding }}px;padding-bottom:{{ section.settings.section_padding }}px;"
+  >
     {% assign collection = section.settings.collection %}
 
-    <div class="flex flex-col gap-[20px] banner-inner" style=" text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
-      align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+    <div
+      class="flex flex-col gap-[20px] banner-inner"
+      style="
+        text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
+        align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
+      "
       data-handle="{{ collection.handle }}"
     >
       {% if section.settings.custome_title != blank %}
@@ -68,10 +85,11 @@
           {% endif %}
         </span>
       {% endif %}
-      <div class="shop-button"> 
+      <div class="shop-button">
         <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
-          {% render 'hover-link', src: 'Shop Now', color: 'white' %} {% render 'fashion-arrow' %}
-        </a>  
+          {% render 'hover-link', src: 'Shop Now', color: 'white' %}
+          {% render 'fashion-arrow' %}
+        </a>
       </div>
     </div>
   </div>
@@ -100,6 +118,11 @@
       "default": 0,
       "label": "t:section.collection-banner.settings.section_margin_bottom",
       "unit": "px"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Select Image"
     },
     {
       "type": "range",

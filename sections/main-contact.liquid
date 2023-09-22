@@ -34,7 +34,7 @@
     <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
       <div class="grid grid-cols-12">
         <div class="xl:col-span-6 col-span-12 md:my-12 my-6">
-          {% form 'activate_customer_password', class: '' %}
+          {% form 'contact' %}
             <h3 class="md:leading-none md:text-left text-center">
               {{ section.settings.contact_title }}
             </h3>
@@ -98,9 +98,7 @@
               {% else %}
                 {% assign buttonText = 'Submit' %}
               {% endif %}
-              <button type="submit">
-                {% render 'btn-primary', src: buttonText, class: 'w-full rounded-full' %}
-              </button>
+                {% render 'btn-primary', src: buttonText, class: 'w-full rounded-full', type: 'submit' %}
             </div>
             <ul>
               {% for error in form.errors %}
