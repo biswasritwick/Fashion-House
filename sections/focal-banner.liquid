@@ -30,10 +30,7 @@
         {% else %}
           {{ 'lifestyle-1' | placeholder_svg_tag: 'w-full h-full' }}
         {% endif %}
-        <div
-          class="banner-overlay absolute left-0 top-0 w-full h-full pointer-events-none"
-          style="background-color:{{ section.settings.overlay_color }}; opacity:calc({{ section.settings.overlay_opacity }}/10);"
-        ></div>
+        <div class="banner-overlay absolute left-0 top-0 w-full h-full pointer-events-none" style="background-color:{{ section.settings.overlay_color }}; opacity:calc({{ section.settings.overlay_opacity }}/10);"></div>
       </div>
       <div class="focal_points_main w-full h-full absolute left-0 top-0 z-50">
         <!-- focal image -->
@@ -42,8 +39,7 @@
               {% when 'focal_point' %}
                 {% comment %} focal point {% endcomment %}
                 {% assign product = block.settings.focal_product %}
-                <div
-                  class="z-50 absolute focal_outer"
+                <div class="z-50 absolute focal_outer"
                   style="top :{{ block.settings.image.presentation.focal_point.y }}%; left :{{ block.settings.image.presentation.focal_point.x }}%;"
                 >
                   <div class="relative focal-point min-w-10 min-h-10 rounded-full">
@@ -54,10 +50,8 @@
                         class=" w-[40px] h-[40px] bg-red-400 block opacity-0 pointer-events-auto md:pointer-events-none left-0 absolute top-0"
                       ></a>
                     </button>
-                    <div
-                      class="bg-white  lg:p-[10px] md:p-[6px] focal-content lg:w-[292px] md:w-[250px] lg:h-[120px] md:h-[100px] absolute {% if block.settings.image.presentation.focal_point.x >= 50 %}right-0{% endif %} {% if block.settings.image.presentation.focal_point.y >= 50 %} bottom-0 translate-y-[-50px] translate-x-[-50px] {% endif %}"
-                      focal-handel="{{ product.handle }}"
-                    >
+                    <div class="bg-white  lg:p-[10px] md:p-[6px] focal-content lg:w-[292px] md:w-[250px] lg:h-[120px] md:h-[100px] absolute {% if block.settings.image.presentation.focal_point.x >= 50 %}right-0{% endif %} {% if block.settings.image.presentation.focal_point.y >= 50 %} bottom-0 translate-y-[-50px] translate-x-[-50px] {% endif %}"
+                      focal-handel="{{ product.handle }}">
                       <div class="flex lg:gap-[10px] md:gap-[10px] items-center lg:h-[100px] md:h-[88px]">
                         <div class="block ">
                           {% if product.images != blank %}
@@ -80,9 +74,7 @@
                           </p>
                           <p class="lg:!text-[1rem] md:!text-[0.875rem]">{{ product.price | money_with_currency }}</p>
                           <div class="flex items-center gap-2">
-                            <a class=" text-[#5A9DE5] lg:!text-[1rem] md:!text-[0.875rem]" href="{{ product.url }}"
-                              >View Product</a
-                            >
+                            <a class=" text-[#5A9DE5] lg:!text-[1rem] md:!text-[0.875rem]" href="{{ product.url }}">View Product</a>
                             {% render 'icon-focal-arrow' %}
                           </div>
                         </div>
