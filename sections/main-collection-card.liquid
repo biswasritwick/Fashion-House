@@ -6,7 +6,7 @@
 <section
   id="main-collection-card"
   class="border-font"
-  style="margin-bottom: {{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.padding_top }}px;{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
+  style="padding-bottom: {{ section.settings.padding_bottom }}px; padding-top: {{ section.settings.padding_top }}px;{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     {% case section.settings.heading_style %}
@@ -15,7 +15,7 @@
           {{ section.settings.section_heading }}
         </span>
       {% when 'style2' %}
-        <span class="text-center mb-5">
+        <span class="text-center mb-5 block">
           {{ section.settings.section_heading }}
         </span>
       {% else %}
@@ -87,26 +87,26 @@
       "options": [
         {
           "value": "style1",
-          "label": "Style 1"
+          "label": "t:section.main-collection-card.settings.heading_style.style_1"
         },
         {
           "value": "style2",
-          "label": "Style 2"
+          "label": "t:section.main-collection-card.settings.heading_style.style_2"
         }
       ],
       "default": "style1",
-      "label": "Heading Style"
+      "label": "t:section.main-collection-card.settings.heading_style.label"
     },
     {
       "type": "richtext",
       "id": "section_heading",
-      "label": "Section Heading",
+      "label": "t:section.main-collection-card.settings.section_heading",
       "default": "<h4>Shop by Collection</h4>"
     },
     {
       "type": "checkbox",
       "id": "border_top",
-      "label": "Enable Border Top",
+      "label": "t:section.main-collection-card.settings.border_top",
       "default": true
     },
     {
@@ -162,24 +162,24 @@
         {
           "type": "image_picker",
           "id": "featured_image",
-          "label": "Card Featured Image"
+          "label": "t:section.main-collection-card.blocks.card.settings.featured_image"
         },
         {
           "type": "select",
           "id": "image_position",
-          "label": "Image Position",
+          "label": "t:section.main-collection-card.blocks.card.settings.image_position.label",
           "options": [
             {
               "value": "left",
-              "label": "Left"
+              "label": "t:section.main-collection-card.blocks.card.settings.image_position.left"
             },
             {
               "value": "center",
-              "label": "center"
+              "label": "t:section.main-collection-card.blocks.card.settings.image_position.center"
             },
             {
               "value": "right",
-              "label": "right"
+              "label": "t:section.main-collection-card.blocks.card.settings.image_position.right"
             }
           ],
           "default": "right"

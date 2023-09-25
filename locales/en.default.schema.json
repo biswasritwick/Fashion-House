@@ -49,7 +49,10 @@
       }
     },
     "legal": {
-      "name": "Legal"
+      "name": "Legal",
+      "settings": {
+        "logo": "Logo"
+      }
     },
     "main-404": {
       "name": "Main 404",
@@ -136,52 +139,21 @@
     "main-banner-1": {
       "name": "Main Banner One",
       "settings": {
-        "margin_top": "Margin Top",
-        "margin_bottom": "Margin Bottom",
-        "section_height": "Section Height"
+        "section_margin_top": "Margin Top",
+        "section_margin_bottom": "Margin Bottom",
+        "background_color": "Background Color",
+        "content_color": "Content Color", 
+        "banner_text": "Section Title"
       },
       "blocks": {
-        "banner_one": {
-          "name": "Banner Option 1",
-          "settings": {
-            "banner_title": "Title",
-            "bg_image": "Banner Background Image",
-            "text_img": "Background Text Image",
-            "background": "Background",
-            "banner_heading_color": "Text Color",
-            "slider_text_alignment": {
-              "label": "Slider Text Alignment",
-              "options": {
-                "start": "Top",
-                "center": "Center",
-                "end": "Bottom"
-              }
-            },
-            "button_text": "Banner Button Text",
-            "banner_button_url": "Banner Button URL"
-          }
-        },
-        "banner_two": {
-          "name": "Banner Option 2",
-          "settings": {
-            "banner_bg": "Background Gradient",
-            "featured_image": "Featured Image",
-            "slider_text_alignment": {
-              "label": "Slider Text Alignment",
-              "options": {
-                "start": "Top",
-                "center": "Center",
-                "end": "Bottom"
-              }
-            },
-            "banner_para": "Banner Paragraph",
-            "primary_button_text": "Banner Button text",
-            "banner_button_url": "Banner button url"
-          }
+        "image_block": "Image Block",
+        "text_block": "Text Block",
+        "settings": {
+          "image": "Image",
+          "text_content": "Section Paragraph",
+          "button_text": "Button Text",
+          "button_url": "Button Url"
         }
-      },
-      "presets": {
-        "name": "Main Banner One"
       }
     },
     "main-banner": {
@@ -218,6 +190,8 @@
         "margin_bottom": "Margin Bottom",
         "featured_image": "Featured Image",
         "show_date": "Show Date",
+        "stickey_content": "Stickey Content",
+        "content_color": "Content Color",
         "show_author": "Show Author",
         "number_of_blog_per_page": "Blog posts per page"
       }
@@ -244,9 +218,14 @@
       "settings": {
         "section_margin_top": "Section Margin Top",
         "section_margin_bottom": "Section Margin Bottom",
+        "all_collection_page": "All Collections Page",
+        "title": "Section Title",
+        "image1": "Featured Image 1",
+        "image2": "Featured Image 2",
         "banner_image": "Select Feature Image",
         "overlay_color": "Overlay Color",
         "overlay_opacity": "Overlay Opacity",
+        "collection":"Featured Collection",
         "text_align": {
           "label": "Text Align",
           "options": {
@@ -285,6 +264,13 @@
         },
         "padding_top": "Margin Top",
         "padding_bottom": "Margin Bottom",
+        "heading_style": {
+          "label": "Heading Style",
+          "style_1": "Style 1",
+          "style_2": "Style 2"
+        },
+        "section_heading": "Section Heading",
+        "border_top": "Enable Border Top",
         "cards_height": "Cards Height",
         "content_color": "Content Color",
         "overlay_color": "Overlay Color",
@@ -298,7 +284,14 @@
         "card": {
           "name": "Card",
           "settings": {
-            "collection": "Select Collection"
+            "collection": "Select Collection",
+            "featured_image": "Card Featured Image",
+            "image_position": {
+              "label": "Image Position",
+              "left": "Left", 
+              "center": "Center", 
+              "right": "Right"
+            }
           }
         }
       },
@@ -530,11 +523,18 @@
       "settings": {
         "section_margin_top": "Section Margin Top",
         "section_margin_bottom": "Section Margin Bottom",
-        "products_per_row": "Products per Row"
+        "products_per_row": "Products per Row",
+        "stickey_bar": "Stickey Bar",
+        "enable_sticky_bar": "Enable Sticky Bar",
+        "bar_bg": "Sticky Bar Background Color",
+        "bar_content": "Sticky Bar Content Color",
+        "product_zoom_feature": "Product Zoom Feature",
+        "enable_zoom_feature": "Enable Zoom Feature"
       },
       "blocks": {
         "title": "Product Title",
         "vendor": "Product Vendor",
+        "stock": "Stock Status",
         "description": "Description",
         "features": "Features",
         "share": "Share",
@@ -729,35 +729,17 @@
     "testimonial": {
       "name": "Testimonial",
       "settings": {
-        "margin_top": "Margin Top",
-        "margin_bottom": "Margin Bottom",
-        "padding": "Section Padding",
-        "style": {
-          "label": "Select Testimonial Style",
-          "options": {
-            "style1": "Style 1",
-            "style2": "Style 2"
-          }
-        },
-        "featured_image": "Featured Image"
+        "section_margin_top": "Margin Top",
+        "section_margin_bottom": "Margin Bottom",
+        "section_height": "Section Height"
       },
       "blocks": {
-        "item": {
-          "name": "Testimonial Item",
-          "settings": {
-            "customer_image": "Customer Image",
-            "item_bg": "Background",
-            "text_color": "Text Color",
-            "rating": "Star Rating",
-            "title": "Title",
-            "text": "Text",
-            "customer": "User Name",
-            "date": "Date"
-          }
+        "name": "Slide",
+        "settings": {
+          "text_content":"Text Content",
+          "rating": "Rating",
+          "name": "Name"
         }
-      },
-      "presets": {
-        "name": "Testimonial"
       }
     },
     "video": {
@@ -859,6 +841,7 @@
       "settings": {
         "bar_height": "Announcement Bar Height",
         "top_bar_bg": "Background Image",
+        "top_text": "Top Text",
         "overlay_color": "Overlay Color",
         "overlay_value": "Overlay Value",
         "content_color": "Content Color"
@@ -885,6 +868,37 @@
       },
       "presets": {
         "name": "Brand List"
+      }
+    },
+    "brands": {
+      "name": "Brands",
+      "settings": {
+        "section_margin_top": "Section Margin Top",
+        "section_margin_bottom": "Section Margin Bottom",
+        "section_heading": "Section Heading"
+      },
+      "blocks":{
+        "name": "Icon",
+        "settings": {
+          "icon": "Logo"
+        }
+      }
+    },
+    "focal-banner": {
+      "name": "Focal Banner", 
+      "settings": {
+        "margin_top": "Section Margin Top",
+        "margin_bottom": "Section Margin Bottom",
+        "background_image": "Background Image",
+        "overlay_color": "Overlay Color",
+        "overlay_opacity": "Overlay Opacity"
+      },
+      "blocks": {
+        "name": "Focal Point",
+        "settings":{
+          "image": "Focal Image",
+          "focal_product": "Select Focal Product"
+        }
       }
     },
     "breadcrumb": {
@@ -916,6 +930,9 @@
         "section_margin_bottom": "Section Margin Bottom",
         "section_padding": "Section Padding",
         "collection": "Collection",
+        "custome_title": "Custome Title",
+        "title": "Show Collection Title",
+        "description": "Show Collection Description",
         "text_color": "Content Color",
         "overlay_color": "Overlay Color",
         "overlay_opacity": "Overlay Opacity",
@@ -1017,6 +1034,23 @@
         }
       }
     },
+    "instagram":{
+      "name":"Instagram",
+      "settings":{
+        "margin_top": "Margin Top", 
+        "margin_bottom": "Margin Bottom",
+        "section_heading": "Section Heading",
+        "social_tag": "Instagram Handle",
+        "social_url": "Social Handle URL"
+      }, 
+      "blocks":{
+        "name": "Image Block",
+        "settings": {
+          "image": "Featured Image",
+          "link": "Link"
+        }
+      }
+    },
     "header": {
       "name": "Header",
       "settings": {
@@ -1024,7 +1058,16 @@
         "margin_bottom": "Margin Bottom",
         "sticky_header": "Enable Sticky Header",
         "header_bg": "Header Background Color",
-        "header_content_color": "Header Content Color"
+        "header_content_color": "Header Content Color",
+        "Responsive_link_icons": "Responsive Link Icons",
+        "link_icon_1": "Link icon 1",
+        "link_icon_2": "Link icon 2",
+        "link_icon_3": "Link icon 3",
+        "link_icon_4": "Link icon 4",
+        "link_icon_5": "Link icon 5",
+        "link_icon_6": "Link icon 6",
+        "link_icon_7": "Link icon 7",
+        "link_icon_info": "Adds icon in responsive to link"
       },
       "blocks": {
         "mega-item": {
@@ -1128,6 +1171,8 @@
         "section_margin_bottom": "Margin Bottom",
         "background_color": "Select Background color",
         "featured_blog": "Featured Blog",
+        "stickey_content": "Stickey Content",
+        "content_color": "Content Color",
         "show_date": "Show Date",
         "show_author": "Show Author",
         "post_row_limit": "Blog in Grid Row",
@@ -1151,7 +1196,15 @@
       "name": "New Marquee",
       "settings": {
         "section_margin_top": "Section Margin Top",
-        "section_margin_bottom": "Section Margin Bottom"
+        "section_margin_bottom": "Section Margin Bottom",
+        "block_background": {
+          "label": "Block Background",
+          "even": "Even", 
+          "odd": "Odd"
+        },
+        "reverse_direction": "Reverse Direction",
+        "background_color": "Background Color",
+        "content_color": "Content Color"
       },
       "blocks": {
         "marquee_block": {

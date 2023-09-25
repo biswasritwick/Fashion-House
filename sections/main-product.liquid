@@ -32,10 +32,7 @@
         }
      }
 {% endstyle %}
-<section
-  id="main-product"
-  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;"
->
+<section id="main-product" style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;">
   {% render 'product-template-one', section: section %}
   {% if section.settings.enable_sticky_bar == true %}
     {% render 'product_sticky' %}
@@ -77,35 +74,35 @@
     },
     {
       "type": "header",
-      "content": "Sticky Bar"
+      "content": "t:section.main-product.settings.stickey_bar"
     },
     {
       "type": "checkbox",
       "id": "enable_sticky_bar",
       "default": true,
-      "label": "Enable Sticky Bar"
+      "label": "t:section.main-product.settings.enable_sticky_bar"
     },
     {
       "type": "color",
       "id": "bar_bg",
       "default": "#000",
-      "label": "Sticky Bar Background Color"
+      "label": "t:section.main-product.settings.bar_bg"
     },
     {
       "type": "color",
       "id": "bar_content",
       "default": "#fff",
-      "label": "Sticky Bar Content Color"
+      "label": "t:section.main-product.settings.bar_content"
     },
     {
       "type": "header",
-      "content": "Product Zoom Feature"
+      "content": "t:section.main-product.settings.product_zoom_feature"
     },
     {
       "type": "checkbox",
       "id": "enable_zoom_feature",
       "default": true,
-      "label": "Enable Zoom Feature"
+      "label": "t:section.main-product.settings.enable_zoom_feature"
     }
   ],
   "blocks": [
@@ -123,6 +120,11 @@
       "name": "t:section.main-product.blocks.description",
       "limit": 1,
       "type": "description"
+    },
+    {
+      "name": "t:section.main-product.blocks.stock",
+      "limit": 1,
+      "type": "stock"
     },
     {
       "name": "t:section.main-product.blocks.features",

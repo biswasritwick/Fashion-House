@@ -31,17 +31,17 @@
     class="contact-section border-t border-b  flex justify-start gap-20 items-start {% if settings.container == 'boxed' %}container mx-auto{% else %}container-fluid px-0{% endif %}"
     style="border-color: {{ section.settings.border_color }}"
   >
-    <div class="w-full">
-      <div class="grid xl:grid-cols-2">
-        <div class="max-w-[800px] mx-auto md:px-10 px-5 md:pt-10 pt-6 md:pb-20 pb-10">
+    <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
+      <div class="grid grid-cols-12">
+        <div class="xl:col-span-6 col-span-12 md:my-12 my-6 2xl:w-4/5 xl:w-[90%]">
           {% form 'contact' %}
             <h3 class="md:leading-none md:text-left text-center">
               {{ section.settings.contact_title }}
             </h3>
-            <p class="lg:py-5 py-4 md:text-left text-center">
+            <p class="lg:py-5 py-4 md:text-left text-center 2xl:w-4/5">
               {{ section.settings.contact_subtext }}
             </p>
-            <div class="mb-[40px] xl:w-5/6 w-full">
+            <div class="mb-[40px] w-full">
               <ul class="flex flex-col gap-8 xxs:max-sm:gap-5 px-[1px]">
                 <li>
                   <label for="firstname" class="">{{ 'main-contact.first_name' | t }}</label>
@@ -92,13 +92,13 @@
                 </li>
               </ul>
             </div>
-            <div class="flex xl:justify-start justify-center items-center xxs:max-xl:place-content-center xl:w-5/6 w-full">
+            <div class="flex xl:justify-start justify-center items-center xxs:max-xl:place-content-center  w-full">
               {% if section.settings.button_text != blank %}
                 {% assign buttonText = section.settings.button_text %}
               {% else %}
                 {% assign buttonText = 'Submit' %}
               {% endif %}
-                {% render 'btn-primary', src: buttonText, class: 'w-full rounded-full', type: 'submit' %}
+              {% render 'btn-primary', src: buttonText, class: 'w-full rounded-full', type: 'submit' %}
             </div>
             <ul>
               {% for error in form.errors %}
@@ -113,7 +113,7 @@
             </ul>
           {% endform %}
         </div>
-        <div class="">
+        <div class="xl:absolute xl:right-0 xl:top-0 xl:w-1/2 h-full  xl:col-span-6 col-span-12">
           <div class="relative h-full flex flex-col justify-between">
             <iframe
               class="contact_map w-full"
@@ -140,11 +140,11 @@
                       <div class="flex md:flex-row flex-col md:gap-14 gap-5">
                         <div class=" flex flex-col justify-center gap-2">
                           <div class="flex flex-row items-center md:justify-start justify-center gap-2">
-                            {% render 'icon-location', class: '' %}
+                            {% render 'icon-location', class: 'stroke' %}
                             <p>{{ block.settings.shop_address }}</p>
                           </div>
                           <div class="flex flex-row items-center md:justify-start justify-center gap-2">
-                            {% render 'icon-contact', class: '' %}
+                            {% render 'icon-contact', class: 'stroke' %}
                             <p>{{ block.settings.contact }}</p>
                           </div>
                         </div>
@@ -233,25 +233,25 @@
         {
           "type": "text",
           "id": "shop_address",
-          "label": "t:section.main-contact.blocks.card.settings.title",
+          "label": "t:section.main-contact.blocks.card.settings.shop_address",
           "default": "915 Heath Dr, Montgomery, AL 36108"
         },
         {
           "type": "text",
           "id": "contact",
-          "label": "t:section.main-contact.blocks.card.settings.title",
+          "label": "t:section.main-contact.blocks.card.settings.contact",
           "default": "+91-876-543"
         },
         {
           "type": "text",
           "id": "timing_one",
-          "label": "t:section.main-contact.blocks.card.settings.title",
+          "label": "t:section.main-contact.blocks.card.settings.timing_one",
           "default": "Monday - Friday : 10AM to 9PM"
         },
         {
           "type": "text",
           "id": "timing_two",
-          "label": "t:section.main-contact.blocks.card.settings.title",
+          "label": "t:section.main-contact.blocks.card.settings.timing_two",
           "default": "Monday - Friday : 10AM to 9PM"
         }
       ]

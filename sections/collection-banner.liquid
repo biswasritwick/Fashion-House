@@ -14,11 +14,15 @@
   .shop-button a::before{
     background: {{ section.settings.text_color }}!important;
   }
-  @media only screen and (max-width: 980px){
+  #collection-{{ section.id }}-banner{
+      margin-top: {{ section.settings.section_margin_top }}px;
+      margin-bottom: {{ section.settings.section_margin_bottom }}px;
+    }
+  @media only screen and (max-width: 1024px){
     #collection-{{ section.id }}-banner{
-      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
-      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
-      }
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px;
+    }
   }
   @media screen and (max-width:767px){
     .collection-banner .banner-inner{
@@ -29,69 +33,91 @@
 {% endstyle %}
 
 {% assign collection = section.settings.collection %}
-<section
-  id="collection-{{ section.id }}-banner"
-  class="section collection-banner relative overflow-hidden bg-center bg-cover bg-no-repeat scroll-animation"
-  style="
-    {% if section.settings.image != blank %} background-image: url('{{ section.settings.image | image_url }}'); {% else %}
-    background-image: url('{{ collection.image | image_url }}'); {% endif %} margin-top: {{ section.settings.section_margin_top }}px;
-    margin-bottom:{{ section.settings.section_margin_bottom }}px;
-  "
->
-  {% if collection.image == blank %}
-    <div class="w-full h-full absolute top-0 left-0 z-10">
-      {{ 'lifestyle-2' | placeholder_svg_tag: ' mx-auto w-full bg-white' }}
-    </div>
-  {% endif %}
+<section id="collection-{{ section.id }}-banner" class="section collection-banner overflow-hidden relative scroll-animation">
+  <span class="w-full h-full absolute left-0 top-0">
+    {% if section.settings.image != blank or collection.image != blank %}
+      {% if section.settings.image != blank %}
+        {{
+          section.settings.image
+          | image_url: width: 1000
+          | image_tag: class: 'w-full h-full object-cover object-center'
+        }}
+      {% else %}
+        {{ collection.image | image_url: width: 1000 | image_tag: class: 'w-full h-full object-cover object-center' }}
+      {% endif %}
+    {% else %}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
+    {% endif %}
+  </span>
   <span
-    class=" absolute top-0 left-0 w-full h-full z-20"
+    class="absolute top-0 left-0 w-full h-full z-20"
     style="background:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
   ></span>
+
   <div
     class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40"
     style="padding-top:{{ section.settings.section_padding }}px;padding-bottom:{{ section.settings.section_padding }}px;"
   >
-    {% assign collection = section.settings.collection %}
-
-    <div
-      class="flex flex-col gap-[20px] banner-inner"
-      style="
-        text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
-        align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
-      "
-      data-handle="{{ collection.handle }}"
-    >
-      {% if section.settings.custome_title != blank %}
-        <h3 style="color:{{ section.settings.text_color }};">{{ section.settings.custome_title }}</h3>
-      {% endif %}
-      {% if section.settings.title == true %}
-        <h2
-          style="color:{{ section.settings.text_color }};"
-          class="font-semibold text-center leading-none{% if section.settings.text_align == "center" %} md:text-center {% elsif section.settings.text_align == "right" %} md:text-right {% else %} md:text-left {% endif %} "
-        >
-          {% if collection.title %}
-            {{ collection.title | upcase }}
-          {% else %}
-            {{ 'collection-banner.title' | t }}
-          {% endif %}
-        </h2>
-      {% endif %}
-      {% if section.settings.description == true %}
-        <span class="max-w-[34rem] inline-block md:text-base text-sm" style="color:{{ section.settings.text_color }};">
-          {% if collection.description %}
-            {{ collection.description | truncatewords: 25 }}
-          {% else %}
-            {{ 'collection-banner.text' | t }}
-          {% endif %}
-        </span>
-      {% endif %}
-      <div class="shop-button">
-        <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
-          {% render 'hover-link', src: 'Shop Now', color: 'white' %}
-          {% render 'fashion-arrow' %}
-        </a>
+    {% if section.settings.image != blank %}
+      {% assign collection = section.settings.collection %}
+      <div
+        class="flex flex-col gap-[20px] banner-inner"
+        style="
+          text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
+          align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
+        "
+      >
+        {% if section.settings.custome_title != blank %}
+          <h3 style="color:{{ section.settings.text_color }};">{{ section.settings.custome_title }}</h3>
+        {% endif %}
+        <div class="shop-button">
+          <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
+            {% render 'hover-link', src: 'Shop Now', color: 'white' %}
+            {% render 'fashion-arrow' %}
+          </a>
+        </div>
       </div>
-    </div>
+    {% else %}
+      <div
+        class="flex flex-col gap-[20px] banner-inner"
+        style="
+          text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
+          align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
+        "
+        data-handle="{{ collection.handle }}"
+      >
+        {% if section.settings.title == true %}
+          <h2
+            style="color:{{ section.settings.text_color }};"
+            class="text-center leading-none{% if section.settings.text_align == "center" %} md:text-center {% elsif section.settings.text_align == "right" %} md:text-right {% else %} md:text-left {% endif %} "
+          >
+            {% if collection.title %}
+              {{ collection.title }}
+            {% else %}
+              {{ 'collection-banner.title' | t }}
+            {% endif %}
+          </h2>
+        {% endif %}
+        {% if section.settings.description == true %}
+          <span
+            class="max-w-[34rem] inline-block md:text-base text-sm"
+            style="color:{{ section.settings.text_color }};"
+          >
+            {% if collection.description %}
+              {{ collection.description | truncatewords: 25 }}
+            {% else %}
+              {{ 'collection-banner.text' | t }}
+            {% endif %}
+          </span>
+        {% endif %}
+        <div class="shop-button">
+          <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
+            {% render 'hover-link', src: 'Shop Now', color: 'white' %}
+            {% render 'fashion-arrow' %}
+          </a>
+        </div>
+      </div>
+    {% endif %}
   </div>
 </section>
 
@@ -122,7 +148,8 @@
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Select Image"
+      "label": "Featured Image",
+      "info": "Filling this option will disable 'Featured Collection'"
     },
     {
       "type": "range",
@@ -137,18 +164,18 @@
     {
       "type": "text",
       "id": "custome_title",
-      "label": "Custome Title",
+      "label": "t:section.collection-banner.settings.custome_title",
       "default": "Formal wears Up to 30% Off"
     },
     {
       "type": "checkbox",
       "id": "title",
-      "label": "Show Collection Title"
+      "label": "t:section.collection-banner.settings.title"
     },
     {
       "type": "checkbox",
       "id": "description",
-      "label": "Show Collection Description"
+      "label": "t:section.collection-banner.settings.description"
     },
     {
       "type": "collection",

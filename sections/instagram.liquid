@@ -62,12 +62,12 @@
 
 {% schema %}
 {
-  "name": "Instagram Section",
+  "name": "t:section.instagram.name",
   "settings": [
     {
       "type": "range",
       "id": "margin_top",
-      "label": "Margin Top",
+      "label": "t:section.instagram.settings.margin_top",
       "default": 0,
       "min": 0,
       "max": 100,
@@ -76,7 +76,7 @@
     {
       "type": "range",
       "id": "margin_bottom",
-      "label": "Margin Bottom",
+      "label": "t:section.instagram.settings.margin_bottom",
       "default": 0,
       "min": 0,
       "max": 100,
@@ -85,36 +85,36 @@
     {
       "type": "text",
       "id": "section_heading",
-      "label": "Section Heading",
+      "label": "t:section.instagram.settings.section_heading",
       "default": "Instagram"
     },
     {
       "type": "text",
       "id": "social_tag",
-      "label": "Instagram Handle",
+      "label": "t:section.instagram.settings.social_tag",
       "default": "@womenswear"
     },
     {
       "type": "url",
       "id": "social_url",
-      "label": "Social Handle URL"
+      "label": "t:section.instagram.settings.social_url"
     }
   ],
   "blocks": [
     {
-      "name": "Image Block",
+      "name": "t:section.instagram.blocks.name",
       "type": "image_block",
       "limit": 3,
       "settings": [
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Featured Image"
+          "label": "t:section.instagram.blocks.settings.image"
         },
         {
           "type": "url",
           "id": "link",
-          "label": "Social Link"
+          "label": "t:section.instagram.blocks.settings.link"
         }
       ]
     }

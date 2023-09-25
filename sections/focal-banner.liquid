@@ -2,6 +2,16 @@
   .focal-content {
     display: none;
   }
+  .{{ section.id }}{
+      margin-top:{{ section.settings.margin-top }}px; 
+      margin-bottom:{{ section.settings.margin-bottom }}px;
+    }
+  @media screen and (max-width: 1024px) {
+    .{{ section.id }}{
+      margin-top:{{ section.settings.margin-top | divided_by: 2 }}px; 
+      margin-bottom:{{ section.settings.margin-bottom | divided_by: 2 }}px;
+    }
+  }
   @media screen and (min-width: 767px) {
     .focal-active .focal-content {
       display: block;
@@ -9,11 +19,7 @@
   }
 {% endstyle %}
 
-<section
-  id="focal-{{ section.id }}-banner"
-  class="{{ section.id }}"
-  style="margin-top:{{ section.settings.margin-top }}px; margin-bottom:{{ section.settings.margin-bottom }}px;"
->
+<section id="focal-{{ section.id }}-banner" class="{{ section.id }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto grid grid-cols-12 gap-5 lg:gap-16">
     <div class="col-span-12 md:col-span-8 relative">
       <div class="relative h-full max-h-[820px] z-20">
@@ -119,7 +125,7 @@
 
 {% schema %}
 {
-  "name": "Focal Banner",
+  "name": "t:section.focal-banner.name",
   "settings": [
     {
       "type": "range",
@@ -129,7 +135,7 @@
       "step": 20,
       "default": 0,
       "unit": "px",
-      "label": "Section Margin Top"
+      "label": "t:section.focal-banner.settings.margin_top"
     },
     {
       "type": "range",
@@ -139,24 +145,24 @@
       "step": 20,
       "default": 80,
       "unit": "px",
-      "label": "Section Margin Bottom"
+      "label": "t:section.focal-banner.settings.margin_bottom"
     },
     {
       "type": "image_picker",
       "id": "background_image",
-      "label": "Background Image",
+      "label": "t:section.focal-banner.settings.background_image",
       "info": "Recommended size for focal Image '1920 x 980' "
     },
     {
       "type": "color",
       "id": "overlay_color",
-      "label": "Overlay Color",
+      "label": "t:section.focal-banner.settings.overlay_color",
       "default": "#253237"
     },
     {
       "type": "range",
       "id": "overlay_opacity",
-      "label": "Overlay Opacity",
+      "label": "t:section.focal-banner.settings.overlay_opacity",
       "min": 0,
       "max": 10,
       "step": 1,
@@ -165,19 +171,19 @@
   ],
   "blocks": [
     {
-      "name": "Focal Point",
+      "name": "t:section.focal-banner.blocks.name",
       "type": "focal_point",
       "settings": [
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Focal Image",
+          "label": "t:section.focal-banner.blocks.settings.image",
           "info": "Add similar image for focal point with different image name. If the image name is same the focal position remain same."
         },
         {
           "type": "product",
           "id": "focal_product",
-          "label": "Select Focal Product"
+          "label": "t:section.focal-banner.blocks.settings.focal_product"
         }
       ],
       "limit": 5
@@ -185,7 +191,7 @@
   ],
   "presets": [
     {
-      "name": "Focal Banner",
+      "name": "t:section.focal-banner.name",
       "settings": {
         "margin-top": 0,
         "margin-bottom": 80,
