@@ -257,25 +257,17 @@
     class="product_item_bottom flex flex-col justify-between gap-2 absolute left-0 bottom-0 group-hover/product-item:scale-y-100 origin-bottom scale-y-100 lg:scale-y-0 ease-in-out duration-200 z-[99] w-full"
     style="text-align:{{ settings.product_text_alignment }};"
   >
-    <div class="product-item-content p-4 relative z-30 background-font-color">
+    <div class="product-item-content px-12 py-6 relative z-30 background-font-color">
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
-          <h5 class="font-medium body-bg-text">{{ product.title }}</h5>
+          <h4 class="font-medium body-bg-text">{{ product.title }}</h4>
         </a>
       {% else %}
         <a rel="nofollow" href="#">
-          <h5 class="font-medium body-bg-text">Sample Product</h5>
+          <h4 class="font-medium body-bg-text">Sample Product</h4>
         </a>
       {% endif %}
-      {% if product.metafields.reviews.rating.value != blank %}
-        <div
-          class="flex items-center gap-4 body-bg-text"
-          style="justify-content:{% case 'settings.product_text_alignment' %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
-        >
-          {% render 'icon-star', class: 'star-icon' %}
-          {{- product.metafields.reviews.rating.value }}
-        </div>
-      {% endif %}
+      
     </div>
     <div class="text-xl h-[70px] font-medium pt-2 leading-normal z-10 w-full delay-100 flex justify-between items-center absolute top-full ease-in-out duration-200 translate-y-0 lg:translate-y-[-70px] left-0 group-hover/product-item:lg:translate-y-0">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
