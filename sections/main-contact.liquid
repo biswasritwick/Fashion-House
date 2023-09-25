@@ -28,7 +28,7 @@
   style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
 >
   <div
-    class="contact-section border-t border-b  flex justify-start gap-20 items-start"
+    class="contact-section border-t border-b  flex justify-start gap-20 items-start {% if settings.container == 'boxed' %}container mx-auto{% else %}container-fluid px-0{% endif %}"
     style="border-color: {{ section.settings.border_color }}"
   >
     <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">

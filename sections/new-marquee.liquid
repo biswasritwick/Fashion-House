@@ -16,6 +16,10 @@
 {% endcapture %}
 
 {% style %}
+  .{{ section.id }}{
+      margin-top:{{ section.settings.section_margin_top }}px;
+      margin-bottom:{{ section.settings.section_margin_bottom }}px;
+    }
   .{{ section.id }} .tilt{
     transform: rotate(-5deg);
   }
@@ -31,8 +35,14 @@
   @keyframes {{ section.id }} {
     {{ direction }}
   }
+  @media only screen and (max-width: 1024px){
+    .{{ section.id }}{
+      margin-top:{{ section.settings.section_margin_top | divided_by: 2 }}px;
+      margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
+    }
+  }
 {% endstyle %}
-<section class="{{ section.id }}" style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;">
+<section class="{{ section.id }}">
   <a href="{{ shop.url }}/pages/about-us" rel="nofollow" aria-label="About Us">
   
     <div class="tilt flex items-center overflow-x-hidden gap-7 overflow-hidden">
@@ -86,7 +96,7 @@
       "type": "range",
       "id": "section_margin_top",
       "default": 0,
-      "max": 100,
+      "max": 200,
       "min": 0,
       "step": 10,
       "label": "t:section.new-marquee.settings.section_margin_top",
@@ -96,7 +106,7 @@
       "type": "range",
       "id": "section_margin_bottom",
       "default": 60,
-      "max": 100,
+      "max": 200,
       "min": 0,
       "step": 10,
       "label": "t:section.new-marquee.settings.section_margin_bottom",

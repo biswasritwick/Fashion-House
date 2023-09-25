@@ -23,7 +23,7 @@
   .heroSwiper .swiper-slide .card{
       background-size: cover !important;
       height:100%;
-      width:100%
+      width:100%;
       background-position: center top !important;
       transition: 1s ease;
       overflow: hidden;
@@ -47,12 +47,17 @@
               <div class="swiper-slide">
                 {% if block.settings.title != blank %}
                   <div
-                    class="card flex h-full items-center"
+                    class="card flex h-full flex-col gap-y-5 items-center"
                     style="background: url('{{ block.settings.card_background | image_url }}');"
                   >
                     <h2 class="z-10 px-10" style="color:{{ block.settings.color }}!important;">
                       {{ block.settings.title }}
                     </h2>
+                    {% if block.settings.button != blank %}
+                    <a href="{{ block.settings.button_url }}" rel="nofollow">
+                      {% render 'btn-secondary', src: block.settings.button %}
+                    </a>
+                    {% endif %}
                     {% if block.settings.card_background == blank %}
                       <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">
                         {{- 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' -}}
@@ -91,7 +96,7 @@
 </section>
 {% schema %}
 {
-  "name": "hero-section",
+  "name": "t:section.hero-section.name",
   "limit": 1,
   "settings": [
     {
@@ -101,7 +106,7 @@
       "max": 100,
       "min": 0,
       "step": 10,
-      "label": "Section Margin Top",
+      "label": "t:section.hero-section.settings.section_margin_top",
       "unit": "px"
     },
     {
@@ -111,30 +116,30 @@
       "max": 100,
       "min": 0,
       "step": 10,
-      "label": "Section Margin bottom",
+      "label": "t:section.hero-section.settings.section_margin_bottom",
       "unit": "px"
     },
     {
       "type": "image_picker",
       "id": "background_image",
-      "label": "Background Image"
+      "label": "t:section.hero-section.settings.background"
     },
     {
       "type": "select",
       "id": "text_alignment",
-      "label": "Text Alignment",
+      "label": "t:section.hero-section.settings.text_alignment.label",
       "default": "center",
       "options": [
         {
-          "label": "Left",
+          "label": "t:section.hero-section.settings.text_alignment.left",
           "value": "left"
         },
         {
-          "label": "Center",
+          "label": "t:section.hero-section.settings.text_alignment.center",
           "value": "center"
         },
         {
-          "label": "Right",
+          "label": "t:section.hero-section.settings.text_alignment.right",
           "value": "right"
         }
       ]
@@ -142,12 +147,12 @@
     {
       "type": "color",
       "id": "overlay_color",
-      "label": "Overlay Color"
+      "label": "t:section.hero-section.settings.overlay_color"
     },
     {
       "type": "range",
       "id": "overlay_range",
-      "label": "Overlay Range",
+      "label": "t:section.hero-section.settings.overlay_range",
       "max": 10,
       "min": 0,
       "step": 1,
@@ -157,7 +162,7 @@
   ],
   "blocks": [
     {
-      "name": "Title",
+      "name": "t:section.hero-section.blocks.title",
       "type": "title",
       "limit": 2,
       "settings": [
@@ -175,6 +180,22 @@
           "type": "image_picker",
           "id": "card_background",
           "label": "Background Image"
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "button",
+          "label": "Button",
+          "default": "Button",
+          "info": "Type something to add button in this section block"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button Url"
         }
       ]
     },

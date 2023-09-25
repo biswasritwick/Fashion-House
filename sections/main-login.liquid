@@ -21,7 +21,7 @@
 
 <section class="main-login relative mx-auto w-full {{ section.id }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid px-0{% endif %} mx-auto">
-    <div class="w-full flex lg:flex-row flex-col-reverse justify-around items-center">
+    <div class="w-full flex lg:flex-row flex-col-reverse justify-around items-center gap-y-5">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image' %}
@@ -35,7 +35,7 @@
                       loading: 'lazy',
                       sizes: '100',
                       widths: '165, 360, 535, 750, 1070, 1500',
-                      class: 'lg:object-cover object-contain w-full lg:h-[700px] md:h-[400px] h-[320px]'
+                      class: 'object-cover w-full lg:h-[700px] sm:h-[620px] h-[320px]'
                   }}
                 {% else %}
                   {{
@@ -113,7 +113,7 @@
                     <span class="register_link text-sm md:text-base">
                       {{- 'main-login.Forgot_Your_Password' | t -}}
                     </span>
-                    {% render 'hover-link', src: forgot_pw, id: 'forget-button', class: 'inline-block font-semibold' %}
+                    {% render 'hover-link', src: forgot_pw, id: 'forget-button', class: 'inline-block font-semibold', buttonType: 'button' %}
                   </div>
                 {%- endform -%}
               </div>
@@ -141,7 +141,7 @@
                     <span class="register_link text-sm md:text-base">
                       {{- 'main-login.Already_have_an_account' | t -}}
                     </span>
-                    {% render 'hover-link', class: 'font-semibold', src: 'Sign In', id: 'back-to-login' %}
+                    {% render 'hover-link', class: 'font-semibold', src: 'Sign In', id: 'back-to-login', buttonType: 'button' %}
                   </div>
                 {% endform %}
               </div>
