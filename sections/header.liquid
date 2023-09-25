@@ -132,6 +132,9 @@
                 }
 
               }
+
+
+
 {%- endstyle -%}
 
 <header
@@ -457,15 +460,15 @@
           {% if template.name != 'cart' %}
             <li class="relative">
               {% if cart.empty? == false %}
-                <span
-                  class="cart-icon-status rounded-full theme-bg text-white absolute right-[-1px] top-[-1px] z-50 h-[10px] w-[10px] pointer-events-none"
-                >
+                <span style="color:#fff!important"
+                  class="cart-icon-status rounded-full theme-bg !text-white text-center text-base absolute right-[-8px] top-[-10px] z-50 h-[24px] w-[24px] pointer-events-none"
+                >{{ cart.item_count }}
                 </span>
               {% endif %}
               {% if settings.cart_type == 'page' %}
                 <a href="{{ routes.cart_url }}" rel="nofollow" class="!text-[0px] flex items-center z-20">
                   {% render 'icon-cart',
-                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-8 h-8 stroke'
                   %}
                   Cart
                 </a>
