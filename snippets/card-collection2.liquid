@@ -8,60 +8,67 @@
 
   @media only screen and (max-width: 767px) {
     .collection_card_main {
-      height: 200px;
+      height: 400px;
     }
-
   }
 {% endstyle %}
 {% if card_collection != blank %}
   <div class="collection_card_main collection_card2 group/collection overflow-hidden">
-    <a href="{{ card_collection.url }}" rel="nofollow">
-      <div class="overflow-hidden relative h-full flex justify-center items-center">
-        {% if image != blank %}
+    <div class="overflow-hidden relative h-full flex justify-center items-center">
+      {% if image != blank %}
+        {{
+          image
+          | image_url: width: 500
+          | image_tag:
+            class: 'h-full w-full object-cover absolute left-0 bottom-0 ease-in-out duration-200 group-hover/collection:grayscale grayscale-100 brightness-80'
+        }}
+      {% else %}
+        {% if card_collection.featured_image != blank %}
           {{
-            image
+            card_collection.featured_image
             | image_url: width: 500
             | image_tag:
               class: 'h-full w-full object-cover absolute left-0 bottom-0 ease-in-out duration-200 group-hover/collection:grayscale grayscale-100 brightness-80'
           }}
         {% else %}
-          {% if card_collection.featured_image != blank %}
-            {{
-              card_collection.featured_image
-              | image_url: width: 500
-              | image_tag:
-                class: 'h-full w-full object-cover absolute left-0 bottom-0 ease-in-out duration-200 group-hover/collection:grayscale grayscale-100 brightness-80'
-            }}
-          {% else %}
-            {{ 'collection-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' }}
-          {% endif %}
+          {{ 'collection-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' }}
         {% endif %}
-        <div class="collection_card_content absolute w-full h-full left-0 bottom-0 z-50">
+      {% endif %}
+    </div>
+    <div class="collection_card_content absolute w-full h-full left-0 bottom-0 z-50">
+      <div
+        class="collection_card_inner flex flex-col justify-center gap-5 h-full w-full"
+        style="align-items:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
+      >
+        <div
+          class="w-full font-semibold"
+          style="text-align:{% case settings.collection_card_text_alignment %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% else %}{% endcase %} !important;"
+        >
           <div
-            class="collection_card_inner flex items-center h-full w-full"
+            class="w-full  font-semibold"
+            style="align-items:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
           >
-            <div
-              class="w-full uppercase font-semibold"
-              style="text-align:{% case settings.collection_card_text_alignment %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% else %}{% endcase %} !important;"
-            >
-              {%- if card_collection.title != blank -%}
-                <h4
-                  class="!text-white py-1 px-6 duration-200 ease-in-out card-title !font-normal"
-                >
+            <a href="href={{ card_collection.url }}" rel="nofollow">
+              <h4 class="!text-white py-1 px-6 duration-200 ease-in-out card-title mb-5">
+                {%- if card_collection.title != blank -%}
                   {{- card_collection.title | escape -}}
-                </h4>
-              {%- else -%}
-                <h4
-                  class="!text-white py-1 px-6 duration-200 ease-in-out card-title !font-normal"
-                >
+                {%- else -%}
                   {{ 'card-collection.no_title' | t }}
-                </h4>
-              {%- endif -%}
-            </div>
+                {%- endif -%}
+              </h4>
+            </a>
+
+            <a
+              href="href={{ card_collection.url }}"
+              rel="nofollow"
+              class="group-hover/collection:scale-100 group-hover/collection:opacity-100 scale-50 opacity-0 duration-300 ease-in-out inline-block"
+            >
+              {% render 'btn-secondary', src: 'View Collection' %}
+            </a>
           </div>
         </div>
       </div>
-    </a>
+    </div>
   </div>
 {% else %}
   <div class="collection_card_main collection_card2 group/collection overflow-hidden">
@@ -75,19 +82,21 @@
           class="collection_card_inner flex items-start h-full w-full"
           style="justify-content: {% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %};"
         >
-          <div class="flex flex-col justify-center gap-10 py-10 px-5 h-full">
-            <div
-              class="w-full py-2 px-4 uppercase font-semibold !text-white !font-normal"
+          <div class="flex flex-col justify-center gap-5 py-10 px-5 h-full">
+            <h4
+              class="w-full py-2 px-4 !text-white"
               style="text-align:{% case settings.collection_card_text_alignment %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% else %}{% endcase %} !important;"
             >
               {{ 'card-collection.sample_title' | t }}
-            </div>
+            </h4>
 
-            <div class="lg:group-hover/collection:opacity-100 opacity-0 lg:group-hover/collection:translate-y-0 lg:translate-y-[200px] duration-300 ease-in-out">
-              <a href="#" rel="nofollow">
-                {% render 'btn-secondary', src: 'Shop Now', class: 'm-auto' %}
-              </a>
-            </div>
+            <a
+              href="#"
+              rel="nofollow"
+              class="group-hover/collection:scale-100 scale-0 group-hover/collection:opacity-100 opacity-0 duration-300 ease-in-out"
+            >
+              {% render 'btn-secondary', src: 'Shop Now', class: 'm-auto' %}
+            </a>
           </div>
         </div>
       </div>

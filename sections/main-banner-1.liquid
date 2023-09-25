@@ -1,66 +1,86 @@
 {% style %}
   .shopify-section-{{ section.id }}{
-    background: #27272A;
+    background: {{ section.settings.background_color }};
     margin-top: {{ section.settings.section_margin_top }};
     margin-bottom: {{ section.settings.section_margin_bottom }};
   }
-  .image-grid .image-block:nth-child(2){
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    gap: 40px;
-  }
-  @media only screen and (max-width: 767px){
-    .image-grid .image-block:nth-child(2){
-      grid-column: 1;
-      grid-row: auto;
-    }
+  .shopify-section-{{ section.id }} .text *{
+    color:{{ section.settings.content_color }};
   }
 {% endstyle %}
-<section class="shopify-section-{{ section.id }}">
-  <div class=" relative py-10 {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-    <div class="grid gap-10 image-grid">
-      {% for block in section.blocks %}
-        {% case block.type %}
-          {% when 'image_block' %}
-            <div
-              class="image-block {% if forloop.index == 2 %}flex justify-center items-center flex-col {% elsif forloop.index == 3 %} pl-0 md:pl-10{% else %}{% endif %}"
-              {{ block.shopify_attributes }}
-            >
-              <figure class="overflow-hidden duration-300 ease grayscale-0 hover:grayscale rounded-none hover:rounded-[100px] hover:md:rounded-[16px] hover:xl:rounded-[240px] {% if forloop.index != 2 %} h-full {% endif %}">
-                {% if block.settings.image != blank %}
-                  {{
-                    block.settings.image
-                    | image_url: width: 1000
-                    | image_tag:
-                      class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out'
-                  }}
-                {% else %}
-                  {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-[#ccc]' }}
-                {% endif %}
-              </figure>
-              {% if forloop.index == 2 %}
-                <div class="relative flex flex-col gap-5 md:items-start items-center md:justify-start justify-center md:text-left text-center">
-                  {% if block.settings['text-content'] != blank and forloop.index == 2 %}
-                    <p class="md:mr-10 2xl:w-3/5" style="color: {{ section.settings.content_color }}!important">
-                      {{ block.settings['text-content'] }}
-                    </p>
+<section class="shopify-section-{{ section.id }} main-banner-1">
+  <div class="relative {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} py-10 mx-auto">
+    <div class="lg:grid lg:grid-cols-12 flex flex-col gap-10 w-full">
+      <div class="lg:col-span-6 col-span-12 flex flex-col lg:gap-10 gap-5">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'image_block' %}
+              <div
+                class="{% if forloop.last %}lg:pl-[140px]{% endif %} w-full"
+                {{ block.shopify_attributes }}
+              >
+                <figure class="overflow-hidden relative duration-300 ease max-h-[400px] lg:max-h-[800px] grayscale-0 hover:grayscale rounded-none hover:rounded-[100px] hover:md:rounded-[16px] hover:xl:rounded-[240px]">
+                  {% if block.settings.image != blank %}
+                    {{
+                      block.settings.image
+                      | image_url: width: 1000
+                      | image_tag:
+                        class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out'
+                    }}
+
                   {% else %}
-                    <p style="color: {{ section.settings.content_color }}!important">Text Content</p>
+                    {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-gray-300' }}
                   {% endif %}
-                  <a href="{{ section.settings.url }}" rel="nofollow" class="w-fit">
-                    {%- render 'btn-secondary', src: section.settings.button_text -%}
+                </figure>
+              </div>
+            {% else %}
+
+          {% endcase %}
+        {% endfor %}
+      </div>
+      <div class="lg:col-span-6 col-span-12 flex flex-col justify-center h-full lg:gap-10 gap-5">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'text_block' %}
+              <div
+                class="flex flex-col gap-5 w-full"
+                {{ block.shopify_attributes }}
+              >
+                <figure class="overflow-hidden relative duration-300 ease max-h-[400px] lg:max-h-[800px] grayscale-0 hover:grayscale rounded-none hover:rounded-[100px] hover:md:rounded-[16px] hover:xl:rounded-[240px]">
+                  {% if block.settings.image != blank %}
+                    {{
+                      block.settings.image
+                      | image_url: width: 1000
+                      | image_tag:
+                        class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out'
+                    }}
+                  {% else %}
+                    {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-gray-300' }}
+                  {% endif %}
+                  <div class="absolute pointer-events-none top-0 left-0 w-full h-full justify-center items-center flex lg:hidden">
+                    <h2 style="color: {{ section.settings.content_color }} !important;">
+                      {{ section.settings.banner_text }}
+                    </h2>
+                  </div>
+                </figure>
+                <div class="flex flex-col gap-5">
+                  <span class="relative text lg:text-left text-center">
+                    {{ block.settings.text_content }}
+                  </span>
+                  <a href="{{ block.settings.button_url }}" rel="nofollow" class="inline-block w-fit lg:mx-0 mx-auto">
+                    {% render 'btn-secondary', src: block.settings.button_text %}
                   </a>
                 </div>
-              {% endif %}
-            </div>
-          {% else %}
+              </div>
+            {% else %}
 
-        {% endcase %}
-      {% endfor %}
+          {% endcase %}
+        {% endfor %}
+      </div>
     </div>
-    <div class="absolute pointer-events-none top-0 left-0 w-full h-full flex justify-center items-center">
-      <h2 class="" style="color: {{ section.settings.content_color }} !important;">
-        {{ section.settings['banner-text'] }}
+    <div class="absolute pointer-events-none top-0 left-0 w-full h-full justify-center items-center hidden lg:flex">
+      <h2 style="color: {{ section.settings.content_color }} !important;">
+        {{ section.settings.banner_text }}
       </h2>
     </div>
   </div>
@@ -101,30 +121,28 @@
     },
     {
       "type": "text",
-      "id": "banner-text",
-      "label": "Banner Text"
-    },
-    {
-      "type": "header",
-      "content": "Button"
-    },
-    {
-      "type": "text",
-      "id": "button_text",
-      "label": "Button Text",
-      "default": "Button"
-    },
-    {
-      "type": "url",
-      "id": "url",
-      "label": "Url"
+      "id": "banner_text",
+      "label": "Section Title",
+      "default": "Modern"
     }
   ],
   "blocks": [
     {
-      "name": "Image block",
+      "name": "Image Block",
       "type": "image_block",
-      "limit": 3,
+      "limit": 2,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "name": "Text Block",
+      "type": "text_block",
+      "limit": 1,
       "settings": [
         {
           "type": "image_picker",
@@ -132,9 +150,25 @@
           "label": "Image"
         },
         {
-          "type": "textarea",
-          "id": "text-content",
-          "label": "Text Content"
+          "type": "richtext",
+          "id": "text_content",
+          "label": "Section Paragraph",
+          "default": "<p>Odio ut enim blandit volutpat maecenas volutpat. Dictum at tempor commodo ullamcorper a lacus vestibulum.  Odio ut enim blandit volutpat maecenas volutpat. Dictum at tempor commodo ullamcorper a lacus vestibulum. </p>"
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Button"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button URL"
         }
       ]
     }
@@ -145,14 +179,19 @@
       "settings": {
         "section_margin_top": 0,
         "section_margin_bottom": 0,
-        "content_color": "#fff",
-        "background_color": "#27272A",
-        "banner-text": "Modern",
-        "button_text": "View Our Collection"
+        "background_color": "#27272a",
+        "content_color": "#ffffff",
+        "banner_text": "Modern"
       },
       "blocks": [
         {
           "type": "image_block"
+        },
+        {
+          "type": "image_block"
+        },
+        {
+          "type": "text_block"
         }
       ]
     }

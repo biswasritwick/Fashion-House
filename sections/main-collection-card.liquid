@@ -45,10 +45,10 @@
         {% endfor %}
       </div>
       {% if section.settings.slider_arrows == true %}
-        <div class="swiper-button-prev !top-[40%]">
+        <div class="swiper-button-prev !top-[50%]">
           {% render 'btn-swiper', class: 'rotate-180' %}
         </div>
-        <div class="swiper-button-next !top-[40%]">
+        <div class="swiper-button-next !top-[50%]">
           {% render 'btn-swiper' %}
         </div>
       {% endif %}
@@ -137,6 +137,15 @@
       "id": "slider_arrows",
       "label": "t:section.main-collection-card.settings.slider_arrows",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:section.main-collection-card.settings.button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "t:section.main-collection-card.settings.button_text"
     }
   ],
   "blocks": [
@@ -183,9 +192,12 @@
       "name": "t:section.main-collection-card.presets.name",
       "settings": {
         "padding_top": 80,
-        "padding_bottom": 0,
+        "padding_bottom": 80,
+        "heading_style": "style1",
+        "section_heading": "<h2>Collection<\/h2>",
+        "border_top": false,
         "cards_height": 500,
-        "cards_to_show": 4,
+        "cards_to_show": 2,
         "slider_arrows": true
       },
       "blocks": [

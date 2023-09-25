@@ -32,20 +32,26 @@
 <section
   id="collection-{{ section.id }}-banner"
   class="section collection-banner overflow-hidden relative scroll-animation"
-  style="margin-top: {{ section.settings.section_margin_top }}px;
-  margin-bottom:{{ section.settings.section_margin_bottom }}px;"
+  style="
+    margin-top: {{ section.settings.section_margin_top }}px;
+    margin-bottom:{{ section.settings.section_margin_bottom }}px;
+  "
 >
-<span class="w-full h-full absolute left-0 top-0">
-  {% if section.settings.image != blank or collection.image != blank %}
-  {% if section.settings.image != blank %}
-  {{ section.settings.image | image_url: width: 1000 | image_tag: class: 'w-full h-full object-cover object-center' }}
-  {% else %}
-  {{ collection.image | image_url: width: 1000 | image_tag: class: 'w-full h-full object-cover object-center' }}
- {% endif %}
-  {% else %}
+  <span class="w-full h-full absolute left-0 top-0">
+    {% if section.settings.image != blank or collection.image != blank %}
+      {% if section.settings.image != blank %}
+        {{
+          section.settings.image
+          | image_url: width: 1000
+          | image_tag: class: 'w-full h-full object-cover object-center'
+        }}
+      {% else %}
+        {{ collection.image | image_url: width: 1000 | image_tag: class: 'w-full h-full object-cover object-center' }}
+      {% endif %}
+    {% else %}
       {{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
     {% endif %}
-      </span>
+  </span>
   <span
     class="absolute top-0 left-0 w-full h-full z-20"
     style="background:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
@@ -55,66 +61,66 @@
     class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40"
     style="padding-top:{{ section.settings.section_padding }}px;padding-bottom:{{ section.settings.section_padding }}px;"
   >
-
-  {% if section.settings.image != blank %}
-    {% assign collection = section.settings.collection %}
-    <div
-      class="flex flex-col gap-[20px] banner-inner"
-      style="
-        text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
-        align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
-      "
-    >
-      {% if section.settings.custome_title != blank %}
-        <h3 style="color:{{ section.settings.text_color }};">{{ section.settings.custome_title }}</h3>
-      {% endif %}
-      <div class="shop-button"> 
-        <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
-          {% render 'hover-link', src: 'Shop Now', color: 'white' %} {% render 'fashion-arrow' %}
-        </a>  
+    {% if section.settings.image != blank %}
+      {% assign collection = section.settings.collection %}
+      <div
+        class="flex flex-col gap-[20px] banner-inner"
+        style="
+          text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
+          align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
+        "
+      >
+        {% if section.settings.custome_title != blank %}
+          <h3 style="color:{{ section.settings.text_color }};">{{ section.settings.custome_title }}</h3>
+        {% endif %}
+        <div class="shop-button">
+          <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
+            {% render 'hover-link', src: 'Shop Now', color: 'white' %}
+            {% render 'fashion-arrow' %}
+          </a>
+        </div>
       </div>
-    </div>
-  {% else %}  
-    <div
-      class="flex flex-col gap-[20px] banner-inner"
-      style="
-        text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
-        align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
-      "
-      data-handle="{{ collection.handle }}"
-    >
-      
-      {% if section.settings.title == true %}
-        <h2
-          style="color:{{ section.settings.text_color }};"
-          class="text-center leading-none{% if section.settings.text_align == "center" %} md:text-center {% elsif section.settings.text_align == "right" %} md:text-right {% else %} md:text-left {% endif %} "
-        >
-          {% if collection.title %}
-            {{ collection.title }}
-          {% else %}
-            {{ 'collection-banner.title' | t }}
-          {% endif %}
-        </h2>
-      {% endif %}
-      {% if section.settings.description == true %}
-        <span class="max-w-[34rem] inline-block md:text-base text-sm" style="color:{{ section.settings.text_color }};">
-          {% if collection.description %}
-            {{ collection.description | truncatewords: 25 }}
-          {% else %}
-            {{ 'collection-banner.text' | t }}
-          {% endif %}
-        </span>
-      {% endif %}
-      <div class="shop-button"> 
-        <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
-          {% render 'hover-link', src: 'Shop Now', color: 'white' %} {% render 'fashion-arrow' %}
-        </a>  
+    {% else %}
+      <div
+        class="flex flex-col gap-[20px] banner-inner"
+        style="
+          text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
+          align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
+        "
+        data-handle="{{ collection.handle }}"
+      >
+        {% if section.settings.title == true %}
+          <h2
+            style="color:{{ section.settings.text_color }};"
+            class="text-center leading-none{% if section.settings.text_align == "center" %} md:text-center {% elsif section.settings.text_align == "right" %} md:text-right {% else %} md:text-left {% endif %} "
+          >
+            {% if collection.title %}
+              {{ collection.title }}
+            {% else %}
+              {{ 'collection-banner.title' | t }}
+            {% endif %}
+          </h2>
+        {% endif %}
+        {% if section.settings.description == true %}
+          <span
+            class="max-w-[34rem] inline-block md:text-base text-sm"
+            style="color:{{ section.settings.text_color }};"
+          >
+            {% if collection.description %}
+              {{ collection.description | truncatewords: 25 }}
+            {% else %}
+              {{ 'collection-banner.text' | t }}
+            {% endif %}
+          </span>
+        {% endif %}
+        <div class="shop-button">
+          <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
+            {% render 'hover-link', src: 'Shop Now', color: 'white' %}
+            {% render 'fashion-arrow' %}
+          </a>
+        </div>
       </div>
-    </div>
     {% endif %}
-
-
-
   </div>
 </section>
 
@@ -146,7 +152,7 @@
       "type": "image_picker",
       "id": "image",
       "label": "Featured Image",
-      "info": "Filling this option will disable 'Featured Collection'"    
+      "info": "Filling this option will disable 'Featured Collection'"
     },
     {
       "type": "range",

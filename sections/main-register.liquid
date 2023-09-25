@@ -1,10 +1,21 @@
+{% style %}
+  .main-register{
+    border-top: 1px solid var(--form-border-color);
+    border-bottom: 1px solid var(--form-border-color);
+    margin-top: {{ section.settings.section_margin_top }}px;
+    margin-bottom: {{ section.settings.section_margin_bottom }}px;
+  }
+  .main-register .form-image{
+    border-left: 1px solid var(--form-border-color);
+  }
+{% endstyle %}
 <section class="main-register">
-  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
-    <div class="w-full flex lg:flex-row flex-col-reverse justify-around items-center gap-10">
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid px-0 {% endif %} mx-auto">
+    <div class="w-full flex lg:flex-row flex-col-reverse justify-around items-center">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image' %}
-            <div class="w-full lg:w-1/2 mt-[40px]">
+            <div class="w-full form-image lg:w-1/2">
               {% if block.settings.form_image %}
                 {{
                   block.settings.form_image
@@ -13,7 +24,7 @@
                     loading: 'lazy',
                     sizes: '100',
                     widths: '165, 360, 535, 750, 1070, 1500',
-                    class: 'object-contain w-full lg:h-[700px] md:h-[400px] h-[320px]'
+                    class: 'object-contain lg:object-cover w-full lg:h-[700px] md:h-[400px] h-[320px]'
                 }}
               {% else %}
                 {{
@@ -24,7 +35,7 @@
             </div>
           {% when 'form' %}
             <div class="w-full lg:w-1/2 mt-[60px] lg:mt-0">
-              <div class="lg:max-w-lg flex flex-col gap-[20px] text-center lg:text-left">
+              <div class="flex flex-col gap-[20px] text-center px-10 lg:text-left max-w-[800px] mx-auto">
                 <h3 class=""> {{ block.settings.title }} </h3>
                 <span>{{ block.settings.description }}</span>
                 {%- form 'create_customer', novalidate: 'novalidate', class: 'flex flex-col gap-[24px]' -%}
@@ -144,7 +155,7 @@
   "settings": [
     {
       "type": "range",
-      "id": "margin_top",
+      "id": "section_margin_top",
       "min": 0,
       "max": 100,
       "step": 10,
@@ -154,7 +165,7 @@
     },
     {
       "type": "range",
-      "id": "margin_bottom",
+      "id": "section_margin_bottom",
       "min": 0,
       "max": 100,
       "step": 10,

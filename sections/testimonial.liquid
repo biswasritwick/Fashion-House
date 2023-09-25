@@ -1,6 +1,6 @@
 {% style %}
   .testimonial-{{ section.id }} .card{
-    padding:{{ section.settings.item_padding }}px;
+    padding:{{ section.settings.section_height }}px 60px;
   }
     .testimonial-{{ section.id }}{
       margin-top:{{ section.settings.section_margin_top }}px;
@@ -11,19 +11,19 @@
         margin-top:{{ section.settings.section_margin_top | divided_by: 2 }}px;
         margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
       }
-      .testimonial-{{ section.id }} .card{
-    padding:0;
-  }
     }
 
     @media screen and (max-width:767px){
       .testimonial_main .swiper-slide .text{
       font-size:1.5rem !important;
-    }
+      }
+      .testimonial-{{ section.id }} .card{
+        padding:{{ section.settings.section_height | divided_by: 2 }}px 0;
+      }
     }
 {% endstyle %}
 <section class="testimonial-{{ section.id }} testimonial_main">
-  <div class="container mx-auto">
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
     <div class="swiper relative testimonial">
       <div class="swiper-wrapper">
         {% for block in section.blocks %}
@@ -125,6 +125,27 @@
           "id": "name",
           "label": "Name",
           "default": "Duis aute irure dolor "
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial",
+      "settings": {
+        "section_margin_top": 80,
+        "section_margin_bottom": 100,
+        "section_height": 40
+      },
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
         }
       ]
     }

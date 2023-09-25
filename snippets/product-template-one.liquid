@@ -686,36 +686,39 @@
                           >
                             <button
                               type="submit"
-                              class="flex items-center font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary min-w-[240px] h-[52px]"
+                              class="flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary min-w-[240px] h-[52px]"
                             >
-                              <span class="product-add">
-                                {% if variant.available == true %}
-                                  {{ 'main-product.add_cart' | t }}
-                                {% else %}
-                                  {{ 'main-product.out_of_stock' | t }}
-                                {% endif %}
-                              </span>
-                              <span class="pl-4 relative">
-                                {% for i in (1..2) %}
-                                  {% liquid
-                                    if forloop.index == 1
-                                      assign class = 'absolute top-0 left-0 opacity-0 group-hover/btn-secondary:left-6 group-hover/btn-secondary:opacity-100 duration-300 w-[24px] h-[24px] ease-in-out stroke'
-                                    else
-                                      assign class = 'group-hover/btn-secondary:opacity-0 group-hover/btn-secondary:translate-x-10 duration-300 ease-in-out stroke w-[24px] h-[24px]'
-                                    endif
-                                  %}
-                                  {% if settings.btn_secondary_icon != blank %}
-                                    <span>
-                                      {{
-                                        settings.btn_secondary_icon
-                                        | image_url: width: 100
-                                        | image_tag: class: class
-                                      }}
-                                    </span>
+                              <span class="overlay"></span>
+                              <span class="text">
+                                <span class="product-add">
+                                  {% if variant.available == true %}
+                                    {{ 'main-product.add_cart' | t }}
                                   {% else %}
-
+                                    {{ 'main-product.out_of_stock' | t }}
                                   {% endif %}
-                                {% endfor %}
+                                </span>
+                                <span class="pl-4 relative">
+                                  {% for i in (1..2) %}
+                                    {% liquid
+                                      if forloop.index == 1
+                                        assign class = 'absolute top-0 left-0 opacity-0 group-hover/btn-secondary:left-6 group-hover/btn-secondary:opacity-100 duration-300 w-[24px] h-[24px] ease-in-out stroke'
+                                      else
+                                        assign class = 'group-hover/btn-secondary:opacity-0 group-hover/btn-secondary:translate-x-10 duration-300 ease-in-out stroke w-[24px] h-[24px]'
+                                      endif
+                                    %}
+                                    {% if settings.btn_secondary_icon != blank %}
+                                      <span>
+                                        {{
+                                          settings.btn_secondary_icon
+                                          | image_url: width: 100
+                                          | image_tag: class: class
+                                        }}
+                                      </span>
+                                    {% else %}
+
+                                    {% endif %}
+                                  {% endfor %}
+                                </span>
                               </span>
                             </button>
                             <button
@@ -724,32 +727,39 @@
                               {% if variant.available != true %}
                                 disabled
                               {% endif %}
-                              class="flex items-center font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary min-w-[240px] h-[52px]"
+                              class="flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary min-w-[240px] h-[52px]"
                             >
-                              <span class="product-buy">
-                                {% if variant.available == true %}
-                                  {{ 'main-product.buy_now' | t }}
-                                {% else %}
-                                  {{ 'main-product.out_of_stock' | t }}
-                                {% endif -%}
-                              </span>
-                              <span class="pl-4 relative">
-                                {% for i in (1..2) %}
-                                  {% liquid
-                                    if forloop.index == 1
-                                      assign class = 'absolute top-0 left-0 opacity-0 group-hover/btn-primary:left-6 group-hover/btn-primary:opacity-100 transiton w-[24px] h-[24px] duration-300 ease stroke'
-                                    else
-                                      assign class = 'group-hover/btn-primary:opacity-0 group-hover/btn-primary:translate-x-16 duration-300 ease-in-out w-[24px] h-[24px] stroke'
-                                    endif
-                                  %}
-                                  {% if settings.btn_primary_icon != blank %}
-                                    <span>
-                                      {{ settings.btn_primary_icon | image_url: width: 100 | image_tag: class: class }}
-                                    </span>
+                              <span class="overlay"></span>
+                              <span class="text">
+                                <span class="product-buy">
+                                  {% if variant.available == true %}
+                                    {{ 'main-product.buy_now' | t }}
                                   {% else %}
+                                    {{ 'main-product.out_of_stock' | t }}
+                                  {% endif -%}
+                                </span>
+                                <span class="pl-4 relative">
+                                  {% for i in (1..2) %}
+                                    {% liquid
+                                      if forloop.index == 1
+                                        assign class = 'absolute top-0 left-0 opacity-0 group-hover/btn-primary:left-6 group-hover/btn-primary:opacity-100 transiton w-[24px] h-[24px] duration-300 ease stroke'
+                                      else
+                                        assign class = 'group-hover/btn-primary:opacity-0 group-hover/btn-primary:translate-x-16 duration-300 ease-in-out w-[24px] h-[24px] stroke'
+                                      endif
+                                    %}
+                                    {% if settings.btn_primary_icon != blank %}
+                                      <span>
+                                        {{
+                                          settings.btn_primary_icon
+                                          | image_url: width: 100
+                                          | image_tag: class: class
+                                        }}
+                                      </span>
+                                    {% else %}
 
-                                  {% endif %}
-                                {% endfor %}
+                                    {% endif %}
+                                  {% endfor %}
+                                </span>
                               </span>
                             </button>
 
@@ -781,38 +791,7 @@
   
   
   
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+
   
 const infoDivs = document.querySelectorAll('.info_title');
 
@@ -1114,40 +1093,6 @@ if(productImages){
 };
 
 productZoomFeature();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

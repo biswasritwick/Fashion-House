@@ -15,11 +15,13 @@
 
 <section class="relative">
   <span class="section-background w-full bottom-0 absolute left-0 pointer-events-none">
-    {{
-      section.settings.background
-      | image_url: width: 1000
-      | image_tag: class: 'w-full h-full object-cover brightness-75'
-    }}
+    {% if section.settings.background != blank %}
+      {{
+        section.settings.background
+        | image_url: width: 1000
+        | image_tag: class: 'w-full h-full object-cover brightness-75'
+      }}
+    {% endif %}
   </span>
   <div
     id="main404"
