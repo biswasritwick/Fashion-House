@@ -1,15 +1,25 @@
 {% style %}
-  @media only screen and (min-width: 640px) {
-    .card-container .card:nth-child(even) {
-    }
+  .{{ section.id }}{
+    margin-top:{{ section.settings.margin_top }}px;
+    margin-bottom:{{ section.settings.margin_bottom }}px;
   }
   @media only screen and (min-width: 1024px) {
     .card-container .card:nth-child(even) {
       margin-top: 80px;
     }
   }
+  @media only screen and (max-width: 1024px){
+    .{{ section.id }}{
+      margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
+      margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
+    }
+  }
+   @media only screen and (min-width: 640px) {
+    .card-container .card:nth-child(even) {
+    }
+  }
 {% endstyle %}
-<section style="margin-top:{{ section.settings.margin_top }}px;margin-bottom:{{ section.settings.margin_bottom }}px;">
+<section class="{{ section.id }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto ">
     <div class="flex justify-center items-center">
       <h2 class="sm:!leading-[0.6]">{{ section.settings.section_heading }}</h2>

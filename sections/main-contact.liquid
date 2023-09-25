@@ -28,12 +28,12 @@
   style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
 >
   <div
-    class="contact-section border-t border-b  flex justify-start gap-20 items-start"
+    class="contact-section border-t border-b  flex justify-start gap-20 items-start {% if settings.container == 'boxed' %}container mx-auto{% else %}container-fluid px-0{% endif %}"
     style="border-color: {{ section.settings.border_color }}"
   >
-    <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-      <div class="grid grid-cols-12">
-        <div class="xl:col-span-6 col-span-12 md:my-12 my-6">
+    <div class="w-full">
+      <div class="grid xl:grid-cols-2">
+        <div class="max-w-[800px] mx-auto md:px-10 px-5 md:pt-10 pt-6 md:pb-20 pb-10">
           {% form 'contact' %}
             <h3 class="md:leading-none md:text-left text-center">
               {{ section.settings.contact_title }}
@@ -113,7 +113,7 @@
             </ul>
           {% endform %}
         </div>
-        <div class="xl:absolute xl:right-0 xl:top-0 xl:w-1/2 h-full 2xl:pl-20 xl:col-span-6 col-span-12">
+        <div class="">
           <div class="relative h-full flex flex-col justify-between">
             <iframe
               class="contact_map w-full"

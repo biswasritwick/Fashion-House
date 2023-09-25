@@ -153,7 +153,7 @@
               {% when 'page_links' %}
                 <li {{ block.shopify_attributes }}>
                   <p
-                    class="mb-3"
+                    class="mb-3 font-semibold"
                     style="color:{{ section.settings.content_color }}"
                   >
                     {{ block.settings.title }}
@@ -179,7 +179,7 @@
               {% when 'collection_links' %}
                 <li {{ block.shopify_attributes }}>
                   <p
-                    class="mb-3"
+                    class="mb-3 font-semibold"
                     style="color:{{ section.settings.content_color }}"
                   >
                     {{ block.settings.title }}
@@ -211,7 +211,7 @@
                 </li>
               {% when 'quick_links' %}
                 <div>
-                  <p class="mb-3">Quick Links</p>
+                  <p class="mb-3 font-semibold">Quick Links</p>
                   <ul>
                     <li class="pb-3 opacity-70 hover:translate-x-2 duration-150 ease-in-out">
                       <a href="{{ routes.cart_url }}" rel="nofollow">Cart</a>
