@@ -14,8 +14,8 @@
   class="{{ section.id }}"
   style="margin-top:{{ section.settings.margin-top }}px; margin-bottom:{{ section.settings.margin-bottom }}px;"
 >
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto grid grid-cols-12 gap-5 lg:gap-16">
-    <div class="col-span-12 md:col-span-8 relative">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto grid grid-cols-12 gap-5 lg:gap-28">
+    <div class="col-span-12 md:col-span-7 relative">
       <div class="relative h-full max-h-[820px] z-20">
         {% if section.settings.background_image != blank %}
           {{
@@ -90,7 +90,7 @@
         <!-- focal image -->
       </div>
     </div>
-    <div class="col-span-12 md:col-span-4 relative">
+    <div class="col-span-12 md:col-span-5 relative">
       <div class="swiper focalSwiper">
         <div class="swiper-wrapper">
           {% for block in section.blocks %}

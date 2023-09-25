@@ -56,7 +56,7 @@
                     </ul>
                   {%- endif -%}
                   <div class="field">
-                    <label for="RegisterForm-FirstName" class="hidden">{{ 'main-register.first_name' | t }}</label>
+                    <label for="RegisterForm-FirstName" class="">{{ 'main-register.first_name' | t }}</label>
                     <input
                       type="text"
                       name="customer[first_name]"
@@ -66,25 +66,11 @@
                       {% endif -%}
                       autocomplete="given-name"
                       placeholder="First Name"
-                      class="px-3 py-[14px] border shadow-sm block w-full rounded-md sm:text-sm "
+                      class="px-3 py-[14px] border shadow-sm block w-full rounded-md  mt-2"
                     >
                   </div>
                   <div class="field">
-                    <label for="RegisterForm-LastName" class="hidden">{{ 'main-register.last_name' | t }}</label>
-                    <input
-                      type="text"
-                      name="customer[last_name]"
-                      id="RegisterForm-LastName"
-                      {% if form.last_name %}
-                        value="{{ form.last_name }}"
-                      {% endif -%}
-                      autocomplete="family-name"
-                      placeholder="Last Name"
-                      class="px-3 py-[14px] border shadow-sm block w-full rounded-md sm:text-sm "
-                    >
-                  </div>
-                  <div class="field">
-                    <label for="RegisterForm-email" class="hidden">{{ 'main-register.email' | t }}</label>
+                    <label for="RegisterForm-email" class="">{{ 'main-register.email' | t }}</label>
                     <input
                       type="email"
                       name="customer[email]"
@@ -100,7 +86,7 @@
                         aria-invalid="true"aria-describedby="RegisterForm-email-error"
                       {% endif -%}
                       placeholder="Email"
-                      class="px-3 py-[14px] border shadow-sm block w-full rounded-md sm:text-sm "
+                      class="px-3 py-[14px] border shadow-sm block w-full rounded-md mt-2"
                     >
                   </div>
                   {%- if form.errors contains 'email' -%}
@@ -110,7 +96,7 @@
                     </span>
                   {%- endif -%}
                   <div class="field">
-                    <label for="RegisterForm-password" class="hidden">{{ 'main-register.password' | t }}</label>
+                    <label for="RegisterForm-password" class="">{{ 'main-register.password' | t }}</label>
                     <input
                       type="password"
                       name="customer[password]"
@@ -120,7 +106,7 @@
                         aria-invalid="true"aria-describedby="RegisterForm-password-error"
                       {% endif -%}
                       placeholder="Password"
-                      class="px-3 py-[14px] border shadow-sm block w-full rounded-md sm:text-sm "
+                      class="px-3 py-[14px] border shadow-sm block w-full rounded-md mt-2"
                     >
                   </div>
                   {%- if form.errors contains 'password' -%}
@@ -133,7 +119,7 @@
                     </span>
                   {%- endif -%}
                   <span class="flex w-full justify-center">
-                    {% render 'btn-primary', src: 'Submit', type: 'submit', class: 'w-full' %}
+                    {% render 'btn-primary', src: 'Create Account', type: 'submit', class: 'w-full' %}
                   </span>
                   {% capture sign_in %} {{ 'main-register.sign_in' | t }} {% endcapture %}
                   <div class="m-auto justify-center w-full flex items-center gap-3">

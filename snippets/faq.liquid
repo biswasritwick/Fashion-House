@@ -6,21 +6,23 @@
   /* Adjust the color as needed */
   .faq_item,
   .faq_item * {
-    border-color: var(--global-font-color);
+    border-color: var(--global-border-color);
   }
 {% endstyle %}
 
-<article class="faq_item border-t {% if last %}border-b{% endif %} relative overflow-hidden py-7 px-5 lg:px-[60px]">
+<article class="faq_item border-t {% if last %}border-b{% endif %} relative overflow-hidden py-10 px-5 lg:px-[60px]">
+
+<div class="container mx-auto">
   <button
     class="accordion-button info_item w-full"
     onclick="toggleAccordion(this)"
     aria-controls="{{ block.id }}"
   >
     <div class="flex justify-between items-center">
-      <h4 class="leading-none md:tracking-[0.08em] sm:tracking-wider text-left">
+      <h4 class="leading-none md:tracking-[0.08em] sm:tracking-wider text-left ">
         {{ block.settings.faq_title }}
       </h4>
-      <span class="accordion-icon font-normal text-[2rem] leading-none border rounded-full w-8 h-8 flex items-center justify-center"
+      <span class="accordion-icon text-[2rem] pb-1 border rounded-full w-8 w- h-8 flex items-center justify-center"
         >+</span
       >
     </div>
@@ -32,6 +34,7 @@
     <p>
       {{ block.settings.faq_text }}
     </p>
+  </div>
   </div>
 </article>
 
