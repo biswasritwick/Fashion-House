@@ -6,8 +6,8 @@
         "section_margin_top": 0,
         "section_margin_bottom": 40,
         "title": "Shop",
-        "image1":"shopify:\/\/shop_images\/image1.jpg",
-        "image2":"shopify:\/\/shop_images\/image2.jpg"
+        "image1":"shopify:\/\/shop_images\/all_collection.jpg",
+        "image2":"shopify:\/\/shop_images\/all_collection_01.jpg"
       }
     },
     "collection-card": {
@@ -16,29 +16,25 @@
         "card-1": {
           "type": "card",
           "settings": {
-            "collection": "t-shirts",
-            "image_position": "right"
+            "collection": "bikini"
           }
         },
         "card-2": {
           "type": "card",
           "settings": {
-            "collection": "jackets",
-            "image_position": "right"
+            "collection": "lingerie"
           }
         },
         "card-3": {
           "type": "card",
           "settings": {
-            "collection": "formal-wears",
-            "image_position": "right"
+            "collection": "swimwear"
           }
         },
         "card-4": {
           "type": "card",
           "settings": {
-            "collection": "jeans",
-            "image_position": "right"
+            "collection": "shapewear"
           }
         }
       },
@@ -51,7 +47,7 @@
       "settings": {
         "padding_top": 40,
         "padding_bottom": 40,
-        "cards_height": 500,
+        "cards_height": 250,
         "heading_style":"style2",
         "section_heading":"<h4>Shop by Collection</h4>",
         "overlay_color": "#f4f3f2",
@@ -67,11 +63,46 @@
         "padding_bottom": 40,
         "sidebar_bg": "#ffffff"
       }
+    },
+    "collection-image-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "section_margin_top": 100,
+        "section_margin_bottom": 100,
+        "section_padding": 220,
+        "custome_title": "Summer Bikinis Up to 30% Off",
+        "title": false,
+        "description": false,
+        "image": "shopify:\/\/shop_images\/banner_bg-min.jpg",
+        "collection": "",
+        "text_color": "#ffffff",
+        "overlay_color": "#3a3a3a",
+        "overlay_opacity": 2,
+        "text_align": "center"
+      }
+    },
+    "latest-collection": {
+      "type": "feature-collection",
+      "settings": {
+        "title": "Latest",
+        "section_margin_top": 0,
+        "section_margin_bottom": 100,
+        "padding": 0,
+        "collection": "lingerie",
+        "background_color": "",
+        "products_to_show": 5,
+        "products_per_row": 3,
+        "enable_collection_button": true,
+        "button_text": "Shop Collection",
+        "url": ""
+      }
     }
   },
   "order": [
     "collection-banner",
     "collection-card",
-    "template-collection"
+    "template-collection",
+    "collection-image-banner",
+    "latest-collection"
   ]
 }
