@@ -22,7 +22,7 @@
           {% case block.type %}
             {% when 'image_block' %}
               <div
-                class="{% if forloop.last %}lg:pl-[140px]{% endif %} w-full"
+                class="{% if forloop.index == 2 %}lg:pl-[140px]{% endif %} w-full"
                 {{ block.shopify_attributes }}
               >
                 <figure class="overflow-hidden relative duration-300 ease max-h-[400px] lg:max-h-[800px] grayscale-0 hover:grayscale rounded-none hover:rounded-[100px] hover:md:rounded-[16px] hover:xl:rounded-[240px]">

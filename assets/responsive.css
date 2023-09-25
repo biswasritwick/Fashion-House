@@ -22,6 +22,11 @@
 
 @media screen and (max-width:1200px){
 
+  #variant_slide img{
+    height: 100%;
+    object-fit: contain;
+  }
+
   /* Cart Table */
   
   .collection_card_main:hover{
@@ -80,17 +85,13 @@
     width: 40px;
     height: 40px;
   }
+  #search-bar .search-item-single .search_content{
+    opacity: 1;
+  }
+  #search-bar .search-item-single{
+    margin-bottom: 50px;
+  }
 }
-  @media screen and (max-width:768px){
-      #search-bar .search-item-single img{
-          max-width: 400px;
-          margin: 0 auto 20px;
-      }
-      #search-bar .search-item-single > div{
-          max-width: 400px;
-          margin: auto;
-      }
-    }
 
     @media screen and (max-width:767px){
       #cart_table tbody tr{
@@ -160,10 +161,6 @@
         a,p{
           font-family: var(--body-font-family);
           font-size: var(--p-font-size) !important;
-        }
-    
-        #variant_slide img{
-          height: 100%;
-        }
+        }         
         
       }

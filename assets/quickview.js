@@ -105,7 +105,10 @@ function quickView(product_handle){
             product.options.forEach(option=>{
                 let field = document.createElement("fieldset")
                 let title = document.createElement("legend")
-                title.innerText = option.name
+                let optionVal = document.createElement("span")
+                optionVal.classList.add("option_val")
+                title.innerText = `${option.name}:`
+                title.append(optionVal)
                 let list = document.createElement("ul")
                 option.values.forEach(value=>{
                     let listItem = document.createElement("li")
@@ -116,7 +119,22 @@ function quickView(product_handle){
                 field.append(list)
                 optionsList.append(field)
             })
-        
+            
+            // Quantity Update
+
+            let quantityBtns = quickViewModal.querySelectorAll(".quantity-counter button")
+
+            quantityBtns.forEach(btn=>{
+                btn.addEventListener("click",(e)=>{
+                    let inputVal = btn.parentElement.querySelector("input")
+                    let quantityVal = document.querySelector("#qv_quantity_count")
+                    setTimeout(()=>{
+                         quantityVal.textContent = inputVal.value;
+                     },50)
+
+                })
+            })
+
             document.querySelectorAll("#quickview_options input[type='radio']").forEach(radio => {
                 radio.addEventListener('change',()=>{
                 
@@ -142,6 +160,8 @@ function quickView(product_handle){
                 })
                 // Change Product Variant ID
                                 
+                radio.closest("fieldset").querySelector(".option_val").innerText = radio.value
+
                 document.querySelector("#quickview_product_id").value = matchedVariant.id;
                 
                 document.querySelector("#quickview_variant_select").value = matchedVariant.id;

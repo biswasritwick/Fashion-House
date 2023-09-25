@@ -13,7 +13,9 @@
         #header_main:after{
           opacity:calc({{ section.settings.header_bg_opacity }}/10);
         }
-
+        header.hamburger-active:after{
+          background-image:url('{{ section.settings.hamburger_img  | image_url: width: 1000 }}');
+        }
         #header_main.header_2:after{
           opacity:calc({{ section.settings.header_bg_opacity | divided_by: 2 }}/10);
         }
@@ -513,6 +515,11 @@
       "unit": "px",
       "label": "t:section.header.settings.margin_bottom",
       "default": 0
+    },
+    {
+      "type": "image_picker",
+      "id": "hamburger_img",
+      "label": "Hamburger Background Image"
     },
     {
       "type": "checkbox",
@@ -1029,9 +1036,9 @@
 
       if (predictiveSearchInput.value) {
         timer = setTimeout(fetchPredictiveSearch, 1000);
-        document.getElementById('search_results').style.paddingTop = '40px';
+        document.getElementById('search_results').style.marginTop = '40px';
       } else {
-        document.getElementById('search_results').style.paddingTop = '0px';
+        document.getElementById('search_results').style.marginTop = '0px';
         document.getElementById('search_results').innerHTML = '';
       }
     });
@@ -1050,9 +1057,13 @@
                 <a rel="nofollow" href="${product.url}">                                    
                 <img alt="${product.alt}" src="${product.image}">
                 </a>
-                <div>
-                  <p>${product.title}</p>
+                <div class="search_content">
+                  <div class="search_title">
+                    <p>${product.title}</p>
+                  </div>
+                  <div class="search_price">
                   <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>
+                </div>
                 </div>
               </div>`;
           });
