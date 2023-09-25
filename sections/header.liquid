@@ -133,7 +133,7 @@
 {%- endstyle -%}
 
 <header
-  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header{% endif %} {% if template.name != "index" %}{% if template.name == "collection" and request.path != routes.all_products_collection_url %}absolute top-0{% else %}header_2 relative header_2_active{% endif %}{% else %}absolute top-0{% endif %} z-[899]"
+  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header{% endif %} {% if template.name != "index" and template.name != '404' %}{% if template.name == "collection" and request.path != routes.all_products_collection_url %}absolute top-0{% else %}header_2 relative header_2_active{% endif %}{% else %}absolute top-0{% endif %} z-[899]"
   id="header_main"
 >
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">

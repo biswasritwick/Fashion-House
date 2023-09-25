@@ -6,7 +6,7 @@
 <section
   id="main-collection-card"
   class="border-font"
-  style="margin-bottom: {{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.padding_top }}px;{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
+  style="padding-bottom: {{ section.settings.padding_bottom }}px; padding-top: {{ section.settings.padding_top }}px;{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     {% case section.settings.heading_style %}
@@ -15,7 +15,7 @@
           {{ section.settings.section_heading }}
         </span>
       {% when 'style2' %}
-        <span class="text-center mb-5">
+        <span class="text-center mb-5 block">
           {{ section.settings.section_heading }}
         </span>
       {% else %}

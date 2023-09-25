@@ -13,7 +13,7 @@
   }
 {% endstyle %}
 {% if card_collection != blank %}
-  <div class="collection_card_main group/collection block overflow-hidden bg-[#ccc]">
+  <div class="collection_card_main group/collection block overflow-hidden bg-gray-300">
     <div class="overflow-hidden relative h-full flex justify-center items-center bg-gray-500">
       {%- if card_collection.featured_image -%}
         <img
@@ -39,11 +39,11 @@
           height="{{ card_collection.featured_image.height }}"
           width="{{ card_collection.featured_image.width }}"
           loading="lazy"
-          class="h-full w-full object-cover z-[10] brightness-75"
+          class="h-full w-full object-cover z-[10] brightness-90"
           style="object-position: {{ section.settings.image_position }}%;"
         >
       {% else %}
-        {{ 'collection-2' | placeholder_svg_tag: 'w-full h-full brightness-75 bg-gray-300' }}
+        {{ 'collection-2' | placeholder_svg_tag: 'w-full h-full brightness-90 bg-gray-300' }}
       {%- endif -%}
       <div
         class="collection_card_content absolute w-full h-full left-0 bottom-0 z-[50]"
@@ -90,7 +90,7 @@
     </div>
   </div>
 {% else %}
-  <div class="collection_card_main group/collection block overflow-hidden bg-[#ccc]">
+  <div class="collection_card_main group/collection block overflow-hidden bg-gray-300">
     <div class="overflow-hidden relative h-full flex justify-center items-center">
       {% if settings.enable_hover_collection == true %}
         <div class="absolute top-0 left-0 flex justify-center items-center w-full h-full z-[20]">
@@ -101,7 +101,7 @@
         </div>
       {% endif %}
       <div>
-        {{ 'collection-1' | placeholder_svg_tag: 'w-full' }}
+        {{ 'collection-1' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
       </div>
       <div
         class="collection_card_content absolute w-full h-full left-0 bottom-0 z-[50]"
