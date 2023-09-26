@@ -382,7 +382,7 @@
                             {% endif %}
                             data-value="{{ country.iso_code }}"
                           >
-                            {{ country | image_url: width: 16 | image_tag }} - {{ country.name }} (
+                            {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
                             {{- country.currency.iso_code -}}
                             {{- country.currency.symbol -}}
                             )
