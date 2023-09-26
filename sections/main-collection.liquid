@@ -186,7 +186,7 @@
         {% if collection.products.size > 0 %}
           {% paginate collection.products by section.settings.items_page %}
             <div
-              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-[20px] gap-[40px]"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 xl:gap-10 gap-6"
               id="collection_grid"
             >
               {% for product in collection.products %}

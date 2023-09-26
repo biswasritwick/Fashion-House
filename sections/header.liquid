@@ -182,7 +182,7 @@
       >
         <div class="container mx-auto sm:h-[200px] w-full h-[350px] md:h-[350px] xl:h-full overflow-auto pb-10">
           <nav class="w-full grid grid-cols-12 gap-5">
-            <ul class="flex flex-col justify-center gap-5 col-span-12 xl:col-span-5 lg:pt-[120px]" id="nav_left">
+            <ul class="flex flex-col justify-center gap-5 col-span-12 xl:col-span-5 lg:pt-[180px]" id="nav_left">
               {% for link in linklists['main-menu'].links limit: 8 %}
                 <li
                   class="menu-item {% if link.links != blank -%}dropdown-item{%- endif %} h-auto xl:h-full w-full cursor-pointer xl:w-auto xl:p-0 items-start xl:items-center flex flex-col xl:flex-row relative group/item xl:hover:bg-transparent bg-transparent duration-150 ease-in-out"
@@ -405,7 +405,7 @@
             <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
               Search
               {% render 'icon-search',
-                class: 'hover:opacity-50 opacity-80 ease-in-out duration-150 w-5 h-5 xl:w-6 xl:h-6 stroke'
+                class: 'hover:opacity-50 opacity-80 ease-in-out duration-150 w-6 h-6 xl:w-8 xl:h-8 stroke'
               %}
             </button>
           </li>
@@ -427,7 +427,7 @@
                   title="Logout"
                   aria-label="Logout"
                 >
-                  {%- render 'icon-logout', class: 'xl:w-6 xl:h-6 w-5 h-5 stroke' -%}
+                  {%- render 'icon-logout', class: 'xl:w-8 xl:h-8 w-6 h-6 stroke' -%}
                 </a>
                 <a
                   rel="nofollow"
@@ -436,7 +436,7 @@
                   href="{{ routes.account_url }}"
                 >
                   {% render 'accounts-icon',
-                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-8 xl:h-8 w-6 h-6 stroke'
                   %}
                 </a>
               </li>
@@ -448,7 +448,7 @@
                   href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
                 >
                   {% render 'accounts-icon',
-                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-8 xl:h-8 w-6 h-6 stroke'
                   %}
                 </a>
               </li>
@@ -479,7 +479,7 @@
                   aria-controls="cartDrawer"
                 >
                   {% render 'icon-cart',
-                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-8 xl:h-8 w-6 h-6 stroke'
                   -%}
                   Cart
                 </a>
@@ -1062,7 +1062,7 @@
                 </a>
                 <div class="search_content">
                   <div class="search_title">
-                    <p>${product.title}</p>
+                    <h4 style="color:var(--global-font-color)!important;">${product.title}</h4>
                   </div>
                   <div class="search_price">
                   <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>
