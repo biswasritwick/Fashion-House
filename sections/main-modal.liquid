@@ -11,13 +11,13 @@
   >
     <!-- modal section -->
     <div class="absolute flex justify-end items-end h-auto w-full 2xl:max-w-[480px] sm:max-w-[375px] max-w-[320px] max-h-[90%]  mx-auto bg-body z-[99] overflow-auto">
-      <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
+      <div class="relative flex flex-col w-full">
         <div class="absolute right-[20px] top-[16px] sm:z-50 z-50">
           <button class="btn-close" type="button" aria-label="close modal">
             {% render 'icon-close-thin', class: 'w-[14px] h-[14px] ease-in-out duration-150 hover:scale-90' %}
           </button>
         </div>
-        <div class="flex relative group w-full h-fit z-20">
+        <figure class="flex items-center justify-center relative group w-full h-fit max-h-[250px] z-20 overflow-hidden">
           {% if section.settings.image != blank %}
             {{
               section.settings.image
@@ -26,12 +26,12 @@
                 loading: 'lazy',
                 sizes: '100',
                 widths: '165, 360, 535, 750, 1070, 1500',
-                class: 'w-full bottom-0 left-0 object-contain h-fit'
+                class: 'w-full object-contain object-center h-full'
             }}
           {% else %}
-            {{ 'collection-1' | placeholder_svg_tag: 'w-full h-fit bg-gray-300' }}
+            {{ 'collection-1' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
           {% endif %}
-        </div>
+        </figure>
         <div class="flex flex-col justify-center  px-[20px]  py-[20px] sm:mt-[20px] lg:mt-0 text-center z-40 w-full ">
           {% for block in section.blocks %}
             {% case block.type %}
