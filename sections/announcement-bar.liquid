@@ -15,7 +15,7 @@
 <section
   id="announcement-bar"
   class="announcement-bar section relative bg-no-repeat bg-cover bg-center overflow-hidden ease-in-out duration-300"
-style="{% if section.settings.top_bar_bg != blank %} background-image: url({{ section.settings.top_bar_bg | image_url }}) {% endif %}"
+  style="{% if section.settings.top_bar_bg != blank %} background-image: url({{ section.settings.top_bar_bg | image_url }}) {% endif %}"
   id="announcement_bar"
 >
   <div class="absolute w-full h-full opacity-30 z-20"></div>
@@ -30,20 +30,19 @@ style="{% if section.settings.top_bar_bg != blank %} background-image: url({{ se
   </div>
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full z-40 relative">
     <ul class="flex justify-center whitespace-nowrap h-full items-center overflow-x-auto sm:overflow-x-hidden scrollbar-none sm:gap-[15px] py-[10px]">
-   
-            <li
-              class=" md:text-base text-sm sm:mr-0 mr-1"
-              style="color:{{ section.settings.content_color }};"
-              {{ block.shopify_attributes }}
-            >
-              <p>
-                {% if section.settings.top_text != blank %}
-                  {{ section.settings.top_text }}
-                {% else %}
-                  {{ 'announcement-bar.text' | t }}
-                {% endif %}
-              </p>
-            </li>
+      <li
+        class=" md:text-base text-sm sm:mr-0 mr-1"
+        style="color:{{ section.settings.content_color }};"
+        {{ block.shopify_attributes }}
+      >
+        <p>
+          {% if section.settings.top_text != blank %}
+            {{ section.settings.top_text }}
+          {% else %}
+            {{ 'announcement-bar.text' | t }}
+          {% endif %}
+        </p>
+      </li>
     </ul>
   </div>
 </section>
@@ -99,7 +98,7 @@ style="{% if section.settings.top_bar_bg != blank %} background-image: url({{ se
     {
       "name": "t:section.announcement-bar.presets.name",
       "settings": {
-        "top_bar_bg": "shopify:\/\/shop_images\/announcement.jpg",
+        "top_bar_bg": "",
         "top_text": "New Drop coming - 1.00pm EST",
         "overlay_color": "#000000",
         "overlay_value": 10,

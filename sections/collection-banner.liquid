@@ -33,7 +33,10 @@
 {% endstyle %}
 
 {% assign collection = section.settings.collection %}
-<section id="collection-{{ section.id }}-banner" class="section collection-banner overflow-hidden relative scroll-animation">
+<section
+  id="collection-{{ section.id }}-banner"
+  class="section collection-banner overflow-hidden relative scroll-animation"
+>
   <span class="w-full h-full absolute left-0 top-0">
     {% if section.settings.image != blank or collection.image != blank %}
       {% if section.settings.image != blank %}
@@ -232,7 +235,7 @@
         "section_padding": 180,
         "title": false,
         "description": false,
-        "collection": "t-shirts",
+        "collection": "",
         "text_color": "#ffffff",
         "overlay_color": "#3a3a3a",
         "overlay_opacity": 2,

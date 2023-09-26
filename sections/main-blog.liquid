@@ -19,10 +19,9 @@
       }
     }
 {% endstyle %}
-{% assign blog = section.settings.featured_blog %}
 <section
   id="home-blog"
-  class="{% if section.settings.slider_or_grid == 'grid' %}bg-[#fff] h-[100dvh] scrollbar-none overflow-auto {% endif %}"
+  class="{% if section.settings.slider_or_grid == 'grid' %} h-[100dvh] scrollbar-none overflow-auto {% endif %}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-10">
@@ -36,7 +35,7 @@
               <div class=" w-full lg:w-1/3 my-10 sm:mx-5 relative">
                 <div class="left-0 stickey-content w-full sticky top-32">
                   <h3 class="mb-5" style="color:{{ section.settings.content_color }}">
-                    {{ section.settings.stickey_content }}
+                    {{ section.settings.section_title }}
                   </h3>
                   <a class="block" href="{{ article.url }}">{% render 'btn-secondary', src: 'View all our Blogs' %}</a>
                 </div>
@@ -119,11 +118,6 @@
       "default": "#FFFFFF"
     },
     {
-      "type": "blog",
-      "id": "featured_blog",
-      "label": "t:section.home-blog.settings.featured_blog"
-    },
-    {
       "type": "checkbox",
       "id": "show_date",
       "default": true,
@@ -178,7 +172,7 @@
     },
     {
       "type": "text",
-      "id": "stickey_content",
+      "id": "section_title",
       "label": "t:section.home-blog.settings.stickey_content",
       "info": "Stickey content will only visible when a.Blog in Grid Row = 2 and b.Products show settings = grid settings",
       "default": "Read what excites you more, visit our blog"
@@ -195,7 +189,6 @@
       "name": "t:section.home-blog.settings.presets.name",
       "settings": {
         "background_color": "#FFFFFF",
-        "featured_blog": "news",
         "show_date": true,
         "show_author": true,
         "post_row_limit": 3,

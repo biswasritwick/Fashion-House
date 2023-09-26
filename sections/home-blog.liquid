@@ -20,13 +20,15 @@
     }
 {% endstyle %}
 {% assign blog = section.settings.featured_blog %}
-<section id="home-blog" class=" {% if section.settings.slider_or_grid == 'grid' %}bg-[#27272A] h-[100dvh] overflow-auto {% endif %}"
-  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;">
+<section
+  id="home-blog"
+  class=" {% if section.settings.slider_or_grid == 'grid' %} {% if blog != blank %}h-[100dvh]{% endif %} overflow-auto {% endif %}"
+  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;background-color:{{ section.settings.background_color }};"
+>
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-10">
     {% if blog != blank %}
       <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
-        {% comment %} <h2 class="mb-[20px] absolute left-0 top-0 z-20 hidden font-semibold sm:w-0 w-full sm:text-left text-center">{{ blog.title | escape }}</h2> {% endcomment %}
         {% if section.settings.slider_or_grid == 'grid' %}
           <div class="flex-container flex lg:flex-row flex-col">
             {% if section.settings.post_row_limit <= 2 %}
@@ -86,7 +88,7 @@
         {% endif %}
       </div>
     {% else %}
-      <h2>{{ 'home-blog.no_blogs' | t }}</h2>
+      <h3 class="text-center" style="color:{{ section.settings.content_color }}">{{ 'home-blog.no_blogs' | t }}</h3>
     {% endif %}
   </div>
 </section>
@@ -117,7 +119,7 @@
       "type": "color",
       "id": "background_color",
       "label": "t:section.home-blog.settings.background_color",
-      "default": "#FFFFFF"
+      "default": "#27272A"
     },
     {
       "type": "blog",
@@ -197,8 +199,8 @@
       "settings": {
         "section_margin_top": 0,
         "section_margin_bottom": 80,
-        "background_color": "#ffffff",
-        "featured_blog": "news",
+        "background_color": "#27272A",
+        "featured_blog": "",
         "show_date": true,
         "show_author": true,
         "post_row_limit": 2,
