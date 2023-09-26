@@ -1,13 +1,19 @@
 {% style %}
-  .collection-card-title * {
+  .collection-card-title {
     line-height: 0.6;
   }
+  .{{ section.id }}{
+    padding-bottom: {{ section.settings.padding_bottom }}px; 
+    padding-top: {{ section.settings.padding_top }}px;
+  }
+  @media only screen and (max-width:1024px){
+    .{{ section.id }}{
+      padding-bottom: {{ section.settings.padding_bottom | divided_by: 2 }}px; 
+      padding-top: {{ section.settings.padding_top | divided_by: 2 }}px;
+    }
+  }
 {% endstyle %}
-<section
-  id="main-collection-card"
-  class="border-font"
-  style="padding-bottom: {{ section.settings.padding_bottom }}px; padding-top: {{ section.settings.padding_top }}px;{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
->
+<section id="main-collection-card" class="border-font {{ section.id }}" style="{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     {% case section.settings.heading_style %}
       {% when 'style1' %}
@@ -27,11 +33,7 @@
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'card' %}
-              <div
-                class="swiper-slide"
-                {{ block.shopify_attributes -}}
-                data-handle="{{ block.settings.collection.handle }}"
-              >
+              <div class="swiper-slide" {{ block.shopify_attributes -}}  data-handle="{{ block.settings.collection.handle }}">
                 {% render 'card-collection2',
                   card_collection: block.settings.collection,
                   section: section,

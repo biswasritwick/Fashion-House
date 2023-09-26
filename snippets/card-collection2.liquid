@@ -48,7 +48,7 @@
             class="w-full  font-semibold"
             style="align-items:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
           >
-            <a href="href={{ card_collection.url }}" rel="nofollow">
+            <a href="{{ card_collection.url }}" rel="nofollow">
               <h4 class="!text-white py-1 px-6 duration-200 ease-in-out card-title mb-5">
                 {%- if card_collection.title != blank -%}
                   {{- card_collection.title | escape -}}
@@ -59,7 +59,7 @@
             </a>
 
             <a
-              href="href={{ card_collection.url }}"
+              href="{{ card_collection.url }}"
               rel="nofollow"
               class="group-hover/collection:scale-100 group-hover/collection:opacity-100 scale-50 opacity-0 duration-300 ease-in-out inline-block"
             >
