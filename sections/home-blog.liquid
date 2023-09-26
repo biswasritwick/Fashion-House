@@ -20,7 +20,7 @@
     }
 {% endstyle %}
 {% assign blog = section.settings.featured_blog %}
-<section id="home-blog" class=" {% if section.settings.slider_or_grid == 'grid' %}bg-[#27272A] h-[100dvh] overflow-auto {% endif %}"
+<section id="home-blog" class=" homeBlog {% if section.settings.slider_or_grid == 'grid' %}bg-[#27272A] h-[100dvh] overflow-auto {% endif %}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-10">
     {% if blog != blank %}
@@ -209,3 +209,4 @@
   ]
 }
 {% endschema %}
+
