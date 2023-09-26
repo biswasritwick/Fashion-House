@@ -1,5 +1,5 @@
 <div
-  class="product_item_main relative group/product-item hover:lg:mb-[60px] lg:mb-0 mb-[60px] h-fit"
+  class="product_item_main relative group/product-item hover:lg:mb-0 lg:mb-0 mb-16 h-fit"
   data-id="{{ product.id }}"
   {% if product.selected_or_first_available_variant.featured_image.src != blank %}
     data-slider="true"
@@ -257,7 +257,7 @@
     class="product_item_bottom flex flex-col justify-between gap-2 absolute left-0 bottom-0 group-hover/product-item:scale-y-100 origin-bottom scale-y-100 lg:scale-y-0 ease-in-out duration-200 z-[99] w-full"
     style="text-align:{{ settings.product_text_alignment }};"
   >
-    <div class="product-item-content sm:px-12 px-10 sm:py-6 py-4 relative z-30 background-font-color">
+    <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 relative z-30 background-font-color">
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
           <h4 class="font-medium body-bg-text">{{ product.title }}</h4>
