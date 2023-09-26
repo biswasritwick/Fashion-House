@@ -18,11 +18,20 @@
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
       }
     }
+
+    #home-blog{
+      background-color:{{ section.settings.background_color }};
+    }
+    .article_card_main:hover{
+  box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
+  border-width: 2px;
+  border-color: var(--gradient-background);
+  }
 {% endstyle %}
 {% assign blog = section.settings.featured_blog %}
-<section id="home-blog" class=" {% if section.settings.slider_or_grid == 'grid' %}bg-[#27272A] h-[100dvh] overflow-auto {% endif %}"
+<section id="home-blog" class=" {% if section.settings.slider_or_grid == 'grid' %} h-[100dvh] overflow-auto {% endif %}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;">
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-10">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto sm:py-10 py-8">
     {% if blog != blank %}
       <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
@@ -30,7 +39,7 @@
         {% if section.settings.slider_or_grid == 'grid' %}
           <div class="flex-container flex lg:flex-row flex-col">
             {% if section.settings.post_row_limit <= 2 %}
-              <div class=" w-full lg:w-[40%] xl:w-[46%] my-10 sm:mx-5 relative">
+              <div class=" w-full lg:w-[40%] xl:w-[46%] sm:my-10 mb-10 sm:mx-5 relative">
                 <div class="left-0 stickey-content w-full sticky top-36 2xl:top-56">
                   <div class="max-w-[745px] mx-auto flex items-center lg:items-start text-center lg:text-left gap-5 flex-col">
                     <h3 style="color:{{ section.settings.content_color }}">
@@ -117,7 +126,7 @@
       "type": "color",
       "id": "background_color",
       "label": "t:section.home-blog.settings.background_color",
-      "default": "#FFFFFF"
+      "default": "#27272A"
     },
     {
       "type": "blog",

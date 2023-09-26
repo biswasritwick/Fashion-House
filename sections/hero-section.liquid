@@ -72,7 +72,7 @@
                   {% if block.settings.video != blank %}
                     {{
                       block.settings.video
-                      | video_tag: class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: true
+                      | video_tag: class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: false
                     }}
                   {% else %}
                     <video
