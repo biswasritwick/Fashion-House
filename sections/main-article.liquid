@@ -88,6 +88,8 @@
           <p class="underline font-semibold">Share this blog</p>
         </div>
       </article>
+
+      {% if section.settings.enable_review == true %}
       <div class="my-5">
         {% if blog.comments_enabled? %}
           {% if article.comments_count > 0 %}
@@ -158,6 +160,8 @@
           </div>
         {% endform %}
       </div>
+      {% endif %}
+
     </div>
   </div>
 </section>
@@ -208,6 +212,12 @@
       "type": "checkbox",
       "id": "enable_button",
       "label": "t:section.main-article.settings.enable_button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_review",
+      "label": "t:section.main-article.settings.enable_review",
       "default": true
     },
     {

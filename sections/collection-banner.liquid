@@ -30,6 +30,17 @@
       align-items:center !important;
     }
   }
+  
+ #section_height{
+    padding-block:{{ section.settings.section_padding }}px;
+   }
+  @media screen and (max-width:980px){
+     #section_height{
+      padding-block: 140px;
+      }
+   }
+
+  
 {% endstyle %}
 
 {% assign collection = section.settings.collection %}
@@ -57,9 +68,8 @@
     style="background:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
   ></span>
 
-  <div
-    class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40"
-    style="padding-top:{{ section.settings.section_padding }}px;padding-bottom:{{ section.settings.section_padding }}px;"
+  <div id="section_height"
+    class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40 "
   >
     {% if section.settings.image != blank %}
       {% assign collection = section.settings.collection %}

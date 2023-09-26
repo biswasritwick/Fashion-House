@@ -1,12 +1,22 @@
 {% style %}
-  .collection-card-title * {
+  .collection-card-title *{
     line-height: 0.6;
+  }
+  .{{ section.id }}{
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    padding-top: {{ section.settings.padding_top }}px;
+  }
+  @media only screen and (max-width:1024px){
+    .{{ section.id }}{
+      padding-bottom: {{ section.settings.padding_bottom | divided_by: 2 }}px;
+      padding-top: {{ section.settings.padding_top | divided_by: 2 }}px;
+    }
   }
 {% endstyle %}
 <section
   id="main-collection-card"
-  class="border-font"
-  style="padding-bottom: {{ section.settings.padding_bottom }}px; padding-top: {{ section.settings.padding_top }}px;{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
+  class="border-font {{ section.id }}"
+  style="{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     {% case section.settings.heading_style %}
@@ -45,10 +55,10 @@
         {% endfor %}
       </div>
       {% if section.settings.slider_arrows == true %}
-        <div class="swiper-button-prev !top-[50%]">
+        <div class="swiper-button-prev !top-[40%] lg:!top-[50%]">
           {% render 'btn-swiper', class: 'rotate-180' %}
         </div>
-        <div class="swiper-button-next !top-[50%]">
+        <div class="swiper-button-next !top-[40%] lg:!top-[50%]">
           {% render 'btn-swiper' %}
         </div>
       {% endif %}

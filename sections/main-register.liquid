@@ -36,7 +36,7 @@
           {% when 'form' %}
             <div class="w-full lg:w-1/2 mt-[60px] lg:mt-0">
               <div class="flex flex-col gap-[20px] text-center px-10 lg:text-left max-w-[800px] mx-auto">
-                <h3 class=""> {{ block.settings.title }} </h3>
+                <h3 class="">{{ block.settings.title }}</h3>
                 <span>{{ block.settings.description }}</span>
                 {%- form 'create_customer', novalidate: 'novalidate', class: 'flex flex-col gap-[24px]' -%}
                   {%- if form.errors -%}
@@ -66,6 +66,20 @@
                       {% endif -%}
                       autocomplete="given-name"
                       placeholder="First Name"
+                      class="px-3 py-[14px] border shadow-sm block w-full rounded-md  mt-2"
+                    >
+                  </div>
+                  <div class="field">
+                    <label for="RegisterForm-LastName" class="">{{ 'main-register.last_name' | t }}</label>
+                    <input
+                      type="text"
+                      name="customer[last_name]"
+                      id="RegisterForm-LastName"
+                      {% if form.first_name %}
+                        value="{{ form.last_name }}"
+                      {% endif -%}
+                      autocomplete="given-name"
+                      placeholder="Last Name"
                       class="px-3 py-[14px] border shadow-sm block w-full rounded-md  mt-2"
                     >
                   </div>
@@ -123,8 +137,8 @@
                   </span>
                   {% capture sign_in %} {{ 'main-register.sign_in' | t }} {% endcapture %}
                   <div class="m-auto justify-center w-full flex items-center gap-3">
-                   <span class="opacity-80 text-sm md:text-base">{{ 'main-register.account_status' | t }}</span>
-                   <a href="{{ routes.account_login_url }}" rel="nofollow">{% render 'hover-link', src: sign_in %}</a>  
+                    <span class="opacity-80 text-sm md:text-base">{{ 'main-register.account_status' | t }}</span>
+                    <a href="{{ routes.account_login_url }}" rel="nofollow">{% render 'hover-link', src: sign_in %}</a>
                   </div>
                 {%- endform -%}
               </div>

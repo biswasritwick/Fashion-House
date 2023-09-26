@@ -209,11 +209,11 @@
             {% render 'icon-close-thin',
               class: 'absolute right-4 top-4 w-6 h-6 hover:scale-90 ease-in-out duration-200 zoom-close cursor-pointer'
             %}
-            <p class="text-center flex md:flex-row flex-col items-center justify-center gap-2">
-              {% render 'icon-zoom', class: 'w-4 h-4 stroke' %} place your cursor over the image to get a closer look
+            <p class="text-center flex md:flex-row flex-col items-center justify-center gap-2 mb-3">
+              {% render 'icon-zoom', class: 'w-4 h-4 stroke' %} Place your cursor over the image to get a closer look
             </p>
             <div class="swiper productZoomSwiper">
-              <div class="swiper-wrapper">
+              <div class="swiper-wrapper sm:mb-10 mb-5">
                 {% for media in product.media %}
                   <div class="swiper-slide relative overflow-hidden">
                     <div class="slide-inner">
@@ -228,7 +228,7 @@
                               {{
                                 media
                                 | image_url: width: 2048, height: 2048
-                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px]'
+                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] bg-[f5f5f5]'
                               }}
                             </div>
                           {% else %}
@@ -239,7 +239,7 @@
                               {{
                                 media
                                 | image_url: width: 2048, height: 2048
-                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px]'
+                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] bg-[#f5f5f5]'
                               }}
                             </div>
                           {% endif %}
@@ -444,7 +444,7 @@
                                         </legend>
                                       </div>
                                       <div
-                                        class="options flex sm:justify-start justify-center space-x-4 my-[10px]"
+                                        class="options flex sm:justify-start justify-center flex-wrap gap-x-4 gap-y-2 my-[10px]"
                                         id="product_options"
                                       >
                                         {% for value in option.values %}
@@ -865,6 +865,9 @@
   
   
   
+  
+  
+  
 
   
 const infoDivs = document.querySelectorAll('.info_title');
@@ -1180,6 +1183,9 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
+
 
 
 

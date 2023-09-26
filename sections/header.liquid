@@ -9,12 +9,15 @@
               .bg-header{
           background-color:{{ section.settings.header_bg }};
         }
+        .content-header{
+          background-color:{{ section.settings.header_content_color }};
+        }
 
         #header_main:after{
           opacity:calc({{ section.settings.header_bg_opacity }}/10);
         }
         header.hamburger-active:after{
-          background-image:url('{{ section.settings.hamburger_img  | image_url: width: 1000 }}');
+          background-image:url('{{ section.settings.hamburger_img | image_url: width: 1000 }}');
         }
         #header_main.header_2:after{
           opacity:calc({{ section.settings.header_bg_opacity | divided_by: 2 }}/10);
@@ -52,7 +55,7 @@
           border-color:var(--global-font-color);
         }
         .header_2:not(:hover,.sticky-active,.search-active) .nav-logo h1{
-          filter:brightness(.5);
+          filter:brightness(0);
         }
         .header_2:not(:hover,.sticky-active,.search-active) .nav-right svg path{
          fill:var(--global-font-color) !important;
@@ -182,7 +185,7 @@
       >
         <div class="container mx-auto sm:h-[200px] w-full h-[350px] md:h-[350px] xl:h-full overflow-auto pb-10">
           <nav class="w-full grid grid-cols-12 gap-5">
-            <ul class="flex flex-col justify-center gap-5 col-span-12 xl:col-span-5 lg:pt-[120px]" id="nav_left">
+            <ul class="flex flex-col justify-center gap-5 col-span-12 xl:col-span-5 lg:pt-[180px]" id="nav_left">
               {% for link in linklists['main-menu'].links limit: 8 %}
                 <li
                   class="menu-item {% if link.links != blank -%}dropdown-item{%- endif %} h-auto xl:h-full w-full cursor-pointer xl:w-auto xl:p-0 items-start xl:items-center flex flex-col xl:flex-row relative group/item xl:hover:bg-transparent bg-transparent duration-150 ease-in-out"
@@ -351,19 +354,22 @@
           </div>
           {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
             <div class="modal-body">
-              <localization-form class="relative z-[299] w-[250px] inline-block border rounded-md">
+              <localization-form class="relative z-[299] w-[250px] inline-block">
                 {% form 'localization', id: 'modal_localization_form' %}
-                  <div class="disclosure mx-auto lg:mx-0 select relative px-3 py-2 z-[99]">
+                  <div class="disclosure mx-auto lg:mx-0 select relative z-[99]">
                     <button
                       type="button"
-                      class="disclosure__button flex items-center justify-between w-full"
+                      class="disclosure__button flex items-center justify-center rounded-md relative px-3 py-2 overflow-hidden w-full"
                       aria-expanded="false"
                       aria-controls="CountryList"
                     >
-                      {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
-                      {{ localization.country.currency.symbol }})
+                      <span class="content-header absolute left-0 top-0 w-full h-full opacity-30"></span>
+                      <span class="flex items-center justify-center gap-2 relative z-20">
+                        {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
+                        {{ localization.country.currency.symbol }})
 
-                      {% render 'icon-arrow-down', class: 'w-[16px] h-[16px]' %}
+                        {% render 'icon-arrow-down', class: 'w-[16px] h-[16px]' %}
+                      </span>
                     </button>
 
                     <ul
@@ -382,7 +388,7 @@
                             {% endif %}
                             data-value="{{ country.iso_code }}"
                           >
-                            {{ country | image_url: width: 16 | image_tag }} - {{ country.name }} (
+                            {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
                             {{- country.currency.iso_code -}}
                             {{- country.currency.symbol -}}
                             )
@@ -405,7 +411,7 @@
             <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
               Search
               {% render 'icon-search',
-                class: 'hover:opacity-50 opacity-80 ease-in-out duration-150 w-5 h-5 xl:w-6 xl:h-6 stroke'
+                class: 'hover:opacity-50 opacity-80 ease-in-out duration-150 w-6 h-6 xl:w-8 xl:h-8 stroke'
               %}
             </button>
           </li>
@@ -427,7 +433,7 @@
                   title="Logout"
                   aria-label="Logout"
                 >
-                  {%- render 'icon-logout', class: 'xl:w-6 xl:h-6 w-5 h-5 stroke' -%}
+                  {%- render 'icon-logout', class: 'xl:w-8 xl:h-8 w-6 h-6 stroke' -%}
                 </a>
                 <a
                   rel="nofollow"
@@ -436,7 +442,7 @@
                   href="{{ routes.account_url }}"
                 >
                   {% render 'accounts-icon',
-                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-8 xl:h-8 w-6 h-6 stroke'
                   %}
                 </a>
               </li>
@@ -448,7 +454,7 @@
                   href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
                 >
                   {% render 'accounts-icon',
-                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-8 xl:h-8 w-6 h-6 stroke'
                   %}
                 </a>
               </li>
@@ -479,7 +485,7 @@
                   aria-controls="cartDrawer"
                 >
                   {% render 'icon-cart',
-                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-8 xl:h-8 w-6 h-6 stroke'
                   -%}
                   Cart
                 </a>
@@ -969,31 +975,6 @@
       });
     });
   }
-
-  if (document.querySelector('#megaBlogSwiper')) {
-    const megaBlogSwiper = new Swiper('#megaBlogSwiper', {
-      slidesPerView: 2,
-      spaceBetween: 20,
-      loop: false,
-      autoplay: {
-        delay: 2000,
-      },
-      navigation: {
-        nextEl: '#megaBlogSwiper .swiper-button-next',
-        prevEl: '#megaBlogSwiper .swiper-button-prev',
-      },
-      breakpoints: {
-        0: {
-          slidesPerView: 1,
-          spaceBetween: 20,
-        },
-        1024: {
-          slidesPerView: 2,
-          spaceBetween: 20,
-        },
-      },
-    });
-  }
 {% endjavascript %}
 
 <script defer="defer">
@@ -1062,7 +1043,7 @@
                 </a>
                 <div class="search_content">
                   <div class="search_title">
-                    <p>${product.title}</p>
+                    <h4 style="color:var(--global-font-color)!important;">${product.title}</h4>
                   </div>
                   <div class="search_price">
                   <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>

@@ -1,7 +1,4 @@
 {% style %}
-  .article-card-bg {
-    background-color: var(--theme-primary-color);
-  }
   .read-underline::before {
     content: '';
     display: block;
@@ -37,104 +34,17 @@
     }
   }
 
-  @media only screen and (max-width: 420px) {
-    .article_card {
-      text-align: center !important;
-    }
 
-    .article_date {
-      text-align: center !important;
+
+  @media only screen and (max-width: 640px) {
+    .article_card_main {
+      padding: 16px;
     }
   }
 {% endstyle %}
 
-{% if class == 'article-bg' %}
-  <div class="group/article article-card grid grid-cols-12 w-full sm:gap-[30px] {{ class }} xl:p-[50px] px-[20px] py-[30px] sm:p-[40px] lg:py-[60px] lg:px-[60px] border border-[#403B3A] rounded-[10px] mb-[40px]">
-    <div class="lg:mb-4 relative col-span-12 xl:col-span-6">
-      {% if article.image != blank %}
-        <a
-          rel="nofollow"
-          href="{{ article.url }}"
-          class="overflow-hidden h-[250px] sm:h-[300px] lg:h-[500px] block relative"
-        >
-          <img
-            alt="{{ article.image.alt }}"
-            class="object-cover w-full h-full hover:scale-110 blog"
-            src="{{ article.image | image_url }}"
-            loading="lazy"
-            srcset="
-              {%- if article.image.width >= 100 -%}{{ article.image | image_url: width: 100 }} 100w,{%- endif -%}
-              {%- if article.image.width >= 375 -%}{{ article.image | image_url: width: 375 }} 375w,{%- endif -%}
-              {%- if article.image.width >= 550 -%}{{ article.image | image_url: width: 550 }} 550w,{%- endif -%}
-              {%- if article.image.width >= 750 -%}{{ article.image | image_url: width: 750 }} 750w,{%- endif -%}
-              {%- if article.image.width >= 1100 -%}{{ article.image | image_url: width: 1100 }} 1100w,{%- endif -%}
-              {%- if article.image.width >= 1500 -%}{{ article.image | image_url: width: 1500 }} 1500w,{%- endif -%}
-              {%- if article.image.width >= 1780 -%}{{ article.image | image_url: width: 1780 }} 1780w,{%- endif -%}
-              {%- if article.image.width >= 2000 -%}{{ article.image | image_url: width: 2000 }} 2000w,{%- endif -%}
-              {%- if article.image.width >= 3000 -%}{{ article.image | image_url: width: 3000 }} 3000w,{%- endif -%}
-              {%- if article.image.width >= 3840 -%}{{ article.image | image_url: width: 3840 }} 3840w,{%- endif -%}
-              {{ article.image | image_url }} {{ article.image.width }}w
-            "
-            widths="50,100,165, 360, 535, 750, 1070, 1500"
-            sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
-            width="{{ article.image.width }}"
-            height="auto"
-          >
-        </a>
-      {% else %}
-        <div class="overflow-hidden h-[250px] lg:h-[500px] block relative">
-          {{
-            'collection-1'
-            | placeholder_svg_tag: 'w-full h-full hover:scale-110 duration-200 ease-in-out bg-gray-300'
-          }}
-        </div>
-      {% endif %}
-    </div>
-    <div class="relative col-span-12 xl:col-span-6 flex flex-col justify-center lg:items-start items-center">
-      <p class="opacity-80 sm:mb-0 mb-[10px]" style="text-align:{{ settings.blog_card_text_alignment }};">
-        {% if show_date %}
-          {{ article.created_at | date: '%d %b %Y' -}}
-        {%- endif %}
-      </p>
-      <a rel="nofollow" href="{{ article.url }}">
-        <h3
-          class="article font-semibold  !text-[2rem] lg:!text-[4.5rem]"
-          style="text-align:{{ settings.blog_card_text_alignment }};"
-        >
-          {{ article.title }}
-        </h3>
-      </a>
-
-      {% if show_author == true %}
-        <div class="flex items-center gap-5 xl:mb-[60px] sm:mb-[40px] sm:mt-[30px] mt-[20px] mb-[30px]">
-          <div>
-            {% if article.metafields.author_image.value.value %}
-              {{
-                article.metafields.author_image.value.value
-                | image_url: width: 100
-                | image_tag:
-                  class: 'w-[50px] h-[50px] rounded-full object-cover',
-                  widths: '50,100,165, 360, 535, 750, 1070, 1500',
-                  sizes: '(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw'
-              }}
-            {% else %}
-              {{ 'image' | placeholder_svg_tag: 'w-[120px]' }}
-            {% endif %}
-          </div>
-          <div>
-            <h5 class="font-semibold">{{ article.author }}</h5>
-            <p>Editor</p>
-          </div>
-        </div>
-      {%- endif -%}
-
-      <a href="{{ article.url }}" style="display: contents;">
-        {% render 'btn-primary', src: 'Read More', icon: 'icon-blog.svg', class: 'w-fit' %}
-      </a>
-    </div>
-  </div>
-{% elsif class == 'article-card' %}
-  <div class="{{ class }} article_card_main hover:grayscale flex flex-col gap-6">
+{% if class == 'article-card' %}
+  <div class="{{ class }} article_card_main hover:grayscale flex flex-col sm:gap-6 gap-4">
     <div class="relative ">
       {% if article.image != blank %}
         <a
@@ -174,7 +84,7 @@
         </div>
       {% endif %}
     </div>
-    <div class="relative article_card flex flex-col gap-6 py-5"
+    <div class="relative article_card flex flex-col sm:gap-6 gap-5  sm:px-0 px-2"
       style="color: {{ section.settings.content_color }}; text-align:{{ settings.blog_card_text_alignment }};">
       <a rel="nofollow" href="{{ article.url }}">
         <p class="font-semibold">

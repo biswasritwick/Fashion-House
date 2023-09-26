@@ -28,7 +28,6 @@
 <section class="address_main">
   <div
     id="main-addersses"
-    class=""
     style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
   >
     <div class="mb-10">
@@ -45,7 +44,7 @@
                     </p>
                     {% if address.name != blank %}
                       <div>
-                        <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-[10px]">
+                        <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
                           <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm leading-7 opacity-80">
                             <strong> {{ 'main-addresses.name' | t }} </strong>
                           </span>
@@ -56,7 +55,7 @@
                     {% endif %}
                     {% if address.phone != blank %}
                       <div>
-                        <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-[10px]">
+                        <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
                           <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
                             <strong> {{ 'main-addresses.phone_number' | t }} </strong></span
                           >
@@ -66,7 +65,7 @@
                     {% endif %}
                     {% if address.company != blank %}
                       <div>
-                        <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-[10px]">
+                        <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
                           <span class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
                             <strong> {{ 'main-addresses.company_name' | t }} </strong>
                           </span>
@@ -112,7 +111,7 @@
                     </div>
                   </div>
 
-                  <div class="flex items-center gap-[20px] flex-wrap justify-center md:justify-start">
+                  <div class="flex items-center gap-5 flex-wrap justify-center md:justify-start">
                     <div class="editDetails flex items-center gap-3">
                       {% render 'icon-edit' %}
                       {% render 'hover-link', src: 'Edit Address', buttonType: 'button' %}
@@ -129,11 +128,11 @@
 
                 {% form 'customer_address', address, class: 'modalDetails hidden' %}
                   <div class="fixed w-full top-0 left-0 justify-center items-center flex bg-[#00000080] h-screen z-[999]">
-                    <div class="h-[90%] overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto sm:w-9/12 bg-body px-5 py-5 md:px-10 md:py-14 relative">
+                    <div class="h-[90%] overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto sm:w-9/12 bg-body px-5 py-5 pt-14 md:pt-5 md:px-10 md:py-14 relative">
                       {% render 'icon-plus',
                         class: 'absolute right-[1.5rem] top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] closeDetails cursor-pointer'
                       %}
-                      <h3 class=" font-medium sm:text-[40px] text-[30px] leading-[48px] sm:tracking-[0.08em] tracking-[0.05em] text-primary pb-[32px] lg:text-left text-center">
+                      <h3 class="font-medium sm:text-[40px] text-[30px] sm:tracking-[0.08em] tracking-[0.05em] pb-8 lg:text-left text-center">
                         {{ 'main-addresses.edit_details' | t }}
                         <span class="font-normal text-base text-Tertiary tracking-[0em]">
                           ({{ 'main-addresses.first_address' | t }})
@@ -359,7 +358,7 @@
   <div class="fixed w-full top-0 left-0 z-[999] bg-[#00000080] justify-center items-center h-screen modelNewAddress hidden">
     <div class="h-[90%] overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0 mx-auto sm:w-9/12 bg-body px-10 py-14 relative">
       {% render 'icon-closing', class: 'absolute right-[32px] top-[32px] close cursor-pointer' %}
-      <h3 class="uppercase font-medium sm:text-[40px] text-[30px] leading-[48px] sm:tracking-[0.08em] tracking-[0.05em] text-primary pb-[32px] lg:text-left text-center">
+      <h3 class="uppercase font-medium sm:text-[40px] text-[30px] sm:tracking-[0.08em] tracking-[0.05em] pb-8 lg:text-left text-center">
         {{ 'main-addresses.new_address' | t }}
         <span class="font-normal text-base text-Tertiary tracking-[0em] hidden">
           {{ 'main-addresses.addresses' | t }}

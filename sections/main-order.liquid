@@ -8,6 +8,9 @@
   .product-table thead {
     background-color: var(--theme-primary-color);
   }
+  .product-table thead *{
+    color:var(--body-background);
+  }
   @media screen and (max-width: 1024px) {
     .product-table table {
       width: 980px;
@@ -21,7 +24,7 @@
     #main-order{
       margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
-      } 
+      }
   }
   @media screen and (max-width: 767px) {
     .product-table table {
@@ -46,7 +49,7 @@
       </symbol>
     </svg>
     <div class="flex items-center justify-between my-5">
-      <h2>{{ 'main-order.my_orders' | t }}</h2>
+      <h4>{{ 'main-order.my_orders' | t }}</h4>
       <a rel="nofollow" href="{{ routes.account_url }}" rel="nofollow">
         {% render 'btn-primary', src: 'Back To Account' %}
       </a>
@@ -434,7 +437,7 @@
                   id="RowTotal"
                   role="rowheader"
                   scope="row"
-                  colspan="3"
+                  colspan="4"
                 >
                   {{ 'main-order.total' | t }}
                 </td>

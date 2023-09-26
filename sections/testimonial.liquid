@@ -18,9 +18,11 @@
       font-size:1.5rem !important;
       }
       .testimonial-{{ section.id }} .card{
-        padding:{{ section.settings.section_height | divided_by: 2 }}px 0;
+        padding: 0px 60px;
       }
     }
+
+
 {% endstyle %}
 <section class="testimonial-{{ section.id }} testimonial_main">
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
