@@ -53,22 +53,17 @@
                         {% if block.settings.top_title != blank %}
                           <h4 class="mb-5">{{ block.settings.top_title }}</h4>
                         {% endif %}
-                        <div class="swiper" id="megaBlogSwiper" data-handle="{{ blog.handle }}">
-                          <div class="swiper-wrapper">
-                            {% for article in blog.articles limit: 4 %}
-                              <div class="swiper-slide">
-                                {%- render 'article-card',
-                                  article: article,
-                                  show_date: true,
-                                  show_author: true,
-                                  class: 'article-card'
-                                %}
-                              </div>
-                            {% endfor %}
-                          </div>
-                          <!-- If we need navigation buttons -->
-                          <div class="swiper-button-prev"></div>
-                          <div class="swiper-button-next"></div>
+                        <div class="grid grid-cols-12 gap-5">
+                          {% for article in blog.articles limit: 2 %}
+                            <div class="col-span-6">
+                              {%- render 'article-card',
+                                article: article,
+                                show_date: true,
+                                show_author: true,
+                                class: 'article-card'
+                              %}
+                            </div>
+                          {% endfor %}
                         </div>
                         <a href="{{ blog.url }}" rel="nofollow" class="inline-block mt-5">
                           {% render 'btn-secondary', src: 'View Blog' %}

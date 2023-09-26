@@ -55,7 +55,7 @@
           border-color:var(--global-font-color);
         }
         .header_2:not(:hover,.sticky-active,.search-active) .nav-logo h1{
-          filter:brightness(.5);
+          filter:brightness(0);
         }
         .header_2:not(:hover,.sticky-active,.search-active) .nav-right svg path{
          fill:var(--global-font-color) !important;
@@ -973,31 +973,6 @@
       item.addEventListener('mouseleave', (e) => {
         item.classList.remove('mega_item_active');
       });
-    });
-  }
-
-  if (document.querySelector('#megaBlogSwiper')) {
-    const megaBlogSwiper = new Swiper('#megaBlogSwiper', {
-      slidesPerView: 2,
-      spaceBetween: 20,
-      loop: false,
-      autoplay: {
-        delay: 2000,
-      },
-      navigation: {
-        nextEl: '#megaBlogSwiper .swiper-button-next',
-        prevEl: '#megaBlogSwiper .swiper-button-prev',
-      },
-      breakpoints: {
-        0: {
-          slidesPerView: 1,
-          spaceBetween: 20,
-        },
-        1024: {
-          slidesPerView: 2,
-          spaceBetween: 20,
-        },
-      },
     });
   }
 {% endjavascript %}
