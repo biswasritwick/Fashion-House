@@ -61,7 +61,7 @@
                     ></a>
                   </button>
                   <div
-                    class="bg-white  lg:p-[10px] md:p-[6px] focal-content lg:w-[292px] md:w-[250px] lg:h-[120px] md:h-[100px] absolute {% if block.settings.image.presentation.focal_point.x >= 50 %}right-0{% endif %} {% if block.settings.image.presentation.focal_point.y >= 50 %} bottom-0 translate-y-[-50px] translate-x-[-50px] {% endif %}"
+                    class="bg-body lg:p-[10px] md:p-[6px] focal-content lg:w-[292px] md:w-[250px] lg:h-[120px] md:h-[100px] absolute {% if block.settings.image.presentation.focal_point.x >= 50 %}right-0{% endif %} {% if block.settings.image.presentation.focal_point.y >= 50 %} bottom-0 translate-y-[-50px] translate-x-[-50px] {% endif %}"
                     focal-handel="{{ product.handle }}"
                   >
                     <div class="flex lg:gap-[10px] md:gap-[10px] items-center lg:h-[100px] md:h-[88px]">
@@ -104,7 +104,7 @@
         <!-- focal image -->
       </div>
     </div>
-    <div class="col-span-12 md:col-span-5 relative">
+    <div class="col-span-12 md:col-span-4 relative">
       <div class="swiper focalSwiper">
         <div class="swiper-wrapper">
           {% for block in section.blocks %}
@@ -119,10 +119,10 @@
             {% endcase %}
           {% endfor %}
         </div>
-        <div class="swiper-button-prev !top-[40%]">
+        <div class="swiper-button-prev !top-[33%] lg:!top-[40%]">
           {% render 'btn-swiper', class: 'rotate-180' %}
         </div>
-        <div class="swiper-button-next !top-[40%]">
+        <div class="swiper-button-next !top-[33%] lg:!top-[40%]">
           {% render 'btn-swiper' %}
         </div>
         <div class="swiper-pagination !bottom-0 mx-auto pt-10 lg:pt-0 !mt-[-5px] !relative"></div>

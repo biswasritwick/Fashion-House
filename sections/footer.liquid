@@ -52,7 +52,10 @@
 <footer class="text-center sm:text-left w-full" style="background: {{ section.settings.background_color }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     <div class="grid grid-cols-12 relative">
-      <ul class="col-span-12 xl:col-span-6 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-16"  style="border-color: var(--global-border-color)">
+      <ul
+        class="col-span-12 xl:col-span-6 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-16"
+        style="border-color: var(--global-border-color)"
+      >
         <li>
           <h3>
             {{ section.settings.footer_title }}
@@ -251,7 +254,7 @@
                           type="button"
                           class="disclosure__button flex items-center justify-between w-full px-3 py-2 overflow-hidden relative form-radius"
                           aria-expanded="false"
-                          aria-controls="CountryList"
+                          aria-controls="FooterCountryList"
                         >
                           <span class="absolute footer_content left-0 top-0 w-full h-full opacity-30"></span>
                           {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
@@ -261,7 +264,7 @@
                         </button>
 
                         <ul
-                          id="CountryList"
+                          id="FooterCountryList"
                           role="list"
                           class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
                           hidden
@@ -276,7 +279,7 @@
                                 {% endif %}
                                 data-value="{{ country.iso_code }}"
                               >
-                                {{ country | image_url: width: 16 | image_tag }} - {{ country.name }} (
+                                {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
                                 {{- country.currency.iso_code -}}
                                 {{- country.currency.symbol -}}
                                 )

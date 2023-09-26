@@ -183,28 +183,25 @@
         {% endif %}
       </div>
       <div id="productGridContainer">
-        {% paginate collection.products by 12 %}
-          {% if collection.products.size > 0 %}
+        {% if collection.products.size > 0 %}
+          {% paginate collection.products by section.settings.items_page %}
             <div
-              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-[20px] gap-[40px]"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 xl:gap-10 gap-6"
               id="collection_grid"
             >
               {% for product in collection.products %}
                 {% render 'product-item', product: product %}
               {% endfor %}
             </div>
-          {% else %}
-            <div>
-              <p>{{ 'main-collection.no_products' | t }}</p>
-              <a rel="nofollow" href="{{ shop.url }}/{{ block.settings.empty_url }}" class="theme-btn">
-                <div>{{ block.settings.empty_link_label }}</div>
-              </a>
+            <div class="lg:max-w-6xl mx-auto">
+              {% render 'pagination', pagination: paginate %}
             </div>
-          {% endif %}
-          <div class="max-w-6xl mx-auto">
-            {% render 'pagination', pagination: paginate %}
+          {% endpaginate %}
+        {% else %}
+          <div>
+            <h3 class="text-center">{{ 'main-collection.no_products' | t }}</h3>
           </div>
-        {% endpaginate %}
+        {% endif %}
       </div>
     </div>
   </div>
@@ -240,6 +237,15 @@
       "id": "sidebar_bg",
       "label": "t:section.main-collection.settings.sidebar_bg",
       "default": "#fff"
+    },
+    {
+      "type": "range",
+      "id": "items_page",
+      "label": "Items Per Page",
+      "max": 20,
+      "min": 2,
+      "step": 1,
+      "default": 12
     }
   ]
 }

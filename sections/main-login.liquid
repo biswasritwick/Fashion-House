@@ -97,25 +97,30 @@
                   <div class="mt-[40px] md:flex justify-end block">
                     {% render 'btn-primary', src: 'Submit', class: 'w-full', type: 'submit' %}
                   </div>
-                  <div class="mt-5 mb-3 flex items-baseline gap-4 justify-center flex-row flex-wrap">
-                    <span class="register_link  text-sm md:text-base">
-                      {{- 'main-login.new_customer' | t -}}
-                    </span>
-                    {% capture create_new %}
+                {%- endform -%}
+                <div class="mt-5 mb-3 flex items-baseline gap-4 justify-center flex-row flex-wrap">
+                  <span class="register_link text-sm md:text-base">
+                    {{- 'main-login.new_customer' | t -}}
+                  </span>
+                  {% capture create_new %}
                     {{ 'main-login.create_new' | t }}
                   {% endcapture %}
-                    <a href="{{ routes.account_register_url }}" rel="nofollow">
-                      {% render 'hover-link', src: create_new, class: 'font-semibold' %}
-                    </a>
-                  </div>
-                  {% capture forgot_pw %} {{ 'main-login.forgot_pw' | t }} {% endcapture %}
-                  <div class="flex mb-5 gap-4 justify-center items-center">
-                    <span class="register_link text-sm md:text-base">
-                      {{- 'main-login.Forgot_Your_Password' | t -}}
-                    </span>
-                    {% render 'hover-link', src: forgot_pw, id: 'forget-button', class: 'inline-block font-semibold', buttonType: 'button' %}
-                  </div>
-                {%- endform -%}
+                  <a href="{{ routes.account_register_url }}" rel="nofollow">
+                    {% render 'hover-link', src: create_new, class: 'font-semibold' %}
+                  </a>
+                </div>
+                {% capture forgot_pw %} {{ 'main-login.forgot_pw' | t }} {% endcapture %}
+                <div class="flex mb-5 gap-4 justify-center items-center">
+                  <span class="register_link text-sm md:text-base">
+                    {{- 'main-login.Forgot_Your_Password' | t -}}
+                  </span>
+                  {% render 'hover-link',
+                    src: forgot_pw,
+                    id: 'forget-button',
+                    class: 'inline-block font-semibold',
+                    buttonType: 'button'
+                  %}
+                </div>
               </div>
               <div class="reset-password-container hidden max-w-[760px] mx-auto w-full h-full z-[99] px-5 md:px-10 py-[20px]">
                 {% form 'recover_customer_password' %}
@@ -141,7 +146,12 @@
                     <span class="register_link text-sm md:text-base">
                       {{- 'main-login.Already_have_an_account' | t -}}
                     </span>
-                    {% render 'hover-link', class: 'font-semibold', src: 'Sign In', id: 'back-to-login', buttonType: 'button' %}
+                    {% render 'hover-link',
+                      class: 'font-semibold',
+                      src: 'Sign In',
+                      id: 'back-to-login',
+                      buttonType: 'button'
+                    %}
                   </div>
                 {% endform %}
               </div>
