@@ -13,6 +13,12 @@
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px;
     }
   }
+
+  @media screen and (max-width:980px){
+    .main-banner-1 .image_block{
+      padding-left:0 !important;
+    }
+  }
 {% endstyle %}
 <section class="shopify-section-{{ section.id }} main-banner-1">
   <div class="relative {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} py-10 mx-auto">
@@ -22,7 +28,8 @@
           {% case block.type %}
             {% when 'image_block' %}
               <div
-                class="{% if forloop.index == 2 %}lg:pl-[140px]{% endif %} w-full"
+                class="w-full image_block"
+                style="{% if forloop.index == 2 %}padding-left:140px;{% endif %}"
                 {{ block.shopify_attributes }}
               >
                 <figure class="overflow-hidden relative duration-300 ease max-h-[400px] lg:max-h-[800px] grayscale-0 hover:grayscale rounded-none hover:rounded-[100px] hover:md:rounded-[16px] hover:xl:rounded-[240px]">
