@@ -156,7 +156,7 @@
       </div>
     </aside>
     <div
-      class="flex flex-col gap-10 w-full"
+      class="flex flex-col gap-10 w-full lg:mb-5"
       style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
     >
       <div class="flex flex-col">
@@ -186,7 +186,7 @@
         {% if collection.products.size > 0 %}
           {% paginate collection.products by section.settings.items_page %}
             <div
-              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 xl:gap-10 gap-6"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 lg:gap-x-10 sm:gap-10  lg:gap-y-20"
               id="collection_grid"
             >
               {% for product in collection.products %}
