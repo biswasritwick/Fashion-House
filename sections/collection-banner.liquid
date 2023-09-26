@@ -14,11 +14,15 @@
   .shop-button a::before{
     background: {{ section.settings.text_color }}!important;
   }
-  @media only screen and (max-width: 980px){
+  #collection-{{ section.id }}-banner{
+      margin-top: {{ section.settings.section_margin_top }}px;
+      margin-bottom: {{ section.settings.section_margin_bottom }}px;
+    }
+  @media only screen and (max-width: 1024px){
     #collection-{{ section.id }}-banner{
-      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
-      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
-      }
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px;
+    }
   }
   @media screen and (max-width:767px){
     .collection-banner .banner-inner{
@@ -29,14 +33,7 @@
 {% endstyle %}
 
 {% assign collection = section.settings.collection %}
-<section
-  id="collection-{{ section.id }}-banner"
-  class="section collection-banner overflow-hidden relative scroll-animation"
-  style="
-    margin-top: {{ section.settings.section_margin_top }}px;
-    margin-bottom:{{ section.settings.section_margin_bottom }}px;
-  "
->
+<section id="collection-{{ section.id }}-banner" class="section collection-banner overflow-hidden relative scroll-animation">
   <span class="w-full h-full absolute left-0 top-0">
     {% if section.settings.image != blank or collection.image != blank %}
       {% if section.settings.image != blank %}
@@ -167,18 +164,18 @@
     {
       "type": "text",
       "id": "custome_title",
-      "label": "Custome Title",
+      "label": "t:section.collection-banner.settings.custome_title",
       "default": "Formal wears Up to 30% Off"
     },
     {
       "type": "checkbox",
       "id": "title",
-      "label": "Show Collection Title"
+      "label": "t:section.collection-banner.settings.title"
     },
     {
       "type": "checkbox",
       "id": "description",
-      "label": "Show Collection Description"
+      "label": "t:section.collection-banner.settings.description"
     },
     {
       "type": "collection",
