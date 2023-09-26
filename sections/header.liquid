@@ -14,7 +14,7 @@
           opacity:calc({{ section.settings.header_bg_opacity }}/10);
         }
         header.hamburger-active:after{
-          background-image:url('{{ section.settings.hamburger_img  | image_url: width: 1000 }}');
+          background-image:url('{{ section.settings.hamburger_img | image_url: width: 1000 }}');
         }
         #header_main.header_2:after{
           opacity:calc({{ section.settings.header_bg_opacity | divided_by: 2 }}/10);
