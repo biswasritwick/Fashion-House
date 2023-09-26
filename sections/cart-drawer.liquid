@@ -83,6 +83,7 @@
                         {%- if cart.items.size != 0 -%}
                           {%- if cart_total >= free_shipping %}
                             {{ 'cart-drawer.free_shipping' | t }}
+                            <span class="cart-count">{{ cart.item_count }}</span>
                           {%- elsif cart_total < free_shipping -%}
                             {% assign amount_left = free_shipping | minus: cart_total %}
                             {{ 'cart-drawer.You_are_only' | t }}
@@ -99,10 +100,10 @@
                     </div>
                   {% endif %}
                 </div>
-                <div class="2xl:h-[400px] h-[300px] overflow-y-auto scroll-cart">
+                <div class="2xl:h-[400px] h-[300px] overflow-y-auto scroll-cart pr-2">
                   {% for item in cart.items %}
                     <div class="cart-item-drawer" data-key="{{ item.key }}">
-                      <div class="{% unless forloop.last %}border-b{% endunless %} sm:pb-3 sm:mb-3 pb-5 mb-5">
+                      <div class="{% unless forloop.last %}border-b{% endunless %} pb-5 mb-5">
                         <div class="flex flex-col gap-5">
                           <div class="flex gap-4">
                             <figure class="relative w-[90px] h-[120px] shrink-0 overflow-hidden">
@@ -126,6 +127,7 @@
                               <p>
                                 <a href="{{ item.url }}" rel="nofollow">
                                   {{- item.product.title | truncatewords: 6 -}}
+                                  <span class="cart-count">{{ cart.item_count }}</span>
                                 </a>
                               </p>
                               <div class="variant-title">

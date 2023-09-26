@@ -13,7 +13,9 @@
         #header_main:after{
           opacity:calc({{ section.settings.header_bg_opacity }}/10);
         }
-
+        header.hamburger-active:after{
+          background-image:url('{{ section.settings.hamburger_img  | image_url: width: 1000 }}');
+        }
         #header_main.header_2:after{
           opacity:calc({{ section.settings.header_bg_opacity | divided_by: 2 }}/10);
         }
@@ -130,6 +132,9 @@
                 }
 
               }
+
+
+
 {%- endstyle -%}
 
 <header
@@ -455,15 +460,15 @@
           {% if template.name != 'cart' %}
             <li class="relative">
               {% if cart.empty? == false %}
-                <span
-                  class="cart-icon-status rounded-full theme-bg text-white absolute right-[-1px] top-[-1px] z-50 h-[10px] w-[10px] pointer-events-none"
-                >
+                <span style="color:#fff!important"
+                  class="cart-icon-status rounded-full theme-bg !text-white text-center text-base absolute right-[-8px] top-[-10px] z-50 h-[24px] w-[24px] pointer-events-none"
+                >{{ cart.item_count }}
                 </span>
               {% endif %}
               {% if settings.cart_type == 'page' %}
                 <a href="{{ routes.cart_url }}" rel="nofollow" class="!text-[0px] flex items-center z-20">
                   {% render 'icon-cart',
-                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+                    class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-8 h-8 stroke'
                   %}
                   Cart
                 </a>
@@ -513,6 +518,11 @@
       "unit": "px",
       "label": "t:section.header.settings.margin_bottom",
       "default": 0
+    },
+    {
+      "type": "image_picker",
+      "id": "hamburger_img",
+      "label": "Hamburger Background Image"
     },
     {
       "type": "checkbox",
@@ -1008,6 +1018,7 @@
     document.addEventListener('keyup', (e) => {
       if (e.key === 'Escape') {
         searchBar.classList.add('hidden');
+        header.classList.remove('search-active');
       }
     });
   }
@@ -1029,9 +1040,9 @@
 
       if (predictiveSearchInput.value) {
         timer = setTimeout(fetchPredictiveSearch, 1000);
-        document.getElementById('search_results').style.paddingTop = '40px';
+        document.getElementById('search_results').style.marginTop = '40px';
       } else {
-        document.getElementById('search_results').style.paddingTop = '0px';
+        document.getElementById('search_results').style.marginTop = '0px';
         document.getElementById('search_results').innerHTML = '';
       }
     });
@@ -1050,9 +1061,13 @@
                 <a rel="nofollow" href="${product.url}">                                    
                 <img alt="${product.alt}" src="${product.image}">
                 </a>
-                <div>
-                  <p>${product.title}</p>
+                <div class="search_content">
+                  <div class="search_title">
+                    <p>${product.title}</p>
+                  </div>
+                  <div class="search_price">
                   <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>
+                </div>
                 </div>
               </div>`;
           });

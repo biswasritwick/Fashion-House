@@ -6,32 +6,34 @@
   /* Adjust the color as needed */
   .faq_item,
   .faq_item * {
-    border-color: var(--global-font-color);
+    border-color: var(--global-border-color);
   }
 {% endstyle %}
 
 <article class="faq_item border-t {% if last %}border-b{% endif %} relative overflow-hidden py-7 px-5 lg:px-[60px]">
-  <button
-    class="accordion-button info_item w-full"
-    onclick="toggleAccordion(this)"
-    aria-controls="{{ block.id }}"
-  >
-    <div class="flex justify-between items-center">
-      <h4 class="leading-none md:tracking-[0.08em] sm:tracking-wider text-left">
-        {{ block.settings.faq_title }}
-      </h4>
-      <span class="accordion-icon font-normal text-[2rem] leading-none border rounded-full w-8 h-8 flex items-center justify-center"
-        >+</span
-      >
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
+    <button
+      class="accordion-button info_item w-full"
+      onclick="toggleAccordion(this)"
+      aria-controls="{{ block.id }}"
+    >
+      <div class="flex justify-between items-center">
+        <h4 class="leading-none md:tracking-[0.08em] sm:tracking-wider text-left">
+          {{ block.settings.faq_title }}
+        </h4>
+        <span class="accordion-icon font-normal text-[2rem] leading-none border rounded-full w-8 h-8 flex items-center justify-center"
+          >+</span
+        >
+      </div>
+    </button>
+    <div
+      id="{{ block.id }}"
+      class="accordion-content w-full overflow-hidden ease-in-out duration-300"
+    >
+      <p>
+        {{ block.settings.faq_text }}
+      </p>
     </div>
-  </button>
-  <div
-    id="{{ block.id }}"
-    class="accordion-content w-full overflow-hidden ease-in-out duration-300"
-  >
-    <p>
-      {{ block.settings.faq_text }}
-    </p>
   </div>
 </article>
 

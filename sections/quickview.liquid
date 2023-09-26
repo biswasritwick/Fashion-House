@@ -69,35 +69,37 @@
           <select name="id" class="hidden" id="quickview_variant_select"></select>
           <div class="product_options_list"></div>
         </div>
-
-        <div class="quantity-counter">
-          <div class="inner-wrapper !border-none">
-            <span
-              class="absolute w-full h-full left-0 top-0 opacity-40"
-              style="background-color: {{ section.settings.content_color }};"
-            ></span>
-            <button
-              type="button"
-              class="decrease h-full bg-transparent outline-none cursor-pointer"
-              id="decrement-count"
-            >
-              {% render 'icon-minus', class: 'stroke' %}
-            </button>
-            <input
-              class="quantity max-w-[40px] !border-none !bg-transparent h-full !m-0"
-              type="number"
-              name="quantity"
-              value="1"
-              min="1"
-              max=""
-            >
-            <button
-              type="button"
-              class="increase h-full bg-transparent outline-none cursor-pointer"
-              id="increment-count"
-            >
-              {% render 'icon-plus', class: 'stroke' %}
-            </button>
+        <div class="flex flex-col gap-4">
+          <p class="flex items-center gap-2">Quantity: <span id="qv_quantity_count">1</span></p>
+          <div class="quantity-counter">
+            <div class="inner-wrapper !border-none">
+              <span
+                class="absolute w-full h-full left-0 top-0 opacity-40"
+                style="background-color: {{ section.settings.content_color }};"
+              ></span>
+              <button
+                type="button"
+                class="decrease h-full bg-transparent outline-none cursor-pointer"
+                id="decrement-count"
+              >
+                {% render 'icon-minus', class: 'stroke' %}
+              </button>
+              <input
+                class="quantity max-w-[40px] !border-none !bg-transparent h-full !m-0"
+                type="number"
+                name="quantity"
+                value="1"
+                min="1"
+                max=""
+              >
+              <button
+                type="button"
+                class="increase h-full bg-transparent outline-none cursor-pointer"
+                id="increment-count"
+              >
+                {% render 'icon-plus', class: 'stroke' %}
+              </button>
+            </div>
           </div>
         </div>
         <div class="product_description"></div>

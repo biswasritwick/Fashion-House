@@ -49,10 +49,10 @@
       }
     }
 {%- endstyle -%}
-<footer class="text-center sm:text-left w-full border-t" style="background: {{ section.settings.background_color }}">
+<footer class="text-center sm:text-left w-full" style="background: {{ section.settings.background_color }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     <div class="grid grid-cols-12 relative">
-      <ul class="col-span-12 xl:col-span-6 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-16">
+      <ul class="col-span-12 xl:col-span-6 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-16"  style="border-color: var(--global-border-color)">
         <li>
           <h3>
             {{ section.settings.footer_title }}
@@ -229,10 +229,9 @@
       </div>
     </div>
   </div>
-  <div class="relative border-t">
+  <div class="relative border-t" style="border-color: var(--global-border-color)">
     <div
       class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
-      style="border-color: {{ section.settings.content_color }}"
     >
       <div class="py-10">
         <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-5">
