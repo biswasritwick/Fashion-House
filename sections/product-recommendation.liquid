@@ -1,9 +1,14 @@
 <section
   class="product-recommendations"
+  style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
   data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4&intent={{ section.settings.product_type }}"
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-    <div class="{% if section.settings.product_view == 'grid' %}product-grid-view-inner{% endif %}">
+    <div
+      {% if section.settings.product_view == 'grid' %}
+        class="product-grid-view-inner"
+      {% endif %}
+    >
       {%- if recommendations.performed and recommendations.products_count > 0 -%}
         <div class="product-recommendations-inner">
           {% liquid
@@ -26,7 +31,7 @@
             </div>
           {% elsif product_view == 'slider' %}
             <div
-              class="swiper recommendedSwiper !p-[20px]"
+              class="swiper recommendedSwiper"
               data-count="{{ items_row }}"
               id="recommendations-swiper"
             >
@@ -42,7 +47,7 @@
               </div>
 
               {% if section.settings.slider_arrows %}
-                <div class="absolute sm:top-[45px] sm:right-[2px] slider-5 flex items-center sm:gap-[20px] h-[30px] sm:justify-start justify-between sm:w-auto w-[90%] top-[40%]">
+                <div class="absolute sm:top-[40%] sm:right-0 slider-5 flex items-center sm:gap-5 sm:justify-start justify-between sm:w-auto w-full top-[40%]">
                   <div class="swiper-button-prev !relative !left-auto !right-auto">
                     {% render 'btn-swiper', class: 'rotate-180' %}
                   </div>
@@ -70,6 +75,24 @@
       "default": "t:section.product-recommendation.settings.section_title",
       "id": "section_title",
       "label": "Section Title"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "label": "Section Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "label": "Section Padding Bottom",
+      "default": 60
     },
     {
       "type": "select",
@@ -157,7 +180,7 @@
             spaceBetween: 20,
             pagination: {
               el: '.swiper-pagination',
-              clickable: true,
+              type: 'progressbar',
             },
             navigation: {
               nextEl: '.swiper-button-next',

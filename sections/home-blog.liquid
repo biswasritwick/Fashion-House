@@ -19,7 +19,7 @@
       }
     }
 
-    #home-blog{
+    #home-blog.{{ section.id }}{
       background-color:{{ section.settings.background_color }};
     }
     .article_card_main:hover{
@@ -29,8 +29,11 @@
   }
 {% endstyle %}
 {% assign blog = section.settings.featured_blog %}
-<section id="home-blog" class=" {% if section.settings.slider_or_grid == 'grid' %} h-[100dvh] overflow-auto {% endif %}"
-  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;">
+<section
+  id="home-blog"
+  class="{{ section.id }} {% if section.settings.slider_or_grid == 'grid' %} h-[100dvh] overflow-auto {% endif %}"
+  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
+>
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto sm:py-10 py-8">
     {% if blog != blank %}
       <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
