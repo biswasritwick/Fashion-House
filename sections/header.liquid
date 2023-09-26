@@ -9,6 +9,9 @@
               .bg-header{
           background-color:{{ section.settings.header_bg }};
         }
+        .content-header{
+          background-color:{{ section.settings.header_content_color }};
+        }
 
         #header_main:after{
           opacity:calc({{ section.settings.header_bg_opacity }}/10);
@@ -351,19 +354,22 @@
           </div>
           {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
             <div class="modal-body">
-              <localization-form class="relative z-[299] w-[250px] inline-block border rounded-md">
+              <localization-form class="relative z-[299] w-[250px] inline-block">
                 {% form 'localization', id: 'modal_localization_form' %}
-                  <div class="disclosure mx-auto lg:mx-0 select relative px-3 py-2 z-[99]">
+                  <div class="disclosure mx-auto lg:mx-0 select relative z-[99]">
                     <button
                       type="button"
-                      class="disclosure__button flex items-center justify-between w-full"
+                      class="disclosure__button flex items-center justify-center rounded-md relative px-3 py-2 overflow-hidden w-full"
                       aria-expanded="false"
                       aria-controls="CountryList"
                     >
-                      {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
-                      {{ localization.country.currency.symbol }})
+                      <span class="content-header absolute left-0 top-0 w-full h-full opacity-30"></span>
+                      <span class="flex items-center justify-center gap-2 relative z-20">
+                        {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
+                        {{ localization.country.currency.symbol }})
 
-                      {% render 'icon-arrow-down', class: 'w-[16px] h-[16px]' %}
+                        {% render 'icon-arrow-down', class: 'w-[16px] h-[16px]' %}
+                      </span>
                     </button>
 
                     <ul

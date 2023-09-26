@@ -21,7 +21,7 @@
 
 <section id="focal-{{ section.id }}-banner" class="{{ section.id }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto grid grid-cols-12 gap-5 lg:gap-16">
-    <div class="col-span-12 md:col-span-7 relative">
+    <div class="col-span-12 md:col-span-8 relative">
       <div class="relative h-full max-h-[820px] z-20">
         {% if section.settings.background_image != blank %}
           {{
@@ -61,7 +61,7 @@
                     ></a>
                   </button>
                   <div
-                    class="bg-white  lg:p-[10px] md:p-[6px] focal-content lg:w-[292px] md:w-[250px] lg:h-[120px] md:h-[100px] absolute {% if block.settings.image.presentation.focal_point.x >= 50 %}right-0{% endif %} {% if block.settings.image.presentation.focal_point.y >= 50 %} bottom-0 translate-y-[-50px] translate-x-[-50px] {% endif %}"
+                    class="bg-body lg:p-[10px] md:p-[6px] focal-content lg:w-[292px] md:w-[250px] lg:h-[120px] md:h-[100px] absolute {% if block.settings.image.presentation.focal_point.x >= 50 %}right-0{% endif %} {% if block.settings.image.presentation.focal_point.y >= 50 %} bottom-0 translate-y-[-50px] translate-x-[-50px] {% endif %}"
                     focal-handel="{{ product.handle }}"
                   >
                     <div class="flex lg:gap-[10px] md:gap-[10px] items-center lg:h-[100px] md:h-[88px]">
