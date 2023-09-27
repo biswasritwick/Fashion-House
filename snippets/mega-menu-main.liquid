@@ -66,7 +66,7 @@
                           {% endfor %}
                         </div>
                         <a href="{{ blog.url }}" rel="nofollow" class="inline-block mt-5">
-                          {% render 'btn-secondary', src: 'View Blog' %}
+                          {% render 'btn-secondary', src: 'View all our Blog' %}
                         </a>
                       </div>
                     {% when 'map' %}
@@ -217,7 +217,12 @@
                       </ul>
                     {% when 'contact_info' %}
                       <div>
-                        <p>Contact Us</p>
+                        
+                        <a href="/pages/contact-us" class="menu-link flex items-center gap-2 w-full justify-between lg:justify-start 
+                        lg:w-auto hover:opacity-60 opacity-100 duration-150 ease-in-out leading-6"
+                        >Contact Us
+                        </a>
+
                         <div class="flex flex-col gap-3 mt-5">
                           {% if shop.address != blank %}
                             <p class="flex items-center gap-3">

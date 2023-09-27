@@ -63,7 +63,7 @@
         </li>
         <li>
           <div class="sm:w-2/3 xl:w-1/2 xl:mx-0 mx-auto relative">
-            <p class="font-bold">Subscribe to the newsletter</p>
+            <p class="font-bold">Subscribe to our newsletter</p>
             {% form 'customer', class: 'w-full flex flex-col gap-2 mt-4' %}
               <input
                 type="hidden"
@@ -71,7 +71,7 @@
                 value="newsletter"
               >
               <div class="overflow-hidden w-full flex relative rounded-lg newsletter-form">
-                <span class="footer_content absolute left-0 top-0 w-full h-full opacity-30"></span>
+                <span class="footer_content absolute left-0 top-0 w-full h-full opacity-20"></span>
                 <input
                   id="NewsletterForm--{{ section.id }}"
                   name="contact[email]"
@@ -117,7 +117,7 @@
           {{ shop | login_button: action: 'follow' }}
         </li>
         <li>
-          <ul class="flex gap-7 justify-center xl:justify-start" id="social_footer">
+          <ul class="flex gap-10 justify-center xl:justify-start" id="social_footer">
             {% if settings.social_facebook_link != blank %}
               <li>
                 <a href="{{ settings.social_facebook_link }}" rel="nofollow" class="inline-flex">
@@ -156,7 +156,7 @@
               {% when 'page_links' %}
                 <li {{ block.shopify_attributes }}>
                   <p
-                    class="mb-3 font-semibold"
+                    class="mb-5 sm:mb-6 font-semibold"
                     style="color:{{ section.settings.content_color }}"
                   >
                     {{ block.settings.title }}
@@ -165,7 +165,7 @@
                   <ul class="list-none mb-0 footer_menu">
                     {% assign menu_list = block.settings.menu_links %}
                     {% for link in linklists[menu_list].links limit: block.settings.link_limit %}
-                      <li class="pb-3 hover:translate-x-2 duration-150 ease-in-out opacity-70">
+                      <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out opacity-70">
                         <a
                           href="{{ link.url }}"
                           rel="nofollow"
@@ -182,14 +182,14 @@
               {% when 'collection_links' %}
                 <li {{ block.shopify_attributes }}>
                   <p
-                    class="mb-3 font-semibold"
+                    class="mb-5 sm:mb-6 font-semibold"
                     style="color:{{ section.settings.content_color }}"
                   >
                     {{ block.settings.title }}
                   </p>
 
                   <ul class="list-none mb-0 footer_menu">
-                    <li class="pb-3 hover:translate-x-2 duration-150 ease-in-out opacity-70">
+                    <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out opacity-70">
                       <a
                         href="{{ routes.all_products_collection_url }}"
                         rel="nofollow"
@@ -199,7 +199,7 @@
                     </li>
                     {% for collection in block.settings.collection_list limit: block.settings.link_limit %}
                       {% if collection != blank %}
-                        <li class="pb-3 hover:translate-x-2 duration-150 ease-in-out opacity-70">
+                        <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out opacity-70">
                           <a
                             href="{{ collection.url }}"
                             rel="nofollow"
@@ -214,9 +214,9 @@
                 </li>
               {% when 'quick_links' %}
                 <div>
-                  <p class="mb-3 font-semibold">Quick Links</p>
+                  <p class="mb-5 sm:mb-6 font-semibold">Quick Links</p>
                   <ul>
-                    <li class="pb-3 opacity-70 hover:translate-x-2 duration-150 ease-in-out">
+                    <li class="sm:pb-6 pb-5 opacity-70 hover:translate-x-2 duration-150 ease-in-out">
                       <a href="{{ routes.cart_url }}" rel="nofollow">Cart</a>
                     </li>
                     <li class="hover:translate-x-2 duration-150 ease-in-out pb-3 opacity-70">
@@ -237,7 +237,7 @@
       class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     >
       <div class="py-10">
-        <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-5">
+        <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-8">
           <div class="flex items-center gap-8 flex-col xl:flex-row">
             <span style="color: {{ section.settings.content_color }}"
               >&copy; {{ 'copyright.copyright' | t }}
@@ -256,7 +256,7 @@
                           aria-expanded="false"
                           aria-controls="FooterCountryList"
                         >
-                          <span class="absolute footer_content left-0 top-0 w-full h-full opacity-30"></span>
+                          <span class="absolute footer_content left-0 top-0 w-full h-full opacity-20"></span>
                           {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
                           {{ localization.country.currency.symbol }})
 
@@ -305,7 +305,7 @@
                           aria-expanded="false"
                           aria-controls="LanguageList"
                         >
-                          <span class="absolute footer_content left-0 top-0 w-full h-full opacity-30"></span>
+                          <span class="absolute footer_content left-0 top-0 w-full h-full opacity-20"></span>
                           {{ localization.language.endonym_name | capitalize }}
 
                           {% render 'icon-arrow-down', class: 'w-4 h-4' %}

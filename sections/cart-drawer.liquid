@@ -108,7 +108,7 @@
                 <div class="2xl:h-[400px] h-[300px] overflow-y-auto scroll-cart pr-2">
                   {% for item in cart.items %}
                     <div class="cart-item-drawer" data-key="{{ item.key }}">
-                      <div class="{% unless forloop.last %}border-b{% endunless %} pb-5 mb-5">
+                      <div class="{% unless forloop.last %}border-b{% endunless %} pb-5 mb-5" style="border-color: var(--global-border-color)!important">
                         <div class="flex flex-col gap-5">
                           <div class="flex gap-4">
                             <figure class="relative w-[90px] h-[120px] shrink-0 overflow-hidden">
@@ -193,7 +193,7 @@
               </div>
 
               <!-- billing section -->
-              <div class="lg:mb-0 col-span-12 lg:absolute lg:bottom-0 lg:left-0 w-full">
+              <div class="mb-0 col-span-12 absolute bottom-0 left-0 w-full">
                 <div
                   class="cart-billing py-[20px] px-[30px] mt-[20px]"
                 >
@@ -207,7 +207,7 @@
                       <span id="drawer-total-price">{{ cart.total_price | money }}</span>
                     </h4>
                   </div>
-                  <div class="flex flex-col justify-center cart-drawer-bottom">
+                  <div class="flex flex-col justify-center cart-drawer-bottom gap-4">
                     <p class="opacity-80">{{ 'cart-drawer.checkout_calculation' | t }}</p>
                     {% if settings.show_cart_note != false %}
                       <!-- leave a note -->
@@ -237,7 +237,7 @@
                       </div>
                       <!-- leave a note -->
                     {% endif %}
-                    <a href="{{ routes.cart_url }}" rel="nofollow" class="w-full mb-[20px]">
+                    <a href="{{ routes.cart_url }}" rel="nofollow" class="w-full">
                       {% render 'btn-secondary', src: 'Go to Cart', class: 'w-full' %}
                     </a>
                     {% render 'btn-primary',
