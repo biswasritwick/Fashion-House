@@ -226,3 +226,10 @@ modalClose.addEventListener("click",(e)=>{
     let quickViewModal = document.querySelector("#quickView")
         quickViewModal.classList.remove("quickview_active")
 })
+
+window.addEventListener("keyup",(e)=>{
+    let quickViewModal = document.querySelector("#quickView")
+    if(e.key == "Escape" && quickViewModal.classList.contains("quickview_active")){
+        quickViewModal.classList.remove("quickview_active")
+    }
+})

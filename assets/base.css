@@ -264,11 +264,15 @@ input:not([type="number"],[type="range"]),select{
   height: 50px;
   padding: 10px 15px !important;
   border-radius: var(--input-field-border-radius) !important;
+  border-color: var(--form-border-color);
+  border-width: 1px;
 }
 
 textarea{
   padding: 10px 15px !important;
   border-radius: var(--input-field-border-radius) !important;
+  border-color: var(--form-border-color);
+  border-width: 1px;
 }
 
 .star-icon path{
@@ -935,6 +939,10 @@ transition: .5s;
 }
 .swiper-button-next.swiper-button-disabled, .swiper-button-prev.swiper-button-disabled{
   pointer-events: all !important;
+}
+
+.recommendedSwiper .swiper-pagination{
+  left:calc(50% - 150px) !important;
 }
 
 .swiper-pagination-progressbar{

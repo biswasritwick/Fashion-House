@@ -10,16 +10,16 @@
       {% endif %}
     >
       {%- if recommendations.performed and recommendations.products_count > 0 -%}
-        <div class="product-recommendations-inner">
+        <div class="product-recommendations-inner pt-10">
           {% liquid
             assign product_view = section.settings.product_view
             assign items_number = section.settings.items_number
             assign items_row = section.settings.post_row_limit | plus: 0
           %}
           {% if product_view == 'grid' %}
-            <h4 class=" lg:mb-[40px] sm:mb-[32px] mb-[20px] sm:text-left text-center">
+            <h2 class="text-center leading-[.6]">
               {{ section.settings.section_title }}
-            </h4>
+            </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 {% case items_row %}{% when '1' %}lg:grid-cols-1{% when '2' %}lg:grid-cols-2{% when '3' %}lg:grid-cols-3{% when '4' %}lg:grid-cols-4{% endcase %}  gap-[20px]">
               {% for product in recommendations.products limit: items_number %}
                 {% if product.available %}
@@ -30,12 +30,12 @@
               {%- endfor -%}
             </div>
           {% elsif product_view == 'slider' %}
+            <h2 class="text-center leading-[.6]">{{ section.settings.section_title }}</h2>
             <div
               class="swiper recommendedSwiper"
               data-count="{{ items_row }}"
               id="recommendations-swiper"
             >
-              <h4 class="sm:text-left text-center mb-[40px]">{{ section.settings.section_title }}</h4>
               <div class="swiper-wrapper pb-10">
                 {% for product in recommendations.products limit: items_number %}
                   {% if product.available %}
