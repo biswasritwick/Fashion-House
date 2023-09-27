@@ -6,8 +6,11 @@
       margin-top:{{ section.settings.margin-top }}px;
       margin-bottom:{{ section.settings.margin-bottom }}px;
     }
+    .{{ section.id }} .product-item-content{
+      
+    }  
   @media screen and (max-width: 1024px) {
-    .{{ section.id }}{
+    {
       margin-top:{{ section.settings.margin-top | divided_by: 2 }}px;
       margin-bottom:{{ section.settings.margin-bottom | divided_by: 2 }}px;
     }
@@ -112,7 +115,7 @@
               {% when 'focal_point' %}
                 <div class="swiper-slide" {{ block.shopify_attributes }}>
                   {% assign product = block.settings.focal_product %}
-                  {% render 'product-item', product: product %}
+                  {% render 'product-item', product: product, hover-state: false %}
                 </div>
               {% else %}
 

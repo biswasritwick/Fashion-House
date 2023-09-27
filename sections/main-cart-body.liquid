@@ -210,10 +210,10 @@
                             href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
                             rel="nofollow"
                             aria-label="Delete {{ item.product.title }}"
-                            class="flex items-center gap-2 font-semibold underline"
+                            class="flex items-center gap-2 font-semibold"
                           >
                             {%- render 'icon-trash', class: 'stroke w-5 h-5' -%}
-                            Remove
+                            {% render 'hover-link', src: 'Remove' %}
                           </a>
                         </div>
                       </td>

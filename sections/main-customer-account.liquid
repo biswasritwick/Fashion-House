@@ -82,20 +82,6 @@
     class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     style="margin-bottom:{{ section.settings.margin_bottom }}px; margin-top:{{ section.settings.margin_top }}px;"
   >
-    <div class="mb-10">
-      <div class="breadcrumb mb-4 inline-block">
-        <ul class="flex items-center justify-center gap-5">
-          <li>
-            <a href="{{ routes.root_url }}" rel="nofollow"> {{ 'main-customer-account.home' | t }} </a>
-          </li>
-          <span>
-            {% render 'breadcrumb-arrow' %}
-          </span>
-          <li>
-            <a href="{{ routes.account_url }}" rel="nofollow"> {{ 'main-customer-account.my_account' | t }} </a>
-          </li>
-        </ul>
-      </div>
       <h3 class="md:mb-10 mb-5  text-center">{{ 'main-customer-account.my_account' | t }}</h3>
       <div class="grid grid-cols-12 gap-5">
         {% for block in section.blocks %}
@@ -104,7 +90,7 @@
               <div class="xl:col-span-3 col-span-12 relative" {{ block.shopify_attributes }}>
                 <h6 class="font-semibold">Account Details</h6>
                 <div
-                  class="py-8 flex justify-center flex-col text-left items-start"
+                  class="pt-5 pb-8 flex justify-center flex-col text-left items-start"
                   style="background-color:{{ section.settings.customer_card_bg }}30;"
                 >
                   <div class="mb-2">
@@ -152,14 +138,14 @@
                 </div>
               </div>
             {% when 'order' %}
-              <div class="xl:col-span-9 col-span-12 relative order-table" {{ block.shopify_attributes }}>
+              <div class="xl:col-span-9 col-span-12 relative order-table global_border_color " {{ block.shopify_attributes }}>
                 <h6 class="font-semibold mb-4">Order History</h6>
-                <div class="h-[440px] overflow-y-auto">
-                  <div class=" tabel-border rounded-md">
+                <div class="h-[380px] overflow-y-auto">
+                  <div class=" tabel-border rounded-md global_border_color">
                     {% assign number_of_orders = customer.orders | size %}
                     {% if number_of_orders > 0 %}
                       <table class="w-full border-collapse overflow-x-auto">
-                        <thead class="">
+                        <thead class="global_border_color">
                           <tr class="">
                             <th class="text-left font-semibold">Order</th>
                             <th class="text-left font-semibold">Name</th>
@@ -169,7 +155,7 @@
                           </tr>
                         </thead>
                         {% for order in customer.orders %}
-                          <tbody>
+                          <tbody class="global_border_color">
                             <tr class="">
                               <td class="">
                                 <p class="lg:hidden block font-semibold">Order</p>

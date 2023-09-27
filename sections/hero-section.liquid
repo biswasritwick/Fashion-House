@@ -33,10 +33,7 @@
     justify-content: {{ section.settings.text_alignment }};
   }
 {% endstyle %}
-<section
-  class="hero_section shopify-section-{{ section.id }}"
-  style="{% if section.settings.background_image != blank %} background: url('{{ section.settings.background_image | image_url }}');{% endif %}"
->
+<section class="hero_section shopify-section-{{ section.id }}" style="{% if section.settings.background_image != blank %} background: url('{{ section.settings.background_image | image_url }}');{% endif %}">
   <span class=" overlay-span absolute top-0 left-0 w-full h-full pointer-events-none"></span>
   <div class="h-full">
     <div class="h-full swiper heroSwiper">
@@ -46,10 +43,8 @@
             {% when 'title' %}
               <div class="swiper-slide">
                 {% if block.settings.title != blank %}
-                  <div
-                    class="card flex h-full flex-col gap-y-5 items-center"
-                    style="background: url('{{ block.settings.card_background | image_url }}');"
-                  >
+                  <div class="card flex h-full flex-col gap-y-5 items-center relative" style="background: url('{{ block.settings.card_background | image_url }}');">
+                    <span class="absolute top-0 left-0 w-full h-full pointer-events-none" style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_range }}/10);"></span>
                     <h2 class="z-10 px-10" style="color:{{ block.settings.color }}!important;">
                       {{ block.settings.title }}
                     </h2>
@@ -68,7 +63,8 @@
               </div>
             {% when 'video' %}
               <div class="swiper-slide">
-                <div class="card">
+                <div class="card relative">
+                  <span class="absolute top-0 left-0 w-full h-full pointer-events-none" style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_range }}/10);"></span>
                   {% if block.settings.video != blank %}
                     {{
                       block.settings.video
@@ -177,6 +173,21 @@
           "label": "t:section.hero-section.blocks.settings.color"
         },
         {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "t:section.hero-section.settings.overlay_color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_range",
+          "label": "t:section.hero-section.settings.overlay_range",
+          "max": 10,
+          "min": 0,
+          "step": 1,
+          "default": 2
+        },
+        {
           "type": "image_picker",
           "id": "card_background",
           "label": "t:section.hero-section.blocks.settings.card_background"
@@ -208,6 +219,21 @@
           "type": "video",
           "id": "video",
           "label": "t:section.hero-section.blocks.video"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "t:section.hero-section.settings.overlay_color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_range",
+          "label": "t:section.hero-section.settings.overlay_range",
+          "max": 10,
+          "min": 0,
+          "step": 1,
+          "default": 2
         }
       ]
     }

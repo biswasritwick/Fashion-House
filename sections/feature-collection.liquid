@@ -13,8 +13,7 @@
   }
   }
 
-  @media only screen and (max-width: 980px){
-
+  @media only screen and (max-width: 1024px){
   .{{ section.id }}{
     margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
     margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
@@ -29,7 +28,7 @@
 >
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
     <div class="relative">
-      <h2 class=" leading-[0.6] text-center">{{ section.settings.title }}</h2>
+      <h2 class=" lg:leading-[0.6] leading-[1.4] text-center">{{ section.settings.title }}</h2>
       <div>
         <div class="swiper productSwiper relative" data-col="{{ section.settings.products_per_row }}">
           <div class="swiper-wrapper relative">
@@ -49,7 +48,7 @@
         </div>
       </div>
       {% if section.settings.enable_collection_button == true %}
-        <div class="flex justify-center my-20">
+        <div class="flex justify-center my-10 lg:my-20">
           <a href="{{ section.settings.url }}">{% render 'btn-secondary', src: section.settings.button_text %}</a>
         </div>
       {% endif %}

@@ -1,5 +1,5 @@
 <div
-  class="product_item_main relative group/product-item hover:lg:mb-[60px] lg:mb-0 mb-[60px] h-fit"
+class="product_item_main relative group/product-item {% if hover-state == false %} lg:mb-24 mb-14 {% else %} hover:lg:mb-[60px] lg:mb-0 mb-[60px] {% endif %} h-fit"
   data-id="{{ product.id }}"
   {% if product.selected_or_first_available_variant.featured_image.src != blank %}
     data-slider="true"
@@ -8,7 +8,7 @@
   <div>
     {% if product.images[1] != blank %}
       {% if settings.product_card_style == 'hover' %}
-        <figure class="product-image relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} w-full group/item duration-150 ease-in-out z-40">
+        <figure class="product-image relative overflow-hidden h-[480px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[540px] 2xl:h-[700px]{% endif %} w-full group/item duration-150 ease-in-out z-40">
           <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
             {% if product.available == true and product.type != blank %}
               <span
@@ -79,7 +79,7 @@
           </a>
         </figure>
       {% elsif settings.product_card_style == 'slider' %}
-        <div class="swiper productItemSlider h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} z-40 relative">
+        <div class="swiper productItemSlider h-[480px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[540px] 2xl:h-[700px]{% endif %} z-40 relative">
           {% if product.available == true and product.type != blank %}
             <span
               class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
@@ -101,7 +101,7 @@
               {% for image in product.images %}
                 <!-- Slides -->
                 <div class="swiper-slide">
-                  <figure class="product-image relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full">
+                  <figure class="product-image relative overflow-hidden h-[480px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[540px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full">
                     <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
                       <img
                         src="{{ image | image_url }}"
@@ -126,9 +126,7 @@
                         height="auto"
                       >
                       {% if forloop.first %}
-                        <div
-                          class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"
-                        ></div>
+                        <div class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"></div>
                       {% endif %}
                     </a>
                   </figure>
@@ -146,7 +144,7 @@
           <div class="swiper-button-next" tabindex="-1"></div>
         </div>
       {% elsif settings.product_card_style == 'default' %}
-        <figure class="product-image relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full z-40">
+        <figure class="product-image relative overflow-hidden h-[480px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[540px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full z-40">
           <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
             {% if product.available == true and product.type != blank %}
               <span
@@ -196,7 +194,7 @@
         </figure>
       {% endif %}
     {% else %}
-      <figure class="product-image relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full z-40">
+      <figure class="product-image relative overflow-hidden h-[480px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[540px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full z-40">
         <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
           {% if product.available == true and product.type != blank %}
             <span
@@ -254,10 +252,10 @@
     </button>
   </div>
   <div
-    class="product_item_bottom flex flex-col justify-between gap-2 absolute left-0 bottom-0 group-hover/product-item:scale-y-100 origin-bottom scale-y-100 lg:scale-y-0 ease-in-out duration-200 z-[99] w-full"
+    class="product_item_bottom flex flex-col justify-between gap-2 absolute left-0 bottom-0 {% if hover-state == false %} origin-bottom scale-y-100 {% else %} group-hover/product-item:scale-y-100 origin-bottom scale-y-100 lg:scale-y-0 {% endif %} ease-in-out duration-200 z-[99] w-full"
     style="text-align:{{ settings.product_text_alignment }};"
   >
-    <div class="product-item-content sm:px-12 px-10 sm:py-6 py-4 relative z-30 background-font-color">
+    <div class="product-item-content 2xl:px-12 px-8 sm:py-6 py-4 relative z-30 background-font-color">
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
           <h4 class="font-medium body-bg-text">{{ product.title }}</h4>
@@ -268,7 +266,7 @@
         </a>
       {% endif %}
     </div>
-    <div class="text-xl h-[70px] font-medium pt-2 leading-normal z-10 w-full delay-100 flex justify-between items-center absolute top-full ease-in-out duration-200 translate-y-0 lg:translate-y-[-70px] left-0 group-hover/product-item:lg:translate-y-0">
+    <div class="text-xl h-[70px] font-medium pt-2 leading-normal z-10 w-full delay-100 flex justify-between items-center absolute top-full ease-in-out duration-200 {% if hover-state == false %} translate-y-0 {%  else %} translate-y-0 lg:translate-y-[-70px] group-hover/product-item:lg:translate-y-0 {% endif %} left-0 ">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
         {% form 'product', product %}
           <div class="product_option">
