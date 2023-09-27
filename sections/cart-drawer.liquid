@@ -5,7 +5,12 @@
   .rotate {
     transform: rotate(45deg);
   }
-
+  .drawer-trash-item .hover-link {
+    color: var(--body-background)!important;
+  }
+  .drawer-trash-item .hover-link::before{
+    background: var(--body-background)!important;
+  }
   .cart_drawer_main svg path {
     fill: var(--global-font-color);
   }
@@ -174,7 +179,7 @@
                                   aria-label="Delete {{ item.product.title }}"
                                 >
                                   {%- render 'icon-trash', class: 'stroke w-5 h-5' -%}
-                                  <span class="underline">Remove</span>
+                                  {% render 'hover-link', src: 'Remove', class: 'remove-icon' %}
                                 </a>
                               </div>
                             </div>

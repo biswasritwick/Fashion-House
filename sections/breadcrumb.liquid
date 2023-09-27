@@ -1,5 +1,5 @@
 {% style %}
-  @media only screen and (max-width: 980px){
+  @media only screen and (max-width: 1024px){
     #main-{{ section.id }}-breadcrumb{
       margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
@@ -12,7 +12,7 @@
 >
   {% unless template == 'index' or template == 'cart' or template == 'list-collections' %}
     <nav
-      class="breadcrumb flex items-baseline gap-3 {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+      class="breadcrumb flex lg:justify-start justify-center items-baseline gap-3 {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
       role="navigation"
       aria-label="breadcrumbs"
     >

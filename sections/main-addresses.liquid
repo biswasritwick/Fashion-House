@@ -31,7 +31,7 @@
     style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
   >
     <div class="mb-10">
-      <h3 class="mb-10 text-center">{{ 'main-addresses.addresses' | t }}</h3>
+      <h3 class="lg:mb-10 mb-5 text-center">{{ 'main-addresses.addresses' | t }}</h3>
       {% paginate customer.addresses by 6 %}
         <div class="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1">
           {% for address in customer.addresses %}
