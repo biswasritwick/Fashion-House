@@ -52,8 +52,8 @@
       >
       <div class="flex flex-col gap-7">
         <h4>Select Options</h4>
-        <div class="flex lg:flex-row flex-col gap-6">
-          <figure class="h-[220px] w-full lg:w-[190px] relative overflow-hidden">
+        <div class="flex gap-4">
+          <figure class="lg:h-[220px] h-[150px] w-[120px] lg:w-[190px] relative overflow-hidden">
             <img src="" alt="" width="100" height="100" loading="lazy" class="product_image w-full h-full object-cover">
           </figure>
           <div class="flex flex-col gap-2 lg:pr-10">
@@ -104,7 +104,7 @@
         </div>
         <div class="product_description"></div>
         {% render 'btn-secondary', src: 'Buy Now', type: 'submit', class: 'product-buy' %}
-        <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold">
+        <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold hover:underline">
           {% render 'icon-cart', class: 'w-5 h-5 stroke' %}
           <span class="text">Add to Cart</span>
         </button>

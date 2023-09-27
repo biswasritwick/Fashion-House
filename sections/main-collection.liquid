@@ -72,8 +72,8 @@
         class="relative w-full md:w-[400px] z-10 p-[20px] xl:p-0"
         id="sidebar_inner"
       >
-        <div class="filter_inner flex flex-col gap-7 max-h-[700px] h-full overflow-auto lg:pr-10 pr-5">
-          <div class="sidebar-title flex items-center justify-between pl-5 xl:pl-0 w-full z-40 -mb-5">
+        <div class="filter_inner flex flex-col gap-7 max-h-[700px] h-full overflow-auto lg:overflow-visible scrollbar-none lg:pr-10 pr-0">
+          <div class="sidebar-title flex items-center justify-between w-full z-40 -mb-5">
             <p class="flex items-center gap-2 !text-lg font-semibold">
               {%- render 'icon-filter', class: 'w-5 h-5 stroke' -%}
               Filters
@@ -83,7 +83,7 @@
             </span>
           </div>
           <div
-            class="pt-10"
+            class="pt-6"
             x-data="
                       {
                         loading: false,
@@ -117,13 +117,12 @@
               id="filter_by_collection"
               class="relative z-10"
             >
-              <details>
-                <summary class="flex items-center justify-between">
+              <fieldset>
+                <legend class="flex items-center justify-between">
                   <div>
-                    <span class="font-bold">{{ 'main-collection.filter_collection' | t }}:</span>
+                    <span class="font-semibold">{{ 'main-collection.filter_collection' | t }}:</span>
                   </div>
-                  {% render 'icon-arrow-down', class: 'w-[14px] h-[14px]' %}
-                </summary>
+                </legend>
 
                 <div>
                   <ul class="flex flex-col gap-[20px] my-[20px] flex-wrap">
@@ -148,7 +147,7 @@
                     {% endfor %}
                   </ul>
                 </div>
-              </details>
+              </fieldset>
             </form>
           </div>
           {% render 'filter-options' %}

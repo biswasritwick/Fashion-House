@@ -54,9 +54,9 @@
                       {{ block.settings.title }}
                     </h2>
                     {% if block.settings.button != blank %}
-                    <a href="{{ block.settings.button_url }}" rel="nofollow">
-                      {% render 'btn-secondary', src: block.settings.button %}
-                    </a>
+                      <a href="{{ block.settings.button_url }}" rel="nofollow">
+                        {% render 'btn-secondary', src: block.settings.button %}
+                      </a>
                     {% endif %}
                     {% if block.settings.card_background == blank %}
                       <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">
