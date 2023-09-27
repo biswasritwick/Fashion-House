@@ -3,8 +3,8 @@
     background-color: var(--body-background);
   }
   .{{ section.id }}{
-    border-top: 1px solid var(--form-border-color);
-    border-bottom: 1px solid var(--form-border-color);
+    border-top: 1px solid var(--global-border-color);
+    border-bottom: 1px solid var(--global-border-color);
     margin-top: {{ section.settings.section_margin_top }}px;
     margin-bottom: {{ section.settings.section_margin_bottom }}px;
   }
@@ -17,11 +17,14 @@
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px;
     }
   }
+
+
+
 {% endstyle %}
 
 <section class="main-login relative mx-auto w-full {{ section.id }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid px-0{% endif %} mx-auto">
-    <div class="w-full flex lg:flex-row flex-col-reverse justify-around items-center gap-y-5">
+    <div class="w-full flex lg:flex-row flex-col justify-around items-center gap-y-5">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image' %}
@@ -46,7 +49,7 @@
               </div>
             </div>
           {% when 'form' %}
-            <div {{ block.shopify_attributes }} class="lg:w-1/2 w-full">
+            <div {{ block.shopify_attributes }} class="lg:w-1/2 w-full login_form">
               <div class="w-full relative overflow-hidden max-w-[760px] mx-auto px-5 md:px-10" id="login_form">
                 <div class="flex flex-col gap-2 lg:gap-3  text-left">
                   <h3>{{ block.settings.title }}</h3>
