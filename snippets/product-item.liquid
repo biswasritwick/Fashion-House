@@ -1,5 +1,5 @@
 <div
-  class="product_item_main relative group/product-item hover:lg:mb-16 lg:mb-0 mb-16 h-fit"
+class="product_item_main relative group/product-item {% if hover-state == false %} mb-20 {% else %} hover:lg:mb-16 lg:mb-0 mb-16 {% endif %} h-fit"
   data-id="{{ product.id }}"
   {% if product.selected_or_first_available_variant.featured_image.src != blank %}
     data-slider="true"

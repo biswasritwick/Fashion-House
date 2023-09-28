@@ -4,7 +4,7 @@
     }
     .hover-link {
     font-weight: 600;
-    font-size: 18px;
+    font-size: 16px !important;
     color: var(--title-text-color);
     }
     .hover-link::before {
@@ -21,6 +21,11 @@
   .hover-link:hover::before {
     width: 100%;
   }
+  @media only screen and (max-width: 767px){
+    .hover-link {
+    font-size: 14px !important;
+    }
+  } 
 {% endstyle %}
 
 {% if buttonType == 'button' %}

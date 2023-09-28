@@ -40,14 +40,7 @@
         class="collection_card_inner flex flex-col justify-center gap-5 h-full w-full"
         style="align-items:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
       >
-        <div
-          class="w-full font-semibold"
-          style="text-align:{% case settings.collection_card_text_alignment %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% else %}{% endcase %} !important;"
-        >
-          <div
-            class="w-full  font-semibold"
-            style="align-items:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
-          >
+        <div class="w-full" style="text-align:{% case settings.collection_card_text_alignment %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% else %}{% endcase %} !important;">
             <a href="{{ card_collection.url }}" rel="nofollow">
               <h4 class="!text-white py-1 px-6 duration-200 ease-in-out card-title mb-5">
                 {%- if card_collection.title != blank -%}
@@ -65,7 +58,6 @@
             >
               {% render 'btn-secondary', src: 'View Collection' %}
             </a>
-          </div>
         </div>
       </div>
     </div>

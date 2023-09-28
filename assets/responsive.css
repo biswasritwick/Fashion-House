@@ -88,8 +88,8 @@
 
 @media screen and (max-width:980px){ 
   .swiper .swiper-button-prev, .swiper .swiper-button-next{
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
   #search-bar .search-item-single .search_content{
     opacity: 1;
@@ -104,85 +104,81 @@
 
 }
 
-    @media screen and (max-width:767px){
-      #cart_table tbody tr{
-        gap: 1rem;
+@media screen and (max-width:767px){
+  #cart_table tbody tr{  
+  gap: 1rem;
+  }
+  .swiper-pagination-bullet{
+    margin: 0 10px!important;
+    width: 10px !important;
+    height: 10px !important;
+    margin-top: 20px !important;
+    
+  .product_item_main:hover{
+    box-shadow: none !important;
+  }
+  select{
+    width: auto !important;
+  }
+  }
+}
+@media screen and (max-width:640px){
+  :root{
+        --h1-font-size:2.5rem;
+        --h3-font-size:2rem;
+        --h4-font-size:1.43rem;
+        --h5-font-size:1.125rem;
+        --h6-font-size:1rem;
+        --p-font-size: 0.875rem;
       }
-      .swiper-pagination-bullet{
-        margin: 0 10px!important;
-        width: 10px !important;
-        height: 10px !important;
-        margin-top: 20px !important;
-      }
-
-      .product_item_main:hover{
-        box-shadow: none !important;
-      }
-      select{
-        width: auto !important;
-      }
+    
+    body {
+      font-size: var(--p-font-size);
     }
-
-    @media screen and (max-width:480px){
-      :root{
-        --h2-font-size:3.875rem;
-      }
+    
+    h1{
+      font-family: var(--header-font-family);
+      font-size: var(--h1-font-size) !important;
+      font-weight: 400;
     }
+    h2{
+      font-family: var(--header-font-family);
+      font-size: var(--h2-font-size) !important;
+      font-weight: 400;
+    }
+    h3{
+      font-family: var(--header-font-family);
+      font-size: var(--h3-font-size) !important;
+      font-weight: 500;
+    }
+    h4{
+      font-family: var(--header-font-family);
+      font-size: var(--h4-font-size) !important;
+      font-weight: 500;
+    }
+    h5{
+      font-family: var(--header-font-family);
+      font-size: var(--h5-font-size) !important;
+      font-weight: 400;
+    }
+    h6{
+      font-family: var(--body-font-family);
+      font-size: var(--h6-font-size) !important;
+      font-weight: 600;
+    }
+    
+    a,p{
+      font-family: var(--body-font-family);
+      font-size: var(--p-font-size) !important;
+    }         
+    
+} 
 
-
-
-
-    @media screen and (max-width:640px){
-      :root{
-            --h1-font-size:2.5rem;
-            --h3-font-size:2rem;
-            --h4-font-size:2.25rem;
-            --h5-font-size:1.125rem;
-            --h6-font-size:1rem;
-            --p-font-size: 0.875rem;
-          }
-        
-        body {
-          font-size: var(--p-font-size);
-        }
-        
-        h1{
-          font-family: var(--header-font-family);
-          font-size: var(--h1-font-size) !important;
-          font-weight: 400;
-        }
-        h2{
-          font-family: var(--header-font-family);
-          font-size: var(--h2-font-size) !important;
-          font-weight: 400;
-        }
-        h3{
-          font-family: var(--header-font-family);
-          font-size: var(--h3-font-size) !important;
-          font-weight: 500;
-        }
-        h4{
-          font-family: var(--header-font-family);
-          font-size: var(--h4-font-size) !important;
-          font-weight: 500;
-        }
-        h5{
-          font-family: var(--header-font-family);
-          font-size: var(--h5-font-size) !important;
-          font-weight: 400;
-        }
-        h6{
-          font-family: var(--body-font-family);
-          font-size: var(--h6-font-size) !important;
-          font-weight: 600;
-        }
-        
-        a,p{
-          font-family: var(--body-font-family);
-          font-size: var(--p-font-size) !important;
-        }         
-        
-      }
+@media screen and (max-width:480px){
+  :root{
+    --h2-font-size:3.875rem;
+  }
+}
 
 
       
