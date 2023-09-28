@@ -148,7 +148,7 @@
         <a
           href="{{ routes.root_url }}"
           rel="nofollow"
-          class="flex items-center max-w-[120px] xl:max-w-full header-font !text-[1.125rem] lg:!text-[2rem]"
+          class="flex items-center max-w-[150px] xl:max-w-full header-font !text-[1.125rem] lg:!text-[2rem]"
           {%- if settings.logo_header != blank -%}
             style="width:{{ settings.logo_width }}px;"
           {% endif %}
@@ -355,16 +355,16 @@
           </div>
           {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
             <div class="modal-body">
-              <localization-form class="relative z-[299] w-[250px] inline-block">
+              {% comment %} <localization-form class="relative z-[299] w-[250px] inline-block">
                 {% form 'localization', id: 'modal_localization_form' %}
                   <div class="disclosure mx-auto lg:mx-0 select relative z-[99]">
                     <button
                       type="button"
-                      class="disclosure__button flex items-center justify-center rounded-md relative px-3 py-2 overflow-hidden w-full"
+                      class="disclosure__button flex items-center justify-between form-radius relative px-3 py-2 overflow-hidden w-full"
                       aria-expanded="false"
                       aria-controls="CountryList"
                     >
-                      <span class="content-header absolute left-0 top-0 w-full h-full opacity-30"></span>
+                      <span class="content-header absolute left-0 top-0 w-full h-full opacity-20"></span>
                       <span class="flex items-center justify-center gap-2 relative z-20">
                         {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
                         {{ localization.country.currency.symbol }})
@@ -401,7 +401,52 @@
                     <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
                   </div>
                 {% endform %}
-              </localization-form>
+              </localization-form> {% endcomment %}
+              <localization-form class="relative z-[299] w-[250px] inline-block rounded-md">
+                    {% form 'localization', id: 'modal_localization_form' %}
+                      <div class="disclosure w- select relative z-[99] w-4/5">
+                        <button
+                          type="button"
+                          class="disclosure__button flex items-center justify-between w-full px-3 py-2 overflow-hidden relative form-radius"
+                          aria-expanded="false"
+                          aria-controls="FooterCountryList"
+                        >
+                          <span class="absolute footer_content left-0 top-0 w-full h-full opacity-20"></span>
+                          {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
+                          {{ localization.country.currency.symbol }})
+
+                          {% render 'icon-arrow-down', class: 'w-4 h-4' %}
+                        </button>
+
+                        <ul
+                          id="FooterCountryList"
+                          role="list"
+                          class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
+                          hidden
+                        >
+                          {% for country in localization.available_countries %}
+                            <li class="disclosure__item" tabindex="-1">
+                              <a
+                                href="#"
+                                class="text-[14px] flex items-baseline"
+                                {% if country.iso_code == localization.country.iso_code %}
+                                  aria-current="true"
+                                {% endif %}
+                                data-value="{{ country.iso_code }}"
+                              >
+                                {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
+                                {{- country.currency.iso_code -}}
+                                {{- country.currency.symbol -}}
+                                )
+                              </a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+
+                        <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+                      </div>
+                    {% endform %}
+                  </localization-form>
             </div>
           {% endif %}
         </div>
