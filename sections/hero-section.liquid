@@ -18,7 +18,7 @@
   }
   .overlay-span{
       background: {{ section.settings.overlay_color }};
-      opacity: calc({{ section.settings.overlay_range }}/10);
+      opacity: calc({{ section.settings.overlay_opacity }}/10);
   }
   .heroSwiper .swiper-slide .card{
       background-size: cover !important;
@@ -47,16 +47,20 @@
               <div class="swiper-slide">
                 {% if block.settings.title != blank %}
                   <div
-                    class="card flex h-full flex-col gap-y-5 items-center"
+                    class="card flex h-full flex-col gap-y-5 items-center relative"
                     style="background: url('{{ block.settings.card_background | image_url }}');"
                   >
+                    <span
+                      class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                      style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
+                    ></span>
                     <h2 class="z-10 px-10" style="color:{{ block.settings.color }}!important;">
                       {{ block.settings.title }}
                     </h2>
                     {% if block.settings.button != blank %}
-                    <a href="{{ block.settings.button_url }}" rel="nofollow">
-                      {% render 'btn-secondary', src: block.settings.button %}
-                    </a>
+                      <a href="{{ block.settings.button_url }}" rel="nofollow">
+                        {% render 'btn-secondary', src: block.settings.button %}
+                      </a>
                     {% endif %}
                     {% if block.settings.card_background == blank %}
                       <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">
@@ -68,7 +72,11 @@
               </div>
             {% when 'video' %}
               <div class="swiper-slide">
-                <div class="card">
+                <div class="card relative">
+                  <span
+                    class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                    style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
+                  ></span>
                   {% if block.settings.video != blank %}
                     {{
                       block.settings.video
@@ -91,6 +99,7 @@
           {% endcase %}
         {% endfor %}
       </div>
+      <div class="swiper-pagination swiper-pagi2"></div>
     </div>
   </div>
 </section>
@@ -151,8 +160,8 @@
     },
     {
       "type": "range",
-      "id": "overlay_range",
-      "label": "t:section.hero-section.settings.overlay_range",
+      "id": "overlay_opacity",
+      "label": "t:section.hero-section.settings.overlay_opacity",
       "max": 10,
       "min": 0,
       "step": 1,
@@ -175,6 +184,21 @@
           "type": "color",
           "id": "color",
           "label": "t:section.hero-section.blocks.settings.color"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "t:section.hero-section.settings.overlay_color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "t:section.hero-section.settings.overlay_opacity",
+          "max": 10,
+          "min": 0,
+          "step": 1,
+          "default": 2
         },
         {
           "type": "image_picker",
@@ -208,6 +232,21 @@
           "type": "video",
           "id": "video",
           "label": "t:section.hero-section.blocks.video"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "t:section.hero-section.settings.overlay_color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "t:section.hero-section.settings.overlay_opacity",
+          "max": 10,
+          "min": 0,
+          "step": 1,
+          "default": 2
         }
       ]
     }
@@ -221,7 +260,7 @@
         "background_image": "",
         "text_alignment": "center",
         "overlay_color": "#000000",
-        "overlay_range": 2
+        "overlay_opacity": 2
       },
       "blocks": [
         {
@@ -246,16 +285,22 @@
     slidesPerView: 1,
     speed: 1000,
     pagination: {
-      el: '.swiper-pagination',
+      el: '.heroSwiper .swiper-pagination',
       clickable: true,
     },
   });
 
-  heroSwiper.on('reachEnd', function () {
-    heroSwiper.disable();
-  });
-
   let section = document.querySelector('.hero_section');
+  heroSwiper.on('reachEnd', function () {
+    section.addEventListener('wheel', function (e) {
+      if (e.deltaY > 0 && heroSwiper.isEnd) {
+        heroSwiper.mousewheel.disable();
+      } else {
+        window.scrollTo(section.scrollTop, 0);
+        heroSwiper.mousewheel.enable();
+      }
+    });
+  });
 
   section.addEventListener('wheel', function (e) {
     if (e.deltaY < 0) {

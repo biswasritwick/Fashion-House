@@ -86,17 +86,17 @@
               >
                 <thead class="text-left">
                   <tr>
-                    <th class="p-5">Product</th>
-                    <th class="p-5">Price</th>
-                    <th class="p-5">Quantity</th>
-                    <th class="p-5">Total</th>
+                    <th class="p-5">{{ 'main-cart-body.product' | t }}</th>
+                    <th class="p-5">{{ 'main-cart-body.price' | t }}</th>
+                    <th class="p-5">{{ 'main-cart-body.quantity' | t }}</th>
+                    <th class="p-5">{{ 'main-cart-body.total' | t }}</th>
                     <th class="p-5"></th>
                   </tr>
                 </thead>
                 <tbody>
                   {% for item in cart.items %}
                     <tr
-                      class="cart-item-main border-t {% if forloop.last %}border-b{% endif %} border-font"
+                      class="cart-item-main border-t {% if forloop.last %}border-b{% endif %} global_border_color"
                       data-key="{{ item.key }}"
                     >
                       <td class="flex gap-3 relative p-5">
@@ -119,20 +119,22 @@
                         </figure>
                         <div class="flex flex-col gap-2">
                           <h5>
-                            <a class="!text-lg font-semibold" href="{{ item.url }}" rel="nofollow">
+                            <a class="!text-lg" href="{{ item.url }}" rel="nofollow">
                               {{- item.product.title | truncatewords: 6 -}}
                             </a>
                           </h5>
 
                           <p class="text-sm md:text-base">
-                            <span class="font-semibold">Size / color: </span> {{ item.variant.title }}
+                            <span class="font-semibold">{{ item.product.options | join: ' / ' }} </span>
+                            {{ item.variant.title }}
                           </p>
                           {% if item.variant.available %}
                             <p class="flex items-center gap-2 font-semibold">
-                              {% render 'icon-stock', class: 'w-5 h-5' %} In Stock
+                              {% render 'icon-stock', class: 'w-5 h-5' %}
+                              {{ 'main-cart-body.in_stock' | t }}
                             </p>
                           {% else %}
-                            <p class="font-semibold">Out of Stock</p>
+                            <p class="font-semibold">{{ 'main-cart-body.out_stock' | t }}</p>
                           {% endif %}
                         </div>
                       </td>
@@ -178,7 +180,9 @@
                               type="button"
                               class="decrease bg-transparent outline-none inline-flex h-full"
                             >
-                              <span class="aria-label !text-[0px] !leading-[0px]">Decrease Quantity</span>
+                              <span class="aria-label !text-[0px] !leading-[0px]">
+                                {{- 'main-cart-body.decrease_quantity' | t -}}
+                              </span>
                               {% render 'icon-minus' %}
                             </button>
                             <input
@@ -193,15 +197,21 @@
                               type="button"
                               class="increase h-full bg-transparent outline-none inline-flex"
                             >
-                              <span class="aria-label !text-[0px] !leading-[0px]">Increase Quantity</span>
+                              <span class="aria-label !text-[0px] !leading-[0px]">
+                                {{- 'main-cart-body.increase_quantity' | t -}}
+                              </span>
                               {% render 'icon-plus' %}
                             </button>
                           </div>
                         </div>
                       </td>
                       <td class="p-5">
-                        <div class="line_item_price font-semibold text-[1.125rem]">
-                          <span class="xl:hidden">Total:</span>{{ item.final_price | money }}
+                        <div class="line_item_price  text-[1.125rem]">
+                          <span class="xl:hidden">
+                            {{- 'main-cart-body.total' | t -}}
+                            :</span
+                          >
+                          {{- item.final_price | money }}
                         </div>
                       </td>
                       <td class="p-5">
@@ -210,10 +220,10 @@
                             href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
                             rel="nofollow"
                             aria-label="Delete {{ item.product.title }}"
-                            class="flex items-center gap-2 font-semibold underline"
+                            class="flex items-center gap-2 font-semibold"
                           >
                             {%- render 'icon-trash', class: 'stroke w-5 h-5' -%}
-                            Remove
+                            {% render 'hover-link', src: 'Remove' %}
                           </a>
                         </div>
                       </td>
@@ -230,24 +240,22 @@
             <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
               <div class="flex lg:flex-row flex-col justify-between gap-5">
                 <div class="flex flex-col gap-4 w-full lg:max-w-[400px]">
-                  {% if settings.show_cart_note != false %}
-                    <!-- leave a note -->
-                    <div class="bg-opacity-20 w-full rounded-t-md accordion">
-                      <div class="flex justify-between w-full">
-                        <p>{{ 'main-cart-body.add_note' | t }}</p>
-                      </div>
+                  <!-- leave a note -->
+                  <div class="bg-opacity-20 w-full rounded-t-md accordion">
+                    <div class="flex justify-between w-full">
+                      <p>{{ 'main-cart-body.add_note' | t }}</p>
                     </div>
-                    <div class="w-full">
-                      <textarea
-                        id="cartNote"
-                        name="note"
-                        placeholder="Your Note"
-                        rows="10"
-                        class="w-full p-5 min-h-[80px] max-h-[200px] border note-form"
-                      ></textarea>
-                    </div>
-                    <!-- leave a note -->
-                  {% endif %}
+                  </div>
+                  <div class="w-full">
+                    <textarea
+                      id="cartNote"
+                      name="note"
+                      placeholder="Your Note"
+                      rows="10"
+                      class="w-full p-5 min-h-[80px] max-h-[200px] border note-form"
+                    ></textarea>
+                  </div>
+                  <!-- leave a note -->
                 </div>
 
                 <div>

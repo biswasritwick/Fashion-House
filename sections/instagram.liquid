@@ -22,13 +22,13 @@
 <section class="{{ section.id }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto ">
     <div class="flex justify-center items-center">
-      <h2 class="sm:!leading-[0.6]">{{ section.settings.section_heading }}</h2>
+      <h2 class="lg:leading-[0.6] leading-[1.4]">{{ section.settings.section_heading }}</h2>
     </div>
     <div class="card-container z-10 flex lg:flex-row flex-col lg:gap-10 gap-5 h-auto relative">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image_block' %}
-            <div class="card w-full h-[420px] lg:h-[520px] lg:group/image">
+            <div class="card w-full md:max-h-[420px] max-h-[360px] lg:max-h-[520px] lg:group/image">
               <a href="{{ block.settings.link }}" rel="nofollow" class="h-full inline-block w-full">
                 <figure class="w-full overflow-hidden h-full">
                   {% if block.settings.image != blank %}
@@ -52,8 +52,8 @@
     <div class="mt-10 flex justify-center items-center">
       <div class="text-center">
         <p>Follow us on Instagram</p>
-        <a class="font-semibold underline" rel="nofollow" href="{{ section.settings.social_url }}">
-          {{- section.settings.social_tag -}}
+        <a class="font-semibold" rel="nofollow" href="{{ section.settings.social_url }}">
+          {% render 'hover-link', src: section.settings.social_tag, class: 'inline-block' %}
         </a>
       </div>
     </div>

@@ -56,7 +56,7 @@
 
 {% schema %}
 {
-  "name": "Image Banner",
+  "name": "t:section.image-banner.name",
   "settings": [
     {
       "type": "range",
@@ -64,7 +64,7 @@
       "max": 100,
       "id": "margin_top",
       "step": 10,
-      "label": "Margin Top",
+      "label": "t:section.image-banner.settings.margin_top",
       "default": 0,
       "unit": "px"
     },
@@ -74,7 +74,7 @@
       "max": 100,
       "id": "margin_bottom",
       "step": 10,
-      "label": "Margin Bottom",
+      "label": "t:section.image-banner.settings.margin_bottom",
       "default": 0,
       "unit": "px"
     },
@@ -84,14 +84,14 @@
       "max": 800,
       "id": "height",
       "step": 50,
-      "label": "Section Height",
+      "label": "t:section.image-banner.settings.height",
       "default": 500,
       "unit": "px"
     },
     {
       "type": "color",
       "id": "overlay_color",
-      "label": "Overlay Color",
+      "label": "t:section.image-banner.settings.overlay_color",
       "default": "#000"
     },
     {
@@ -100,25 +100,25 @@
       "max": 10,
       "id": "overlay_opacity",
       "step": 1,
-      "label": "Overlay Opacity",
+      "label": "t:section.image-banner.settings.overlay_opacity",
       "default": 4
     },
     {
       "type": "select",
       "id": "text_align",
-      "label": "Text Align",
+      "label": "t:section.image-banner.settings.text_align.label",
       "options": [
         {
           "value": "left",
-          "label": "Left"
+          "label": "t:section.image-banner.settings.text_align.options.left"
         },
         {
           "value": "center",
-          "label": "Center"
+          "label": "t:section.image-banner.settings.text_align.options.center"
         },
         {
           "value": "right",
-          "label": "Right"
+          "label": "t:section.image-banner.settings.text_align.options.right"
         }
       ],
       "default": "center"
@@ -126,56 +126,56 @@
     {
       "type": "image_picker",
       "id": "featured_image",
-      "label": "Featured Image"
+      "label": "t:section.image-banner.settings.featured_image"
     },
     {
       "type": "color",
       "id": "content_color",
-      "label": "Content Color",
+      "label": "t:section.image-banner.settings.content_color",
       "default": "#fff"
     }
   ],
   "blocks": [
     {
-      "name": "Title",
+      "name": "t:section.image-banner.blocks.title.name",
       "type": "title",
       "limit": 1,
       "settings": [
         {
           "type": "text",
           "id": "title_text",
-          "label": "Title Text",
+          "label": "t:section.image-banner.blocks.title.settings.title_text",
           "default": "Formal wears Up to 30% Off"
         }
       ]
     },
     {
-      "name": "Button",
+      "name": "t:section.image-banner.blocks.button.name",
       "type": "button",
       "limit": 1,
       "settings": [
         {
           "type": "image_picker",
           "id": "button_icon",
-          "label": "Button Icon"
+          "label": "t:section.image-banner.blocks.button.settings.button_icon"
         },
         {
           "type": "text",
           "id": "button_text",
-          "label": "Button Text",
+          "label": "t:section.image-banner.blocks.button.settings.button_text",
           "default": "Shop Now"
         },
         {
           "type": "url",
           "id": "button_url",
-          "label": "Button URL"
+          "label": "t:section.image-banner.blocks.button.settings.button_url"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Image Banner",
+      "name": "t:section.image-banner.presets.name",
       "settings": {
         "margin_top": 0,
         "margin_bottom": 60,

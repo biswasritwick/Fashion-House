@@ -1,140 +1,148 @@
 {%- style -%}
-              header {
-                margin-bottom: {{ section.settings.margin_bottom }}px;
-              }
+                header {
+                  margin-bottom: {{ section.settings.margin_bottom }}px;
+                }
 
-              .search_bar_main .search_inner{
-                box-shadow: 1px 15px 20px #cccccc50;
-              }
-              .bg-header{
-          background-color:{{ section.settings.header_bg }};
-        }
-        .content-header{
-          background-color:{{ section.settings.header_content_color }};
-        }
-
-        #header_main:after{
-          opacity:calc({{ section.settings.header_bg_opacity }}/10);
-        }
-        header.hamburger-active:after{
-          background-image:url('{{ section.settings.hamburger_img | image_url: width: 1000 }}');
-        }
-        #header_main.header_2:after{
-          opacity:calc({{ section.settings.header_bg_opacity | divided_by: 2 }}/10);
-        }
-
-         #header_main:hover:after,header#header_main.sticky-active:after,header.search-active:after{
+                .search_bar_main .search_inner{
+                  box-shadow: 1px 15px 20px #cccccc50;
+                }
+                .bg-header{
             background-color:{{ section.settings.header_bg }};
-         }
+          }
+          .content-header{
+            background-color:{{ section.settings.header_content_color }};
+          }
 
-         #nav_link_list::-webkit-scrollbar{
-          width:0 !important;
-         }
+          header.hamburger-active:after{
+            background-image:url('{{ section.settings.hamburger_img | image_url: width: 1000 }}');
+            filter:brightness({{ section.settings.header_bg_opacity }}%);
+          }
 
-             header *:not(input){
+           #header_main:not(.search-active,.hamburger-active):hover:after,header#header_main.sticky-active:not(.search-active,.hamburger-active):after{
+              background-color:{{ section.settings.header_content_color | color_modify: 'alpha', 0.7 }};
+           }
+           #header_main:hover:after,header#header_main.sticky-active:after,header.search-active:after{
+    backdrop-filter: blur({{ section.settings.header_bg_blur }}px);
+    -webkit-backdrop-filter: blur({{ section.settings.header_bg_blur }}px);
+  }
+           #header_main.search-active:after{
+            background-color:{{ section.settings.header_bg }};
+           }
+
+           #header_main:not(.search-active,.hamburger-active):hover .nav-logo,header#header_main.sticky-active:not(.search-active,.hamburger-active) .nav-logo,header.header_2_active:not(.search-active,.hamburger-active) .nav-logo{
+              filter:brightness(0%);
+           }
+
+           #nav_link_list::-webkit-scrollbar{
+            width:0 !important;
+           }
+
+               header *:not(input){
+            color: {{ section.settings.header_content_color }} !important;
+          }
+          #header_main:not(.search-active,.hamburger-active):hover *:not(input),header#header_main.sticky-active:not(.search-active,.hamburger-active) *:not(input),header.header_2_active:not(.search-active,.hamburger-active) *:not(input) {
+            color: #27272A !important;
+            border-color:#27272A !important;
+          }
+          header svg path{
+            fill:{{ section.settings.header_content_color }};
+          }
+          #header_main:not(.search-active,.hamburger-active):hover svg path,header#header_main.sticky-active:not(.search-active,.hamburger-active) svg path,header.header_2_active svg path {
+            fill: #27272A !important;
+          }
+          header svg.stroke path{
+            fill:transparent !important;
+            stroke: {{ section.settings.header_content_color }};
+          }
+          #header_main:not(.search-active,.hamburger-active):hover svg.stroke path,header#header_main.sticky-active:not(.search-active,.hamburger-active) svg.stroke path,header.header_2_active:not(.search-active,.hamburger-active) svg.stroke path {
+            fill:transparent !important;
+            stroke: #27272A !important;
+          }
+          header .search_bar_main input,
+          header .search_bar_main input::placeholder{
+            color:{{ section.settings.header_content_color }} !important;
+          }
+          header .search_bar_main .search-box:before{
+            background-color:{{ section.settings.header_content_color }};
+          }
+        .icon path{
+          fill: #000!important;
+        }
+
+          .modal-body *{
           color: {{ section.settings.header_content_color }} !important;
         }
 
-        header svg path{
+        header .modal-body select,header .modal-body .select{
+      background-color:{{ section.settings.header_bg }} !important;
+        }
+
+        header .modal-body svg path{
           fill:{{ section.settings.header_content_color }} !important;
         }
-        header svg.stroke path{
-          fill:transparent !important;
-          stroke: {{ section.settings.header_content_color }} !important;
+        header .modal-body svg.stroke path{
+          fill:none;
+          stroke:{{ section.settings.header_content_color }} !important;
         }
-        header .search_bar_main input,
-        header .search_bar_main input::placeholder{
-          color:{{ section.settings.header_content_color }} !important;
-        }
-        header .search_bar_main .search-box:before{
-          background-color:{{ section.settings.header_content_color }};
-        }
-        .header_2:not(:hover,.sticky-active,.search-active) .nav-right *:not(input),
-        .header_2:not(:hover,.sticky-active,.search-active) .nav-logo *:not(input){
-          color: var(--global-font-color) !important;
-          border-color:var(--global-font-color);
-        }
-        .header_2:not(:hover,.sticky-active,.search-active) .nav-logo h1{
-          filter:brightness(0);
-        }
-        .header_2:not(:hover,.sticky-active,.search-active) .nav-right svg path{
-         fill:var(--global-font-color) !important;
-        }
-        .header_2:not(:hover,.sticky-active,.search-active) .nav-right svg.stroke path{
-          fill:transparent !important;
-          stroke: var(--global-font-color) !important;
-        }
-      .icon path{
-        fill: #000!important;
-      }
+          /* Search Bar */
 
-        .modal-body *{
-        color: {{ section.settings.header_content_color }} !important;
-      }
+          header.hamburger-active:after{
+            opacity:1 !important;
+            background-color:{{ section.settings.header_bg }};
+                  }
+           #megaBlogSwiper .article_card_main{
+            border-color:{{ section.settings.header_content_color }} !important;
+           }
 
-      header .modal-body select,header .modal-body .select{
-    background-color:{{ section.settings.header_bg }} !important;
-      }
+    /* Search Bar */
 
-      header .modal-body svg path{
-        fill:{{ section.settings.header_content_color }} !important;
-      }
-      header .modal-body svg.stroke path{
-        fill:none;
-        stroke:{{ section.settings.header_content_color }} !important;
-      }
-        /* Search Bar */
+    .search_empty .icon{
+      background-image:url('{{ 'icon-error1.svg' | asset_url }}');
+    }
 
-        header.hamburger-active:after{
-          opacity:1 !important;
-          background-color:{{ section.settings.header_bg }};
-                }
-         #megaBlogSwiper .article_card_main{
-          border-color:{{ section.settings.header_content_color }} !important;
-         }
+    #searchInputField:focus{
+      border-color:{{ section.settings.header_content_color }} !important;
+    }
 
-  /* Search Bar */
+     #nav_left{
+      max-height:500px;
+     }
 
-  .search_empty .icon{
-    background-image:url('{{ 'icon-error1.svg' | asset_url }}');
-  }
-
-  #searchInputField:focus{
-    border-color:{{ section.settings.header_content_color }} !important;
-  }
-
-        @media screen and (min-width: 1280px){
-                .nav-main{
-                  margin: -{{ section.settings.padding_top }}px 0 -{{ section.settings.padding_bottom }}px;
-                }
-              }
-
-              @media screen and (max-width: 1520px){
-                header .container{
-                  max-width:100% !important;
-                }
-              }
-
-              @media screen and (max-width: 1200px){
-                #header_main:not(.hamburger-active):hover:after, header#header_main.sticky-active:after{
-                  opacity:1 !important;
-                }
-                header#header_main.sticky-active.hamburger-active:after{
-                  opacity:1 !important;
+          @media screen and (min-width: 1280px){
+                  .nav-main{
+                    margin: -{{ section.settings.padding_top }}px 0 -{{ section.settings.padding_bottom }}px;
+                  }
                 }
 
-                .menu-item > a > .dropdown-icon:not(.mobile-icon){
-                  display:none !important;
-                }
-                .sub-menu{
-                  opacity:1 !important;
-                  pointer-events:auto !important;
-                }
-                .sub-menu .bg-header{
-                  background-color:#00000010;
+                @media screen and (max-width: 1520px){
+                  header .container{
+                    max-width:100% !important;
+                  }
                 }
 
-              }
+                @media screen and (max-width: 1200px){
+                  #nav_left{
+      max-height:100%;
+     }
+                  #header_main:not(.hamburger-active):hover:after, header#header_main.sticky-active:after{
+                    opacity:1 !important;
+                  }
+                  header#header_main.sticky-active.hamburger-active:after{
+                    opacity:1 !important;
+                  }
+
+                  .menu-item > a > .dropdown-icon:not(.mobile-icon){
+                    display:none !important;
+                  }
+                  .sub-menu{
+                    opacity:1 !important;
+                    pointer-events:auto !important;
+                  }
+                  .sub-menu .bg-header{
+                    background-color:#00000010;
+                  }
+
+                }
 {%- endstyle -%}
 
 <header
@@ -142,12 +150,12 @@
   id="header_main"
 >
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">
-    <div class="nav-logo xl:w-[15%] w-[50%] {% if template.name == "index" %}xl:hidden{% endif %} flex align-middle justify-start items-center z-[299] relative h-7">
+    <div class="nav-logo xl:w-[15%] w-[50%] flex align-middle justify-start items-center z-[299] relative h-7">
       <h1 class="leading-normal">
         <a
           href="{{ routes.root_url }}"
           rel="nofollow"
-          class="flex items-center max-w-[120px] xl:max-w-full !text-[1.125rem] lg:!text-[2rem] header-font"
+          class="flex items-center max-w-[150px] xl:max-w-full header-font !text-[1.125rem] lg:!text-[2rem]"
           {%- if settings.logo_header != blank -%}
             style="width:{{ settings.logo_width }}px;"
           {% endif %}
@@ -185,7 +193,10 @@
       >
         <div class="container mx-auto sm:h-[200px] w-full h-[350px] md:h-[350px] xl:h-full overflow-auto pb-10">
           <nav class="w-full grid grid-cols-12 gap-5">
-            <ul class="flex flex-col justify-center gap-5 col-span-12 xl:col-span-5 lg:pt-[180px]" id="nav_left">
+            <ul
+              class="flex flex-col gap-5 col-span-12 xl:col-span-5 xl:mt-[180px] overflow-auto scrollbar-none"
+              id="nav_left"
+            >
               {% for link in linklists['main-menu'].links limit: 8 %}
                 <li
                   class="menu-item {% if link.links != blank -%}dropdown-item{%- endif %} h-auto xl:h-full w-full cursor-pointer xl:w-auto xl:p-0 items-start xl:items-center flex flex-col xl:flex-row relative group/item xl:hover:bg-transparent bg-transparent duration-150 ease-in-out"
@@ -325,10 +336,10 @@
             </div>
           </nav>
         </div>
-        <div class="flex flex-col xl:hidden items-center gap-5 border-t py-6 w-full bg-header">
-          <div class="flex flex-col gap-3 items-center">
+        <div class="flex flex-col xl:hidden gap-5 border-t py-6 px-4 w-full">
+          <div class="flex flex-col gap-3">
             <p>Follow Us:</p>
-            <ul class="flex items-center justify-center gap-4">
+            <ul class="flex items-center gap-4">
               {% if settings.social_instagram_link != blank %}
                 <li>
                   <a href="{{ settings.social_instagram_link }}" rel="nofollow">
@@ -354,22 +365,20 @@
           </div>
           {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
             <div class="modal-body">
-              <localization-form class="relative z-[299] w-[250px] inline-block">
+              <localization-form class="relative z-[299] w-[250px] inline-block rounded-md">
                 {% form 'localization', id: 'modal_localization_form' %}
-                  <div class="disclosure mx-auto lg:mx-0 select relative z-[99]">
+                  <div class="disclosure w- select relative z-[99]">
                     <button
                       type="button"
-                      class="disclosure__button flex items-center justify-center rounded-md relative px-3 py-2 overflow-hidden w-full"
+                      class="disclosure__button flex items-center justify-between w-full px-4 py-3 overflow-hidden relative form-radius"
                       aria-expanded="false"
                       aria-controls="CountryList"
                     >
-                      <span class="content-header absolute left-0 top-0 w-full h-full opacity-30"></span>
-                      <span class="flex items-center justify-center gap-2 relative z-20">
-                        {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
-                        {{ localization.country.currency.symbol }})
+                      <span class="absolute footer_content left-0 top-0 w-full h-full opacity-20"></span>
+                      {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
+                      {{ localization.country.currency.symbol }})
 
-                        {% render 'icon-arrow-down', class: 'w-[16px] h-[16px]' %}
-                      </span>
+                      {% render 'icon-arrow-down', class: 'w-4 h-4' %}
                     </button>
 
                     <ul
@@ -409,7 +418,7 @@
         <ul class="flex justify-center align-middle items-center gap-6 xl:gap-7">
           <li>
             <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
-              Search
+              {{ 'header.search' | t }}
               {% render 'icon-search',
                 class: 'hover:opacity-50 opacity-80 ease-in-out duration-150 w-6 h-6 xl:w-8 xl:h-8 stroke'
               %}
@@ -420,24 +429,6 @@
               <li class="flex items-center gap-3">
                 <a
                   rel="nofollow"
-                  href="{{ routes.account_url }}"
-                  title="Account Page"
-                  aria-label="Account Page"
-                  class="lg:inline-block hidden"
-                >
-                  {{- customer.first_name -}}
-                </a>
-                <a
-                  href="/account/logout/"
-                  class="logout hover:scale-90 ease-in-out duration-150 lg:inline-block hidden"
-                  title="Logout"
-                  aria-label="Logout"
-                >
-                  {%- render 'icon-logout', class: 'xl:w-8 xl:h-8 w-6 h-6 stroke' -%}
-                </a>
-                <a
-                  rel="nofollow"
-                  class="lg:hidden"
                   aria-label="Account Page"
                   href="{{ routes.account_url }}"
                 >
@@ -475,7 +466,7 @@
                   {% render 'icon-cart',
                     class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-8 h-8 stroke'
                   %}
-                  Cart
+                  {{ 'header.cart' | t }}
                 </a>
               {% elsif settings.cart_type == 'drawer' %}
                 <a
@@ -487,7 +478,7 @@
                   {% render 'icon-cart',
                     class: 'hover:opacity-70 ease-in-out duration-150 xl:w-8 xl:h-8 w-6 h-6 stroke'
                   -%}
-                  Cart
+                  {{ 'header.cart' | t }}
                 </a>
               {% endif %}
             </li>
@@ -500,7 +491,7 @@
           id="nav_mobile_btn"
         >
           {% render 'icon-menu', class: 'w-5 h-5 duration-200 ease-in-out stroke' %}
-          <h4 class="xl:inline-block hidden">Menu</h4>
+          <h4 class="xl:inline-block hidden">{{ 'header.menu' | t }}</h4>
         </button>
       </div>
     </div>
@@ -527,7 +518,7 @@
     {
       "type": "image_picker",
       "id": "hamburger_img",
-      "label": "Hamburger Background Image"
+      "label": "t:section.header.settings.hamburger_img"
     },
     {
       "type": "checkbox",
@@ -538,11 +529,20 @@
     {
       "type": "range",
       "id": "header_bg_opacity",
-      "label": "Header Background Opacity",
-      "max": 10,
+      "label": "t:section.header.settings.header_bg_opacity",
+      "max": 100,
+      "min": 0,
+      "step": 5,
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "header_bg_blur",
+      "label": "t:section.header.settings.header_bg_blur",
+      "max": 20,
       "min": 0,
       "step": 1,
-      "default": 4
+      "default": 8
     },
     {
       "type": "color",
@@ -862,13 +862,13 @@
         menuItem.addEventListener('mouseenter', (e) => {
           menuLink.setAttribute('aria-expanded', 'true');
           item.classList.add(`mega_item_active`);
-          item.classList.remove(`scale-y-0`);
           item.classList.remove(`opacity-0`);
+          item.classList.remove(`scale-0`);
         });
         menuItem.addEventListener('mouseleave', (e) => {
           menuLink.setAttribute('aria-expanded', 'false');
           item.classList.remove(`mega_item_active`);
-          item.classList.add(`scale-y-0`);
+          item.classList.add(`scale-0`);
           item.classList.add(`opacity-0`);
         });
 
@@ -876,13 +876,13 @@
           if (e.key === 'ArrowDown') {
             menuLink.setAttribute('aria-expanded', 'true');
             item.classList.add(`mega_item_active`);
-            item.classList.remove(`scale-y-0`);
+            item.classList.remove(`scale-0`);
             item.classList.remove(`opacity-0`);
             megaTabStatus('false', item);
           } else if (e.key === 'ArrowUp') {
             menuLink.setAttribute('aria-expanded', 'false');
             item.classList.remove(`mega_item_active`);
-            item.classList.add(`scale-y-0`);
+            item.classList.add(`scale-0`);
             item.classList.add(`opacity-0`);
             megaTabStatus('true', item);
           }

@@ -1,5 +1,17 @@
-<section style="margin-top:{{ section.settings.section_margin_top }}px;margin-bottom:{{ section.settings.section_margin_bottom }}px;">
-  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto ">
+{% style %}
+  .{{ section.id }}{
+      margin-top:{{ section.settings.section_margin_top }}px;
+      margin-bottom:{{ section.settings.section_margin_bottom }}px;
+  }
+  @media only screen and (max-width:1024px){
+      .{{ section.id }}{
+          margin-top:{{ section.settings.section_margin_top | divided_by: 2 }}px;
+          margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
+      }
+  }
+{% endstyle %}
+<section class="{{ section.id }}">
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
     <div class="mb-5">
       <h2 class="text-center">{{ section.settings.section_heading }}</h2>
     </div>

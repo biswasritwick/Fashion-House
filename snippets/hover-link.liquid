@@ -4,8 +4,8 @@
     }
     .hover-link {
     font-weight: 600;
-    font-size: 18px;
-    color: {% if color != blank %} {{ color }} {% else %} var(--title-text-color) {% endif %};
+    font-size: 16px !important;
+    color: var(--title-text-color);
     }
     .hover-link::before {
     content: '';
@@ -16,11 +16,16 @@
     height: 1px;
     transition: 0.3s ease;
     bottom: 0px;
-    background: {% if color != blank %} {{ color }} {% else %} var(--title-text-color) {% endif %};
+    background: var(--title-text-color);
   }
   .hover-link:hover::before {
     width: 100%;
   }
+  @media only screen and (max-width: 767px){
+    .hover-link {
+    font-size: 14px !important;
+    }
+  } 
 {% endstyle %}
 
 {% if buttonType == 'button' %}

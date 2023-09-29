@@ -289,7 +289,7 @@
       </div>
       <div class="col-span-12 xl:col-span-6 flex justify-start flex-col text-left xl:p-10 relative">
         <div id="product_main_right">
-          <div class="single_product_div flex flex-col gap-[20px] sm:text-left text-center">
+          <div class="single_product_div flex flex-col gap-[20px] text-left">
             <!-- form content -->
             <div class="product-block-wrapper">
               {% form 'product', product %}
@@ -309,10 +309,10 @@
                       {% when 'title' %}
                         <div
                           id="{{ product.id }}"
-                          class="flex sm:justify-start justify-center sm:flex-row flex-col 2xl:gap-[60px] xl:gap-[20px] lg:gap-[10px] gap-[30px] items-center"
+                          class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center"
                           {{ block.shopify_attributes }}
                         >
-                          <div class="flex items-center flex-col sm:flex-row xl:gap-[15px] !gap-[8px]">
+                          <div class="flex sm:items-center flex-col sm:flex-row xl:gap-4 !gap-3">
                             <a
                               rel="nofollow"
                               href="{{ product.url }}"
@@ -328,7 +328,7 @@
                             </a>
                             {% if product.metafields.reviews.rating_count.value != blank %}
                               <div
-                                class="flex items-center gap-[5px] star-rating"
+                                class="flex items-center gap-2 star-rating"
                                 data-star="{{ product.metafields.reviews.rating.value }}"
                               >
                                 {% render 'icon-star', class: 'star-icon' %}
@@ -355,7 +355,7 @@
                       {% when 'features' %}
                         <div {{ block.shopify_attributes }} class="features_div flex items-center">
                           {% if product.metafields.custom.product_features.value != blank %}
-                            <div class="flex items-center lg:justify-between gap-[3rem] md:gap-7 w-full overflow-x-scroll scrollbar-none">
+                            <div class="lg:flex lg:items-center lg:justify-between gap-3 md:gap-7 w-full grid grid-cols-2 lg:overflow-x-scroll scrollbar-none">
                               {% for item in product.metafields.custom.product_features.value limit: 6 %}
                                 <div class="flex items-center gap-3">
                                   {{ item.image | image_url: width: 100 | image_tag: class: 'w-6 h-6 object-contain' }}
@@ -368,7 +368,7 @@
                       {% when 'description' %}
                         <div {{ block.shopify_attributes }} class="info_div">
                           {% if product.metafields.custom.product_info.value != blank %}
-                            <div class="flex gap-10 w-full overflow-x-scroll scrollbar-none pb-3">
+                            <div class="flex lg:gap-10 gap-5 lg:justify-start justify-between flex-wrap w-full overflow-x-scroll scrollbar-none pb-3">
                               {% for item in product.metafields.custom.product_info.value limit: 6 %}
                                 <h5 class="info_title {% if forloop.first %}active{% endif %} text-left whitespace-nowrap relative font-semibold !text-base cursor-pointer body-font">
                                   {{ item.info_title }}
@@ -405,7 +405,7 @@
                         </div>
                       {% when 'stock' %}
                         <div {{ block.shopify_attributes }}>
-                          <p class="font-bold flex items-center sm:justify-start justify-center gap-2">
+                          <p class="font-bold flex items-center gap-2">
                             {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
                             <span class="product_stock_main">
                               {% if product.available %}
@@ -437,14 +437,14 @@
                                     <fieldset
                                       class="flex flex-col gap-3 {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
                                     >
-                                      <div class="flex sm:justify-start justify-center">
+                                      <div class="flex">
                                         <legend class="!text-[1rem] font-semibold">
                                           {{ option.name }} :
                                           <span class="option_value font-medium">{{ option.selected_value }}</span>
                                         </legend>
                                       </div>
                                       <div
-                                        class="options flex sm:justify-start justify-center flex-wrap gap-x-4 gap-y-2 my-[10px]"
+                                        class="options flex flex-wrap gap-x-4 gap-y-2 my-4"
                                         id="product_options"
                                       >
                                         {% for value in option.values %}
@@ -563,9 +563,9 @@
                         </div>
 
                       {% when 'quantity' %}
-                        <div class="flex flex-col gap-[20px]" {{ block.shopify_attributes }}>
+                        <div class="flex flex-col gap-5" {{ block.shopify_attributes }}>
                           <div
-                            class="flex flex-col sm:items-start items-center gap-[15px]"
+                            class="flex flex-col gap-4"
                             {{ block.shopify_attributes }}
                           >
                             <p class="font-semibold !text-[1rem]">
@@ -579,8 +579,8 @@
                       {% when 'sizing' %}
                         {% if product.metafields.sizing_chart.value.value != blank %}
                           <div {{ block.shopify_attributes }}>
-                            <div class="flex gap-2 sm:justify-start justify-center">
-                              <a class="text-[#5A9DE5] underline cursor-pointer chart_btn">Sizing Chart</a>
+                            <div class="flex gap-2">
+                              <a class="underline cursor-pointer chart_btn">Sizing Chart</a>
                               <p>
                                 {{ 'main-product.for' | t }}
                                 {{ product.title }}
@@ -607,7 +607,7 @@
                         <div class="price-review" {{ block.shopify_attributes }}>
                           <div
                             id="product-price"
-                            class="price-wrap flex flex-wrap items-center sm:justify-start justify-center gap-[10px]"
+                            class="price-wrap flex flex-wrap items-center gap-[10px]"
                           >
                             <meta itemprop="priceCurrency" content="{{ shop.currency }}">
                             {% if product.available %}
@@ -671,7 +671,7 @@
                               | where: 'pick_up_enabled', true
                             -%}
                             <pickup-availability
-                              class="product__pickup-availabilities no-js-hidden sm:text-left text-center flex flex-col sm:items-start items-center"
+                              class="product__pickup-availabilities no-js-hidden text-left flex flex-col"
                               {% if product.selected_or_first_available_variant.available
                                 and pick_up_availabilities.size > 0
                               %}
@@ -811,65 +811,7 @@
   
   
   
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
 
-  
 const infoDivs = document.querySelectorAll('.info_title');
 
 if(infoDivs){
@@ -1183,64 +1125,6 @@ if(productImages){
 };
 
 productZoomFeature();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -8,10 +8,10 @@
     margin-right: auto;
   {% endif %}
   }
-  .shop-button a{
+  .shop-button .hover-link{
     color: {{ section.settings.text_color }}!important;
   }
-  .shop-button a::before{
+  .shop-button p::before{
     background: {{ section.settings.text_color }}!important;
   }
   #collection-{{ section.id }}-banner{
@@ -125,7 +125,7 @@
         {% endif %}
         <div class="shop-button">
           <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
-            {% render 'hover-link', src: 'Shop Now', color: 'white' %}
+            {% render 'hover-link', src: 'Shop Now', color: 'green' %}
             {% render 'fashion-arrow' %}
           </a>
         </div>

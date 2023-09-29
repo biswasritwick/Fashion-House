@@ -7,15 +7,15 @@
     padding-top: {{ section.settings.padding_top }}px;
   }
   @media only screen and (max-width:1024px){
-    .{{ section.id }}{
-      padding-bottom: {{ section.settings.padding_bottom | divided_by: 2 }}px;
-      padding-top: {{ section.settings.padding_top | divided_by: 2 }}px;
+
+    .collection-card-title *{
+      line-height: 1.4;
     }
   }
 {% endstyle %}
 <section
   id="main-collection-card"
-  class="border-font {{ section.id }}"
+  class="global_border_color {{ section.id }}"
   style="{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
@@ -55,14 +55,14 @@
         {% endfor %}
       </div>
       {% if section.settings.slider_arrows == true %}
-        <div class="swiper-button-prev !top-[40%] lg:!top-[50%]">
+        <div class="swiper-button-prev !top-[40%] lg:!top-[50%] !left-0 lg:!left-[10px]">
           {% render 'btn-swiper', class: 'rotate-180' %}
         </div>
-        <div class="swiper-button-next !top-[40%] lg:!top-[50%]">
+        <div class="swiper-button-next !top-[40%] lg:!top-[50%] !right-0 lg:!right-[10px]">
           {% render 'btn-swiper' %}
         </div>
       {% endif %}
-      <div class="swiper-pagination !relative m-auto"></div>
+      <div class="swiper-pagination !relative m-auto !mt-[60px]"></div>
     </div>
   </div>
 </section>
@@ -238,7 +238,7 @@
     spaceBetween: 20,
     pagination: {
       el: '.swiper-pagination',
-      type: 'progressbar',
+      clickable: true,
     },
     navigation: {
       nextEl: '.swiper-button-next',

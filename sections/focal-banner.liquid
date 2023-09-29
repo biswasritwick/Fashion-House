@@ -6,8 +6,11 @@
       margin-top:{{ section.settings.margin-top }}px;
       margin-bottom:{{ section.settings.margin-bottom }}px;
     }
+    .{{ section.id }} .product-item-content{
+
+    }
   @media screen and (max-width: 1024px) {
-    .{{ section.id }}{
+    {
       margin-top:{{ section.settings.margin-top | divided_by: 2 }}px;
       margin-bottom:{{ section.settings.margin-bottom | divided_by: 2 }}px;
     }
@@ -20,8 +23,8 @@
 {% endstyle %}
 
 <section id="focal-{{ section.id }}-banner" class="{{ section.id }}">
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto grid grid-cols-12 gap-5 lg:gap-16">
-    <div class="col-span-12 md:col-span-7 relative">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto grid grid-cols-12 gap-5 2xl:gap-16">
+    <div class="col-span-12 lg:col-span-8 md:col-span-7 relative">
       <div class="relative h-full max-h-[820px] z-20">
         {% if section.settings.background_image != blank %}
           {{
@@ -104,7 +107,7 @@
         <!-- focal image -->
       </div>
     </div>
-    <div class="col-span-12 md:col-span-5 relative">
+    <div class="col-span-12 lg:col-span-4 md:col-span-5 relative">
       <div class="swiper focalSwiper">
         <div class="swiper-wrapper">
           {% for block in section.blocks %}
@@ -112,7 +115,7 @@
               {% when 'focal_point' %}
                 <div class="swiper-slide" {{ block.shopify_attributes }}>
                   {% assign product = block.settings.focal_product %}
-                  {% render 'product-item', product: product %}
+                  {% render 'product-item', product: product, hover-state: false %}
                 </div>
               {% else %}
 
@@ -125,7 +128,7 @@
         <div class="swiper-button-next !top-[33%] lg:!top-[40%]">
           {% render 'btn-swiper' %}
         </div>
-        <div class="swiper-pagination !bottom-0 mx-auto pt-10 lg:pt-0 !mt-[-5px] !relative"></div>
+        <div class="swiper-pagination !bottom-[20px] mx-auto pt-10 lg:pt-0 !relative"></div>
       </div>
     </div>
   </div>
@@ -185,8 +188,8 @@
         {
           "type": "image_picker",
           "id": "image",
-          "label": "t:section.focal-banner.blocks.settings.image",
-          "info": "Add similar image for focal point with different image name. If the image name is same the focal position remain same."
+          "label": "t:section.focal-banner.blocks.settings.image.label",
+          "info": "t:section.focal-banner.blocks.settings.image.info"
         },
         {
           "type": "product",
@@ -227,8 +230,8 @@
     slidesPerView: 1,
     spaceBetween: 20,
     pagination: {
-      el: '.swiper-pagination',
-      type: 'progressbar',
+      el: '.focalSwiper .swiper-pagination',
+      clickable: true,
     },
     navigation: {
       nextEl: '.focalSwiper .swiper-button-next',

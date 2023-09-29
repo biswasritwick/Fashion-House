@@ -43,12 +43,6 @@
   .order-table tbody td{
     padding: 20px 20px;
   }
-  .order-table thead, tbody{
-    border-bottom: 1px solid #737373;
-  }
-  .tabel-border{
-    border: 1px solid #737373;
-  }
   @media screen and (max-width:1024px){
     .order-table table, tbody, th, td, tr{
         display: block;
@@ -57,12 +51,8 @@
         display: none;
       }
       .order-table tbody{
-        border: 1px solid #737373;
         margin-bottom: 20px;
         border-radius: 6px;
-      }
-      .tabel-border{
-        border: none;
       }
       .order-table tbody td {
         padding: 14px 20px 8px 20px;
@@ -82,144 +72,134 @@
     class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     style="margin-bottom:{{ section.settings.margin_bottom }}px; margin-top:{{ section.settings.margin_top }}px;"
   >
-    <div class="mb-10">
-      <div class="breadcrumb mb-4 inline-block">
-        <ul class="flex items-center justify-center gap-5">
-          <li>
-            <a href="{{ routes.root_url }}" rel="nofollow"> {{ 'main-customer-account.home' | t }} </a>
-          </li>
-          <span>
-            {% render 'breadcrumb-arrow' %}
-          </span>
-          <li>
-            <a href="{{ routes.account_url }}" rel="nofollow"> {{ 'main-customer-account.my_account' | t }} </a>
-          </li>
-        </ul>
-      </div>
-      <h3 class="md:mb-10 mb-5  text-center">{{ 'main-customer-account.my_account' | t }}</h3>
-      <div class="grid grid-cols-12 gap-5">
-        {% for block in section.blocks %}
-          {% case block.type %}
-            {% when 'account' %}
-              <div class="xl:col-span-3 col-span-12 relative" {{ block.shopify_attributes }}>
-                <h6 class="font-semibold">Account Details</h6>
-                <div
-                  class="py-8 flex justify-center flex-col text-left items-start"
-                  style="background-color:{{ section.settings.customer_card_bg }}30;"
-                >
+    <h3 class="md:mb-10 mb-5  text-center">{{ 'main-customer-account.my_account' | t }}</h3>
+    <div class="grid grid-cols-12 gap-5">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'account' %}
+            <div class="xl:col-span-3 col-span-12 relative" {{ block.shopify_attributes }}>
+              <h6 class="font-semibold">Account Details</h6>
+              <div
+                class="pt-5 pb-8 flex justify-center flex-col text-left items-start"
+                style="background-color:{{ section.settings.customer_card_bg }}30;"
+              >
+                <div class="mb-2">
+                  <p class="hidden font-normal sm:text-base text-sm  leading-7 opacity-70">
+                    {{ 'main-customer-account.name' | t }}
+                  </p>
+                  <p class="font-medium sm:text-lg text-base leading-8 ">{{ customer.name }}</p>
+                </div>
+
+                <div class="mb-2">
+                  <p class="hidden font-normal sm:text-base text-sm leading-7 opacity-70 text-Tertiary ">
+                    {{ 'main-customer-account.email' | t }}
+                  </p>
+                  <p class="font-medium sm:text-lg text-base leading-8 ">{{ customer.email }}</p>
+                </div>
+
+                {% if customer.default_address.phone != blank %}
                   <div class="mb-2">
-                    <p class="hidden font-normal sm:text-base text-sm  leading-7 opacity-70">
-                      {{ 'main-customer-account.name' | t }}
-                    </p>
-                    <p class="font-medium sm:text-lg text-base leading-8 ">{{ customer.name }}</p>
-                  </div>
-
-                  <div class="mb-2">
-                    <p class="hidden font-normal sm:text-base text-sm leading-7 opacity-70 text-Tertiary ">
-                      {{ 'main-customer-account.email' | t }}
-                    </p>
-                    <p class="font-medium sm:text-lg text-base leading-8 ">{{ customer.email }}</p>
-                  </div>
-
-                  {% if customer.default_address.phone != blank %}
-                    <div class="mb-2">
-                      <p class=" hidden font-normal sm:text-base text-sm leading-7 opacity-70 text-Tertiary ">
-                        {{ 'main-customer-account.phone_no' | t }}
-                      </p>
-                      <p class="font-medium sm:text-lg text-base leading-8 ">{{ customer.default_address.phone }}</p>
-                    </div>
-                  {% endif %}
-
-                  <div class="">
                     <p class=" hidden font-normal sm:text-base text-sm leading-7 opacity-70 text-Tertiary ">
-                      {{ 'main-customer-account.shipping_address' | t }}
+                      {{ 'main-customer-account.phone_no' | t }}
                     </p>
-                    <p class="font-medium sm:text-lg text-base leading-8 ">
-                      {% if customer.default_address.address1 != blank %}
-                        {{ customer.default_address.address1 }}
-                      {% elsif customer.default_address.address2 != blank %}
-                        {{ customer.default_address.address2 }}
-                      {% endif %}
-                      -{{ customer.default_address.zip }}
-                    </p>
+                    <p class="font-medium sm:text-lg text-base leading-8 ">{{ customer.default_address.phone }}</p>
                   </div>
-                  <div class="md:mt-10 mt-5">
-                    <a class="flex items-center gap-3" href="{{ routes.account_addresses_url }}" rel="nofollow">
-                      {% render 'icon-home' %}
-                      {% render 'hover-link', src: 'View Addresses' %}
+                {% endif %}
+
+                <div>
+                  <p class=" hidden font-normal sm:text-base text-sm leading-7 opacity-70 text-Tertiary ">
+                    {{ 'main-customer-account.shipping_address' | t }}
+                  </p>
+                  <p class="font-medium sm:text-lg text-base leading-8 ">
+                    {% if customer.default_address.address1 != blank %}
+                      {{ customer.default_address.address1 }}
+                    {% elsif customer.default_address.address2 != blank %}
+                      {{ customer.default_address.address2 }}
+                    {% endif %}
+                    -{{ customer.default_address.zip }}
+                  </p>
+                </div>
+                <div class="md:mt-10 mt-5">
+                  <a class="flex items-center gap-3" href="{{ routes.account_addresses_url }}" rel="nofollow">
+                    {% render 'icon-home' %}
+                    {% render 'hover-link', src: 'View Addresses' %}
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% when 'order' %}
+            <div
+              class="xl:col-span-9 col-span-12 relative order-table global_border_color "
+              {{ block.shopify_attributes }}
+            >
+              <h6 class="font-semibold mb-4">Order History</h6>
+              <div class="max-h-[380px] overflow-y-auto rounded-md border border-font">
+                {% assign number_of_orders = customer.orders | size %}
+                {% if number_of_orders > 0 %}
+                  <table class="w-full border-collapse overflow-x-auto">
+                    <thead class="border-b border-font">
+                      <tr>
+                        <th class="text-left font-semibold">Order</th>
+                        <th class="text-left font-semibold">Name</th>
+                        <th class="text-left font-semibold">Date</th>
+                        <th class="text-left font-semibold">Fulfillment Status</th>
+                        <th class="text-left font-semibold">Total Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for order in customer.orders %}
+                        <tr
+                          {% unless forloop.last %}
+                            class="border-b border-font"
+                          {% endunless %}
+                        >
+                          <td class="">
+                            <p class="lg:hidden block font-semibold">Order</p>
+                            {{ order.name }}
+                          </td>
+                          <td class="">
+                            <p class="lg:hidden block font-semibold">Name</p>
+                            <a
+                              rel="nofollow"
+                              href="{{ order.customer_url }}"
+                              aria-label="{{ order.line_items.first.title }} Order Details"
+                            >
+                              <p class="hover:underline">{{ order.line_items.first.title | truncatewords: 4 }}</p>
+                            </a>
+                          </td>
+                          <td class="">
+                            <p class="lg:hidden block font-semibold">Date</p>
+                            {{ order.created_at | truncatewords }}
+                          </td>
+                          <td class="">
+                            <p class="lg:hidden block font-semibold">Fulfillment Status</p>
+                            <span class="relative z-20 text-sm">
+                              {{- order.fulfillment_status_label -}}
+                            </span>
+                          </td>
+                          <td class="">
+                            <p class="lg:hidden block font-semibold">Total Amount</p>
+                            {{ order.total_price | money_with_currency }}
+                          </td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                {% else %}
+                  <div class="flex justify-center items-center gap-5 flex-col min-h-[240px]">
+                    <h5>{{ 'main-customer-account.no_orders' | t }}</h5>
+                    <a href="{{ routes.collections_url }}" rel="nofollow">
+                      {% render 'btn-secondary', src: 'Add Item' %}
                     </a>
                   </div>
-                </div>
+                {% endif %}
               </div>
-            {% when 'order' %}
-              <div class="xl:col-span-9 col-span-12 relative order-table" {{ block.shopify_attributes }}>
-                <h6 class="font-semibold mb-4">Order History</h6>
-                <div class="h-[440px] overflow-y-auto">
-                  <div class=" tabel-border rounded-md">
-                    {% assign number_of_orders = customer.orders | size %}
-                    {% if number_of_orders > 0 %}
-                      <table class="w-full border-collapse overflow-x-auto">
-                        <thead class="">
-                          <tr class="">
-                            <th class="text-left font-semibold">Order</th>
-                            <th class="text-left font-semibold">Name</th>
-                            <th class="text-left font-semibold">Date</th>
-                            <th class="text-left font-semibold">Fulfillment Status</th>
-                            <th class="text-left font-semibold">Total Amount</th>
-                          </tr>
-                        </thead>
-                        {% for order in customer.orders %}
-                          <tbody>
-                            <tr class="">
-                              <td class="">
-                                <p class="lg:hidden block font-semibold">Order</p>
-                                {{ order.name }}
-                              </td>
-                              <td class="">
-                                <p class="lg:hidden block font-semibold">Name</p>
-                                <a
-                                  rel="nofollow"
-                                  href="{{ order.customer_url }}"
-                                  aria-label="{{ order.line_items.first.title }} Order Details"
-                                >
-                                  <p>{{ order.line_items.first.title | truncatewords: 4 }}</p>
-                                </a>
-                              </td>
-                              <td class="">
-                                <p class="lg:hidden block font-semibold">date</p>
-                                {{ order.created_at | truncatewords }}
-                              </td>
-                              <td class="">
-                                <p class="lg:hidden block font-semibold">Fulfillment Status</p>
-                                <span class="relative z-20 text-sm">
-                                  {{- order.fulfillment_status_label -}}
-                                </span>
-                              </td>
-                              <td class="">
-                                <p class="lg:hidden block font-semibold">Total Amount</p>
-                                {{ order.total_price }}
-                              </td>
-                            </tr>
-                          </tbody>
-                        {% endfor %}
-                      </table>
-                    {% else %}
-                      <div class="flex justify-center items-center gap-5 flex-col min-h-[240px]">
-                        <h5>{{ 'main-customer-account.no_orders' | t }}</h5>
-                        <a href="{{ routes.collections_url }}" rel="nofollow">
-                          {% render 'btn-secondary', src: 'Add Item' %}
-                        </a>
-                      </div>
-                    {% endif %}
-                  </div>
-                </div>
-              </div>
-          {% endcase %}
-        {% endfor %}
-      </div>
+            </div>
+        {% endcase %}
+      {% endfor %}
     </div>
 
-    <div class="flex items-center gap-10 justify-center mb-[60px]">
+    <div class="flex items-center gap-10 justify-center my-10">
       <a rel="nofollow" href="/account/logout">
         {% render 'btn-secondary', src: 'Log Out' %}
       </a>
