@@ -163,7 +163,7 @@
                       <div class="overflow-auto h-[90%] scrollbar-none">
                         <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 px-2">
                           <div>
-                            <label for="first_name">First Name</label>
+                            <label for="first_name">{{ 'main-addresses.first_name' | t }}</label>
                             <input
                               type="text"
                               name="address[first_name]"
@@ -174,7 +174,7 @@
                             >
                           </div>
                           <div>
-                            <label for="last_name">Last Name</label>
+                            <label for="last_name">{{ 'main-addresses.last_name' | t }}</label>
                             <input
                               type="text"
                               name="address[last_name]"
@@ -185,7 +185,7 @@
                             >
                           </div>
                           <div>
-                            <label for="email">Email</label>
+                            <label for="email">{{ 'main-addresses.email' | t }}</label>
                             <input
                               type="text"
                               name="address[email]"
@@ -196,7 +196,7 @@
                             >
                           </div>
                           <div>
-                            <label for="company_name">Company Name</label>
+                            <label for="company_name">{{ 'main-addresses.company_name' | t }}</label>
                             <input
                               type="text"
                               name="address[company]"
@@ -207,7 +207,7 @@
                             >
                           </div>
                           <div>
-                            <label for="phone_no">Phone No</label>
+                            <label for="phone_no">{{ 'main-addresses.phone_number' | t }}</label>
                             <input
                               type="tel"
                               name="address[phone]"
@@ -218,7 +218,7 @@
                             >
                           </div>
                           <div>
-                            <label for="address_1">Address 1</label>
+                            <label for="address_1">{{ 'main-addresses.address_1' | t }}</label>
                             <input
                               name="address[address1]"
                               id="address_address1_{{ form.id }}"
@@ -229,7 +229,7 @@
                             >
                           </div>
                           <div>
-                            <label for="address_2">Address 2</label>
+                            <label for="address_2">{{ 'main-addresses.address_2' | t }}</label>
                             <input
                               name="address[address2]"
                               id="address_address2_{{ form.id }}"
@@ -240,7 +240,7 @@
                             >
                           </div>
                           <div>
-                            <label for="city_name">City Name</label>
+                            <label for="city_name">{{ 'main-addresses.city' | t }}</label>
                             <input
                               type="text"
                               name="address[city]"
@@ -250,7 +250,7 @@
                             >
                           </div>
                           <div>
-                            <label for="country">Country</label>
+                            <label for="country">{{ 'main-addresses.country' | t }}</label>
                             <select
                               name="address[country]"
                               id="address_country{{ form.id }}"
@@ -263,7 +263,7 @@
                             </select>
                           </div>
                           <div class="hidden">
-                            <label for="province">Province</label>
+                            <label for="province">{{ 'main-addresses.province' | t }}</label>
                             <select
                               id="address_province{{ form.id }}"
                               name="address[province]"
@@ -273,7 +273,7 @@
                             ></select>
                           </div>
                           <div>
-                            <label for="zip">Zip code</label>
+                            <label for="zip">{{ 'main-addresses.zip' | t }}</label>
                             <input
                               type="text"
                               name="address[zip]"
@@ -393,7 +393,7 @@
       %}
         <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 px-2">
           <div>
-            <label for="first_name">First Name</label>
+            <label for="first_name">{{ 'main-addresses.first_name' | t }}</label>
             <input
               type="text"
               name="address[first_name]"
@@ -404,7 +404,7 @@
             >
           </div>
           <div>
-            <label for="last_name">Last Name</label>
+            <label for="last_name">{{ 'main-addresses.last_name' | t }}</label>
             <input
               type="text"
               name="address[last_name]"
@@ -415,7 +415,7 @@
             >
           </div>
           <div>
-            <label for="company_name">Company Name</label>
+            <label for="company_name">{{ 'main-addresses.company_name' | t }}</label>
             <input
               type="text"
               name="address[company]"
@@ -426,7 +426,7 @@
             >
           </div>
           <div>
-            <label for="email">Email</label>
+            <label for="email">{{ 'main-addresses.email' | t }}</label>
             <input
               type="text"
               name="address[email]"
@@ -437,7 +437,7 @@
             >
           </div>
           <div>
-            <label for="phone_no">Phone No</label>
+            <label for="phone_no">{{ 'main-addresses.phone_number' | t }}</label>
             <input
               type="tel"
               name="address[phone]"
@@ -448,7 +448,7 @@
             >
           </div>
           <div>
-            <label for="address_1">Address 1</label>
+            <label for="address_1">{{ 'main-addresses.address_1' | t }}</label>
             <textarea
               name="address[address1]"
               id="address_address1_{{ form.id }}"
@@ -460,7 +460,7 @@
             ></textarea>
           </div>
           <div>
-            <label for="address_2">Address 2</label>
+            <label for="address_2">{{ 'main-addresses.address_2' | t }}</label>
             <textarea
               name="address[address2]"
               id="address_address2_{{ form.id }}"
@@ -472,7 +472,7 @@
             ></textarea>
           </div>
           <div>
-            <label for="City">City</label>
+            <label for="City">{{ 'main-addresses.city' | t }}</label>
             <input
               type="text"
               name="address[city]"
@@ -482,7 +482,7 @@
             >
           </div>
           <div>
-            <label for="country">Country</label>
+            <label for="country">{{ 'main-addresses.country' | t }}</label>
             <select
               id="address_country{{ form.id }}"
               name="address[country]"
@@ -494,7 +494,7 @@
             </select>
           </div>
           <div class="hidden">
-            <label for="province"></label>
+            <label for="province">{{ 'main-addresses.province' | t }}</label>
             <select
               id="address_province{{ form.id }}"
               name="address[province]"
@@ -504,7 +504,7 @@
             ></select>
           </div>
           <div>
-            <label for="zip">Zip code</label>
+            <label for="zip">{{ 'main-addresses.zip' | t }}</label>
             <input
               type="text"
               name="address[zip]"

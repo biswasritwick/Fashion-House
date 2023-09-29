@@ -5,12 +5,14 @@
   .brandSwiper .swiper-pagination-bullet-active{
     background-color:{{ section.settings.heading_color }} !important;
   }
-  
 {% endstyle %}
 
 <section class="section" style="background-color: {{ section.settings.backgorund_color }}">
   <div class="py-8 lg:py-16 mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid {% endif %}">
-    <h2 class="mb-8 lg:mb-16 tracking-tight leading-tight text-center " style="color: {{ section.settings.heading_color }}">
+    <h2
+      class="mb-8 lg:mb-16 tracking-tight leading-tight text-center "
+      style="color: {{ section.settings.heading_color }}"
+    >
       {{ section.settings.heading }}
     </h2>
 
@@ -31,14 +33,15 @@
                         widths: '104, 165, 360, 535, 750, 1070, 1500',
                         class: 'flex-shrink-0 h-12 object-contain max-w-[170px] mx-auto'
                     }}
-                  </a>{% else %}
-                    {{ 'product-1' | placeholder_svg_tag: 'w-full h-[240px]' }}
+                  </a>
+                {%- else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'w-full h-[240px]' }}
                 {% endif %}
               </div>
           {%- endcase -%}
         {% endfor %}
       </div>
-      <div class="swiper-pagination"></div>
+      <div class="swiper-pagination !mt-[60px]"></div>
     </div>
   </div>
 </section>
@@ -95,7 +98,7 @@
       "limit": 8
     }
   ],
-  "presets":[
+  "presets": [
     {
       "name": "t:section.brand-list.presets.name",
       "settings": {
@@ -106,19 +109,19 @@
       },
       "blocks": [
         {
-          "type":"brand_logo"
+          "type": "brand_logo"
         },
         {
-          "type":"brand_logo"
+          "type": "brand_logo"
         },
         {
-          "type":"brand_logo"
+          "type": "brand_logo"
         },
         {
-          "type":"brand_logo"
+          "type": "brand_logo"
         },
         {
-          "type":"brand_logo"
+          "type": "brand_logo"
         }
       ]
     }

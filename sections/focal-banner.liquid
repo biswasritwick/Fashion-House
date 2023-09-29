@@ -7,8 +7,8 @@
       margin-bottom:{{ section.settings.margin-bottom }}px;
     }
     .{{ section.id }} .product-item-content{
-      
-    }  
+
+    }
   @media screen and (max-width: 1024px) {
     {
       margin-top:{{ section.settings.margin-top | divided_by: 2 }}px;
@@ -128,7 +128,7 @@
         <div class="swiper-button-next !top-[33%] lg:!top-[40%]">
           {% render 'btn-swiper' %}
         </div>
-        <div class="swiper-pagination !bottom-0 mx-auto pt-10 lg:pt-0 !mt-[-5px] !relative"></div>
+        <div class="swiper-pagination !bottom-[20px] mx-auto pt-10 lg:pt-0 !relative"></div>
       </div>
     </div>
   </div>
@@ -188,8 +188,8 @@
         {
           "type": "image_picker",
           "id": "image",
-          "label": "t:section.focal-banner.blocks.settings.image",
-          "info": "Add similar image for focal point with different image name. If the image name is same the focal position remain same."
+          "label": "t:section.focal-banner.blocks.settings.image.label",
+          "info": "t:section.focal-banner.blocks.settings.image.info"
         },
         {
           "type": "product",
@@ -230,8 +230,8 @@
     slidesPerView: 1,
     spaceBetween: 20,
     pagination: {
-      el: '.swiper-pagination',
-      type: 'progressbar',
+      el: '.focalSwiper .swiper-pagination',
+      clickable: true,
     },
     navigation: {
       nextEl: '.focalSwiper .swiper-button-next',

@@ -152,7 +152,9 @@
                                     type="button"
                                     class="decrease bg-transparent outline-none inline-flex z-20"
                                   >
-                                    <span class="aria-label !text-[0px] !leading-[0px]">Decrease Quantity</span>
+                                    <span class="aria-label !text-[0px] !leading-[0px]">
+                                      {{- 'cart-drawer.decrease_quantity' | t -}}
+                                    </span>
                                     {% render 'icon-minus', class: 'stroke' %}
                                   </button>
                                   <input
@@ -167,7 +169,9 @@
                                     type="button"
                                     class="increase bg-transparent outline-none inline-flex z-20"
                                   >
-                                    <span class="aria-label !text-[0px] !leading-[0px]">Increase Quantity</span>
+                                    <span class="aria-label !text-[0px] !leading-[0px]">
+                                      {{- 'cart-drawer.increase_quantity' | t -}}
+                                    </span>
                                     {% render 'icon-plus', class: 'stroke' %}
                                   </button>
                                 </div>
@@ -345,13 +349,15 @@
   if (drawerEmpty.classList.contains('drawer_empty_main')) {
   } else {
     const accordion = document.querySelector('.accordion-drawer');
-    const accordionContent = document.querySelector('.accordion-content-drawer');
-    const accorpositive = accordion.querySelector('.accor-plus-img');
     if (accordion) {
-      accordion.addEventListener('click', () => {
-        accorpositive.classList.toggle('rotate');
-        accordionContent.classList.toggle('active');
-      });
+      const accordionContent = document.querySelector('.accordion-content-drawer');
+      const accorpositive = accordion.querySelector('.accor-plus-img');
+      if (accordion) {
+        accordion.addEventListener('click', () => {
+          accorpositive.classList.toggle('rotate');
+          accordionContent.classList.toggle('active');
+        });
+      }
     }
   }
 {% endjavascript %}

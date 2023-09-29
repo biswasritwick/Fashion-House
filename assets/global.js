@@ -153,7 +153,7 @@ let productSlider = document.querySelectorAll(".productSwiper");
        spaceBetween: 20,
        pagination: {
         el: ".swiper-pagination",
-        type: "progressbar",
+        clickable:true
       },
        allowTouchMove: false,
        navigation: {
@@ -189,7 +189,7 @@ let productSlider = document.querySelectorAll(".productSwiper");
       },
       pagination: {
         el: '.productZoomSwiper .swiper-pagination', 
-        type: 'progressbar'   
+        clickable:true
       },
       breakpoints: {
         0: {

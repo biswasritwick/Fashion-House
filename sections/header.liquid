@@ -104,6 +104,10 @@
       border-color:{{ section.settings.header_content_color }} !important;
     }
 
+     #nav_left{
+      max-height:500px;
+     }
+
           @media screen and (min-width: 1280px){
                   .nav-main{
                     margin: -{{ section.settings.padding_top }}px 0 -{{ section.settings.padding_bottom }}px;
@@ -117,6 +121,9 @@
                 }
 
                 @media screen and (max-width: 1200px){
+                  #nav_left{
+      max-height:100%;
+     }
                   #header_main:not(.hamburger-active):hover:after, header#header_main.sticky-active:after{
                     opacity:1 !important;
                   }
@@ -143,7 +150,7 @@
   id="header_main"
 >
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">
-    <div class="nav-logo xl:w-[15%] w-[50%] {% if template.name == "index" %}xl:hidden{% endif %} flex align-middle justify-start items-center z-[299] relative h-7">
+    <div class="nav-logo xl:w-[15%] w-[50%] flex align-middle justify-start items-center z-[299] relative h-7">
       <h1 class="leading-normal">
         <a
           href="{{ routes.root_url }}"
@@ -186,7 +193,10 @@
       >
         <div class="container mx-auto sm:h-[200px] w-full h-[350px] md:h-[350px] xl:h-full overflow-auto pb-10">
           <nav class="w-full grid grid-cols-12 gap-5">
-            <ul class="flex flex-col justify-center gap-5 col-span-12 xl:col-span-5 xl:pt-[180px]" id="nav_left">
+            <ul
+              class="flex flex-col gap-5 col-span-12 xl:col-span-5 xl:mt-[180px] overflow-auto scrollbar-none"
+              id="nav_left"
+            >
               {% for link in linklists['main-menu'].links limit: 8 %}
                 <li
                   class="menu-item {% if link.links != blank -%}dropdown-item{%- endif %} h-auto xl:h-full w-full cursor-pointer xl:w-auto xl:p-0 items-start xl:items-center flex flex-col xl:flex-row relative group/item xl:hover:bg-transparent bg-transparent duration-150 ease-in-out"
@@ -357,7 +367,7 @@
             <div class="modal-body">
               <localization-form class="relative z-[299] w-[250px] inline-block rounded-md">
                 {% form 'localization', id: 'modal_localization_form' %}
-                  <div class="disclosure w- select relative z-[99] w-4/5">
+                  <div class="disclosure w- select relative z-[99]">
                     <button
                       type="button"
                       class="disclosure__button flex items-center justify-between w-full px-4 py-3 overflow-hidden relative form-radius"
@@ -408,7 +418,7 @@
         <ul class="flex justify-center align-middle items-center gap-6 xl:gap-7">
           <li>
             <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
-              Search
+              {{ 'header.search' | t }}
               {% render 'icon-search',
                 class: 'hover:opacity-50 opacity-80 ease-in-out duration-150 w-6 h-6 xl:w-8 xl:h-8 stroke'
               %}
@@ -456,7 +466,7 @@
                   {% render 'icon-cart',
                     class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-8 h-8 stroke'
                   %}
-                  Cart
+                  {{ 'header.cart' | t }}
                 </a>
               {% elsif settings.cart_type == 'drawer' %}
                 <a
@@ -468,7 +478,7 @@
                   {% render 'icon-cart',
                     class: 'hover:opacity-70 ease-in-out duration-150 xl:w-8 xl:h-8 w-6 h-6 stroke'
                   -%}
-                  Cart
+                  {{ 'header.cart' | t }}
                 </a>
               {% endif %}
             </li>
@@ -481,7 +491,7 @@
           id="nav_mobile_btn"
         >
           {% render 'icon-menu', class: 'w-5 h-5 duration-200 ease-in-out stroke' %}
-          <h4 class="xl:inline-block hidden">Menu</h4>
+          <h4 class="xl:inline-block hidden">{{ 'header.menu' | t }}</h4>
         </button>
       </div>
     </div>
@@ -508,7 +518,7 @@
     {
       "type": "image_picker",
       "id": "hamburger_img",
-      "label": "Hamburger Background Image"
+      "label": "t:section.header.settings.hamburger_img"
     },
     {
       "type": "checkbox",
@@ -519,7 +529,7 @@
     {
       "type": "range",
       "id": "header_bg_opacity",
-      "label": "Header Background Opacity",
+      "label": "t:section.header.settings.header_bg_opacity",
       "max": 100,
       "min": 0,
       "step": 5,
@@ -528,7 +538,7 @@
     {
       "type": "range",
       "id": "header_bg_blur",
-      "label": "Header Background Blur",
+      "label": "t:section.header.settings.header_bg_blur",
       "max": 20,
       "min": 0,
       "step": 1,
@@ -852,13 +862,13 @@
         menuItem.addEventListener('mouseenter', (e) => {
           menuLink.setAttribute('aria-expanded', 'true');
           item.classList.add(`mega_item_active`);
-          item.classList.remove(`scale-y-0`);
           item.classList.remove(`opacity-0`);
+          item.classList.remove(`h-0`);
         });
         menuItem.addEventListener('mouseleave', (e) => {
           menuLink.setAttribute('aria-expanded', 'false');
           item.classList.remove(`mega_item_active`);
-          item.classList.add(`scale-y-0`);
+          item.classList.add(`h-0`);
           item.classList.add(`opacity-0`);
         });
 
@@ -866,13 +876,13 @@
           if (e.key === 'ArrowDown') {
             menuLink.setAttribute('aria-expanded', 'true');
             item.classList.add(`mega_item_active`);
-            item.classList.remove(`scale-y-0`);
+            item.classList.remove(`h-0`);
             item.classList.remove(`opacity-0`);
             megaTabStatus('false', item);
           } else if (e.key === 'ArrowUp') {
             menuLink.setAttribute('aria-expanded', 'false');
             item.classList.remove(`mega_item_active`);
-            item.classList.add(`scale-y-0`);
+            item.classList.add(`h-0`);
             item.classList.add(`opacity-0`);
             megaTabStatus('true', item);
           }
