@@ -44,10 +44,10 @@
     padding: 20px 20px;
   }
   .order-table thead, tbody{
-    border-bottom: 1px solid #737373;
+    border-bottom: 1px solid var(--global-border-color);
   }
   .tabel-border{
-    border: 1px solid #737373;
+    border: 1px solid var(--global-border-color);
   }
   @media screen and (max-width:1024px){
     .order-table table, tbody, th, td, tr{
@@ -57,7 +57,7 @@
         display: none;
       }
       .order-table tbody{
-        border: 1px solid #737373;
+        border: 1px solid var(--global-border-color);
         margin-bottom: 20px;
         border-radius: 6px;
       }
@@ -141,7 +141,7 @@
               <div class="xl:col-span-9 col-span-12 relative order-table global_border_color " {{ block.shopify_attributes }}>
                 <h6 class="font-semibold mb-4">Order History</h6>
                 <div class="h-[380px] overflow-y-auto">
-                  <div class=" tabel-border rounded-md global_border_color">
+                  <div class=" tabel-border rounded-md ">
                     {% assign number_of_orders = customer.orders | size %}
                     {% if number_of_orders > 0 %}
                       <table class="w-full border-collapse overflow-x-auto">

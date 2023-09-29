@@ -17,7 +17,7 @@
             assign items_row = section.settings.post_row_limit | plus: 0
           %}
           {% if product_view == 'grid' %}
-            <h2 class="text-center leading-[.6]">
+            <h2 class="lg:leading-[0.6] leading-[1.4] text-center">
               {{ section.settings.section_title }}
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 {% case items_row %}{% when '1' %}lg:grid-cols-1{% when '2' %}lg:grid-cols-2{% when '3' %}lg:grid-cols-3{% when '4' %}lg:grid-cols-4{% endcase %}  gap-[20px]">
@@ -30,7 +30,7 @@
               {%- endfor -%}
             </div>
           {% elsif product_view == 'slider' %}
-            <h2 class="text-center leading-[.6]">{{ section.settings.section_title }}</h2>
+            <h2 class="lg:leading-[0.6] leading-[1.4] text-center">{{ section.settings.section_title }}</h2>
             <div
               class="swiper recommendedSwiper"
               data-count="{{ items_row }}"

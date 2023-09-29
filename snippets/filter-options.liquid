@@ -73,7 +73,7 @@
           <legend class="flex items-center justify-between l">
             <div>
               <span class="font-semibold">{{ filter.label }}</span>
-
+              
               {%- if filter.active_values.size > 0 -%}
                 <span>({{ filter.active_values.size }})</span>
               {%- endif -%}
@@ -124,12 +124,13 @@
                 </ul>
 
               {%- when 'price_range' -%}
+                <p class="mt-2">Maximum Price is {{ filter.range_max | money }}</p>
                 <div class="flex flex-col gap-[15px]">
                   <span
                     class="price-slider"
                     data-max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                   >
-                    <div class="py-8">
+                    <div class="py-6">
                       <div class="slider h-[5px] rounded-full relative bg-[#ccc]">
                         <div
                           class="progress h-[5px] rounded-xl absolute z-10 background-font-color left-0 right-0"
