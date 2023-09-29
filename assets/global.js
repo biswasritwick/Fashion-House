@@ -159,10 +159,7 @@ let productSlider = document.querySelectorAll(".productSwiper");
        navigation: {
          nextEl: '.productSwiper .swiper-button-next',
          prevEl: '.productSwiper .swiper-button-prev',
-       },
-      //  autoplay: {
-      //    delay: 3000,
-      //  },
+       },     
        breakpoints: {
          0: {
            slidesPerView: 1,

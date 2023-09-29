@@ -96,7 +96,7 @@
                 <tbody>
                   {% for item in cart.items %}
                     <tr
-                      class="cart-item-main border-t {% if forloop.last %}border-b{% endif %} border-font"
+                      class="cart-item-main border-t {% if forloop.last %}border-b{% endif %} global_border_color"
                       data-key="{{ item.key }}"
                     >
                       <td class="flex gap-3 relative p-5">
@@ -230,24 +230,22 @@
             <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
               <div class="flex lg:flex-row flex-col justify-between gap-5">
                 <div class="flex flex-col gap-4 w-full lg:max-w-[400px]">
-                  
-                    <!-- leave a note -->
-                    <div class="bg-opacity-20 w-full rounded-t-md accordion">
-                      <div class="flex justify-between w-full">
-                        <p>{{ 'main-cart-body.add_note' | t }}</p>
-                      </div>
+                  <!-- leave a note -->
+                  <div class="bg-opacity-20 w-full rounded-t-md accordion">
+                    <div class="flex justify-between w-full">
+                      <p>{{ 'main-cart-body.add_note' | t }}</p>
                     </div>
-                    <div class="w-full">
-                      <textarea
-                        id="cartNote"
-                        name="note"
-                        placeholder="Your Note"
-                        rows="10"
-                        class="w-full p-5 min-h-[80px] max-h-[200px] border note-form"
-                      ></textarea>
-                    </div>
-                    <!-- leave a note -->
-                  
+                  </div>
+                  <div class="w-full">
+                    <textarea
+                      id="cartNote"
+                      name="note"
+                      placeholder="Your Note"
+                      rows="10"
+                      class="w-full p-5 min-h-[80px] max-h-[200px] border note-form"
+                    ></textarea>
+                  </div>
+                  <!-- leave a note -->
                 </div>
 
                 <div>

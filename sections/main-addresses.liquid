@@ -7,10 +7,25 @@
         grid-template-columns: auto auto auto auto;
       {% endcase %}
     }
+
+    .addressBlock{
+      border-right-width:1px;
+      border-top-width:1px;
+      border-bottom-width:1px;
+    }
+
+    .addressBlock:nth-child(n+4){
+      border-top-width:0px;
+    }
+
+
     @media screen and (max-width:1200px) {
       #info_grid_cols {
         grid-template-columns: auto auto;
       }
+      .addressBlock:nth-child(n+3){
+      border-top-width:0px;
+    }
     }
     @media screen and (max-width:980px) {
     #main-addersses{
@@ -18,6 +33,13 @@
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
       }
   }
+
+  @media screen and (max-width:767px){
+    .addressBlock:nth-child(n+2){
+      border-top-width:0px;
+    }
+  }
+
     @media screen and (max-width:540px) {
       #info_grid_cols {
         grid-template-columns: auto;
@@ -36,10 +58,10 @@
         <div class="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1">
           {% for address in customer.addresses %}
             {% if address != customer.default_address %}
-              <div class="global_border_color border md:py-10 py-5 addressItem ">
+              <div class="global_border_color py-10 addressItem addressBlock">
                 <div class="flex flex-col justify-between relative 2xl:mx-12 mx-5 h-full">
                   <div class="address_single overflow-auto flex flex-col gap-[15px] mb-[20px]">
-                    <p class="text-center sm:text-left">
+                    <p class="text-center md:text-left">
                       <strong>Address {{ forloop.index0 }}</strong>
                     </p>
                     {% if address.name != blank %}
@@ -127,8 +149,8 @@
                 </div>
 
                 {% form 'customer_address', address, class: 'modalDetails hidden' %}
-                  <div class="fixed w-full top-0 left-0 justify-center items-center flex bg-[#00000080] h-screen z-[999]">
-                    <div class="h-[90%] overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto sm:w-9/12 bg-body px-5 py-5 pt-14 md:pt-5 md:px-10 md:py-14 relative">
+                  <div class="fixed w-full top-0 left-0 justify-center items-center flex bg-[#00000080] h-screen z-[999] p-5 lg:p-10">
+                    <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto max-w-[900px] w-full bg-body px-5 py-5 pt-14 md:pt-5 md:px-10 md:py-14 relative">
                       {% render 'icon-plus',
                         class: 'absolute right-[1.5rem] top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] closeDetails cursor-pointer'
                       %}
@@ -139,7 +161,7 @@
                         </span>
                       </h4>
                       <div class="overflow-auto h-[90%] scrollbar-none">
-                        <ol class="flex flex-col gap-8 xxs:max-sm:gap-5">
+                        <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 px-2">
                           <div>
                             <label for="first_name">First Name</label>
                             <input
@@ -282,7 +304,7 @@
           {% endfor %}
 
           <div
-            class="flex justify-center items-center min-h-[420px] global_border_color border"
+            class="flex justify-center items-center lg:min-h-[420px] py-10 global_border_color addressBlock"
             style="background-color:{{ section.settings.address_bg }}30;"
           >
             <div class="add-new-address">
@@ -355,8 +377,8 @@
     </div>
   </div>
 
-  <div class="fixed w-full top-0 left-0 z-[999] bg-[#00000080] justify-center items-center h-screen modelNewAddress hidden">
-    <div class="h-[90%] overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0 mx-auto sm:w-9/12 bg-body px-10 py-14 relative">
+  <div class="fixed w-full top-0 left-0 z-[999] bg-[#00000080] justify-center items-center h-screen modelNewAddress hidden p-5 lg:p-10">
+    <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0 mx-auto w-full max-w-[900px] bg-body px-10 py-14 relative">
       {% render 'icon-closing', class: 'absolute right-[32px] top-[32px] close cursor-pointer' %}
       <h4 class="pb-4 lg:text-left text-center">
         {{ 'main-addresses.new_address' | t }}
@@ -369,7 +391,7 @@
         aria-labelledBy: 'AddressNewHeading',
         class: 'overflow-auto h-[90%] scrollbar-none'
       %}
-        <ol class="flex flex-col gap-8 xxs:max-sm:gap-5">
+        <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 px-2">
           <div>
             <label for="first_name">First Name</label>
             <input
@@ -404,7 +426,7 @@
             >
           </div>
           <div>
-            <label for="email">Label</label>
+            <label for="email">Email</label>
             <input
               type="text"
               name="address[email]"

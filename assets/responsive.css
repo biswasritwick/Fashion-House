@@ -78,8 +78,9 @@
     padding-left: 0;
   }
   
-  .mega_menu_item .menu-link .dropdown-icon svg{
-    transform: translateX(3rem);
+  .mega_menu_item .menu-link .dropdown-icon svg,
+  .mega_menu_item:hover .menu-link .dropdown-icon svg{
+    transform: translateX(0) rotate(90deg);
   }
   .menu-item.dropdown-item .menu-link .link_text{
     padding-left: 2rem;
@@ -126,7 +127,7 @@
   :root{
         --h1-font-size:2.5rem;
         --h3-font-size:2rem;
-        --h4-font-size:1.43rem;
+        --h4-font-size:1.5rem;
         --h5-font-size:1.125rem;
         --h6-font-size:1rem;
         --p-font-size: 0.875rem;
@@ -170,7 +171,12 @@
     a,p{
       font-family: var(--body-font-family);
       font-size: var(--p-font-size) !important;
-    }         
+    }      
+    
+    input,textarea,input::placeholder,textarea::placeholder{
+      font-family: var(--body-font-family);
+      font-size: var(--p-font-size) !important;
+    }
     
 } 
 @media screen and (max-width:480px){
