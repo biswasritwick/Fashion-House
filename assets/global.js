@@ -291,12 +291,12 @@ function quantityCounter(){
         quantity = Math.min(100, quantity + 1);
         quantityInput.value = quantity;
         toggleButtonState(quantity, decreaseButton, increaseButton);
-        //quantitySpan.innerText = quantity;
+        quantitySpan.innerText = quantity;
       });
   
       quantityInput.addEventListener('input', () => {
         toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton);
-        //quantitySpan.innerText = quantityInput.value;
+        quantitySpan.innerText = quantityInput.value;
       });
   
       toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton);

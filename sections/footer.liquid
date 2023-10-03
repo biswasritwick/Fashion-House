@@ -148,12 +148,12 @@
         </li>
       </ul>
 
-      <div class="col-span-12 xl:col-span-6 footer_menu_div pb-10 pt-0 xl:pl-24 xl:pt-24 ">
-        <ul class="text-left grid md:grid-cols-4 grid-cols-2 sm:gap-x-5 gap-y-8 md:px-0 sm:px-5 pl-16 gap-x-14">
+      <div class="col-span-12 xl:col-span-6 footer_menu_div flex justify-center items-center">
+        <ul class="text-left grid md:grid-cols-4 grid-cols-2 2xl:gap-16 gap-5 min-w-[320px] md:min-w-[640px] xl:min-w-auto">
           {% for block in section.blocks %}
             {% case block.type %}
               {% when 'page_links' %}
-                <li {{ block.shopify_attributes }}>
+                <li class="md:pl-0 pl-10" {{ block.shopify_attributes }}>
                   <p
                     class="mb-5 sm:mb-6 font-semibold"
                     style="color:{{ section.settings.content_color }}"
@@ -179,7 +179,7 @@
                   </ul>
                 </li>
               {% when 'collection_links' %}
-                <li {{ block.shopify_attributes }}>
+                <li class="md:pl-0 pl-10" {{ block.shopify_attributes }}>
                   <p
                     class="mb-5 sm:mb-6 font-semibold"
                     style="color:{{ section.settings.content_color }}"
@@ -212,7 +212,7 @@
                   </ul>
                 </li>
               {% when 'quick_links' %}
-                <div>
+                <div class="md:pl-0 pl-10">
                   <p class="mb-5 sm:mb-6 font-semibold">Quick Links</p>
                   <ul>
                     <li class="sm:pb-6 pb-5  hover:translate-x-2 duration-150 ease-in-out">
