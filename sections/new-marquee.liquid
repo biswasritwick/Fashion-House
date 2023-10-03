@@ -30,7 +30,7 @@
     background-color: {{ section.settings.background_color }}; 
   }
   .{{ section.id }} .new-marquee {
-    animation: {{ section.id }} 90s linear infinite;
+    animation: {{ section.id }} {{ section.settings.marquee_speed }}s linear infinite;
   }
   @keyframes {{ section.id }} {
     {{ direction }}
@@ -126,6 +126,15 @@
           "value": "odd"
         }
       ]
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "label": "t:section.new-marquee.settings.marquee_speed",
+      "max": 100,
+      "min": 10,
+      "step": 10,
+      "default": 90
     },
     {
       "type": "checkbox",

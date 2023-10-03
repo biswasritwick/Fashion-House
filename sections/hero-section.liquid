@@ -1,4 +1,4 @@
-{% style %}
+{% style %} 
   .shopify-section-{{ section.id }}{
       height: 100dvh;
       margin-top: {{ section.settings.section_margin_top }};
@@ -12,6 +12,15 @@
   .text-alignment{
       justify-content: {{ section.settings.text_alignment }};
       align-items: center;
+  }
+  .swiper-slide-active .advertisement-box{
+    transform: translate(0px, 0px);
+    transition: .5s ease .9s;
+    opacity: 1;
+  }
+  .advertisement-box{
+    transform: translate(0px, 60px);
+    opacity: 0;
   }
   .page-title{
       color: {{ block.settings.color }} !important;
@@ -32,6 +41,9 @@
   .heroSwiper .card{
     justify-content: {{ section.settings.text_alignment }};
   }
+  .hero_section .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    background: var(--body-background) !important;
+  }
 {% endstyle %}
 <section
   class="hero_section shopify-section-{{ section.id }}"
@@ -46,27 +58,28 @@
             {% when 'title' %}
               <div class="swiper-slide">
                 {% if block.settings.title != blank %}
-                  <div
-                    class="card flex h-full flex-col gap-y-5 items-center relative"
-                    style="background: url('{{ block.settings.card_background | image_url }}');"
-                  >
-                    <span
-                      class="absolute top-0 left-0 w-full h-full pointer-events-none"
-                      style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
-                    ></span>
-                    <h2 class="z-10 px-10" style="color:{{ block.settings.color }}!important;">
+                  <div class="card  flex h-full flex-col gap-y-5 items-center relative" style="background: url('{{ block.settings.card_background | image_url }}');">
+                    <span class="absolute top-0 left-0 w-full h-full pointer-events-none" style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"></span>
+                    <div>
+                      <h2 class="z-10 relative px-10" style="color:{{ block.settings.color }}!important;">
                       {{ block.settings.title }}
-                    </h2>
-                    {% if block.settings.button != blank %}
-                      <a href="{{ block.settings.button_url }}" rel="nofollow">
-                        {% render 'btn-secondary', src: block.settings.button %}
-                      </a>
-                    {% endif %}
-                    {% if block.settings.card_background == blank %}
-                      <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">
-                        {{- 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' -}}
-                      </span>
-                    {% endif %}
+                      </h2>
+                      {% if block.settings.button != blank %}
+                        <a class="z-10 relative" href="{{ block.settings.button_url }}" rel="nofollow">
+                          {% render 'btn-secondary', src: block.settings.button %}
+                        </a>
+                      {% endif %}
+                      {% if block.settings.card_background == blank %}
+                        <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">
+                          {{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' }}
+                        </span>
+                      {% endif %}
+                      {% if block.settings.adr_text != blank %}
+                        <div class="absolute bottom-0 left-0 w-full h-auto advertisement-box">
+                          {% render 'hero-advertisement', id_name: block.settings %}
+                        </div>
+                      {% endif %}
+                    </div>
                   </div>
                 {% endif %}
               </div>
@@ -92,6 +105,9 @@
                       class="object-cover h-full w-full"
                     ></video>
                   {% endif %}
+                  <div class="absolute bottom-0 left-0 w-full h-auto advertisement-box">
+                        {% render 'hero-advertisement', id_name: block.settings %}
+                  </div>
                 </div>
               </div>
             {% else %}
@@ -220,6 +236,33 @@
           "type": "url",
           "id": "button_url",
           "label": "t:section.hero-section.blocks.settings.button_url"
+        },
+        {
+          "type": "header",
+          "content": "Advertisement"
+        },
+        {
+          "type": "richtext",
+          "id": "adr_text",
+          "label": "Advertisement Text",
+          "default": "<p>New Drop coming - 1.00pm EST</p>"
+        },
+        {
+          "type": "color",
+          "id": "adr_text_color",
+          "label": "Advertisement Text Color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "id": "adr_bg",
+          "label": "Advertisement Background Color",
+          "default": "#27272A"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Add Link"
         }
       ]
     },
@@ -247,6 +290,33 @@
           "min": 0,
           "step": 1,
           "default": 2
+        },
+        {
+          "type": "header",
+          "content": "Advertisement"
+        },
+        {
+          "type": "richtext",
+          "id": "adr_text",
+          "label": "Advertisement Text",
+          "default": "<p>New Drop coming - 1.00pm EST</p>"
+        },
+        {
+          "type": "color",
+          "id": "adr_text_color",
+          "label": "Advertisement Text Color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "id": "adr_bg",
+          "label": "Advertisement Background Color",
+          "default": "#27272A"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Add Link"
         }
       ]
     }
@@ -279,6 +349,15 @@
 {% endschema %}
 
 {% javascript %}
+  let box = document.querySelectorAll('.advertisement-box');
+  if(box){
+    box.forEach(item =>{
+        item.querySelector('.close-btn').addEventListener("click", ()=>{
+            item.style.display = "none";
+        })
+    })
+  }
+ 
   var heroSwiper = new Swiper('.heroSwiper', {
     direction: 'vertical',
     mousewheel: true,
@@ -310,3 +389,4 @@
     }
   });
 {% endjavascript %}
+
