@@ -21,8 +21,6 @@
         padding: 0px 60px;
       }
     }
-
-
 {% endstyle %}
 <section class="testimonial-{{ section.id }} testimonial_main">
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
@@ -63,7 +61,7 @@
 
       <div class="swiper-button-next !top-[35%]">{% render 'btn-swiper' %}</div>
       <div class="swiper-button-prev !top-[35%]">{% render 'btn-swiper', class: 'rotate-180' %}</div>
-      <div class="swiper-pagination !relative m-auto"></div>
+      <div class="swiper-pagination !relative m-auto !mt-[60px]"></div>
     </div>
   </div>
 </section>
@@ -159,7 +157,7 @@
     speed: 1000,
     pagination: {
       el: '.testimonial .swiper-pagination',
-      type: 'progressbar',
+      clickable: true,
     },
     navigation: {
       nextEl: '.testimonial .swiper-button-next',

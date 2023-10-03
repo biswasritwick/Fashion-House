@@ -53,36 +53,34 @@
 
 <section
   id="cartDrawer"
-  class=" hidden cart_drawer_main fixed top-0 left-0 w-full h-full bg-[#00000040] sm:p-[20px] lg:p-0 z-[8999]"
+  class=" hidden cart_drawer_main fixed top-0 left-0 w-full h-full bg-[#00000040] z-[8999]"
 >
-  <aside class="cart-drawer-inner h-full w-full lg:w-[440px] overflow-auto lg:overflow-hidden ml-auto p-5 relative">
+  <aside class="cart-drawer-inner h-full w-full lg:w-[440px] overflow-auto lg:overflow-hidden ml-auto relative">
     <span id="cartClose">
       {% render 'icon-close-thin',
         class: 'cursor-pointer w-5 h-5 absolute lg:top-7 top-7 right-5 ease-in-out duration-150 hover:scale-90 stroke'
       %}
     </span>
     {% if cart.item_count > 0 %}
-      <div class="cart-drawer-header">
-        <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
-          <h4>
-            {{ 'cart-drawer.cart' | t }}
-          </h4>
-        </div>
+      <div class="cart-drawer-header px-5 pt-5">
+        <h4>
+          {{ 'cart-drawer.cart' | t }}
+        </h4>
       </div>
 
       <div class="cart" data-money-format="{{ shop.money_format }}">
         <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-drawer-form">
           <!-- cart section -->
-          <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto mt-[20px]">
+          <div class="mt-5">
             <!-- cart & total -->
             <div class="flex flex-col justify-between gap-[20px] lg:gap-[40px] w-full">
               <!-- products -->
-              <div class="flex flex-col h-fit overflow-auto">
-                <div class="cart-drawer-goal" data-free="{{ settings.free_shipping | times: 100 }}">
+              <div class="flex flex-col md:h-fit sm:h-[200px] h-fit overflow-auto">
+                <div class="cart-drawer-goal px-5" data-free="{{ settings.free_shipping | times: 100 }}">
                   {% if cart.requires_shipping == true %}
                     {% assign cart_total = cart.total_price %}
                     {% assign free_shipping = settings.free_shipping | times: 100 %}
-                    <div class="mb-[20px]">
+                    <div class="mb-5">
                       <div class="drawer-goal-msg">
                         {% if cart.items.size == 0 %}{{ 'cart-drawer.add_item_to_free_shipping' | t }}{% endif -%}
                         {%- if cart.items.size != 0 -%}
@@ -105,11 +103,11 @@
                     </div>
                   {% endif %}
                 </div>
-                <div class="2xl:h-[400px] h-[300px] overflow-y-auto scroll-cart pr-2">
+                <div class="2xl:h-[400px] md:h-[300px] sm:h-[200px] h-[300px] overflow-y-auto scroll-cart pr-1">
                   {% for item in cart.items %}
                     <div class="cart-item-drawer" data-key="{{ item.key }}">
-                      <div class="{% unless forloop.last %}border-b{% endunless %} pb-5 mb-5" style="border-color: var(--global-border-color)!important">
-                        <div class="flex flex-col gap-5">
+                      <div class="{% unless forloop.last %}border-b{% endunless %} pb-5 mb-5 global_border_color">
+                        <div class="flex flex-col gap-5 px-5">
                           <div class="flex gap-4">
                             <figure class="relative w-[90px] h-[120px] shrink-0 overflow-hidden">
                               <a href="{{ item.url }}" rel="nofollow">
@@ -136,7 +134,10 @@
                                 </a>
                               </p>
                               <div class="variant-title">
-                                <p>{{ item.variant.title }}</p>
+                                <p>
+                                  <span class="font-semibold">{{ item.product.options | join: ' / ' }}</span> :
+                                  {{ item.variant.title }}
+                                </p>
                               </div>
                               <p class="drawer_line_item_price">
                                 {{ item.final_line_price | money }}
@@ -151,7 +152,9 @@
                                     type="button"
                                     class="decrease bg-transparent outline-none inline-flex z-20"
                                   >
-                                    <span class="aria-label !text-[0px] !leading-[0px]">Decrease Quantity</span>
+                                    <span class="aria-label !text-[0px] !leading-[0px]">
+                                      {{- 'cart-drawer.decrease_quantity' | t -}}
+                                    </span>
                                     {% render 'icon-minus', class: 'stroke' %}
                                   </button>
                                   <input
@@ -166,7 +169,9 @@
                                     type="button"
                                     class="increase bg-transparent outline-none inline-flex z-20"
                                   >
-                                    <span class="aria-label !text-[0px] !leading-[0px]">Increase Quantity</span>
+                                    <span class="aria-label !text-[0px] !leading-[0px]">
+                                      {{- 'cart-drawer.increase_quantity' | t -}}
+                                    </span>
                                     {% render 'icon-plus', class: 'stroke' %}
                                   </button>
                                 </div>
@@ -202,10 +207,10 @@
                       {{ 'cart-drawer.discount' | t }}
                       <span id="drawer-total-discount">{{ cart.total_discounts | money }}</span>
                     </p>
-                    <h4>
+                    <h5>
                       {{ 'cart-drawer.total' | t }}
                       <span id="drawer-total-price">{{ cart.total_price | money }}</span>
-                    </h4>
+                    </h5>
                   </div>
                   <div class="flex flex-col justify-center cart-drawer-bottom gap-4">
                     <p class="opacity-80">{{ 'cart-drawer.checkout_calculation' | t }}</p>
@@ -238,9 +243,9 @@
                       <!-- leave a note -->
                     {% endif %}
                     <a href="{{ routes.cart_url }}" rel="nofollow" class="w-full">
-                      {% render 'btn-secondary', src: 'Go to Cart', class: 'w-full' %}
+                      {% render 'btn-primary', src: 'Go to Cart', class: 'w-full' %}
                     </a>
-                    {% render 'btn-primary',
+                    {% render 'btn-secondary',
                       attr: "name='checkout'",
                       src: 'Checkout',
                       type: 'submit',
@@ -258,10 +263,10 @@
       </div>
 
       <div class="items-center justify-start flex-col h-full cart-drawer-empty {% if cart.item_count == 0 %}drawer_empty_main{% endif %}">
-        <div class="flex gap-3 w-full items-center">
+        <div class="flex gap-3 w-full items-center px-5 pt-5">
           <h4>Cart</h4>
         </div>
-        <div class="flex flex-col gap-[15px] w-full h-full justify-center">
+        <div class="flex flex-col gap-4 w-full h-full justify-center px-5">
           {% render 'icon-empty-cart', class: 'w-[60px] stroke mx-auto' %}
           <h4 class="text-center">{{ section.settings.empty_cart_title }}</h4>
           <div class="flex justify-center">
@@ -273,7 +278,7 @@
       </div>
 
     {% else %}
-      <div class="flex items-center justify-start h-full flex-col cart-drawer-empty {% if cart.item_count == 0 %}drawer_empty_main{% endif %}">
+      <div class="flex items-center justify-start h-full flex-col p-5 cart-drawer-empty {% if cart.item_count == 0 %}drawer_empty_main{% endif %}">
         <div class="flex gap-3 w-full items-center">
           <h4>Cart</h4>
         </div>
@@ -344,13 +349,15 @@
   if (drawerEmpty.classList.contains('drawer_empty_main')) {
   } else {
     const accordion = document.querySelector('.accordion-drawer');
-    const accordionContent = document.querySelector('.accordion-content-drawer');
-    const accorpositive = accordion.querySelector('.accor-plus-img');
     if (accordion) {
-      accordion.addEventListener('click', () => {
-        accorpositive.classList.toggle('rotate');
-        accordionContent.classList.toggle('active');
-      });
+      const accordionContent = document.querySelector('.accordion-content-drawer');
+      const accorpositive = accordion.querySelector('.accor-plus-img');
+      if (accordion) {
+        accordion.addEventListener('click', () => {
+          accorpositive.classList.toggle('rotate');
+          accordionContent.classList.toggle('active');
+        });
+      }
     }
   }
 {% endjavascript %}

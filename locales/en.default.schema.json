@@ -1,5 +1,8 @@
 {
   "section": {
+    "apps":{
+      "name":"Apps Wrapper"
+    },
     "hero-section": {
       "name": "hero-section",
       "settings": {
@@ -59,6 +62,8 @@
       "settings": {
         "margin_top": "Margin Top",
         "margin_bottom": "Margin Bottom",
+        "section_padding": "Section padding",
+        "background": "Background",
         "enable_title": "Enable Title",
         "enable_subtext_title": "Enable Subtext Title",
         "enable_button": "Enable Button"
@@ -90,6 +95,45 @@
             "banner_button_text": "Banner Button Text"
           }
         }
+      }
+    },
+    "image-banner":{
+      "name":"Image Banner",
+      "settings":{
+        "margin_top":"Section Margin Top",
+        "margin_bottom":"Section Margin Bottom",
+        "height":"Section Height",
+        "overlay_color":"Overlay Color",
+        "overlay_opacity":"Overlay Opacity",
+        "text_align":{
+          "label":"Text Align",
+          "options":{
+            "left":"Left",
+            "center":"Center",
+            "right":"Right"
+          }
+        },
+        "featured_image":"Featured Image",
+        "content_color":"Content Color"
+      },
+      "blocks":{
+        "title":{
+          "name":"Title",
+          "settings":{
+            "title_text":"Title Text"
+          }
+        },
+        "button":{
+          "name":"Button",
+          "settings":{
+            "button_icon":"Button Icon",
+            "button_text":"Button Text",
+            "button_url":"Button URL"
+          }
+        }
+      },
+      "presets":{
+        "name":"Image Banner"
       }
     },
     "main-addresses": {
@@ -126,14 +170,14 @@
         "submit_button": "Button Text"
       },
       "blocks": {
-        "article_title": {
-          "name": "Title"
-        },
-        "article_info": {
-          "name": "Article Information"
-        },
+        "article_header": {
+          "name": "Article Header"
+        },        
         "article_content": {
           "name": "Article Content"
+        },
+        "article_share": {
+          "name": "Share Button"
         }
       }
     },
@@ -898,7 +942,10 @@
       "blocks": {
         "name": "Focal Point",
         "settings": {
-          "image": "Focal Image",
+          "image": {
+            "label":"Focal Image",
+            "info":"Add similar image for focal point with different image name. If the image name is same the focal position remain same."
+          },
           "focal_product": "Select Focal Product"
         }
       }
@@ -1061,6 +1108,9 @@
         "margin_bottom": "Margin Bottom",
         "sticky_header": "Enable Sticky Header",
         "header_bg": "Header Background Color",
+        "header_bg_opacity": "Header Background Opacity",
+        "header_bg_blur": "Header Background Blur",
+        "hamburger_img": "Hamburger Background Image",
         "header_content_color": "Header Content Color",
         "Responsive_link_icons": "Responsive Link Icons",
         "link_icon_1": "Link icon 1",
@@ -1174,7 +1224,10 @@
         "section_margin_bottom": "Margin Bottom",
         "background_color": "Select Background color",
         "featured_blog": "Featured Blog",
-        "stickey_content": "Stickey Content",
+        "sticky_content": {
+          "label":"Sticky Content",
+          "info":"Sticky content will only visible when a.Blog in Grid Row = 2 and b.Products show settings = grid settings"
+        },
         "content_color": "Content Color",
         "show_date": "Show Date",
         "show_author": "Show Author",
