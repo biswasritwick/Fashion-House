@@ -1563,6 +1563,24 @@ display: none;
 
 /* Cart */
 
+.cart_drawer_main{
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.cart-drawer-inner{
+  transform: translateX(100%);
+}
+
+.cart_drawer_main.cart_active{
+  opacity: 1 !important;
+  pointer-events: all;
+}
+
+.cart_drawer_main.cart_active .cart-drawer-inner{
+  transform: translateX(0);
+}
+
 .cart-empty{
   display: none;
 }

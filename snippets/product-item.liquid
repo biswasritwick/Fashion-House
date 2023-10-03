@@ -387,7 +387,8 @@
   </div>
 </div>
 
-<script defer>
+<script defer class="product_item_js">
+  function productItemSingleOptions(){
   document.querySelectorAll('.product_item_main').forEach((item) => {
     if(item.getAttribute("data-id") == {{ product.id }}){
 
@@ -451,4 +452,6 @@
     });
     }
   });
+  }
+  productItemSingleOptions();
 </script>
