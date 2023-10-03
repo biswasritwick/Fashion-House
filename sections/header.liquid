@@ -862,12 +862,12 @@
           menuLink.setAttribute('aria-expanded', 'true');
           item.classList.add(`mega_item_active`);
           item.classList.remove(`opacity-0`);
-          item.classList.remove(`h-0`);
+          item.classList.remove(`scale-0`);
         });
         menuItem.addEventListener('mouseleave', (e) => {
           menuLink.setAttribute('aria-expanded', 'false');
           item.classList.remove(`mega_item_active`);
-          item.classList.add(`h-0`);
+          item.classList.add(`scale-0`);
           item.classList.add(`opacity-0`);
         });
 
@@ -875,13 +875,13 @@
           if (e.key === 'ArrowDown') {
             menuLink.setAttribute('aria-expanded', 'true');
             item.classList.add(`mega_item_active`);
-            item.classList.remove(`h-0`);
+            item.classList.remove(`scale-0`);
             item.classList.remove(`opacity-0`);
             megaTabStatus('false', item);
           } else if (e.key === 'ArrowUp') {
             menuLink.setAttribute('aria-expanded', 'false');
             item.classList.remove(`mega_item_active`);
-            item.classList.add(`h-0`);
+            item.classList.add(`scale-0`);
             item.classList.add(`opacity-0`);
             megaTabStatus('true', item);
           }
