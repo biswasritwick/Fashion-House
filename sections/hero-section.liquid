@@ -18,7 +18,7 @@
   }
   .overlay-span{
       background: {{ section.settings.overlay_color }};
-      opacity: calc({{ section.settings.overlay_range }}/10);
+      opacity: calc({{ section.settings.overlay_opacity }}/10);
   }
   .heroSwiper .swiper-slide .card{
       background-size: cover !important;
@@ -33,7 +33,10 @@
     justify-content: {{ section.settings.text_alignment }};
   }
 {% endstyle %}
-<section class="hero_section shopify-section-{{ section.id }}" style="{% if section.settings.background_image != blank %} background: url('{{ section.settings.background_image | image_url }}');{% endif %}">
+<section
+  class="hero_section shopify-section-{{ section.id }}"
+  style="{% if section.settings.background_image != blank %} background: url('{{ section.settings.background_image | image_url }}');{% endif %}"
+>
   <span class=" overlay-span absolute top-0 left-0 w-full h-full pointer-events-none"></span>
   <div class="h-full">
     <div class="h-full swiper heroSwiper">
@@ -43,8 +46,14 @@
             {% when 'title' %}
               <div class="swiper-slide">
                 {% if block.settings.title != blank %}
-                  <div class="card flex h-full flex-col gap-y-5 items-center relative" style="background: url('{{ block.settings.card_background | image_url }}');">
-                    <span class="absolute top-0 left-0 w-full h-full pointer-events-none" style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_range }}/10);"></span>
+                  <div
+                    class="card flex h-full flex-col gap-y-5 items-center relative"
+                    style="background: url('{{ block.settings.card_background | image_url }}');"
+                  >
+                    <span
+                      class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                      style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
+                    ></span>
                     <h2 class="z-10 px-10" style="color:{{ block.settings.color }}!important;">
                       {{ block.settings.title }}
                     </h2>
@@ -64,7 +73,10 @@
             {% when 'video' %}
               <div class="swiper-slide">
                 <div class="card relative">
-                  <span class="absolute top-0 left-0 w-full h-full pointer-events-none" style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_range }}/10);"></span>
+                  <span
+                    class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                    style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
+                  ></span>
                   {% if block.settings.video != blank %}
                     {{
                       block.settings.video
@@ -87,6 +99,7 @@
           {% endcase %}
         {% endfor %}
       </div>
+      <div class="swiper-pagination swiper-pagi2"></div>
     </div>
   </div>
 </section>
@@ -147,8 +160,8 @@
     },
     {
       "type": "range",
-      "id": "overlay_range",
-      "label": "t:section.hero-section.settings.overlay_range",
+      "id": "overlay_opacity",
+      "label": "t:section.hero-section.settings.overlay_opacity",
       "max": 10,
       "min": 0,
       "step": 1,
@@ -180,8 +193,8 @@
         },
         {
           "type": "range",
-          "id": "overlay_range",
-          "label": "t:section.hero-section.settings.overlay_range",
+          "id": "overlay_opacity",
+          "label": "t:section.hero-section.settings.overlay_opacity",
           "max": 10,
           "min": 0,
           "step": 1,
@@ -228,8 +241,8 @@
         },
         {
           "type": "range",
-          "id": "overlay_range",
-          "label": "t:section.hero-section.settings.overlay_range",
+          "id": "overlay_opacity",
+          "label": "t:section.hero-section.settings.overlay_opacity",
           "max": 10,
           "min": 0,
           "step": 1,
@@ -247,7 +260,7 @@
         "background_image": "",
         "text_alignment": "center",
         "overlay_color": "#000000",
-        "overlay_range": 2
+        "overlay_opacity": 2
       },
       "blocks": [
         {
@@ -272,16 +285,22 @@
     slidesPerView: 1,
     speed: 1000,
     pagination: {
-      el: '.swiper-pagination',
+      el: '.heroSwiper .swiper-pagination',
       clickable: true,
     },
   });
 
-  heroSwiper.on('reachEnd', function () {
-    heroSwiper.disable();
-  });
-
   let section = document.querySelector('.hero_section');
+  heroSwiper.on('reachEnd', function () {
+    section.addEventListener('wheel', function (e) {
+      if (e.deltaY > 0 && heroSwiper.isEnd) {
+        heroSwiper.mousewheel.disable();
+      } else {
+        window.scrollTo(section.scrollTop, 0);
+        heroSwiper.mousewheel.enable();
+      }
+    });
+  });
 
   section.addEventListener('wheel', function (e) {
     if (e.deltaY < 0) {

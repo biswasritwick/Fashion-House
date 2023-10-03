@@ -18,7 +18,25 @@
     top: auto;
     right: auto;
   }
+  #variant_select_sticky{
+    -webkit-appearance: none;
+    position: relative;
+  }
+  .rightToggle{
+    right: auto;
+  }
+  .down-arrow::before{
+   content: '';
+   pointer-events: none;
+   position: absolute;
+   z-index: 30;
+   top: 0px;
+   left: 0px;
+   width: 100%;
+   height: 100%;
+   background:url({{ 'arrow-down.svg' | asset_url }}) no-repeat center right 10px;
 
+  }
   @media screen and (max-width: 980px) {
     #product_sticky_main {
       display: none !important;
@@ -27,16 +45,14 @@
 {% endstyle %}
 <div
   id="product_sticky_main"
-  class="fixed flex justify-center items-center py-5 bottom-0 right-0 w-full z-[999]"
+  class="fixed flex justify-center items-center py-[10px] bottom-0 right-0 w-full z-[899]"
   style="background-color: {{ section.settings.bar_bg }};"
 >
-  {% render 'icon-close-thin',
-    class: 'w-4 h-4 absolute right-5 top-5 cursor-pointer close_sticky z-50 ease-in-out duration-150'
-  %}
+  <div class="absolute right-5 top-0 flex justify-center items-center h-full iconBox">
+    {% render 'icon-close-thin', class: 'w-4 h-4 cursor-pointer close_sticky z-50 ease-in-out duration-150' %}
+  </div>
   {% form 'product', product, class: 'w-full relative' %}
-    <div
-      class="container mx-auto flex items-center justify-between"
-    >
+    <div class="container mx-auto flex items-center justify-evenly">
       <div class="flex items-center gap-6">
         <figure class="w-[80px] h-[100px] overflow-hidden relative">
           {% if product.featured_image != blank %}
@@ -45,16 +61,16 @@
             {{ 'product-1' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
           {% endif %}
         </figure>
-        <div class="flex flex-col gap-3">
-          <h4 class="!text-lg">
+        <div class="flex flex-col gap-2">
+          <h6 class="!text-lg">
             {{ product.title }}
-          </h4>
+          </h6>
           <p>
             {{ product.selected_or_first_available_variant.price | money_with_currency }}
           </p>
         </div>
       </div>
-      <div class="flex items-center gap-6">
+      <div class="flex items-center gap-6 xl:gap-10 2xl:gap-20">
         <div>
           <input
             id="product_id_sticky"
@@ -62,12 +78,8 @@
             name="id"
             value="{{ product.selected_or_first_available_variant.id }}"
           >
-          <span class="relative inline-flex overflow-hidden form-radius">
-            <select
-              name="id"
-              id="variant_select_sticky"
-              class="!h-[40px] !border-none z-20 relative"
-            >
+          <div class="relative inline-flex overflow-hidden form-radius down-arrow">
+            <select name="id" id="variant_select_sticky" class="!h-[40px] min-w-[208px] !border-none z-20 relative">
               {% for variant in product.variants %}
                 <option
                   value="{{ variant.id }}"
@@ -80,15 +92,15 @@
               {% endfor %}
             </select>
             <span class="absolute left-0 top-0 w-full h-full sticky_content opacity-30"></span>
-          </span>
+          </div>
         </div>
         <div id="quantity_sticky">
           <div class="quantity-counter">
-            <div class="inner-wrapper !border-none">
+            <div class="inner-wrapper min-w-[208px] !border-none">
               <span class="sticky_content absolute left-0 top-0 w-full h-full opacity-30"></span>
               <button
                 type="button"
-                class="decrease h-full bg-transparent outline-none cursor-pointer relative z-20"
+                class="decrease h-full bg-transparent outline-none cursor-pointer relative z-20 px-4"
                 id="decrement-count"
               >
                 {% render 'icon-minus' %}
@@ -103,7 +115,7 @@
               >
               <button
                 type="button"
-                class="increase h-full bg-transparent outline-none cursor-pointer z-20 relative"
+                class="increase h-full bg-transparent outline-none cursor-pointer z-20 relative px-4"
                 id="increment-count"
               >
                 {% render 'icon-plus' %}
@@ -150,8 +162,8 @@
     }
   });
   let closeSticky = document.querySelector('.close_sticky');
-
   closeSticky.addEventListener('click', (e) => {
     document.querySelector('#product_sticky_main').classList.toggle('minimize_sticky');
+    document.querySelector('.iconBox').classList.toggle('rightToggle');
   });
 </script>

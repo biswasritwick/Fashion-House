@@ -55,14 +55,14 @@
         {% endfor %}
       </div>
       {% if section.settings.slider_arrows == true %}
-        <div class="swiper-button-prev !top-[40%] lg:!top-[50%]">
+        <div class="swiper-button-prev !top-[40%] lg:!top-[50%] !left-0 lg:!left-[10px]">
           {% render 'btn-swiper', class: 'rotate-180' %}
         </div>
-        <div class="swiper-button-next !top-[40%] lg:!top-[50%]">
+        <div class="swiper-button-next !top-[40%] lg:!top-[50%] !right-0 lg:!right-[10px]">
           {% render 'btn-swiper' %}
         </div>
       {% endif %}
-      <div class="swiper-pagination !relative m-auto"></div>
+      <div class="swiper-pagination !relative m-auto !mt-[60px]"></div>
     </div>
   </div>
 </section>
@@ -238,7 +238,7 @@
     spaceBetween: 20,
     pagination: {
       el: '.swiper-pagination',
-      type: 'progressbar',
+      clickable: true,
     },
     navigation: {
       nextEl: '.swiper-button-next',

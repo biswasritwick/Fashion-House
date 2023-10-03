@@ -53,8 +53,7 @@
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     <div class="grid grid-cols-12 relative">
       <ul
-        class="col-span-12 xl:col-span-6 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-16"
-        style="border-color: var(--global-border-color)"
+        class="col-span-12 xl:col-span-6 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-16 global_border_color"
       >
         <li>
           <h3>
@@ -165,7 +164,7 @@
                   <ul class="list-none mb-0 footer_menu">
                     {% assign menu_list = block.settings.menu_links %}
                     {% for link in linklists[menu_list].links limit: block.settings.link_limit %}
-                      <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out opacity-70">
+                      <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
                         <a
                           href="{{ link.url }}"
                           rel="nofollow"
@@ -189,7 +188,7 @@
                   </p>
 
                   <ul class="list-none mb-0 footer_menu">
-                    <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out opacity-70">
+                    <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
                       <a
                         href="{{ routes.all_products_collection_url }}"
                         rel="nofollow"
@@ -199,7 +198,7 @@
                     </li>
                     {% for collection in block.settings.collection_list limit: block.settings.link_limit %}
                       {% if collection != blank %}
-                        <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out opacity-70">
+                        <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
                           <a
                             href="{{ collection.url }}"
                             rel="nofollow"
@@ -216,10 +215,10 @@
                 <div>
                   <p class="mb-5 sm:mb-6 font-semibold">Quick Links</p>
                   <ul>
-                    <li class="sm:pb-6 pb-5 opacity-70 hover:translate-x-2 duration-150 ease-in-out">
+                    <li class="sm:pb-6 pb-5  hover:translate-x-2 duration-150 ease-in-out">
                       <a href="{{ routes.cart_url }}" rel="nofollow">Cart</a>
                     </li>
-                    <li class="hover:translate-x-2 duration-150 ease-in-out pb-3 opacity-70">
+                    <li class="hover:translate-x-2 duration-150 ease-in-out pb-3 ">
                       <a href="{{ routes.account_url }}" rel="nofollow">Account</a>
                     </li>
                   </ul>
@@ -232,7 +231,7 @@
       </div>
     </div>
   </div>
-  <div class="relative border-t" style="border-color: var(--global-border-color)">
+  <div class="relative border-t global_border_color">
     <div
       class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     >

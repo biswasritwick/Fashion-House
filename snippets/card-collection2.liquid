@@ -8,7 +8,7 @@
 
   @media only screen and (max-width: 767px) {
     .collection_card_main {
-      height: 200px;
+      height: 330px;
     }
   }
 {% endstyle %}
@@ -41,31 +41,26 @@
         style="align-items:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
       >
         <div
-          class="w-full font-semibold"
-          style="text-align:{% case settings.collection_card_text_alignment %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% else %}{% endcase %} !important;"
+          class="w-full flex flex-col"
+          style="align-items:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
         >
-          <div
-            class="w-full  font-semibold"
-            style="align-items:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
-          >
-            <a href="{{ card_collection.url }}" rel="nofollow">
-              <h4 class="!text-white py-1 px-6 duration-200 ease-in-out card-title mb-5">
-                {%- if card_collection.title != blank -%}
-                  {{- card_collection.title | escape -}}
-                {%- else -%}
-                  {{ 'card-collection.no_title' | t }}
-                {%- endif -%}
-              </h4>
-            </a>
+          <a href="{{ card_collection.url }}" rel="nofollow">
+            <h4 class="!text-white py-1 px-6 duration-200 ease-in-out card-title mb-5">
+              {%- if card_collection.title != blank -%}
+                {{- card_collection.title | escape -}}
+              {%- else -%}
+                {{ 'card-collection.no_title' | t }}
+              {%- endif -%}
+            </h4>
+          </a>
 
-            <a
-              href="{{ card_collection.url }}"
-              rel="nofollow"
-              class="group-hover/collection:scale-100 group-hover/collection:opacity-100 scale-50 opacity-0 duration-300 ease-in-out inline-block"
-            >
-              {% render 'btn-secondary', src: 'View Collection' %}
-            </a>
-          </div>
+          <a
+            href="{{ card_collection.url }}"
+            rel="nofollow"
+            class="group-hover/collection:scale-100 group-hover/collection:opacity-100 scale-50 opacity-0 duration-300 ease-in-out inline-block group-hover/collection:h-auto h-0 w-fit"
+          >
+            {% render 'btn-secondary', src: 'View Collection' %}
+          </a>
         </div>
       </div>
     </div>

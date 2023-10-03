@@ -31,7 +31,7 @@
 {% assign blog = section.settings.featured_blog %}
 <section
   id="home-blog"
-  class="{{ section.id }} {% if section.settings.slider_or_grid == 'grid' %} h-[100dvh] overflow-auto {% endif %}"
+  class="{{ section.id }} {% if section.settings.slider_or_grid == 'grid' %} h-full lg:h-[100dvh] overflow-auto {% endif %}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto sm:py-10 py-8">
@@ -46,7 +46,7 @@
                 <div class="left-0 stickey-content w-full sticky top-36 2xl:top-56">
                   <div class="max-w-[745px] mx-auto flex items-center lg:items-start text-center lg:text-left gap-5 flex-col">
                     <h3 style="color:{{ section.settings.content_color }}">
-                      {{ section.settings.stickey_content }}
+                      {{ section.settings.sticky_content }}
                     </h3>
                     <a class="block" href="{{ blog.url }}">{% render 'btn-secondary', src: 'View all our Blogs' %}</a>
                   </div>
@@ -93,7 +93,7 @@
                 {% render 'btn-swiper' %}
               </div>
             </div>
-            <div class="swiper-pagination mt-[40px]"></div>
+            <div class="swiper-pagination !mt-[60px]"></div>
           </div>
         {% endif %}
       </div>
@@ -191,9 +191,9 @@
     },
     {
       "type": "text",
-      "id": "stickey_content",
-      "label": "t:section.home-blog.settings.stickey_content",
-      "info": "Stickey content will only visible when a.Blog in Grid Row = 2 and b.Products show settings = grid settings",
+      "id": "sticky_content",
+      "label": "t:section.home-blog.settings.sticky_content.label",
+      "info": "t:section.home-blog.settings.sticky_content.info",
       "default": "Read what excites you more, visit our blog"
     },
     {

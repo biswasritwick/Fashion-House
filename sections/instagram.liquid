@@ -28,7 +28,7 @@
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image_block' %}
-            <div class="card w-full h-[520px] lg:group/image">
+            <div class="card w-full md:max-h-[420px] max-h-[360px] lg:max-h-[520px] lg:group/image">
               <a href="{{ block.settings.link }}" rel="nofollow" class="h-full inline-block w-full">
                 <figure class="w-full overflow-hidden h-full">
                   {% if block.settings.image != blank %}
