@@ -1120,13 +1120,18 @@ summary::marker{
 
 .mega-item-main .mega-top{
   opacity: 0;
-  transition: .5s ease;
-  transform: translateY(-100%);
+  transition: .5s ease .5s;
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  transform-origin: top;
+}
+
+.mega-item-main .mega-top > *{
+  transform: scaleY(1);
 }
 
 .mega-item-main.mega_item_active .mega-top{
   opacity: 1;
-  transform: translateY(0);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .mega_item_active .mega-map iframe{
