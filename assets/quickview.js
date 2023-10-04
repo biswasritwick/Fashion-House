@@ -122,20 +122,9 @@ function quickView(product_handle){
                 optionsList.append(field)
             })
             
-            // Quantity Update
+            
 
-            let quantityBtns = quickViewModal.querySelectorAll(".quantity-counter button")
-
-            quantityBtns.forEach(btn=>{
-                btn.addEventListener("click",(e)=>{
-                    let inputVal = btn.parentElement.querySelector("input")
-                    let quantityVal = document.querySelector("#qv_quantity_count")
-                    setTimeout(()=>{
-                         quantityVal.textContent = inputVal.value;
-                     },50)
-
-                })
-            })
+    
 
             document.querySelectorAll("#quickview_options input[type='radio']").forEach(radio => {
                 radio.addEventListener('change',()=>{

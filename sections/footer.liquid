@@ -53,7 +53,7 @@
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     <div class="grid grid-cols-12 relative">
       <ul
-        class="col-span-12 xl:col-span-6 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-16 global_border_color"
+        class="col-span-12 xl:col-span-6 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-0 2xl:pr-16 global_border_color"
       >
         <li>
           <h3>
@@ -61,7 +61,7 @@
           </h3>
         </li>
         <li>
-          <div class="sm:w-2/3 xl:w-1/2 xl:mx-0 mx-auto relative">
+          <div class="sm:w-2/3 xl:w-1/2 xl:mx-0 mx-auto relative ">
             <p class="font-bold">Subscribe to our newsletter</p>
             {% form 'customer', class: 'w-full flex flex-col gap-2 mt-4' %}
               <input
@@ -69,7 +69,7 @@
                 name="contact[tags]"
                 value="newsletter"
               >
-              <div class="overflow-hidden w-full flex relative rounded-lg newsletter-form">
+              <div class="overflow-hidden w-full flex relative rounded-md newsletter-form">
                 <span class="footer_content absolute left-0 top-0 w-full h-full opacity-20"></span>
                 <input
                   id="NewsletterForm--{{ section.id }}"
@@ -148,8 +148,8 @@
         </li>
       </ul>
 
-      <div class="col-span-12 xl:col-span-6 footer_menu_div flex justify-center items-center">
-        <ul class="text-left grid md:grid-cols-4 grid-cols-2 2xl:gap-16 gap-5 min-w-[320px] md:min-w-[640px] xl:min-w-auto">
+      <div class="col-span-12 xl:col-span-6 footer_menu_div flex xl:justify-start justify-center xl:pl-5 pl-0 items-center">
+        <ul class="text-left grid md:grid-cols-4 grid-cols-2 2xl:gap-16 gap-12 min-w-[320px] md:min-w-[640px] xl:min-w-auto">
           {% for block in section.blocks %}
             {% case block.type %}
               {% when 'page_links' %}

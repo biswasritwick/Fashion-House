@@ -54,7 +54,7 @@
     {% if collections.size > 0 %}
       {%- paginate collections by section.settings.number_of_items -%}
         <ul
-          class="collection-list grid grid-cols-12 gap-5"
+          class="collection-list grid grid-cols-12 gap-5 lg:mt-0 mt-5"
           role="list"
         >
           {%- for collection in collections -%}

@@ -35,8 +35,12 @@
             <textarea name="contact[body]" id="message" placeholder="Your question here"></textarea>
           </div>
 
-          <div class="flex items-center justify-center lg:justify-end gap-3">
+          <div class="flex items-center justify-center gap-6">
             {% render 'btn-primary', src: 'Submit', type: 'submit' %}
+            <button type="reset" class="question_close flex items-center justify-center gap-3">
+              <span>{% render 'icon-close-thin' %}</span>
+              {{ 'main-addresses.cancel' | t }}
+            </button>
           </div>
         {% endform %}
       </div>
