@@ -47,7 +47,7 @@ btns.forEach(btn=>{
     btn.addEventListener("click",(e)=>{
         let quickViewModal = document.querySelector("#quickView")
         let product = btn.getAttribute("data-handle")
-        if(product){
+        if(product){            
             quickViewModal.classList.add("quickview_active")
             quickView(product)
         }

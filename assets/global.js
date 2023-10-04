@@ -1,24 +1,3 @@
-if(document.querySelector("#cartDrawer")){
-    let cartClose = document.querySelector("#cartClose")
-    let cartBtn = document.querySelectorAll(".cart_drawer_btn")
-    let cartDrawer = document.querySelector("#cartDrawer")
-    if(cartBtn){
-        cartBtn.forEach(btn=>{
-          btn.addEventListener("click",(e)=>{
-              cartDrawer.classList.toggle("hidden")
-          })
-        })
-        cartClose.addEventListener("click",(e)=>{
-            cartDrawer.classList.add("hidden")
-        })
-        document.addEventListener("keyup",(e)=>{
-          if(e.key === "Escape" ) {
-            cartDrawer.classList.add("hidden")
-          }
-        })    
-    }
-}
-
 // Page Loader
 
 window.addEventListener("load",(e)=>{

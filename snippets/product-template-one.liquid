@@ -393,7 +393,7 @@
                             class="cursor-pointer flex items-center gap-3  question_btn font-semibold"
                           >
                             {% render 'icon-question', class: 'w-5 h-5 stroke' %}
-                            {% render 'hover-link', src: 'Ask a Question' %}  
+                            {% render 'hover-link', src: 'Ask a Question' %}
                           </span>
 
                           <span
@@ -570,7 +570,7 @@
                           >
                             <p class="font-semibold !text-[1rem]">
                               {{ 'main-product.quantity' | t }}
-                              <span id="total-count" style="font-weight:500">1</span>
+                              <span id="total-count" style="font-weight:500"></span>
                             </p>
                             {% render 'quantity-box' %}
                           </div>
@@ -707,11 +707,11 @@
                           >
                             <button
                               type="submit"
-                              class="flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary min-w-[240px] h-[52px]"
+                              class="flex items-center product-add btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary min-w-[240px] h-[52px]"
                             >
                               <span class="overlay"></span>
-                              <span class="text">
-                                <span class="product-add">
+                              <span>
+                                <span class="text">
                                   {% if variant.available == true %}
                                     {{ 'main-product.add_cart' | t }}
                                   {% else %}
@@ -805,6 +805,9 @@
 </section>
 
 <script defer>
+  
+  
+  
     
 
 
@@ -862,6 +865,7 @@ break
 
 return pass
 })
+
 // Change Product Variant ID
 
 radio.closest("fieldset").querySelector(".option_value").innerHTML = radio.value
@@ -875,6 +879,7 @@ let pickupVariant = document.querySelector(".pickup-availability-variant")
 if(pickupVariant){
 pickupVariant.innerHTML = matchedVariant.title;
 }
+
 // Change Variant Image
 
 if(matchedVariant.featured_image){
@@ -924,7 +929,7 @@ let buy = document.querySelector(".single-product-purchase .product-buy");
 let additionCheckout = document.querySelector(".single-product-purchase .additional-checkout-buttons");
 
 if(matchedVariant.available){
-add.textContent = "Add to Cart"
+add.querySelector(".text").textContent = "Add to Cart"
 buy.textContent = "Buy Now"
 if(additionCheckout){
 additionCheckout.classList.remove("disabled");
@@ -932,7 +937,7 @@ additionCheckout.classList.remove("disabled");
 buy.disabled = false;
 add.disabled = false;
 }else{
-add.textContent = "Out of Stock"
+add.querySelector(".text").textContent = "Out of Stock"
 add.disabled = true;
 buy.textContent = "Out of Stock"
 buy.disabled = true;
@@ -1058,6 +1063,20 @@ function productScroll(){
 
 productScroll();
 
+
+// Quantity Update
+
+let quantityBtns = document.querySelectorAll("#main-product .quantity-counter button")
+
+quantityBtns.forEach(btn=>{
+  btn.addEventListener("click",(e)=>{
+    setTimeout(()=>{
+      let quantityVal = btn.parentElement.querySelector("input[name=quantity]").value
+      document.querySelector("#main-product #total-count").innerHTML = quantityVal
+    },50)
+  })
+})
+
 // Zoom Feature
 
 function productZoomFeature(){
@@ -1121,8 +1140,6 @@ if(productImages){
 };
 
 productZoomFeature();
-
-
 
 
 

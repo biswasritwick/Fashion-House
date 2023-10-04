@@ -42,18 +42,19 @@ function cartDrawerMoneyFormat(cents, format) {
   return formatString.replace(placeholderRegex, value);
 };
 
+async function cartFunctions(){
+
 // Quantity Update
 
 const cartDrawerBtns = document.querySelectorAll('.quantity-counter-drawer button');
 let drawerForm = document.querySelector('.cart-drawer-form');
 
-
 cartDrawerBtns.forEach((btn) => {
+  const isPlus = btn.classList.contains("increase");
+  const input = btn.parentElement.querySelector("input")
+  const value = Number(input.value)
+  const key = btn.closest(".cart-item-drawer").getAttribute("data-key")
   btn.addEventListener('click', (e) => {
-    const isPlus = btn.classList.contains("increase");
-    const input = btn.parentElement.querySelector("input")
-    const value = Number(input.value)
-    const key = btn.closest(".cart-item-drawer").getAttribute("data-key")
     
     if(isPlus){
       const newValue = value + 1
@@ -64,7 +65,11 @@ cartDrawerBtns.forEach((btn) => {
       input.value = newValue
       changeItemQuantity(key,newValue)
     }
+    
   });
+  input.addEventListener("keyup",(e)=>{
+    changeItemQuantity(key,input.value)
+  })
 });
 
 let cartDrawerGoal = document.querySelector(".cart-drawer-goal")
@@ -90,6 +95,7 @@ document.querySelectorAll(".drawer-trash-item").forEach(remove => {
       if(res.data.items.length === 0){
        document.querySelector(".cart-drawer-header").remove();
        document.querySelector(".cart-drawer-form").remove();
+       cartCountUpdate(res.data.item_count);
        document.querySelector(".cart-drawer-empty").style.display = "flex";     
        document.querySelector(".cart-drawer-empty").classList.add("drawer_empty_main")
        document.querySelectorAll(".cart-icon-status").forEach(icon=>{
@@ -98,6 +104,7 @@ document.querySelectorAll(".drawer-trash-item").forEach(remove => {
       }else{
         const format = document.querySelector(".cart_drawer_main [data-money-format]").getAttribute("data-money-format")
         const itemsQuantity = res.data.item_count
+        cartCountUpdate(res.data.item_count);
         const itemsSubtotalPrice = cartDrawerMoneyFormat(res.data.items_subtotal_price, format)
         const totalDiscount = cartDrawerMoneyFormat(res.data.total_discount,format)
         const totalPrice = cartDrawerMoneyFormat(res.data.total_price,format)
@@ -157,6 +164,7 @@ function changeItemQuantity(key,quantity){
       const format = document.querySelector(".cart_drawer_main [data-money-format]").getAttribute("data-money-format")
 
       const itemQuantity = res.data.item_count;
+      cartCountUpdate(res.data.item_count);
       const itemsSubtotalPrice = cartDrawerMoneyFormat(res.data.items_subtotal_price, format)
       const totalDiscount = cartDrawerMoneyFormat(res.data.total_discount,format)
       const totalPrice = cartDrawerMoneyFormat(res.data.total_price,format)
@@ -185,4 +193,92 @@ cartItems.forEach(item => {
 
 lineItemPrice();
 
+if(document.querySelector("#cartDrawer")){
+  let cartClose = document.querySelector("#cartClose")
+  let cartBtn = document.querySelectorAll(".cart_drawer_btn")
+  let cartDrawer = document.querySelector("#cartDrawer")
+  if(cartBtn){     
+      cartClose.addEventListener("click",(e)=>{
+          cartDrawer.classList.remove("cart_active")
+      })
+      document.addEventListener("keyup",(e)=>{
+        if(e.key === "Escape" ) {
+          cartDrawer.classList.remove("cart_active")
+        }
+      })    
+  }
+}
 
+}
+
+if(document.querySelector("#cartDrawer")){
+  let cartBtn = document.querySelectorAll(".cart_drawer_btn")
+  let cartDrawer = document.querySelector("#cartDrawer")
+  if(cartBtn){
+      cartBtn.forEach(btn=>{
+        btn.addEventListener("click",(e)=>{
+            cartDrawer.classList.toggle("cart_active")
+        })
+      })       
+  }
+}
+
+cartFunctions();
+// Update Cart Drawer
+
+async function updateCartDrawer(){
+  const res  = await fetch("/?section_id=cart-drawer")
+  const text = await res.text();
+
+  const html = document.createElement("div")
+  html.innerHTML = text
+
+  let newBox = html.querySelector("#cartDrawer").innerHTML
+  document.querySelector("#cartDrawer").innerHTML = newBox;
+
+}
+
+// Ajax Add to Cart
+
+const addToCartForms = document.querySelectorAll("form[action='/cart/add']")
+
+addToCartForms.forEach(form=>{
+  form.addEventListener("submit",async (e)=>{
+    e.preventDefault();
+    await fetch("/cart/add",{
+      method: "post",
+      body: new FormData(form)
+    });
+
+   const res = await fetch("/cart.json")
+   const cart = await res.json();
+
+   console.log(cart)
+   
+  cartCountUpdate(cart.item_count);
+
+   form.querySelector(".product-add .text").innerText = "Added to Cart!"
+   setTimeout(()=>{
+     form.querySelector(".product-add .text").innerText = "Add to Cart"     
+   },10000)
+   
+   await updateCartDrawer();
+
+   await cartFunctions();
+
+   document.querySelector("#cartDrawer").classList.add("cart_active")
+
+  })
+})
+
+function cartCountUpdate(count){
+  document.querySelectorAll(".cart_count").forEach(el=>{
+    if(count > 0){
+      el.textContent = count;
+      el.classList.remove("hidden")
+    }else{
+      el.textContent = count;
+      el.classList.add("hidden")
+    }
+   })
+}

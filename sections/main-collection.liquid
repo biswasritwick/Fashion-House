@@ -85,30 +85,40 @@
           <div
             class="pt-6"
             x-data="
-                      {
-                        loading: false,
-                        filterCollection(event){
-                           let handle = event.target.getAttribute('data-handle')
-                           fetch('/collections/' + handle)
-              .then(response => response.text())
-              .then(data => {
-               let html_div = document.createElement('div');
-               html_div.innerHTML = data;
-               let html_dom = html_div.querySelector('#productGridContainer').innerHTML;
-               let html_banner = html_div.querySelector('#productBanner').innerHTML;
-               let html_filter = html_div.querySelector('#collection_filter_main').innerHTML;
-               let title = html_div.querySelector('#collectionTitle').innerHTML;
-               document.querySelector('header').setAttribute('class','w-full py-4 duration-150 ease-in-out sticky-header absolute top-0 z-[899]')
-               document.querySelector('#productGridContainer').innerHTML = html_dom;
-               document.querySelector('#productBanner').innerHTML = html_banner;
-               document.querySelector('#collection_filter_main').innerHTML = html_filter;
-               document.querySelector('#collectionTitle').innerHTML = title;
-               history.replaceState(null,null, '/collections/' + handle);
+                             {
+                               loading: false,
+                               filterCollection(event){
+                                  let handle = event.target.getAttribute('data-handle')
+                                  fetch('/collections/' + handle)
+                     .then(response => response.text())
+                     .then(data => {
+                      let html_div = document.createElement('div');
+                      html_div.innerHTML = data;
+                      let html_dom = html_div.querySelector('#productGridContainer').innerHTML;
+                      let html_banner = html_div.querySelector('#productBanner').innerHTML;
+                      let html_filter = html_div.querySelector('#collection_filter_main').innerHTML;
+                      let title = html_div.querySelector('#collectionTitle').innerHTML;
+                      document.querySelector('header').setAttribute('class','w-full py-4 duration-150 ease-in-out sticky-header absolute top-0 z-[899]')
+                      document.querySelector('#productGridContainer').innerHTML = html_dom;
+                      document.querySelector('#productBanner').innerHTML = html_banner;
+                      document.querySelector('#collection_filter_main').innerHTML = html_filter;
+                      document.querySelector('#collectionTitle').innerHTML = title;
+                      history.replaceState(null,null, '/collections/' + handle);
+                      document.querySelectorAll('#productGridContainer .quick_view_btn').forEach((btn,index)=>{
+               btn.addEventListener('click',(e)=>{
+                 let quickViewModal = document.querySelector('#quickView')
+               let product = btn.getAttribute('data-handle')
+               if(product){
+                   quickViewModal.classList.add('quickview_active')
+                   quickView(product)
+               }
+               })
               })
-              .catch(error => console.log('Error:', error))
-              .finally(() => loading = false)
-                        }
-                      }
+                     })
+                     .catch(error => console.log('Error:', error))
+                     .finally(() => loading = false)
+                               }
+                             }
             "
           >
             {% render 'loader' %}
