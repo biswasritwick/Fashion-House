@@ -1,4 +1,4 @@
-@media screen and (max-width:1366px){
+@media screen and (max-width:1440px){
   :root{
     --h1-font-size:4.5rem;
     --h2-font-size:7.25rem;
@@ -8,6 +8,48 @@
     --h6-font-size:1.125rem;
     --p-font-size:1rem;
   }
+
+  body {
+    font-size: var(--p-font-size);
+  }
+  
+  h1{
+    font-family: var(--header-font-family);
+    font-size: var(--h1-font-size) !important;
+    font-weight: 400;
+  }
+  h2{
+    font-family: var(--header-font-family);
+    font-size: var(--h2-font-size) !important;
+    font-weight: 400;
+  }
+  h3{
+    font-family: var(--header-font-family);
+    font-size: var(--h3-font-size) !important;
+    font-weight: 500;
+  }
+  h4{
+    font-family: var(--header-font-family);
+    font-size: var(--h4-font-size) !important;
+    font-weight: 500;
+  }
+  h5{
+    font-family: var(--header-font-family);
+    font-size: var(--h5-font-size) !important;
+    font-weight: 400;
+  }
+  h6{
+    font-family: var(--body-font-family);
+    font-size: var(--h6-font-size) !important;
+    font-weight: 600;
+  }
+  
+  a,p{
+    font-family: var(--body-font-family);
+    font-size: var(--p-font-size) !important;
+  }      
+  
+
 }
 
 @media screen and (min-width:1536px){
@@ -145,6 +187,7 @@
 @media screen and (max-width:640px){
   :root{
         --h1-font-size:2.5rem;
+        --h2-font-size:3.875rem; 
         --h3-font-size:2rem;
         --h4-font-size:1.5rem;
         --h5-font-size:1.125rem;
@@ -199,5 +242,13 @@
     
 } 
 
-
-      
+@media screen and (max-width:540px){
+  :root{
+    --h2-font-size:3.875rem; 
+  }
+  h2{
+    font-family: var(--header-font-family);
+    font-size: var(--h2-font-size) !important;
+    font-weight: 400;
+  }
+}
