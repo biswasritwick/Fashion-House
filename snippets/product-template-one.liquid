@@ -570,7 +570,7 @@
                           >
                             <p class="font-semibold !text-[1rem]">
                               {{ 'main-product.quantity' | t }}
-                              <span id="total-count" style="font-weight:500">1</span>
+                              <span id="total-count" style="font-weight:500"></span>
                             </p>
                             {% render 'quantity-box' %}
                           </div>
@@ -806,6 +806,8 @@
 
 <script defer>
   
+  
+  
     
 
 
@@ -863,6 +865,7 @@ break
 
 return pass
 })
+
 // Change Product Variant ID
 
 radio.closest("fieldset").querySelector(".option_value").innerHTML = radio.value
@@ -876,6 +879,7 @@ let pickupVariant = document.querySelector(".pickup-availability-variant")
 if(pickupVariant){
 pickupVariant.innerHTML = matchedVariant.title;
 }
+
 // Change Variant Image
 
 if(matchedVariant.featured_image){
@@ -1059,6 +1063,20 @@ function productScroll(){
 
 productScroll();
 
+
+// Quantity Update
+
+let quantityBtns = document.querySelectorAll("#main-product .quantity-counter button")
+
+quantityBtns.forEach(btn=>{
+  btn.addEventListener("click",(e)=>{
+    setTimeout(()=>{
+      let quantityVal = btn.parentElement.querySelector("input[name=quantity]").value
+      document.querySelector("#main-product #total-count").innerHTML = quantityVal
+    },50)
+  })
+})
+
 // Zoom Feature
 
 function productZoomFeature(){
@@ -1122,14 +1140,6 @@ if(productImages){
 };
 
 productZoomFeature();
-
-
-
-
-
-
-
-
 
 
 
