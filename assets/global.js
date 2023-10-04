@@ -464,3 +464,24 @@ if(questionBtn){
     }
   })
 }
+
+// Home Blog Sticky
+
+let homeBlog = document.querySelector('#home-blog');
+
+if(homeBlog){
+  window.addEventListener('scroll', (e) => {
+    let divTop = homeBlog.offsetTop;
+    let divBottom = homeBlog.offsetTop + homeBlog.offsetHeight;
+    if (window.scrollY >= divTop && window.scrollY < (divBottom - 650)) {
+      homeBlog.classList.add('blog_sticky_active');
+      homeBlog.classList.remove('blog_sticky_bottom');
+    } else if(window.scrollY > (divBottom - 650)){
+      homeBlog.classList.add('blog_sticky_bottom');
+      homeBlog.classList.remove('blog_sticky_active');
+    }else{      
+      homeBlog.classList.remove('blog_sticky_active');
+      homeBlog.classList.remove('blog_sticky_bottom');
+    }
+  });
+}
