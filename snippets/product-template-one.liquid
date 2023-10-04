@@ -9,13 +9,12 @@
     stroke: var(--global-font-color);
   }
   .product-block-wrapper form > div > div:nth-last-child(2):before {
-    background-color: var(--global-font-color);
+    background-color: var(--global-border-color);
     height: 1px;
     width: 100%;
     display: block;
     content: '';
     margin-bottom: 20px;
-    opacity: 0.5;
   }
   .info_div .info_desc {
     display: none;
@@ -48,13 +47,13 @@
   }
 {% endstyle %}
 <!-- Single Product -->
-<section class="single_product_main xl:py-0 py-5 border-t border-b">
+<section class="single_product_main xl:py-0 py-5 border-t border-b global_border_color">
   <div
     class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
     id="single_product_div"
   >
     <div class="grid grid-cols-12 gap-5 xl:gap-0">
-      <div class="col-span-12 xl:col-span-6 xl:border-r xl:p-10" id="product_main_left">
+      <div class="col-span-12 xl:col-span-6 xl:border-r xl:p-10 global_border_color" id="product_main_left">
         <div class="xl:hidden mobile_images">
           <div class="swiper singleProductSwiper md:!py-[20px] overflow-hidden mb-6 h-[300px] md:h-[520px]">
             <div class="swiper-wrapper">
@@ -371,11 +370,11 @@
                       {% when 'features' %}
                         <div {{ block.shopify_attributes }} class="features_div flex items-center">
                           {% if product.metafields.custom.product_features.value != blank %}
-                            <div class="lg:flex lg:items-center lg:justify-between gap-3 md:gap-7 w-full grid grid-cols-2 lg:overflow-x-scroll scrollbar-none">
+                            <div class="sm:flex sm:items-center sm:justify-between gap-3 md:gap-7 w-full grid grid-cols-2 overflow-x-scroll scrollbar-none mb-[-6px]">
                               {% for item in product.metafields.custom.product_features.value limit: 6 %}
                                 <div class="flex items-center gap-3">
                                   {{ item.image | image_url: width: 100 | image_tag: class: 'w-6 h-6 object-contain' }}
-                                  <p class="whitespace-nowrap font-semibold tracking-wide">{{ item.title }}</p>
+                                  <p class="whitespace-nowrap  tracking-wide">{{ item.title }}</p>
                                 </div>
                               {% endfor %}
                             </div>

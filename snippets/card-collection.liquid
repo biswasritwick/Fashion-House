@@ -6,9 +6,15 @@
     height: {{ section.settings.cards_height }}px;
   }
 
-  @media only screen and (max-width: 768px) {
+  @media only screen and (max-width: 1024px) {
     .collection_card_main {
-      height: 330px;
+      height: 400px;
+    }
+  }
+
+  @media only screen and (max-width: 639px) {
+    .collection_card_main {
+      height: 320px;
     }
   }
 {% endstyle %}

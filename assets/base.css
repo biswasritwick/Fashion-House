@@ -278,10 +278,12 @@ textarea{
   stroke: var(--global-font-color) !important;
 }
 
-.scrollbar-none::-webkit-scrollbar-thumb{
+.scrollbar-none::-webkit-scrollbar-thumb,
+.scrollbar-none:hover::-webkit-scrollbar-thumb{
   height: 0 !important;
   width: 0 !important;
   background: transparent;
+  cursor: pointer;
 }
 
 .overflow-x-scroll::-webkit-scrollbar {
@@ -1407,7 +1409,7 @@ svg.prev-arrow{
 }
 
 .product-variant-option label{
-  padding: 10px 24px;
+  padding: 6px 26px;
   border-radius: var(--variant-pill-radius);
   border: var(--variant-pill-border-thickness) solid var(--form-border-color);
   transition: .3s ease;
