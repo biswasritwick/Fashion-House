@@ -162,6 +162,7 @@ let productSlider = document.querySelectorAll(".productSwiper");
     const productZoomSwiper = new Swiper(`.productZoomSwiper`, {
       slidesPerView: 2,
       spaceBetween: 20,
+      allowTouchMove:false,
       navigation: {
         nextEl: '.productZoomSwiper .swiper-button-next',
         prevEl: '.productZoomSwiper .swiper-button-prev',
@@ -457,5 +458,9 @@ if(questionBtn){
     questionClose.addEventListener("click",(e)=>{
     questionForm.classList.remove("modal_active")
   })
-
+  window.addEventListener("keyup",(e)=>{
+    if(e.key == "Escape"){
+      questionForm.classList.remove("modal_active")
+    }
+  })
 }

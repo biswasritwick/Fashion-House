@@ -75,7 +75,7 @@ function quickView(product_handle){
         if(product.compare_at_price != product.price && product.compare_at_price > 0){
             compareAtPrice = document.createElement("span")
             compareAtPrice.innerText = quickMoneyFormat(product.compare_at_price,format)
-            compareAtPrice.classList.add("line-through")
+            compareAtPrice.setAttribute("class","line-through opacity-70")
             price.prepend(compareAtPrice)
         }
         if(product.available == true){

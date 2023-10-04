@@ -35,7 +35,7 @@
                       loading: 'lazy',
                       sizes: '100',
                       widths: '165, 360, 535, 750, 1070, 1500',
-                      class: 'object-cover w-full lg:h-[700px] sm:h-[620px] h-[320px]'
+                      class: 'object-cover w-full lg:max-h-[800px] max-h-full lg:h-full sm:h-[400px] h-[320px]'
                   }}
                 {% else %}
                   {{
@@ -46,8 +46,8 @@
               </div>
             </div>
           {% when 'form' %}
-            <div {{ block.shopify_attributes }} class="lg:w-1/2 w-full login_form">
-              <div class="w-full relative overflow-hidden max-w-[760px] mx-auto p-10" id="login_form">
+            <div {{ block.shopify_attributes }} class="lg:w-1/2 w-full login_form py-10">
+              <div class="w-full relative overflow-hidden max-w-[760px] mx-auto px-5" id="login_form">
                 <div class="flex flex-col gap-2 lg:gap-3  text-left">
                   <h3>{{ block.settings.title }}</h3>
                   {{ block.settings.description }}
@@ -122,7 +122,7 @@
                   %}
                 </div>
               </div>
-              <div class="reset-password-container hidden max-w-[760px] mx-auto w-full h-full z-[99] px-5 md:px-10 py-[20px]">
+              <div class="reset-password-container hidden max-w-[760px] mx-auto w-full h-full z-[99] px-5">
                 {% form 'recover_customer_password' %}
                   <h3 class="text-[1.5rem] md:text-[2rem] lg:text-[2.5rem] mb-4">
                     {{ 'main-login.forgot_pw' | t }}

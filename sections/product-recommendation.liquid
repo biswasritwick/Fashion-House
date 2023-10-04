@@ -202,6 +202,16 @@
             },
           });
         }
+        document.querySelectorAll('.recommendedSwiper .quick_view_btn').forEach((btn, index) => {
+          btn.addEventListener('click', (e) => {
+            let quickViewModal = document.querySelector('#quickView');
+            let product = btn.getAttribute('data-handle');
+            if (product) {
+              quickViewModal.classList.add('quickview_active');
+              quickView(product);
+            }
+          });
+        });
       })
       .catch((e) => {
         console.error(e);

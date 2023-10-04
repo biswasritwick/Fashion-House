@@ -147,7 +147,11 @@
                         class="product-single__media relative overflow-hidden cursor-pointer h-[300px] lg:h-[1000px]"
                         data-media-id="{{ media.id }}"
                       >
-                        {{ media | image_url: width: 2048, height: 2048 | image_tag: class: 'w-full h-full' }}
+                        {{
+                          media
+                          | image_url: width: 2048, height: 2048
+                          | image_tag: class: 'w-full h-full object-cover'
+                        }}
                       </div>
                     {% else %}
                       <div
@@ -157,7 +161,7 @@
                         {{
                           media
                           | image_url: width: 2048, height: 2048
-                          | image_tag: class: 'w-full h-full  cursor-pointer'
+                          | image_tag: class: 'w-full h-full object-cover cursor-pointer'
                         }}
                       </div>
                     {% endif %}
@@ -173,7 +177,10 @@
                       class="product-single__media relative overflow-hidden h-[300px] lg:h-[520px]"
                       data-media-id="{{ media.id }}"
                     >
-                      {{ media | video_tag: controls: true, class: 'w-full h-full bg-black cursor-pointer' }}
+                      {{
+                        media
+                        | video_tag: controls: true, class: 'w-full h-full bg-black cursor-pointer object-cover'
+                      }}
                     </div>
                   {% when 'model' %}
                     <div
@@ -228,7 +235,7 @@
                               {{
                                 media
                                 | image_url: width: 2048, height: 2048
-                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] bg-[f5f5f5]'
+                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] bg-gray-300 object-contain'
                               }}
                             </div>
                           {% else %}
@@ -239,7 +246,7 @@
                               {{
                                 media
                                 | image_url: width: 2048, height: 2048
-                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] bg-[#f5f5f5]'
+                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] bg-gray-300 object-contain'
                               }}
                             </div>
                           {% endif %}
@@ -248,14 +255,23 @@
                             class="product-single__media relative h-full overflow-hidden"
                             data-media-id="{{ media.id }}"
                           >
-                            {{ media | external_video_tag: class: 'w-full h-full h-[300px] lg:h-[520px]' }}
+                            {{
+                              media
+                              | external_video_tag:
+                                class: 'w-full h-full h-[300px] lg:h-[520px] object-contain bg-black'
+                            }}
                           </div>
                         {% when 'video' %}
                           <div
                             class="product-single__media relative h-full overflow-hidden"
                             data-media-id="{{ media.id }}"
                           >
-                            {{ media | video_tag: controls: true, class: 'w-full bg-black h-[300px] lg:h-[520px]' }}
+                            {{
+                              media
+                              | video_tag:
+                                controls: true,
+                                class: 'w-full bg-black h-[300px] lg:h-[520px] object-contain'
+                            }}
                           </div>
                         {% when 'model' %}
                           <div
@@ -710,14 +726,13 @@
                               class="flex items-center product-add btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary min-w-[240px] h-[52px]"
                             >
                               <span class="overlay"></span>
-                              <span>
-                                <span class="text">
-                                  {% if variant.available == true %}
-                                    {{ 'main-product.add_cart' | t }}
-                                  {% else %}
-                                    {{ 'main-product.out_of_stock' | t }}
-                                  {% endif %}
-                                </span>
+                              <span class="text">
+                                {% if variant.available == true %}
+                                  {{ 'main-product.add_cart' | t }}
+                                {% else %}
+                                  {{ 'main-product.out_of_stock' | t }}
+                                {% endif %}
+
                                 <span class="pl-4 relative">
                                   {% for i in (1..2) %}
                                     {% liquid
@@ -805,6 +820,30 @@
 </section>
 
 <script defer>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   
@@ -1116,8 +1155,10 @@ if(productImages){
 
     item.addEventListener('click', (e) => {
      img.classList.toggle("image-zoom-active");
+     img.style.transition = ".5s ease";
     })   
     item.addEventListener('mousemove', (e) => {
+      img.style.transition = "0s ease";
       img.style.transformOrigin = `${((e.pageX - item.getBoundingClientRect().left) / item.offsetWidth) * 100 + '% ' + ((e.pageY - item.getBoundingClientRect().top) / item.offsetHeight) * 100 +'%'}`
       
     })    
@@ -1140,6 +1181,30 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

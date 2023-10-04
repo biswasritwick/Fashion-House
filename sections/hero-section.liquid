@@ -1,4 +1,4 @@
-{% style %} 
+{% style %}
   .shopify-section-{{ section.id }}{
       height: 100dvh;
       margin-top: {{ section.settings.section_margin_top }};
@@ -13,14 +13,14 @@
       justify-content: {{ section.settings.text_alignment }};
       align-items: center;
   }
-  .swiper-slide-active .advertisement-box{
-    transform: translate(0px, 0px);
-    transition: .5s ease .9s;
-    opacity: 1;
-  }
-  .advertisement-box{
+  .swiper-slide .advertisement-box{
     transform: translate(0px, 60px);
+    transition: 1s ease;
     opacity: 0;
+  }
+  .swiper-slide.swiper-slide-active .advertisement-box{
+    transform: translate(0px, 0px);
+    opacity: 1;
   }
   .page-title{
       color: {{ block.settings.color }} !important;
@@ -58,11 +58,17 @@
             {% when 'title' %}
               <div class="swiper-slide">
                 {% if block.settings.title != blank %}
-                  <div class="card  flex h-full flex-col gap-y-5 items-center relative" style="background: url('{{ block.settings.card_background | image_url }}');">
-                    <span class="absolute top-0 left-0 w-full h-full pointer-events-none" style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"></span>
+                  <div
+                    class="card  flex h-full flex-col gap-y-5 items-center relative"
+                    style="background: url('{{ block.settings.card_background | image_url }}');"
+                  >
+                    <span
+                      class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                      style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
+                    ></span>
                     <div>
                       <h2 class="z-10 relative px-10" style="color:{{ block.settings.color }}!important;">
-                      {{ block.settings.title }}
+                        {{ block.settings.title }}
                       </h2>
                       {% if block.settings.button != blank %}
                         <a class="z-10 relative" href="{{ block.settings.button_url }}" rel="nofollow">
@@ -106,7 +112,7 @@
                     ></video>
                   {% endif %}
                   <div class="absolute bottom-0 left-0 w-full h-auto advertisement-box">
-                        {% render 'hero-advertisement', id_name: block.settings %}
+                    {% render 'hero-advertisement', id_name: block.settings %}
                   </div>
                 </div>
               </div>
@@ -350,43 +356,54 @@
 
 {% javascript %}
   let box = document.querySelectorAll('.advertisement-box');
-  if(box){
-    box.forEach(item =>{
-        item.querySelector('.close-btn').addEventListener("click", ()=>{
-            item.style.display = "none";
-        })
-    })
+  if (box) {
+    box.forEach((item) => {
+      item.querySelector('.close-btn').addEventListener('click', () => {
+        item.style.display = 'none';
+      });
+    });
   }
- 
-  var heroSwiper = new Swiper('.heroSwiper', {
-    direction: 'vertical',
-    mousewheel: true,
-    slidesPerView: 1,
-    speed: 1000,
-    pagination: {
-      el: '.heroSwiper .swiper-pagination',
-      clickable: true,
-    },
-  });
+  var mediaQuery = window.matchMedia('(max-width: 980px)');
 
-  let section = document.querySelector('.hero_section');
-  heroSwiper.on('reachEnd', function () {
+  if (mediaQuery.matches) {
+    var heroSwiper = new Swiper('.heroSwiper', {
+      slidesPerView: 1,
+      speed: 1000,
+      pagination: {
+        el: '.heroSwiper .swiper-pagination',
+        clickable: true,
+      },
+    });
+  } else {
+    var heroSwiper = new Swiper('.heroSwiper', {
+      direction: 'vertical',
+      mousewheel: true,
+      slidesPerView: 1,
+      speed: 1000,
+      pagination: {
+        el: '.heroSwiper .swiper-pagination',
+        clickable: true,
+      },
+    });
+
+    let section = document.querySelector('.hero_section');
+    heroSwiper.on('reachEnd', function () {
+      section.addEventListener('wheel', function (e) {
+        if (e.deltaY > 0 && heroSwiper.isEnd) {
+          heroSwiper.mousewheel.disable();
+        } else {
+          window.scrollTo(section.scrollTop, 0);
+          heroSwiper.mousewheel.enable();
+        }
+      });
+    });
+
     section.addEventListener('wheel', function (e) {
-      if (e.deltaY > 0 && heroSwiper.isEnd) {
-        heroSwiper.mousewheel.disable();
-      } else {
+      if (e.deltaY < 0) {
+        heroSwiper.enable();
         window.scrollTo(section.scrollTop, 0);
-        heroSwiper.mousewheel.enable();
+      } else {
       }
     });
-  });
-
-  section.addEventListener('wheel', function (e) {
-    if (e.deltaY < 0) {
-      heroSwiper.enable();
-      window.scrollTo(section.scrollTop, 0);
-    } else {
-    }
-  });
+  }
 {% endjavascript %}
-

@@ -52,9 +52,12 @@ let drawerForm = document.querySelector('.cart-drawer-form');
 cartDrawerBtns.forEach((btn) => {
   const isPlus = btn.classList.contains("increase");
   const input = btn.parentElement.querySelector("input")
-  const value = Number(input.value)
   const key = btn.closest(".cart-item-drawer").getAttribute("data-key")
+  input.addEventListener("keyup",(e)=>{
+    changeItemQuantity(key,input.value)
+  })
   btn.addEventListener('click', (e) => {
+    const value = Number(input.value)
     
     if(isPlus){
       const newValue = value + 1
@@ -67,9 +70,6 @@ cartDrawerBtns.forEach((btn) => {
     }
     
   });
-  input.addEventListener("keyup",(e)=>{
-    changeItemQuantity(key,input.value)
-  })
 });
 
 let cartDrawerGoal = document.querySelector(".cart-drawer-goal")
@@ -261,12 +261,16 @@ addToCartForms.forEach(form=>{
    setTimeout(()=>{
      form.querySelector(".product-add .text").innerText = "Add to Cart"     
    },10000)
-   
+
    await updateCartDrawer();
 
    await cartFunctions();
 
    document.querySelector("#cartDrawer").classList.add("cart_active")
+
+   if(form.closest("#quickView")){
+    form.closest("#quickView").classList.remove("quickview_active")
+   }
 
   })
 })

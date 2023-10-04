@@ -101,6 +101,7 @@ h6{
 a,p{
   font-family: var(--body-font-family);
   font-size:var(--p-font-size);
+  line-height: 1.7 !important;
 }
 
 .header-font{
@@ -430,6 +431,12 @@ header.search-active:after{
   opacity: 1 !important;
   filter: brightness(100%) !important;
 }
+.breadcrumb_main a{
+  font-size:.875rem !important;
+}
+.breadcrumb_main a:hover{
+  text-decoration:underline;
+}
 header.hamburger-active .nav-logo,header.sticky-active .nav-logo{
   display:flex !important;
 }
@@ -584,9 +591,11 @@ background-color: var(--global-font-color);
 
 /* Video Section */
 
-.video_active{
-  z-index: 99;
-  opacity: 1 !important;
+.video_active .video_img{
+  display: none;
+}
+.video_active .video-container{
+ z-index: 999;
 }
 
 /* Button Default */
@@ -692,6 +701,10 @@ button[disabled]{
 
 .hamburger-active .menu-link .link_text{
   transform: translateY(0);
+}
+
+input[type=checkbox]:focus,input[type=radio]:focus{
+  outline: none !important;
 }
 
 .btn-1 {
@@ -941,6 +954,7 @@ transition: .5s;
   margin: 0 !important;
   height: 8px !important;
   width: 40px !important;
+  transition: .5s ease;
   border-radius: 0 !important;
 }
 
@@ -1091,6 +1105,30 @@ summary::marker{
   opacity: 0;
 }
 
+.mega-item-main{
+  opacity: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.mega-item-main.mega_item_active,
+.mega-item-main.mega_item_active:hover{
+  opacity: 1;
+  height: 100%;
+  pointer-events: all;
+}
+
+.mega-item-main .mega-top{
+  opacity: 0;
+  transition: .5s ease;
+  transform: translateY(-100%);
+}
+
+.mega-item-main.mega_item_active .mega-top{
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .mega_item_active .mega-map iframe{
   pointer-events: all;
   opacity: 1;
@@ -1121,11 +1159,18 @@ svg.prev-arrow{
 
 .product-single__media img{
    height: 100%;
-   object-fit: contain;
 }
 
 .product_images .product-single__media img{
   object-fit: cover;
+}
+.product_zoom_main img{
+  object-fit: contain;
+}
+
+.product_zoom_main #variant_slide img{
+  height: 520px;
+  background-color: rgb(209 213 219);
 }
 
 /* Features */
@@ -1316,7 +1361,7 @@ svg.prev-arrow{
 
 /* Product Page */
 
-#variant_slide img{
+.product_images #variant_slide img{
   height: 1000px;
   width: 100%;
   object-fit: cover;
