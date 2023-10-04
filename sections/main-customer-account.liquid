@@ -78,7 +78,7 @@
         {% case block.type %}
           {% when 'account' %}
             <div class="xl:col-span-3 col-span-12 relative" {{ block.shopify_attributes }}>
-              <h6 class="font-semibold">Account Details</h6>
+              <p class="font-semibold">Account Details</p>
               <div
                 class="pt-5 pb-8 flex justify-center flex-col text-left items-start"
                 style="background-color:{{ section.settings.customer_card_bg }}30;"
@@ -132,7 +132,7 @@
               class="xl:col-span-9 col-span-12 relative order-table global_border_color "
               {{ block.shopify_attributes }}
             >
-              <h6 class="font-semibold mb-4">Order History</h6>
+              <p class="font-semibold mb-4">Order History</p>
               <div class="max-h-[380px] overflow-y-auto rounded-md border border-font">
                 {% assign number_of_orders = customer.orders | size %}
                 {% if number_of_orders > 0 %}

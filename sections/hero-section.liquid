@@ -44,6 +44,11 @@
   .hero_section .swiper-pagination-bullet.swiper-pagination-bullet-active {
     background: var(--body-background) !important;
   }
+  @media only screen and (max-width: 1024px){
+    .hero_section .swiper-pagination{
+      display:none
+    }
+  }
 {% endstyle %}
 <section
   class="hero_section shopify-section-{{ section.id }}"
@@ -86,26 +91,24 @@
             {% when 'video' %}
               <div class="swiper-slide">
                 <div class="card relative">
-                  <span
-                    class="absolute top-0 left-0 w-full h-full pointer-events-none"
-                    style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
-                  ></span>
+                  <span class="absolute top-0 left-0 w-full h-full pointer-events-none" style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"></span>
                   {% if block.settings.video != blank %}
                     {{
                       block.settings.video
                       | video_tag: class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: false
                     }}
                   {% else %}
-                    <video
-                      src="{{ 'test-video.mp4' | asset_url }}"
-                      loop="true"
-                      autoplay="true"
-                      controls="true"
-                      loading="lazy"
-                      class="object-cover h-full w-full"
-                    ></video>
+                    <video src="{{ 'test-video.mp4' | asset_url }}" loop="true" autoplay="true" controls="true" loading="lazy" class="object-cover h-full w-full"></video>
                   {% endif %}
-                  <div class="absolute bottom-0 left-0 w-full h-auto advertisement-box">
+                  <div class="absolute z-10 top-0 left-0 w-full h-full">
+                    <div class="h-full w-full justify-center items-center flex flex-col gap-5">
+                      <h2 style="color:{{ block.settings.title_color }};">{{ block.settings.title }}</h2>
+                      {% if block.settings.button_text != blank %}
+                        <a href="{{ block.settings.button_url }}" rel="nofollow">{% render 'btn-secondary', src: block.settings.button_text %}</a>
+                      {% endif %}
+                    </div>
+                  </div>
+                  <div class=" z-20 absolute bottom-0 left-0 w-full h-auto advertisement-box">
                         {% render 'hero-advertisement', id_name: block.settings %}
                   </div>
                 </div>
@@ -239,30 +242,30 @@
         },
         {
           "type": "header",
-          "content": "Advertisement"
+          "content": "t:section.hero-section.blocks.settings.Advertisement"
         },
         {
           "type": "richtext",
           "id": "adr_text",
-          "label": "Advertisement Text",
+          "label": "t:section.hero-section.blocks.settings.adr_text",
           "default": "<p>New Drop coming - 1.00pm EST</p>"
         },
         {
           "type": "color",
           "id": "adr_text_color",
-          "label": "Advertisement Text Color",
+          "label": "t:section.hero-section.blocks.settings.adr_text_color",
           "default": "#fff"
         },
         {
           "type": "color",
           "id": "adr_bg",
-          "label": "Advertisement Background Color",
+          "label": "t:section.hero-section.blocks.settings.adr_bg",
           "default": "#27272A"
         },
         {
           "type": "url",
           "id": "url",
-          "label": "Add Link"
+          "label": "t:section.hero-section.blocks.settings.url"
         }
       ]
     },
@@ -275,6 +278,18 @@
           "type": "video",
           "id": "video",
           "label": "t:section.hero-section.blocks.video"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:section.hero-section.blocks.settings.title",
+          "default": "comfortable"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "t:section.hero-section.blocks.settings.title_color",
+          "default": "#fff"
         },
         {
           "type": "color",
@@ -293,30 +308,45 @@
         },
         {
           "type": "header",
-          "content": "Advertisement"
+          "content": "t:section.hero-section.blocks.settings.button"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "t:section.hero-section.blocks.settings.button_text",
+          "default": "Button"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "t:section.hero-section.blocks.settings.button_url"
+        },
+        {
+          "type": "header",
+          "content": "t:section.hero-section.blocks.settings.Advertisement"
         },
         {
           "type": "richtext",
           "id": "adr_text",
-          "label": "Advertisement Text",
+          "label": "t:section.hero-section.blocks.settings.adr_text",
           "default": "<p>New Drop coming - 1.00pm EST</p>"
         },
         {
           "type": "color",
           "id": "adr_text_color",
-          "label": "Advertisement Text Color",
+          "label": "t:section.hero-section.blocks.settings.adr_text_color",
           "default": "#fff"
         },
         {
           "type": "color",
           "id": "adr_bg",
-          "label": "Advertisement Background Color",
+          "label": "t:section.hero-section.blocks.settings.adr_bg",
           "default": "#27272A"
         },
         {
           "type": "url",
           "id": "url",
-          "label": "Add Link"
+          "label": "t:section.hero-section.blocks.settings.url"
         }
       ]
     }
@@ -357,19 +387,24 @@
         })
     })
   }
- 
+
+  
+  let section = document.querySelector('.hero_section');
   var heroSwiper = new Swiper('.heroSwiper', {
-    direction: 'vertical',
-    mousewheel: true,
     slidesPerView: 1,
     speed: 1000,
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: true,
+    },
     pagination: {
       el: '.heroSwiper .swiper-pagination',
       clickable: true,
     },
-  });
-
-  let section = document.querySelector('.hero_section');
+    direction: "vertical",
+    mousewheel: true,
+    });
+  
   heroSwiper.on('reachEnd', function () {
     section.addEventListener('wheel', function (e) {
       if (e.deltaY > 0 && heroSwiper.isEnd) {
@@ -380,13 +415,7 @@
       }
     });
   });
+    
 
-  section.addEventListener('wheel', function (e) {
-    if (e.deltaY < 0) {
-      heroSwiper.enable();
-      window.scrollTo(section.scrollTop, 0);
-    } else {
-    }
-  });
 {% endjavascript %}
 
