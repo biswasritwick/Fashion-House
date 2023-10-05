@@ -1,86 +1,44 @@
 {% style %}
-   .blog.swiper-button-next {
-     left: 80px;
-   }
-   .card-list .article_card_main:hover .article_card_image img{
-     filter: grayscale(1);
-   }
+    .blog.swiper-button-next {
+      left: 80px;
+    }
+    .card-list .article_card_main:hover .article_card_image img{
+      filter: grayscale(1);
+    }
 
-   .blog_sticky_active .home_blog_left{
-     position: fixed;
-     left: 20px;
-     top: 150px;
-     width: 600px;
-     overflow:auto;
-     height:70vh;
-   }
-   .blog_sticky_bottom .home_blog_left{
-     position: absolute;
-     left: 0;
-     top: auto;
-     bottom: 0;
-     width: 100%;
-   }
-
-  @media screen and (max-width:1600px){
-   .blog_sticky_active .home_blog_left{
-     width:450px;
-   }
-  }
-
-  @media screen and (max-width:1366px){
-   .blog_sticky_active .home_blog_left{
-     width:380px;
-   }
-  }
-
-  @media screen and (max-width:1200px){
-   .blog_sticky_active .home_blog_left,
-   .blog_sticky_bottom .home_blog_left{
-    position: relative;
-     left: auto;
-     top: auto;
-     bottom: auto;
-     width:100%;
-     height:auto;
-   }
-  }
-
-   @media only screen and (min-width: 1200px){
-     {% if section.settings.post_row_limit != 1 %}
-     .card-box .card-list:nth-child(even){
-       margin-top: 40px;
-     }
-     {% endif %}
-   }
-   #home-blog.{{ section.id }}{
-       background-color:{{ section.settings.background_color }};
-     }
-     .article_card_main{
-       transition: .3s ease;
-     }
-     .article_card_main:hover{
-   box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
-   outline: 2px solid var(--gradient-background);
-   }
-   @media only screen and (max-width: 980px){
-     #home-blog{
-       margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
-       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
-       }
-     }
+    @media only screen and (min-width: 1200px){
+      {% if section.settings.post_row_limit != 1 %}
+      .card-box .card-list:nth-child(even){
+        margin-top: 40px;
+      }
+      {% endif %}
+    }
+  .{{ section.id }}{
+        background-color:{{ section.settings.background_color }};
+      }
+      .article_card_main{
+        transition: .3s ease;
+      }
+      .article_card_main:hover{
+    box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
+    outline: 2px solid var(--gradient-background);
+    }
+    @media only screen and (max-width: 980px){
+      .{{ section.id }}{
+        margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+        margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+        }
+      }
 {% endstyle %}
 {% assign blog = section.settings.featured_blog %}
 <section
-  id="home-blog"
-  class="{{ section.id }} {% if section.settings.slider_or_grid == 'grid' %} h-full overflow-auto {% endif %}"
+  class="{{ section.id }} {% if section.settings.slider_or_grid == 'grid' %} h-full overflow-auto {% endif %} home-blog"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto sm:py-10 py-8">
     {% if blog != blank %}
       <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
-        {% comment %} <h2 class="mb-[20px] absolute left-0 top-0 z-20 hidden font-semibold sm:w-0 w-full sm:text-left text-center">{{ blog.title | escape }}</h2> {% endcomment %}
         {% if section.settings.slider_or_grid == 'grid' %}
           <div class="flex-container grid grid-cols-12">
             {% if section.settings.post_row_limit <= 2 %}
@@ -250,7 +208,8 @@
       "settings": {
         "section_margin_top": 0,
         "section_margin_bottom": 80,
-        "background_color": "#ffffff",
+        "background_color": "#27272a",
+        "content_color": "#fff",
         "featured_blog": "news",
         "show_date": true,
         "show_author": true,

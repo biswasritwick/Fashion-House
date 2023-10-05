@@ -3,44 +3,59 @@
     "hero-section": {
       "type": "hero-section",
       "blocks": {
-        "title": {
-          "type": "title",
-          "settings": {
-            "title": "Authentic",
-            "color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_range": 4,
-            "card_background": "shopify:\/\/shop_images\/hero_section_image.jpg",
-            "button": ""
-          }
-        },
-        "title-two": {
+        "title-one": {
           "type": "title",
           "settings": {
             "title": "Fashion",
             "color": "#ffffff",
             "overlay_color": "#000000",
-            "overlay_range": 0,
-            "card_background": "shopify:\/\/shop_images\/hero_section_image_2.jpg",
-            "button": ""
+            "overlay_opacity": 2,
+            "card_background": "shopify:\/\/shop_images\/hero_section_image.jpg",
+            "button": "",
+            "button_url": "",
+            "adr_text": "<p>New Drop coming - 1.00pm EST<\/p>",
+            "adr_text_color": "#fff",
+            "adr_bg": "#27272A",
+            "url": ""
           }
         },
-        "video": {
+        "title-two": {
+          "type": "title",
+          "settings": {
+            "title": "For",
+            "color": "#fff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 2,
+            "card_background": "shopify:\/\/shop_images\/hero_section_image_2.jpg",
+            "button": "",
+            "button_url": "",
+            "adr_text": "<p>New Drop coming - 1.00pm EST<\/p>",
+            "adr_text_color": "#fff",
+            "adr_bg": "#27272A",
+            "url": ""
+          }
+        },
+        "video-one": {
           "type": "video",
           "settings": {
-            "video": "shopify:\/\/files\/videos\/hero_section_video.mp4",
-            "title": "Comfortable",
+            "video": "shopify:\/\/files\/videos\/pexels-anna-shvets-5496839 (2160p).mp4",
+            "title": "Everyone",
+            "title_color": "#fff",
             "overlay_color": "#000000",
-            "overlay_range": 0,
+            "overlay_opacity": 4,
             "button_text": "",
-            "button_url": ""
+            "button_url": "",
+            "adr_text": "<p>New Drop coming - 1.00pm EST<\/p>",
+            "adr_text_color": "#fff",
+            "adr_bg": "#27272A",
+            "url": ""
           }
         }
       },
       "block_order": [
-        "title",
+        "title-one",
         "title-two",
-        "video"
+        "video-one"
       ],
       "settings": {
         "section_margin_top": 0,
@@ -85,9 +100,9 @@
           "type": "text_block",
           "settings": {
             "image": "shopify:\/\/shop_images\/feature_img.jpg",
-            "text_content":"<p>Odio ut enim blandit volutpat maecenas volutpat. Dictum at tempor commodo ullamcorper a lacus vestibulum.  Odio ut enim blandit volutpat maecenas volutpat. Dictum at tempor commodo ullamcorper a lacus vestibulum. </p>",
-            "button_text":"Shop Our Collections",
-            "button_url":"shopify:\/\/collections"            
+            "text_content": "<p>Odio ut enim blandit volutpat maecenas volutpat. Dictum at tempor commodo ullamcorper a lacus vestibulum.  Odio ut enim blandit volutpat maecenas volutpat. Dictum at tempor commodo ullamcorper a lacus vestibulum. <\/p>",
+            "button_text": "Shop Our Collections",
+            "button_url": "shopify:\/\/collections"
           }
         }
       },
@@ -101,7 +116,20 @@
         "section_margin_bottom": 0,
         "background_color": "#27272a",
         "content_color": "#ffffff",
-        "banner-text": "Modern"    
+        "banner_text": "Modern"
+      }
+    },
+    "video": {
+      "type": "video",
+      "settings": {
+        "container_height": 800,
+        "margin_top": 0,
+        "margin_bottom": 100,
+        "overlay_opacity": 4,
+        "overlay_color": "#27272A",
+        "background_image": "shopify:\/\/shop_images\/video-feature-img.jpg",
+        "demo_video": "shopify:\/\/files\/videos\/hero_section_video.mp4",
+        "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc"
       }
     },
     "collection-card": {
@@ -110,25 +138,29 @@
         "card-1": {
           "type": "card",
           "settings": {
-            "collection": "bikini"
+            "collection": "bikini",
+            "image_position": "right"
           }
         },
         "card-2": {
           "type": "card",
           "settings": {
-            "collection": "lingerie"
+            "collection": "lingerie",
+            "image_position": "right"
           }
         },
         "card-3": {
           "type": "card",
           "settings": {
-            "collection": "swimwear"
+            "collection": "swimwear",
+            "image_position": "right"
           }
         },
         "card-4": {
           "type": "card",
           "settings": {
-            "collection": "shapewear"
+            "collection": "shapewear",
+            "image_position": "right"
           }
         }
       },
@@ -145,24 +177,9 @@
         "section_heading": "<h2>Collection<\/h2>",
         "border_top": false,
         "cards_height": 800,
-        "overlay_color": "#f4f3f2",
-        "overlay_opacity": 10,
         "cards_to_show": 2,
-        "slider_arrows": true
-      }
-    },
-    "video": {
-      "type": "video",
-      "settings": {
-        "background_image": "shopify:\/\/shop_images\/video-feature-img.jpg",
-        "overlay_opacity": 4,
-        "overlay_color": "#000000",
-        "enable_banner": false,
-        "demo_video": "shopify:\/\/files\/videos\/hero_section_video.mp4",
-        "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
-        "container_height": 800,
-        "margin_top": 0,
-        "margin_bottom": 100
+        "slider_arrows": true,
+        "button_text": ""
       }
     },
     "brands": {
@@ -238,16 +255,17 @@
       "settings": {
         "section_margin_top": 100,
         "section_margin_bottom": 100,
+        "image": "shopify:\/\/shop_images\/banner_bg-min.jpg",
         "section_padding": 330,
-        "custome_title": "<h3>Formal wears Up to</h3> <h3>30% Off</h3>",
+        "custome_title": "<h3>Formal wears Up to<\/h3> <h3>30% Off<\/h3>",
         "title": false,
         "description": false,
-        "image": "shopify:\/\/shop_images\/banner_bg-min.jpg",
         "collection": "bikini",
         "text_color": "#ffffff",
         "overlay_color": "#3a3a3a",
         "overlay_opacity": 2,
-        "text_align": "center"
+        "text_align": "center",
+        "button_text": "Shop Now"
       }
     },
     "focal-banner": {
@@ -256,14 +274,14 @@
         "focal-point": {
           "type": "focal_point",
           "settings": {
-            "image": "shopify:\/\/shop_images\/focal_image_01.jpg",
+            "image": "shopify:\/\/shop_images\/focal_Banner.jpg",
             "focal_product": "high-leg-padded-cup-swimsuit"
           }
         },
         "focal-point-two": {
           "type": "focal_point",
           "settings": {
-            "image": "shopify:\/\/shop_images\/focal_image_02.jpg",
+            "image": "shopify:\/\/shop_images\/focal_Banner-1.jpg",
             "focal_product": "high-leg-swimsuit"
           }
         }
@@ -275,10 +293,9 @@
       "settings": {
         "margin-top": 0,
         "margin-bottom": 80,
-        "background_image": "shopify:\/\/shop_images\/focal_image.jpg",
+        "background_image": "shopify:\/\/shop_images\/focal_Banner.jpg",
         "overlay_color": "#253237",
-        "overlay_opacity": 1,
-        "enabled_video": false
+        "overlay_opacity": 1
       }
     },
     "new-marquee": {
@@ -347,10 +364,10 @@
         "section_margin_top": 200,
         "section_margin_bottom": 40,
         "block_background": "even",
+        "marquee_speed": 50,
         "reverse_direction": false,
         "background_color": "#27272a",
-        "content_color": "#ffffff",
-        "marquee_speed": 50
+        "content_color": "#ffffff"
       }
     },
     "new-marquee-two": {
@@ -419,10 +436,10 @@
         "section_margin_top": 0,
         "section_margin_bottom": 200,
         "block_background": "odd",
+        "marquee_speed": 50,
         "reverse_direction": true,
         "background_color": "#27272a",
-        "content_color": "#ffffff",
-        "marquee_speed": 50
+        "content_color": "#ffffff"
       }
     },
     "latest-collection": {
@@ -446,15 +463,15 @@
       "settings": {
         "section_margin_top": 0,
         "section_margin_bottom": 100,
-        "background_color": "#27272A",
+        "background_color": "#27272a",
+        "content_color": "#ffffff",
         "featured_blog": "news",
         "show_date": true,
         "show_author": true,
         "post_row_limit": 2,
         "slider_or_grid": "grid",
         "product_limit": 9,
-        "sticky_content": "Read what excites you more, visit our blog",
-        "content_color": "#fff"
+        "sticky_content": "Read what excites you more, visit our blog"
       }
     },
     "testimonial": {
@@ -539,8 +556,8 @@
         "margin_top": 0,
         "margin_bottom": 100,
         "section_heading": "Instagram",
-        "social_tag":"@womenswear",
-        "social_url":"https://www.instagram.com/"
+        "social_tag": "@womenswear",
+        "social_url": "https:\/\/www.instagram.com\/"
       }
     }
   },

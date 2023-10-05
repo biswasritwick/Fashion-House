@@ -271,12 +271,10 @@ function quantityCounter(){
         quantity = Math.min(100, quantity + 1);
         quantityInput.value = quantity;
         toggleButtonState(quantity, decreaseButton, increaseButton);
-        quantitySpan.innerText = quantity;
       });
   
       quantityInput.addEventListener('input', () => {
         toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton);
-        quantitySpan.innerText = quantityInput.value;
       });
   
       toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton);
@@ -450,14 +448,17 @@ let questionBtn = document.querySelector(".question_btn");
 
 if(questionBtn){
   let questionForm = document.querySelector(".question_form")
-  let questionClose = questionForm.querySelector(".question_close")
+  let questionClose = questionForm.querySelectorAll(".question_close")
   questionBtn.addEventListener("click",(e)=>{
       questionForm.classList.add("modal_active")
     })
     
-    questionClose.addEventListener("click",(e)=>{
-    questionForm.classList.remove("modal_active")
-  })
+    questionClose.forEach(btn=>{
+
+      btn.addEventListener("click",(e)=>{
+      questionForm.classList.remove("modal_active")
+    })
+    })
   window.addEventListener("keyup",(e)=>{
     if(e.key == "Escape"){
       questionForm.classList.remove("modal_active")
@@ -467,10 +468,11 @@ if(questionBtn){
 
 // Home Blog Sticky
 
-let homeBlog = document.querySelector('#home-blog');
+let homeBlog = document.querySelector('.home-blog');
 
 if(homeBlog){
   window.addEventListener('scroll', (e) => {
+    console.log("Scroll")
     let divTop = homeBlog.offsetTop;
     let divBottom = homeBlog.offsetTop + homeBlog.offsetHeight;
     if (window.scrollY >= divTop && window.scrollY < (divBottom - 700)) {
