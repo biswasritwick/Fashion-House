@@ -11,31 +11,9 @@
   }
 {% endstyle %}
 <section class="{{ section.id }}">
-    <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
-        <div class="mb-5"><h2 class="text-center">{{ section.settings.section_heading }}</h2></div>
-        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-10 sm:gap-20">
-            {% for block in section.blocks %}
-                {% case block.type %}
-                    {% when 'icon' %}
-                        <div {{ block.shopify_attributes }}>
-                            <figure class="w-full overflow-hidden h-full">
-                                {% if block.settings.icon != blank %}
-                                  {{
-                                    block.settings.icon
-                                    | image_url: width: 1400
-                                    | image_tag:
-                                      class: 'object-contain w-full lg:w-auto h-auto brightness-0 hover:brightness-100 mx-auto duration-300 ease'
-                                  }}
-                                {% else %}
-                                  {{ 'collection-1' | placeholder_svg_tag: 'h-full w-[200px] bg-[#ccc]' }}
-                                {% endif %}
-                            </figure>
-                        </div>
-                    {% else %}
-                        
-                {% endcase %}
-            {% endfor %}
-        </div>
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
+    <div class="mb-5">
+      <h2 class="text-center">{{ section.settings.section_heading }}</h2>
     </div>
     <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-10 sm:gap-20">
       {% for block in section.blocks %}
