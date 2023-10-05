@@ -61,6 +61,12 @@
   }
   }
 
+  @media screen and (max-width:767px){
+    .cart_scroll_div{
+    height:auto;
+  }
+  }
+
 
   @media screen (min-width: 540px) and (max-width: 980px) {
     .cart-drawer-inner {
@@ -87,7 +93,12 @@
       </div>
 
       <div class="cart" data-money-format="{{ shop.money_format }}">
-        <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-drawer-form">
+        <form
+          action="{{ routes.cart_url }}"
+          method="post"
+          novalidate
+          class="cart-drawer-form h-auto sm:h-[200px] overflow-visible sm:overflow-auto md:overflow-visible md:h-auto"
+        >
           <!-- cart section -->
           <div class="flex flex-col justify-between gap-5 lg:gap-10 h-full w-full mt-5">
             <!-- products -->
@@ -212,7 +223,7 @@
               <!-- product -->
 
               <!-- billing section -->
-              <div class="mb-0 col-span-12 md:absolute md:bottom-0 md:left-0 w-full z-[99]">
+              <div class="mb-0 col-span-12 absolute bottom-0 left-0 w-full z-[99]">
                 <div
                   class="cart-billing py-[20px] px-[30px] mt-[20px]"
                 >
