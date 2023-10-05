@@ -54,7 +54,7 @@
     {% if collections.size > 0 %}
       {%- paginate collections by section.settings.number_of_items -%}
         <ul
-          class="collection-list grid grid-cols-12 gap-5"
+          class="collection-list grid grid-cols-12 gap-5 lg:mt-0 mt-5"
           role="list"
         >
           {%- for collection in collections -%}
@@ -140,7 +140,7 @@
       "type": "range",
       "id": "cards_height",
       "label": "t:section.main-list-collections.settings.cards_height",
-      "max": 700,
+      "max": 800,
       "min": 400,
       "step": 50,
       "default": 450
@@ -154,7 +154,7 @@
     {
       "type": "range",
       "id": "image_position",
-      "default": 70,
+      "default": 50,
       "max": 100,
       "min": 0,
       "step": 1,
@@ -193,7 +193,6 @@
         "heading": "Title",
         "sort": "alphabetical",
         "cards_height": 450,
-        "image_position": 70,
         "cards_to_show": 3,
         "number_of_items": 9
       }

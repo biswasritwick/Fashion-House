@@ -15,7 +15,7 @@
   }
   #quickView .radio_input label:before,#quickView .radio_input label:before{
     background-color:{{ section.settings.content_color }};
-    opacity:0.3;
+    opacity:0.2;
   }
   #quickView .radio_input input:hover ~ label .val,#quickView .radio_input input:checked ~ label .val{
        color:{{ section.settings.bg_color }} !important;
@@ -27,15 +27,15 @@
 
 <section
   id="quickView"
-  class="fixed top-0 left-0 w-full h-full z-[1999] bg-[#00000050] ease-in-out duration-500 lg:p-0 p-5 flex justify-center items-center"
+  class="fixed top-0 left-0 w-full h-full z-[1999] bg-[#00000050] ease-in-out duration-500 p-0  flex justify-center items-center "
   data-money-quickview="{{ shop.money_format }}"
 >
   <div
-    class="md:max-w-[600px] w-full p-5 lg:p-10 lg:absolute lg:right-0 lg:top-0 h-full quickbar overflow-auto ease-in-out duration-500"
+    class="xl:max-w-[600px] sm:max-w-[32rem] w-full p-5 lg:p-10 sm:absolute sm:right-0 sm:top-0 h-full quickbar overflow-auto ease-in-out duration-500 "
     style="background-color: {{ section.settings.bg_color }};"
   >
     {% render 'icon-close-thin',
-      class: 'w-4 h-4 lg:w-6 lg:h-6 absolute right-5 top-5 modal-close stroke hover:scale-90 ease-in-out duration-300 cursor-pointer'
+      class: 'w-4 h-4 absolute right-5 lg:top-11 top-7 modal-close stroke hover:scale-90 ease-in-out duration-300 cursor-pointer'
     %}
     <form
       method="post"
@@ -50,13 +50,13 @@
         type="hidden"
         name="id"
       >
-      <div class="flex flex-col gap-7">
+      <div class="flex flex-col gap-7 ">
         <h4>Select Options</h4>
         <div class="flex gap-4">
-          <figure class="lg:h-[220px] h-[150px] w-[120px] lg:w-[190px] relative overflow-hidden">
-            <img src="" alt="" width="100" height="100" loading="lazy" class="product_image w-full h-full object-cover">
+          <figure class="lg:h-48 lg:w-48 sm:w-36 sm:h-36 w-32 h-36 relative overflow-hidden">
+            <img src="" alt="" width="100" height="100" loading="lazy" class="product_image object-cover w-full h-full">
           </figure>
-          <div class="flex flex-col gap-2 lg:pr-10">
+          <div class="flex flex-col gap-2  justify-center ">
             <h4 class="product_title"></h4>
             <p class="flex items-center gap-3 product_price"></p>
             <p class="flex items-center gap-2">
@@ -70,11 +70,11 @@
           <div class="product_options_list"></div>
         </div>
         <div class="flex flex-col gap-4">
-          <p class="flex items-center gap-2">Quantity: <span id="qv_quantity_count">1</span></p>
+          <p class="flex items-center gap-2">Quantity</p>
           <div class="quantity-counter">
             <div class="inner-wrapper !border-none">
               <span
-                class="absolute w-full h-full left-0 top-0 opacity-40"
+                class="absolute w-full h-full left-0 top-0 opacity-20"
                 style="background-color: {{ section.settings.content_color }};"
               ></span>
               <button

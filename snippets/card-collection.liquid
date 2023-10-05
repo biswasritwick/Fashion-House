@@ -6,9 +6,15 @@
     height: {{ section.settings.cards_height }}px;
   }
 
-  @media only screen and (max-width: 768px) {
+  @media only screen and (max-width: 1024px) {
     .collection_card_main {
-      height: 330px;
+      height: 400px;
+    }
+  }
+
+  @media only screen and (max-width: 639px) {
+    .collection_card_main {
+      height: 320px;
     }
   }
 {% endstyle %}
@@ -81,7 +87,7 @@
             </span>
             <div class="lg:group-hover/collection:scale-100 lg:scale-50 lg:group-hover/collection:opacity-100 lg:opacity-0 duration-300 ease-in-out">
               <a href="{{ card_collection.url }}" rel="nofollow">
-                {% render 'btn-secondary', src: 'Shop Now' %}
+                {% render 'btn-secondary', src: 'Shop Collection' %}
               </a>
             </div>
           </div>

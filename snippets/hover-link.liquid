@@ -1,13 +1,10 @@
 {% style %}
-    p{
-      line-height: 1.4;
-    }
-    .hover-link {
+  .hover-link {
     font-weight: 600;
     font-size: 16px !important;
     color: var(--title-text-color);
-    }
-    .hover-link::before {
+  }
+  .hover-link::before {
     content: '';
     display: block;
     position: absolute;
@@ -16,16 +13,16 @@
     height: 1px;
     transition: 0.3s ease;
     bottom: 0px;
-    background: var(--title-text-color);
+    background:var(--title-text-color);
   }
   .hover-link:hover::before {
     width: 100%;
   }
-  @media only screen and (max-width: 767px){
+  @media only screen and (max-width: 767px) {
     .hover-link {
-    font-size: 14px !important;
+      font-size: 14px !important;
     }
-  } 
+  }
 {% endstyle %}
 
 {% if buttonType == 'button' %}

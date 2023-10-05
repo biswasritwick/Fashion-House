@@ -13,6 +13,15 @@
       justify-content: {{ section.settings.text_alignment }};
       align-items: center;
   }
+  .swiper-slide .advertisement-box{
+    transform: translate(0px, 60px);
+    transition: 1s ease;
+    opacity: 0;
+  }
+  .swiper-slide.swiper-slide-active .advertisement-box{
+    transform: translate(0px, 0px);
+    opacity: 1;
+  }
   .page-title{
       color: {{ block.settings.color }} !important;
   }
@@ -32,6 +41,14 @@
   .heroSwiper .card{
     justify-content: {{ section.settings.text_alignment }};
   }
+  .hero_section .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    background: var(--body-background) !important;
+  }
+  @media only screen and (max-width: 1024px){
+    .hero_section .swiper-pagination{
+      display:none
+    }
+  }
 {% endstyle %}
 <section
   class="hero_section shopify-section-{{ section.id }}"
@@ -47,26 +64,33 @@
               <div class="swiper-slide">
                 {% if block.settings.title != blank %}
                   <div
-                    class="card flex h-full flex-col gap-y-5 items-center relative"
+                    class="card  flex h-full flex-col gap-y-5 items-center relative"
                     style="background: url('{{ block.settings.card_background | image_url }}');"
                   >
                     <span
                       class="absolute top-0 left-0 w-full h-full pointer-events-none"
                       style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
                     ></span>
-                    <h2 class="z-10 px-10" style="color:{{ block.settings.color }}!important;">
-                      {{ block.settings.title }}
-                    </h2>
-                    {% if block.settings.button != blank %}
-                      <a href="{{ block.settings.button_url }}" rel="nofollow">
-                        {% render 'btn-secondary', src: block.settings.button %}
-                      </a>
-                    {% endif %}
-                    {% if block.settings.card_background == blank %}
-                      <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">
-                        {{- 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' -}}
-                      </span>
-                    {% endif %}
+                    <div>
+                      <h2 class="z-10 relative px-10" style="color:{{ block.settings.color }}!important;">
+                        {{ block.settings.title }}
+                      </h2>
+                      {% if block.settings.button != blank %}
+                        <a class="z-10 relative" href="{{ block.settings.button_url }}" rel="nofollow">
+                          {% render 'btn-secondary', src: block.settings.button %}
+                        </a>
+                      {% endif %}
+                      {% if block.settings.card_background == blank %}
+                        <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">
+                          {{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' }}
+                        </span>
+                      {% endif %}
+                      {% if block.settings.adr_text != blank %}
+                        <div class="absolute bottom-0 left-0 w-full h-auto advertisement-box">
+                          {% render 'hero-advertisement', id_name: block.settings %}
+                        </div>
+                      {% endif %}
+                    </div>
                   </div>
                 {% endif %}
               </div>
@@ -92,6 +116,19 @@
                       class="object-cover h-full w-full"
                     ></video>
                   {% endif %}
+                  <div class="absolute z-10 top-0 left-0 w-full h-full">
+                    <div class="h-full w-full justify-center items-center flex flex-col gap-5">
+                      <h2 style="color:{{ block.settings.title_color }};">{{ block.settings.title }}</h2>
+                      {% if block.settings.button_text != blank %}
+                        <a href="{{ block.settings.button_url }}" rel="nofollow">
+                          {%- render 'btn-secondary', src: block.settings.button_text -%}
+                        </a>
+                      {% endif %}
+                    </div>
+                  </div>
+                  <div class=" z-20 absolute bottom-0 left-0 w-full h-auto advertisement-box">
+                    {% render 'hero-advertisement', id_name: block.settings %}
+                  </div>
                 </div>
               </div>
             {% else %}
@@ -220,6 +257,33 @@
           "type": "url",
           "id": "button_url",
           "label": "t:section.hero-section.blocks.settings.button_url"
+        },
+        {
+          "type": "header",
+          "content": "t:section.hero-section.blocks.settings.Advertisement"
+        },
+        {
+          "type": "richtext",
+          "id": "adr_text",
+          "label": "t:section.hero-section.blocks.settings.adr_text",
+          "default": "<p>New Drop coming - 1.00pm EST</p>"
+        },
+        {
+          "type": "color",
+          "id": "adr_text_color",
+          "label": "t:section.hero-section.blocks.settings.adr_text_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "id": "adr_bg",
+          "label": "t:section.hero-section.blocks.settings.adr_bg",
+          "default": "#27272A"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:section.hero-section.blocks.settings.url"
         }
       ]
     },
@@ -232,6 +296,18 @@
           "type": "video",
           "id": "video",
           "label": "t:section.hero-section.blocks.video"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:section.hero-section.blocks.settings.title",
+          "default": "Comfortable"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "t:section.hero-section.blocks.settings.title_color",
+          "default": "#fff"
         },
         {
           "type": "color",
@@ -247,6 +323,48 @@
           "min": 0,
           "step": 1,
           "default": 2
+        },
+        {
+          "type": "header",
+          "content": "t:section.hero-section.blocks.settings.button"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "t:section.hero-section.blocks.settings.button_text",
+          "default": "Button"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "t:section.hero-section.blocks.settings.button_url"
+        },
+        {
+          "type": "header",
+          "content": "t:section.hero-section.blocks.settings.Advertisement"
+        },
+        {
+          "type": "richtext",
+          "id": "adr_text",
+          "label": "t:section.hero-section.blocks.settings.adr_text",
+          "default": "<p>New Drop coming - 1.00pm EST</p>"
+        },
+        {
+          "type": "color",
+          "id": "adr_text_color",
+          "label": "t:section.hero-section.blocks.settings.adr_text_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "id": "adr_bg",
+          "label": "t:section.hero-section.blocks.settings.adr_bg",
+          "default": "#27272A"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:section.hero-section.blocks.settings.url"
         }
       ]
     }
@@ -279,34 +397,55 @@
 {% endschema %}
 
 {% javascript %}
-  var heroSwiper = new Swiper('.heroSwiper', {
-    direction: 'vertical',
-    mousewheel: true,
-    slidesPerView: 1,
-    speed: 1000,
-    pagination: {
-      el: '.heroSwiper .swiper-pagination',
-      clickable: true,
-    },
-  });
+  let box = document.querySelectorAll('.advertisement-box');
+  if (box) {
+    box.forEach((item) => {
+      item.querySelector('.close-btn').addEventListener('click', () => {
+        item.style.display = 'none';
+      });
+    });
+  }
+  var mediaQuery = window.matchMedia('(max-width: 980px)');
 
-  let section = document.querySelector('.hero_section');
-  heroSwiper.on('reachEnd', function () {
+  if (mediaQuery.matches) {
+    var heroSwiper = new Swiper('.heroSwiper', {
+      slidesPerView: 1,
+      speed: 1000,
+      pagination: {
+        el: '.heroSwiper .swiper-pagination',
+        clickable: true,
+      },
+    });
+  } else {
+    var heroSwiper = new Swiper('.heroSwiper', {
+      direction: 'vertical',
+      mousewheel: true,
+      slidesPerView: 1,
+      speed: 1000,
+      pagination: {
+        el: '.heroSwiper .swiper-pagination',
+        clickable: true,
+      },
+    });
+
+    let section = document.querySelector('.hero_section');
+    heroSwiper.on('reachEnd', function () {
+      section.addEventListener('wheel', function (e) {
+        if (e.deltaY > 0 && heroSwiper.isEnd) {
+          heroSwiper.mousewheel.disable();
+        } else {
+          window.scrollTo(section.scrollTop, 0);
+          heroSwiper.mousewheel.enable();
+        }
+      });
+    });
+
     section.addEventListener('wheel', function (e) {
-      if (e.deltaY > 0 && heroSwiper.isEnd) {
-        heroSwiper.mousewheel.disable();
-      } else {
+      if (e.deltaY < 0) {
+        heroSwiper.enable();
         window.scrollTo(section.scrollTop, 0);
-        heroSwiper.mousewheel.enable();
+      } else {
       }
     });
-  });
-
-  section.addEventListener('wheel', function (e) {
-    if (e.deltaY < 0) {
-      heroSwiper.enable();
-      window.scrollTo(section.scrollTop, 0);
-    } else {
-    }
-  });
+  }
 {% endjavascript %}

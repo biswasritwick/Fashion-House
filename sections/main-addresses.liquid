@@ -57,250 +57,254 @@
       {% paginate customer.addresses by 6 %}
         <div class="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1">
           {% for address in customer.addresses %}
-            {% if address != customer.default_address %}
-              <div class="global_border_color py-10 addressItem addressBlock">
-                <div class="flex flex-col justify-between relative 2xl:mx-12 mx-5 h-full">
-                  <div class="address_single overflow-auto flex flex-col gap-[15px] mb-[20px]">
-                    <p class="text-center md:text-left">
-                      <strong>Address {{ forloop.index0 }}</strong>
-                    </p>
-                    {% if address.name != blank %}
-                      <div>
-                        <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
-                          <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm leading-7 opacity-80">
-                            <strong> {{ 'main-addresses.name' | t }} </strong>
-                          </span>
-                          {{- address.first_name }}
-                          {{ address.last_name }}
-                        </p>
-                      </div>
-                    {% endif %}
-                    {% if address.phone != blank %}
-                      <div>
-                        <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
-                          <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
-                            <strong> {{ 'main-addresses.phone_number' | t }} </strong></span
-                          >
-                          {{- address.phone }}
-                        </p>
-                      </div>
-                    {% endif %}
-                    {% if address.company != blank %}
-                      <div>
-                        <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
-                          <span class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
-                            <strong> {{ 'main-addresses.company_name' | t }} </strong>
-                          </span>
-                          {{- address.company }}
-                        </p>
-                      </div>
-                    {% endif %}
-
-                    <div class="text-center md:text-left flex flex-col gap-[10px]">
-                      <p class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm leading-7 opacity-80 text-Tertiary">
-                        <strong> {{ 'main-addresses.shipping_addresses' | t }} </strong>
+            <div class="global_border_color py-10 addressItem addressBlock">
+              <div class="flex flex-col justify-between relative 2xl:mx-12 mx-5 h-full">
+                <div class="address_single overflow-auto flex flex-col gap-[15px] mb-[20px]">
+                  <p class="text-center md:text-left">
+                    <strong>Address {{ forloop.index0 }}</strong>
+                  </p>
+                  {% if address.name != blank %}
+                    <div>
+                      <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
+                        <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm leading-7 opacity-80">
+                          <strong> {{ 'main-addresses.name' | t }} </strong>
+                        </span>
+                        {{- address.first_name }}
+                        {{ address.last_name }}
                       </p>
-                      {% if address.address1 != blank %}
-                        <p class="font-medium leading-8">{{ address.address1 }}</p>
-                      {% endif %}
-                      {% if address.address2 != blank %}
-                        <p class="font-medium leading-8">{{ address.address2 }}</p>
-                      {% endif %}
-                      {% if address.city != blank %}
-                        <p class=" font-medium leading-8">
-                          <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}">
-                            {{ 'main-addresses.city' | t }}
-                          </strong>
-                          {{ address.city }}
-                        </p>
-                      {% endif %}
-                      {% if address.country != blank %}
-                        <p class="font-medium leading-8">
-                          <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}">
-                            {{ 'main-addresses.country' | t }}
-                          </strong>
-                          {{ address.country }}
-                        </p>
-                      {% endif %}
-                      {% if address.country != blank %}
-                        <p class="font-medium leading-8">
-                          <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}">
-                            {{ 'main-addresses.zip' | t }}
-                          </strong>
-                          {{ address.zip }}
-                        </p>
-                      {% endif %}
                     </div>
-                  </div>
+                  {% endif %}
+                  {% if address.phone != blank %}
+                    <div>
+                      <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
+                        <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
+                          <strong> {{ 'main-addresses.phone_number' | t }} </strong></span
+                        >
+                        {{- address.phone }}
+                      </p>
+                    </div>
+                  {% endif %}
+                  {% if address.company != blank %}
+                    <div>
+                      <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
+                        <span class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
+                          <strong> {{ 'main-addresses.company_name' | t }} </strong>
+                        </span>
+                        {{- address.company }}
+                      </p>
+                    </div>
+                  {% endif %}
 
-                  <div class="flex items-center gap-5 flex-wrap justify-center md:justify-start">
-                    <div class="editDetails flex items-center gap-3">
-                      {% render 'icon-edit' %}
-                      {% render 'hover-link', src: 'Edit Address', buttonType: 'button' %}
-                    </div>
-                    <form class="address-delete-form" method="post" action="/account/addresses/{{ address.id }}">
-                      <input type="hidden" name="_method" value="delete">
-                      <div class="flex items-center gap-3">
-                        {% render 'icon-trash' %}
-                        {% render 'hover-link', src: 'Delete Address', buttonType: 'button', type: 'submit' %}
-                      </div>
-                    </form>
+                  <div class="text-center md:text-left flex flex-col gap-[10px]">
+                    <p class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm leading-7 opacity-80 text-Tertiary">
+                      <strong> {{ 'main-addresses.shipping_addresses' | t }} </strong>
+                    </p>
+                    {% if address.address1 != blank %}
+                      <p class="font-medium leading-8">{{ address.address1 }}</p>
+                    {% endif %}
+                    {% if address.address2 != blank %}
+                      <p class="font-medium leading-8">{{ address.address2 }}</p>
+                    {% endif %}
+                    {% if address.city != blank %}
+                      <p class=" font-medium leading-8">
+                        <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}">
+                          {{ 'main-addresses.city' | t }}
+                        </strong>
+                        {{ address.city }}
+                      </p>
+                    {% endif %}
+                    {% if address.country != blank %}
+                      <p class="font-medium leading-8">
+                        <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}">
+                          {{ 'main-addresses.country' | t }}
+                        </strong>
+                        {{ address.country }}
+                      </p>
+                    {% endif %}
+                    {% if address.country != blank %}
+                      <p class="font-medium leading-8">
+                        <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}">
+                          {{ 'main-addresses.zip' | t }}
+                        </strong>
+                        {{ address.zip }}
+                      </p>
+                    {% endif %}
                   </div>
                 </div>
 
-                {% form 'customer_address', address, class: 'modalDetails hidden' %}
-                  <div class="fixed w-full top-0 left-0 justify-center items-center flex bg-[#00000080] h-screen z-[999] p-5 lg:p-10">
-                    <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto max-w-[900px] w-full bg-body px-5 py-5 pt-14 md:pt-5 md:px-10 md:py-14 relative">
-                      {% render 'icon-plus',
-                        class: 'absolute right-[1.5rem] top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] closeDetails cursor-pointer'
-                      %}
-                      <h4 class="pb-4 lg:text-left text-center">
-                        {{ 'main-addresses.edit_details' | t }}
-                        <span class="font-normal text-base text-Tertiary tracking-[0em]">
-                          ({{ 'main-addresses.first_address' | t }})
-                        </span>
-                      </h4>
-                      <div class="overflow-auto h-[90%] scrollbar-none">
-                        <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 px-2">
-                          <div>
-                            <label for="first_name">{{ 'main-addresses.first_name' | t }}</label>
-                            <input
-                              type="text"
-                              name="address[first_name]"
-                              id="address_fname_{{ form.id }}"
-                              value="{{ form.first_name }}"
-                              placeholder="First Name"
-                              class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
-                            >
-                          </div>
-                          <div>
-                            <label for="last_name">{{ 'main-addresses.last_name' | t }}</label>
-                            <input
-                              type="text"
-                              name="address[last_name]"
-                              id="address_lname_{{ form.id }}"
-                              value="{{ form.last_name }}"
-                              placeholder="Last Name"
-                              class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
-                            >
-                          </div>
-                          <div>
-                            <label for="email">{{ 'main-addresses.email' | t }}</label>
-                            <input
-                              type="text"
-                              name="address[email]"
-                              id="address_email_{{ form.id }}"
-                              value="{{ form.email }}"
-                              placeholder="Email"
-                              class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
-                            >
-                          </div>
-                          <div>
-                            <label for="company_name">{{ 'main-addresses.company_name' | t }}</label>
-                            <input
-                              type="text"
-                              name="address[company]"
-                              id="addresscompany{{ form.id }}"
-                              value="{{ form.company }}"
-                              placeholder="Company Name"
-                              class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
-                            >
-                          </div>
-                          <div>
-                            <label for="phone_no">{{ 'main-addresses.phone_number' | t }}</label>
-                            <input
-                              type="tel"
-                              name="address[phone]"
-                              id="address_phone_{{ form.id }}"
-                              value="{{ form.phone }}"
-                              placeholder="Phone No."
-                              class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
-                            >
-                          </div>
-                          <div>
-                            <label for="address_1">{{ 'main-addresses.address_1' | t }}</label>
-                            <input
-                              name="address[address1]"
-                              id="address_address1_{{ form.id }}"
-                              value="{{ form.address1 }}"
-                              name="text"
-                              placeholder="Address"
-                              class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
-                            >
-                          </div>
-                          <div>
-                            <label for="address_2">{{ 'main-addresses.address_2' | t }}</label>
-                            <input
-                              name="address[address2]"
-                              id="address_address2_{{ form.id }}"
-                              value="{{ form.address2 }}"
-                              name="text"
-                              placeholder="Address"
-                              class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
-                            >
-                          </div>
-                          <div>
-                            <label for="city_name">{{ 'main-addresses.city' | t }}</label>
-                            <input
-                              type="text"
-                              name="address[city]"
-                              id="city{{ form.id }}"
-                              placeholder="City Name"
-                              class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
-                            >
-                          </div>
-                          <div>
-                            <label for="country">{{ 'main-addresses.country' | t }}</label>
-                            <select
-                              name="address[country]"
-                              id="address_country{{ form.id }}"
-                              value="{{ form.country }}"
-                              placeholder="Select Country"
-                              class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary !w-full"
-                            >
-                              <option value="{{ form.country }}">{{ form.country }}</option>
-                              {{ all_country_option_tags }}
-                            </select>
-                          </div>
-                          <div class="hidden">
-                            <label for="province">{{ 'main-addresses.province' | t }}</label>
-                            <select
-                              id="address_province{{ form.id }}"
-                              name="address[province]"
-                              data-default="{{ form.province }}"
-                              autocomplete="address-level1"
-                              class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
-                            ></select>
-                          </div>
-                          <div>
-                            <label for="zip">{{ 'main-addresses.zip' | t }}</label>
-                            <input
-                              type="text"
-                              name="address[zip]"
-                              id="address_zip_{{ form.id }}"
-                              value="{{ form.zip }}"
-                              placeholder="Zip Code"
-                              class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
-                            >
-                          </div>
-                        </ol>
-                        <div class="flex flex-col sm:flex-row w-full gap-[20px] justify-center pt-10 md:mb-0 mb-10 items-center">
-                          <li class="list-none">
-                            {% render 'btn-secondary', src: 'Save Changes', type: 'submit' %}
-                          </li>
-                          <li class="list-none text-lg font-semibold">
-                            <button type="reset" class="closeDetails flex items-center justify-center gap-3">
-                              <span>{% render 'icon-close-thin' %}</span>
-                              {{ 'main-addresses.cancel' | t }}
-                            </button>
-                          </li>
+                <div class="flex items-center gap-5 flex-wrap justify-center md:justify-start">
+                  <div class="editDetails flex items-center gap-3">
+                    {% render 'icon-edit' %}
+                    {% render 'hover-link', src: 'Edit Address', buttonType: 'button' %}
+                  </div>
+                  <form class="address-delete-form" method="post" action="/account/addresses/{{ address.id }}">
+                    <input type="hidden" name="_method" value="delete">
+                    <div class="flex items-center gap-3">
+                      {% render 'icon-trash' %}
+                      {% render 'hover-link', src: 'Delete Address', buttonType: 'button', type: 'submit' %}
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              {% form 'customer_address', address, class: 'modalDetails hidden' %}
+                <div class="fixed w-full top-0 left-0 justify-center items-center flex bg-[#00000080] h-screen z-[999] p-5 lg:p-10">
+                  <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto max-w-[900px] w-full bg-body px-5 py-5 pt-14 md:pt-5 md:px-10 md:py-14 relative">
+                    {% render 'icon-plus',
+                      class: 'absolute right-[1.5rem] top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] closeDetails cursor-pointer'
+                    %}
+                    <h4 class="pb-4 lg:text-left text-center">
+                      {{ 'main-addresses.edit_details' | t }}
+                      <span class="font-normal text-base text-Tertiary tracking-[0em]">
+                        ({{ 'main-addresses.first_address' | t }})
+                      </span>
+                    </h4>
+                    <div class="overflow-auto h-[90%] scrollbar-none">
+                      <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 px-2">
+                        <div>
+                          <label for="first_name">{{ 'main-addresses.first_name' | t }}</label>
+                          <input
+                            type="text"
+                            name="address[first_name]"
+                            id="address_fname_{{ form.id }}"
+                            value="{{ form.first_name }}"
+                            placeholder="First Name"
+                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                          >
                         </div>
+                        <div>
+                          <label for="last_name">{{ 'main-addresses.last_name' | t }}</label>
+                          <input
+                            type="text"
+                            name="address[last_name]"
+                            id="address_lname_{{ form.id }}"
+                            value="{{ form.last_name }}"
+                            placeholder="Last Name"
+                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                          >
+                        </div>
+                        <div>
+                          <label for="email">{{ 'main-addresses.email' | t }}</label>
+                          <input
+                            type="text"
+                            name="address[email]"
+                            id="address_email_{{ form.id }}"
+                            value="{{ form.email }}"
+                            placeholder="Email"
+                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                          >
+                        </div>
+                        <div>
+                          <label for="company_name">{{ 'main-addresses.company_name' | t }}</label>
+                          <input
+                            type="text"
+                            name="address[company]"
+                            id="addresscompany{{ form.id }}"
+                            value="{{ form.company }}"
+                            placeholder="Company Name"
+                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                          >
+                        </div>
+                        <div>
+                          <label for="phone_no">{{ 'main-addresses.phone_number' | t }}</label>
+                          <input
+                            type="tel"
+                            name="address[phone]"
+                            id="address_phone_{{ form.id }}"
+                            value="{{ form.phone }}"
+                            placeholder="Phone No."
+                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                          >
+                        </div>
+                        <div>
+                          <label for="address_1">{{ 'main-addresses.address_1' | t }}</label>
+                          <input
+                            name="address[address1]"
+                            id="address_address1_{{ form.id }}"
+                            value="{{ form.address1 }}"
+                            name="text"
+                            placeholder="Address"
+                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                          >
+                        </div>
+                        <div>
+                          <label for="address_2">{{ 'main-addresses.address_2' | t }}</label>
+                          <input
+                            name="address[address2]"
+                            id="address_address2_{{ form.id }}"
+                            value="{{ form.address2 }}"
+                            name="text"
+                            placeholder="Address"
+                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                          >
+                        </div>
+                        <div>
+                          <label for="city_name">{{ 'main-addresses.city' | t }}</label>
+                          <input
+                            type="text"
+                            name="address[city]"
+                            id="city{{ form.id }}"
+                            placeholder="City Name"
+                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                          >
+                        </div>
+                        <div>
+                          <label for="country">{{ 'main-addresses.country' | t }}</label>
+                          <select
+                            name="address[country]"
+                            id="address_country{{ form.id }}"
+                            value="{{ form.country }}"
+                            placeholder="Select Country"
+                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary !w-full"
+                          >
+                            <option value="{{ form.country }}">{{ form.country }}</option>
+                            {{ all_country_option_tags }}
+                          </select>
+                        </div>
+                        <div class="hidden">
+                          <label for="province">{{ 'main-addresses.province' | t }}</label>
+                          <select
+                            id="address_province{{ form.id }}"
+                            name="address[province]"
+                            data-default="{{ form.province }}"
+                            autocomplete="address-level1"
+                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                          ></select>
+                        </div>
+                        <div>
+                          <label for="zip">{{ 'main-addresses.zip' | t }}</label>
+                          <input
+                            type="text"
+                            name="address[zip]"
+                            id="address_zip_{{ form.id }}"
+                            value="{{ form.zip }}"
+                            placeholder="Zip Code"
+                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                          >
+                        </div>
+                      </ol>
+                      <div class="flex items-center gap-2 default_address">
+                        {{ form.set_as_default_checkbox }}
+                        <label for="address_default_address_{{ form.id }}">
+                          {{ 'customer.addresses.set_default' | t }}
+                        </label>
+                      </div>
+                      <div class="flex flex-col sm:flex-row w-full gap-[20px] justify-center pt-10 md:mb-0 mb-10 items-center">
+                        <li class="list-none">
+                          {% render 'btn-secondary', src: 'Save Changes', type: 'submit' %}
+                        </li>
+                        <li class="list-none text-lg font-semibold">
+                          <button type="reset" class="closeDetails flex items-center justify-center gap-3">
+                            <span>{% render 'icon-close-thin' %}</span>
+                            {{ 'main-addresses.cancel' | t }}
+                          </button>
+                        </li>
                       </div>
                     </div>
                   </div>
-                {% endform %}
-              </div>
-            {% endif %}
+                </div>
+              {% endform %}
+            </div>
           {% endfor %}
 
           <div
@@ -613,17 +617,17 @@
 }
 {% endschema %}
 
-{% javascript %}
+<script>
   let closeButton = document.querySelectorAll('.close');
   let modelNewAddress = document.querySelector('.modelNewAddress');
   let addNewAddress = document.querySelector('.add-new-address');
 
   addNewAddress.addEventListener('click', () => {
     modelNewAddress.style.display = 'flex';
-    closeButton.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        modelNewAddress.style.display = 'none';
-      });
+  });
+  closeButton.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modelNewAddress.style.display = 'none';
     });
   });
 
@@ -636,11 +640,12 @@
 
     editDetails.addEventListener('click', (e) => {
       modalDetails.style.display = 'flex';
-      closeDetails.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          modalDetails.style.display = 'none';
-        });
+      console.log('Edit Details');
+    });
+    closeDetails.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modalDetails.style.display = 'none';
       });
     });
   });
-{% endjavascript %}
+</script>

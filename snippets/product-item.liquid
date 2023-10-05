@@ -1,5 +1,5 @@
 <div
-  class="product_item_main relative group/product-item {% if hover-state == false %} mb-20 {% else %} hover:lg:mb-16 lg:mb-0 mb-16 {% endif %} h-fit"
+  class="product_item_main relative group/product-item {% if hover-state == true %} hover:lg:mb-16 lg:mb-0 mb-16 {% else %} mb-16 {% endif %} h-fit"
   data-id="{{ product.id }}"
   {% if product.selected_or_first_available_variant.featured_image.src != blank %}
     data-slider="true"
@@ -19,7 +19,7 @@
               </span>
             {% elsif product.available != true %}
               <span
-                class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+                class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
                 style="{{ settings.badge_position }}:10px;"
               >
                 Sold Out
@@ -89,7 +89,7 @@
             </span>
           {% elsif product.available != true %}
             <span
-              class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+              class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
               style="{{ settings.badge_position }}:10px;"
             >
               Sold Out
@@ -157,7 +157,7 @@
               </span>
             {% elsif product.available != true %}
               <span
-                class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+                class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
                 style="{{ settings.badge_position }}:10px;"
               >
                 Sold Out
@@ -207,7 +207,7 @@
             </span>
           {% elsif product.available != true %}
             <span
-              class="product-badge !bg-[#a4a4a4] !text-[#fff] font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+              class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
               style="{{ settings.badge_position }}:10px;"
             >
               Sold Out
@@ -254,7 +254,7 @@
     </button>
   </div>
   <div
-    class="product_item_bottom flex flex-col justify-between gap-2 absolute left-0 bottom-0 {% if hover-state == false %} origin-bottom scale-y-100 {% else %} group-hover/product-item:scale-y-100 origin-bottom scale-y-100 lg:scale-y-0 {% endif %} ease-in-out duration-200 z-[99] w-full"
+    class="product_item_bottom flex flex-col justify-between gap-2 absolute left-0 bottom-0 group-hover/product-item:opacity-100 lg:opacity-0 group-hover/product-item:pointer-events-auto lg:pointer-events-none origin-bottom ease-in-out duration-500 z-[99] w-full"
     style="text-align:{{ settings.product_text_alignment }};"
   >
     <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 relative z-30 background-font-color">
@@ -268,7 +268,7 @@
         </a>
       {% endif %}
     </div>
-    <div class="text-xl h-[70px] font-medium pt-2 leading-normal z-10 w-full delay-100 flex justify-between items-center absolute top-full ease-in-out duration-200 {% if hover-state == false %} translate-y-0 {%  else %} translate-y-0 lg:translate-y-[-70px] group-hover/product-item:lg:translate-y-0 {% endif %} left-0 ">
+    <div class="text-xl h-[70px] font-medium pt-2 leading-normal z-10 w-full delay-100 flex justify-between items-center absolute top-full ease-in-out duration-500 left-0">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
         {% form 'product', product, class: 'max-w-[50%] relative overflow-x-auto scrollbar-thin-y' %}
           <div class="product_option">
@@ -387,7 +387,8 @@
   </div>
 </div>
 
-<script defer>
+<script defer class="product_item_js">
+  function productItemSingleOptions(){
   document.querySelectorAll('.product_item_main').forEach((item) => {
     if(item.getAttribute("data-id") == {{ product.id }}){
 
@@ -451,4 +452,6 @@
     });
     }
   });
+  }
+  productItemSingleOptions();
 </script>

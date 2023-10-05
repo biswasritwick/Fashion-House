@@ -47,7 +47,7 @@ btns.forEach(btn=>{
     btn.addEventListener("click",(e)=>{
         let quickViewModal = document.querySelector("#quickView")
         let product = btn.getAttribute("data-handle")
-        if(product){
+        if(product){            
             quickViewModal.classList.add("quickview_active")
             quickView(product)
         }
@@ -75,7 +75,7 @@ function quickView(product_handle){
         if(product.compare_at_price != product.price && product.compare_at_price > 0){
             compareAtPrice = document.createElement("span")
             compareAtPrice.innerText = quickMoneyFormat(product.compare_at_price,format)
-            compareAtPrice.classList.add("line-through")
+            compareAtPrice.setAttribute("class","line-through opacity-70")
             price.prepend(compareAtPrice)
         }
         if(product.available == true){
@@ -122,20 +122,9 @@ function quickView(product_handle){
                 optionsList.append(field)
             })
             
-            // Quantity Update
+            
 
-            let quantityBtns = quickViewModal.querySelectorAll(".quantity-counter button")
-
-            quantityBtns.forEach(btn=>{
-                btn.addEventListener("click",(e)=>{
-                    let inputVal = btn.parentElement.querySelector("input")
-                    let quantityVal = document.querySelector("#qv_quantity_count")
-                    setTimeout(()=>{
-                         quantityVal.textContent = inputVal.value;
-                     },50)
-
-                })
-            })
+    
 
             document.querySelectorAll("#quickview_options input[type='radio']").forEach(radio => {
                 radio.addEventListener('change',()=>{

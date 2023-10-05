@@ -23,8 +23,12 @@
   }
   .cart-drawer-inner *{
     color:{{ section.settings.cart_content_color }};
-    border-color:{{ section.settings.cart_content_color }} !important;
   }
+
+  .cart_scroll_div{
+    height:450px;
+  }
+
   .cart-drawer-inner svg path{
     fill:{{ section.settings.cart_content_color }};
   }
@@ -44,6 +48,20 @@
   .cart-drawer-inner::-webkit-scrollbar {
     width: 0px !important;
   }
+
+  @media screen and (max-width:1600px){
+    .cart_scroll_div{
+    height:400px;
+  }
+  }
+
+  @media screen and (max-width:1366px){
+    .cart_scroll_div{
+    height:300px;
+  }
+  }
+
+
   @media screen (min-width: 540px) and (max-width: 980px) {
     .cart-drawer-inner {
       border-radius: var(--button-radius);
@@ -53,9 +71,9 @@
 
 <section
   id="cartDrawer"
-  class=" hidden cart_drawer_main fixed top-0 left-0 w-full h-full bg-[#00000040] z-[8999]"
+  class="cart_drawer_main fixed top-0 left-0 w-full h-full bg-[#00000040] z-[8999] ease-in-out duration-500"
 >
-  <aside class="cart-drawer-inner h-full w-full lg:w-[440px] overflow-auto lg:overflow-hidden ml-auto relative">
+  <aside class="cart-drawer-inner h-full w-full md:w-[440px] sm:w-[420px] overflow-auto lg:overflow-hidden ml-auto relative ease-in-out duration-500">
     <span id="cartClose">
       {% render 'icon-close-thin',
         class: 'cursor-pointer w-5 h-5 absolute lg:top-7 top-7 right-5 ease-in-out duration-150 hover:scale-90 stroke'
@@ -75,7 +93,7 @@
             <!-- cart & total -->
             <div class="flex flex-col justify-between gap-[20px] lg:gap-[40px] w-full">
               <!-- products -->
-              <div class="flex flex-col md:h-fit sm:h-[200px] h-fit overflow-auto">
+              <div class="flex flex-col   h-fit overflow-auto">
                 <div class="cart-drawer-goal px-5" data-free="{{ settings.free_shipping | times: 100 }}">
                   {% if cart.requires_shipping == true %}
                     {% assign cart_total = cart.total_price %}
@@ -103,13 +121,13 @@
                     </div>
                   {% endif %}
                 </div>
-                <div class="2xl:h-[400px] md:h-[300px] sm:h-[200px] h-[300px] overflow-y-auto scroll-cart pr-1">
+                <div class="overflow-y-scroll scroll-cart cart_scroll_div pr-1">
                   {% for item in cart.items %}
                     <div class="cart-item-drawer" data-key="{{ item.key }}">
                       <div class="{% unless forloop.last %}border-b{% endunless %} pb-5 mb-5 global_border_color">
                         <div class="flex flex-col gap-5 px-5">
-                          <div class="flex gap-4">
-                            <figure class="relative w-[90px] h-[120px] shrink-0 overflow-hidden">
+                          <div class="flex gap-6">
+                            <figure class="relative w-[80px] h-[100px] shrink-0 overflow-hidden">
                               <a href="{{ item.url }}" rel="nofollow">
                                 {% if item.image %}
                                   {{
@@ -126,11 +144,10 @@
                                 {% endif %}
                               </a>
                             </figure>
-                            <div class="flex gap-2 flex-col w-full">
+                            <div class="flex gap-2 flex-col w-full justify-center">
                               <p>
                                 <a href="{{ item.url }}" rel="nofollow">
                                   {{- item.product.title | truncatewords: 6 -}}
-                                  <span class="cart-count">{{ cart.item_count }}</span>
                                 </a>
                               </p>
                               <div class="variant-title">
@@ -198,7 +215,7 @@
               </div>
 
               <!-- billing section -->
-              <div class="mb-0 col-span-12 absolute bottom-0 left-0 w-full z-[99]">
+              <div class="mb-0 col-span-12 md:absolute md:bottom-0 md:left-0 w-full z-[99]">
                 <div
                   class="cart-billing py-[20px] px-[30px] mt-[20px]"
                 >
@@ -266,7 +283,7 @@
         <div class="flex gap-3 w-full items-center px-5 pt-5">
           <h4>Cart</h4>
         </div>
-        <div class="flex flex-col gap-4 w-full h-full justify-center px-5">
+        <div class="flex flex-col gap-4 px-5 w-full h-full justify-center">
           {% render 'icon-empty-cart', class: 'w-[60px] stroke mx-auto' %}
           <h4 class="text-center">{{ section.settings.empty_cart_title }}</h4>
           <div class="flex justify-center">
@@ -278,11 +295,11 @@
       </div>
 
     {% else %}
-      <div class="flex items-center justify-start h-full flex-col p-5 cart-drawer-empty {% if cart.item_count == 0 %}drawer_empty_main{% endif %}">
-        <div class="flex gap-3 w-full items-center">
+      <div class="flex items-center justify-start h-full flex-col cart-drawer-empty {% if cart.item_count == 0 %}drawer_empty_main{% endif %}">
+        <div class="flex gap-3 w-full items-center px-5 pt-5">
           <h4>Cart</h4>
         </div>
-        <div class="flex flex-col gap-[15px] w-full h-full justify-center">
+        <div class="flex flex-col gap-4 px-5 w-full h-full justify-center">
           {% render 'icon-empty-cart', class: 'w-[60px] stroke mx-auto' %}
           <h4 class="text-center">{{ section.settings.empty_cart_title }}</h4>
           <div class="flex justify-center">

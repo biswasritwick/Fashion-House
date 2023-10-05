@@ -1,7 +1,7 @@
 {
   "section": {
-    "apps":{
-      "name":"Apps Wrapper"
+    "apps": {
+      "name": "Apps Wrapper"
     },
     "hero-section": {
       "name": "hero-section",
@@ -26,7 +26,14 @@
           "color": "Text Color",
           "card_background": "Background Image",
           "button": "Button",
-          "button_url": "Button Url"
+          "button_url": "Button Url",
+          "button_text": "Button Text",
+          "adr_text": "Advertisement Text",
+          "adr_text_color": "Advertisement Text Color",
+          "adr_bg": "Advertisement Background Color",
+          "url": "Add Link",
+          "Advertisement": "Advertisement",
+          "title_color": "Title Color"
         }
       }
     },
@@ -97,43 +104,43 @@
         }
       }
     },
-    "image-banner":{
-      "name":"Image Banner",
-      "settings":{
-        "margin_top":"Section Margin Top",
-        "margin_bottom":"Section Margin Bottom",
-        "height":"Section Height",
-        "overlay_color":"Overlay Color",
-        "overlay_opacity":"Overlay Opacity",
-        "text_align":{
-          "label":"Text Align",
-          "options":{
-            "left":"Left",
-            "center":"Center",
-            "right":"Right"
+    "image-banner": {
+      "name": "Image Banner",
+      "settings": {
+        "margin_top": "Section Margin Top",
+        "margin_bottom": "Section Margin Bottom",
+        "height": "Section Height",
+        "overlay_color": "Overlay Color",
+        "overlay_opacity": "Overlay Opacity",
+        "text_align": {
+          "label": "Text Align",
+          "options": {
+            "left": "Left",
+            "center": "Center",
+            "right": "Right"
           }
         },
-        "featured_image":"Featured Image",
-        "content_color":"Content Color"
+        "featured_image": "Featured Image",
+        "content_color": "Content Color"
       },
-      "blocks":{
-        "title":{
-          "name":"Title",
-          "settings":{
-            "title_text":"Title Text"
+      "blocks": {
+        "title": {
+          "name": "Title",
+          "settings": {
+            "title_text": "Title Text"
           }
         },
-        "button":{
-          "name":"Button",
-          "settings":{
-            "button_icon":"Button Icon",
-            "button_text":"Button Text",
-            "button_url":"Button URL"
+        "button": {
+          "name": "Button",
+          "settings": {
+            "button_icon": "Button Icon",
+            "button_text": "Button Text",
+            "button_url": "Button URL"
           }
         }
       },
-      "presets":{
-        "name":"Image Banner"
+      "presets": {
+        "name": "Image Banner"
       }
     },
     "main-addresses": {
@@ -172,7 +179,7 @@
       "blocks": {
         "article_header": {
           "name": "Article Header"
-        },        
+        },
         "article_content": {
           "name": "Article Content"
         },
@@ -794,7 +801,10 @@
         "background_image": "Select Background Image",
         "overlay_opacity": "Overlay Opacity",
         "overlay_color": "Overlay Color",
-        "demo_video": "Video Upload",
+        "demo_video": {
+          "label": "Video Upload",
+          "info": "Enabling this option will disable the 'Video URL' option"
+        },
         "video_url": "Video URL",
         "container_height": "Section Height",
         "margin_top": "Margin Top",
@@ -882,20 +892,6 @@
         "name": "About Us Banner One"
       }
     },
-    "announcement-bar": {
-      "name": "Announcement Bar",
-      "settings": {
-        "bar_height": "Announcement Bar Height",
-        "top_bar_bg": "Background Image",
-        "top_text": "Top Text",
-        "overlay_color": "Overlay Color",
-        "overlay_value": "Overlay Value",
-        "content_color": "Content Color"
-      },
-      "presets": {
-        "name": "Announcement Bar"
-      }
-    },
     "brand-list": {
       "name": " Brand List",
       "settings": {
@@ -943,8 +939,8 @@
         "name": "Focal Point",
         "settings": {
           "image": {
-            "label":"Focal Image",
-            "info":"Add similar image for focal point with different image name. If the image name is same the focal position remain same."
+            "label": "Focal Image",
+            "info": "Add similar image for focal point with different image name. If the image name is same the focal position remain same."
           },
           "focal_product": "Select Focal Product"
         }
@@ -992,7 +988,8 @@
             "center": "Text Align Center",
             "right": "Text Align Right"
           }
-        }
+        },
+        "button_text": "Button Text"
       },
       "presets": {
         "name": "Collection Banner"
@@ -1224,8 +1221,8 @@
         "background_color": "Select Background color",
         "featured_blog": "Featured Blog",
         "sticky_content": {
-          "label":"Sticky Content",
-          "info":"Sticky content will only visible when a.Blog in Grid Row = 2 and b.Products show settings = grid settings"
+          "label": "Sticky Content",
+          "info": "Sticky content will only visible when a.Blog in Grid Row = 2 and b.Products show settings = grid settings"
         },
         "content_color": "Content Color",
         "show_date": "Show Date",
@@ -1259,7 +1256,8 @@
         },
         "reverse_direction": "Reverse Direction",
         "background_color": "Background Color",
-        "content_color": "Content Color"
+        "content_color": "Content Color",
+        "marquee_speed": "Marquee Speed"
       },
       "blocks": {
         "marquee_block": {

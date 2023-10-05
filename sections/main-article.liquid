@@ -30,7 +30,7 @@
               <div class="flex lg:grid lg:grid-cols-12 flex-col gap-10">
                 <div class="lg:col-span-6 col-span-12 flex flex-col justify-center lg:items-start items-center lg:text-left text-center">
                   <h3
-                    class="mb-10"
+                    class="mb-5 md:mb-10"
                     style="color:{{ block.settings.article_heading_color }};"
                   >
                     {{ article.title | escape }}
@@ -89,7 +89,8 @@
             {% when 'article_share' %}
               <div class="flex items-center gap-2 share_main cursor-pointer w-fit">
                 {% render 'icon-share-btn' %}
-                <p class="underline font-semibold">{{ 'main-article.share' | t }}</p>
+                {% assign text = 'main-article.share' | t %}
+                {% render 'hover-link', src: text %}
               </div>
             {% else %}
 

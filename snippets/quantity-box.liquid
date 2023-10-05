@@ -3,12 +3,12 @@
     fill: var(--global-font-color);
   }
 {% endstyle %}
+
 <div class="quantity-counter">
   <div class="inner-wrapper">
     <button
       type="button"
       class="decrease h-full bg-transparent outline-none cursor-pointer"
-      id="decrement-count"
     >
       {% render 'icon-minus' %}
     </button>
@@ -16,14 +16,13 @@
       class="quantity max-w-[40px] !border-none !bg-transparent h-full !m-0 focus:!outline-none"
       type="number"
       name="{% if name != blank %}{{ name }}{% else %}quantity{% endif %}"
-      value="1"
+      value="{% if value != blank %}{{ value }}{% else %}1{% endif %}"
       min="1"
       max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
     >
     <button
       type="button"
       class="increase h-full bg-transparent outline-none cursor-pointer"
-      id="increment-count"
     >
       {% render 'icon-plus' %}
     </button>

@@ -78,7 +78,7 @@
         {% case block.type %}
           {% when 'account' %}
             <div class="xl:col-span-3 col-span-12 relative" {{ block.shopify_attributes }}>
-              <h6 class="font-semibold">Account Details</h6>
+              <p class="font-semibold">Account Details</p>
               <div
                 class="pt-5 pb-8 flex justify-center flex-col text-left items-start"
                 style="background-color:{{ section.settings.customer_card_bg }}30;"
@@ -107,7 +107,7 @@
                 {% endif %}
 
                 <div>
-                  <p class=" hidden font-normal sm:text-base text-sm leading-7 opacity-70 text-Tertiary ">
+                  <p class=" hidden font-normal sm:text-base text-sm leading-7 opacity-70">
                     {{ 'main-customer-account.shipping_address' | t }}
                   </p>
                   <p class="font-medium sm:text-lg text-base leading-8 ">
@@ -120,7 +120,7 @@
                   </p>
                 </div>
                 <div class="md:mt-10 mt-5">
-                  <a class="flex items-center gap-3" href="{{ routes.account_addresses_url }}" rel="nofollow">
+                  <a class="flex items-center gap-2" href="{{ routes.account_addresses_url }}" rel="nofollow">
                     {% render 'icon-home' %}
                     {% render 'hover-link', src: 'View Addresses' %}
                   </a>
@@ -129,19 +129,19 @@
             </div>
           {% when 'order' %}
             <div
-              class="xl:col-span-9 col-span-12 relative order-table global_border_color "
+              class="xl:col-span-9 col-span-12 relative order-table global_border_color"
               {{ block.shopify_attributes }}
             >
               <h6 class="font-semibold mb-4">Order History</h6>
-              <div class="max-h-[380px] overflow-y-auto rounded-md border border-font">
+              <div class="max-h-[380px] overflow-y-auto border border-font rounded-md">
                 {% assign number_of_orders = customer.orders | size %}
                 {% if number_of_orders > 0 %}
                   <table class="w-full border-collapse overflow-x-auto">
                     <thead class="border-b border-font">
                       <tr>
                         <th class="text-left font-semibold">Order</th>
-                        <th class="text-left font-semibold">Name</th>
                         <th class="text-left font-semibold">Date</th>
+                        <th class="text-left font-semibold">Payment Status</th>
                         <th class="text-left font-semibold">Fulfillment Status</th>
                         <th class="text-left font-semibold">Total Amount</th>
                       </tr>
@@ -157,19 +157,16 @@
                             <p class="lg:hidden block font-semibold">Order</p>
                             {{ order.name }}
                           </td>
-                          <td class="">
-                            <p class="lg:hidden block font-semibold">Name</p>
-                            <a
-                              rel="nofollow"
-                              href="{{ order.customer_url }}"
-                              aria-label="{{ order.line_items.first.title }} Order Details"
-                            >
-                              <p class="hover:underline">{{ order.line_items.first.title | truncatewords: 4 }}</p>
-                            </a>
-                          </td>
+
                           <td class="">
                             <p class="lg:hidden block font-semibold">Date</p>
-                            {{ order.created_at | truncatewords }}
+                            {{ order.created_at | date: '%b %d, %Y' }}
+                          </td>
+                          <td class="">
+                            <p class="lg:hidden block font-semibold">Payment Status</p>
+                            <span class="relative z-20 text-sm">
+                              {{ order.financial_status_label }}
+                            </span>
                           </td>
                           <td class="">
                             <p class="lg:hidden block font-semibold">Fulfillment Status</p>
@@ -179,7 +176,7 @@
                           </td>
                           <td class="">
                             <p class="lg:hidden block font-semibold">Total Amount</p>
-                            {{ order.total_price | money_with_currency }}
+                            {{ order.total_price | money }}
                           </td>
                         </tr>
                       {% endfor %}
@@ -245,7 +242,7 @@
       "type": "range",
       "id": "margin_bottom",
       "min": 0,
-      "max": 80,
+      "max": 100,
       "step": 10,
       "unit": "px",
       "label": "t:section.main-customer-account.settings.margin_bottom",

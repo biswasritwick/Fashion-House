@@ -10,7 +10,7 @@
       {% endif %}
     >
       {%- if recommendations.performed and recommendations.products_count > 0 -%}
-        <div class="product-recommendations-inner pt-10">
+        <div class="product-recommendations-inner pt-0 xl:pt-10">
           {% liquid
             assign product_view = section.settings.product_view
             assign items_number = section.settings.items_number
@@ -47,11 +47,11 @@
               </div>
 
               {% if section.settings.slider_arrows %}
-                <div class="absolute sm:top-[40%] sm:right-0 slider-5 flex items-center sm:gap-5 sm:justify-start justify-between sm:w-auto w-full top-[40%]">
-                  <div class="swiper-button-prev !relative !left-auto !right-auto">
+                <div class="absolute sm:top-[40%] sm:right-0 slider-5 flex w-full items-center sm:gap-5 justify-between top-[40%]">
+                  <div class="swiper-button-prev !relative">
                     {% render 'btn-swiper', class: 'rotate-180' %}
                   </div>
-                  <div class="swiper-button-next !relative !left-auto !right-auto">
+                  <div class="swiper-button-next !relative">
                     {% render 'btn-swiper' %}
                   </div>
                 </div>
@@ -202,6 +202,16 @@
             },
           });
         }
+        document.querySelectorAll('.recommendedSwiper .quick_view_btn').forEach((btn, index) => {
+          btn.addEventListener('click', (e) => {
+            let quickViewModal = document.querySelector('#quickView');
+            let product = btn.getAttribute('data-handle');
+            if (product) {
+              quickViewModal.classList.add('quickview_active');
+              quickView(product);
+            }
+          });
+        });
       })
       .catch((e) => {
         console.error(e);

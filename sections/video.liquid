@@ -24,21 +24,23 @@
    }
 {% endstyle %}
 
-<section class="flex justify-center relative overflow-hidden {{ section.id }}">
+<section class="video_section flex justify-center relative overflow-hidden {{ section.id }}">
   <div class="h-full w-full">
-    <div class="z-20 absolute left-0 top-0 w-full h-full flex items-center justify-center">
-      <button class="play play-button w-[130px] h-[130px] bg-[#ffffff40] rounded-full flex justify-center items-center p-[40px] group/play_btn">
-        {% render 'play-button',
-          class: 'w-[50px] play-svg translate-x-[5px] group-hover/play_btn:scale-90 ease-in-out duration-150'
-        %}
-      </button>
-    </div>
+    {% if section.settings.demo_video == blank %}
+      <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center z-50">
+        <button class="play play-button w-[130px] h-[130px] bg-[#ffffff40] rounded-full flex justify-center items-center p-[40px] group/play_btn">
+          {% render 'play-button',
+            class: 'w-[50px] play-svg translate-x-[5px] group-hover/play_btn:scale-90 ease-in-out duration-150'
+          %}
+        </button>
+      </div>
+    {% endif %}
     <span
-      class=" absolute w-full h-full z-10"
+      class="absolute w-full h-full z-10 video_overlay"
       style="background-color:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
     ></span>
 
-    <div class="absolute left-0 top-0 h-full w-full video-container opacity-0 {% if section.settings.enable_banner == false %} video_active {% endif %} ">
+    <div class="absolute left-0 top-0 h-full w-full video-container z-30">
       {% if section.settings.demo_video != blank %}
         {{
           section.settings.demo_video
@@ -78,19 +80,23 @@
         {% endif %}
       {% endif %}
     </div>
-    {% if section.settings.background_image != blank %}
-      {{
-        section.settings.background_image
-        | image_url: width: 1500
-        | image_tag:
-          alt: section.settings.background_image.alt,
-          loading: 'lazy',
-          sizes: 'auto',
-          widths: '165, 360, 535, 750, 1070, 1500',
-          class: 'feature-img object-cover w-full h-full'
-      }}
-    {% else %}
-      {{ 'lifestyle-1' | placeholder_svg_tag: 'object-cover w-full h-full' }}
+    {% if section.settings.demo_video == blank %}
+      <div class="absolute left-0 top-0 w-full h-full z-40 video_img">
+        {% if section.settings.background_image != blank %}
+          {{
+            section.settings.background_image
+            | image_url: width: 1500
+            | image_tag:
+              alt: section.settings.background_image.alt,
+              loading: 'lazy',
+              sizes: 'auto',
+              widths: '165, 360, 535, 750, 1070, 1500',
+              class: 'feature-img object-cover w-full h-full'
+          }}
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'object-cover w-full h-full' }}
+        {% endif %}
+      </div>
     {% endif %}
   </div>
 </section>
@@ -102,9 +108,9 @@
     {
       "type": "range",
       "id": "container_height",
-      "step": 10,
+      "step": 50,
       "max": 800,
-      "min": 100,
+      "min": 300,
       "unit": "px",
       "label": "t:section.video.settings.container_height",
       "default": 800
@@ -145,12 +151,6 @@
       "label": "t:section.video.settings.overlay_color"
     },
     {
-      "type": "checkbox",
-      "id": "enable_banner",
-      "label": "Enable Banner",
-      "default": false
-    },
-    {
       "type": "image_picker",
       "id": "background_image",
       "label": "t:section.video.settings.background_image"
@@ -158,12 +158,13 @@
     {
       "type": "video",
       "id": "demo_video",
-      "label": "t:section.video.settings.demo_video"
+      "label": "t:section.video.settings.demo_video.label",
+      "info": "t:section.video.settings.demo_video.info"
     },
     {
       "type": "video_url",
       "id": "video_url",
-      "label": "t:section.video.settings.demo_video",
+      "label": "t:section.video.settings.video_url",
       "accept": ["youtube", "vimeo"],
       "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
     }
@@ -186,14 +187,14 @@
 }
 {% endschema %}
 
-{% javascript %}
-  let playButton = document.querySelector('.play-button');
-  let videoContainer = document.querySelector('.video-container');
-
-  playButton.addEventListener('click', myFunction);
+<script>
+  let playButton = document.querySelector('.{{ section.id }} .play-button');
+  let videoContainer = document.querySelector('.{{ section.id }}');
+  if (playButton) {
+    playButton.addEventListener('click', myFunction);
+  }
 
   function myFunction() {
-    videoContainer.classList.toggle('video_active');
-    videoContainer.play();
+    videoContainer.classList.add('video_active');
   }
-{% endjavascript %}
+</script>

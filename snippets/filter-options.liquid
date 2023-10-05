@@ -59,6 +59,16 @@
        let html_dom = html_div.querySelector('#productGridContainer').innerHTML;
        document.querySelector('#productGridContainer').innerHTML = html_dom;
        history.replaceState(null, null, '?' + queryString);
+       document.querySelectorAll('#productGridContainer .quick_view_btn').forEach((btn,index)=>{
+        btn.addEventListener('click',(e)=>{
+          let quickViewModal = document.querySelector('#quickView')
+        let product = btn.getAttribute('data-handle')
+        if(product){
+            quickViewModal.classList.add('quickview_active')
+            quickView(product)
+        }
+        })
+       })
       })
       .catch(error => console.log('Error:', error))
       .finally(() => loading = false)
@@ -73,7 +83,7 @@
           <legend class="flex items-center justify-between l">
             <div>
               <span class="font-semibold">{{ filter.label }}</span>
-              
+
               {%- if filter.active_values.size > 0 -%}
                 <span>({{ filter.active_values.size }})</span>
               {%- endif -%}

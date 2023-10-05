@@ -25,10 +25,11 @@
                   {{
                     block.settings.icon
                     | image_url: width: 1400
-                    | image_tag: class: ' object-contain w-auto h-auto hover:invert mx-auto'
+                    | image_tag:
+                      class: ' object-contain w-auto h-auto brightness-0 hover:brightness-100 mx-auto duration-300 ease'
                   }}
                 {% else %}
-                  {{ 'image' | placeholder_svg_tag: 'h-full w-full bg-gray-300' }}
+                  {{ 'collection-1' | placeholder_svg_tag: 'h-full w-[200px] bg-[#ccc]' }}
                 {% endif %}
               </figure>
             </div>

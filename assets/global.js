@@ -1,24 +1,3 @@
-if(document.querySelector("#cartDrawer")){
-    let cartClose = document.querySelector("#cartClose")
-    let cartBtn = document.querySelectorAll(".cart_drawer_btn")
-    let cartDrawer = document.querySelector("#cartDrawer")
-    if(cartBtn){
-        cartBtn.forEach(btn=>{
-          btn.addEventListener("click",(e)=>{
-              cartDrawer.classList.toggle("hidden")
-          })
-        })
-        cartClose.addEventListener("click",(e)=>{
-            cartDrawer.classList.add("hidden")
-        })
-        document.addEventListener("keyup",(e)=>{
-          if(e.key === "Escape" ) {
-            cartDrawer.classList.add("hidden")
-          }
-        })    
-    }
-}
-
 // Page Loader
 
 window.addEventListener("load",(e)=>{
@@ -183,6 +162,7 @@ let productSlider = document.querySelectorAll(".productSwiper");
     const productZoomSwiper = new Swiper(`.productZoomSwiper`, {
       slidesPerView: 2,
       spaceBetween: 20,
+      allowTouchMove:false,
       navigation: {
         nextEl: '.productZoomSwiper .swiper-button-next',
         prevEl: '.productZoomSwiper .swiper-button-prev',
@@ -291,12 +271,10 @@ function quantityCounter(){
         quantity = Math.min(100, quantity + 1);
         quantityInput.value = quantity;
         toggleButtonState(quantity, decreaseButton, increaseButton);
-        //quantitySpan.innerText = quantity;
       });
   
       quantityInput.addEventListener('input', () => {
         toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton);
-        //quantitySpan.innerText = quantityInput.value;
       });
   
       toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton);
@@ -470,13 +448,42 @@ let questionBtn = document.querySelector(".question_btn");
 
 if(questionBtn){
   let questionForm = document.querySelector(".question_form")
-  let questionClose = questionForm.querySelector(".question_close")
+  let questionClose = questionForm.querySelectorAll(".question_close")
   questionBtn.addEventListener("click",(e)=>{
       questionForm.classList.add("modal_active")
     })
     
-    questionClose.addEventListener("click",(e)=>{
-    questionForm.classList.remove("modal_active")
-  })
+    questionClose.forEach(btn=>{
 
+      btn.addEventListener("click",(e)=>{
+      questionForm.classList.remove("modal_active")
+    })
+    })
+  window.addEventListener("keyup",(e)=>{
+    if(e.key == "Escape"){
+      questionForm.classList.remove("modal_active")
+    }
+  })
+}
+
+// Home Blog Sticky
+
+let homeBlog = document.querySelector('.home-blog');
+
+if(homeBlog){
+  window.addEventListener('scroll', (e) => {
+    console.log("Scroll")
+    let divTop = homeBlog.offsetTop;
+    let divBottom = homeBlog.offsetTop + homeBlog.offsetHeight;
+    if (window.scrollY >= divTop && window.scrollY < (divBottom - 700)) {
+      homeBlog.classList.add('blog_sticky_active');
+      homeBlog.classList.remove('blog_sticky_bottom');
+    } else if(window.scrollY > (divBottom - 700)){
+      homeBlog.classList.add('blog_sticky_bottom');
+      homeBlog.classList.remove('blog_sticky_active');
+    }else{      
+      homeBlog.classList.remove('blog_sticky_active');
+      homeBlog.classList.remove('blog_sticky_bottom');
+    }
+  });
 }
