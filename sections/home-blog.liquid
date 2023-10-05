@@ -39,7 +39,6 @@
     {% if blog != blank %}
       <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
-        {% comment %} <h2 class="mb-[20px] absolute left-0 top-0 z-20 hidden font-semibold sm:w-0 w-full sm:text-left text-center">{{ blog.title | escape }}</h2> {% endcomment %}
         {% if section.settings.slider_or_grid == 'grid' %}
           <div class="flex-container grid grid-cols-12">
             {% if section.settings.post_row_limit <= 2 %}
