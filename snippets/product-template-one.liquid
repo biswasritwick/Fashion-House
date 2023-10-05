@@ -853,6 +853,12 @@
   
   
   
+  
+  
+  
+  
+  
+  
     
 
 
@@ -1088,7 +1094,7 @@ function productScroll(){
   let productLeft = document.querySelector("#product_main_left")
 
   window.addEventListener("scroll",(e)=>{
-    if(productLeft.getBoundingClientRect().height > (productRight.getBoundingClientRect().height + 300)){
+    if(productLeft.getBoundingClientRect().height > (productRight.getBoundingClientRect().height + 500)){
      
     if(window.pageYOffset >= productDiv.getBoundingClientRect().top && window.pageYOffset < (productDiv.getBoundingClientRect().top + (productDiv.getBoundingClientRect().height - 200)) ){
       productRight.classList.add("scroll_active")
@@ -1187,6 +1193,12 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
+
+
+
+
 
 
 

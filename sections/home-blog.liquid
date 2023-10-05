@@ -1,34 +1,34 @@
 {% style %}
-  .blog.swiper-button-next {
-    left: 80px;
-  }
-  .card-list .article_card_main:hover .article_card_image img{
-    filter: grayscale(1);
-  }
+    .blog.swiper-button-next {
+      left: 80px;
+    }
+    .card-list .article_card_main:hover .article_card_image img{
+      filter: grayscale(1);
+    }
 
-  @media only screen and (min-width: 1200px){
-    {% if section.settings.post_row_limit != 1 %}
-    .card-box .card-list:nth-child(even){
-      margin-top: 40px;
-    }
-    {% endif %}
-  }
-  #home-blog.{{ section.id }}{
-      background-color:{{ section.settings.background_color }};
-    }
-    .article_card_main{
-      transition: .3s ease;
-    }
-    .article_card_main:hover{
-  box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
-  outline: 2px solid var(--gradient-background);
-  }
-  @media only screen and (max-width: 980px){
-    #home-blog{
-      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
-      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+    @media only screen and (min-width: 1200px){
+      {% if section.settings.post_row_limit != 1 %}
+      .card-box .card-list:nth-child(even){
+        margin-top: 40px;
       }
+      {% endif %}
     }
+  .{{ section.id }}{
+        background-color:{{ section.settings.background_color }};
+      }
+      .article_card_main{
+        transition: .3s ease;
+      }
+      .article_card_main:hover{
+    box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
+    outline: 2px solid var(--gradient-background);
+    }
+    @media only screen and (max-width: 980px){
+      .{{ section.id }}{
+        margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+        margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+        }
+      }
 {% endstyle %}
 {% assign blog = section.settings.featured_blog %}
 <section
@@ -209,7 +209,8 @@
       "settings": {
         "section_margin_top": 0,
         "section_margin_bottom": 80,
-        "background_color": "#ffffff",
+        "background_color": "#27272a",
+        "content_color": "#fff",
         "featured_blog": "news",
         "show_date": true,
         "show_author": true,

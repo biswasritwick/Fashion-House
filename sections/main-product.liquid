@@ -32,7 +32,10 @@
         }
      }
 {% endstyle %}
-<section id="main-product" style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;">
+<section
+  id="main-product"
+  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;"
+>
   {% render 'product-template-one', section: section %}
   {% if section.settings.enable_sticky_bar == true %}
     {% render 'product_sticky' %}
@@ -221,17 +224,19 @@
   // Sticky Product
 
   let stickyBar = document.querySelector('#product_sticky_main');
+  let productMain = document.querySelector('.single_product_main');
   if (stickyBar) {
-    let stickyTop = stickyBar.getBoundingClientRect().top;
-    let stickyHeight = stickyBar.getBoundingClientRect().height;
-
-    if (window.pageYOffset > stickyTop + stickyHeight) {
+    let productTop = productMain.offsetTop;
+    let productBottom = productMain.offsetTop + productMain.offsetHeight;
+    if (window.scrollY > productBottom) {
       stickyBar.style.display = 'flex';
     } else {
       stickyBar.style.display = 'none';
     }
     window.addEventListener('scroll', (e) => {
-      if (window.pageYOffset > stickyTop + stickyHeight) {
+      productTop = productMain.offsetTop;
+      productBottom = productMain.offsetTop + productMain.offsetHeight;
+      if (window.scrollY >= productBottom) {
         stickyBar.style.display = 'flex';
       } else {
         stickyBar.style.display = 'none';
