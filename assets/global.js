@@ -472,7 +472,6 @@ let homeBlog = document.querySelector('.home-blog');
 
 if(homeBlog){
   window.addEventListener('scroll', (e) => {
-    console.log("Scroll")
     let divTop = homeBlog.offsetTop;
     let divBottom = homeBlog.offsetTop + homeBlog.offsetHeight;
     if (window.scrollY >= divTop && window.scrollY < (divBottom - 700)) {

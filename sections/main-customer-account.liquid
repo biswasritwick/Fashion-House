@@ -155,9 +155,10 @@
                         >
                           <td class="">
                             <p class="lg:hidden block font-semibold">Order</p>
-                            {{ order.name }}
+                            <a href="{{ order.customer_url }}" rel="nofollow" class="hover:underline">
+                              {{ order.name }}
+                            </a>
                           </td>
-
                           <td class="">
                             <p class="lg:hidden block font-semibold">Date</p>
                             {{ order.created_at | date: '%b %d, %Y' }}
