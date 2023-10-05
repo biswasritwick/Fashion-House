@@ -59,7 +59,7 @@
           {% for address in customer.addresses %}
             <div class="global_border_color py-10 addressItem addressBlock">
               <div class="flex flex-col justify-between relative 2xl:mx-12 mx-5 h-full">
-                <div class="address_single overflow-auto flex flex-col gap-[15px] mb-[20px]">
+                <div class="address_single overflow-auto flex flex-col gap-2 mb-5">
                   <p class="text-center md:text-left">
                     <strong>Address {{ forloop.index0 }}</strong>
                   </p>
@@ -95,7 +95,7 @@
                     </div>
                   {% endif %}
 
-                  <div class="text-center md:text-left flex flex-col gap-[10px]">
+                  <div class="text-center md:text-left flex flex-col gap-2">
                     <p class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm leading-7 opacity-80 text-Tertiary">
                       <strong> {{ 'main-addresses.shipping_addresses' | t }} </strong>
                     </p>
