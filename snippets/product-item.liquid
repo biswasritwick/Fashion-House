@@ -350,10 +350,10 @@
               class="flex items-center gap-4"
               style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
             >
-              <p class="line-through !text-[1rem]">{{ product.compare_at_price_max | money_with_currency }}</p>
-              <h4 class="!text-[1rem] xl:!text-[1.125rem] 2xl:!text-[1.25rem] font-medium body-font">
+              <p class="line-through">{{ product.compare_at_price_max | money_with_currency }}</p>
+              <p class="">
                 {{- product.price | money_with_currency }}
-              </h4>
+              </p>
             </div>
             {% if settings.enable_product_range == true %}
               <p>{{ product.price_min | money_with_currency }} - {{ product.price_max | money_with_currency }}</p>
@@ -369,9 +369,9 @@
               {{ variant.unit_price_measurement.reference_unit }}
             {% endif %}
           {% else %}
-            <h4 class="!text-[1rem] xl:!text-[1.125rem] 2xl:!text-[1.25rem] font-medium body-font">
+            <p class="">
               {{ product.price | money_with_currency }}
-            </h4>
+            </p>
           {% endif %}
         {% else %}
           <div

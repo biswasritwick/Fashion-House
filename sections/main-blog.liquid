@@ -46,23 +46,25 @@
               </h3>
             </div>
           </div>
-          <ul class="card-box {% if section.settings.post_row_limit <= 2 %}xl:col-span-7 col-span-12 {% endif %}grid gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}lg:grid-cols-2 grid-cols-1 mx-0{%elsif item_number == 3 %}xl:grid-cols-3 lg:grid-cols-2 grid-cols-1 mx-0{% endif %}">
+          <div class="xl:col-span-7 col-span-12">
             {% paginate blog.articles by section.settings.item_limit %}
-              {% for article in blog.articles %}
-                <li class="card-list col-span-1">
-                  {%- render 'article-card',
-                    article: article,
-                    show_date: section.settings.show_date,
-                    show_author: section.settings.show_author,
-                    class: 'article-card'
-                  %}
-                </li>
-              {% endfor %}
-              <div class="{% case item_number %}{% when 1 %}col-span-1{% when 2 %}col-span-2{% when 3 %}col-span-3{% endcase %}">
+              <ul class="card-box grid gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}lg:grid-cols-2 grid-cols-1{% elsif item_number == 3 %}xl:grid-cols-3 lg:grid-cols-2 grid-cols-1{% endif %}">
+                {% for article in blog.articles %}
+                  <li class="card-list">
+                    {%- render 'article-card',
+                      article: article,
+                      show_date: section.settings.show_date,
+                      show_author: section.settings.show_author,
+                      class: 'article-card'
+                    %}
+                  </li>
+                {% endfor %}
+              </ul>
+              <div class="w-full">
                 {% render 'pagination', pagination: paginate %}
               </div>
             {% endpaginate %}
-          </ul>
+          </div>
         </div>
       </div>
     {% else %}
