@@ -34,8 +34,6 @@
     }
   }
 
-
-
   @media only screen and (max-width: 640px) {
     .article_card_main {
       padding: 16px;
@@ -44,17 +42,17 @@
 {% endstyle %}
 
 {% if class == 'article-card' %}
-  <div class="{{ class }} article_card_main hover:grayscale flex flex-col sm:gap-6 gap-4">
-    <div class="relative ">
+  <div class="{{ class }} article_card_main hover:grayscale flex flex-col relative sm:gap-6 gap-4 h-[470px]">
+    <figure class="relative">
       {% if article.image != blank %}
         <a
           rel="nofollow"
           href="{{ article.url }}"
-          class="overflow-hidden h-[250px] 2xl:h-[300px] block relative"
+          class="overflow-hidden block relative"
         >
           <img
             alt="{{ article.image.alt }}"
-            class="object-cover w-full h-full article_image"
+            class="object-cover w-full h-auto article_image max-h-[280px] 2xl:max-h-[300px]"
             src="{{ article.image | image_url }}"
             loading="lazy"
             sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
@@ -83,16 +81,18 @@
           }}
         </div>
       {% endif %}
-    </div>
-    <div class="relative article_card flex flex-col sm:gap-6 gap-5  sm:px-0 px-2"
-      style="color: {{ section.settings.content_color }}; text-align:{{ settings.blog_card_text_alignment }};">
+    </figure>
+    <div
+      class="article_card flex flex-col sm:gap-6 gap-5 sm:px-0 px-2"
+      style="color: {{ section.settings.content_color }}; text-align:{{ settings.blog_card_text_alignment }};"
+    >
       <a rel="nofollow" href="{{ article.url }}">
         <p class="font-semibold">
           {{ article.title }}
         </p>
       </a>
 
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-4 absolute bottom_info">
         {% if show_date %}
           <p class="opacity-80 article_date">
             {{ article.created_at | date: '%d %b %Y' -}}
