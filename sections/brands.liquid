@@ -15,29 +15,29 @@
     <div class="mb-5">
       <h2 class="text-center">{{ section.settings.section_heading }}</h2>
     </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-10">
+    <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-10 sm:gap-20">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'icon' %}
-            <div {{ block.shopify_attributes }}>
+            <li {{ block.shopify_attributes }} class="col-span-1">
               <figure class="w-full overflow-hidden h-full">
                 {% if block.settings.icon != blank %}
                   {{
                     block.settings.icon
                     | image_url: width: 1400
                     | image_tag:
-                      class: ' object-contain w-auto h-auto brightness-0 hover:brightness-100 mx-auto duration-300 ease'
+                      class: 'object-contain w-full h-full max-h-[60px] md:max-h-[80px] brightness-0 hover:brightness-100 mx-auto duration-300 ease'
                   }}
                 {% else %}
                   {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-gray-300' }}
                 {% endif %}
               </figure>
-            </div>
+            </li>
           {% else %}
 
         {% endcase %}
       {% endfor %}
-    </div>
+    </ul>
   </div>
 </section>
 {% schema %}
