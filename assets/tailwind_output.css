@@ -804,10 +804,6 @@ video {
   right: 1.5rem;
 }
 
-.right-\[10px\] {
-  right: 10px;
-}
-
 .right-\[15px\] {
   right: 15px;
 }
@@ -1338,6 +1334,10 @@ video {
   margin-bottom: -2rem;
 }
 
+.mb-\[-6px\] {
+  margin-bottom: -6px;
+}
+
 .mb-\[10px\] {
   margin-bottom: 10px;
 }
@@ -1536,10 +1536,6 @@ video {
 
 .mt-auto {
   margin-top: auto;
-}
-
-.mb-\[-6px\] {
-  margin-bottom: -6px;
 }
 
 .block {
@@ -4981,6 +4977,11 @@ video {
   opacity: 0.9;
 }
 
+.hover\:brightness-100:hover {
+  --tw-brightness: brightness(1);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
 .hover\:drop-shadow-md:hover {
   --tw-drop-shadow: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
@@ -4988,11 +4989,6 @@ video {
 
 .hover\:grayscale:hover {
   --tw-grayscale: grayscale(100%);
-  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
-}
-
-.hover\:invert:hover {
-  --tw-invert: invert(100%);
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 
@@ -5174,10 +5170,6 @@ video {
     right: 0px;
   }
 
-  .sm\:right-\[20px\] {
-    right: 20px;
-  }
-
   .sm\:top-0 {
     top: 0px;
   }
@@ -5216,16 +5208,8 @@ video {
     margin-bottom: 32px;
   }
 
-  .sm\:mr-0 {
-    margin-right: 0px;
-  }
-
   .sm\:mt-\[20px\] {
     margin-top: 20px;
-  }
-
-  .sm\:mb-\[-6px\] {
-    margin-bottom: -6px;
   }
 
   .sm\:flex {
@@ -5327,14 +5311,6 @@ video {
 
   .sm\:gap-6 {
     gap: 1.5rem;
-  }
-
-  .sm\:gap-\[15px\] {
-    gap: 15px;
-  }
-
-  .sm\:overflow-x-hidden {
-    overflow-x: hidden;
   }
 
   .sm\:border-r {
@@ -5471,10 +5447,6 @@ video {
 
   .md\:mt-10 {
     margin-top: 2.5rem;
-  }
-
-  .md\:mb-\[-6px\] {
-    margin-bottom: -6px;
   }
 
   .md\:flex {
@@ -5829,10 +5801,6 @@ video {
     margin-top: 200px;
   }
 
-  .lg\:mb-\[-6px\] {
-    margin-bottom: -6px;
-  }
-
   .lg\:block {
     display: block;
   }
@@ -6016,16 +5984,8 @@ video {
     align-items: flex-start;
   }
 
-  .lg\:items-center {
-    align-items: center;
-  }
-
   .lg\:justify-start {
     justify-content: flex-start;
-  }
-
-  .lg\:justify-between {
-    justify-content: space-between;
   }
 
   .lg\:gap-10 {
@@ -6062,10 +6022,6 @@ video {
 
   .lg\:overflow-visible {
     overflow: visible;
-  }
-
-  .lg\:overflow-x-scroll {
-    overflow-x: scroll;
   }
 
   .lg\:object-cover {
@@ -6562,10 +6518,6 @@ video {
     margin-right: 3rem;
   }
 
-  .\32xl\:flex {
-    display: flex;
-  }
-
   .\32xl\:h-\[300px\] {
     height: 300px;
   }
@@ -6606,14 +6558,6 @@ video {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .\32xl\:items-center {
-    align-items: center;
-  }
-
-  .\32xl\:justify-between {
-    justify-content: space-between;
-  }
-
   .\32xl\:gap-16 {
     gap: 4rem;
   }
@@ -6626,23 +6570,11 @@ video {
     gap: 60px;
   }
 
-  .\32xl\:gap-7 {
-    gap: 1.75rem;
-  }
-
-  .\32xl\:gap-3 {
-    gap: 0.75rem;
-  }
-
   .\32xl\:pr-16 {
     padding-right: 4rem;
   }
 
   .\32xl\:\!text-\[1\.25rem\] {
     font-size: 1.25rem !important;
-  }
-
-  .\32xl\:tracking-wide {
-    letter-spacing: 0.025em;
   }
 }

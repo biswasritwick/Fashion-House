@@ -133,7 +133,7 @@
               {{ block.shopify_attributes }}
             >
               <h6 class="font-semibold mb-4">Order History</h6>
-              <div class="max-h-[380px] overflow-y-auto border border-font">
+              <div class="max-h-[380px] overflow-y-auto border border-font rounded-md">
                 {% assign number_of_orders = customer.orders | size %}
                 {% if number_of_orders > 0 %}
                   <table class="w-full border-collapse overflow-x-auto">
