@@ -27,7 +27,7 @@
     <div class="relative">
       <h2 class=" lg:leading-[0.6] leading-[1.4] text-center">{{ section.settings.title }}</h2>
       <div>
-        <div class="swiper productSwiper relative !pb-10" data-col="{{ section.settings.products_per_row }}">
+        <div class="swiper productSwiper relative !pb-14 lg:!pb-10" data-col="{{ section.settings.products_per_row }}">
           <div class="swiper-wrapper relative">
             {% if featured_collection != blank %}
               {%- for product in featured_collection.products limit: section.settings.products_to_show -%}

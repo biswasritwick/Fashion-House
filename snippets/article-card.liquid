@@ -42,7 +42,7 @@
 {% endstyle %}
 
 {% if class == 'article-card' %}
-  <div class="{{ class }} article_card_main hover:grayscale flex flex-col relative sm:gap-6 gap-4 h-[470px]">
+  <div class="{{ class }} article_card_main hover:grayscale flex flex-col relative sm:gap-6 gap-4">
     <figure class="relative">
       {% if article.image != blank %}
         <a
@@ -92,9 +92,9 @@
         </p>
       </a>
 
-      <div class="flex items-center justify-between gap-4 absolute bottom_info">
+      <div class="flex items-center justify-between gap-4">
         {% if show_date %}
-          <p class="opacity-80 article_date">
+          <p class="article_date">
             {{ article.created_at | date: '%d %b %Y' -}}
           </p>
         {%- endif %}
