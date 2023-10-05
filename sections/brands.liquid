@@ -15,7 +15,7 @@
     <div class="mb-5">
       <h2 class="text-center">{{ section.settings.section_heading }}</h2>
     </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-10 sm:gap-20">
+    <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-10">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'icon' %}
@@ -29,7 +29,7 @@
                       class: ' object-contain w-auto h-auto brightness-0 hover:brightness-100 mx-auto duration-300 ease'
                   }}
                 {% else %}
-                  {{ 'collection-1' | placeholder_svg_tag: 'h-full w-[200px] bg-[#ccc]' }}
+                  {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-gray-300' }}
                 {% endif %}
               </figure>
             </div>

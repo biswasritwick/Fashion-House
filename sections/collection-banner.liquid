@@ -1,50 +1,48 @@
 {% style %}
-  .section-title *{
-    color:{{ section.settings.text_color }};
-  }
-  .collection-banner-button{
-  {% if section.settings.text_align == "center" %}
-    margin: auto;
-  {% elsif section.settings.text_align == "right" %}
-    margin-left: auto;
-  {% else %}
-    margin-right: auto;
-  {% endif %}
-  }
-  .shop-button .hover-link{
-    color: {{ section.settings.text_color }}!important;
-  }
-  .shop-button p::before{
-    background: {{ section.settings.text_color }}!important;
-  }
-  #collection-{{ section.id }}-banner{
-      margin-top: {{ section.settings.section_margin_top }}px;
-      margin-bottom: {{ section.settings.section_margin_bottom }}px;
-    }
-
-  @media only screen and (max-width: 1024px){
-    #collection-{{ section.id }}-banner{
-      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px;
-      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px;
-    }
-  }
-  @media screen and (max-width:767px){
-    .collection-banner .banner-inner{
-      text-align:center !important;
-      align-items:center !important;
-    }
-  }
-  
- #section_height{
-    padding-block:{{ section.settings.section_padding }}px;
+   .section-title *{
+     color:{{ section.settings.text_color }};
    }
-  @media screen and (max-width:980px){
-     #section_height{
-      padding-block: 140px;
-      }
+   .collection-banner-button{
+   {% if section.settings.text_align == "center" %}
+     margin: auto;
+   {% elsif section.settings.text_align == "right" %}
+     margin-left: auto;
+   {% else %}
+     margin-right: auto;
+   {% endif %}
+   }
+   .shop-button .hover-link{
+     color: {{ section.settings.text_color }}!important;
+   }
+   .shop-button p::before{
+     background: {{ section.settings.text_color }}!important;
+   }
+   #collection-{{ section.id }}-banner{
+       margin-top: {{ section.settings.section_margin_top }}px;
+       margin-bottom: {{ section.settings.section_margin_bottom }}px;
+     }
+
+   @media only screen and (max-width: 1024px){
+     #collection-{{ section.id }}-banner{
+       margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px;
+       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px;
+     }
+   }
+   @media screen and (max-width:767px){
+     .collection-banner .banner-inner{
+       text-align:center !important;
+       align-items:center !important;
+     }
    }
 
-  
+  #section_height{
+     padding-block:{{ section.settings.section_padding }}px;
+    }
+   @media screen and (max-width:980px){
+      #section_height{
+       padding-block: 140px;
+       }
+    }
 {% endstyle %}
 
 {% assign collection = section.settings.collection %}
@@ -72,18 +70,23 @@
     style="background:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
   ></span>
 
-  <div id="section_height" class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40">
+  <div
+    id="section_height"
+    class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40"
+  >
     {% if section.settings.image != blank %}
       {% assign collection = section.settings.collection %}
-      <div class="flex flex-col gap-[20px] banner-inner"
-        style=" text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
+      <div
+        class="flex flex-col gap-[20px] banner-inner"
+        style="
+          text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
           align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
         "
       >
-        {% if section.settings.custome_title != blank %}
-          <span class="section-title">{{ section.settings.custome_title }}</span>
-          {% else %}
-            <h3 style="color:{{ section.settings.text_color }};">{{ collection.title }}</h3>
+        {% if section.settings.custom_title != blank %}
+          <span class="section-title">{{ section.settings.custom_title }}</span>
+        {% else %}
+          <h3 style="color:{{ section.settings.text_color }};">{{ collection.title }}</h3>
         {% endif %}
         <div class="shop-button">
           <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
@@ -176,9 +179,9 @@
     },
     {
       "type": "richtext",
-      "id": "custome_title",
-      "label": "t:section.collection-banner.settings.custome_title",
-      "default": "<h3>Formal wears Up to</h3> <h3>30% Off</h3>"
+      "id": "custom_title",
+      "label": "t:section.collection-banner.settings.custom_title",
+      "default": "<h3>Formal wears Up to</h3>"
     },
     {
       "type": "checkbox",
@@ -245,7 +248,7 @@
       "label": "t:section.collection-banner.settings.button_text",
       "info": "Type something to enable Button",
       "default": "Shop Now"
-    }    
+    }
   ],
   "presets": [
     {
