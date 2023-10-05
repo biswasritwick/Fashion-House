@@ -1,6 +1,25 @@
 {%- style -%}
+  
+  /* width */
+    #nav_left::-webkit-scrollbar {
+    width: 10px;
+  }
+  /* Track */
+  #nav_left::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px grey; 
+  }
+  /* Handle */
+  #nav_left::-webkit-scrollbar-thumb {
+    background: #ffffff70; 
+  }
+  /* Handle on hover */
+  #nav_left::-webkit-scrollbar-thumb:hover {
+    background: #ffffff; 
+  }
+              
                 header {
-                  margin-bottom: {{ section.settings.margin_bottom }}px;
+                
+                margin-bottom: {{ section.settings.margin_bottom }}px;
                 }
 
                 .search_bar_main .search_inner{
@@ -194,7 +213,7 @@
         <div class="container mx-auto sm:h-[200px] w-full h-[350px] md:h-[350px] xl:h-full overflow-auto pb-10">
           <nav class="w-full grid grid-cols-12">
             <ul
-              class="flex flex-col gap-5 col-span-12 xl:col-span-5 xl:mt-[120px] overflow-auto scrollbar-none"
+              class="flex flex-col gap-5 col-span-12 xl:col-span-5 xl:mt-[120px] overflow-auto mr-10"
               id="nav_left"
             >
               {% for link in linklists['main-menu'].links limit: 8 %}
