@@ -13,7 +13,11 @@
         background-color:var(--body-background);
        }
 
-
+     .collection-main input[type='range']::-webkit-slider-thumb {
+      background-image:url('{{ 'icon-filter-thumb.png' | asset_url }}');
+      background-size:contain;
+      background-repeat:no-repeat;
+     }
 
       @media screen and (max-width:1440px){
       .sidebar-active{

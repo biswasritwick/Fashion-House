@@ -23,8 +23,12 @@
   }
   .cart-drawer-inner *{
     color:{{ section.settings.cart_content_color }};
-
   }
+
+  .cart_scroll_div{
+    height:450px;
+  }
+
   .cart-drawer-inner svg path{
     fill:{{ section.settings.cart_content_color }};
   }
@@ -44,6 +48,20 @@
   .cart-drawer-inner::-webkit-scrollbar {
     width: 0px !important;
   }
+
+  @media screen and (max-width:1600px){
+    .cart_scroll_div{
+    height:400px;
+  }
+  }
+
+  @media screen and (max-width:1366px){
+    .cart_scroll_div{
+    height:300px;
+  }
+  }
+
+
   @media screen (min-width: 540px) and (max-width: 980px) {
     .cart-drawer-inner {
       border-radius: var(--button-radius);
@@ -55,7 +73,7 @@
   id="cartDrawer"
   class="cart_drawer_main fixed top-0 left-0 w-full h-full bg-[#00000040] z-[8999] ease-in-out duration-500"
 >
-  <aside class="cart-drawer-inner h-full w-full lg:w-[440px] overflow-auto lg:overflow-hidden ml-auto relative ease-in-out duration-500">
+  <aside class="cart-drawer-inner h-full w-full md:w-[440px] sm:w-[420px] overflow-auto lg:overflow-hidden ml-auto relative ease-in-out duration-500">
     <span id="cartClose">
       {% render 'icon-close-thin',
         class: 'cursor-pointer w-5 h-5 absolute lg:top-7 top-7 right-5 ease-in-out duration-150 hover:scale-90 stroke'
@@ -103,7 +121,7 @@
                     </div>
                   {% endif %}
                 </div>
-                <div class="2xl:h-[400px] sm:h-[300px] h-[300px] overflow-y-auto scroll-cart pr-1">
+                <div class="overflow-y-scroll scroll-cart cart_scroll_div pr-1">
                   {% for item in cart.items %}
                     <div class="cart-item-drawer" data-key="{{ item.key }}">
                       <div class="{% unless forloop.last %}border-b{% endunless %} pb-5 mb-5 global_border_color">
@@ -197,7 +215,7 @@
               </div>
 
               <!-- billing section -->
-              <div class="mb-0 col-span-12 absolute bottom-0 left-0 w-full z-[99]">
+              <div class="mb-0 col-span-12 md:absolute md:bottom-0 md:left-0 w-full z-[99]">
                 <div
                   class="cart-billing py-[20px] px-[30px] mt-[20px]"
                 >

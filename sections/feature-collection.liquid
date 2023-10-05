@@ -27,7 +27,7 @@
     <div class="relative">
       <h2 class=" lg:leading-[0.6] leading-[1.4] text-center">{{ section.settings.title }}</h2>
       <div>
-        <div class="swiper productSwiper relative" data-col="{{ section.settings.products_per_row }}">
+        <div class="swiper productSwiper relative !pb-10" data-col="{{ section.settings.products_per_row }}">
           <div class="swiper-wrapper relative">
             {% if featured_collection != blank %}
               {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
@@ -41,7 +41,7 @@
           </div>
           <div class="swiper-button-prev !top-[33%] lg:!top-[40%]">{% render 'btn-swiper', class: 'rotate-180' %}</div>
           <div class="swiper-button-next !top-[33%] lg:!top-[40%]">{% render 'btn-swiper' %}</div>
-          <div class="swiper-pagination !relative m-auto "></div>
+          <div class="swiper-pagination"></div>
         </div>
       </div>
       {% if section.settings.enable_collection_button == true %}
