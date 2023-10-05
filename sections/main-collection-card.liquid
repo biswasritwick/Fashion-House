@@ -6,6 +6,14 @@
     padding-bottom: {{ section.settings.padding_bottom }}px;
     padding-top: {{ section.settings.padding_top }}px;
   }
+
+  @media screen and (max-width:980px) {
+    .{{ section.id }}{
+      padding-bottom: {{ section.settings.padding_bottom | divided_by: 2 }}px !important;
+      } 
+  }
+
+
   @media only screen and (max-width:1024px){
 
     .collection-card-title *{

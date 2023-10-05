@@ -17,12 +17,12 @@
       role="navigation"
       aria-label="breadcrumbs"
     >
-      <a href="{{ routes.root_url }}" rel="nofollow" title="Home">{{ 'breadcrumb.nav.home' | t }}</a>
+      <a href="{{ routes.root_url }}" rel="nofollow" title="Home"><p>{{ 'breadcrumb.nav.home' | t }}</p></a>
 
       {% if template contains 'pages' %}
         <span aria-hidden="true"> / </span>
 
-        <span>{{ page.title }}</span>
+        <span><p>{{ page.title }}</p></span>
 
       {% elsif template contains 'product' %}
         {% if collection.url %}
