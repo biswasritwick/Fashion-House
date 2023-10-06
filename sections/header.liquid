@@ -383,12 +383,12 @@
           </div>
           {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
             <div class="modal-body">
-              <localization-form class="relative z-[299] w-[250px] inline-block rounded-md">
+              <localization-form class="relative z-[299] w-full max-w-[200px] inline-block rounded-md">
                 {% form 'localization', id: 'modal_localization_form' %}
                   <div class="disclosure w- select relative z-[99]">
                     <button
                       type="button"
-                      class="disclosure__button flex items-center justify-between w-full px-4 py-3 overflow-hidden relative form-radius"
+                      class="disclosure__button flex items-center justify-between w-full px-4 py-3 gap-4 overflow-hidden relative form-radius"
                       aria-expanded="false"
                       aria-controls="CountryList"
                     >
