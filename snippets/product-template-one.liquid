@@ -381,9 +381,11 @@
                           {% endif %}
                         </div>
                       {% when 'description' %}
-                        <div {{ block.shopify_attributes }}>
-                          {{ product.description }}
-                        </div>
+                        {% if product.description != blank %}
+                          <div {{ block.shopify_attributes }}>
+                            {{ product.description }}
+                          </div>
+                        {% endif %}
                       {% when 'info' %}
                         <div {{ block.shopify_attributes }} class="info_div">
                           {% if product.metafields.custom.product_info.value != blank %}
@@ -867,6 +869,9 @@
   
   
   
+  
+  
+  
     
 
 
@@ -1201,6 +1206,9 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
+
 
 
 
