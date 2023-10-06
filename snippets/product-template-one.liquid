@@ -407,7 +407,10 @@
                       {% when 'description' %}
                         {% if product.description != blank %}
                           <div {{ block.shopify_attributes }}>
-                            {{ product.description }}
+                            <p class="mb-3">Descriptions:</p>
+                            <span>
+                              {{ product.description }}
+                            </span>
                           </div>
                         {% endif %}
                       {% when 'info' %}
@@ -917,6 +920,8 @@
   
   
   
+  
+  
     
 
 
@@ -1251,6 +1256,8 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
 
 
 
