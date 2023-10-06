@@ -55,14 +55,14 @@
     <div class="grid grid-cols-12 gap-5 xl:gap-0">
       <div class="col-span-12 xl:col-span-6 xl:border-r xl:p-10 global_border_color" id="product_main_left">
         <div class="xl:hidden mobile_images">
-          <div class="swiper singleProductSwiper md:!py-[20px] overflow-hidden mb-6 h-[300px] md:h-[520px]">
+          <div class="swiper singleProductSwiper md:!py-[20px] overflow-hidden mb-6 h-[700px] md:h-[1000px]">
             <div class="swiper-wrapper">
               <div class="swiper-slide" id="variant_slide">
                 <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
                   {{
                     product.featured_image
                     | image_url: width: 2048, height: 2048
-                    | image_tag: class: 'w-full h-full max-h-[300px] md:max-h-[520px]'
+                    | image_tag: class: 'w-full h-full max-h-[700px] md:max-h-[1000px]'
                   }}
                 </div>
               </div>
@@ -74,27 +74,35 @@
                         {{
                           media
                           | image_url: width: 2048, height: 2048
-                          | image_tag: class: 'w-full h-full max-h-[300px] md:max-h-[520px]'
+                          | image_tag: class: 'w-full h-full max-h-[700px] md:max-h-[1000px]'
                         }}
                       </div>
                     {% when 'external_video' %}
                       <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                        {{ media | external_video_tag: class: 'w-full h-full max-h-[300px] md:max-h-[520px]' }}
+                        {{ media | external_video_tag: class: 'w-full h-full max-h-[700px] md:max-h-[1000px]' }}
                       </div>
                     {% when 'video' %}
                       <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                        {{ media | video_tag: controls: true, class: 'w-full h-full bg-black' }}
+                        {{
+                          media
+                          | video_tag: controls: true, class: 'w-full h-full bg-black max-h-[700px] md:max-h-[1000px]'
+                        }}
                       </div>
                     {% when 'model' %}
                       <div
                         class="product-single__media model_div relative h-full overflow-hidden"
                         data-media-id="{{ media.id }}"
                       >
-                        {{ media | model_viewer_tag: class: 'w-full h-[300px] md:h-[520px]' }}
+                        {{ media | model_viewer_tag: class: 'w-full h-full max-h-[700px] md:max-h-[1000px]' }}
                       </div>
                     {% else %}
                       <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                        {{ media | media_tag | image_url: width: 2048, height: 2048 | image_tag: class: 'w-full ' }}
+                        {{
+                          media
+                          | media_tag
+                          | image_url: width: 2048, height: 2048
+                          | image_tag: class: 'w-full h-full max-h-[700px] md:max-h-[1000px]'
+                        }}
                       </div>
                   {% endcase %}
                 </div>
@@ -872,6 +880,21 @@
   
   
   
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
     
 
 
@@ -1206,6 +1229,21 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
