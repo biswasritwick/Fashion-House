@@ -1,21 +1,21 @@
 {% unless template == 'index' or template == 'cart' or template == 'list-collections' %}
   <nav
-    class="breadcrumb_main flex items-baseline gap-3 {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+    class="breadcrumb_main flex items-baseline lg:justify-start justify-center  gap-3 {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
     role="navigation"
     aria-label="breadcrumbs"
   >
-    <a href="{{ routes.root_url }}" rel="nofollow" title="Home">{{ 'breadcrumb.nav.home' | t }}</a>
+    <a href="{{ routes.root_url }}" rel="nofollow" title="Home"><p>{{ 'breadcrumb.nav.home' | t }}</p></a>
 
     {% if template contains 'pages' %}
       <span aria-hidden="true"> / </span>
 
-      <span>{{ page.title }}</span>
+      <span><p>{{ page.title }}</p></span>
 
     {% elsif template contains 'product' %}
       {% if collection.url %}
         <span aria-hidden="true"> / </span>
 
-        {{ collection.title | link_to: collection.url }}
+        <p>{{ collection.title | link_to: collection.url }}</p>
       {% endif %}
 
       <span aria-hidden="true"> / </span>

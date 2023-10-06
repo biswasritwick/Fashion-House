@@ -268,9 +268,9 @@
         </a>
       {% endif %}
     </div>
-    <div class="text-xl h-[70px] font-medium pt-2 leading-normal z-10 w-full delay-100 flex justify-between items-center absolute top-full ease-in-out duration-500 left-0">
+    <div class="h-[70px] z-10 w-full delay-100 flex md:flex-row flex-col justify-between md:items-center items-start absolute top-full ease-in-out duration-500 left-0">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
-        {% form 'product', product, class: 'max-w-[50%] relative overflow-x-auto scrollbar-thin-y' %}
+        {% form 'product', product, class: 'max-w-[50%] relative ' %}
           <div class="product_option">
             <input
               class="product_id"
@@ -298,7 +298,7 @@
                 class="{% if option.name != 'Color' %}hidden{% endif -%}"
               >
                 <div
-                  class="options flex gap-3 my-4"
+                  class="options flex gap-3 sm:my-4 my-3"
                   style="justify-content:{% case settings.product_text_alignment %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %} ;"
                 >
                   {% for value in option.values %}
@@ -351,7 +351,7 @@
               style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
             >
               <p class="line-through">{{ product.compare_at_price_max | money_with_currency }}</p>
-              <p class="">
+              <p class="md:font-normal font-semibold">
                 {{- product.price | money_with_currency }}
               </p>
             </div>
@@ -369,7 +369,7 @@
               {{ variant.unit_price_measurement.reference_unit }}
             {% endif %}
           {% else %}
-            <p class="">
+            <p class="md:font-normal font-semibold">
               {{ product.price | money_with_currency }}
             </p>
           {% endif %}

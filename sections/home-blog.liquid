@@ -42,15 +42,17 @@
         {% if section.settings.slider_or_grid == 'grid' %}
           {% assign item_number = section.settings.post_row_limit | plus: 0 %}
           <div class="flex-container grid grid-cols-12">
-            <div class="xl:col-span-5 col-span-12 my-10 relative">
-              <div class="max-w-4xl mx-auto flex items-center xl:items-start text-center xl:text-left xl:pr-5 gap-5 flex-col home_blog_left scrollbar-none">
-                <h3 style="color:{{ section.settings.content_color }}">
-                  {{ section.settings.sticky_content | truncatewords: 10 }}
-                </h3>
-                <a class="block" href="{{ blog.url }}">{% render 'btn-secondary', src: 'View all our Blogs' %}</a>
+            {% if section.settings.post_row_limit <= 2 %}
+              <div class="2xl:col-span-6 xl:col-span-5 col-span-12 my-10 relative">
+                <div class="mx-auto flex items-center xl:items-start text-center xl:text-left xl:pr-5 gap-5 flex-col home_blog_left scrollbar-none">
+                  <h3 style="color:{{ section.settings.content_color }}">
+                    {{ section.settings.sticky_content | truncatewords: 10 }}
+                  </h3>
+                  <a class="block" href="{{ blog.url }}">{% render 'btn-secondary', src: 'View all our Blogs' %}</a>
+                </div>
               </div>
-            </div>
-            <ul class="card-box {% if section.settings.post_row_limit <= 2 %} w-full xl:col-span-7 col-span-12 {% else %} col-span-12 {% endif %} grid gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}md:grid-cols-2 grid-cols-1 mx-0{%elsif item_number == 3 %}lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mx-0{% endif %}">
+            {% endif %}
+            <ul class="card-box   {% if section.settings.post_row_limit <= 2 %} w-full 2xl:col-span-6 xl:col-span-7 col-span-12 {% else %} col-span-12 {% endif %} grid gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}md:grid-cols-2 grid-cols-1 mx-0{%elsif item_number == 3 %}lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mx-0{% endif %}">
               {% paginate blog.articles by section.settings.product_limit %}
                 {% for article in blog.articles limit: 6 %}
                   <li class="card-list col-span-1">

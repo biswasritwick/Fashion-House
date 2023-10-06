@@ -17,6 +17,9 @@
       display: block;
     }
   }
+
+
+
 {% endstyle %}
 
 <section id="focal-{{ section.id }}-banner" class="{{ section.id }}">
@@ -55,10 +58,6 @@
                 <div class="relative focal-point min-w-10 min-h-10 rounded-full">
                   <button class="relative focal_button overflow-visible">
                     {% render 'focal-icon' %}
-                    <a
-                      href="{{ product.url }}"
-                      class=" w-[40px] h-[40px] bg-red-400 block opacity-0 pointer-events-auto md:pointer-events-none left-0 absolute top-0"
-                    ></a>
                   </button>
                   <div
                     class="bg-body lg:p-[10px] md:p-[6px] focal-content lg:w-[292px] md:w-[250px] lg:h-[120px] md:h-[100px] absolute {% if block.settings.image.presentation.focal_point.x >= 50 %}right-0{% endif %} {% if block.settings.image.presentation.focal_point.y >= 50 %} bottom-0 translate-y-[-50px] translate-x-[-50px] {% endif %}"
