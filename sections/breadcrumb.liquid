@@ -5,6 +5,23 @@
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
       }
     }
+    .bread-home::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    transition: 0.3s ease;
+    bottom: 2px;
+    background:var(--title-text-color);
+  }
+  .bread-home:hover::before {
+    width: 100%;
+  }
+  .breadcrumb_main p, span{
+    font-size: 14px;
+  }
 {% endstyle %}
 <section
   id="main-{{ section.id }}-breadcrumb"
@@ -17,7 +34,7 @@
       role="navigation"
       aria-label="breadcrumbs"
     >
-      <a href="{{ routes.root_url }}" rel="nofollow" title="Home"><p>{{ 'breadcrumb.nav.home' | t }}</p></a>
+      <a class="bread-home !no-underline" href="{{ routes.root_url }}" rel="nofollow" title="Home"><p>{{ 'breadcrumb.nav.home' | t }}</p></a>
 
       {% if template contains 'pages' %}
         <span aria-hidden="true"> / </span>

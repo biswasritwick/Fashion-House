@@ -61,7 +61,7 @@
               <div class="flex flex-col justify-between relative 2xl:mx-12 mx-5 h-full">
                 <div class="address_single overflow-auto flex flex-col gap-2 mb-5">
                   <p class="text-center md:text-left">
-                    <strong>Address {{ forloop.index0 }}</strong>
+                    <strong>Address {{ forloop.index0 | plus: 1 }}</strong>
                   </p>
                   {% if address.name != blank %}
                     <div>
