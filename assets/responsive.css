@@ -193,7 +193,7 @@
         --h4-font-size:1.5rem;
         --h5-font-size:1.125rem;
         --h6-font-size:1rem;
-        --p-font-size: 0.875rem;
+        --p-font-size: 14px;
       }
     
     body {
@@ -252,4 +252,26 @@
     font-size: var(--h2-font-size) !important;
     font-weight: 400;
   }
+}
+
+
+@media screen and (max-width:639px){
+  .color_swatch{
+    width: 30px;
+    height: 30px;
+    overflow: hidden;
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .color_swatch label .label-inner{
+    outline: 1px solid #828282;
+    width: 16px;
+    height: 16px;
+  }
+
+  .color_swatch input ~ label:after{
+    left: 32%;
+   }
 }

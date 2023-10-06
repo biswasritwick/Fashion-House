@@ -423,7 +423,7 @@
                                 </h5>
                               {% endfor %}
                             </div>
-                            <div class="w-full">
+                            <div class="w-full h-28 overflow-auto ">
                               {% for item in product.metafields.custom.product_info.value %}
                                 <p class="info_desc {% if forloop.first %}active{% endif %}">
                                   {{ item.info_desc | metafield_tag }}
