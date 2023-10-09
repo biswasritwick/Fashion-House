@@ -414,17 +414,67 @@ let ariaDropdown = document.querySelectorAll("[aria-controls]")
 
 if(ariaDropdown){
   ariaDropdown.forEach(dropdown=>{
-    dropdown.setAttribute("aria-expanded","false")
+    dropdown.setAttribute("aria-expanded","false");  
+    let dropdownId = dropdown.getAttribute("aria-controls")
+    let dropdownDiv = document.querySelector(`#${dropdownId}`)
+      // Accessible Mega Menu
+    if(dropdown.classList.contains("aria-hidden")){
+      dropdown.classList.add("aria-hidden-active")
+      dropdownDiv.querySelectorAll("a,button").forEach(item=>{
+        item.setAttribute("tabindex","-1")
+      })
+      window.addEventListener("keyup",(e)=>{
+       if(e.key == "Escape"){
+         dropdown.classList.add("aria-hidden-active")
+         if(dropdown.classList.contains("aria-hidden-active")){
+          dropdownDiv.querySelectorAll("a,button,iframe").forEach(item=>{
+            item.setAttribute("tabindex","-1")
+          })
+         }
+       }
+      })
+    }
+
     dropdown.addEventListener("click",(e)=>{
       if(dropdown.hasAttribute("aria-expanded") || dropdown.getAttribute("aria-expanded") == ""){
         if(dropdown.getAttribute("aria-expanded") == "true"){
-          dropdown.setAttribute("aria-expanded","false")
+          dropdown.setAttribute("aria-expanded","false")   
+          if(dropdown.classList.contains("aria-hidden")){
+            dropdown.classList.add("aria-hidden-active")
+          }      
         }else{
-          dropdown.setAttribute("aria-expanded","true")        
+          dropdown.setAttribute("aria-expanded","true") 
+          if(dropdown.classList.contains("aria-hidden")){
+            dropdown.classList.remove("aria-hidden-active")
+          }                 
         }
+        
+        // Accessible Mega Menu
+
+        if(dropdown.getAttribute("id") == "nav_mobile_btn"){
+          if(dropdown.classList.contains("aria-hidden-active")){
+             dropdownDiv.querySelectorAll("a,button").forEach(item=>{
+               item.setAttribute("tabindex","-1")
+
+             })
+          }else{
+            dropdownDiv.querySelectorAll("#nav_right a,#nav_right button").forEach(item=>{
+
+              item.setAttribute("tabindex","-1")
+            })
+            let dropdownLeftItems = dropdownDiv.querySelectorAll("#nav_left a,#nav_left button")
+            dropdownLeftItems.forEach((item,index)=>{
+              item.setAttribute("tabindex","0")
+              dropdownLeftItems[0].focus();
+            })
+          }
+        }
+
       }
-    })
+    })   
+
   })
+
 }
 
 // Intersection Observer

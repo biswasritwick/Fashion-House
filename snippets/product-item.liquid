@@ -1,5 +1,5 @@
 <div
-  class="product_item_main relative group/product-item {% if hover-state == true %} hover:lg:mb-16 lg:mb-0 mb-16 {% else %} mb-16 {% endif %} h-fit"
+  class="product_item_main relative group/product-item h-fit"
   data-id="{{ product.id }}"
   {% if product.selected_or_first_available_variant.featured_image.src != blank %}
     data-slider="true"
@@ -254,10 +254,10 @@
     </button>
   </div>
   <div
-    class="product_item_bottom flex flex-col justify-between gap-2 absolute left-0 bottom-0 group-hover/product-item:opacity-100 lg:opacity-0 group-hover/product-item:pointer-events-auto lg:pointer-events-none origin-bottom ease-in-out duration-500 z-[99] w-full"
+    class="product_item_bottom relative flex flex-col justify-between gap-2 group-hover/product-item:opacity-100 lg:opacity-0 group-hover/product-item:pointer-events-auto lg:pointer-events-none origin-bottom ease-in-out duration-500 z-[99] w-full"
     style="text-align:{{ settings.product_text_alignment }};"
   >
-    <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 relative z-30 background-font-color">
+    <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute left-0 w-full bottom-full">
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
           <h4 class="font-medium body-bg-text">{{ product.title }}</h4>
@@ -268,9 +268,9 @@
         </a>
       {% endif %}
     </div>
-    <div class="h-[70px] z-10 w-full delay-100 flex md:flex-row flex-col justify-between md:items-center items-start absolute top-full ease-in-out duration-500 left-0">
+    <div class="z-10 w-full delay-100 md:grid md:grid-cols-2 flex flex-col md:justify-between md:items-center items-start ease-in-out duration-500">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
-        {% form 'product', product, class: 'max-w-[50%] relative ' %}
+        {% form 'product', product, class: 'relative' %}
           <div class="product_option">
             <input
               class="product_id"
