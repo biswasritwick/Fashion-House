@@ -258,7 +258,7 @@
                               {{
                                 media
                                 | image_url: width: 2048, height: 2048
-                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] bg-gray-300 object-contain'
+                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] object-cover'
                               }}
                             </div>
                           {% else %}
@@ -269,7 +269,7 @@
                               {{
                                 media
                                 | image_url: width: 2048, height: 2048
-                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] bg-gray-300 object-contain'
+                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] object-cover'
                               }}
                             </div>
                           {% endif %}
@@ -407,7 +407,7 @@
                       {% when 'description' %}
                         {% if product.description != blank %}
                           <div {{ block.shopify_attributes }}>
-                            <p class="mb-3">Descriptions:</p>
+                            <p class="mb-2 font-semibold">Product Description:</p>
                             <span>
                               {{ product.description }}
                             </span>
@@ -483,7 +483,7 @@
                                 {% case block.settings.option_style %}
                                   {% when 'pill' %}
                                     <fieldset
-                                      class="flex flex-col gap-3 {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
+                                      class="flex flex-col  {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
                                     >
                                       <div class="flex">
                                         <legend class="!text-[1rem] font-semibold">
@@ -492,7 +492,7 @@
                                         </legend>
                                       </div>
                                       <div
-                                        class="options flex flex-wrap gap-x-4 gap-y-2 my-4"
+                                        class="options flex flex-wrap gap-x-4 gap-y-2 mt-4 mb-5"
                                         id="product_options"
                                       >
                                         {% for value in option.values %}
