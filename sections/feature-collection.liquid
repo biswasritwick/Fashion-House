@@ -4,14 +4,11 @@
     padding:{{ section.settings.padding }}px 0;
   }
 
-  @media screen and (max-width:1200px){
+  @media screen and (max-width: 1200px){
     .{{ section.id }} .product_item_main{
     margin-top: 0 !important;
   }
-  }
-
-  @media only screen and (max-width: 1024px){
-  .{{ section.id }}{
+  .{{ section.id }}.featured-collection-main{
     margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
     margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
     }
@@ -27,7 +24,10 @@
     <div class="relative">
       <h2 class=" lg:leading-[0.6] leading-[1.4] text-center">{{ section.settings.title }}</h2>
       <div>
-        <div class="swiper productSwiper relative !pb-20 md:!pb-14 lg:!pb-10" data-col="{{ section.settings.products_per_row }}">
+        <div
+          class="swiper productSwiper relative !pb-20 md:!pb-14 lg:!pb-10"
+          data-col="{{ section.settings.products_per_row }}"
+        >
           <div class="swiper-wrapper relative">
             {% if featured_collection != blank %}
               {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
