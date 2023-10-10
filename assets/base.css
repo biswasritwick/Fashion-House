@@ -680,11 +680,11 @@ button[disabled]{
 }
 .btn-secondary .overlay{
   background-color: var(--secondary-btn-bg) !important;
-  filter:sepia(1)
+  filter:sepia(0)
 }
 
 .btn-secondary:hover .overlay{
-  filter:sepia(0)
+  filter: saturate(5);
 }
 .btn-secondary svg.stroke path{
   stroke:var(--secondary-btn-text) !important;
@@ -1162,12 +1162,12 @@ svg.prev-arrow{
   object-fit: cover;
 }
 .product_zoom_main img{
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .product_zoom_main #variant_slide img{
   height: 520px;
-  background-color: rgb(209 213 219);
+
 }
 
 /* Features */
