@@ -468,6 +468,19 @@ if(ariaDropdown){
               dropdownLeftItems[0].focus();
             })
           }
+        }else{
+          if(dropdown.classList.contains("aria-hidden-active")){
+            dropdownDiv.querySelectorAll("a,button").forEach(item=>{
+              item.setAttribute("tabindex","-1")
+
+            })
+         }else{
+          let dropdownDivItems = dropdownDiv.querySelectorAll("a,button")
+          dropdownDivItems.forEach(item=>{
+            item.setAttribute("tabindex","0")
+            dropdownDivItems[0].focus();
+          })
+         }
         }
 
       }
@@ -535,4 +548,22 @@ if(homeBlog){
       homeBlog.classList.remove('blog_sticky_bottom');
     }
   });
+}
+
+
+// Input Secondary
+
+let inputSecondary = document.querySelectorAll(".input_secondary")
+
+if(inputSecondary){
+  inputSecondary.forEach(input=>{
+      let inputInner = input.querySelector("input")
+      inputInner.addEventListener("keyup",(e)=>{
+        if(e.target.value != ""){
+          input.style.outlineWidth = "2px"
+        }else{
+          input.style.outlineWidth = "0px"          
+        }
+      })
+  })
 }

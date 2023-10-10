@@ -30,7 +30,9 @@
           .content-header{
             background-color:{{ section.settings.header_content_color }};
           }
-
+          .search_bar_main .input_secondary{
+          outline-color:{{ section.settings.header_content_color }} !important;
+    }
           header.hamburger-active:after{
             background-image:url('{{ section.settings.hamburger_img | image_url: width: 1000 }}');
             filter:brightness({{ section.settings.header_bg_opacity }}%);
@@ -46,8 +48,12 @@
            #header_main.search-active:after{
             background-color:{{ section.settings.header_bg }};
            }
-
-           #header_main:not(.search-active,.hamburger-active):hover .nav-logo,header#header_main.sticky-active:not(.search-active,.hamburger-active) .nav-logo,header.header_2_active:not(.search-active,.hamburger-active) .nav-logo{
+           {% if section.settings.logo_overlay == true %}
+           #header_main:not(.search-active,.hamburger-active):hover .nav-logo{
+            filter:brightness(0%);
+           }
+           {% endif %}
+           header#header_main.sticky-active:not(.search-active,.hamburger-active) .nav-logo,header.header_2_active:not(.search-active,.hamburger-active) .nav-logo{
               filter:brightness(0%);
            }
 
@@ -572,6 +578,13 @@
       "id": "header_content_color",
       "default": "#fff",
       "label": "t:section.header.settings.header_content_color"
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_overlay",
+      "label": "t:section.header.settings.logo_overlay.label",
+      "info": "t:section.header.settings.logo_overlay.info",
+      "default": true
     },
     {
       "type": "header",

@@ -5,6 +5,9 @@
   footer svg:not(.stroke,.app_payments) path {
       fill: {{ section.settings.content_color }};
     }
+    footer .input_secondary{
+          outline-color: {{ section.settings.header_bg }} !important;
+    }
     footer svg.stroke path,footer svg.stroke rect {
       stroke: {{ section.settings.content_color }};
     }
@@ -69,7 +72,7 @@
                 name="contact[tags]"
                 value="newsletter"
               >
-              <div class="overflow-hidden w-full flex relative rounded-md newsletter-form">
+              <div class="overflow-hidden w-full flex relative rounded-md newsletter-form input_secondary {% if form.errors %}input_error{% endif %}">
                 <span class="footer_content absolute left-0 top-0 w-full h-full opacity-20"></span>
                 <input
                   id="NewsletterForm--{{ section.id }}"
@@ -295,7 +298,7 @@
               {% endif %}
               {% if localization.available_languages.size > 1 %}
                 <li class="modal-body">
-                  <localization-form class="w-[250px] inline-block border rounded-md">
+                  <localization-form class="w-[250px] inline-block rounded-md">
                     {% form 'localization' %}
                       <div class="disclosure select relative z-[99]">
                         <button
