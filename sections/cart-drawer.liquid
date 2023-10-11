@@ -296,7 +296,7 @@
 
       <div class="items-center justify-start flex-col h-full cart-drawer-empty {% if cart.item_count == 0 %}drawer_empty_main{% endif %}">
         <div class="flex gap-3 w-full items-center px-5 pt-5">
-          <h4>Cart</h4>
+          <h4>{{ 'main-cart-body.title' | t }}</h4>
         </div>
         <div class="flex flex-col gap-4 px-5 w-full h-full justify-center">
           {% render 'icon-empty-cart', class: 'w-[60px] stroke mx-auto' %}
@@ -312,7 +312,7 @@
     {% else %}
       <div class="flex items-center justify-start h-full flex-col cart-drawer-empty {% if cart.item_count == 0 %}drawer_empty_main{% endif %}">
         <div class="flex gap-3 w-full items-center px-5 pt-5">
-          <h4>Cart</h4>
+          <h4>{{ 'main-cart-body.title' | t }}</h4>
         </div>
         <div class="flex flex-col gap-4 px-5 w-full h-full justify-center">
           {% render 'icon-empty-cart', class: 'w-[60px] stroke mx-auto' %}
