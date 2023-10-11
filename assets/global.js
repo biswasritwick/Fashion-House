@@ -423,8 +423,7 @@ if(ariaDropdown){
       dropdownDiv.querySelectorAll("a,button,iframe,input,textarea").forEach(item=>{
         item.setAttribute("tabindex","-1")
       })
-      window.addEventListener("keyup",(e)=>{
-        console.log(e.target)
+      window.addEventListener("keyup",(e)=>{        
        if(e.key == "Escape"){
          dropdown.classList.add("aria-hidden-active")
          if(dropdown.classList.contains("aria-hidden-active")){
