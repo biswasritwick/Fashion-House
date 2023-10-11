@@ -343,11 +343,11 @@
           </div>
         {% endform %}
       {% endif %}
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-col md:items-end gap-2 md:text-right">
         {% if product.price != blank %}
           {% if product.price_varies or product.compare_at_price > product.price %}
             <div
-              class="flex items-center gap-4"
+              class="flex items-center md:justify-end gap-4"
               style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
             >
               <p class="line-through">{{ product.compare_at_price_max | money_with_currency }}</p>
@@ -356,7 +356,9 @@
               </p>
             </div>
             {% if settings.enable_product_range == true %}
-              <p>{{ product.price_min | money_with_currency }} - {{ product.price_max | money_with_currency }}</p>
+              <p class="md:text-right">
+                {{ product.price_min | money_with_currency }} - {{ product.price_max | money_with_currency }}
+              </p>
             {% endif %}
             {% assign variant = product.selected_or_first_available_variant %}
             {% if variant.unit_price_measurement %}
@@ -369,7 +371,7 @@
               {{ variant.unit_price_measurement.reference_unit }}
             {% endif %}
           {% else %}
-            <p class="md:font-normal font-semibold">
+            <p class="md:font-normal font-semibold md:text-right">
               {{ product.price | money_with_currency }}
             </p>
           {% endif %}
