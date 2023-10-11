@@ -1,41 +1,49 @@
 {% style %}
   .focal-item {
-    width: 40px;
-    height: 40px;
+    width: 28px;
+    height: 28px;
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .focal_ring {
-    border: 2px solid #999;
+  .focal-item .focal-outer {
+    background-color: var(--body-background);
+    border-width: 2px;
+    border-color: transparent;
+  }
+  .focal-item .focal-inner {
+    width: 12px;
+    height: 12px;
     border-radius: 100%;
-    height: 100%;
-    width: 100%;
-    -webkit-animation: pulsate 1s ease-out;
-    -webkit-animation-iteration-count: infinite;
-    opacity: 0;
+    position: relative;
+    background: var(--global-font-color);
   }
-
-  @-webkit-keyframes pulsate {
-    0% {
-      -webkit-transform: scale(0.1, 0.1);
-      opacity: 0;
-    }
-    50% {
-      opacity: 1;
-    }
-    100% {
-      -webkit-transform: scale(1.2, 1.2);
-      opacity: 0;
-    }
+  .focal-item.active .focal-outer {
+    border-color: #007185;
+  }
+  .focal-item.active .focal-inner {
+    background-color: #007185;
+    opacity: 1;
   }
 {% endstyle %}
 <div class="focal-item group/focal">
-  <div class="focal_ring"></div>
-  <div class="absolute top-0 left-0 w-full h-full pointer-events-none">
-    <div class="w-full h-full flex justify-center items-center relative">
-      <div
-        class="bg-white rounded-full w-full h-full group-hover/focal:scale-125 ease-in-out duration-500 opacity-40 absolute top-0 left-0"
-      ></div>
-      {% render 'icon-focal', class: 'lg:w-12 lg:h-12 w-8 h-8 focal-icon z-20' %}
-    </div>
-  </div>
+  <div
+    class="focal-outer rounded-full w-full h-full group-hover/focal:scale-125 origin-center ease-in-out duration-500 absolute top-0 left-0"
+  ></div>
+  <span class="focal-inner"></span>
 </div>
+
+<script>
+  document.querySelectorAll('.focal-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      // Remove active class from all items
+      document.querySelectorAll('.focal-item').forEach((item) => {
+        item.classList.remove('active');
+      });
+
+      // Add active class to the clicked item
+      item.classList.add('active');
+    });
+  });
+</script>

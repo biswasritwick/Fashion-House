@@ -30,7 +30,9 @@
           .content-header{
             background-color:{{ section.settings.header_content_color }};
           }
-
+          .search_bar_main .input_secondary{
+          outline-color:{{ section.settings.header_content_color }} !important;
+    }
           header.hamburger-active:after{
             background-image:url('{{ section.settings.hamburger_img | image_url: width: 1000 }}');
             filter:brightness({{ section.settings.header_bg_opacity }}%);
@@ -46,8 +48,12 @@
            #header_main.search-active:after{
             background-color:{{ section.settings.header_bg }};
            }
-
-           #header_main:not(.search-active,.hamburger-active):hover .nav-logo,header#header_main.sticky-active:not(.search-active,.hamburger-active) .nav-logo,header.header_2_active:not(.search-active,.hamburger-active) .nav-logo{
+           {% if section.settings.logo_overlay == true %}
+           #header_main:not(.search-active,.hamburger-active):hover .nav-logo{
+            filter:brightness(0%);
+           }
+           {% endif %}
+           header#header_main.sticky-active:not(.search-active,.hamburger-active) .nav-logo,header.header_2_active:not(.search-active,.hamburger-active) .nav-logo{
               filter:brightness(0%);
            }
 
@@ -224,8 +230,8 @@
                     <a
                       rel="nofollow"
                       href="{{ link.url }}"
-                      class="menu-link inline-flex items-center gap-2 w-fit justify-between xl:justify-start xl:w-auto duration-300 ease-in-out overflow-hidden"
-                      aria-controls="{{ link.handle }}-id"
+                      data-handle="{{ link.handle }}"
+                      class="menu-link inline-flex items-center gap-2 w-fit justify-between xl:justify-start xl:w-auto duration-300 ease-in-out aria-hidden overflow-hidden"
                     >
                       <h3 class="link_text duration-300 ease-in-out delay-200 flex items-center">
                         <span class="w-1/2 {% if link.links != blank -%}mobile-icon flex{% else %}hidden{%- endif %} dropdown-icon w-fit h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn">
@@ -354,7 +360,7 @@
             </div>
           </nav>
         </div>
-        <div class="flex flex-col xl:hidden gap-5 border-t py-6 px-4 w-full">
+        <div class="flex flex-col xl:hidden gap-5 border-t py-6 px-4 w-full global_border_color">
           <div class="flex flex-col gap-3">
             <p>Follow Us:</p>
             <ul class="flex items-center gap-4">
@@ -488,7 +494,7 @@
               {% elsif settings.cart_type == 'drawer' %}
                 <button
                   type="button"
-                  class="cart_drawer_btn !text-[0px] flex items-center dropdown_aria z-20"
+                  class="cart_drawer_btn !text-[0px] flex items-center dropdown_aria z-20 aria-hidden"
                   aria-controls="cartDrawer"
                 >
                   {% render 'icon-cart',
@@ -503,8 +509,9 @@
         <button
           type="button"
           aria-label="Navigation Menu"
-          class="cursor-pointer menu_btn border xl:px-4 px-2 xl:py-1 py-2 flex items-center gap-2"
+          class="cursor-pointer menu_btn border xl:px-4 px-2 xl:py-1 py-2 flex items-center gap-2 aria-hidden"
           id="nav_mobile_btn"
+          aria-controls="nav_link_list"
         >
           {% render 'icon-menu', class: 'w-5 h-5 duration-200 ease-in-out stroke' %}
           <h4 class="xl:inline-block hidden">{{ 'header.menu' | t }}</h4>
@@ -571,6 +578,13 @@
       "id": "header_content_color",
       "default": "#fff",
       "label": "t:section.header.settings.header_content_color"
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_overlay",
+      "label": "t:section.header.settings.logo_overlay.label",
+      "info": "t:section.header.settings.logo_overlay.info",
+      "default": true
     },
     {
       "type": "header",
@@ -866,6 +880,7 @@
         menuItem.classList.add('mega_menu_item');
         let menuIcon = menuItem.querySelector('.dropdown-icon');
         let menuLink = menuItem.querySelector('.menu-link');
+        menuLink.setAttribute('aria-controls', `${indexOfMega}-mega-item`);
         let subMenu = menuItem.querySelector('.sub-menu');
         if (subMenu) {
           subMenu.classList.add('opacity-0');
@@ -887,13 +902,25 @@
         });
 
         menuLink.addEventListener('keyup', (e) => {
+          let itemLinks = item.querySelectorAll('a,button');
           if (e.key === 'ArrowDown') {
+            megaIndex.forEach((mainItem) => {
+              document.querySelectorAll(`[data-menu] .menu-link`).forEach((mainLink) => {
+                mainLink.setAttribute('aria-expanded', 'false');
+                mainLink.classList.add('aria-hidden-active');
+              });
+              mainItem.classList.remove(`mega_item_active`);
+              mainItem.classList.add(`opacity-0`);
+            });
             menuLink.setAttribute('aria-expanded', 'true');
+            menuLink.classList.remove('aria-hidden-active');
             item.classList.add(`mega_item_active`);
             item.classList.remove(`opacity-0`);
+            itemLinks[0].focus();
             megaTabStatus('false', item);
           } else if (e.key === 'ArrowUp') {
             menuLink.setAttribute('aria-expanded', 'false');
+            menuLink.classList.add('aria-hidden-active');
             item.classList.remove(`mega_item_active`);
             item.classList.add(`opacity-0`);
             megaTabStatus('true', item);
@@ -908,6 +935,7 @@
   document.addEventListener('keyup', (e) => {
     if (e.key === 'Escape') {
       document.querySelector('header').classList.remove('hamburger-active');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
     }
   });
 

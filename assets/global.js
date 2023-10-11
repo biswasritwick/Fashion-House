@@ -414,17 +414,80 @@ let ariaDropdown = document.querySelectorAll("[aria-controls]")
 
 if(ariaDropdown){
   ariaDropdown.forEach(dropdown=>{
-    dropdown.setAttribute("aria-expanded","false")
+    dropdown.setAttribute("aria-expanded","false");  
+    let dropdownId = dropdown.getAttribute("aria-controls")
+    let dropdownDiv = document.querySelector(`#${dropdownId}`)
+      // Accessible Mega Menu
+    if(dropdown.classList.contains("aria-hidden")){
+      dropdown.classList.add("aria-hidden-active")
+      dropdownDiv.querySelectorAll("a,button").forEach(item=>{
+        item.setAttribute("tabindex","-1")
+      })
+      window.addEventListener("keyup",(e)=>{
+       if(e.key == "Escape"){
+         dropdown.classList.add("aria-hidden-active")
+         if(dropdown.classList.contains("aria-hidden-active")){
+          dropdownDiv.querySelectorAll("a,button,iframe").forEach(item=>{
+            item.setAttribute("tabindex","-1")
+          })
+         }
+       }
+      })
+    }
+
     dropdown.addEventListener("click",(e)=>{
       if(dropdown.hasAttribute("aria-expanded") || dropdown.getAttribute("aria-expanded") == ""){
         if(dropdown.getAttribute("aria-expanded") == "true"){
-          dropdown.setAttribute("aria-expanded","false")
+          dropdown.setAttribute("aria-expanded","false")   
+          if(dropdown.classList.contains("aria-hidden")){
+            dropdown.classList.add("aria-hidden-active")
+          }      
         }else{
-          dropdown.setAttribute("aria-expanded","true")        
+          dropdown.setAttribute("aria-expanded","true") 
+          if(dropdown.classList.contains("aria-hidden")){
+            dropdown.classList.remove("aria-hidden-active")
+          }                 
         }
+        
+        // Accessible Mega Menu
+
+        if(dropdown.getAttribute("id") == "nav_mobile_btn"){
+          if(dropdown.classList.contains("aria-hidden-active")){
+             dropdownDiv.querySelectorAll("a,button").forEach(item=>{
+               item.setAttribute("tabindex","-1")
+
+             })
+          }else{
+            dropdownDiv.querySelectorAll("#nav_right a,#nav_right button").forEach(item=>{
+
+              item.setAttribute("tabindex","-1")
+            })
+            let dropdownLeftItems = dropdownDiv.querySelectorAll("#nav_left a,#nav_left button")
+            dropdownLeftItems.forEach((item,index)=>{
+              item.setAttribute("tabindex","0")
+              dropdownLeftItems[0].focus();
+            })
+          }
+        }else{
+          if(dropdown.classList.contains("aria-hidden-active")){
+            dropdownDiv.querySelectorAll("a,button").forEach(item=>{
+              item.setAttribute("tabindex","-1")
+
+            })
+         }else{
+          let dropdownDivItems = dropdownDiv.querySelectorAll("a,button")
+          dropdownDivItems.forEach(item=>{
+            item.setAttribute("tabindex","0")
+            dropdownDivItems[0].focus();
+          })
+         }
+        }
+
       }
-    })
+    })   
+
   })
+
 }
 
 // Intersection Observer
@@ -466,23 +529,20 @@ if(questionBtn){
   })
 }
 
-// Home Blog Sticky
 
-let homeBlog = document.querySelector('.home-blog');
+// Input Secondary
 
-if(homeBlog){
-  window.addEventListener('scroll', (e) => {
-    let divTop = homeBlog.offsetTop;
-    let divBottom = homeBlog.offsetTop + homeBlog.offsetHeight;
-    if (window.scrollY >= divTop && window.scrollY < (divBottom - 700)) {
-      homeBlog.classList.add('blog_sticky_active');
-      homeBlog.classList.remove('blog_sticky_bottom');
-    } else if(window.scrollY > (divBottom - 700)){
-      homeBlog.classList.add('blog_sticky_bottom');
-      homeBlog.classList.remove('blog_sticky_active');
-    }else{      
-      homeBlog.classList.remove('blog_sticky_active');
-      homeBlog.classList.remove('blog_sticky_bottom');
-    }
-  });
+let inputSecondary = document.querySelectorAll(".input_secondary")
+
+if(inputSecondary){
+  inputSecondary.forEach(input=>{
+      let inputInner = input.querySelector("input")
+      inputInner.addEventListener("keyup",(e)=>{
+        if(e.target.value != ""){
+          input.style.outlineWidth = "2px"
+        }else{
+          input.style.outlineWidth = "0px"          
+        }
+      })
+  })
 }

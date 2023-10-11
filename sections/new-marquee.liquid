@@ -6,7 +6,7 @@
   {% endif %}
 {% endcapture %}
 
- {% capture direction %}
+{% capture direction %}
    {% if section.settings.reverse_direction == true %}
        from { transform: translateX(-3000px); } to { transform: translateX(0px);}
        {% elsif section.settings.reverse_direction == false %}
@@ -27,7 +27,7 @@
     border-radius: 60px;
     padding: 10px 40px;
     color: {{ section.settings.content_color }}!important;
-    background-color: {{ section.settings.background_color }}; 
+    background-color: {{ section.settings.background_color }};
   }
   .{{ section.id }} .new-marquee {
     animation: {{ section.id }} {{ section.settings.marquee_speed }}s linear infinite;
@@ -35,56 +35,54 @@
   @keyframes {{ section.id }} {
     {{ direction }}
   }
-  @media only screen and (max-width: 1024px){
+  @media screen and (max-width: 1200px){
     .{{ section.id }}{
       margin-top:{{ section.settings.section_margin_top | divided_by: 4 }}px;
       margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 4 }}px;
     }
   }
-  
 {% endstyle %}
 <section class="{{ section.id }}">
   <a href="{{ shop.url }}/pages/about-us" rel="nofollow" aria-label="About Us">
-  
     <div class="tilt flex items-center overflow-x-hidden gap-7 overflow-hidden">
       {% for i in (1..4) %}
         <div class="flex justify-between items-center gap-7 new-marquee flex-shrink-0">
-            {% for block in section.blocks %}
-              {% case block.type %}
-                {% when 'marquee_block' %}
-                  <div class="flex-shrink-0 marquee-block" {{ block.shopify_attributes }}>
-                    <div class="flex items-center justify-center gap-7">
-                      <div class="flex-shrink-0">
-                        {% if block.settings.image != blank %}
-                          {{
-                            block.settings.image
-                            | image_url: width: 200
-                            | image_tag:
-                              loading: 'lazy',
-                              sizes: '800',
-                              widths: '100, 200, 260, 400',
-                              class: 'rounded-[100px] hover:grayscale grayscale-0 object-center ease duration-300 w-[32px] h-[32px] h-auto'
-                          -}}
-                        {%- else %}
-                          {{ 'product-3' | placeholder_svg_tag: 'h-[100px] scale-[1.5]' }}
-                        {% endif %}
-                      </div>
-                    
-                      <h3 class="flex-shrink-0 font-semibold">
-                        {% if block.settings.title != blank %}
-                          {{ block.settings.title }}
-                        {% else %}
-                          Marquee Text
-                        {% endif %}
-                      </h3>
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'marquee_block' %}
+                <div class="flex-shrink-0 marquee-block" {{ block.shopify_attributes }}>
+                  <div class="flex items-center justify-center gap-7">
+                    <div class="flex-shrink-0">
+                      {% if block.settings.image != blank %}
+                        {{
+                          block.settings.image
+                          | image_url: width: 200
+                          | image_tag:
+                            loading: 'lazy',
+                            sizes: '800',
+                            widths: '100, 200, 260, 400',
+                            class: 'rounded-[100px] hover:grayscale grayscale-0 object-center ease duration-300 w-[32px] h-[32px] h-auto'
+                        -}}
+                      {%- else %}
+                        {{ 'product-3' | placeholder_svg_tag: 'h-[100px] scale-[1.5]' }}
+                      {% endif %}
                     </div>
+
+                    <h3 class="flex-shrink-0 font-semibold">
+                      {% if block.settings.title != blank %}
+                        {{ block.settings.title }}
+                      {% else %}
+                        Marquee Text
+                      {% endif %}
+                    </h3>
                   </div>
-                {% else %}
-    
-              {% endcase %}
-            {% endfor %}
-          </div>
-        {% endfor %}
+                </div>
+              {% else %}
+
+            {% endcase %}
+          {% endfor %}
+        </div>
+      {% endfor %}
     </div>
   </a>
 </section>
@@ -151,7 +149,7 @@
       "type": "color",
       "id": "content_color",
       "label": "t:section.new-marquee.settings.content_color"
-    } 
+    }
   ],
   "blocks": [
     {

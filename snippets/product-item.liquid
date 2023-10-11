@@ -1,5 +1,5 @@
 <div
-  class="product_item_main relative group/product-item {% if hover-state == true %} hover:lg:mb-16 lg:mb-0 mb-16 {% else %} mb-16 {% endif %} h-fit"
+  class="product_item_main relative group/product-item h-fit"
   data-id="{{ product.id }}"
   {% if product.selected_or_first_available_variant.featured_image.src != blank %}
     data-slider="true"
@@ -8,7 +8,7 @@
   <div>
     {% if product.images[1] != blank %}
       {% if settings.product_card_style == 'hover' %}
-        <figure class="product-image product_outer relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} w-full group/item duration-150 ease-in-out z-40">
+        <figure class="product-image product_outer relative overflow-hidden h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} w-full group/item duration-150 ease-in-out z-40">
           <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
             {% if product.available == true and product.type != blank %}
               <span
@@ -79,7 +79,7 @@
           </a>
         </figure>
       {% elsif settings.product_card_style == 'slider' %}
-        <div class="swiper productItemSlider product_outer h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} z-40 relative">
+        <div class="swiper productItemSlider product_outer h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} z-40 relative">
           {% if product.available == true and product.type != blank %}
             <span
               class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
@@ -101,7 +101,7 @@
               {% for image in product.images %}
                 <!-- Slides -->
                 <div class="swiper-slide">
-                  <figure class="product-image product_outer relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full">
+                  <figure class="product-image product_outer relative overflow-hidden h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full">
                     <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
                       <img
                         src="{{ image | image_url }}"
@@ -146,7 +146,7 @@
           <div class="swiper-button-next" tabindex="-1"></div>
         </div>
       {% elsif settings.product_card_style == 'default' %}
-        <figure class="product-image product_outer relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full z-40">
+        <figure class="product-image product_outer relative overflow-hidden h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full z-40">
           <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
             {% if product.available == true and product.type != blank %}
               <span
@@ -196,7 +196,7 @@
         </figure>
       {% endif %}
     {% else %}
-      <figure class="product-image product_outer relative overflow-hidden h-[400px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %}md:h-[500px] 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full z-40">
+      <figure class="product-image product_outer relative overflow-hidden h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full z-40">
         <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
           {% if product.available == true and product.type != blank %}
             <span
@@ -254,10 +254,10 @@
     </button>
   </div>
   <div
-    class="product_item_bottom flex flex-col justify-between gap-2 absolute left-0 bottom-0 group-hover/product-item:opacity-100 lg:opacity-0 group-hover/product-item:pointer-events-auto lg:pointer-events-none origin-bottom ease-in-out duration-500 z-[99] w-full"
+    class="product_item_bottom relative flex flex-col justify-between gap-2 group-hover/product-item:opacity-100 lg:opacity-0 group-hover/product-item:pointer-events-auto lg:pointer-events-none origin-bottom ease-in-out duration-500 z-[99] w-full"
     style="text-align:{{ settings.product_text_alignment }};"
   >
-    <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 relative z-30 background-font-color">
+    <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute left-0 w-full bottom-full">
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
           <h4 class="font-medium body-bg-text">{{ product.title }}</h4>
@@ -268,9 +268,9 @@
         </a>
       {% endif %}
     </div>
-    <div class="h-[70px] z-10 w-full delay-100 flex md:flex-row flex-col justify-between md:items-center items-start absolute top-full ease-in-out duration-500 left-0">
+    <div class="z-10 w-full delay-100 md:grid md:grid-cols-2 flex flex-col md:justify-between md:items-center items-start ease-in-out duration-500">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
-        {% form 'product', product, class: 'max-w-[50%] relative ' %}
+        {% form 'product', product, class: 'relative' %}
           <div class="product_option">
             <input
               class="product_id"
