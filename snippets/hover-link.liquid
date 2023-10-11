@@ -1,7 +1,7 @@
 {% style %}
   .hover-link {
     font-weight: 600;
-    font-size: 16px !important;
+    font-size: 1rem !important;
     color: var(--title-text-color);
   }
   .hover-link::before {
@@ -26,7 +26,7 @@
 {% endstyle %}
 
 {% if buttonType == 'button' %}
-  <button type="{{ type }}" id="{{ id }}" class="{{ class }} {{ attr }} hover-link relative cursor-pointer">
+  <button type="{{ type }}" id="{{ id }}" {{ attr }} class="{{ class }} hover-link relative cursor-pointer">
     {{ src }}
   </button>
 {% else %}
