@@ -131,13 +131,13 @@ let productSlider = document.querySelectorAll(".productSwiper");
        slidesPerView: document.getElementById(`${sliderId}`).getAttribute('data-col'),
        spaceBetween: 20,
        pagination: {
-        el: ".swiper-pagination",
+        el: `#${sliderId} .swiper-pagination`,
         clickable:true
       },
        allowTouchMove: false,
        navigation: {
-         nextEl: '.productSwiper .swiper-button-next',
-         prevEl: '.productSwiper .swiper-button-prev',
+         nextEl: `#${sliderId} .swiper-button-next`,
+         prevEl: `#${sliderId} .swiper-button-prev`,
        },     
        breakpoints: {
          0: {
@@ -420,14 +420,15 @@ if(ariaDropdown){
       // Accessible Mega Menu
     if(dropdown.classList.contains("aria-hidden")){
       dropdown.classList.add("aria-hidden-active")
-      dropdownDiv.querySelectorAll("a,button").forEach(item=>{
+      dropdownDiv.querySelectorAll("a,button,iframe,input,textarea").forEach(item=>{
         item.setAttribute("tabindex","-1")
       })
       window.addEventListener("keyup",(e)=>{
+        console.log(e.target)
        if(e.key == "Escape"){
          dropdown.classList.add("aria-hidden-active")
          if(dropdown.classList.contains("aria-hidden-active")){
-          dropdownDiv.querySelectorAll("a,button,iframe").forEach(item=>{
+          dropdownDiv.querySelectorAll("a,button,iframe,input,textarea").forEach(item=>{
             item.setAttribute("tabindex","-1")
           })
          }
@@ -470,12 +471,12 @@ if(ariaDropdown){
           }
         }else{
           if(dropdown.classList.contains("aria-hidden-active")){
-            dropdownDiv.querySelectorAll("a,button").forEach(item=>{
+            dropdownDiv.querySelectorAll("a,button,iframe,input,textarea").forEach(item=>{
               item.setAttribute("tabindex","-1")
 
             })
          }else{
-          let dropdownDivItems = dropdownDiv.querySelectorAll("a,button")
+          let dropdownDivItems = dropdownDiv.querySelectorAll("a,button,iframe,input,textarea")
           dropdownDivItems.forEach(item=>{
             item.setAttribute("tabindex","0")
             dropdownDivItems[0].focus();
