@@ -97,7 +97,6 @@
                   {%- for filter_value in filter.values -%}
                     <li
                       class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}checkbox-filter{% endif %}"
-                      tabindex="0"
                     >
                       {% assign color_swatch = filter_value.label | append: '.jpg' %}
                       <div class="filter-check-box">

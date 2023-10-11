@@ -448,12 +448,14 @@
                           {{ block.shopify_attributes }}
                           class="flex items-center justify-center lg:justify-start gap-5"
                         >
-                          <span
-                            class="cursor-pointer flex items-center gap-3  question_btn font-semibold"
+                          <button
+                            type="button"
+                            aria-controls="productQuestion"
+                            class="cursor-pointer flex items-center gap-3  question_btn font-semibold aria-hidden"
                           >
                             {% render 'icon-question', class: 'w-5 h-5 stroke' %}
                             {% render 'hover-link', src: 'Ask a Question' %}
-                          </span>
+                          </button>
 
                           <span
                             class="cursor-pointer share_main flex items-center gap-3 font-semibold"
@@ -853,7 +855,7 @@
                   {% endfor %}
                 </div>
               {% endform %}
-              {% render 'question_form' %}
+              {% render 'question_form', id: 'productQuestion' %}
             </div>
           </div>
         </div>
@@ -863,6 +865,13 @@
 </section>
 
 <script defer>
+  
+  
+  
+  
+  
+  
+  
   
   
   
@@ -1272,6 +1281,13 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
+
+
+
+
+
 
 
 
