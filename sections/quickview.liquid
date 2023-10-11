@@ -51,7 +51,7 @@
         name="id"
       >
       <div class="flex flex-col gap-7 ">
-        <h4>Select Options</h4>
+        <h4>{{ 'quickview.options' | t }}</h4>
         <div class="flex gap-4">
           <figure class="lg:h-48 lg:w-48 sm:w-36 sm:h-36 w-32 h-36 relative overflow-hidden">
             <img src="" alt="" width="100" height="100" loading="lazy" class="product_image object-cover w-full h-full">
@@ -70,7 +70,7 @@
           <div class="product_options_list"></div>
         </div>
         <div class="flex flex-col gap-4">
-          <p class="flex items-center gap-2">Quantity</p>
+          <p class="flex items-center gap-2">{{ 'quickview.quantity' | t }}</p>
           <div class="quantity-counter">
             <div class="inner-wrapper !border-none">
               <span
@@ -103,13 +103,13 @@
           </div>
         </div>
         <div>
-          <p class="font-semibold mb-3">Description:</p>
+          <p class="font-semibold mb-3">{{ 'quickview.description' | t }}:</p>
           <div class="product_description"></div>
         </div>
         {% render 'btn-secondary', src: 'Buy Now', type: 'submit', class: 'product-buy' %}
         <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold hover:underline">
           {% render 'icon-cart', class: 'w-5 h-5 stroke' %}
-          <span class="text">Add to Cart</span>
+          <span class="text">{{ 'quickview.add_cart' | t }}</span>
         </button>
       </div>
     </form>
@@ -117,19 +117,19 @@
 </section>
 {% schema %}
 {
-  "name": "Quick View",
+  "name": "t:section.quickview.name",
   "limit": 1,
   "settings": [
     {
       "type": "color",
       "id": "bg_color",
-      "label": "Modal Background Color",
+      "label": "t:section.quickview.settings.bg_color",
       "default": "#27272A"
     },
     {
       "type": "color",
       "id": "content_color",
-      "label": "Modal Content Color",
+      "label": "t:section.quickview.settings.content_color",
       "default": "#fff"
     }
   ]

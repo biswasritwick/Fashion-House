@@ -1,10 +1,16 @@
 {
   "section": {
     "apps": {
-      "name": "Apps Wrapper"
+      "name": "Apps Wrapper",
+      "settings":{
+        "include_padding":"Include Padding"
+      },
+      "presets":{
+        "name":"Apps Wrapper"
+      }
     },
     "hero-section": {
-      "name": "hero-section",
+      "name": "Hero Section",
       "settings": {
         "section_margin_top": "Section Margin Top",
         "section_margin_bottom": "Section Margin Bottom",
@@ -35,6 +41,9 @@
           "Advertisement": "Advertisement",
           "title_color": "Title Color"
         }
+      },
+      "presets":{
+        "name":"Hero Section"
       }
     },
     "info-grid": {
@@ -42,6 +51,8 @@
       "settings": {
         "margin_top": "Margin Top",
         "margin_bottom": "Margin Bottom",
+        "section_gap":"Section Gap",
+        "background_color":"Background Color",
         "grid_cols": "Number of Columns"
       },
       "blocks": {
@@ -49,6 +60,7 @@
           "name": "Information Block",
           "settings": {
             "title": "Item Title",
+            "logo_img":"Logo",
             "paragraph": "Item Paragraph",
             "info_grid_image": "Item Image"
           }
@@ -614,6 +626,9 @@
         "name": "Single Product"
       }
     },
+    "main-activate-account": {
+      "name":"Main Activate Account"
+    },
     "main-register": {
       "name": "Register",
       "settings": {
@@ -718,6 +733,8 @@
       "name": "Product Recommmendation",
       "settings": {
         "section_title": "Section Title",
+        "padding_top":"Padding Top",
+        "padding_bottom":"Padding Bottom",
         "product_type": {
           "label": "Product Type",
           "options": {
@@ -990,8 +1007,11 @@
             "right": "Text Align Right"
           }
         },
-        "button_text": "Button Text"
-      },
+        "button_text": "Button Text",
+        "header":{
+          "button":"Button"
+        }
+      },      
       "presets": {
         "name": "Collection Banner"
       }
@@ -1078,7 +1098,17 @@
             "collection_list": "Collection",
             "link_limit": "Link Limit"
           }
+        },
+        "quick_links":{
+          "name":"Quick Links"
         }
+      }
+    },
+    "quickview":{
+      "name":"Quickview",
+      "settings":{
+        "bg_color":"Modal Background Color",
+        "content_color":"Modal Content Color"
       }
     },
     "instagram": {
@@ -1096,6 +1126,9 @@
           "image": "Featured Image",
           "link": "Link"
         }
+      },
+      "presets":{
+        "name":"Instagram"
       }
     },
     "header": {
@@ -1157,6 +1190,7 @@
               "options": {
                 "slider": "Product Slider",
                 "blog": "Featured Blog",
+                "Map": "Map",
                 "banner": "Banner"
               }
             },
@@ -1194,6 +1228,7 @@
               "label": "Select Article",
               "info": "If 'Top Panel Type' is 'Featured Article', please use this option"
             },
+            "top_title": "Top Title",
             "banner_title": {
               "label": "Banner Title",
               "info": "If 'Top Panel Type' is 'Banner', please use this option"
@@ -1221,6 +1256,9 @@
     "home-blog": {
       "name": "Blog Post Section",
       "settings": {
+        "header":{
+          "sticky_content":"Sticky Content"
+        },
         "section_margin_top": "Margin Top",
         "section_margin_bottom": "Margin Bottom",
         "background_color": "Select Background color",
