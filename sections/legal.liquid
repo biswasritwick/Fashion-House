@@ -25,7 +25,7 @@
       <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
         <h2 class=" font-medium text-center">{{ pages.faqs.title }}</h2>
         <span class="text-justify">
-          {{ pages['faqs'].content }}
+          {{ pages.faqs.content }}
         </span>
       </div>
 
@@ -40,7 +40,8 @@
         </span>
       </div>
     {% endif %}
-    <div class="flex flex-col items-center gap-2 border-t global_border_color pt-10">
+    {% if page.handle != 'faqs' %}
+      <div class="flex flex-col items-center gap-2 border-t global_border_color pt-10">
         {% if section.settings.logo_icon != blank %}
           {{ section.settings.logo_icon | image_url: width: 100 | image_tag: class: 'min-w-[200px] object-contain' }}
         {% else %}
@@ -50,7 +51,8 @@
           &copy; {{ 'now' | date: '%Y' }}
           {{ 'copyright.copyright' | t -}}
         </span>
-    </div>
+      </div>
+    {% endif %}
   </div>
 </section>
 
