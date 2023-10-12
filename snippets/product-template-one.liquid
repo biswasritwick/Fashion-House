@@ -55,46 +55,81 @@
     <div class="grid grid-cols-12 gap-5 xl:gap-0">
       <div class="col-span-12 xl:col-span-6 xl:border-r xl:p-10 global_border_color" id="product_main_left">
         <div class="xl:hidden mobile_images">
-          <div class="swiper singleProductSwiper md:!py-[20px] overflow-hidden mb-6 h-[300px] md:h-[520px]">
+          <div class="swiper singleProductSwiper md:!py-[20px] overflow-hidden mb-6 h-[500px] sm:h-[700px] md:h-[1000px]">
             <div class="swiper-wrapper">
               <div class="swiper-slide" id="variant_slide">
                 <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                  {{
-                    product.featured_image
-                    | image_url: width: 2048, height: 2048
-                    | image_tag: class: 'w-full h-full max-h-[300px] md:max-h-[520px]'
-                  }}
+                  {% if product.featured_image != blank %}
+                    {{
+                      product.featured_image
+                      | image_url: width: 2048, height: 2048
+                      | image_tag: class: 'w-full h-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
+                    }}
+                  {% else %}
+                    {{
+                      'product-2'
+                      | placeholder_svg_tag: 'h-full w-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px] bg-gray-300'
+                    }}
+                  {% endif %}
                 </div>
               </div>
               {% for media in product.media %}
                 <div class="swiper-slide">
                   {% case media.media_type %}
                     {% when 'image' %}
-                      <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
+                      <div
+                        class="product-single__media relative h-full overflow-hidden"
+                        data-media-id="{{ media.id }}"
+                      >
                         {{
                           media
                           | image_url: width: 2048, height: 2048
-                          | image_tag: class: 'w-full h-full max-h-[300px] md:max-h-[520px]'
+                          | image_tag: class: 'w-full h-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
                         }}
                       </div>
                     {% when 'external_video' %}
-                      <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                        {{ media | external_video_tag: class: 'w-full h-full max-h-[300px] md:max-h-[520px]' }}
+                      <div
+                        class="product-single__media relative h-full overflow-hidden"
+                        data-media-id="{{ media.id }}"
+                      >
+                        {{
+                          media
+                          | external_video_tag: class: 'w-full h-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
+                        }}
                       </div>
                     {% when 'video' %}
-                      <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                        {{ media | video_tag: controls: true, class: 'w-full h-full bg-black' }}
+                      <div
+                        class="product-single__media relative h-full overflow-hidden"
+                        data-media-id="{{ media.id }}"
+                      >
+                        {{
+                          media
+                          | video_tag:
+                            controls: true,
+                            class: 'w-full h-full bg-black max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
+                        }}
                       </div>
                     {% when 'model' %}
                       <div
                         class="product-single__media model_div relative h-full overflow-hidden"
                         data-media-id="{{ media.id }}"
                       >
-                        {{ media | model_viewer_tag: class: 'w-full h-[300px] md:h-[520px]' }}
+                        {{
+                          media
+                          | model_viewer_tag: class: 'w-full h-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
+                        }}
                       </div>
                     {% else %}
-                      <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                        {{ media | media_tag | image_url: width: 2048, height: 2048 | image_tag: class: 'w-full ' }}
+                      <div
+                        class="product-single__media relative h-full overflow-hidden"
+                        data-media-id="{{ media.id }}"
+                      >
+                        {{
+                          media
+                          | media_tag
+                          | image_url: width: 2048, height: 2048
+                          | image_tag: class: 'w-full h-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
+                        }}
                       </div>
                   {% endcase %}
                 </div>
@@ -234,7 +269,7 @@
                               {{
                                 media
                                 | image_url: width: 2048, height: 2048
-                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] bg-gray-300 object-contain'
+                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] object-cover'
                               }}
                             </div>
                           {% else %}
@@ -245,7 +280,7 @@
                               {{
                                 media
                                 | image_url: width: 2048, height: 2048
-                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] bg-gray-300 object-contain'
+                                | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] object-cover'
                               }}
                             </div>
                           {% endif %}
@@ -381,6 +416,15 @@
                           {% endif %}
                         </div>
                       {% when 'description' %}
+                        {% if product.description != blank %}
+                          <div {{ block.shopify_attributes }}>
+                            <p class="mb-2 font-semibold">Product Description:</p>
+                            <span>
+                              {{ product.description }}
+                            </span>
+                          </div>
+                        {% endif %}
+                      {% when 'info' %}
                         <div {{ block.shopify_attributes }} class="info_div">
                           {% if product.metafields.custom.product_info.value != blank %}
                             <div class="flex lg:gap-10 gap-5 lg:justify-start justify-between flex-wrap w-full overflow-x-scroll scrollbar-none pb-3">
@@ -390,7 +434,7 @@
                                 </h5>
                               {% endfor %}
                             </div>
-                            <div class="w-full">
+                            <div class="w-full h-28 overflow-auto ">
                               {% for item in product.metafields.custom.product_info.value %}
                                 <p class="info_desc {% if forloop.first %}active{% endif %}">
                                   {{ item.info_desc | metafield_tag }}
@@ -404,12 +448,14 @@
                           {{ block.shopify_attributes }}
                           class="flex items-center justify-center lg:justify-start gap-5"
                         >
-                          <span
-                            class="cursor-pointer flex items-center gap-3  question_btn font-semibold"
+                          <button
+                            type="button"
+                            aria-controls="productQuestion"
+                            class="cursor-pointer flex items-center gap-3  question_btn font-semibold aria-hidden"
                           >
                             {% render 'icon-question', class: 'w-5 h-5 stroke' %}
                             {% render 'hover-link', src: 'Ask a Question' %}
-                          </span>
+                          </button>
 
                           <span
                             class="cursor-pointer share_main flex items-center gap-3 font-semibold"
@@ -450,7 +496,7 @@
                                 {% case block.settings.option_style %}
                                   {% when 'pill' %}
                                     <fieldset
-                                      class="flex flex-col gap-3 {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
+                                      class="flex flex-col  {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
                                     >
                                       <div class="flex">
                                         <legend class="!text-[1rem] font-semibold">
@@ -459,7 +505,7 @@
                                         </legend>
                                       </div>
                                       <div
-                                        class="options flex flex-wrap gap-x-4 gap-y-2 my-4"
+                                        class="options flex flex-wrap gap-x-4 gap-y-2 mt-4 mb-5"
                                         id="product_options"
                                       >
                                         {% for value in option.values %}
@@ -809,7 +855,7 @@
                   {% endfor %}
                 </div>
               {% endform %}
-              {% render 'question_form' %}
+              {% render 'question_form', id: 'productQuestion' %}
             </div>
           </div>
         </div>
@@ -819,6 +865,47 @@
 </section>
 
 <script defer>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   
@@ -1194,6 +1281,47 @@ if(productImages){
 };
 
 productZoomFeature();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

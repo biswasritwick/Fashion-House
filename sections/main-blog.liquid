@@ -37,7 +37,7 @@
 
         <div class="flex-container grid grid-cols-12">
           <div class="xl:col-span-5 col-span-12 my-10 relative">
-            <div class="w-full home_blog_left xl:pr-5">
+            <div class="w-full home_blog_left xl:pr-5 sticky top-[40%] left-0">
               <h3
                 class="mb-5 lg:max-w-full max-w-xl lg:text-left text-center lg:mx-0 mx-auto"
                 style="color:{{ section.settings.content_color }}"
@@ -142,7 +142,7 @@
     },
     {
       "type": "header",
-      "content": "t:section.home-blog.settings.stickey_content"
+      "content": "t:section.home-blog.settings.sticky_content.label"
     },
     {
       "type": "text",
@@ -156,19 +156,6 @@
       "id": "content_color",
       "default": "#fff",
       "label": "t:section.home-blog.settings.content_color"
-    }
-  ],
-  "presets": [
-    {
-      "name": "t:section.home-blog.settings.presets.name",
-      "settings": {
-        "background_color": "#FFFFFF",
-        "featured_blog": "news",
-        "show_date": true,
-        "show_author": true,
-        "post_row_limit": 3,
-        "item_limit": 9
-      }
     }
   ]
 }

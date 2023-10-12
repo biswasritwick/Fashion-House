@@ -142,7 +142,7 @@
                   <ul class="flex flex-col gap-[20px] my-[20px] flex-wrap">
                     {% for collection in collections %}
                       {% if collection.products.size > 0 %}
-                        <li class="flex items-center gap-[20px] relative radio-filter" tabindex="0">
+                        <li class="flex items-center gap-[20px] relative radio-filter">
                           <div class="filter-check-box">
                             <input
                               type="radio"
@@ -179,7 +179,8 @@
               <button
                 type="button"
                 id="collection_options"
-                class="flex items-center gap-[10px] cursor-pointer font-semibold text-lg tracking-[1.5px]"
+                aria-controls="collection_sidebar"
+                class="flex items-center gap-[10px] cursor-pointer font-semibold text-lg tracking-[1.5px] aria-hidden"
               >
                 {%- render 'icon-filter', class: 'w-5 h-5 stroke' -%}
                 {{- 'main-collection.filter' | t -}}

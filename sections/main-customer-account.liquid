@@ -132,18 +132,18 @@
               class="xl:col-span-9 col-span-12 relative order-table global_border_color"
               {{ block.shopify_attributes }}
             >
-              <p class="font-semibold mb-4">Order History</p>
+              <p class="font-semibold mb-4">{{ 'main-customer-account.order_history' | t }}</p>
               <div class="max-h-[380px] overflow-y-auto border border-font rounded-md">
                 {% assign number_of_orders = customer.orders | size %}
                 {% if number_of_orders > 0 %}
                   <table class="w-full border-collapse overflow-x-auto">
                     <thead class="border-b border-font">
                       <tr>
-                        <th class="text-left font-semibold">Order</th>
-                        <th class="text-left font-semibold">Date</th>
-                        <th class="text-left font-semibold">Payment Status</th>
-                        <th class="text-left font-semibold">Fulfillment Status</th>
-                        <th class="text-left font-semibold">Total Amount</th>
+                        <th class="text-left font-semibold">{{ 'main-customer-account.order' | t }}</th>
+                        <th class="text-left font-semibold">{{ 'main-customer-account.date' | t }}</th>
+                        <th class="text-left font-semibold">{{ 'main-customer-account.payment_status' | t }}</th>
+                        <th class="text-left font-semibold">{{ 'main-customer-account.fulfillment_status' | t }}</th>
+                        <th class="text-left font-semibold">{{ 'main-customer-account.total_amount' | t }}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -154,29 +154,33 @@
                           {% endunless %}
                         >
                           <td class="">
-                            <p class="lg:hidden block font-semibold">Order</p>
+                            <p class="lg:hidden block font-semibold">{{ 'main-customer-account.order' | t }}</p>
                             <a href="{{ order.customer_url }}" rel="nofollow" class="hover:underline">
                               {{ order.name }}
                             </a>
                           </td>
                           <td class="">
-                            <p class="lg:hidden block font-semibold">Date</p>
+                            <p class="lg:hidden block font-semibold">{{ 'main-customer-account.date' | t }}</p>
                             {{ order.created_at | date: '%b %d, %Y' }}
                           </td>
                           <td class="">
-                            <p class="lg:hidden block font-semibold">Payment Status</p>
+                            <p class="lg:hidden block font-semibold">
+                              {{ 'main-customer-account.payment_status' | t }}
+                            </p>
                             <span class="relative z-20 text-sm">
                               {{ order.financial_status_label }}
                             </span>
                           </td>
                           <td class="">
-                            <p class="lg:hidden block font-semibold">Fulfillment Status</p>
+                            <p class="lg:hidden block font-semibold">
+                              {{ 'main-customer-account.fulfillment_status' | t }}
+                            </p>
                             <span class="relative z-20 text-sm">
                               {{- order.fulfillment_status_label -}}
                             </span>
                           </td>
                           <td class="">
-                            <p class="lg:hidden block font-semibold">Total Amount</p>
+                            <p class="lg:hidden block font-semibold">{{ 'main-customer-account.total_amount' | t }}</p>
                             {{ order.total_price | money }}
                           </td>
                         </tr>
