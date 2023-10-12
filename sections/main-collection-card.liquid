@@ -10,7 +10,7 @@
   @media screen and (max-width:980px) {
     .{{ section.id }}{
       padding-bottom: {{ section.settings.padding_bottom | divided_by: 2 }}px !important;
-      } 
+      }
   }
 
 
@@ -26,7 +26,7 @@
   class="global_border_color {{ section.id }}"
   style="{% if section.settings.border_top == true %}border-top-width:1px;{% endif %}"
 >
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto {% if section.settings.heading_style == "style1" %}pt-10{% endif %}">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto {% if section.settings.heading_style == "style1" %}md:pt-10{% endif %}">
     {% case section.settings.heading_style %}
       {% when 'style1' %}
         <span class="text-center collection-card-title">

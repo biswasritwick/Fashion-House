@@ -108,6 +108,7 @@
                       document.querySelector('#collection_filter_main').innerHTML = html_filter;
                       document.querySelector('#collectionTitle').innerHTML = title;
                       history.replaceState(null,null, '/collections/' + handle);
+                      filterRange();
                       document.querySelectorAll('#productGridContainer .quick_view_btn').forEach((btn,index)=>{
                btn.addEventListener('click',(e)=>{
                  let quickViewModal = document.querySelector('#quickView')
