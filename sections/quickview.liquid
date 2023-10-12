@@ -23,6 +23,9 @@
   #quickView .radio_input input:hover ~ label:before,#quickView .radio_input input:checked ~ label:before{
        opacity:1;
   }
+  .product-add p::before{
+    background: var(--body-background);
+  } 
 {% endstyle %}
 
 <section
@@ -104,9 +107,9 @@
         </div>
         <div class="product_description"></div>
         {% render 'btn-secondary', src: 'Buy Now', type: 'submit', class: 'product-buy' %}
-        <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold hover:underline">
+        <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold ">
           {% render 'icon-cart', class: 'w-5 h-5 stroke' %}
-          <span class="text">Add to Cart</span>
+          {% render 'hover-link', src: 'Add To Cart', class: 'text' %}
         </button>
       </div>
     </form>
