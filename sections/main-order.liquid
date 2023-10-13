@@ -65,11 +65,8 @@
           <p>{{ cancelled_at }}</p>
           <p>{{ order.cancel_reason_label }}</p>
         {%- endif -%}
-        <div class="product-table lg:pb-10 pb-5 mb-5">
+        <div class="product-table lg:pb-10 pb-5 mb-5 mt-5">
           <table role="table" class="w-full text-left">
-            <caption class="visually-hidden">
-              {{ order.name }}
-            </caption>
             <thead role="rowgroup">
               <tr role="row">
                 <th
@@ -121,7 +118,9 @@
                   >
                     <div>
                       {%- if line_item.url != blank -%}
-                        <a rel="nofollow" href="{{ line_item.url }}">{{ line_item.title }}</a>
+                        <a rel="nofollow" href="{{ line_item.url }}">
+                          {% render 'hover-link', src: line_item.title, class: '!font-normal' %}
+                        </a>
                       {%- else -%}
                         <p>{{ line_item.title }}</p>
                       {%- endif -%}
@@ -456,14 +455,14 @@
       </div>
       <div class=" flex sm:flex-row flex-col lg:mb-10 mb-5">
         <div class=" sm:pr-10 sm:pb-0 pb-5 sm:border-r xxs:max-sm:border-b border-[#00000050]">
-          <h3 class="mb-3">{{ 'main-order.billing_address' | t }}</h3>
+          <h4 class="mb-3">{{ 'main-order.billing_address' | t }}:</h4>
           <p>
             <strong>{{ 'main-order.payment_status' | t }}</strong>{{ order.financial_status_label }}
           </p>
           {{ order.billing_address | format_address }}
         </div>
         <div class="sm:pl-10 sm:pt-0 pt-5">
-          <h3 class="mb-3">{{ 'main-order.shipping_address' | t }}</h3>
+          <h4 class="mb-3">{{ 'main-order.shipping_address' | t }}:</h4>
           <p>
             <strong>{{ 'main-order.fulfilling_status' | t }}</strong>{{ order.fulfillment_status_label }}
           </p>

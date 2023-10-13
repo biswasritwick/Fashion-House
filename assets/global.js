@@ -537,11 +537,11 @@ let inputSecondary = document.querySelectorAll(".input_secondary")
 if(inputSecondary){
   inputSecondary.forEach(input=>{
       let inputInner = input.querySelector("input")
-      inputInner.addEventListener("keyup",(e)=>{
-        if(e.target.value != ""){
-          input.style.outlineWidth = "2px"
+      document.addEventListener("click",(e)=>{ 
+        if(e.target == inputInner){
+          input.style.outlineWidth = "1px"                  
         }else{
-          input.style.outlineWidth = "0px"          
+          input.style.outlineWidth = "0px"                            
         }
       })
   })

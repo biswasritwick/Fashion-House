@@ -153,18 +153,6 @@ input,input[type="submit"],textarea{
   outline-width: 0;
 }
 
-input:-webkit-autofill,
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus,
-textarea:-webkit-autofill,
-textarea:-webkit-autofill:hover,
-textarea:-webkit-autofill:focus {
-  -webkit-background-clip: text;
-    -webkit-text-fill-color: #ffffff;
-    transition: background-color 5000s ease-in-out 0s;
-    box-shadow: inset 0 0 20px 20px #23232329;
-}
-
 input::placeholder,textarea::placeholder{
   color: var(--form-label-color);
 }
@@ -256,10 +244,6 @@ form input::placeholder,form textarea::placeholder{
   border-radius: 30px;
 }
 
-.note-form:focus{
-  outline: none !important;
-}
-
 form label{
   color: var(--form-label-color);
   display: block;
@@ -312,6 +296,7 @@ textarea{
   border-radius: var(--button-radius);
   padding: 0 1px;
 }
+
 *::-webkit-scrollbar-track {
   border-radius: var(--button-radius);
 }
@@ -364,7 +349,7 @@ progress{
   border-radius: 999px;
 }
 ::-webkit-progress-bar {
-  background-color: var(--global-border-color);
+  background-color: #e4e4e4;
   border-radius: 999px;
 }
 ::-moz-progress-bar {
@@ -373,11 +358,17 @@ progress{
 }
 
 ::-webkit-progress-value {
-  background-color: #e4e4e4;
+  background-color: var(--global-border-color);
   opacity: 0.9;
   border-radius: 999px;
 }
 
+.cart-drawer-inner ::-webkit-progress-bar {
+  background-color: var(--global-border-color);
+}
+.cart-drawer-inner ::-webkit-progress-value {
+  background-color: #e4e4e4;
+}
 svg.stroke path{
   fill:none !important;
   stroke:var(--global-font-color);
