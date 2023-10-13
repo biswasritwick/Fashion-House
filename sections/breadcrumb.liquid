@@ -20,7 +20,12 @@
     width: 100%;
   }
   .breadcrumb_main p, span{
+    font-size: 1rem;
+  }
+  @media screen and (max-width:767px){
+    .breadcrumb_main p, span{
     font-size: 14px;
+  }
   }
 {% endstyle %}
 <section
@@ -34,12 +39,16 @@
       role="navigation"
       aria-label="breadcrumbs"
     >
-      <a class="bread-home !no-underline" href="{{ routes.root_url }}" rel="nofollow" title="Home"><p>{{ 'breadcrumb.nav.home' | t }}</p></a>
+      <a class="bread-home !no-underline" href="{{ routes.root_url }}" rel="nofollow" title="Home">
+        <p>{{ 'breadcrumb.nav.home' | t }}</p>
+      </a>
 
       {% if template contains 'pages' %}
         <span aria-hidden="true"> / </span>
 
-        <span><p>{{ page.title }}</p></span>
+        <span>
+          <p>{{ page.title }}</p>
+        </span>
 
       {% elsif template contains 'product' %}
         {% if collection.url %}
