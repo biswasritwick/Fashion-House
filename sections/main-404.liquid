@@ -66,8 +66,8 @@
           {% when 'banner_button' %}
             <div {{ block.shopify_attributes }} class="flex items-center gap-10">
               {% style %}
-                .back-to-collection a{
-                  color: {{ block.settings.color }};
+                .back-to-collection *{
+                  color: {{ block.settings.color }} !important;
                 }
                 .back-to-collection svg path{
                   fill: {{ block.settings.color }};
@@ -88,10 +88,10 @@
                 <a
                   href="{{ routes.all_products_collection_url }}"
                   rel="nofollow"
-                  class="underline flex items-center gap-3"
+                  class="flex items-center gap-3"
                 >
                   {% render 'icon-cart', class: 'stroke w-5 h-5' %}
-                  {{ 'main-404.back_to_shopping' | t }}
+                  {% render 'hover-link', src: 'Back to Shopping' %}
                 </a>
               </div>
             </div>
