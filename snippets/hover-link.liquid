@@ -26,9 +26,9 @@
 {% endstyle %}
 
 {% if buttonType == 'button' %}
-  <button type="{{ type }}" id="{{ id }}" {{ attr }} class="{{ class }} hover-link relative cursor-pointer">
+  <button type="{{ type }}" id="{{ id }}" {{ attr }} class="{{ class }} hover-link relative cursor-pointer w-fit">
     {{ src }}
   </button>
 {% else %}
-  <p id="{{ id }}" class="{{ class }} hover-link relative">{{ src }}</p>
+  <p id="{{ id }}" class="{{ class }} hover-link relative w-fit">{{ src }}</p>
 {% endif %}

@@ -155,8 +155,8 @@
                         >
                           <td class="">
                             <p class="lg:hidden block font-semibold">{{ 'main-customer-account.order' | t }}</p>
-                            <a href="{{ order.customer_url }}" rel="nofollow" class="hover:underline">
-                              {{ order.name }}
+                            <a href="{{ order.customer_url }}" rel="nofollow">
+                              {% render 'hover-link', src: order.name, class: '!font-normal' %}
                             </a>
                           </td>
                           <td class="">

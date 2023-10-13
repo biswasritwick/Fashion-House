@@ -61,7 +61,10 @@
               <div class="flex flex-col justify-between relative 2xl:mx-12 mx-5 h-full">
                 <div class="address_single overflow-auto flex flex-col gap-2 mb-5">
                   <p class="text-center md:text-left">
-                    <strong>{{ 'main-address.Address' | t }} {{ forloop.index0 | plus: 1 }}</strong>
+                    <strong>
+                      {{- 'main-address.Address' | t }}
+                      {{ forloop.index0 | plus: 1 -}}
+                    </strong>
                   </p>
                   {% if address.name != blank %}
                     <div>
@@ -149,9 +152,9 @@
 
               {% form 'customer_address', address, class: 'modalDetails hidden' %}
                 <div class="fixed w-full top-0 left-0 justify-center items-center flex bg-[#00000080] h-screen z-[999] sm:p-5 lg:p-10">
-                  <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto max-w-[900px] w-full bg-body px-5 py-5 pt-14 md:pt-5 md:px-10 md:py-14 relative">
+                  <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto max-w-[900px] w-full bg-body px-5 pt-10 md:pt-5 md:px-10 py-5 relative">
                     {% render 'icon-plus',
-                      class: 'absolute right-[1.5rem] top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] closeDetails cursor-pointer'
+                      class: 'absolute md:right-10 right-5 top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] closeDetails cursor-pointer'
                     %}
                     <h4 class="pb-4 lg:text-left text-center">
                       {{ 'main-addresses.edit_details' | t }}
@@ -159,8 +162,8 @@
                         ({{ 'main-addresses.first_address' | t }})
                       </span>
                     </h4>
-                    <div class="overflow-auto h-[90%] scrollbar-none">
-                      <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 px-2">
+                    <div class="overflow-auto h-[90%]">
+                      <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 pr-4">
                         <div>
                           <label for="first_name">{{ 'main-addresses.first_name' | t }}</label>
                           <input
@@ -169,7 +172,7 @@
                             id="address_fname_{{ form.id }}"
                             value="{{ form.first_name }}"
                             placeholder="First Name"
-                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           >
                         </div>
                         <div>
@@ -180,7 +183,7 @@
                             id="address_lname_{{ form.id }}"
                             value="{{ form.last_name }}"
                             placeholder="Last Name"
-                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           >
                         </div>
                         <div>
@@ -191,7 +194,7 @@
                             id="address_email_{{ form.id }}"
                             value="{{ form.email }}"
                             placeholder="Email"
-                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           >
                         </div>
                         <div>
@@ -202,7 +205,7 @@
                             id="addresscompany{{ form.id }}"
                             value="{{ form.company }}"
                             placeholder="Company Name"
-                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           >
                         </div>
                         <div>
@@ -213,7 +216,7 @@
                             id="address_phone_{{ form.id }}"
                             value="{{ form.phone }}"
                             placeholder="Phone No."
-                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           >
                         </div>
                         <div>
@@ -224,7 +227,7 @@
                             value="{{ form.address1 }}"
                             name="text"
                             placeholder="Address"
-                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           >
                         </div>
                         <div>
@@ -235,7 +238,7 @@
                             value="{{ form.address2 }}"
                             name="text"
                             placeholder="Address"
-                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           >
                         </div>
                         <div>
@@ -245,7 +248,7 @@
                             name="address[city]"
                             id="city{{ form.id }}"
                             placeholder="City Name"
-                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           >
                         </div>
                         <div>
@@ -255,7 +258,7 @@
                             id="address_country{{ form.id }}"
                             value="{{ form.country }}"
                             placeholder="Select Country"
-                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary !w-full"
+                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary !w-full"
                           >
                             <option value="{{ form.country }}">{{ form.country }}</option>
                             {{ all_country_option_tags }}
@@ -268,7 +271,7 @@
                             name="address[province]"
                             data-default="{{ form.province }}"
                             autocomplete="address-level1"
-                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           ></select>
                         </div>
                         <div>
@@ -279,7 +282,7 @@
                             id="address_zip_{{ form.id }}"
                             value="{{ form.zip }}"
                             placeholder="Zip Code"
-                            class="focus:outline-none focus:ring-1 ring-[#666666] pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
+                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           >
                         </div>
                       </ol>
@@ -382,8 +385,10 @@
   </div>
 
   <div class="fixed w-full top-0 left-0 z-[999] bg-[#00000080] justify-center items-center h-screen modelNewAddress hidden sm:p-5 lg:p-10">
-    <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0 mx-auto w-full max-w-[900px] bg-body px-10 py-14 relative">
-      {% render 'icon-closing', class: 'absolute right-[32px] top-[32px] close cursor-pointer' %}
+    <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0 mx-auto w-full max-w-[900px] bg-body px-5 pt-10 md:pt-5 md:px-10 py-5 relative">
+      {% render 'icon-plus',
+        class: 'absolute md:right-10 right-5 top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] close cursor-pointer'
+      %}
       <h4 class="pb-4 lg:text-left text-center">
         {{ 'main-addresses.new_address' | t }}
         <span class="font-normal text-base text-Tertiary tracking-[0em] hidden">
@@ -393,9 +398,9 @@
       {% form 'customer_address',
         customer.new_address,
         aria-labelledBy: 'AddressNewHeading',
-        class: 'overflow-auto h-[90%] scrollbar-none'
+        class: 'overflow-auto h-[90%]'
       %}
-        <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 px-2">
+        <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 pr-4">
           <div>
             <label for="first_name">{{ 'main-addresses.first_name' | t }}</label>
             <input
