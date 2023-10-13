@@ -812,10 +812,6 @@ video {
   right: 20px;
 }
 
-.right-\[32px\] {
-  right: 32px;
-}
-
 .right-auto {
   right: auto;
 }
@@ -906,10 +902,6 @@ video {
 
 .top-\[25\%\] {
   top: 25%;
-}
-
-.top-\[32px\] {
-  top: 32px;
 }
 
 .top-\[40\%\] {
@@ -2517,6 +2509,11 @@ video {
 
 .rotate-90 {
   --tw-rotate: 90deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.rotate-\[-90deg\] {
+  --tw-rotate: -90deg;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -5400,12 +5397,12 @@ video {
     right: 0px;
   }
 
-  .md\:top-\[30px\] {
-    top: 30px;
-  }
-
   .md\:right-10 {
     right: 2.5rem;
+  }
+
+  .md\:top-\[30px\] {
+    top: 30px;
   }
 
   .md\:col-span-5 {
@@ -5630,21 +5627,6 @@ video {
     padding-bottom: 2.5rem;
   }
 
-  .md\:py-14 {
-    padding-top: 3.5rem;
-    padding-bottom: 3.5rem;
-  }
-
-  .md\:py-7 {
-    padding-top: 1.75rem;
-    padding-bottom: 1.75rem;
-  }
-
-  .md\:py-5 {
-    padding-top: 1.25rem;
-    padding-bottom: 1.25rem;
-  }
-
   .md\:\!pb-14 {
     padding-bottom: 3.5rem !important;
   }
@@ -5767,10 +5749,6 @@ video {
 
   .lg\:top-full {
     top: 100%;
-  }
-
-  .lg\:right-10 {
-    right: 2.5rem;
   }
 
   .lg\:col-span-12 {
