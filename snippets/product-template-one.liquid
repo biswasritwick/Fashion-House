@@ -433,7 +433,7 @@
                       {% when 'info' %}
                         <div {{ block.shopify_attributes }} class="info_div">
                           {% if product.metafields.custom.product_info.value != blank %}
-                            <div class="flex lg:gap-10 gap-5 lg:justify-start justify-between flex-wrap w-full overflow-x-scroll scrollbar-none pb-3">
+                            <div class="flex sm:gap-10 gap-5 sm:justify-start justify-between flex-wrap w-full overflow-x-scroll scrollbar-none pb-3">
                               {% for item in product.metafields.custom.product_info.value limit: 6 %}
                                 <button
                                   type="button"
@@ -461,7 +461,7 @@
                       {% when 'share' %}
                         <div
                           {{ block.shopify_attributes }}
-                          class="flex items-center justify-center lg:justify-start gap-5"
+                          class="flex items-center justify-center lg:justify-start gap-5 sm:mt-0 mt-4"
                         >
                           <button
                             type="button"

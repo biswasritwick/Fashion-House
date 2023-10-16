@@ -137,7 +137,7 @@
                 {% assign number_of_orders = customer.orders | size %}
                 {% if number_of_orders > 0 %}
                   <table class="w-full border-collapse overflow-x-auto">
-                    <thead class="border-b border-font">
+                    <thead class="border-b border-font ">
                       <tr>
                         <th class="text-left font-semibold">{{ 'main-customer-account.order' | t }}</th>
                         <th class="text-left font-semibold">{{ 'main-customer-account.date' | t }}</th>
@@ -150,21 +150,21 @@
                       {% for order in customer.orders %}
                         <tr
                           {% unless forloop.last %}
-                            class="border-b border-font"
+                            class="border-b border-font xl:pb-0 pb-2"
                           {% endunless %}
                         >
                           <td class="">
-                            <p class="lg:hidden block font-semibold">{{ 'main-customer-account.order' | t }}</p>
-                            <a href="{{ order.customer_url }}" rel="nofollow">
-                              {% render 'hover-link', src: order.name, class: '!font-normal' %}
+                            <p class="xl:hidden block font-semibold">{{ 'main-customer-account.order' | t }}</p>
+                            <a href="{{ order.customer_url }}" rel="nofollow" class="">
+                              {% render 'hover-link', src: order.name, class: '!font-semibold' %}
                             </a>
                           </td>
                           <td class="">
-                            <p class="lg:hidden block font-semibold">{{ 'main-customer-account.date' | t }}</p>
+                            <p class="xl:hidden block font-semibold">{{ 'main-customer-account.date' | t }}</p>
                             {{ order.created_at | date: '%b %d, %Y' }}
                           </td>
                           <td class="">
-                            <p class="lg:hidden block font-semibold">
+                            <p class="xl:hidden block font-semibold">
                               {{ 'main-customer-account.payment_status' | t }}
                             </p>
                             <span class="relative z-20 text-sm">
@@ -172,7 +172,7 @@
                             </span>
                           </td>
                           <td class="">
-                            <p class="lg:hidden block font-semibold">
+                            <p class="xl:hidden block font-semibold">
                               {{ 'main-customer-account.fulfillment_status' | t }}
                             </p>
                             <span class="relative z-20 text-sm">
@@ -180,7 +180,7 @@
                             </span>
                           </td>
                           <td class="">
-                            <p class="lg:hidden block font-semibold">{{ 'main-customer-account.total_amount' | t }}</p>
+                            <p class="xl:hidden block font-semibold">{{ 'main-customer-account.total_amount' | t }}</p>
                             {{ order.total_price | money }}
                           </td>
                         </tr>

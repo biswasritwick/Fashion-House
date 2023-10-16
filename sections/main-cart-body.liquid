@@ -264,10 +264,10 @@
                       <strong>{{ 'main-cart-body.discount' | t }}:</strong>
                       <span id="total-discount">{{ cart.total_discount | money }}</span>
                     </p>
-                    <h5>
-                      {{ 'main-cart-body.total' | t }}:
+                    <p>
+                      <strong>{{ 'main-cart-body.total' | t }}:</strong>
                       <span id="total-price">{{ cart.total_price | money }}</span>
-                    </h5>
+                    </p>
                     {% if item.line_level_discount_allocations.size > 0 %}
                       {{ 'main-cart-body.discounts' | t }}:
                       <ul>
