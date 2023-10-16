@@ -87,11 +87,11 @@
                 {{ article.content }}
               </span>
             {% when 'article_share' %}
-              <div class="flex items-center gap-2 share_main cursor-pointer w-fit">
+              <button type="button" class="flex items-center gap-2 share_main cursor-pointer w-fit">
                 {% render 'icon-share-btn' %}
                 {% assign text = 'main-article.share' | t %}
                 {% render 'hover-link', src: text %}
-              </div>
+              </button>
             {% else %}
 
           {% endcase %}
@@ -249,7 +249,9 @@
 }
 {% endschema %}
 
-<script defer>
+<script
+  defer
+>
   
 let article = {{ article | json }}
   const shareData = {
@@ -265,6 +267,4 @@ let article = {{ article | json }}
       console.log(`Error: ${err}`);
     }
   });
-
-
 </script>
