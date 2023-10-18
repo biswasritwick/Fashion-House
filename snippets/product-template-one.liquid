@@ -28,6 +28,20 @@
   .info_div .info_title.active {
     opacity: 1;
   }
+  .product_images_col {
+    grid-column: span 6 / span 6;
+  }
+  .product_images_col:nth-child(3n + 1) {
+    grid-column: span 12 / span 12;
+  }
+
+  .product_images_col .product_images_el {
+    height: 520px;
+  }
+
+  .product_images_col:nth-child(3n + 1) .product_images_el {
+    height: 1000px;
+  }
 
   .product_zoom_main.zoom-active {
     opacity: 1 !important;
@@ -44,6 +58,12 @@
   }
   .zoom_modal .swiper-pagination-progressbar {
     left: calc(50% - 150px) !important;
+  }
+
+  @media screen and (max-width: 1200px) {
+    .product_images_col .product_images_el {
+      height: 400px !important;
+    }
   }
 {% endstyle %}
 <!-- Single Product -->
@@ -172,43 +192,29 @@
         <div class="product_images grid-cols-12 gap-5 hidden xl:grid">
           {% if product.media != blank %}
             {% for media in product.media %}
-              <div class="{% if forloop.first %}col-span-12{% else %}col-span-6{% endif %}">
+              <div class="product_images_col">
                 {% case media.media_type %}
                   {% when 'image' %}
-                    {% if forloop.first %}
-                      <div
-                        id="variant_slide"
-                        class="product-single__media relative overflow-hidden cursor-pointer h-[300px] lg:h-[1000px]"
-                        data-media-id="{{ media.id }}"
-                      >
-                        {{
-                          media
-                          | image_url: width: 2048, height: 2048
-                          | image_tag: class: 'w-full h-full object-cover'
-                        }}
-                      </div>
-                    {% else %}
-                      <div
-                        class="product-single__media relative h-[300px] lg:h-[520px] overflow-hidden"
-                        data-media-id="{{ media.id }}"
-                      >
-                        {{
-                          media
-                          | image_url: width: 2048, height: 2048
-                          | image_tag: class: 'w-full h-full object-cover cursor-pointer'
-                        }}
-                      </div>
-                    {% endif %}
+                    <div
+                      class="product-single__media product_images_el relative overflow-hidden"
+                      data-media-id="{{ media.id }}"
+                    >
+                      {{
+                        media
+                        | image_url: width: 2048, height: 2048
+                        | image_tag: class: 'w-full h-full object-cover cursor-pointer'
+                      }}
+                    </div>
                   {% when 'external_video' %}
                     <div
-                      class="product-single__media relative overflow-hidden h-[300px] lg:h-[520px]"
+                      class="product-single__media relative product_images_el overflow-hidden"
                       data-media-id="{{ media.id }}"
                     >
                       {{ media | external_video_tag: class: 'w-full h-full cursor-pointer' }}
                     </div>
                   {% when 'video' %}
                     <div
-                      class="product-single__media relative overflow-hidden h-[300px] lg:h-[520px]"
+                      class="product-single__media relative product_images_el overflow-hidden"
                       data-media-id="{{ media.id }}"
                     >
                       {{
@@ -221,11 +227,11 @@
                       class="product-single__media model_div relative h-full overflow-hidden"
                       data-media-id="{{ media.id }}"
                     >
-                      {{ media | model_viewer_tag: class: 'w-full h-[300px] lg:h-[520px] cursor-pointer' }}
+                      {{ media | model_viewer_tag: class: 'w-full product_images_el cursor-pointer' }}
                     </div>
                   {% else %}
                     <div
-                      class="product-single__media relative h-[300px] lg:h-[520px] overflow-hidden"
+                      class="product-single__media relative product_images_el overflow-hidden"
                       data-media-id="{{ media.id }}"
                     >
                       {{
@@ -239,7 +245,7 @@
               </div>
             {% endfor %}
           {% else %}
-            <div class="col-span-12 h-[300px] lg:h-[520px]">
+            <div class="col-span-12 product_images_el">
               {{ 'product-1' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
             </div>
           {% endif %}
@@ -251,7 +257,7 @@
               class: 'absolute right-4 top-4 w-6 h-6 hover:scale-90 ease-in-out duration-200 zoom-close cursor-pointer'
             %}
             <p class="text-center flex md:flex-row flex-col items-center justify-center gap-2 mb-3">
-              {% render 'icon-zoom', class: 'w-4 h-4 stroke' %} Place your cursor over the image to get a closer look
+              {% render 'icon-zoom', class: 'w-4 h-4 stroke' %} Click your cursor over the image to get a closer look
             </p>
             <div class="swiper productZoomSwiper !pb-7 md:!pb-5">
               <div class="swiper-wrapper sm:mb-10 mb-5">
@@ -427,16 +433,25 @@
                       {% when 'info' %}
                         <div {{ block.shopify_attributes }} class="info_div">
                           {% if product.metafields.custom.product_info.value != blank %}
-                            <div class="flex lg:gap-10 gap-5 lg:justify-start justify-between flex-wrap w-full overflow-x-scroll scrollbar-none pb-3">
+                            <div class="flex sm:gap-10 gap-5 sm:justify-start justify-between flex-wrap w-full overflow-x-scroll scrollbar-none pb-3">
                               {% for item in product.metafields.custom.product_info.value limit: 6 %}
-                                <h5 class="info_title {% if forloop.first %}active{% endif %} text-left whitespace-nowrap relative font-semibold !text-base cursor-pointer body-font">
-                                  {{ item.info_title }}
-                                </h5>
+                                <button
+                                  type="button"
+                                  class="info_title {% if forloop.first %}active{% endif %}"
+                                  aria-controls="info_desc_{{ forloop.index }}"
+                                >
+                                  <h5 class=" text-left whitespace-nowrap relative font-semibold !text-base cursor-pointer body-font">
+                                    {{ item.info_title }}
+                                  </h5>
+                                </button>
                               {% endfor %}
                             </div>
-                            <div class="w-full h-28 overflow-auto ">
+                            <div class="w-full h-28 overflow-auto">
                               {% for item in product.metafields.custom.product_info.value %}
-                                <p class="info_desc {% if forloop.first %}active{% endif %}">
+                                <p
+                                  class="info_desc {% if forloop.first %}active{% endif %}"
+                                  id="info_desc_{{ forloop.index }}"
+                                >
                                   {{ item.info_desc | metafield_tag }}
                                 </p>
                               {% endfor %}
@@ -446,7 +461,7 @@
                       {% when 'share' %}
                         <div
                           {{ block.shopify_attributes }}
-                          class="flex items-center justify-center lg:justify-start gap-5"
+                          class="flex items-center justify-center lg:justify-start gap-5 sm:mt-0 mt-4"
                         >
                           <button
                             type="button"
@@ -457,12 +472,13 @@
                             {% render 'hover-link', src: 'Ask a Question' %}
                           </button>
 
-                          <span
+                          <button
+                            type="button"
                             class="cursor-pointer share_main flex items-center gap-3 font-semibold"
                           >
                             {% render 'icon-share-logo', class: 'w-5 h-5 stroke' %}
                             {% render 'hover-link', src: 'Share' %}
-                          </span>
+                          </button>
                         </div>
                       {% when 'stock' %}
                         <div {{ block.shopify_attributes }}>
@@ -864,7 +880,9 @@
   </div>
 </section>
 
-<script defer>
+<script
+  defer
+>
   
   
   
@@ -1281,88 +1299,6 @@ if(productImages){
 };
 
 productZoomFeature();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </script>
 
 <script defer>

@@ -645,12 +645,21 @@
 
     editDetails.addEventListener('click', (e) => {
       modalDetails.style.display = 'flex';
-      console.log('Edit Details');
     });
     closeDetails.forEach((btn) => {
       btn.addEventListener('click', () => {
         modalDetails.style.display = 'none';
       });
     });
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (e.key == 'Escape') {
+      modelNewAddress.style.display = 'none';
+      addressItems.forEach((item) => {
+        let modalDetails = item.querySelector('.modalDetails');
+        modalDetails.style.display = 'none';
+      });
+    }
   });
 </script>

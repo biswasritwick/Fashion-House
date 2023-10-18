@@ -43,7 +43,7 @@
                     >
                       {% if section.settings.enable_date == true %}
                         <time
-                          class="lg:text-left text-center font-normal tracking-[1px] opacity-80"
+                          class="lg:text-left text-center font-normal tracking-[1px] "
                           style="color:{{ block.settings.date_color }};"
                           datetime="{{ article.published_at | date: '%d %b %Y' }}"
                         >
@@ -52,7 +52,7 @@
                       {% endif %}
                       {% if section.settings.enable_author == true %}
                         <span
-                          class="lg:text-left text-center font-normal tracking-[1px] opacity-80"
+                          class="lg:text-left text-center font-normal tracking-[1px] "
                           style="color:{{ block.settings.author_color }};"
                         >
                           {{- article.author -}}
@@ -82,16 +82,16 @@
               </div>
             {% when 'article_content' %}
               <span
-                class=" text-justify opacity-80 article-content"
+                class=" text-justify article-content"
               >
                 {{ article.content }}
               </span>
             {% when 'article_share' %}
-              <div class="flex items-center gap-2 share_main cursor-pointer w-fit">
+              <button type="button" class="flex items-center gap-2 share_main cursor-pointer w-fit">
                 {% render 'icon-share-btn' %}
                 {% assign text = 'main-article.share' | t %}
                 {% render 'hover-link', src: text %}
-              </div>
+              </button>
             {% else %}
 
           {% endcase %}
@@ -249,7 +249,9 @@
 }
 {% endschema %}
 
-<script defer>
+<script
+  defer
+>
   
 let article = {{ article | json }}
   const shareData = {
@@ -265,6 +267,4 @@ let article = {{ article | json }}
       console.log(`Error: ${err}`);
     }
   });
-
-
 </script>

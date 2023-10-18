@@ -546,3 +546,24 @@ if(inputSecondary){
       })
   })
 }
+
+// Accessibility Focused
+
+let isFocused = document.querySelectorAll(".isFocused");
+
+isFocused.forEach(item=>{
+  item.querySelectorAll("a,button").forEach(el=>{
+   el.addEventListener("focus",(e)=>{   
+         if(document.activeElement == e.target){
+        if(item.classList.contains("product_item_bottom")){
+          item.style.opacity = "1"
+        }else if(item.classList.contains("collection_card_button")){
+          item.style.opacity = "1"
+          item.style.transform = "scale(1)"
+        }else{
+          item.style.opacity = "1"
+        }
+      } 
+    })
+  })
+})

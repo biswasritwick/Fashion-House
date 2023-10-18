@@ -1840,10 +1840,6 @@ video {
   max-height: 300px;
 }
 
-.max-h-\[350px\] {
-  max-height: 350px;
-}
-
 .max-h-\[360px\] {
   max-height: 360px;
 }
@@ -1868,8 +1864,8 @@ video {
   max-height: 700px;
 }
 
-.max-h-\[820px\] {
-  max-height: 820px;
+.max-h-\[800px\] {
+  max-height: 800px;
 }
 
 .max-h-\[90\%\] {
@@ -4419,6 +4415,10 @@ video {
   font-weight: 400 !important;
 }
 
+.\!font-semibold {
+  font-weight: 600 !important;
+}
+
 .font-bold {
   font-weight: 700;
 }
@@ -5194,6 +5194,10 @@ video {
     margin-right: 0px;
   }
 
+  .sm\:mt-0 {
+    margin-top: 0px;
+  }
+
   .sm\:mt-\[20px\] {
     margin-top: 20px;
   }
@@ -5228,6 +5232,10 @@ video {
 
   .sm\:max-h-\[250px\] {
     max-height: 250px;
+  }
+
+  .sm\:max-h-\[600px\] {
+    max-height: 600px;
   }
 
   .sm\:max-h-\[700px\] {
@@ -5283,12 +5291,20 @@ video {
     align-items: center;
   }
 
+  .sm\:justify-start {
+    justify-content: flex-start;
+  }
+
   .sm\:justify-end {
     justify-content: flex-end;
   }
 
   .sm\:justify-between {
     justify-content: space-between;
+  }
+
+  .sm\:gap-10 {
+    gap: 2.5rem;
   }
 
   .sm\:gap-12 {
@@ -5425,26 +5441,13 @@ video {
     top: 30px;
   }
 
-  .md\:col-span-5 {
-    grid-column: span 5 / span 5;
-  }
-
   .md\:col-span-6 {
     grid-column: span 6 / span 6;
-  }
-
-  .md\:col-span-7 {
-    grid-column: span 7 / span 7;
   }
 
   .md\:my-12 {
     margin-top: 3rem;
     margin-bottom: 3rem;
-  }
-
-  .md\:my-20 {
-    margin-top: 5rem;
-    margin-bottom: 5rem;
   }
 
   .md\:mb-0 {
@@ -5487,8 +5490,8 @@ video {
     height: 300px;
   }
 
-  .md\:h-\[350px\] {
-    height: 350px;
+  .md\:h-\[370px\] {
+    height: 370px;
   }
 
   .md\:h-\[400px\] {
@@ -5787,10 +5790,6 @@ video {
     grid-column: span 6 / span 6;
   }
 
-  .lg\:col-span-8 {
-    grid-column: span 8 / span 8;
-  }
-
   .lg\:mx-0 {
     margin-left: 0px;
     margin-right: 0px;
@@ -5861,10 +5860,6 @@ video {
     height: 12rem;
   }
 
-  .lg\:h-\[1000px\] {
-    height: 1000px;
-  }
-
   .lg\:h-\[100px\] {
     height: 100px;
   }
@@ -5925,8 +5920,8 @@ video {
     width: 12rem;
   }
 
-  .lg\:w-\[292px\] {
-    width: 292px;
+  .lg\:w-\[280px\] {
+    width: 280px;
   }
 
   .lg\:w-\[60px\] {
@@ -5965,19 +5960,9 @@ video {
     max-width: 100%;
   }
 
-  .lg\:translate-y-\[200px\] {
-    --tw-translate-y: 200px;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-  }
-
-  .lg\:rotate-0 {
-    --tw-rotate: 0deg;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-  }
-
-  .lg\:scale-50 {
-    --tw-scale-x: .5;
-    --tw-scale-y: .5;
+  .lg\:scale-0 {
+    --tw-scale-x: 0;
+    --tw-scale-y: 0;
     transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   }
 
@@ -6192,11 +6177,6 @@ video {
     opacity: 0.8;
   }
 
-  .group\/collection:hover .lg\:group-hover\/collection\:translate-y-0 {
-    --tw-translate-y: 0px;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-  }
-
   .group\/collection:hover .lg\:group-hover\/collection\:scale-100 {
     --tw-scale-x: 1;
     --tw-scale-y: 1;
@@ -6209,6 +6189,10 @@ video {
 }
 
 @media (min-width: 1280px) {
+  .xl\:pointer-events-none {
+    pointer-events: none;
+  }
+
   .xl\:absolute {
     position: absolute;
   }
@@ -6233,6 +6217,10 @@ video {
     grid-column: span 3 / span 3;
   }
 
+  .xl\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
   .xl\:col-span-5 {
     grid-column: span 5 / span 5;
   }
@@ -6243,6 +6231,10 @@ video {
 
   .xl\:col-span-7 {
     grid-column: span 7 / span 7;
+  }
+
+  .xl\:col-span-8 {
+    grid-column: span 8 / span 8;
   }
 
   .xl\:col-span-9 {
@@ -6465,6 +6457,10 @@ video {
   .xl\:py-6 {
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
+  }
+
+  .xl\:pb-0 {
+    padding-bottom: 0px;
   }
 
   .xl\:pl-8 {

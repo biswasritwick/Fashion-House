@@ -1,4 +1,22 @@
-<section class="mb-[60px]">
+{% style %}
+
+
+    #legal{
+      margin-bottom: {{ section.settings.margin_bottom }}px;
+      }
+
+    
+  @media screen and (max-width:767px) {
+    #legal{
+      margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px;
+      }
+  }
+
+
+{% endstyle %}
+
+
+<section id="legal" class="">
   <div class="flex flex-col gap-10">
     {% if page.handle == 'refund' %}
       <div class=" sm:text-center text-justify {% if settings.container == 'boxed' %} container {% else %} container {% endif %} mx-auto">
@@ -64,6 +82,16 @@
       "type": "image_picker",
       "id": "logo_icon",
       "label": "t:section.legal.settings.logo"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:section.main-faq.settings.margin_bottom",
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "unit": "px",
+      "default": 60
     }
   ]
 }
