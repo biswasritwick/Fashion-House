@@ -36,7 +36,7 @@
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
 
         <div class="flex-container grid grid-cols-12">
-          <div class="xl:col-span-5 col-span-12 my-10 relative flex xl:justify-start justify-center">
+          <div class="2xl:col-span-6 xl:col-span-5 col-span-12 my-10 relative flex xl:justify-start justify-center">
             <div class="w-full home_blog_left xl:pr-5 sticky top-[40%] left-0 h-fit">
               <h3
                 class="mb-5 lg:max-w-full max-w-xl xl:text-left text-center lg:mx-0 mx-auto"
@@ -46,7 +46,7 @@
               </h3>
             </div>
           </div>
-          <div class="xl:col-span-7 col-span-12">
+          <div class="2xl:col-span-6 xl:col-span-7 col-span-12">
             {% paginate blog.articles by section.settings.item_limit %}
               <ul class="card-box grid gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}lg:grid-cols-2 grid-cols-1{% elsif item_number == 3 %}xl:grid-cols-3 lg:grid-cols-2 grid-cols-1{% endif %}">
                 {% for article in blog.articles %}
