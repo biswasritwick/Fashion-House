@@ -18,13 +18,13 @@
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
       }
     }
-    .article_card_main{
+    /* .article_card_main{
       transition: .3s ease;
-    }
-  /* .article_card_main:hover{
+    } */
+  .article_card_main:hover{
     box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
     outline: 2px solid;
-  } */
+  }
 {% endstyle %}
 <section class="home-blog h-full scrollbar-none" style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
