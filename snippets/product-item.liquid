@@ -1,7 +1,10 @@
-<div class="product_item_main relative group/product-item h-fit" data-id="{{ product.id }}"
+<div
+  class="product_item_main relative group/product-item h-fit"
+  data-id="{{ product.id }}"
   {% if product.selected_or_first_available_variant.featured_image.src != blank %}
     data-slider="true"
-  {% endif %}>
+  {% endif %}
+>
   <div>
     {% if product.images[1] != blank %}
       {% if settings.product_card_style == 'hover' %}
@@ -250,8 +253,10 @@
       {% render 'icon-quickview', class: 'w-12 h-12' %}
     </button>
   </div>
-  <div class="product_item_bottom relative flex flex-col justify-between gap-2 group-hover/product-item:opacity-100 lg:opacity-0 group-hover/product-item:pointer-events-auto lg:pointer-events-none origin-bottom ease-in-out duration-500 z-[99] w-full isFocused"
-    style="text-align:{{ settings.product_text_alignment }};">
+  <div
+    class="product_item_bottom relative flex flex-col justify-between gap-2 group-hover/product-item:opacity-100 lg:opacity-0 group-hover/product-item:pointer-events-auto lg:pointer-events-none origin-bottom ease-in-out duration-500 z-[99] w-full isFocused"
+    style="text-align:{{ settings.product_text_alignment }};"
+  >
     <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute left-0 w-full bottom-full">
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
@@ -267,7 +272,12 @@
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
         {% form 'product', product, class: 'relative' %}
           <div class="product_option">
-            <input class="product_id" type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <input
+              class="product_id"
+              type="hidden"
+              name="id"
+              value="{{ product.selected_or_first_available_variant.id }}"
+            >
             <select name="id" class="hidden variant_select">
               {% for variant in product.variants %}
                 <option
@@ -282,7 +292,10 @@
             </select>
             {% for option in product.options_with_values %}
               <fieldset class="{% if option.name != 'Color' %}hidden{% endif -%}">
-                <div class="options flex gap-3 sm:my-4 my-3" style="justify-content:{% case settings.product_text_alignment %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %} ;">
+                <div
+                  class="options flex gap-3 sm:my-4 my-3"
+                  style="justify-content:{% case settings.product_text_alignment %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %} ;"
+                >
                   {% for value in option.values %}
                     <div class="relative option_main {% if option.name == "Color" %}color_swatch {% else %}product-variant-option {% endif %}">
                       <input
@@ -296,8 +309,12 @@
                         id="{{ section.id }}-{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}"
                         class="cursor-pointer"
                       >
-                      <label class="cursor-pointer" title="{{ value }}" for="{{ section.id }}-{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}"
-                        class="{% if option.name == 'Color' %}color_label{% endif %}">
+                      <label
+                        class="cursor-pointer"
+                        title="{{ value }}"
+                        for="{{ section.id }}-{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}"
+                        class="{% if option.name == 'Color' %}color_label{% endif %}"
+                      >
                         {% if option.name == 'Color' %}
                           <div
                             class="label-inner "
@@ -322,7 +339,10 @@
       <div class="flex flex-col md:items-end gap-2 md:text-right">
         {% if product.price != blank %}
           {% if product.price_varies or product.compare_at_price > product.price %}
-            <div class="flex items-center md:justify-end gap-4" style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};">
+            <div
+              class="flex items-center md:justify-end gap-4"
+              style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+            >
               <p class="line-through">{{ product.compare_at_price_max | money_with_currency }}</p>
               <p class="md:font-normal font-semibold">
                 {{- product.price | money_with_currency }}
@@ -349,7 +369,10 @@
             </p>
           {% endif %}
         {% else %}
-          <div class="flex gap-5" style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};">
+          <div
+            class="flex gap-5"
+            style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+          >
             <p class="line-through">{{ 100 | money_with_currency }}</p>
             <p class="text-lg  font-medium ">{{- 80 | money_with_currency }}</p>
           </div>
