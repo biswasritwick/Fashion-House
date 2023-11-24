@@ -71,6 +71,8 @@ function quickView(product_handle){
         form.setAttribute("id",`product_form_${product.id}`)
         title.innerText = product.title
         description.innerText = product.description
+        console.log({check: product.description});
+        
         price.innerText = quickMoneyFormat(product.price,format)
         if(product.compare_at_price != product.price && product.compare_at_price > 0){
             compareAtPrice = document.createElement("span")
