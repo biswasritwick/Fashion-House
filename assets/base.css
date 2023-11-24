@@ -493,8 +493,7 @@ header.hamburger-active #nav_link_list{
 }
 
 #search-bar .search-item-single .search_title{
-  padding-block:20px;
-  padding-inline:40px;
+  padding: 20px 40px;
 }
 #search-bar .search-item-single .search_price{
   position: absolute;
@@ -1179,6 +1178,14 @@ svg.prev-arrow{
 
 }
 
+.product_item_main .product_option{
+  overflow-x: auto;
+}
+
+.product_item_main .product_option::-webkit-scrollbar{
+  height: 5px !important;
+}
+
 /* Features */
 
 .features-img {
@@ -1741,7 +1748,7 @@ display: none;
 .quantity-counter .inner-wrapper,.quantity-counter-main .inner-wrapper,.quantity-counter .main {
   border: 1px solid var(--form-border-color);
   border-radius: var(--form-input-radius);
-  height: 40px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;

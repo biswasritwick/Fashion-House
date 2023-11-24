@@ -1582,6 +1582,10 @@ video {
   height: 40px !important;
 }
 
+.\!h-\[48px\] {
+  height: 48px !important;
+}
+
 .h-0 {
   height: 0px;
 }
@@ -1832,10 +1836,6 @@ video {
   max-height: 200px;
 }
 
-.max-h-\[280px\] {
-  max-height: 280px;
-}
-
 .max-h-\[300px\] {
   max-height: 300px;
 }
@@ -1850,6 +1850,10 @@ video {
 
 .max-h-\[400px\] {
   max-height: 400px;
+}
+
+.max-h-\[420px\] {
+  max-height: 420px;
 }
 
 .max-h-\[500px\] {
@@ -1891,6 +1895,10 @@ video {
 
 .min-h-\[240px\] {
   min-height: 240px;
+}
+
+.min-h-\[60px\] {
+  min-height: 60px;
 }
 
 .min-h-\[80px\] {
@@ -5139,6 +5147,12 @@ video {
   }
 }
 
+@media (min-width: 425px) {
+  .xs\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 640px) {
   .sm\:absolute {
     position: absolute;
@@ -5228,10 +5242,6 @@ video {
 
   .sm\:h-\[700px\] {
     height: 700px;
-  }
-
-  .sm\:max-h-\[250px\] {
-    max-height: 250px;
   }
 
   .sm\:max-h-\[600px\] {
@@ -5351,11 +5361,6 @@ video {
   .sm\:px-4 {
     padding-left: 1rem;
     padding-right: 1rem;
-  }
-
-  .sm\:px-5 {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
   }
 
   .sm\:px-\[80px\] {
@@ -5645,9 +5650,19 @@ video {
     padding-right: 2.5rem;
   }
 
+  .md\:px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
   .md\:py-10 {
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
+  }
+
+  .md\:py-7 {
+    padding-top: 1.75rem;
+    padding-bottom: 1.75rem;
   }
 
   .md\:\!pb-14 {
@@ -5894,10 +5909,6 @@ video {
 
   .lg\:h-full {
     height: 100%;
-  }
-
-  .lg\:max-h-\[450px\] {
-    max-height: 450px;
   }
 
   .lg\:max-h-\[520px\] {
@@ -6534,16 +6545,16 @@ video {
     height: 800px;
   }
 
-  .\32xl\:max-h-\[300px\] {
-    max-height: 300px;
-  }
-
   .\32xl\:max-h-\[600px\] {
     max-height: 600px;
   }
 
   .\32xl\:w-4\/5 {
     width: 80%;
+  }
+
+  .\32xl\:min-w-\[240px\] {
+    min-width: 240px;
   }
 
   .\32xl\:max-w-\[480px\] {
@@ -6556,6 +6567,10 @@ video {
 
   .\32xl\:grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .\32xl\:justify-evenly {
+    justify-content: space-evenly;
   }
 
   .\32xl\:gap-16 {
