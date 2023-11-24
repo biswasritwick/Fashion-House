@@ -70,9 +70,14 @@ function quickView(product_handle){
         let optionsList = quickViewModal.querySelector(".product_options_list")      
         form.setAttribute("id",`product_form_${product.id}`)
         title.innerText = product.title
-        description.innerText = product.description
-        console.log({check: product.description});
-        
+        function removeTags(str) {
+            if ((str===null) || (str===''))
+                return false;
+            else
+                str = str.toString();
+            return str.replace( /(<([^>]+)>)/ig, '');
+        }
+        description.innerText = removeTags(product.description);
         price.innerText = quickMoneyFormat(product.price,format)
         if(product.compare_at_price != product.price && product.compare_at_price > 0){
             compareAtPrice = document.createElement("span")
