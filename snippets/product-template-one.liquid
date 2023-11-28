@@ -368,7 +368,6 @@
                             {% endif %}
                           </div>
                         </div>
-
                       {% when 'vendor' %}
                         <div {{ block.shopify_attributes }}>
                           <p class="underline" {{ block.shopify_attributes }}>
@@ -828,6 +827,10 @@
                             {% endif %}
                           </div>
                         </div>
+                      {% when 'liquid' %}
+                        {{ block.settings.custom_liquid }}
+                      {% when '@app' %}
+                        {% render block %}
                     {% endcase %}
                   {% endfor %}
                 </div>
