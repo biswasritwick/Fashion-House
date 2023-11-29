@@ -336,7 +336,7 @@
           </div>
         {% endform %}
       {% endif %}
-      <div class="flex flex-col md:items-end gap-2 md:text-right">
+      <div class="flex flex-col md:items-end gap-1 md:text-right">
         {% if product.price != blank %}
           {% if product.price_varies or product.compare_at_price > product.price %}
             <div
@@ -355,13 +355,14 @@
             {% endif %}
             {% assign variant = product.selected_or_first_available_variant %}
             {% if variant.unit_price_measurement %}
-              {{ variant.unit_price | money }}
-
-              {% if variant.unit_price_measurement.reference_value != 1 %}
-                {{ variant.unit_price_measurement.reference_value }}
-              {% endif %}
-
-              {{ variant.unit_price_measurement.reference_unit }}
+              <div class="flex justify-center items-center gap-3 opacity-50 xs:text-sm text-xs">
+                {{ variant.unit_price | money }}
+                {% if variant.unit_price_measurement.reference_value != 1 %}
+                  <div>
+                    {{ variant.unit_price_measurement.reference_value }}{{ variant.unit_price_measurement.reference_unit }}
+                  </div>
+                {% endif %}
+              </div>
             {% endif %}
           {% else %}
             <p class="md:font-normal font-semibold md:text-right">

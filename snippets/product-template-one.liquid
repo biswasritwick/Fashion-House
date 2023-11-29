@@ -642,16 +642,9 @@
                         {% endif %}
                       {% when 'price' %}
                         <div class="price-review" {{ block.shopify_attributes }}>
-                          <div
-                            id="product-price"
-                            class="price-wrap flex flex-wrap items-center gap-[10px]"
-                          >
+                          <div id="product-price" class="price-wrap flex flex-wrap items-center gap-y-1 gap-x-5 md:mb-5 mb-3">
                             <meta itemprop="priceCurrency" content="{{ shop.currency }}">
-                            {% if product.available %}
-                              <link itemprop="availability" href="http://schema.org/InStock">
-                            {% else %}
-                              <link itemprop="availability" href="http://schema.org/OutOfStock">
-                            {% endif %}
+                            {% if product.available %} <link itemprop="availability" href="http://schema.org/InStock">{% else %} <link itemprop="availability" href="http://schema.org/OutOfStock">{% endif %}
                             {% assign variant = product.selected_or_first_available_variant %}
                             {% if offer.compare_at_price > offer.price %}
                               <s>{{ offer.compare_at_price | money }}</s>
@@ -670,20 +663,22 @@
                               <p class="product-compare-price line-through">
                                 {{ variant.compare_at_price | money }}
                               </p>
-
                             {% else %}
                               <p class="product-price body-font">
                                 {{ variant.price | money }}
                               </p>
                             {% endif %}
+                            
                             {% if variant.unit_price_measurement %}
-                              {{ variant.unit_price | money }}
-
-                              {% if variant.unit_price_measurement.reference_value != 1 %}
-                                {{ variant.unit_price_measurement.reference_value }}
-                              {% endif %}
-
-                              {{ variant.unit_price_measurement.reference_unit }}
+                              <div class="flex w-full gap-3 opacity-50 items-center">
+                                  <p class="productUnitPrice text-xs xs:text-sm">{{ variant.unit_price | money }}</p> 
+                                  {% if variant.unit_price_measurement.reference_value != 1 %}
+                                    <div class="flex justify-center items-center">
+                                      <p class="productUnitPriceMeasurement text-xs xs:text-sm">Per-{{ variant.unit_price_measurement.reference_value }}</p>
+                                      <span class="productReferenceUnit text-xs xs:text-sm">{{ variant.unit_price_measurement.reference_unit }}</span>
+                                    </div>
+                                  {% endif %}
+                              </div>
                             {% endif %}
                           </div>
                           {% if cart.taxes_included %}
@@ -961,7 +956,7 @@ if(infoDivs){
 
   // Populate Selections
   let newImg = document.createElement("img")
-let newSlide = document.querySelectorAll("#variant_slide")
+  let newSlide = document.querySelectorAll("#variant_slide")
 
 document.querySelectorAll("#product_options input[type='radio'], select.product-variant-dropdown").forEach(radio => {
 radio.addEventListener('change',()=>{
@@ -986,7 +981,6 @@ break
 
 return pass
 })
-
 // Change Product Variant ID
 
 radio.closest("fieldset").querySelector(".option_value").innerHTML = radio.value
@@ -1029,7 +1023,15 @@ price.textContent = formatMoney(matchedVariant.price,"{{ shop.money_format }}");
 document.querySelectorAll(".product-compare-price").forEach(price => {
 price.textContent = formatMoney(matchedVariant.compare_at_price,"{{ shop.money_format }}");
   })
-
+  document.querySelectorAll(".productUnitPrice").forEach(price => {
+    price.textContent = formatMoney(matchedVariant.unit_price,"{{ shop.money_format }}");
+  })
+  document.querySelectorAll(".productUnitPriceMeasurement").forEach(price => {
+    price.textContent = matchedVariant.unit_price_measurement.reference_value;
+  })
+  document.querySelectorAll(".productReferenceUnit").forEach(price => {
+    price.textContent = matchedVariant.unit_price_measurement.reference_unit;
+  })
 // Stock Status
 
 let stock = document.querySelector(".product_stock_main")
