@@ -28,6 +28,20 @@
   .info_div .info_title.active {
     opacity: 1;
   }
+  .product_images_col {
+    grid-column: span 6 / span 6;
+  }
+  .product_images_col:nth-child(3n + 1) {
+    grid-column: span 12 / span 12;
+  }
+
+  .product_images_col .product_images_el {
+    height: 520px;
+  }
+
+  .product_images_col:nth-child(3n + 1) .product_images_el {
+    height: 1000px;
+  }
 
   .product_zoom_main.zoom-active {
     opacity: 1 !important;
@@ -45,13 +59,16 @@
   .zoom_modal .swiper-pagination-progressbar {
     left: calc(50% - 150px) !important;
   }
+
+  @media screen and (max-width: 1200px) {
+    .product_images_col .product_images_el {
+      height: 400px !important;
+    }
+  }
 {% endstyle %}
 <!-- Single Product -->
 <section class="single_product_main xl:py-0 py-5 border-t border-b global_border_color">
-  <div
-    class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
-    id="single_product_div"
-  >
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto" id="single_product_div">
     <div class="grid grid-cols-12 gap-5 xl:gap-0">
       <div class="col-span-12 xl:col-span-6 xl:border-r xl:p-10 global_border_color" id="product_main_left">
         <div class="xl:hidden mobile_images">
@@ -77,10 +94,7 @@
                 <div class="swiper-slide">
                   {% case media.media_type %}
                     {% when 'image' %}
-                      <div
-                        class="product-single__media relative h-full overflow-hidden"
-                        data-media-id="{{ media.id }}"
-                      >
+                      <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
                         {{
                           media
                           | image_url: width: 2048, height: 2048
@@ -88,20 +102,14 @@
                         }}
                       </div>
                     {% when 'external_video' %}
-                      <div
-                        class="product-single__media relative h-full overflow-hidden"
-                        data-media-id="{{ media.id }}"
-                      >
+                      <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
                         {{
                           media
                           | external_video_tag: class: 'w-full h-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
                         }}
                       </div>
                     {% when 'video' %}
-                      <div
-                        class="product-single__media relative h-full overflow-hidden"
-                        data-media-id="{{ media.id }}"
-                      >
+                      <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
                         {{
                           media
                           | video_tag:
@@ -110,10 +118,7 @@
                         }}
                       </div>
                     {% when 'model' %}
-                      <div
-                        class="product-single__media model_div relative h-full overflow-hidden"
-                        data-media-id="{{ media.id }}"
-                      >
+                      <div class="product-single__media model_div relative h-full overflow-hidden" data-media-id="{{ media.id }}">
                         {{
                           media
                           | model_viewer_tag: class: 'w-full h-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
@@ -172,43 +177,29 @@
         <div class="product_images grid-cols-12 gap-5 hidden xl:grid">
           {% if product.media != blank %}
             {% for media in product.media %}
-              <div class="{% if forloop.first %}col-span-12{% else %}col-span-6{% endif %}">
+              <div class="product_images_col">
                 {% case media.media_type %}
                   {% when 'image' %}
-                    {% if forloop.first %}
-                      <div
-                        id="variant_slide"
-                        class="product-single__media relative overflow-hidden cursor-pointer h-[300px] lg:h-[1000px]"
-                        data-media-id="{{ media.id }}"
-                      >
-                        {{
-                          media
-                          | image_url: width: 2048, height: 2048
-                          | image_tag: class: 'w-full h-full object-cover'
-                        }}
-                      </div>
-                    {% else %}
-                      <div
-                        class="product-single__media relative h-[300px] lg:h-[520px] overflow-hidden"
-                        data-media-id="{{ media.id }}"
-                      >
-                        {{
-                          media
-                          | image_url: width: 2048, height: 2048
-                          | image_tag: class: 'w-full h-full object-cover cursor-pointer'
-                        }}
-                      </div>
-                    {% endif %}
+                    <div
+                      class="product-single__media product_images_el relative overflow-hidden"
+                      data-media-id="{{ media.id }}"
+                    >
+                      {{
+                        media
+                        | image_url: width: 2048, height: 2048
+                        | image_tag: class: 'w-full h-full object-cover cursor-pointer'
+                      }}
+                    </div>
                   {% when 'external_video' %}
                     <div
-                      class="product-single__media relative overflow-hidden h-[300px] lg:h-[520px]"
+                      class="product-single__media relative product_images_el overflow-hidden"
                       data-media-id="{{ media.id }}"
                     >
                       {{ media | external_video_tag: class: 'w-full h-full cursor-pointer' }}
                     </div>
                   {% when 'video' %}
                     <div
-                      class="product-single__media relative overflow-hidden h-[300px] lg:h-[520px]"
+                      class="product-single__media relative product_images_el overflow-hidden"
                       data-media-id="{{ media.id }}"
                     >
                       {{
@@ -221,11 +212,11 @@
                       class="product-single__media model_div relative h-full overflow-hidden"
                       data-media-id="{{ media.id }}"
                     >
-                      {{ media | model_viewer_tag: class: 'w-full h-[300px] lg:h-[520px] cursor-pointer' }}
+                      {{ media | model_viewer_tag: class: 'w-full product_images_el cursor-pointer' }}
                     </div>
                   {% else %}
                     <div
-                      class="product-single__media relative h-[300px] lg:h-[520px] overflow-hidden"
+                      class="product-single__media relative product_images_el overflow-hidden"
                       data-media-id="{{ media.id }}"
                     >
                       {{
@@ -239,7 +230,7 @@
               </div>
             {% endfor %}
           {% else %}
-            <div class="col-span-12 h-[300px] lg:h-[520px]">
+            <div class="col-span-12 product_images_el">
               {{ 'product-1' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
             </div>
           {% endif %}
@@ -350,37 +341,20 @@
                   endif
                   assign offer = current_selling_plan_allocation | default: current_variant
                 %}
-                <div
-                  class="flex flex-col gap-5"
-                  {% assign full_url = request.host | append: request.path %}
-                >
+                <div class="flex flex-col gap-5" {% assign full_url = request.host | append: request.path %}>
                   {% for block in section.blocks %}
                     {% case block.type %}
                       {% when 'title' %}
-                        <div
-                          id="{{ product.id }}"
-                          class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center"
-                          {{ block.shopify_attributes }}
-                        >
+                        <div id="{{ product.id }}" class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center"
+                          {{ block.shopify_attributes }}>
                           <div class="flex sm:items-center flex-col sm:flex-row xl:gap-4 !gap-3">
-                            <a
-                              rel="nofollow"
-                              href="{{ product.url }}"
-                              class="product-title"
-                              {{ block.shopify_attributes }}
-                            >
-                              <h3
-                                class="xl:!text-[2rem] lg:!text-[1.6rem] !text-[2rem]"
-                                style="font-size:{{ section.settings.title_font_size }}px"
-                              >
+                            <a rel="nofollow" href="{{ product.url }}" class="product-title" {{ block.shopify_attributes }}>
+                              <h3 class="xl:!text-[2rem] lg:!text-[1.6rem] !text-[2rem]" style="font-size:{{ section.settings.title_font_size }}px">
                                 {{ product.title }}
                               </h3>
                             </a>
                             {% if product.metafields.reviews.rating_count.value != blank %}
-                              <div
-                                class="flex items-center gap-2 star-rating"
-                                data-star="{{ product.metafields.reviews.rating.value }}"
-                              >
+                              <div class="flex items-center gap-2 star-rating" data-star="{{ product.metafields.reviews.rating.value }}">
                                 {% render 'icon-star', class: 'star-icon' %}
                                 {% render 'icon-star', class: 'star-icon' %}
                                 {% render 'icon-star', class: 'star-icon' %}
@@ -394,7 +368,6 @@
                             {% endif %}
                           </div>
                         </div>
-
                       {% when 'vendor' %}
                         <div {{ block.shopify_attributes }}>
                           <p class="underline" {{ block.shopify_attributes }}>
@@ -407,7 +380,7 @@
                           {% if product.metafields.custom.product_features.value != blank %}
                             <div class="sm:flex sm:items-center sm:justify-between gap-3 md:gap-10 2xl:gap-7 w-full grid grid-cols-2 overflow-x-scroll scrollbar-none mb-[-6px]">
                               {% for item in product.metafields.custom.product_features.value limit: 6 %}
-                                <div class="flex items-center gap-3">
+                                <div class="flex items-center gap-3" data-attri="{{ item.image }}"> 
                                   {{ item.image | image_url: width: 100 | image_tag: class: 'w-6 h-6 object-contain' }}
                                   <p class="whitespace-nowrap  tracking-wide">{{ item.title }}</p>
                                 </div>
@@ -429,25 +402,27 @@
                           {% if product.metafields.custom.product_info.value != blank %}
                             <div class="flex sm:gap-10 gap-5 sm:justify-start justify-between flex-wrap w-full overflow-x-scroll scrollbar-none pb-3">
                               {% for item in product.metafields.custom.product_info.value limit: 6 %}
-                                <h5 class="info_title {% if forloop.first %}active{% endif %} text-left whitespace-nowrap relative font-semibold !text-base cursor-pointer body-font">
-                                  {{ item.info_title }}
-                                </h5>
+                                <button type="button" class="info_title {% if forloop.first %}active{% endif %}" aria-controls="info_desc_{{ forloop.index }}">
+                                  <h5 class=" text-left whitespace-nowrap relative font-semibold !text-base cursor-pointer body-font">
+                                    {{ item.info_title }}
+                                  </h5>
+                                </button>
                               {% endfor %}
                             </div>
-                            <div class="w-full sm:h-28 h-48 md:overflow-auto ">
+                            <div class="w-full h-full overflow-auto">
                               {% for item in product.metafields.custom.product_info.value %}
-                                <p class="info_desc {% if forloop.first %}active{% endif %}">
+                                <p class="info_desc {% if forloop.first %}active{% endif %}" id="info_desc_{{ forloop.index }}" data-attri="{{ item.image }}">
                                   {{ item.info_desc | metafield_tag }}
+                                  {% if item.image != blank %}
+                                    {{ item.image | image_url: width: 600 | image_tag: class: 'w-full h-full object-contain' }}
+                                  {% endif %}
                                 </p>
                               {% endfor %}
                             </div>
                           {% endif %}
                         </div>
                       {% when 'share' %}
-                        <div
-                          {{ block.shopify_attributes }}
-                          class="flex items-center justify-center lg:justify-start gap-5 sm:mt-0 mt-4"
-                        >
+                        <div {{ block.shopify_attributes }} class="flex items-center justify-center lg:justify-start gap-5 sm:mt-0 mt-4">
                           <button
                             type="button"
                             aria-controls="productQuestion"
@@ -457,12 +432,13 @@
                             {% render 'hover-link', src: 'Ask a Question' %}
                           </button>
 
-                          <span
+                          <button
+                            type="button"
                             class="cursor-pointer share_main flex items-center gap-3 font-semibold"
                           >
                             {% render 'icon-share-logo', class: 'w-5 h-5 stroke' %}
                             {% render 'hover-link', src: 'Share' %}
-                          </span>
+                          </button>
                         </div>
                       {% when 'stock' %}
                         <div {{ block.shopify_attributes }}>
@@ -666,16 +642,9 @@
                         {% endif %}
                       {% when 'price' %}
                         <div class="price-review" {{ block.shopify_attributes }}>
-                          <div
-                            id="product-price"
-                            class="price-wrap flex flex-wrap items-center gap-[10px]"
-                          >
+                          <div id="product-price" class="price-wrap flex flex-wrap items-center gap-y-1 gap-x-5 md:mb-5 mb-3">
                             <meta itemprop="priceCurrency" content="{{ shop.currency }}">
-                            {% if product.available %}
-                              <link itemprop="availability" href="http://schema.org/InStock">
-                            {% else %}
-                              <link itemprop="availability" href="http://schema.org/OutOfStock">
-                            {% endif %}
+                            {% if product.available %} <link itemprop="availability" href="http://schema.org/InStock">{% else %} <link itemprop="availability" href="http://schema.org/OutOfStock">{% endif %}
                             {% assign variant = product.selected_or_first_available_variant %}
                             {% if offer.compare_at_price > offer.price %}
                               <s>{{ offer.compare_at_price | money }}</s>
@@ -694,20 +663,22 @@
                               <p class="product-compare-price line-through">
                                 {{ variant.compare_at_price | money }}
                               </p>
-
                             {% else %}
                               <p class="product-price body-font">
                                 {{ variant.price | money }}
                               </p>
                             {% endif %}
+                            
                             {% if variant.unit_price_measurement %}
-                              {{ variant.unit_price | money }}
-
-                              {% if variant.unit_price_measurement.reference_value != 1 %}
-                                {{ variant.unit_price_measurement.reference_value }}
-                              {% endif %}
-
-                              {{ variant.unit_price_measurement.reference_unit }}
+                              <div class="flex w-full gap-3 opacity-50 items-center">
+                                  <p class="productUnitPrice text-xs xs:text-sm">{{ variant.unit_price | money }}</p> 
+                                  {% if variant.unit_price_measurement.reference_value != 1 %}
+                                    <div class="flex justify-center items-center">
+                                      <p class="productUnitPriceMeasurement text-xs xs:text-sm">Per-{{ variant.unit_price_measurement.reference_value }}</p>
+                                      <span class="productReferenceUnit text-xs xs:text-sm">{{ variant.unit_price_measurement.reference_unit }}</span>
+                                    </div>
+                                  {% endif %}
+                              </div>
                             {% endif %}
                           </div>
                           {% if cart.taxes_included %}
@@ -851,6 +822,10 @@
                             {% endif %}
                           </div>
                         </div>
+                      {% when 'liquid' %}
+                        {{ block.settings.custom_liquid }}
+                      {% when '@app' %}
+                        {% render block %}
                     {% endcase %}
                   {% endfor %}
                 </div>
@@ -981,7 +956,7 @@ if(infoDivs){
 
   // Populate Selections
   let newImg = document.createElement("img")
-let newSlide = document.querySelectorAll("#variant_slide")
+  let newSlide = document.querySelectorAll("#variant_slide")
 
 document.querySelectorAll("#product_options input[type='radio'], select.product-variant-dropdown").forEach(radio => {
 radio.addEventListener('change',()=>{
@@ -1006,7 +981,6 @@ break
 
 return pass
 })
-
 // Change Product Variant ID
 
 radio.closest("fieldset").querySelector(".option_value").innerHTML = radio.value
@@ -1049,7 +1023,15 @@ price.textContent = formatMoney(matchedVariant.price,"{{ shop.money_format }}");
 document.querySelectorAll(".product-compare-price").forEach(price => {
 price.textContent = formatMoney(matchedVariant.compare_at_price,"{{ shop.money_format }}");
   })
-
+  document.querySelectorAll(".productUnitPrice").forEach(price => {
+    price.textContent = formatMoney(matchedVariant.unit_price,"{{ shop.money_format }}");
+  })
+  document.querySelectorAll(".productUnitPriceMeasurement").forEach(price => {
+    price.textContent = matchedVariant.unit_price_measurement.reference_value;
+  })
+  document.querySelectorAll(".productReferenceUnit").forEach(price => {
+    price.textContent = matchedVariant.unit_price_measurement.reference_unit;
+  })
 // Stock Status
 
 let stock = document.querySelector(".product_stock_main")

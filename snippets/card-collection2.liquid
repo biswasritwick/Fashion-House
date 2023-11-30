@@ -76,8 +76,12 @@
               {%- endif -%}
             </span>
           </span>
-          <div class="lg:group-hover/collection:scale-100 lg:scale-50 lg:group-hover/collection:opacity-100 lg:opacity-0 duration-300 ease-in-out">
-            <a href="{{ card_collection.url }}" rel="nofollow" aria-label="Visit {{ card_collection.title }}">
+          <div class="lg:group-hover/collection:scale-100 lg:scale-0 lg:group-hover/collection:opacity-100 collection_card_button lg:opacity-0 duration-300 ease-in-out isFocused">
+            <a
+              href="{{ card_collection.url }}"
+              rel="nofollow"
+              aria-label="Visit {{ card_collection.title }}"
+            >
               {% render 'btn-secondary', src: 'Shop Collection' %}
             </a>
           </div>
@@ -108,7 +112,7 @@
             <a
               href="#"
               rel="nofollow"
-              class="group-hover/collection:scale-100 scale-0 group-hover/collection:opacity-100 opacity-0 duration-300 ease-in-out"
+              class="group-hover/collection:scale-100 scale-0 group-hover/collection:opacity-100 opacity-0 collection_card_button duration-300 ease-in-out isFocused"
             >
               {% render 'btn-secondary', src: 'Shop Now', class: 'm-auto' %}
             </a>

@@ -54,8 +54,9 @@ btns.forEach(btn=>{
     })
 })
 
-function quickView(product_handle){    
-    jQuery.getJSON('/products/' + product_handle + '.js', function(product) {      
+async function quickView(product_handle){    
+         const response = await fetch('/products/' + product_handle + '.js');
+        const product = await response.json();   
         
         let quickViewModal = document.querySelector("#quickView") 
         let format = quickViewModal.getAttribute("data-money-quickview")
@@ -70,7 +71,14 @@ function quickView(product_handle){
         let optionsList = quickViewModal.querySelector(".product_options_list")      
         form.setAttribute("id",`product_form_${product.id}`)
         title.innerText = product.title
-        description.innerText = product.description
+        function removeTags(str) {
+            if ((str===null) || (str===''))
+                return false;
+            else
+                str = str.toString();
+            return str.replace( /(<([^>]+)>)/ig, '');
+        }
+        description.innerText = removeTags(product.description);
         price.innerText = quickMoneyFormat(product.price,format)
         if(product.compare_at_price != product.price && product.compare_at_price > 0){
             compareAtPrice = document.createElement("span")
@@ -121,11 +129,6 @@ function quickView(product_handle){
                 field.append(list)
                 optionsList.append(field)
             })
-            
-            
-
-    
-
             document.querySelectorAll("#quickview_options input[type='radio']").forEach(radio => {
                 radio.addEventListener('change',()=>{
                 
@@ -206,8 +209,7 @@ function quickView(product_handle){
                     form.submit();
                     })
 
-        img.setAttribute("src",`${product.featured_image}`)
-      } );
+        img.setAttribute("src",`${product.featured_image}`)    
 }
 
 let modalClose = document.querySelector("#quickView .modal-close")
