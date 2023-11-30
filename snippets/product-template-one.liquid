@@ -668,7 +668,7 @@
                                 {{ variant.price | money }}
                               </p>
                             {% endif %}
-                            
+                            <div>
                             {% if variant.unit_price_measurement %}
                               <div class="flex w-full gap-3 opacity-50 items-center">
                                   <p class="productUnitPrice text-xs xs:text-sm">{{ variant.unit_price | money }}</p> 
@@ -680,6 +680,7 @@
                                   {% endif %}
                               </div>
                             {% endif %}
+                            </div> 
                           </div>
                           {% if cart.taxes_included %}
                             <p class="!text-base">(Taxes Included)</p>
