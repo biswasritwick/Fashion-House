@@ -249,10 +249,35 @@
 }
 {% endschema %}
 
-<script
-  defer
->
-  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ article.url }}"
+  },
+  "headline": "{{ article.title }}",
+  "description": "{{ article.excerpt }}",
+  "image": "{{ article.image.src }}",  
+  "author": {
+    "@type": "Person",
+    "name": "{{ article.author }}"
+  },  
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ shop.name }}",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://enter-logo-url"
+    }
+  },
+  "datePublished": "{{ article.published_at | date: '%Y-%m-%d' }}",
+  "dateModified": "{{ article.updated_at | date: '%Y-%m-%d' }}",
+}
+</script>
+
+<script defer >
 let article = {{ article | json }}
   const shareData = {
     title: '',
