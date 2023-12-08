@@ -147,7 +147,7 @@
                               {% else %}
                                 <p>{{ item.final_price | money }}</p>  
                             </div>
-                        {% endif %}
+                          {% endif %}
                           {% if item.unit_price_measurement != blank %}
                             <div class="xs:text-sm text-xs opacity-50 flex gap-2">
                               {{ item.unit_price | money }}
@@ -157,6 +157,15 @@
                                 </div>
                               {% endif %}
                             </div>
+                          {% endif %}
+                          {% if cart.taxes_included %}
+                            <p class="!text-base">(Taxes Included)</p>
+                          {% else %}
+                            <p class="!text-base">
+                              ({{ 'main-product.taxes' | t }}
+                              <strong>{{ 'main-product.not' | t }}</strong>
+                              {{ 'main-product.included' | t }})
+                            </p>
                           {% endif %}
                           {% if item.line_level_discount_allocations.size > 0 %}
                             <div>
