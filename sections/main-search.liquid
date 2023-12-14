@@ -1,15 +1,11 @@
 <section>
-  <div
-    class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-[60px]"
-    id="searchProductGrid"
-  >
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-[60px]" id="searchProductGrid">
     <div class="flex flex-col items-center sm:px-0">
       <h3 class="sm:text-[40px] text-[30px] font-normal leading-none mb-[30px] uppercase">
         {{ 'main-search.search_products' | t }}
       </h3>
 
-      <div
-        class="w-full mx-auto"
+      <div class="w-full mx-auto"
         x-data="
           {
             loading: false
@@ -35,24 +31,14 @@
         "
       >
         {% render 'loader' %}
-        <form
-          action="{{ routes.search_url }}"
-          x-ref="search_form"
-          @submit="(e)=>{e.preventDefault()}"
-          method="get"
-          class="max-w-[768px] w-full mx-auto"
-        >
+        <form action="{{ routes.search_url }}" x-ref="search_form" @submit="(e)=>{e.preventDefault()}" method="get" class="max-w-[768px] w-full mx-auto">
           <div class="relative flex justify-center items-center">
             <input
               @change="$dispatch('search-updated')"
               type="text"
               name="q"
               placeholder="Search"
-              class="
-                search-input border w-full
-                border-opacity-40 rounded-md py-[16px] px-[20px] block  leading-tight
-              "
-            >
+              class=" search-input border w-full border-opacity-40 rounded-md py-[16px] px-[20px] block  leading-tight">
             <button type="submit" class="absolute right-4">
               {% render 'icon-search', class: 'stroke h-full' %}
             </button>
@@ -90,6 +76,8 @@
                   {% endif %}
                 {% endfor %}
               </div>
+
+
             {% when 'product_article' %}
               <div class="flex flex-col mb-[60px]">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
@@ -100,10 +88,24 @@
                   {% endfor %}
                 </div>
 
-                <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px] pt-[40px]">
+                {% assign hasArticles = false %}
+
+                {% for item in search.results %}
+                  {% if item.object_type == 'article' %}
+                    {% assign hasArticles = true %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+
+                {% if hasArticles %}
+                  <h3 class="sm:text-left text-center uppercase font-semibold">Blog</h3>
+                {% endif %}
+                 
+                <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
+                  
                   {%- for item in search.results -%}
                     {% assign articleClass = 'article-card' %}
-
+                    
                     {% if item.object_type == 'article' %}
                       <li class="col-span-12 md:col-span-6 lg:col-span-4">
                         {%- render 'article-card',
@@ -117,6 +119,10 @@
                   {%- endfor -%}
                 </ul>
               </div>
+
+              
+
+
             {% when 'product_page' %}
               <div class="flex flex-col mb-[60px]">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
@@ -141,6 +147,9 @@
                 </ul>
               </div>
 
+
+
+            
             {% when 'product_page_article' %}
               <div class="flex flex-col gap-[20px] mb-[60px]">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
@@ -150,6 +159,8 @@
                     {% endif %}
                   {% endfor %}
                 </div>
+
+                <div>
                 {% assign hasArticles = false %}
 
                 {% for item in search.results %}
@@ -162,11 +173,12 @@
                 {% if hasArticles %}
                   <h3 class="sm:text-left text-center uppercase font-semibold">Blog</h3>
                 {% endif %}
-
+                 
                 <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
+                  
                   {%- for item in search.results -%}
                     {% assign articleClass = 'article-card' %}
-
+                    
                     {% if item.object_type == 'article' %}
                       <li class="col-span-12 md:col-span-6 lg:col-span-4">
                         {%- render 'article-card',
@@ -179,20 +191,32 @@
                     {% endif %}
                   {%- endfor -%}
                 </ul>
+              </div>
+              
+              <div>
+                {% assign hasPages = false %}
 
+                {% for item in search.results %}
+                   {% if item.object_type == 'page' %}
+                       {% assign hasPages = true %}
+                       {% break %}
+                   {% endif %}
+                {% endfor %}
+           
+                {% if hasPages %}
+                   <h3 class="sm:text-left text-center uppercase font-semibold">Pages</h3>
+                {% endif %}
                 <ul class="list-none flex flex-col gap-[10px]">
-                  {%- for item in search.results -%}
-                    {% if item.object_type == 'page' %}
-                      <li>
-                        <a class="hover:opacity-90 duration-150 ease-in-out" href="{{ item.url }}">
-                          <h3>
-                            {{- item.title -}}
-                          </h3>
-                        </a>
-                      </li>
-                    {% endif %}
-                  {%- endfor -%}
+                   {%- for item in search.results -%}
+                       {% if item.object_type == 'page' %}
+                           <li>
+                               <a class="hover:opacity-50 duration-150 ease-in-out" href="{{ item.url }}">{{- item.title -}}</a>
+                           </li>
+                       {% endif %}
+                   {%- endfor -%}
                 </ul>
+              </div>
+
               </div>
             {% else %}
 

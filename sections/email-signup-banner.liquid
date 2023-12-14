@@ -1,0 +1,322 @@
+{%- style -%}
+  #Banner-{{ section.id }}::after {
+    opacity: {{ section.settings.image_overlay_opacity | divided_by: 100.0 }};
+  }
+
+  {%- if section.settings.image_height == 'adapt-image' and section.settings.image != blank -%}
+    @media screen and (max-width: 749px) {
+      #Banner-{{ section.id }}:not(.banner--mobile-bottom) .banner__content::before {
+        padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;
+        content: '';
+        display: block;
+      }
+    }
+    #Banner-{{ section.id }}::before,
+    #Banner-{{ section.id }} .banner__media::before {
+      padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;
+      content: '';
+      display: block;
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+<div id="Banner-{{ section.id }}" class="relative {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %}">
+    {%- if section.settings.image != blank -%}
+      <div class="absolute top-0 left-0 w-full h-full">
+        <img
+          srcset="
+            {%- if section.settings.image.width >= 375 -%}{{ section.settings.image | image_url: width: 375 }} 375w,{%- endif -%}
+            {%- if section.settings.image.width >= 750 -%}{{ section.settings.image | image_url: width: 750 }} 750w,{%- endif -%}
+            {%- if section.settings.image.width >= 1100 -%}{{ section.settings.image | image_url: width: 1100 }} 1100w,{%- endif -%}
+            {%- if section.settings.image.width >= 1500 -%}{{ section.settings.image | image_url: width: 1500 }} 1500w,{%- endif -%}
+            {%- if section.settings.image.width >= 1780 -%}{{ section.settings.image | image_url: width: 1780 }} 1780w,{%- endif -%}
+            {%- if section.settings.image.width >= 2000 -%}{{ section.settings.image | image_url: width: 2000 }} 2000w,{%- endif -%}
+            {%- if section.settings.image.width >= 3000 -%}{{ section.settings.image | image_url: width: 3000 }} 3000w,{%- endif -%}
+            {%- if section.settings.image.width >= 3840 -%}{{ section.settings.image | image_url: width: 3840 }} 3840w,{%- endif -%}
+            {{ section.settings.image | image_url }} {{ section.settings.image.width }}w
+          "
+          sizes="100vw"
+          src="{{ section.settings.image | image_url: width: 1500 }}"
+          loading="lazy"
+          alt="{{ section.settings.image.alt | escape }}"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.width | divided_by: section.settings.image.aspect_ratio }}"
+        >
+      </div>
+    {%- endif -%}
+    <div class="">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'heading' -%}
+            <h2 class="" {{ block.shopify_attributes }}>
+              {{ block.settings.heading | escape }}
+            </h2>
+          {%- when 'paragraph' -%}
+            <div class="" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </div>
+          {%- when 'email_form' -%}
+            <div {{ block.shopify_attributes }}>
+              {% form 'customer', class: '' %}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="">
+                  <div class="field">
+                    <input
+                      id="NewsletterForm--{{ section.id }}"
+                      type="email"
+                      name="contact[email]"
+                      class="field__input"
+                      value="{{ form.email }}"
+                      aria-required="true"
+                      autocorrect="off"
+                      autocapitalize="off"
+                      autocomplete="email"
+                      {% if form.errors %}
+                        autofocus
+                        aria-invalid="true"
+                        aria-describedby="Newsletter-error--{{ section.id }}"
+                      {% elsif form.posted_successfully? %}
+                        aria-describedby="Newsletter-success--{{ section.id }}"
+                      {% endif %}
+                      placeholder="newsletter"
+                      required
+                    >
+                    <label class="" for="NewsletterForm--{{ section.id }}">
+                        newsletter.label
+                    </label>
+                    <button type="submit" class="" name="commit" id="Subscribe" aria-label="button_label">
+                      {% render 'icon-arrow' %}
+                    </button>
+                  </div>
+                  {%- if form.errors -%}
+                    <small class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}">
+                        icon-error
+                      {{ form.errors.translated_fields.email | capitalize }}
+                      {{ form.errors.messages.email }}
+                    </small>
+                  {%- endif -%}
+                </div>
+                {%- if form.posted_successfully? -%}
+                  <h3 class=""
+                    id="Newsletter-success--{{ section.id }}"
+                    tabindex="-1"
+                    autofocus>
+                    {% render 'icon-success', class: 'w-8' -%}
+                    success Message
+                  </h3>
+                {%- endif -%}
+              {% endform %}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Email signup banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Each email subscription creates a customer account."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "image_overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "label": "Image overlay opacity",
+      "default": 0
+    },    
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "desktop_content_position.options__1"
+        },
+        {
+          "value": "top-center",
+          "label": "desktop_content_position.options__2"
+        },
+        {
+          "value": "top-right",
+          "label": "desktop_content_position.options__3"
+        },
+        {
+          "value": "middle-left",
+          "label": "desktop_content_position.options__4"
+        },
+        {
+          "value": "middle-center",
+          "label": "desktop_content_position.options__5"
+        },
+        {
+          "value": "middle-right",
+          "label": "desktop_content_position.options__6"
+        },
+        {
+          "value": "bottom-left",
+          "label": "desktop_content_position.options__7"
+        },
+        {
+          "value": "bottom-center",
+          "label": "desktop_content_position.options__8"
+        },
+        {
+          "value": "bottom-right",
+          "label": "desktop_content_position.options__9"
+        }
+      ],
+      "default": "middle-center",
+      "label": "desktop_content_position"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_text_box",
+      "default": true,
+      "label": "Show container on desktop"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "desktop_content_alignment.options__1"
+        },
+        {
+          "value": "center",
+          "label": "desktop_content_alignment.options__2"
+        },
+        {
+          "value": "right",
+          "label": "desktop_content_alignment.options__3"
+        }
+      ],
+      "default": "center",
+      "label": "Desktop content alignment"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "select",
+      "id": "mobile_content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "mobile_content_alignment.options__1"
+        },
+        {
+          "value": "center",
+          "label": "mobile_content_alignment.options__2"
+        },
+        {
+          "value": "right",
+          "label": "mobile_content_alignment.options__3"
+        }
+      ],
+      "default": "center",
+      "label": "Mobile content alignment"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Opening soon",
+          "label": "heading.settings"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "heading_size.options__1"
+            },
+            {
+              "value": "h1",
+              "label": "heading_size.options__2"
+            },
+            {
+              "value": "h0",
+              "label": "heading_size.options__3"
+            }
+          ],
+          "default": "h1",
+          "label": "heading_size"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "name": "paragraph.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Be the first to know when we launch.</p>",
+          "label": "paragraph"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "body",
+              "label": "text_style.options__1"
+            },
+            {
+              "value": "subtitle",
+              "label": "text_style.options__2"
+            }
+          ],
+          "default": "body",
+          "label": "text_style"
+        }
+      ]
+    },
+    {
+      "type": "email_form",
+      "name": "email_form.name",
+      "limit": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "email-signup-banner",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "paragraph"
+        },
+        {
+          "type": "email_form"
+        }
+      ]
+    }
+  ],
+  "templates": ["password"]
+}
+{% endschema %}
