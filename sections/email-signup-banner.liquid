@@ -1,71 +1,57 @@
 {%- style -%}
-  #Banner-{{ section.id }}::after {
-    opacity: {{ section.settings.image_overlay_opacity | divided_by: 100.0 }};
+  #Banner-{{ section.id }}{
+    {% if section.settings.image != blank %}
+      background: url('{{ section.settings.image | image_url }}') no-repeat center center;
+      background-size: cover;
+    {% endif %}
+    justify-content: {{ section.settings.text_box_alignment }};
   }
-
-  {%- if section.settings.image_height == 'adapt-image' and section.settings.image != blank -%}
-    @media screen and (max-width: 749px) {
-      #Banner-{{ section.id }}:not(.banner--mobile-bottom) .banner__content::before {
-        padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;
-        content: '';
-        display: block;
-      }
-    }
-    #Banner-{{ section.id }}::before,
-    #Banner-{{ section.id }} .banner__media::before {
-      padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;
-      content: '';
-      display: block;
-    }
-  {%- endif -%}
+  #Banner-{{ section.id }}::after {
+    content:'';
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    background-color: {{ section.settings.overlay_color }};
+  }
+  .text-box{
+    {% if section.settings.show_text_box == true %}
+      background: linear-gradient(180deg, #FFF 0%, rgba(255, 255, 255, 0.32) 289.58%);
+    {% endif %}
+  }
 {%- endstyle -%}
 
-<div id="Banner-{{ section.id }}" class="relative {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %}">
-    {%- if section.settings.image != blank -%}
-      <div class="absolute top-0 left-0 w-full h-full">
-        <img
-          srcset="
-            {%- if section.settings.image.width >= 375 -%}{{ section.settings.image | image_url: width: 375 }} 375w,{%- endif -%}
-            {%- if section.settings.image.width >= 750 -%}{{ section.settings.image | image_url: width: 750 }} 750w,{%- endif -%}
-            {%- if section.settings.image.width >= 1100 -%}{{ section.settings.image | image_url: width: 1100 }} 1100w,{%- endif -%}
-            {%- if section.settings.image.width >= 1500 -%}{{ section.settings.image | image_url: width: 1500 }} 1500w,{%- endif -%}
-            {%- if section.settings.image.width >= 1780 -%}{{ section.settings.image | image_url: width: 1780 }} 1780w,{%- endif -%}
-            {%- if section.settings.image.width >= 2000 -%}{{ section.settings.image | image_url: width: 2000 }} 2000w,{%- endif -%}
-            {%- if section.settings.image.width >= 3000 -%}{{ section.settings.image | image_url: width: 3000 }} 3000w,{%- endif -%}
-            {%- if section.settings.image.width >= 3840 -%}{{ section.settings.image | image_url: width: 3840 }} 3840w,{%- endif -%}
-            {{ section.settings.image | image_url }} {{ section.settings.image.width }}w
-          "
-          sizes="100vw"
-          src="{{ section.settings.image | image_url: width: 1500 }}"
-          loading="lazy"
-          alt="{{ section.settings.image.alt | escape }}"
-          width="{{ section.settings.image.width }}"
-          height="{{ section.settings.image.width | divided_by: section.settings.image.aspect_ratio }}"
-        >
-      </div>
+<div id="Banner-{{ section.id }}" class="relative h-[100dvh] flex justify-center items-center overflow-hidden {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %}">
+    {%- if section.settings.image == blank -%}
+      <span class="w-full h-full absolute top-0 left-0">{{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full' }}</span>
     {%- endif -%}
-    <div class="">
+    <div class="flex flex-col gap-2 items-center z-10 text-box rounded-xl md:px-16 px-5 py-5 md:py-10 md:w-auto w-full">
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'heading' -%}
-            <h2 class="" {{ block.shopify_attributes }}>
+            <h3 class="" {{ block.shopify_attributes }}>
               {{ block.settings.heading | escape }}
-            </h2>
+            </h3>
           {%- when 'paragraph' -%}
-            <div class="" {{ block.shopify_attributes }}>
+            <div class="lg:mb-14 mb-10" {{ block.shopify_attributes }}>
               {{ block.settings.text }}
             </div>
           {%- when 'email_form' -%}
-            <div {{ block.shopify_attributes }}>
+            <div class="lg:min-w-[600px] md:min-w-[400px] min-w-full" {{ block.shopify_attributes }}>
               {% form 'customer', class: '' %}
                 <input type="hidden" name="contact[tags]" value="newsletter">
-                <div class="">
+                <div class="w-full">
                   <div class="field">
+                    <label class="mb-2" for="NewsletterForm--{{ section.id }}">
+                        Email
+                    </label>
                     <input
                       id="NewsletterForm--{{ section.id }}"
                       type="email"
                       name="contact[email]"
-                      class="field__input"
+                      class="w-full border lg:mb-10 mb-5"
                       value="{{ form.email }}"
                       aria-required="true"
                       autocorrect="off"
@@ -81,12 +67,8 @@
                       placeholder="newsletter"
                       required
                     >
-                    <label class="" for="NewsletterForm--{{ section.id }}">
-                        newsletter.label
-                    </label>
-                    <button type="submit" class="" name="commit" id="Subscribe" aria-label="button_label">
-                      {% render 'icon-arrow' %}
-                    </button>
+                    {% comment %} <button type="submit" class="" name="commit" id="Subscribe" aria-label="button_label">submit</button> {% endcomment %}
+                    {% render 'btn-primary', src: 'Sign In', type: 'submit', class: 'w-full' %}
                   </div>
                   {%- if form.errors -%}
                     <small class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}">
@@ -97,13 +79,13 @@
                   {%- endif -%}
                 </div>
                 {%- if form.posted_successfully? -%}
-                  <h3 class=""
+                  <h4 class=""
                     id="Newsletter-success--{{ section.id }}"
                     tabindex="-1"
                     autofocus>
                     {% render 'icon-success', class: 'w-8' -%}
                     success Message
-                  </h3>
+                  </h4>
                 {%- endif -%}
               {% endform %}
             </div>
@@ -128,8 +110,13 @@
       "label": "Background image"
     },
     {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color"
+    },
+    {
       "type": "range",
-      "id": "image_overlay_opacity",
+      "id": "overlay_opacity",
       "min": 0,
       "max": 100,
       "step": 10,
@@ -138,50 +125,6 @@
       "default": 0
     },    
     {
-      "type": "select",
-      "id": "desktop_content_position",
-      "options": [
-        {
-          "value": "top-left",
-          "label": "desktop_content_position.options__1"
-        },
-        {
-          "value": "top-center",
-          "label": "desktop_content_position.options__2"
-        },
-        {
-          "value": "top-right",
-          "label": "desktop_content_position.options__3"
-        },
-        {
-          "value": "middle-left",
-          "label": "desktop_content_position.options__4"
-        },
-        {
-          "value": "middle-center",
-          "label": "desktop_content_position.options__5"
-        },
-        {
-          "value": "middle-right",
-          "label": "desktop_content_position.options__6"
-        },
-        {
-          "value": "bottom-left",
-          "label": "desktop_content_position.options__7"
-        },
-        {
-          "value": "bottom-center",
-          "label": "desktop_content_position.options__8"
-        },
-        {
-          "value": "bottom-right",
-          "label": "desktop_content_position.options__9"
-        }
-      ],
-      "default": "middle-center",
-      "label": "desktop_content_position"
-    },
-    {
       "type": "checkbox",
       "id": "show_text_box",
       "default": true,
@@ -189,47 +132,23 @@
     },
     {
       "type": "select",
-      "id": "desktop_content_alignment",
+      "id": "text_box_alignment",
+      "label": "Text Box alignment",
       "options": [
         {
           "value": "left",
-          "label": "desktop_content_alignment.options__1"
+          "label": "Left"
         },
         {
           "value": "center",
-          "label": "desktop_content_alignment.options__2"
+          "label": "Center"
         },
         {
           "value": "right",
-          "label": "desktop_content_alignment.options__3"
+          "label": "right"
         }
       ],
-      "default": "center",
-      "label": "Desktop content alignment"
-    },
-    {
-      "type": "header",
-      "content": "Mobile Layout"
-    },
-    {
-      "type": "select",
-      "id": "mobile_content_alignment",
-      "options": [
-        {
-          "value": "left",
-          "label": "mobile_content_alignment.options__1"
-        },
-        {
-          "value": "center",
-          "label": "mobile_content_alignment.options__2"
-        },
-        {
-          "value": "right",
-          "label": "mobile_content_alignment.options__3"
-        }
-      ],
-      "default": "center",
-      "label": "Mobile content alignment"
+      "default": "center"
     }
   ],
   "blocks": [
@@ -241,28 +160,8 @@
         {
           "type": "text",
           "id": "heading",
-          "default": "Opening soon",
-          "label": "heading.settings"
-        },
-        {
-          "type": "select",
-          "id": "heading_size",
-          "options": [
-            {
-              "value": "h2",
-              "label": "heading_size.options__1"
-            },
-            {
-              "value": "h1",
-              "label": "heading_size.options__2"
-            },
-            {
-              "value": "h0",
-              "label": "heading_size.options__3"
-            }
-          ],
-          "default": "h1",
-          "label": "heading_size"
+          "default": "Comming Soon ",
+          "label": "Heading"
         }
       ]
     },
@@ -276,22 +175,6 @@
           "id": "text",
           "default": "<p>Be the first to know when we launch.</p>",
           "label": "paragraph"
-        },
-        {
-          "type": "select",
-          "id": "text_style",
-          "options": [
-            {
-              "value": "body",
-              "label": "text_style.options__1"
-            },
-            {
-              "value": "subtitle",
-              "label": "text_style.options__2"
-            }
-          ],
-          "default": "body",
-          "label": "text_style"
         }
       ]
     },
