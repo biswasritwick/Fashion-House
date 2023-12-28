@@ -2,7 +2,6 @@
   #product_sticky_main *{
       color:{{ section.settings.bar_content }};
     }
-
     #product_sticky_main .btn-secondary *{
       color: {{ section.settings.bar_bg }}!important;
     }
@@ -188,6 +187,32 @@
       "name": "t:section.main-product.blocks.payment",
       "limit": 1,
       "type": "payment"
+    },
+    {
+      "name": "Related Products",
+      "limit": 1,
+      "type": "complementary",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Dynamic recommendations use order and product information to change and improve over time. [Learn more](https:\/\/help.shopify.com\/themes\/development\/recommended-products)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Pairs well with"
+        },
+        {
+          "type": "range",
+          "id": "complementary_product_show",
+          "label": "Maximum products to show",
+          "default": 3,
+          "max": 10,
+          "min": 3,
+          "step": 1
+        }
+      ]
     },
     { 
     "type": "@app"

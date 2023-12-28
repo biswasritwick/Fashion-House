@@ -158,53 +158,37 @@
                               {% endif %}
                             </div>
                           {% endif %}
-                          {% if cart.taxes_included %}
-                            <p class="!text-base">(Taxes Included)</p>
-                          {% else %}
-                            <p class="!text-base">
-                              ({{ 'main-product.taxes' | t }}
-                              <strong>{{ 'main-product.not' | t }}</strong>
-                              {{ 'main-product.included' | t }})
-                            </p>
-                          {% endif %}
                           {% if item.line_level_discount_allocations.size > 0 %}
-                            <div>
-                              <strong> {{ 'main-cart-body.discounts' | t }}: </strong>
+                            <div class="discounts-line">
                               <ul>
                                 {% for discount_allocation in item.line_level_discount_allocations %}
-                                  <li class="total-discount">
-                                    {{ discount_allocation.discount_application.title }}
+                                  <li>
+                                    Discount:
+                                    {{ discount_allocation.discount_application.value | round }}% - (
+                                    {{- discount_allocation.amount | money }})
                                   </li>
                                 {% endfor %}
                               </ul>
                             </div>
-                          {% endif %}
+                          {% endif %} 
                         </div>
                       </td>
                       <td class="p-5">
-                        <div class="quantity-counter-main w-full max-w-[200px]">
-                          <div class="inner-wrapper">
-                            <button
-                              type="button"
-                              class="decrease bg-transparent outline-none inline-flex h-full"
-                            >
+                        <div class="quantity-counter-main w-full max-w-[200px] relative">
+                          <div class="inner-wrapper ">
+                            <button id="inventoryQuantityDecrease" type="button" class="button minus decrease bg-transparent outline-none inline-flex h-full">
                               <span class="aria-label !text-[0px] !leading-[0px]">
                                 {{- 'main-cart-body.decrease_quantity' | t -}}
                               </span>
                               {% render 'icon-minus' %}
                             </button>
-                            <input
-                              class="quantity max-w-[40px] h-full !m-0 !border-none"
-                              type="number"
+                            <input id="inventoryQuantityData" class="quantity max-w-[40px] h-full !m-0 !border-none"  type="number"
                               name="updates[]"
                               value="{{ item.quantity }}"
                               min="1"
-                              max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
-                            >
-                            <button
-                              type="button"
-                              class="increase h-full bg-transparent outline-none inline-flex"
-                            >
+                              max="{{ item.variant.inventory_quantity }}"
+                              >
+                            <button id="inventoryQuantityIncrease" type="button" class="button plus  increase h-full bg-transparent outline-none inline-flex">
                               <span class="aria-label !text-[0px] !leading-[0px]">
                                 {{- 'main-cart-body.increase_quantity' | t -}}
                               </span>
@@ -244,38 +228,35 @@
           </div>
 
           <!-- billing section -->
-          <div class="mt-10">
-            <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
-              <div class="flex lg:flex-row flex-col justify-between gap-5">
-                <div class="flex flex-col gap-4 w-full lg:max-w-[400px]">
-                  <!-- leave a note -->
-                  <div class="bg-opacity-20 w-full rounded-t-md accordion">
-                    <div class="flex justify-between w-full">
-                      <p>{{ 'main-cart-body.add_note' | t }}</p>
-                    </div>
-                  </div>
-                  <div class="w-full">
-                    <textarea
-                      id="cartNote"
-                      name="note"
-                      placeholder="Your Note"
-                      rows="10"
-                      class="w-full p-5 min-h-[80px] max-h-[200px] border note-form"
-                    ></textarea>
-                  </div>
-                  <!-- leave a note -->
-                </div>
-
-                <div>
-                  <div class="flex flex-col gap-3 lg:text-left text-center lg:items-start items-center">
-                    <p>
-                      <strong>{{ 'main-cart-body.discount' | t }}:</strong>
-                      <span id="total-discount">{{ cart.total_discount | money }}</span>
-                    </p>
-                    <p>
-                      <strong>{{ 'main-cart-body.total' | t }}:</strong>
-                      <span id="total-price">{{ cart.total_price | money }}</span>
-                    </p>
+          <div class="">
+            <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto px-0">
+                  <div class="px-5 mb-6 pb-6 border-b border-slate-600 flex lg:justify-end">
+                    <div class="flex flex-col gap-5 sm:min-w-[420px] justify-between">
+                      <div class="discount cart-total-main flex justify-between gap-5">
+                        <p class="data font-semibold">Total Cart Price </p>
+                        <p class="data" id="original-total-price">{{ cart.original_total_price | money }}</p>
+                      </div>
+                      {% if cart.cart_level_discount_applications.size > 0 %}
+                        <div class="cart-total-main flex justify-between gap-5">
+                          <p class="data font-semibold">Sale Discount</p>
+                          <div class="data">
+                            <ul id="discount-amount" class="flex flex-col gap-5">
+                              {% for discount_application in cart.cart_level_discount_applications %}
+                                <li class="flex flex-col items-end" data-title="{{ discount_application.title }}">
+                                  <p class="discount-title" id="">{{ discount_application.title }}</p>
+                                  <div>
+                                    <span >{{ discount_application.total_allocated_amount | money }}</span>
+                                  </div>
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          </div>
+                        </div>
+                      {% endif %}
+                      <p class="flex justify-between gap-5">
+                        <strong>{{ 'main-cart-body.discount' | t }}:</strong>
+                        <span id="total-discount">{{ cart.total_discount | money }}</span>
+                      </p>
                     {% if item.line_level_discount_allocations.size > 0 %}
                       {{ 'main-cart-body.discounts' | t }}:
                       <ul>
@@ -287,32 +268,63 @@
                         {% endfor %}
                       </ul>
                     {% endif %}
-                  </div>
-
-                  <div class="flex flex-col justify-center mt-[20px]">
-                    <p class="opacity-80 lg:text-left text-center mb-4">{{ 'main-cart-body.shipping_msg' | t }}</p>
-
-                    {% render 'btn-primary',
-                      attr: "name='checkout'",
-                      src: 'Checkout',
-                      type: 'submit',
-                      class: 'w-full'
-                    %}
-                    <div class="pt-10 flex flex-col lg:text-left text-center lg:items-start items-center gap-[15px]">
-                      <p class="!text-sm">{{ 'main-cart-body.accepted_payment' | t }}</p>
-                      <span class="flex flex-wrap gap-3 justify-center lg:justify-start">
-                        {% for type in shop.enabled_payment_types -%}
-                          {{ type | payment_type_svg_tag: class: 'w-[40px]' }}
-                        {% endfor %}
-                      </span>
                     </div>
                   </div>
-                </div>
-              </div>
+                  <div class="flex gap-5 lg:flex-row flex-col px-5 justify-between">
+                    <div class="sm:min-w-[420px]">
+                      <!-- leave a note -->
+                      <div class="flex flex-col gap-4 w-full lg:min-w-[400px]">
+                        <div class="bg-opacity-20 w-full rounded-t-md accordion">
+                          <div class="flex justify-between w-full">
+                            <p>{{ 'main-cart-body.add_note' | t }}</p>
+                          </div>
+                        </div>
+                        <div class="w-full">
+                          <textarea
+                            id="cartNote"
+                            name="note"
+                            placeholder="Your Note"
+                            rows="10"
+                            class="w-full p-5 min-h-[80px] max-h-[200px] border note-form"
+                          ></textarea>
+                        </div>
+                      </div>
+                      <!-- leave a note -->
+                    </div>
+                    <div class="sm:min-w-[420px]">
+                      <h5 class="lg:text-2xl text-lg lg:mb-4 mb-2"> <strong>{{ 'main-cart-body.total' | t }}:</strong> <span id="total-price">{{ cart.total_price | money }}</span></h5>
+                        <div class="opacity-80 lg:mb-10">
+                          <small class="tax-note caption-large rte">
+                            {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                              {{ 'main-cart-body.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+                            {%- elsif cart.taxes_included -%}
+                              {{ 'main-cart-body.taxes_included_but_shipping_at_checkout' | t }}
+                            {%- elsif shop.shipping_policy.body != blank -%}
+                              {{ 'main-cart-body.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+                            {%- else -%}
+                              {{ 'main-cart-body.taxes_and_shipping_at_checkout' | t }}
+                            {%- endif -%}
+                          </small>
+                        </div>
+                        {% render 'btn-primary',
+                          attr: "name='checkout'",
+                          src: 'Checkout',
+                          type: 'submit',
+                          class: ' my-10 min-w-[200px]' 
+                        %}
+                      <div class="flex flex-col gap-3">
+                          <p class="!text-sm">{{ 'main-cart-body.accepted_payment' | t }}</p>
+                          <span class="flex flex-wrap gap-3">
+                            {% for type in shop.enabled_payment_types -%}
+                              {{ type | payment_type_svg_tag: class: 'w-[40px]' }}
+                            {% endfor %}
+                          </span>
+                      </div>
+                    </div>    
+                  </div>
             </div>
-            <!-- billing section -->
-            <!-- cart & total -->
           </div>
+          <!-- billing section -->
         </div>
         <!-- cart section -->
       </form>
@@ -385,8 +397,7 @@
     }
   ]
 }
-{% endschema %}
-
+{% endschema %} 
 {% javascript %}
   const accordion = document.querySelector('.accordion');
   const accordionContent = document.querySelector('.accordion-content');
@@ -397,4 +408,8 @@
       accordionContent.classList.toggle('active');
     });
   }
+
+
 {% endjavascript %}
+
+

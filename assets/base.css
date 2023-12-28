@@ -50,7 +50,6 @@ html {
 html,
 body {
   width: 100%;
-  overflow-x:clip;
   font-family: var(--body-font-family);
   font-size:var(--p-font-size);
   color: var(--global-font-color);
@@ -248,7 +247,13 @@ form label{
   color: var(--form-label-color);
   display: block;
 }
-
+.single-product-border-color{
+  border-color: var(--form-border-color);
+}
+.single-product-border-color .arrow-down path{
+  stroke: var(--global-font-color);
+  fill: none !important;
+}
 .contain {
   max-width: 1170px !important;
 }
@@ -1745,6 +1750,14 @@ display: none;
   justify-content: start;
   width: 200px;
 }
+.quantity-counter-main small{
+  position: absolute;
+  top: -20px;
+  left: 0px;
+  color: red;
+  opacity: 0;
+}
+
 .quantity-counter .inner-wrapper,.quantity-counter-main .inner-wrapper,.quantity-counter .main {
   border: 1px solid var(--form-border-color);
   border-radius: var(--form-input-radius);

@@ -66,29 +66,53 @@ sellingPlanSelectors.forEach(function (element, index) {
   });
 });
 
-// Quantity Update
 
-const cartBtns = document.querySelectorAll('.quantity-counter-main button');
+// Quantity Update
+const cartBtns = document.querySelectorAll('.quantity-counter-main .button');
+const cartInputs = document.querySelectorAll('#inventoryQuantityData');
 let form = document.querySelector('.cart-form-main');
+cartInputs.forEach(input => {
+  let maxMsg = document.createElement("small")
+  maxMsg.textContent = "Max limit"
+  input.parentElement.append(maxMsg)
+  let key = input.parentElement.closest(".cart-item-main").getAttribute("data-key")
+  input.addEventListener("change", (e) => {
+    changeItemQuantity(key, e.target.value)
+  })
+})
 
 cartBtns.forEach((btn) => {
+  const input = btn.parentElement.querySelector("input")                                       
+
   btn.addEventListener('click', (e) => {
-    const isPlus = btn.classList.contains("increase");
-    const input = btn.parentElement.querySelector("input")
+    const isPlus = btn.classList.contains("plus");
     const value = Number(input.value)
+    let max = input.getAttribute("max")
     const key = btn.closest(".cart-item-main").getAttribute("data-key")
 
-    if(isPlus){
-      const newValue = value + 1
+    if (isPlus) {
+      let newValue = ""
+      if (value < max) {
+        newValue = value + 1
+      } else {
+        input.parentElement.querySelector("small").style.opacity = "1"
+        newValue = max
+      }
       input.value = newValue
-      changeItemQuantity(key,newValue)
-    }else if(value > 1){
-      const newValue = value - 1 
+      changeItemQuantity(key, newValue)
+    } else if (value > 1) {
+      const newValue = value - 1
+      if (input.parentElement.querySelector("small")) {
+        input.parentElement.querySelector("small").style.opacity = "0"
+      }
       input.value = newValue
-      changeItemQuantity(key,newValue)
+      changeItemQuantity(key, newValue)
     }
   });
 });
+
+
+
 
 let cartGoal = document.querySelector(".cart-goal")
 let goalMsg = "" 
@@ -123,6 +147,21 @@ document.querySelectorAll(".trash-item").forEach(remove => {
         freeDelivery(res.data.total_price,format)  
         document.querySelector("#total-price").textContent = totalPrice
         document.querySelector("#total-discount").textContent = totalDiscount
+        document.querySelector('#original-total-price').textContent = cartMoneyFormat(res.data.original_total_price, format);
+
+        if (document.querySelector("#discount-amount")) {
+          document.querySelectorAll("#discount-amount li").forEach(listItem => {
+            let itemTotalDiscountArray = []
+            let discountTitle = listItem.getAttribute("data-title")
+            const itemDiscounts = res.data.cart_level_discount_applications.filter(item => item.discount_application.title == discountTitle)
+            itemDiscounts.forEach((discount, index) => {
+              itemTotalDiscountArray.push(discount.discount_application.total_allocated_amount)
+            })
+            let itemTotalDiscountAmt = itemTotalDiscountArray.reduce((a, b) => a + b, 0)
+            let itemTotalDiscount = cartMoneyFormat(itemTotalDiscountAmt, format)
+            listItem.querySelector("span").textContent = itemTotalDiscount
+          })
+        }
         item.remove();
       }
     })
@@ -183,9 +222,27 @@ function changeItemQuantity(key,quantity){
       freeDelivery(res.data.total_price,format) 
       document.querySelector("#total-price").textContent = totalPrice
       document.querySelector("#total-discount").textContent = totalDiscount
-      document.querySelector(`[data-key="${key}"] .line_item_price`).textContent = itemPrice      
+      document.querySelector(`[data-key="${key}"] .line_item_price`).textContent = itemPrice
+      document.querySelector('#original-total-price').textContent = cartMoneyFormat(res.data.original_total_price, format);
+
+      if (document.querySelector("#discount-amount")) {
+        document.querySelectorAll("#discount-amount li").forEach(listItem => {
+          let itemTotalDiscountArray = []
+          let discountTitle = listItem.getAttribute("data-title")
+          const itemDiscounts = res.data.cart_level_discount_applications.filter(item => item.discount_application.title == discountTitle)
+          itemDiscounts.forEach((discount, index) => {
+            itemTotalDiscountArray.push(discount.discount_application.total_allocated_amount)
+          })
+          let itemTotalDiscountAmt = itemTotalDiscountArray.reduce((a, b) => a + b, 0)
+          let itemTotalDiscount = cartMoneyFormat(itemTotalDiscountAmt, format)
+          listItem.querySelector("span").textContent = itemTotalDiscount
+        })
+      }
+        
      })
 }
+
+
 
 function lineItemPrice(){
 
@@ -202,5 +259,7 @@ cartItems.forEach(item => {
 }
 
 lineItemPrice();
+
+
 
 

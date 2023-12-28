@@ -181,10 +181,7 @@
                           <div class="flex items-center justify-between gap-3">
                             <div class="quantity-counter-drawer quantity-counter-bg">
                               <div class="inner-wrapper !border-none !h-[40px]">
-                                <button
-                                  type="button"
-                                  class="decrease bg-transparent outline-none inline-flex z-20"
-                                >
+                                <button type="button" class="decrease bg-transparent outline-none inline-flex z-20">
                                   <span class="aria-label !text-[0px] !leading-[0px]">
                                     {{- 'cart-drawer.decrease_quantity' | t -}}
                                   </span>
@@ -198,9 +195,7 @@
                                   min="1"
                                   max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
                                 >
-                                <button
-                                  type="button"
-                                  class="increase bg-transparent outline-none inline-flex z-20"
+                                <button type="button" class="increase bg-transparent outline-none inline-flex z-20"
                                 >
                                   <span class="aria-label !text-[0px] !leading-[0px]">
                                     {{- 'cart-drawer.increase_quantity' | t -}}
@@ -245,7 +240,19 @@
                     </h5>
                   </div>
                   <div class="flex flex-col justify-center cart-drawer-bottom gap-4">
-                    <p class="opacity-80">{{ 'cart-drawer.checkout_calculation' | t }}</p>
+                      <div class="opacity-80 ">
+                          <small class="tax-note caption-large rte">
+                            {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                              {{ 'main-cart-body.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+                            {%- elsif cart.taxes_included -%}
+                              {{ 'main-cart-body.taxes_included_but_shipping_at_checkout' | t }}
+                            {%- elsif shop.shipping_policy.body != blank -%}
+                              {{ 'main-cart-body.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+                            {%- else -%}
+                              {{ 'main-cart-body.taxes_and_shipping_at_checkout' | t }}
+                            {%- endif -%}
+                          </small>
+                        </div>
                     {% if settings.show_cart_note != false %}
                       <!-- leave a note -->
                       <div class="py-3 flex flex-col gap-[15px]">

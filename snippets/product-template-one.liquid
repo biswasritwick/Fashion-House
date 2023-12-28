@@ -8,14 +8,14 @@
   .single_product_main svg.stroke path {
     stroke: var(--global-font-color);
   }
-  .product-block-wrapper form > div > div:nth-last-child(2):before {
+  /* .product-block-wrapper form > div > div:nth-last-child(2):before {
     background-color: var(--global-border-color);
     height: 1px;
     width: 100%;
     display: block;
     content: '';
     margin-bottom: 20px;
-  }
+  } */
   .info_div .info_desc {
     display: none;
   }
@@ -70,9 +70,9 @@
 <section class="single_product_main xl:py-0 py-5 border-t border-b global_border_color">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto" id="single_product_div">
     <div class="grid grid-cols-12 gap-5 xl:gap-0">
-      <div class="col-span-12 xl:col-span-6 xl:border-r xl:p-10 global_border_color" id="product_main_left">
+      <div class="col-span-12 lg:col-span-7 2xl:col-span-6 xl:border-r xl:p-10 global_border_color" id="product_main_left">
         <div class="xl:hidden mobile_images">
-          <div class="swiper singleProductSwiper md:!py-[20px] overflow-hidden mb-6 h-[500px] sm:h-[700px] md:h-[1000px]">
+          <div class="swiper singleProductSwiper overflow-hidden mb-6 h-[500px] sm:h-[700px] md:h-[1000px]">
             <div class="swiper-wrapper">
               <div class="swiper-slide" id="variant_slide">
                 <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
@@ -328,12 +328,12 @@
           </div>
         </div>
       </div>
-      <div class="col-span-12 xl:col-span-6 flex justify-start flex-col text-left xl:p-10 relative">
-        <div id="product_main_right">
+      <div class="col-span-12 lg:col-span-5 2xl:col-span-6 flex justify-start flex-col text-left 2xl:p-10 xl:p-5 relative">
+        <div id="product_main_right" class="overflow-auto 2xl:h-[800px] lg:h-[767px] h-auto pr-2 sticky top-24 left-0">
           <div class="single_product_div flex flex-col gap-[20px] text-left">
             <!-- form content -->
             <div class="product-block-wrapper">
-              {% form 'product', product %}
+              {% form 'product', product, class: 'pb-8' %}
                 {% liquid
                   assign current_selling_plan_allocation = current_variant.selected_selling_plan_allocation
                   if current_selling_plan_allocation == null and current_variant.requires_selling_plan
@@ -397,6 +397,32 @@
                             </span>
                           </div>
                         {% endif %}
+                      {% when 'complementary' %}
+                          <product-recommendations class="product-complementary" data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ block.settings.complementary_product_show }}&intent=complementary">
+                            {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+                              {% if recommendations.intent == 'complementary' %}
+                              <details class=" border single-product-border-color rounded-lg" {{ block.shopify_attributes }}>  
+                                  <summary class="cursor-pointer mb-1 py-2 px-5 flex gap-5 justify-between items-center">
+                                    <h4>{{ block.settings.title }}</h4>
+                                    <span class="w-5 h-8 rotate-90">{% render 'icon-arrow', class: 'arrow-down w-5 h-8 ' %}</span>
+                                  </summary> 
+                                {% endif %}
+                                <div class="grid 2xl:grid-cols-3 xl:grid-cols-2 md:grid-cols-3 xs:grid-cols-2 border-t single-product-border-color gap-3 md:p-5 p-3">
+                                  {%- for product in recommendations.products -%}
+                                  <div class="product">
+                                    <a href="{{ product.url }}">
+                                        <img class="product__img w-full" src="{{ product.featured_image | image_url: width: 300, height: 300 }}"
+                                          alt="{{ product.featured_image.alt }}" height="600", width="400" loading="lazy"/>
+                                         <p class="product__title font-semibold">{{ product.title }}</p>
+                                         <p class="product__price">{{ product.price | money }}</p>
+                                    </a>
+                                  </div>
+                                  {%- endfor -%}
+                                </div> 
+                              </details>  
+                            {%- endif -%}
+                          </product-recommendations>
+                        
                       {% when 'info' %}
                         <div {{ block.shopify_attributes }} class="info_div">
                           {% if product.metafields.custom.product_info.value != blank %}
@@ -600,17 +626,12 @@
                         </div>
 
                       {% when 'quantity' %}
-                        <div class="flex flex-col gap-5" {{ block.shopify_attributes }}>
-                          <div
-                            class="flex flex-col gap-4"
-                            {{ block.shopify_attributes }}
-                          >
+                        <div class="flex flex-col gap-4 cart-item-main " data-key="singel-product-counter" {{ block.shopify_attributes }}>
                             <p class="font-semibold !text-[1rem]">
                               {{ 'main-product.quantity' | t }}
                               <span id="total-count" style="font-weight:500"></span>
                             </p>
                             {% render 'quantity-box' %}
-                          </div>
                         </div>
 
                       {% when 'sizing' %}
@@ -660,7 +681,7 @@
                               <p class="product-price on-sale " var-id="{{- variant.id -}}">
                                 {{ variant.price | money }}
                               </p>
-                              <p class="product-compare-price line-through">
+                              <p class="product-compare-price line-through" var-id="{{- variant.id -}}">
                                 {{ variant.compare_at_price | money }}
                               </p>
                             {% else %}
@@ -1134,22 +1155,22 @@ function productScroll(){
   let productRight = document.querySelector("#product_main_right")
   let productLeft = document.querySelector("#product_main_left")
 
-  window.addEventListener("scroll",(e)=>{
-    if(productLeft.getBoundingClientRect().height > (productRight.getBoundingClientRect().height + 500)){
+  // window.addEventListener("scroll",(e)=>{
+  //   if(productLeft.getBoundingClientRect().height > (productRight.getBoundingClientRect().height + 500)){
      
-    if(window.pageYOffset >= productDiv.getBoundingClientRect().top && window.pageYOffset < (productDiv.getBoundingClientRect().top + (productDiv.getBoundingClientRect().height - 200)) ){
-      productRight.classList.add("scroll_active")
-      productRight.classList.remove("scroll_bottom")
-      }else if(window.pageYOffset > (productDiv.getBoundingClientRect().top + (productDiv.getBoundingClientRect().height - 200))){
-        productRight.classList.remove("scroll_active")
-        productRight.classList.add("scroll_bottom")  
-      }
-      else{
-        productRight.classList.remove("scroll_active")
-        productRight.classList.remove("scroll_bottom")
-    }
-    }
-  })
+  //   if(window.pageYOffset >= productDiv.getBoundingClientRect().top && window.pageYOffset < (productDiv.getBoundingClientRect().top + (productDiv.getBoundingClientRect().height - 200)) ){
+  //     productRight.classList.add("scroll_active")
+  //     productRight.classList.remove("scroll_bottom")
+  //     }else if(window.pageYOffset > (productDiv.getBoundingClientRect().top + (productDiv.getBoundingClientRect().height - 200))){
+  //       productRight.classList.remove("scroll_active")
+  //       productRight.classList.add("scroll_bottom")  
+  //     }
+  //     else{
+  //       productRight.classList.remove("scroll_active")
+  //       productRight.classList.remove("scroll_bottom")
+  //   }
+  //   }
+  // })
 
 }
 
