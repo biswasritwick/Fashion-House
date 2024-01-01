@@ -1,3 +1,6 @@
+<link rel="stylesheet" href="{{ 'main-search.css' | asset_url }}">
+
+
 <section>
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-[60px]" id="searchProductGrid">
     <div class="flex flex-col items-center sm:px-0">
@@ -47,6 +50,9 @@
       </div>
     </div>
 
+
+
+
     {% if search.performed %}
       {% paginate search.results by 9 %}
         {% if search.results_count == 0 %}
@@ -66,20 +72,29 @@
               <span>"{{ search.terms }}"</span>
             </h5>
           </div>
+          <button type="button" class="plain-button filter-button" id="search_filter_btn">
+              Filter:
+          </button>
+        <div class="flex">
+            {% if section.settings.search_filter == true %}
+            <div>  
+              <aside class="search_filter_modal shrink-0">
+                {% render 'search-filters', section: section %}
+              </aside>
+            </div>
+          {% endif %}
 
           {% case settings.search_only %}
             {% when 'product' %}
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] search-grid">
                 {% for item in search.results %}
                   {% if item.object_type == 'product' %}
                     {% render 'product-item' with product: item %}
                   {% endif %}
                 {% endfor %}
               </div>
-
-
             {% when 'product_article' %}
-              <div class="flex flex-col mb-[60px]">
+              <div class="flex flex-col mb-[60px] search-grid">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
                   {% for item in search.results %}
                     {% if item.object_type == 'product' %}
@@ -124,7 +139,7 @@
 
 
             {% when 'product_page' %}
-              <div class="flex flex-col mb-[60px]">
+              <div class="flex flex-col mb-[60px] search-grid">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
                   {% for item in search.results %}
                     {% if item.object_type == 'product' %}
@@ -151,7 +166,7 @@
 
             
             {% when 'product_page_article' %}
-              <div class="flex flex-col gap-[20px] mb-[60px]">
+              <div class="flex flex-col gap-[20px] mb-[60px] search-grid">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
                   {% for item in search.results %}
                     {% if item.object_type == 'product' %}
@@ -219,15 +234,49 @@
 
               </div>
             {% else %}
-
           {% endcase %}
+        </div>  
         {% endif %}
       {% endpaginate %}
     {% endif %}
   </div>
 </section>
 {% schema %}
-{
-  "name": "Main Search"
-}
-{% endschema %}
+  {
+    "name": "Main Search",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "search_filter",
+        "label": "Enable Search Filters",
+        "default": true
+      }
+    ]
+  }
+  {% endschema %}
+  {% javascript %}
+    let searchFilterButton = document.querySelector('#search_filter_btn');
+    if (searchFilterButton) {
+      let searchSection = document.querySelector('#search-listing');
+      let searchSidebar = document.querySelector('.search_filter_modal');
+      searchFilterButton.addEventListener('click', (e) => {
+        searchSidebar.classList.add('modal-active');
+      });
+      let closeBtn = searchSidebar.querySelector('.close-sidebar');
+      closeBtn.addEventListener('click', (e) => {
+        searchSidebar.classList.remove('modal-active');
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key == 'Escape') {
+          searchSidebar.classList.remove('modal-active');
+        }
+      });
+      let filterSummary = document.querySelectorAll('#search_filters summary');
+      filterSummary.forEach((item) => {
+        item.addEventListener('click', (e) => {
+          let icon = item.querySelector('svg');
+          icon.classList.toggle('active');
+        });
+      });
+    }
+  {% endjavascript %}

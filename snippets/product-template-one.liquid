@@ -366,6 +366,10 @@
                                 {{- product.metafields.reviews.rating_count.value | pluralize: 'Review', 'Reviews' }})
                               </div>
                             {% endif %}
+                            {% if product.available %}
+                              {% assign variantSale = product.selected_or_first_available_variant %}
+                              {% if variantSale.compare_at_price > variantSale.price %}<span id="addSaleTag">Sale</span> {% else %} <span id="addSaleTag"></span> {% endif %}
+                            {% endif %}
                           </div>
                         </div>
                       {% when 'vendor' %}
@@ -408,16 +412,16 @@
                                   </summary> 
                                 {% endif %}
                                 <div class="grid 2xl:grid-cols-3 xl:grid-cols-2 md:grid-cols-3 xs:grid-cols-2 border-t single-product-border-color gap-3 md:p-5 p-3">
-                                  {%- for product in recommendations.products -%}
-                                  <div class="product">
-                                    <a href="{{ product.url }}">
-                                        <img class="product__img w-full" src="{{ product.featured_image | image_url: width: 300, height: 300 }}"
-                                          alt="{{ product.featured_image.alt }}" height="600", width="400" loading="lazy"/>
-                                         <p class="product__title font-semibold">{{ product.title }}</p>
-                                         <p class="product__price">{{ product.price | money }}</p>
-                                    </a>
-                                  </div>
-                                  {%- endfor -%}
+                                    {%- for product in recommendations.products -%}
+                                    <div class="product">
+                                      <a href="{{ product.url }}">
+                                          <img class="product__img w-full" src="{{ product.featured_image | image_url: width: 300, height: 300 }}"
+                                            alt="{{ product.featured_image.alt }}" height="600", width="400" loading="lazy"/>
+                                           <p class="product__title font-semibold">{{ product.title }}</p>
+                                           <p class="product__price">{{ product.price | money }}</p>
+                                      </a>
+                                    </div>
+                                    {%- endfor -%}
                                 </div> 
                               </details>  
                             {%- endif -%}
@@ -472,9 +476,12 @@
                             {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
                             <span class="product_stock_main">
                               {% if product.available %}
-                                In Stock
-                              {% else %}
-                                Out of Stock
+                                {% assign variantStock = product.selected_or_first_available_variant %}
+                                {% if variantStock.available %}
+                                  In Stock
+                                  {% else %}
+                                    Out of Stock
+                                {% endif %}
                               {% endif %}
                             </span>
                           </p>
@@ -497,25 +504,17 @@
                               {% for option in product.options_with_values %}
                                 {% case block.settings.option_style %}
                                   {% when 'pill' %}
-                                    <fieldset
-                                      class="flex flex-col  {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
-                                    >
+                                    <fieldset class="flex flex-col  {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}">
                                       <div class="flex">
                                         <legend class="!text-[1rem] font-semibold">
                                           {{ option.name }} :
                                           <span class="option_value font-medium">{{ option.selected_value }}</span>
                                         </legend>
                                       </div>
-                                      <div
-                                        class="options flex flex-wrap gap-x-4 gap-y-2 mt-4 mb-5"
-                                        id="product_options"
-                                      >
+                                      <div class="options flex flex-wrap gap-x-4 gap-y-2 mt-4 mb-5" id="product_options">
                                         {% for value in option.values %}
-                                          <div
-                                            class="relative option_main rdc-tu-dov-opt {% if option.name == "Color" %}color_swatch {% else %}product-variant-option {% endif %}"
-                                          >
-                                            <input
-                                              class="absolute rdc-tu-dov-opt top-0 left-0 h-[100%] w-[100%] hidden z-99 opacity-0"
+                                          <div class="relative option_main rdc-tu-dov-opt {% if option.name == "Color" %}color_swatch {% else %}product-variant-option {% endif %}">
+                                            <input class="absolute rdc-tu-dov-opt top-0 left-0 h-[100%] w-[100%] hidden z-99 opacity-0"
                                               {% if option.selected_value == value %}
                                                 checked
                                               {% endif %}
@@ -523,20 +522,16 @@
                                               name="{{ option.name }}"
                                               value="{{ value }}"
                                               id="{{ option.name | handleize }}-{{ value | handleize }}"
-                                              class="cursor-pointer"
+                                              class="cursor-pointer",
                                             >
                                             <label
-                                              class="cursor-pointer"
+                                              class="cursor-pointer {% if product.selected_or_first_available_variant.available == false %}out-of-stock{% endif %}"
                                               title="{{ value }}"
                                               for="{{ option.name | handleize }}-{{ value | handleize }}"
                                               class="{% if option.name == 'Color' %}color_label{% endif %}"
                                             >
                                               {% if option.name == 'Color' %}
-                                                <div
-                                                  class="label-inner "
-                                                  style="background-color:{{ product.variants[forloop.index0].metafields.color.value }};"
-                                                  data-value="{{ value }}"
-                                                >
+                                                <div class="label-inner " style="background-color:{{ product.variants[forloop.index0].metafields.color.value }};" data-value="{{ value }}" >
                                                   {{ value }}
                                                 </div>
                                               {% else %}
@@ -685,7 +680,7 @@
                                 {{ variant.compare_at_price | money }}
                               </p>
                             {% else %}
-                              <p class="product-price body-font">
+                              <p class="product-price body-font" var-id="{{- variant.id -}}">
                                 {{ variant.price | money }}
                               </p>
                             {% endif %}
@@ -844,6 +839,12 @@
                             {% endif %}
                           </div>
                         </div>
+                      {% when 'sku' %}
+                        <div id="sku-{{ section.id }}" {{ block.shopify_attributes }}>
+                        {% if product.selected_or_first_available_variant.sku != blank %}
+                          <p class="product-sku" var-id="{{- variant.id -}}">{{ product.selected_or_first_available_variant.sku }}</p>
+                        {% endif %}
+                        </div>  
                       {% when 'liquid' %}
                         {{ block.settings.custom_liquid }}
                       {% when '@app' %}
@@ -1011,8 +1012,10 @@ document.querySelectorAll(".product-price").forEach(price => {
 price.textContent = formatMoney(matchedVariant.price,"{{ shop.money_format }}");
   })
 document.querySelectorAll(".product-compare-price").forEach(price => {
-price.textContent = formatMoney(matchedVariant.compare_at_price,"{{ shop.money_format }}");
+  matchedVariant.compare_at_price !== null ? price.textContent = formatMoney(matchedVariant.compare_at_price,"{{ shop.money_format }}"): price.textContent ='';
   })
+
+
   document.querySelectorAll(".productUnitPrice").forEach(price => {
     price.textContent = formatMoney(matchedVariant.unit_price,"{{ shop.money_format }}");
   })
@@ -1022,8 +1025,8 @@ price.textContent = formatMoney(matchedVariant.compare_at_price,"{{ shop.money_f
   document.querySelectorAll(".productReferenceUnit").forEach(price => {
     price.textContent = matchedVariant.unit_price_measurement.reference_unit;
   })
-// Stock Status
 
+// Stock Status
 let stock = document.querySelector(".product_stock_main")
 
 if(stock){
@@ -1032,9 +1035,19 @@ if(stock){
   }else{
     stock.textContent = "Out of Stock"
   }
-
 }
-  
+
+// Sale tag
+const saleTag = document.querySelector('#addSaleTag');
+if( saleTag ){
+  matchedVariant.compare_at_price > matchedVariant.price? saleTag.textContent = 'Sale': saleTag.textContent = '';
+}
+ 
+//SKU
+    document.querySelectorAll(".product-sku").forEach(sku => {
+      sku.textContent = matchedVariant.sku;
+    })
+
 // Change Variant
 
 let add = document.querySelector(".single-product-purchase .product-add");
@@ -1060,6 +1073,7 @@ additionCheckout.classList.add("disabled");
 }
 
 })
+
 })
 
 document.querySelector("#buy_now").addEventListener("click",(e)=>{
