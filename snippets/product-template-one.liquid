@@ -748,6 +748,20 @@
                         {% endif %}
                       {% when 'payment' %}
                         <div class="single-product-purchase" {{ block.shopify_attributes }}>
+                          {%- liquid
+                          assign gift_card_recipient_feature_active = false
+                          if block.settings.gift_card_recipient and product.gift_card?
+                            assign gift_card_recipient_feature_active = true
+                          endif
+
+                          assign show_dynamic_checkout = false
+                          if gift_card_recipient_feature_active == false
+                            assign show_dynamic_checkout = true
+                          endif
+                        %}
+                        {%- if gift_card_recipient_feature_active -%}
+                          {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+                        {%- endif -%}
                           <div
                             class="button-wrap flex flex-col gap-5 w-full"
                             {% if settings.cart_settings == 'page' %}

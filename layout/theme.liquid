@@ -201,8 +201,7 @@
     {%- endunless -%}
     <meta name="google-site-verification" content="cB4pVon80fleoX5alFsGEE6xKATkjfkD2e8UUzoLFOc" />
   </head>
-
-  <body {% if template != 'product' %} class="overflow-x-clip"{% endif %}>
+  <body {% if template == 'product' or template == 'search' %} class="overflow-auto" {% else %} class="overflow-x-clip" {% endif %}>
     {% if settings.enable_page_transition %}
       <div
         id="page_loader"

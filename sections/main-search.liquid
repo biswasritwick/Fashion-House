@@ -72,13 +72,14 @@
               <span>"{{ search.terms }}"</span>
             </h5>
           </div>
-          <button type="button" class="plain-button filter-button" id="search_filter_btn">
-              Filter:
+          <button type="button" class="plain-button filter-button flex gap-2 items-center" id="search_filter_btn">
+              {% render 'icon-filter' %}
+              <span class="font-semibold text-lg">Filter:</span>
           </button>
         <div class="flex">
             {% if section.settings.search_filter == true %}
-            <div>  
-              <aside class="search_filter_modal shrink-0">
+            <div class="search_filter_modal shrink-0">  
+              <aside class="w-full">
                 {% render 'search-filters', section: section %}
               </aside>
             </div>
@@ -94,7 +95,7 @@
                 {% endfor %}
               </div>
             {% when 'product_article' %}
-              <div class="flex flex-col mb-[60px] search-grid">
+              <div class="flex flex-col  search-grid">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
                   {% for item in search.results %}
                     {% if item.object_type == 'product' %}
@@ -139,7 +140,7 @@
 
 
             {% when 'product_page' %}
-              <div class="flex flex-col mb-[60px] search-grid">
+              <div class="flex flex-col search-grid">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
                   {% for item in search.results %}
                     {% if item.object_type == 'product' %}
@@ -166,7 +167,7 @@
 
             
             {% when 'product_page_article' %}
-              <div class="flex flex-col gap-[20px] mb-[60px] search-grid">
+              <div class="flex flex-col gap-[20px]  search-grid">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
                   {% for item in search.results %}
                     {% if item.object_type == 'product' %}
