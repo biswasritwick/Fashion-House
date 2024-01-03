@@ -152,3 +152,44 @@
   ]
 }
 {% endschema %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "item": {
+      "@id": "{{ shop.url }}",
+      "name": "{{ 'breadcrumb.nav.home' | t }}"
+    }
+  },
+{% if product.metafields.global.breadcrumb != blank %}
+{
+    "@type": "ListItem",
+    "position": 2,
+    "item": {
+      "@id": "{{ collections[product.metafields.global.breadcrumb].url }}",
+      "name": "{{ collections[product.metafields.global.breadcrumb].title }}"
+    }
+  },{
+    "@type": "ListItem",
+    "position": 3,
+    "item": {
+      "@id": "{{ product.url }}",
+      "name": "{{ product.title }}"
+    }
+  }
+{% else %}
+{
+    "@type": "ListItem",
+    "position": 2,
+    "item": {
+      "@id": "{{ blog.url }}",
+      "name": "{{ blog.title }}"
+    }  
+}]
+{% endif %}
+}
+</script>

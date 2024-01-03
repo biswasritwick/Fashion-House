@@ -8,8 +8,8 @@ window.addEventListener("load",(e)=>{
     }
   })
 
+  
 // Format Money
-
 let formatMoney = function(cents, format) {
     if (typeof cents == 'string') { cents = cents.replace('.',''); }
     let value = '';
@@ -567,3 +567,81 @@ isFocused.forEach(item=>{
     })
   })
 })
+
+
+// complementary products
+if(document.querySelector('.product-complementary')){
+const handleIntersection = (entries, observer) => {
+  if (!entries[0].isIntersecting) return;
+
+  observer.unobserve(productRecommendationsSection);
+
+  const url = productRecommendationsSection.dataset.url;
+
+  fetch(url)
+    .then(response => response.text())
+    .then(text => {
+      const html = document.createElement('div');
+      html.innerHTML = text;
+      const recommendations = html.querySelector('.product-complementary');
+
+      if (recommendations && recommendations.innerHTML.trim().length) {
+        productRecommendationsSection.innerHTML = recommendations.innerHTML;
+      }
+    })
+    .catch(e => {
+      console.error(e);
+    });
+};
+
+const productRecommendationsSection = document.querySelector('.product-complementary');
+const newObserver = new IntersectionObserver(handleIntersection, {rootMargin: '0px 0px 200px 0px'});
+
+newObserver.observe(productRecommendationsSection);
+}
+
+  
+
+// Quantity Update
+// const cartBtns = document.querySelectorAll('.quantity-counter-main .button');
+// const cartInputs = document.querySelectorAll('#inventoryQuantityData');
+// let form = document.querySelector('.cart-form-main');
+// cartInputs.forEach(input => {
+//   let maxMsg = document.createElement("small")
+//   maxMsg.textContent = "Max limit"
+//   input.parentElement.append(maxMsg)
+//   let key = input.parentElement.closest(".cart-item-main").getAttribute("data-key")
+//   input.addEventListener("change", (e) => {
+//     changeItemQuantity(key, e.target.value)
+//   })
+// })
+
+// cartBtns.forEach((btn) => {
+//   const input = btn.parentElement.querySelector("input")                                       
+
+//   btn.addEventListener('click', (e) => {
+//     const isPlus = btn.classList.contains("plus");
+//     const value = Number(input.value)
+//     let max = input.getAttribute("max")
+//     const key = btn.closest(".cart-item-main").getAttribute("data-key")
+
+//     if (isPlus) {
+//       let newValue = ""
+//       if (value < max) {
+//         newValue = value + 1
+//       } else {
+//         input.parentElement.querySelector("small").style.opacity = "1"
+//         newValue = max
+//       }
+//       input.value = newValue
+//       changeItemQuantity(key, newValue)
+//     } else if (value > 1) {
+//       const newValue = value - 1
+//       if (input.parentElement.querySelector("small")) {
+//         input.parentElement.querySelector("small").style.opacity = "0"
+//       }
+//       input.value = newValue
+//       changeItemQuantity(key, newValue)
+//     }
+//   });
+// });

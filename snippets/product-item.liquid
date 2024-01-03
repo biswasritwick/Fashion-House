@@ -82,14 +82,14 @@
         <div class="swiper productItemSlider product_outer h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} z-40 relative">
           {% if product.available == true and product.type != blank %}
             <span
-              class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
+              class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out "
               style="{{ settings.badge_position }}:10px;"
             >
               <p>{{- product.type -}}</p>
             </span>
           {% elsif product.available != true %}
             <span
-              class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+              class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm "
               style="{{ settings.badge_position }}:10px;"
             >
               Sold Out
