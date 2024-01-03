@@ -82,10 +82,7 @@
   }
 {% endstyle %}
 
-<section
-  id="cartDrawer"
-  class="cart_drawer_main fixed top-0 left-0 w-full h-full bg-[#00000040] z-[8999] ease-in-out duration-500"
->
+<section id="cartDrawer" class="cart_drawer_main fixed top-0 left-0 w-full h-full bg-[#00000040] z-[8999] ease-in-out duration-500">
   <aside class="cart-drawer-inner h-full w-full md:w-[440px] sm:w-[420px] overflow-auto lg:overflow-hidden ml-auto relative ease-in-out duration-500">
     <span id="cartClose">
       {% render 'icon-close-thin',
@@ -100,12 +97,7 @@
       </div>
 
       <div class="cart" data-money-format="{{ shop.money_format }}">
-        <form
-          action="{{ routes.cart_url }}"
-          method="post"
-          novalidate
-          class="cart-drawer-form h-auto sm:h-[200px] overflow-visible sm:overflow-auto md:overflow-visible md:h-auto"
-        >
+        <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-drawer-form h-auto sm:h-[200px] overflow-visible sm:overflow-auto md:overflow-visible md:h-auto">
           <!-- cart section -->
           <div class="flex flex-col justify-between gap-5 lg:gap-10 h-full w-full mt-5">
             <!-- products -->
@@ -171,6 +163,17 @@
                                 <span class="font-semibold">{{ item.product.options | join: ' / ' }}</span> :
                                 {{ item.variant.title }}
                               </p>
+                              {% if item.unit_price_measurement %}
+                                <div class="flex w-full gap-3 opacity-50 items-center">
+                                    <p class="productUnitPrice text-xs xs:text-sm">{{ item.unit_price | money }}</p> 
+                                    {% if item.unit_price_measurement.reference_value != 1 %}
+                                      <div class="flex justify-center items-center">
+                                        <p class="productUnitPriceMeasurement text-xs xs:text-sm">Per-{{ item.unit_price_measurement.reference_value }}</p>
+                                        <span class="productReferenceUnit text-xs xs:text-sm">{{ item.unit_price_measurement.reference_unit }}</span>
+                                      </div>
+                                    {% endif %}
+                                </div>
+                              {% endif %}
                             </div>
                             <p class="drawer_line_item_price">
                               {{ item.final_line_price | money }}

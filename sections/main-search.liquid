@@ -1,8 +1,19 @@
 <link rel="stylesheet" href="{{ 'main-search.css' | asset_url }}">
+{% style %}
+  .{{ section.id }}{
+    margin-top: {{ section.settings.section_margin_top }}px;
+    margin-bottom: {{ section.settings.section_margin_bottom }}px;
+  }
+  @media only screen and (max-width: 1024px){
+    .{{ section.id }}{
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px;
+   } 
+  }
+{% endstyle %}
 
-
-<section>
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto py-[60px]" id="searchProductGrid">
+<section class="{{ section.id }}">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto px-0" id="searchProductGrid">
     <div class="flex flex-col items-center sm:px-0">
       <h3 class="sm:text-[40px] text-[30px] font-normal leading-none mb-[30px]">
         {{ 'main-search.search_products' | t }}
@@ -50,9 +61,6 @@
       </div>
     </div>
 
-
-
-
     {% if search.performed %}
       {% paginate search.results by 9 %}
         {% if search.results_count == 0 %}
@@ -72,14 +80,11 @@
               <span>"{{ search.terms }}"</span>
             </h5>
           </div>
-          <button type="button" class="plain-button filter-button flex gap-2 items-center" id="search_filter_btn">
-              {% render 'icon-filter' %}
-              <span class="font-semibold text-lg">Filter:</span>
-          </button>
-        <div class="flex">
-            {% if section.settings.search_filter == true %}
+
+        <div class="flex result-filter-box">
+          {% if section.settings.search_filter == true %}
             <div class="search_filter_modal shrink-0">  
-              <aside class="w-full">
+              <aside class="md:max-w-[420px] w-full h-full">
                 {% render 'search-filters', section: section %}
               </aside>
             </div>
@@ -88,6 +93,10 @@
           {% case settings.search_only %}
             {% when 'product' %}
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] search-grid">
+                <button type="button" class="plain-button filter-button flex gap-2 items-center" id="search_filter_btn">
+                  {% render 'icon-filter' %}
+                  <span class="font-semibold text-lg">Filter:</span>
+                </button>
                 {% for item in search.results %}
                   {% if item.object_type == 'product' %}
                     {% render 'product-item' with product: item %}
@@ -96,6 +105,10 @@
               </div>
             {% when 'product_article' %}
               <div class="flex flex-col  search-grid">
+                <button type="button" class="plain-button filter-button flex gap-2 items-center" id="search_filter_btn">
+                  {% render 'icon-filter' %}
+                  <span class="font-semibold text-lg">Filter:</span>
+                </button>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
                   {% for item in search.results %}
                     {% if item.object_type == 'product' %}
@@ -103,7 +116,6 @@
                     {% endif %}
                   {% endfor %}
                 </div>
-
                 {% assign hasArticles = false %}
 
                 {% for item in search.results %}
@@ -118,7 +130,6 @@
                 {% endif %}
                  
                 <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
-                  
                   {%- for item in search.results -%}
                     {% assign articleClass = 'article-card' %}
                     
@@ -135,12 +146,12 @@
                   {%- endfor -%}
                 </ul>
               </div>
-
-              
-
-
             {% when 'product_page' %}
               <div class="flex flex-col search-grid">
+                <button type="button" class="plain-button filter-button flex gap-2 items-center" id="search_filter_btn">
+                    {% render 'icon-filter' %}
+                    <span class="font-semibold text-lg">Filter:</span>
+                </button>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
                   {% for item in search.results %}
                     {% if item.object_type == 'product' %}
@@ -162,12 +173,12 @@
                   {%- endfor -%}
                 </ul>
               </div>
-
-
-
-            
             {% when 'product_page_article' %}
-              <div class="flex flex-col gap-[20px]  search-grid">
+              <div class="flex flex-col search-grid">
+                <button type="button" class="plain-button filter-button flex gap-2 items-center" id="search_filter_btn">
+                    {% render 'icon-filter' %}
+                    <span class="font-semibold text-lg">Filter:</span>
+                </button>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
                   {% for item in search.results %}
                     {% if item.object_type == 'product' %}
@@ -175,7 +186,6 @@
                     {% endif %}
                   {% endfor %}
                 </div>
-
                 <div>
                 {% assign hasArticles = false %}
 
@@ -208,30 +218,27 @@
                   {%- endfor -%}
                 </ul>
               </div>
-              
-              <div>
-                {% assign hasPages = false %}
-
-                {% for item in search.results %}
-                   {% if item.object_type == 'page' %}
-                       {% assign hasPages = true %}
-                       {% break %}
-                   {% endif %}
-                {% endfor %}
-           
-                {% if hasPages %}
-                   <h3 class="sm:text-left text-center uppercase font-semibold">Pages</h3>
-                {% endif %}
-                <ul class="list-none flex flex-col gap-[10px]">
-                   {%- for item in search.results -%}
-                       {% if item.object_type == 'page' %}
-                           <li>
-                               <a class="hover:opacity-50 duration-150 ease-in-out" href="{{ item.url }}">{{- item.title -}}</a>
-                           </li>
-                       {% endif %}
-                   {%- endfor -%}
-                </ul>
-              </div>
+                <div>
+                  {% assign hasPages = false %}
+                  {% for item in search.results %}
+                     {% if item.object_type == 'page' %}
+                         {% assign hasPages = true %}
+                         {% break %}
+                     {% endif %}
+                  {% endfor %}
+                  {% if hasPages %}
+                     <h3 class="sm:text-left text-center uppercase font-semibold">Pages</h3>
+                  {% endif %}
+                  <ul class="list-none flex flex-col gap-[10px]">
+                     {%- for item in search.results -%}
+                         {% if item.object_type == 'page' %}
+                             <li>
+                                 <a class="hover:opacity-50 duration-150 ease-in-out" href="{{ item.url }}">{{- item.title -}}</a>
+                             </li>
+                         {% endif %}
+                     {%- endfor -%}
+                  </ul>
+                </div>
 
               </div>
             {% else %}
@@ -251,6 +258,26 @@
         "id": "search_filter",
         "label": "Enable Search Filters",
         "default": true
+      },
+      {
+        "type": "range",
+        "id": "section_margin_top",
+        "label": "Section Margin Top",
+        "max": 100,
+        "min": 0,
+        "step": 10,
+        "unit": "px",
+        "default": 80
+      },
+      {
+        "type": "range",
+        "id": "section_margin_bottom",
+        "label": "Section Margin Bottom",
+        "max": 100,
+        "min": 0,
+        "step": 10,
+        "unit": "px",
+        "default": 80
       }
     ]
   }
@@ -258,14 +285,19 @@
   {% javascript %}
     let searchFilterButton = document.querySelector('#search_filter_btn');
     if (searchFilterButton) {
+      let searchGrid = document.querySelector('.search-grid');
       let searchSection = document.querySelector('#search-listing');
       let searchSidebar = document.querySelector('.search_filter_modal');
       searchFilterButton.addEventListener('click', (e) => {
         searchSidebar.classList.add('modal-active');
+        searchFilterButton.classList.add('hide');
+        searchGrid.classList.add('borderActive');
       });
       let closeBtn = searchSidebar.querySelector('.close-sidebar');
       closeBtn.addEventListener('click', (e) => {
         searchSidebar.classList.remove('modal-active');
+        searchFilterButton.classList.remove('hide');
+        searchGrid.classList.remove('borderActive');
       });
       window.addEventListener('keyup', (e) => {
         if (e.key == 'Escape') {
@@ -281,3 +313,4 @@
       });
     }
   {% endjavascript %}
+  
