@@ -34,7 +34,7 @@
 
     {%- for filter in search.filters -%}
       <details>
-        <summary class="cursor-pointer font-semibold ">
+        <summary class="cursor-pointer font-semibold mb-5">
           <div>{{ filter.label }}</div>
         </summary>
         <div class="filter_group">
@@ -88,18 +88,12 @@
                 <a rel="nofollow"><input type="submit" value="Apply">arrow next</a>
               </div>
             {%- when 'list' -%}
-              <ul class="filter-list flex {% if filter.label == 'Color' %}flex-row gap-[10px]{% else %}flex-col gap-[20px]{% endif %}  my-[20px] flex-wrap">
+              <ul class="filter-list flex {% if filter.label == 'Color' %}flex-row gap-[10px]{% else %}flex-col gap-[20px]{% endif %}  my-5 flex-wrap">
                 {%- for filter_value in filter.values -%}
                   <li class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}checkbox-filter{% endif %}">
                     {% assign color_swatch = filter_value.label | append: '.jpg' %}
-                    <label for="Filter-{{ filter.param_name }}-{{ forloop.index }}">
-                      <span
-                        {% if filter.label == 'Color' %}
-                          class="color-input checkbox-input"
-                        {% else %}
-                          class="checkbox-input"
-                        {% endif -%}
-                      >
+                    <label for="Filter-{{ filter.param_name }}-{{ forloop.index }}" data="{{ filter_value.label }}">
+                      <span {% if filter.label == 'Color' %} class="color-input checkbox-input" {% else %} class="checkbox-input" {% endif -%}>
                         <input
                           type="checkbox"
                           @change="$dispatch('filter-updated')"
@@ -133,21 +127,12 @@
                               assign angle = 0
                             %}
                             {%- capture conic_gradient -%}
-                            {%- for color in filter_value.display.value limit: size_limit -%}
-                              {{ color }} {{ angle }}deg{%- assign angle = angle | plus: angle_increment %} {{ angle }}deg{%- unless forloop.last %}, {%- endunless -%}
-                            {%- endfor -%}
-                          {%- endcapture -%}
-                            <span
-                              style="
-                                width: 25px;
-                                height: 25px;
-                                border-radius: 50%;
-                                display: flex;
-                                justify-content: center;
-                                align-items: center;
-                                background: conic-gradient({{ conic_gradient }}); transform: rotateZ({{ rotation }});
-                              "
-                            ></span>
+                              {%- for color in filter_value.display.value limit: size_limit -%}
+                                {{ color }} {{ angle }}deg{%- assign angle = angle | plus: angle_increment %} {{ angle }}deg{%- unless forloop.last %}, {%- endunless -%}
+                              {%- endfor -%}
+                            {%- endcapture -%}
+                            <span style=" width: 25px; height: 25px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+                                background: conic-gradient({{ conic_gradient }}); transform: rotateZ({{ rotation }});"></span>
                           {%- when 'image' -%}
                             {{
                               filter_value.display.value
@@ -158,7 +143,9 @@
                             <span class="visual-display__child"></span>
                         {%- endcase -%}
                       </span>
-                      {{ filter_value.label }}
+                      {% if filter.label != 'Color' %}
+                        <span class="ml-2">{{ filter_value.label }}</span>
+                      {% endif %}
                     </label>
                   </li>
                 {%- endfor -%}
@@ -220,7 +207,7 @@
     <div class="filter-footer">
       <p>
         <a
-          class="filter_clear"
+          class="filter_clear font-semibold mb-2"
           href="{{ routes.search_url }}?sort_by={{ search.sort_by }}&q={{ search.terms }}"
           >Clear all</a
         >
@@ -235,14 +222,12 @@
                   {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
                   <p>{{ min_value | money }} - {{ max_value | money }}</p>
                 </a>
-                icon remove
               </div>
             {%- endif -%}
           {%- else -%}
             {%- for filter_value in filter.active_values -%}
               <div class="filter-active">
                 <a href="{{ filter_value.url_to_remove }}"> <p>{{ filter.label }}: {{ filter_value.label }}</p></a>
-                icon remove
               </div>
             {%- endfor -%}
           {%- endif -%}
