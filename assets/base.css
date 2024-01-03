@@ -50,7 +50,6 @@ html {
 html,
 body {
   width: 100%;
-  overflow-x:clip;
   font-family: var(--body-font-family);
   font-size:var(--p-font-size);
   color: var(--global-font-color);
@@ -248,7 +247,13 @@ form label{
   color: var(--form-label-color);
   display: block;
 }
-
+.single-product-border-color{
+  border-color: var(--form-border-color);
+}
+.single-product-border-color .arrow-down path{
+  stroke: var(--global-font-color);
+  fill: none !important;
+}
 .contain {
   max-width: 1170px !important;
 }
@@ -493,8 +498,7 @@ header.hamburger-active #nav_link_list{
 }
 
 #search-bar .search-item-single .search_title{
-  padding-block:20px;
-  padding-inline:40px;
+  padding: 20px 40px;
 }
 #search-bar .search-item-single .search_price{
   position: absolute;
@@ -1179,6 +1183,14 @@ svg.prev-arrow{
 
 }
 
+.product_item_main .product_option{
+  overflow-x: auto;
+}
+
+.product_item_main .product_option::-webkit-scrollbar{
+  height: 5px !important;
+}
+
 /* Features */
 
 .features-img {
@@ -1738,10 +1750,18 @@ display: none;
   justify-content: start;
   width: 200px;
 }
+.quantity-counter-main small{
+  position: absolute;
+  top: -20px;
+  left: 0px;
+  color: red;
+  opacity: 0;
+}
+
 .quantity-counter .inner-wrapper,.quantity-counter-main .inner-wrapper,.quantity-counter .main {
   border: 1px solid var(--form-border-color);
   border-radius: var(--form-input-radius);
-  height: 40px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1774,3 +1794,142 @@ input[type="number"] {
   border-inline: inherit;
 }
 
+/* Recipient form */
+
+.recipient-form {
+  --recipient-checkbox-margin-top: 0.6rem;
+  display: block;
+  position: relative;
+}
+
+.recipient-form-field-label {
+  margin: 10px 0;
+}
+
+.recipient-form-field-label--space-between {
+  display: flex;
+  justify-content: space-between;
+}
+
+.recipient-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+  width: fit-content;
+}
+
+.gift-card-form-link{
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.gift-card-form-link:hover{
+  text-decoration-thickness: 2px;
+}
+
+.recipient-form > input[type='checkbox'] {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.recipient-fields__field {
+  margin-bottom: 20px;
+}
+
+.recipient-fields .field__label {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.recipient-form .icon-checkmark{
+  width: 24px !important;
+  height: 24px !important;
+  padding: 4px;
+  position: relative;
+  border: 1px solid var(--global-font-color);
+  z-index: 5;
+}
+
+.customer {
+  margin-bottom: 20px;
+}
+
+.recipient-form .icon-checkmark svg{
+  opacity: 0;
+  visibility:hidden ;
+  width: 100%;
+  height: 100%;
+  transition: .3s ease;
+}
+
+.recipient-form > input[type='checkbox']:checked + label .icon-checkmark svg{
+  opacity: 1;
+  visibility: visible;
+}
+
+.recipient-fields {
+display: none;
+}
+
+input.field__input,textarea.field__input {
+  border-width: 1px;
+  padding: 8px 16px;
+  width: 100% !important;
+  border-color: var(--color-form-input-border) !important;
+  border-radius: 0 !important;
+}
+
+.recipient-fields hr {
+  margin: 1rem auto;
+}
+
+.recipient-form > input[type='checkbox']:checked ~ .recipient-fields {
+  display: block;  
+}
+.recipient-form > input[type='checkbox']:not(:checked, :disabled) ~ .recipient-fields,
+.recipient-email-label {
+  display: none;
+}
+
+.recipient-email-label.required,
+.recipient-email-label.optional {
+  display: inline;
+}
+
+.recipient-form ul {
+  line-height: 1.5;
+  padding-left: 2rem;
+  text-align: left;
+}
+
+.recipient-form ul a {
+  display: inline;
+}
+
+.recipient-form .error-message::first-letter {
+  text-transform: capitalize;
+}
+
+@media screen and (forced-colors: active) {
+  .recipient-fields > hr {
+    border-top: 1px solid rgba(0,0,0,.6);
+  }
+
+  .recipient-checkbox > svg {
+    background-color: inherit;
+    border: 1px solid rgba(0,0,0,.6);
+  }
+
+  .recipient-form > input[type='checkbox']:checked + label .icon-checkmark {
+    border: none;
+  }
+}

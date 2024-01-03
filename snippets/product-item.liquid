@@ -82,14 +82,14 @@
         <div class="swiper productItemSlider product_outer h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} z-40 relative">
           {% if product.available == true and product.type != blank %}
             <span
-              class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
+              class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out "
               style="{{ settings.badge_position }}:10px;"
             >
               <p>{{- product.type -}}</p>
             </span>
           {% elsif product.available != true %}
             <span
-              class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+              class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm "
               style="{{ settings.badge_position }}:10px;"
             >
               Sold Out
@@ -268,7 +268,7 @@
         </a>
       {% endif %}
     </div>
-    <div class="z-10 w-full delay-100 md:grid md:grid-cols-2 flex flex-col md:justify-between md:items-center items-start ease-in-out duration-500">
+    <div class="z-10 w-full delay-100 md:grid {% if product.variants.size > 1 and settings.enable_swatch == true %} md:grid-cols-2 md:justify-between {% else %} justify-end min-h-[60px] py-2 {% endif %} flex flex-col md:items-center items-start ease-in-out duration-500">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
         {% form 'product', product, class: 'relative' %}
           <div class="product_option">
@@ -278,10 +278,7 @@
               name="id"
               value="{{ product.selected_or_first_available_variant.id }}"
             >
-            <select
-              name="id"
-              class="hidden variant_select"
-            >
+            <select name="id" class="hidden variant_select">
               {% for variant in product.variants %}
                 <option
                   value="{{ variant.id }}"
@@ -294,17 +291,13 @@
               {% endfor %}
             </select>
             {% for option in product.options_with_values %}
-              <fieldset
-                class="{% if option.name != 'Color' %}hidden{% endif -%}"
-              >
+              <fieldset class="{% if option.name != 'Color' %}hidden{% endif -%}">
                 <div
                   class="options flex gap-3 sm:my-4 my-3"
                   style="justify-content:{% case settings.product_text_alignment %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %} ;"
                 >
                   {% for value in option.values %}
-                    <div
-                      class="relative option_main {% if option.name == "Color" %}color_swatch {% else %}product-variant-option {% endif %}"
-                    >
+                    <div class="relative option_main {% if option.name == "Color" %}color_swatch {% else %}product-variant-option {% endif %}">
                       <input
                         class="absolute top-0 left-0 h-[100%] w-[100%] z-99 opacity-0"
                         type="radio"
@@ -343,7 +336,7 @@
           </div>
         {% endform %}
       {% endif %}
-      <div class="flex flex-col md:items-end gap-2 md:text-right">
+      <div class="flex flex-col md:items-end gap-1 md:text-right">
         {% if product.price != blank %}
           {% if product.price_varies or product.compare_at_price > product.price %}
             <div
@@ -362,13 +355,14 @@
             {% endif %}
             {% assign variant = product.selected_or_first_available_variant %}
             {% if variant.unit_price_measurement %}
-              {{ variant.unit_price | money }}
-
-              {% if variant.unit_price_measurement.reference_value != 1 %}
-                {{ variant.unit_price_measurement.reference_value }}
-              {% endif %}
-
-              {{ variant.unit_price_measurement.reference_unit }}
+              <div class="flex justify-center items-center gap-3 opacity-50 xs:text-sm text-xs">
+                {{ variant.unit_price | money }}
+                {% if variant.unit_price_measurement.reference_value != 1 %}
+                  <div>
+                    {{ variant.unit_price_measurement.reference_value }}{{ variant.unit_price_measurement.reference_unit }}
+                  </div>
+                {% endif %}
+              </div>
             {% endif %}
           {% else %}
             <p class="md:font-normal font-semibold md:text-right">

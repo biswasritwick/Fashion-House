@@ -810,6 +810,42 @@
 }
 {% endschema %}
 
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    {% if settings.logo_header %}
+      "logo": {{ settings.logo_header | image_url: width: 500 | prepend: "https:" | json }},
+    {% endif %}
+    "sameAs": [
+      {{ settings.social_twitter_link | json }},
+      {{ settings.social_facebook_link | json }},
+      {{ settings.social_pinterest_link | json }},
+      {{ settings.social_instagram_link | json }},
+      {{ settings.social_tiktok_link | json }},
+      {{ settings.social_tumblr_link | json }},
+      {{ settings.social_snapchat_link | json }},
+      {{ settings.social_youtube_link | json }},
+      {{ settings.social_vimeo_link | json }}
+    ],
+    "url": {{ request.origin | append: page.url | json }}
+  }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "WebSite",
+  "name": "{{ shop.name }}",
+  "url": "{{ shop.secure_url }}",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "{{ shop.secure_url }}/search?type=product&q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
 {% javascript %}
   // Sticky Nav
   let headerDiv = document.querySelector('header#header_main');

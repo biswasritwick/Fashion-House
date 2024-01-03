@@ -214,20 +214,20 @@
                           <dt>
                             <span class="visually-hidden">{{ 'main-order.regular_price' | t }}</span>
                           </dt>
-                          <dd class="regular-price">
+                          <dd class="regular-price mb-2">
                             <s>{{ line_item.original_price | money }}</s>
                           </dd>
                           <dt>
                             <span class="visually-hidden">{{ 'main-order.sale_price' | t }}</span>
                           </dt>
-                          <dd>
+                          <dd class="mb-2">
                             <span>{{ line_item.final_price | money }}</span>
                           </dd>
                         {%- else -%}
                           <dt>
                             <span class="visually-hidden">{{ 'main-order.regular_price' | t }}</span>
                           </dt>
-                          <dd>
+                          <dd class="mb-2">
                             {{ line_item.original_price | money }}
                           </dd>
                         {%- endif -%}
@@ -236,7 +236,7 @@
                             <span class="visually-hidden">{{ 'main-order.unit_price' | t }}</span>
                           </dt>
                           <dd class="unit-price">
-                            <span>
+                            <span class="opacity-70 text-xs xs:text-sm">
                               {%- capture unit_price_separator -%}
                               <span aria-hidden="true">/</span>
                               <span class="visually-hidden">&nbsp;</span>

@@ -33,8 +33,12 @@
                 {% endif %}
               </figure>
             </li>
+            {% when 'liquid' %}
+              {{ block.settings.custom_liquid }}
+            {% when '@app' %}
+              {% render block %}
           {% else %}
-
+     
         {% endcase %}
       {% endfor %}
     </ul>
@@ -67,7 +71,7 @@
     {
       "type": "text",
       "id": "section_heading",
-      "label": "t:section.brands.settings.section_margin_section_heading"
+      "label": "t:section.brands.settings.section_heading"
     }
   ],
   "blocks": [
@@ -79,8 +83,25 @@
         {
           "type": "image_picker",
           "id": "icon",
-          "label": "t:section.brands.blocks.settings.icon"
+          "label": "t:section.brands.blocks.settings.icon",
+          "info": "t:section.brands.blocks.settings.size"
         }
+      ]
+    },
+    { 
+    "type": "@app"
+    },
+    {
+      "name": "Custome Block",
+      "type": "liquid",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "Custom Block",
+          "info": "Add app snippets or other liquid code to create advanced customizations."
+       }
       ]
     }
   ]

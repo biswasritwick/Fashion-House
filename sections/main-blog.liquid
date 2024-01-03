@@ -18,18 +18,15 @@
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
       }
     }
-    .article_card_main{
+    /* .article_card_main{
       transition: .3s ease;
-    }
+    } */
   .article_card_main:hover{
-  box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
-  outline: 2px solid;
+    box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
+    outline: 2px solid;
   }
 {% endstyle %}
-<section
-  class="home-blog h-full scrollbar-none"
-  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
->
+<section class="home-blog h-full scrollbar-none" style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     {% if blog != blank %}
       <div class="relative product-grid-view-inner">
@@ -38,10 +35,7 @@
         <div class="flex-container grid grid-cols-12">
           <div class="2xl:col-span-6 xl:col-span-5 col-span-12 my-10 relative flex xl:justify-start justify-center">
             <div class="w-full home_blog_left xl:pr-5 sticky top-[40%] left-0 h-fit">
-              <h3
-                class="mb-5 lg:max-w-full max-w-xl xl:text-left text-center lg:mx-0 mx-auto"
-                style="color:{{ section.settings.content_color }}"
-              >
+              <h3 class="mb-5 lg:max-w-full max-w-xl xl:text-left text-center lg:mx-0 mx-auto" style="color:{{ section.settings.content_color }}">
                 {{ section.settings.section_title }}
               </h3>
             </div>
