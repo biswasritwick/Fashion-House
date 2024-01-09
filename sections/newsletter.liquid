@@ -61,23 +61,30 @@
                 style="background-image:url({{ 'arrow-right.svg' | asset_url }});border-radius:0 !important;"
               >
             </div>
-            {%- if form.errors -%}
-              <small id="Newsletter-error--{{ section.id }}" class="error_main">
-                {{- form.errors.translated_fields.email | capitalize }}
-                {{ form.errors.messages.email -}}
-              </small>
-            {%- endif -%}
             {%- if form.posted_successfully? -%}
-              <h5
-                id="Newsletter-success--{{ section.id }}"
-                class="absolute top-[60px] w-full text-center"
-                tabindex="-1"
-                autofocus
-              >
-                {{ 'newsletter.success' | t }}
+              <h5 class=" flex flex-col w-full text-center gap-5 items-center" tabindex="-1" autofocus>
+                {% render 'icon-success', class: 'w-5 h-5' %}
+                Form Posted Successfully !
               </h5>
-            {%- endif -%}
-          {% endform %}
+              {%- elsif form.errors -%}
+                <div class="">
+                  <h5 class="text-red-400 text-body " role="alert" tabindex="-1" autofocus>
+                    Submitted Failed !
+                  </h5>
+                </div>
+                <ul>
+                  {% for error in form.errors %}
+                     <li class="error_main">
+                       {% if error == 'form' %}
+                         {{ form.errors.messages[error] }}
+                       {% else %}
+                         {{ form.errors.translated_fields[error] }} - {{ form.errors.messages[error] }}
+                       {% endif %}
+                     </li>
+                  {% endfor %}
+                </ul>
+              {%- endif -%}
+            {% endform %}
         </div>
       </div>
     </div>
