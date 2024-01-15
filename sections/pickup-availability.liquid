@@ -38,7 +38,9 @@
               {{ 'pickup.no_store_info' | t }}
             {%- endif -%}
           </a>
-          <span class="absolute bottom-0 bg-[#5A9DE5] left-0 w-0 h-[2px] hover-line duration-300 ease rounded-full"></span>
+          <span
+            class="absolute bottom-0 bg-[#5A9DE5] left-0 w-0 h-[2px] hover-line duration-300 ease rounded-full"
+          ></span>
         </button>
       {%- else -%}
         <p class="caption-large">product</p>
@@ -92,6 +94,10 @@
           <p class="pickup-availability-preview caption-large">
             {%- if availability.available -%}
               {% render 'icon-tick' %}
+
+              {{ availability.pick_up_time | downcase }}
+            {% else %}
+              {% render 'icon-unavailable' %}
 
               {{ availability.pick_up_time | downcase }}
             {%- endif -%}

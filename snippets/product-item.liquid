@@ -253,8 +253,10 @@
       {% render 'icon-quickview', class: 'w-12 h-12' %}
     </button>
   </div>
-  <div class="product_item_bottom relative flex flex-col justify-between gap-2 group-hover/product-item:opacity-100 lg:opacity-0 group-hover/product-item:pointer-events-auto lg:pointer-events-none origin-bottom ease-in-out duration-500 z-[99] w-full isFocused"
-    style="text-align:{{ settings.product_text_alignment }};">
+  <div
+    class="product_item_bottom relative flex flex-col justify-between gap-2 group-hover/product-item:opacity-100 lg:opacity-0 group-hover/product-item:pointer-events-auto lg:pointer-events-none origin-bottom ease-in-out duration-500 z-[99] w-full isFocused"
+    style="text-align:{{ settings.product_text_alignment }};"
+  >
     <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute left-0 w-full bottom-full">
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
@@ -357,7 +359,8 @@
                 {{ variant.unit_price | money }}
                 {% if variant.unit_price_measurement.reference_value != 1 %}
                   <div>
-                    {{ variant.unit_price_measurement.reference_value }}{{ variant.unit_price_measurement.reference_unit }}
+                    {{ variant.unit_price_measurement.reference_value -}}
+                    {{- variant.unit_price_measurement.reference_unit }}
                   </div>
                 {% endif %}
               </div>
@@ -419,14 +422,16 @@
         });
 
         // Change Product Variant ID
+        if(matchedVariant){
 
-        item.querySelector('.product_id').value = matchedVariant.id;
+          item.querySelector('.product_id').value = matchedVariant.id;
 
-        item.querySelector('.variant_select').value = matchedVariant.id;
+          item.querySelector('.variant_select').value = matchedVariant.id;
+        }
 
         // Change Variant Image
 
-        if (matchedVariant.featured_image) {
+        if (matchedVariant && matchedVariant.featured_image) {
           newImg.setAttribute('src', matchedVariant.featured_image.src);
           newImg.setAttribute('alt', matchedVariant.featured_image.alt);
           newImg.setAttribute('loading', 'lazy');

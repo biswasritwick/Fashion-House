@@ -156,6 +156,11 @@
       }
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
         {{ settings.type_body_font | font_face: font_display: 'swap' }}
+
+        .single-product-options .product_option .option_main.product-variant-option:not(.hasStock),
+        .single-product-options .product_option .option_main.color_swatch:not(.hasStock) .label-inner:after{
+          background-image:url('{{ 'disabled-x.svg' | asset_url }}');
+        }
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
@@ -199,9 +204,15 @@
         crossorigin
       >
     {%- endunless -%}
-    <meta name="google-site-verification" content="cB4pVon80fleoX5alFsGEE6xKATkjfkD2e8UUzoLFOc" />
+    <meta name="google-site-verification" content="cB4pVon80fleoX5alFsGEE6xKATkjfkD2e8UUzoLFOc">
   </head>
-  <body {% if template == 'product' or template == 'search' %} class="overflow-auto" {% else %} class="overflow-x-clip" {% endif %}>
+  <body
+    {% if template == 'product' or template == 'search' %}
+      class="overflow-auto"
+    {% else %}
+      class="overflow-x-clip"
+    {% endif %}
+  >
     {% if settings.enable_page_transition %}
       <div
         id="page_loader"
