@@ -253,10 +253,8 @@
       {% render 'icon-quickview', class: 'w-12 h-12' %}
     </button>
   </div>
-  <div
-    class="product_item_bottom relative flex flex-col justify-between gap-2 group-hover/product-item:opacity-100 lg:opacity-0 group-hover/product-item:pointer-events-auto lg:pointer-events-none origin-bottom ease-in-out duration-500 z-[99] w-full isFocused"
-    style="text-align:{{ settings.product_text_alignment }};"
-  >
+  <div class="product_item_bottom relative flex flex-col justify-between gap-2 group-hover/product-item:opacity-100 lg:opacity-0 group-hover/product-item:pointer-events-auto lg:pointer-events-none origin-bottom ease-in-out duration-500 z-[99] w-full isFocused"
+    style="text-align:{{ settings.product_text_alignment }};">
     <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute left-0 w-full bottom-full">
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
