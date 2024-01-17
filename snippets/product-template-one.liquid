@@ -360,7 +360,7 @@
                           class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center"
                           {{ block.shopify_attributes }}
                         >
-                          <div class="flex sm:items-center flex-col sm:flex-row xl:gap-4 !gap-3">
+                          <div class="flex flex-col gap-3">
                             <a
                               rel="nofollow"
                               href="{{ product.url }}"
@@ -395,8 +395,10 @@
                               {% if variantSale.compare_at_price > variantSale.price -%}
                                 <span id="addSaleTag">Sale</span>
                               {% else %}
-                                <span id="addSaleTag"></span>
+                                <span id="addSaleTag" style="display: none;"></span>
                               {% endif %}
+                            {% else %}
+                              <span id="addSaleTag">Sold Out</span>
                             {% endif %}
                           </div>
                         </div>
@@ -460,7 +462,7 @@
                                       width="400"
                                       loading="lazy"
                                     >
-                                    <p class="product__title font-semibold">{{ product.title }}</p>
+                                    <p class="product__title font-semibold hover:underline">{{ product.title }}</p>
                                     <p class="product__price">{{ product.price | money }}</p>
                                   </a>
                                 </div>
@@ -806,6 +808,7 @@
                           </p>
                         </div>
                       {% when 'pickup' %}
+                        {% assign pick_up_availabilities = product.selected_or_first_available_variant.store_availabilities %}
                         {% if pick_up_availabilities.size > 0 %}
                           <div {{ block.shopify_attributes }}>
                             {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
@@ -1136,11 +1139,17 @@ if(matchedVariant){
                       
 updateVariantStatuses(product.variants,radio.closest(".single-product-options"))
 
-let pickupVariant = document.querySelector(".pickup-availability-variant")
-
-if(pickupVariant){
-pickupVariant.innerHTML = matchedVariant.title;
-}
+let pickupEl = document.querySelector("pickup-availability")
+                     let pickupVariant = document.querySelector(".pickup-availability-variant")
+                      if(matchedVariant){
+                        if(pickupVariant){
+                        pickupVariant.innerHTML = matchedVariant.title;                     
+                       }
+                       if(pickupEl){
+                         pickupEl.setAttribute("data-variant-id",matchedVariant.id)
+   
+                       }
+                      }
 
 // Change Variant Image
 
@@ -1205,7 +1214,17 @@ if(stock){
 // Sale tag
 const saleTag = document.querySelector('#addSaleTag');
 if( saleTag && matchedVariant ){
-  matchedVariant.compare_at_price > matchedVariant.price? saleTag.textContent = 'Sale': saleTag.textContent = '';
+  if(matchedVariant.available){
+    if(matchedVariant.compare_at_price > matchedVariant.price){
+      saleTag.style.display = "block";
+      saleTag.textContent = 'Sale'
+    } else{
+      saleTag.style.display = "none";
+    }
+  }else{
+    saleTag.style.display = "block";
+    saleTag.textContent = 'Sold Out';    
+  }
 }
  
 //SKU
@@ -1532,12 +1551,20 @@ let maxQuantity = document.createElement("span")
 
       this.errorHtml = this.querySelector('template').content.firstElementChild.cloneNode(true);
       this.onClickRefreshList = this.onClickRefreshList.bind(this);
-      this.fetchAvailability(this.dataset.variantId);
+      let el = document.querySelector('pickup-availability');
+      this.fetchAvailability(el.getAttribute('data-variant-id'));
+      let inputs = document.querySelectorAll("#product_options input[type='radio'], select.product-variant-dropdown");
+      if (inputs) {
+        inputs.forEach((radio) => {
+          radio.addEventListener('change', () => {
+            this.fetchAvailability(el.getAttribute('data-variant-id'));
+          });
+        });
+      }
     }
 
     fetchAvailability(variantId) {
       const variantSectionUrl = `${this.dataset.baseUrl}variants/${variantId}/?section_id=pickup-availability`;
-
       fetch(variantSectionUrl)
         .then((response) => response.text())
         .then((text) => {
@@ -1551,7 +1578,8 @@ let maxQuantity = document.createElement("span")
     }
 
     onClickRefreshList(evt) {
-      this.fetchAvailability(this.dataset.variantId);
+      let el = document.querySelector('pickup-availability');
+      this.fetchAvailability(el.getAttribute('data-variant-id'));
     }
 
     renderError() {
@@ -1564,7 +1592,6 @@ let maxQuantity = document.createElement("span")
     renderPreview(sectionInnerHTML) {
       const drawer = document.querySelector('pickup-availability-drawer');
       if (drawer) drawer.remove();
-
       if (!sectionInnerHTML.querySelector('pickup-availability-preview')) {
         this.innerHTML = '';
         this.removeAttribute('available');
@@ -1583,6 +1610,7 @@ let maxQuantity = document.createElement("span")
   }
 
   customElements.define('pickup-availability', PickupAvailability);
+
   class PickupAvailabilityDrawer extends HTMLElement {
     constructor() {
       super();
@@ -1597,6 +1625,7 @@ let maxQuantity = document.createElement("span")
         if (event.code.toUpperCase() === 'ESCAPE') this.hide();
       });
     }
+
     handleBodyClick(evt) {
       const target = evt.target;
       if (
@@ -1607,19 +1636,22 @@ let maxQuantity = document.createElement("span")
         this.hide();
       }
     }
+
     hide() {
       this.removeAttribute('open');
       document.body.removeEventListener('click', this.onBodyClick);
       document.body.classList.remove('overflow-hidden');
-      removeTrapFocus(this.focusElement);
+      // removeTrapFocus(this.focusElement);
     }
+
     show(focusElement) {
       this.focusElement = focusElement;
       this.setAttribute('open', '');
       document.body.addEventListener('click', this.onBodyClick);
       document.body.classList.add('overflow-hidden');
-      trapFocus(this);
+      // trapFocus(this);
     }
   }
+
   customElements.define('pickup-availability-drawer', PickupAvailabilityDrawer);
 </script>

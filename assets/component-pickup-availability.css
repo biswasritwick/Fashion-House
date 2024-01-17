@@ -7,6 +7,11 @@ pickup-availability {
     display: flex;
     gap: 0.2rem;
   }
+
+  p.caption-large svg.icon-unavailable path{
+    fill: red !important;
+  }
+
   .underlined-link:hover .hover-line{
     width: 100%;
   }
@@ -19,7 +24,7 @@ pickup-availability {
   p.caption-large{
     display: flex;
     align-items: center;
-    margin-left: 25px;
+
   }
 
   @media only screen and (max-width: 639px)  {
@@ -28,10 +33,6 @@ pickup-availability {
     }
   }
 
-
-  p.caption-large svg{
-     margin-left: -30px;
-  }
   p.caption-large .color-foreground{
     margin-left: 3px;
     color: var(--global-font-color);
@@ -109,8 +110,8 @@ pickup-availability {
     background-color: transparent;
     border: none;
     cursor: pointer;
-    height: 40px;
-    width: 40px;
+    height: 20px;
+    width: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -126,7 +127,7 @@ pickup-availability {
   
   .pickup-availability-drawer-button svg path{
   fill: var(--global-font-color);
-  stroke-width: 3px;
+  stroke-width: 2px;
   }
   
   .pickup-availability-variant {
