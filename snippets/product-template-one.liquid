@@ -87,12 +87,12 @@
                     {{
                       product.featured_image
                       | image_url: width: 2048, height: 2048
-                      | image_tag: class: 'w-full h-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
+                      | image_tag: class: 'w-full h-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]'
                     }}
                   {% else %}
                     {{
                       'product-2'
-                      | placeholder_svg_tag: 'h-full w-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px] bg-gray-300'
+                      | placeholder_svg_tag: 'h-full w-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px] bg-gray-300'
                     }}
                   {% endif %}
                 </div>
@@ -105,14 +105,15 @@
                         {{
                           media
                           | image_url: width: 2048, height: 2048
-                          | image_tag: class: 'w-full h-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
+                          | image_tag: class: 'w-full h-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]'
                         }}
                       </div>
                     {% when 'external_video' %}
                       <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
                         {{
                           media
-                          | external_video_tag: class: 'w-full h-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
+                          | external_video_tag:
+                            class: 'w-full h-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]'
                         }}
                       </div>
                     {% when 'video' %}
@@ -121,7 +122,7 @@
                           media
                           | video_tag:
                             controls: true,
-                            class: 'w-full h-full bg-black max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
+                            class: 'w-full h-full bg-black max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]'
                         }}
                       </div>
                     {% when 'model' %}
@@ -131,8 +132,21 @@
                       >
                         {{
                           media
-                          | model_viewer_tag: class: 'w-full h-full max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
+                          | model_viewer_tag:
+                            class: 'w-full h-full click_el max-h-[500px] sm:max-h-[700px] md:max-h-[1000px]'
                         }}
+                        <div class="ar-button">
+                          <button
+                            data-shopify-xr
+                            data-shopify-model3d-id="{{ media.id }}"
+                            data-shopify-title="{{ product.title | escape }}"
+                            data-shopify-xr-hidden
+                            class="flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary min-w-[240px] h-[52px]"
+                          >
+                            <span class="overlay"></span>
+                            <span class="text">View in your space</span>
+                          </button>
+                        </div>
                       </div>
                     {% else %}
                       <div
@@ -197,7 +211,7 @@
                       {{
                         media
                         | image_url: width: 2048, height: 2048
-                        | image_tag: class: 'w-full h-full object-cover cursor-pointer'
+                        | image_tag: class: 'w-full h-full click_el object-cover cursor-pointer'
                       }}
                     </div>
                   {% when 'external_video' %}
@@ -205,7 +219,7 @@
                       class="product-single__media relative product_images_el overflow-hidden"
                       data-media-id="{{ media.id }}"
                     >
-                      {{ media | external_video_tag: class: 'w-full h-full cursor-pointer' }}
+                      {{ media | external_video_tag: class: 'w-full h-full click_el cursor-pointer' }}
                     </div>
                   {% when 'video' %}
                     <div
@@ -214,7 +228,9 @@
                     >
                       {{
                         media
-                        | video_tag: controls: true, class: 'w-full h-full bg-black cursor-pointer object-cover'
+                        | video_tag:
+                          controls: true,
+                          class: 'w-full h-full bg-black click_el cursor-pointer object-cover'
                       }}
                     </div>
                   {% when 'model' %}
@@ -222,7 +238,19 @@
                       class="product-single__media model_div relative h-full overflow-hidden"
                       data-media-id="{{ media.id }}"
                     >
-                      {{ media | model_viewer_tag: class: 'w-full product_images_el cursor-pointer' }}
+                      {{ media | model_viewer_tag: class: 'w-full click_el product_images_el cursor-pointer' }}
+                      <div class="ar-button">
+                        <button
+                          data-shopify-xr
+                          data-shopify-model3d-id="{{ media.id }}"
+                          data-shopify-title="{{ product.title | escape }}"
+                          data-shopify-xr-hidden
+                          class="flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary min-w-[240px] h-[52px]"
+                        >
+                          <span class="overlay"></span>
+                          <span class="text">View in your space</span>
+                        </button>
+                      </div>
                     </div>
                   {% else %}
                     <div
@@ -233,7 +261,7 @@
                         media
                         | media_tag
                         | image_url: width: 2048, height: 2048
-                        | image_tag: class: 'w-full h-full cursor-pointer'
+                        | image_tag: class: 'w-full h-full click_el cursor-pointer'
                       }}
                     </div>
                 {% endcase %}
@@ -258,10 +286,10 @@
               <div class="swiper-wrapper sm:mb-10 mb-5">
                 {% for media in product.media %}
                   <div class="swiper-slide relative overflow-hidden">
-                    <div class="slide-inner">
-                      {% case media.media_type %}
-                        {% when 'image' %}
-                          {% if forloop.first %}
+                    {% case media.media_type %}
+                      {% when 'image' %}
+                        {% if forloop.first %}
+                          <div class="slide-inner">
                             <div
                               id="variant_slide"
                               class="product-single__media relative h-full overflow-hidden"
@@ -273,7 +301,9 @@
                                 | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] object-cover'
                               }}
                             </div>
-                          {% else %}
+                          </div>
+                        {% else %}
+                          <div class="slide-inner">
                             <div
                               class="product-single__media relative h-full overflow-hidden"
                               data-media-id="{{ media.id }}"
@@ -284,8 +314,10 @@
                                 | image_tag: class: 'w-full !h-[300px] lg:!h-[520px] object-cover'
                               }}
                             </div>
-                          {% endif %}
-                        {% when 'external_video' %}
+                          </div>
+                        {% endif %}
+                      {% when 'external_video' %}
+                        <div class="slide-inner">
                           <div
                             class="product-single__media relative h-full overflow-hidden"
                             data-media-id="{{ media.id }}"
@@ -296,7 +328,9 @@
                                 class: 'w-full h-full h-[300px] lg:h-[520px] object-contain bg-black'
                             }}
                           </div>
-                        {% when 'video' %}
+                        </div>
+                      {% when 'video' %}
+                        <div class="slide-inner">
                           <div
                             class="product-single__media relative h-full overflow-hidden"
                             data-media-id="{{ media.id }}"
@@ -308,22 +342,40 @@
                                 class: 'w-full bg-black h-[300px] lg:h-[520px] object-contain'
                             }}
                           </div>
-                        {% when 'model' %}
-                          <div
-                            class="product-single__media model_div relative h-full overflow-hidden"
-                            data-media-id="{{ media.id }}"
-                          >
-                            {{ media | model_viewer_tag: class: 'w-full h-[300px] lg:h-[520px]' }}
+                        </div>
+                      {% when 'model' %}
+                        <div>
+                          <div class="slide-inner">
+                            <div
+                              class="product-single__media model_div relative h-full overflow-hidden"
+                              data-media-id="{{ media.id }}"
+                            >
+                              {{ media | model_viewer_tag: class: 'w-full h-[300px] lg:h-[520px]' }}
+                            </div>
                           </div>
-                        {% else %}
+                          <div class="ar-button">
+                            <button
+                              data-shopify-xr
+                              data-shopify-model3d-id="{{ media.id }}"
+                              data-shopify-title="{{ product.title | escape }}"
+                              data-shopify-xr-hidden
+                              class="theme-btn secondary-btn"
+                            >
+                              <div class="btn-overlay"></div>
+                              <div class="btn-text">View in your space</div>
+                            </button>
+                          </div>
+                        </div>
+                      {% else %}
+                        <div class="slide-inner">
                           <div
                             class="product-single__media relative h-full overflow-hidden"
                             data-media-id="{{ media.id }}"
                           >
                             {{ media | media_tag | image_url: width: 2048, height: 2048 | image_tag: class: 'w-full' }}
                           </div>
-                      {% endcase %}
-                    </div>
+                        </div>
+                    {% endcase %}
                   </div>
                 {% endfor %}
               </div>
@@ -500,7 +552,8 @@
                                     {{
                                       item.image
                                       | image_url: width: 600
-                                      | image_tag: class: 'w-full h-full object-contain'
+                                      | image_tag:
+                                        class: 'w-full h-full max-h-[500px] object-contain my-5 object-center'
                                     }}
                                   {% endif %}
                                 </p>
@@ -1445,7 +1498,7 @@ quantityBtns.forEach(btn=>{
 
 function productZoomFeature(){
 
-let productImages = document.querySelectorAll(".mobile_images .swiper-wrapper > *, .product_images > *")
+let productImages = document.querySelectorAll(".click_el")
 let zoomModal = document.querySelector(".product_zoom_main")
 let zoomClose = document.querySelector(".product_zoom_main .zoom-close")
 
@@ -1478,7 +1531,7 @@ if(productImages){
   document.querySelectorAll(".productZoomSwiper .swiper-slide").forEach(item=>{
     let img = item.querySelector(".slide-inner")
 
-    item.addEventListener('click', (e) => {
+    img.addEventListener('click', (e) => {
      img.classList.toggle("image-zoom-active");
      img.style.transition = ".5s ease";
     })   
@@ -1654,4 +1707,8 @@ let maxQuantity = document.createElement("span")
   }
 
   customElements.define('pickup-availability-drawer', PickupAvailabilityDrawer);
+</script>
+
+<script type="application/json" id="ProductJSON-{{ product.id }}" defer>
+  {{ product.media | where: 'media_type', 'model' | json }}
 </script>

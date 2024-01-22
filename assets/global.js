@@ -642,3 +642,27 @@ if (document.querySelector('.product-complementary')) {
 //     }
 //   });
 // });
+
+// AR Button
+
+function setupShopifyXr() {
+  if (!window.ShopifyXR) {
+    document.addEventListener('shopify_xr_initialized', function () {
+      setupShopifyXr();
+    });
+  } else {
+    document.querySelectorAll('[id^="ProductJSON-"]').forEach((modelJSON) => {
+      window.ShopifyXR.addModels(JSON.parse(modelJSON.textContent));
+      modelJSON.remove();
+    });
+    window.ShopifyXR.setupXRElements();
+  }
+}
+
+window.Shopify.loadFeatures([
+  {
+    name: 'shopify-xr',
+    version: '1.0',
+    onLoad: setupShopifyXr,
+  },
+]);

@@ -31,7 +31,7 @@
             href="#"
             class="font-semibold text-base"
           >
-            {%- if pick_up_availabilities.size == 1 -%}
+            {%- if pick_up_availabilities.size > 0 -%}
               {{ 'pickup.store_info' | t }}
             {%- else -%}
               {{ 'pickup.store_info' | t }}
@@ -44,15 +44,19 @@
         </button>
       {%- else -%}
         <div>
-          <p class="caption-large">product</p>
-          {%- if pick_up_availabilities.size > 1 -%}
+          <p class="caption-large">
+            {% render 'icon-unavailable' %}
+            {{ 'pickup.unavailable_at' | t }}
+            <strong> {{ closest_location.location.name }}</strong>
+          </p>
+          {%- if pick_up_availabilities.size > 0 -%}
             <button
               type="button"
               id="ShowPickupAvailabilityDrawer"
               class="pickup-availability-button link link--text underlined-link text-btn mt-3"
               aria-haspopup="dialog"
             >
-              <a rel="nofollow" href="#"> {{ 'pickup.product' | t }} </a>
+              <a rel="nofollow" href="#"> {{ 'pickup.store_info' | t }} </a>
             </button>
           {%- endif -%}
         </div>
