@@ -451,6 +451,10 @@ header.hamburger-active .nav-logo,header.sticky-active .nav-logo{
   display:flex !important;
 }
 
+.nav-logo img{
+  width: 100%;
+}
+
 header.hamburger-active > nav{
   align-items:flex-start !important;
 }
@@ -808,6 +812,10 @@ input[type=checkbox]:focus,input[type=radio]:focus{
 .question_form.modal_active .question_modal{
   transform: translateX(0);
   opacity: 1;
+}
+
+.llp-text{
+  font-display: swap !important;
 }
 
 /* Quick View */
@@ -1785,9 +1793,12 @@ display: none;
 }
 .quantity-counter-main small{
   position: absolute;
-  top: -20px;
-  left: 0px;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 5px 0;
   color: red;
+  text-align: center;
   opacity: 0;
 }
 
@@ -1965,4 +1976,35 @@ input.field__input,textarea.field__input {
   .recipient-form > input[type='checkbox']:checked + label .icon-checkmark {
     border: none;
   }
+}
+
+/* Page Section */
+
+.page-inner{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.page-image{
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.page-image img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-image svg{
+  width: 100%;
+  height: 100%;
+  background-color: #ccc;
+}
+
+.page-description,.page-description *{
+line-height: 1.8 ;
 }

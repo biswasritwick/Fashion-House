@@ -189,27 +189,27 @@
         <a
           href="{{ routes.root_url }}"
           rel="nofollow"
-          class="flex items-center max-w-[150px] xl:max-w-full header-font !text-[1.125rem] lg:!text-[2rem]"
+          aria-label="{{ shop.name }}"
+          class="flex items-center max-w-[150px] header-font xl:max-w-full {% if settings.logo_header == blank %} !text-[1.125rem] lg:!text-[2rem] {% else %} !text-[0px]{% endif %}"
           {%- if settings.logo_header != blank -%}
             style="width:{{ settings.logo_width }}px;"
           {% endif %}
         >
           {%- if settings.logo_header != blank -%}
-            {%- assign logo_alt = settings.logo_header.alt | default: shop.name | escape -%}
-
             {{
               settings.logo_header
-              | image_url: width: 500
+              | image_url: width: 100
               | image_tag:
                 class: '',
                 widths: '50, 100, 150, 200, 250, 300, 400, 500',
+                sizes: '100px, 33vw',
                 height: 100,
-                width: settings.logo_width,
-                alt: logo_alt
+                width: 100,
+                alt: 'Fashionwear - logo header'
             }}
-            <span class="!text-[0px] aria-label">
-              {{ shop.name }}
-            </span>
+
+            {{ shop.name }}
+
           {% else %}
             {{ shop.name }}
           {% endif %}

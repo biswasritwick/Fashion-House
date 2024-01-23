@@ -666,3 +666,13 @@ window.Shopify.loadFeatures([
     onLoad: setupShopifyXr,
   },
 ]);
+
+// Lazy Load Div
+
+let lazyDivs = document.querySelectorAll("[data-lazy]")
+
+if (lazyDivs) {
+  lazyDivs.forEach(div => {
+    div.lazyload()
+  })
+}

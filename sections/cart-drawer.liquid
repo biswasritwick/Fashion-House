@@ -228,8 +228,8 @@
                                   type="number"
                                   name="updates[]"
                                   value="{{ item.quantity }}"
-                                  min="1"
-                                  max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
+                                  min="0"
+                                  max="{{ item.variant.inventory_quantity }}"
                                 >
                                 <button type="button" class="increase bg-transparent outline-none inline-flex z-20">
                                   <span class="aria-label !text-[0px] !leading-[0px]">

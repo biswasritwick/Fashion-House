@@ -157,38 +157,51 @@ async function quickView(product_handle) {
             // Change Product Variant ID
 
             radio.closest("fieldset").querySelector(".option_val").innerText = radio.value
+            if (matchedVariant) {
+                document.querySelector("#quickview_product_id").value = matchedVariant.id;
 
-            document.querySelector("#quickview_product_id").value = matchedVariant.id;
-
-            document.querySelector("#quickview_variant_select").value = matchedVariant.id;
+                document.querySelector("#quickview_variant_select").value = matchedVariant.id;
+            }
 
             // Change Variant Image
 
-            if (matchedVariant.featured_image) {
+            if (matchedVariant && matchedVariant.featured_image) {
                 img.setAttribute("src", matchedVariant.featured_image.src)
                 img.setAttribute("alt", matchedVariant.featured_image.alt)
 
             }
-
-            let url = new URLParse(window.location.href, true)
-            url.query.variant = matchedVariant.id;
-            window.history.replaceState(null, null, url.toString());
+            if (matchedVariant) {
+                let url = new URLParse(window.location.href, true)
+                url.query.variant = matchedVariant.id;
+                window.history.replaceState(null, null, url.toString());
+            }
 
             // Product Price
 
-
-            price.innerText = quickMoneyFormat(matchedVariant.price, format);
-
-            compareAtPrice.innerText = formatMoney(matchedVariant.compare_at_price, format);
+            if (matchedVariant) {
+                price.innerText = quickMoneyFormat(matchedVariant.price, format);
+                if (matchedVariant.compare_at_price) {
+                    compareAtPrice.innerText = formatMoney(matchedVariant.compare_at_price, format);
+                }
+            }
 
             // Change Variant                                
-
-            if (matchedVariant.available) {
-                add.querySelector(".text").textContent = "Add to Cart"
-                buy.querySelector(".text").textContent = "Buy Now"
-                buy.disabled = false;
-                add.disabled = false;
+            if (matchedVariant) {
+                if (matchedVariant.available) {
+                    stock.innerText = "In Stock"
+                    add.querySelector(".text").textContent = "Add to Cart"
+                    buy.querySelector(".text").textContent = "Buy Now"
+                    buy.disabled = false;
+                    add.disabled = false;
+                } else {
+                    stock.innerText = "Out of Stock"
+                    add.querySelector(".text").textContent = "Out of Stock"
+                    add.disabled = true;
+                    buy.querySelector(".text").textContent = "Out of Stock"
+                    buy.disabled = true;
+                }
             } else {
+                stock.innerText = "Out of Stock"
                 add.querySelector(".text").textContent = "Out of Stock"
                 add.disabled = true;
                 buy.querySelector(".text").textContent = "Out of Stock"

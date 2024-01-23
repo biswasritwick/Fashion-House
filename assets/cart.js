@@ -1,30 +1,30 @@
 function cartMoneyFormat(cents, format) {
-  if (typeof cents == 'string') { cents = cents.replace('.',''); }
+  if (typeof cents == 'string') { cents = cents.replace('.', ''); }
   let value = '';
   let placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
   let formatString = (format || this.money_format);
 
   function defaultOption(opt, def) {
-     return (typeof opt == 'undefined' ? def : opt);
+    return (typeof opt == 'undefined' ? def : opt);
   }
 
   function formatWithDelimiters(number, precision, thousands, decimal) {
     precision = defaultOption(precision, 2);
     thousands = defaultOption(thousands, ',');
-    decimal   = defaultOption(decimal, '.');
+    decimal = defaultOption(decimal, '.');
 
     if (isNaN(number) || number == null) { return 0; }
 
-    number = (number/100.0).toFixed(precision);
+    number = (number / 100.0).toFixed(precision);
 
-    let parts   = number.split('.'),
-        dollars = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1' + thousands),
-        cents   = parts[1] ? (decimal + parts[1]) : '';
+    let parts = number.split('.'),
+      dollars = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1' + thousands),
+      cents = parts[1] ? (decimal + parts[1]) : '';
 
     return dollars + cents;
   }
 
-  switch(formatString.match(placeholderRegex)[1]) {
+  switch (formatString.match(placeholderRegex)[1]) {
     case 'amount':
       value = formatWithDelimiters(cents, 2);
       break;
@@ -82,7 +82,7 @@ cartInputs.forEach(input => {
 })
 
 cartBtns.forEach((btn) => {
-  const input = btn.parentElement.querySelector("input")                                       
+  const input = btn.parentElement.querySelector("input")
 
   btn.addEventListener('click', (e) => {
     const isPlus = btn.classList.contains("plus");
@@ -100,7 +100,7 @@ cartBtns.forEach((btn) => {
       }
       input.value = newValue
       changeItemQuantity(key, newValue)
-    } else if (value > 1) {
+    } else if (value > 0) {
       const newValue = value - 1
       if (input.parentElement.querySelector("small")) {
         input.parentElement.querySelector("small").style.opacity = "0"
@@ -115,36 +115,36 @@ cartBtns.forEach((btn) => {
 
 
 let cartGoal = document.querySelector(".cart-goal")
-let goalMsg = "" 
-let goalProgress = "" 
+let goalMsg = ""
+let goalProgress = ""
 let freeDel = ""
-if(cartGoal){
+if (cartGoal) {
   freeDel = cartGoal.getAttribute("data-free")
   goalMsg = cartGoal.querySelector(".goal-msg")
   goalProgress = cartGoal.querySelector("progress")
 }
 
 document.querySelectorAll(".trash-item").forEach(remove => {
-  remove.addEventListener("click",(e)=>{
+  remove.addEventListener("click", (e) => {
     e.preventDefault();
     const item = remove.closest(".cart-item-main")
     const key = item.getAttribute("data-key")
 
-    axios.post("/cart/change.js",{
-      id:key,
-      quantity:0
+    axios.post("/cart/change.js", {
+      id: key,
+      quantity: 0
     }).then(res => {
-      if(res.data.items.length === 0){
-       document.querySelector(".cart-header").remove();
-       document.querySelector(".cart-form-main").remove();
-       document.querySelector(".cart-empty").style.display = "flex"; 
-      }else{
+      if (res.data.items.length === 0) {
+        document.querySelector(".cart-header").remove();
+        document.querySelector(".cart-form-main").remove();
+        document.querySelector(".cart-empty").style.display = "flex";
+      } else {
         const format = document.querySelector("[data-money-format]").getAttribute("data-money-format")
         const itemsQuantity = res.data.item_count
         const itemsSubtotalPrice = cartMoneyFormat(res.data.items_subtotal_price, format)
-        const totalDiscount = cartMoneyFormat(res.data.total_discount,format)
-        const totalPrice = cartMoneyFormat(res.data.total_price,format)  
-        freeDelivery(res.data.total_price,format)  
+        const totalDiscount = cartMoneyFormat(res.data.total_discount, format)
+        const totalPrice = cartMoneyFormat(res.data.total_price, format)
+        freeDelivery(res.data.total_price, format)
         document.querySelector("#total-price").textContent = totalPrice
         document.querySelector("#total-discount").textContent = totalDiscount
         document.querySelector('#original-total-price').textContent = cartMoneyFormat(res.data.original_total_price, format);
@@ -168,12 +168,12 @@ document.querySelectorAll(".trash-item").forEach(remove => {
   })
 })
 
-function freeDelivery(totalPrice,format){
-  if(cartGoal){
-    if(totalPrice >= freeDel){
+function freeDelivery(totalPrice, format) {
+  if (cartGoal) {
+    if (totalPrice >= freeDel) {
       goalMsg.innerHTML = "You've got free shipping"
       goalProgress.value = totalPrice
-    }else{
+    } else {
       let goalDiff = freeDel - totalPrice
       goalMsg.innerHTML = `You're only ${cartMoneyFormat(goalDiff, format)} away from free shipping.`
       goalProgress.value = totalPrice
@@ -182,47 +182,56 @@ function freeDelivery(totalPrice,format){
 }
 
 function debounce(func, wait, immediate) {
-	let timeout;
-	return function() {
-		let context = this, args = arguments;
-		let later = function() {
-			timeout = null;
-			if (!immediate) func.apply(context, args);
-		};
-		let callNow = immediate && !timeout;
-		clearTimeout(timeout);
-		timeout = setTimeout(later, wait);
-		if (callNow) func.apply(context, args);
-	};
+  let timeout;
+  return function () {
+    let context = this, args = arguments;
+    let later = function () {
+      timeout = null;
+      if (!immediate) func.apply(context, args);
+    };
+    let callNow = immediate && !timeout;
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+    if (callNow) func.apply(context, args);
+  };
 };
 
 let note = document.querySelector("[name='note']")
 
-if(note){
-  note.addEventListener("keyup",debounce((e)=>{
-    axios.post("/cart/update.js",{
+if (note) {
+  note.addEventListener("keyup", debounce((e) => {
+    axios.post("/cart/update.js", {
       note: e.target.value
     })
   }, 500))
-  
+
 }
 
-function changeItemQuantity(key,quantity){
-     axios.post("/cart/change.js",{
-      id:key,
-      quantity
-     }).then(res => {
+function changeItemQuantity(key, quantity) {
+  axios.post("/cart/change.js", {
+    id: key,
+    quantity
+  }).then(res => {
+    if (res.data.items.length === 0) {
+      console.log(res.data.items.length)
+      document.querySelector(".cart-header").remove();
+      document.querySelector(".cart-form-main").remove();
+      document.querySelector(".cart-empty").style.display = "flex";
+    } else {
       const format = document.querySelector("[data-money-format]").getAttribute("data-money-format")
-      const itemQuantity = res.data.item_count;
-      const itemsSubtotalPrice = cartMoneyFormat(res.data.items_subtotal_price, format)
-      const totalDiscount = cartMoneyFormat(res.data.total_discount,format)
-      const totalPrice = cartMoneyFormat(res.data.total_price,format)
+      const totalDiscount = cartMoneyFormat(res.data.total_discount, format)
+      const totalPrice = cartMoneyFormat(res.data.total_price, format)
       const item = res.data.items.find(item => item.key === key)
-      const itemPrice = cartMoneyFormat(item.final_line_price,format)
-      freeDelivery(res.data.total_price,format) 
+      let itemPrice
+      if (item) {
+        itemPrice = cartMoneyFormat(item.final_line_price, format)
+        document.querySelector(`[data-key="${key}"] .line_item_price`).textContent = itemPrice
+      } else {
+        document.querySelector(`.cart-item-main[data-key="${key}"]`).remove()
+      }
+      freeDelivery(res.data.total_price, format)
       document.querySelector("#total-price").textContent = totalPrice
       document.querySelector("#total-discount").textContent = totalDiscount
-      document.querySelector(`[data-key="${key}"] .line_item_price`).textContent = itemPrice
       document.querySelector('#original-total-price').textContent = cartMoneyFormat(res.data.original_total_price, format);
 
       if (document.querySelector("#discount-amount")) {
@@ -238,23 +247,25 @@ function changeItemQuantity(key,quantity){
           listItem.querySelector("span").textContent = itemTotalDiscount
         })
       }
-        
-     })
+
+    }
+
+  })
 }
 
 
 
-function lineItemPrice(){
+function lineItemPrice() {
 
-let cartItems = document.querySelectorAll(".cart-item-main")
+  let cartItems = document.querySelectorAll(".cart-item-main")
 
-cartItems.forEach(item => {
-  let key = item.getAttribute("data-key")
-  let quantity = item.querySelector(".quantity-counter-main input").value
+  cartItems.forEach(item => {
+    let key = item.getAttribute("data-key")
+    let quantity = item.querySelector(".quantity-counter-main input").value
 
-  changeItemQuantity(key,quantity)
+    changeItemQuantity(key, quantity)
 
-})
+  })
 
 }
 

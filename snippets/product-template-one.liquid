@@ -87,7 +87,9 @@
                     {{
                       product.featured_image
                       | image_url: width: 2048, height: 2048
-                      | image_tag: class: 'w-full h-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]'
+                      | image_tag:
+                        class: 'w-full h-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]',
+                        loading: 'lazy'
                     }}
                   {% else %}
                     {{
@@ -105,7 +107,9 @@
                         {{
                           media
                           | image_url: width: 2048, height: 2048
-                          | image_tag: class: 'w-full h-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]'
+                          | image_tag:
+                            class: 'w-full h-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]',
+                            loading: 'lazy'
                         }}
                       </div>
                     {% when 'external_video' %}
@@ -210,8 +214,12 @@
                     >
                       {{
                         media
-                        | image_url: width: 2048, height: 2048
-                        | image_tag: class: 'w-full h-full click_el object-cover cursor-pointer'
+                        | image_url: width: 1000, height: 1000
+                        | image_tag:
+                          class: 'w-full h-full click_el object-cover cursor-pointer',
+                          loading: 'lazy',
+                          widths: '150, 350, 540, 800, 1080',
+                          sizes: '(max-width: 540px) 250px, 33vw'
                       }}
                     </div>
                   {% when 'external_video' %}
@@ -260,8 +268,12 @@
                       {{
                         media
                         | media_tag
-                        | image_url: width: 2048, height: 2048
-                        | image_tag: class: 'w-full h-full click_el cursor-pointer'
+                        | image_url: width: 1000, height: 1000
+                        | image_tag:
+                          class: 'w-full h-full click_el cursor-pointer',
+                          loading: 'lazy',
+                          widths: '150, 350, 540, 800, 1080',
+                          sizes: '(max-width: 540px) 250px, 33vw'
                       }}
                     </div>
                 {% endcase %}
@@ -359,10 +371,10 @@
                               data-shopify-model3d-id="{{ media.id }}"
                               data-shopify-title="{{ product.title | escape }}"
                               data-shopify-xr-hidden
-                              class="theme-btn secondary-btn"
+                              class="flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary min-w-[240px] h-[52px]"
                             >
-                              <div class="btn-overlay"></div>
-                              <div class="btn-text">View in your space</div>
+                              <div class="overlay"></div>
+                              <div class="text">View in your space</div>
                             </button>
                           </div>
                         </div>
@@ -553,7 +565,8 @@
                                       item.image
                                       | image_url: width: 600
                                       | image_tag:
-                                        class: 'w-full h-full max-h-[500px] object-contain my-5 object-center'
+                                        class: 'w-full h-full max-h-[500px] object-contain my-5 object-center',
+                                        loading: 'lazy'
                                     }}
                                   {% endif %}
                                 </p>

@@ -26,7 +26,8 @@
           image
           | image_url: width: 1200
           | image_tag:
-            class: 'h-full w-full object-cover absolute left-0 bottom-0 ease-in-out duration-200 group-hover/collection:grayscale grayscale-100 brightness-80'
+            class: 'h-full w-full object-cover absolute left-0 bottom-0 ease-in-out duration-200 group-hover/collection:grayscale grayscale-100 brightness-80',
+            loading: 'lazy'
         }}
       {% else %}
         {% if card_collection.featured_image != blank %}
@@ -34,7 +35,8 @@
             card_collection.featured_image
             | image_url: width: 1200
             | image_tag:
-              class: 'h-full w-full object-cover absolute left-0 bottom-0 ease-in-out duration-200 group-hover/collection:grayscale grayscale-100 brightness-80'
+              class: 'h-full w-full object-cover absolute left-0 bottom-0 ease-in-out duration-200 group-hover/collection:grayscale grayscale-100 brightness-80',
+              loading: 'lazy'
           }}
         {% else %}
           {{ 'collection-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' }}
