@@ -61,7 +61,7 @@
 
       <div class="swiper-button-next !top-[35%]">{% render 'btn-swiper' %}</div>
       <div class="swiper-button-prev !top-[35%]">{% render 'btn-swiper', class: 'rotate-180' %}</div>
-      <div class="swiper-pagination !relative m-auto !mt-[60px]"></div>
+      <div class="swiper-pagination !relative m-auto !mt-[30px]"></div>
     </div>
   </div>
 </section>
@@ -152,19 +152,7 @@
   ]
 }
 {% endschema %}
-{% javascript %}
-  var swiper = new Swiper('.testimonial', {
-    speed: 1000,
-    pagination: {
-      el: '.testimonial .swiper-pagination',
-      clickable: true,
-    },
-    navigation: {
-      nextEl: '.testimonial .swiper-button-next',
-      prevEl: '.testimonial .swiper-button-prev',
-    },
-  });
-
+<script defer>
   let ratingGroup = document.querySelectorAll('.star-rating');
   ratingGroup.forEach((ratingDiv) => {
     let rating = Number(ratingDiv.getAttribute('data-star'));
@@ -173,4 +161,4 @@
       stars[i].classList.add('rating-active');
     }
   });
-{% endjavascript %}
+</script>

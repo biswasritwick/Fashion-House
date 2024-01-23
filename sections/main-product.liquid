@@ -31,7 +31,10 @@
         }
      }
 {% endstyle %}
-<section id="main-product" style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;">
+<section
+  id="main-product"
+  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;"
+>
   {% render 'product-template-one', section: section %}
   {% if section.settings.enable_sticky_bar == true %}
     {% render 'product_sticky' %}
@@ -227,8 +230,8 @@
         }
       ]
     },
-    { 
-    "type": "@app"
+    {
+      "type": "@app"
     },
     {
       "name": "Custom Block",
@@ -240,7 +243,7 @@
           "id": "custom_liquid",
           "label": "Custom Block",
           "info": "Add app snippets or other liquid code to create advanced customizations."
-       }
+        }
       ]
     }
   ],
@@ -347,4 +350,3 @@
     });
   }
 {% endjavascript %}
-

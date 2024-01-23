@@ -10,48 +10,56 @@
 
     <div class="pickup-availability-info ">
       {%- if closest_location.available -%}
-        <p class="caption-large gap-[10px] mb-[10px]">
+        <p class="caption-large gap-3">
           {% liquid
             if closest_location.available
               render 'icon-pickup', class: 'stroke'
             endif
           %}
           {{ 'pickup.available_at' | t }}
-          {{ closest_location.location.name }}
+          <strong>{{ closest_location.location.name }}</strong>
         </p>
         {% comment %} <p class="caption">{{ closest_location.pick_up_time }}</p> {% endcomment %}
         <button
           type="button"
           id="ShowPickupAvailabilityDrawer"
-          class="pickup-availability-button link link--text underlined-link text-btn relative "
+          class="pickup-availability-button link link--text underlined-link text-btn relative mt-3"
           aria-haspopup="dialog"
         >
           <a
             rel="nofollow"
             href="#"
-            class=" font-semibold text-[#5A9DE5] md:text-lg text-base"
+            class="font-semibold text-base"
           >
-            {%- if pick_up_availabilities.size == 1 -%}
+            {%- if pick_up_availabilities.size > 0 -%}
               {{ 'pickup.store_info' | t }}
             {%- else -%}
               {{ 'pickup.store_info' | t }}
               {{ 'pickup.no_store_info' | t }}
             {%- endif -%}
           </a>
-          <span class="absolute bottom-0 bg-[#5A9DE5] left-0 w-0 h-[2px] hover-line duration-300 ease rounded-full"></span>
+          <span
+            class="absolute bottom-0 background-font-color left-0 w-0 h-[1px] hover-line duration-300 ease rounded-full"
+          ></span>
         </button>
       {%- else -%}
-        <p class="caption-large">product</p>
-        {%- if pick_up_availabilities.size > 1 -%}
-          <button
-            type="button"
-            id="ShowPickupAvailabilityDrawer"
-            class="pickup-availability-button link link--text underlined-link text-btn"
-            aria-haspopup="dialog"
-          >
-            <a rel="nofollow" href="#"> {{ 'pickup.product' | t }} </a>
-          </button>
-        {%- endif -%}
+        <div>
+          <p class="caption-large">
+            {% render 'icon-unavailable' %}
+            {{ 'pickup.unavailable_at' | t }}
+            <strong> {{ closest_location.location.name }}</strong>
+          </p>
+          {%- if pick_up_availabilities.size > 0 -%}
+            <button
+              type="button"
+              id="ShowPickupAvailabilityDrawer"
+              class="pickup-availability-button link link--text underlined-link text-btn mt-3"
+              aria-haspopup="dialog"
+            >
+              <a rel="nofollow" href="#"> {{ 'pickup.store_info' | t }} </a>
+            </button>
+          {%- endif -%}
+        </div>
       {%- endif -%}
     </div>
   </pickup-availability-preview>
@@ -63,9 +71,9 @@
     aria-labelledby="PickupAvailabilityHeading"
   >
     <div class="pickup-availability-header">
-      <h3 class=" pickup-availability-drawer-title" id="PickupAvailabilityHeading">
+      <h4 class=" pickup-availability-drawer-title" id="PickupAvailabilityHeading">
         {{ product_variant.product.title | escape }}
-      </h3>
+      </h4>
       <button
         class="pickup-availability-drawer-button"
         type="button"
@@ -88,10 +96,14 @@
     >
       {%- for availability in pick_up_availabilities -%}
         <li class="pickup-availability-list__item">
-          <h3 class="h4">{{ availability.location.name | escape }}</h3>
+          <h5 class="h4">{{ availability.location.name | escape }}</h5>
           <p class="pickup-availability-preview caption-large">
             {%- if availability.available -%}
               {% render 'icon-tick' %}
+
+              {{ availability.pick_up_time | downcase }}
+            {% else %}
+              {% render 'icon-unavailable' %}
 
               {{ availability.pick_up_time | downcase }}
             {%- endif -%}

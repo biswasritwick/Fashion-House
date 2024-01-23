@@ -82,13 +82,11 @@
   }
 {% endstyle %}
 
-<section id="cartDrawer" class="cart_drawer_main fixed top-0 left-0 w-full h-full bg-[#00000040] z-[8999] ease-in-out duration-500">
+<section
+  id="cartDrawer"
+  class="cart_drawer_main fixed top-0 left-0 w-full h-full bg-[#00000040] z-[8999] ease-in-out duration-500"
+>
   <aside class="cart-drawer-inner h-full w-full md:w-[440px] sm:w-[420px] overflow-auto lg:overflow-hidden ml-auto relative ease-in-out duration-500">
-    <span id="cartClose">
-      {% render 'icon-close-thin',
-        class: 'cursor-pointer w-5 h-5 absolute lg:top-7 top-7 right-5 ease-in-out duration-150 hover:scale-90 stroke'
-      %}
-    </span>
     {% if cart.item_count > 0 %}
       <div class="cart-drawer-header px-5 pt-5">
         <h4>
@@ -97,7 +95,12 @@
       </div>
 
       <div class="cart" data-money-format="{{ shop.money_format }}">
-        <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-drawer-form h-auto sm:h-[200px] overflow-visible sm:overflow-auto md:overflow-visible md:h-auto">
+        <form
+          action="{{ routes.cart_url }}"
+          method="post"
+          novalidate
+          class="cart-drawer-form h-auto sm:h-[200px] overflow-visible sm:overflow-auto md:overflow-visible md:h-auto"
+        >
           <!-- cart section -->
           <div class="flex flex-col justify-between gap-5 lg:gap-10 h-full w-full mt-5">
             <!-- products -->
@@ -165,13 +168,17 @@
                               </p>
                               {% if item.unit_price_measurement %}
                                 <div class="flex w-full gap-3 opacity-50 items-center">
-                                    <p class="productUnitPrice text-xs xs:text-sm">{{ item.unit_price | money }}</p> 
-                                    {% if item.unit_price_measurement.reference_value != 1 %}
-                                      <div class="flex justify-center items-center">
-                                        <p class="productUnitPriceMeasurement text-xs xs:text-sm">Per-{{ item.unit_price_measurement.reference_value }}</p>
-                                        <span class="productReferenceUnit text-xs xs:text-sm">{{ item.unit_price_measurement.reference_unit }}</span>
-                                      </div>
-                                    {% endif %}
+                                  <p class="productUnitPrice text-xs xs:text-sm">{{ item.unit_price | money }}</p>
+                                  {% if item.unit_price_measurement.reference_value != 1 %}
+                                    <div class="flex justify-center items-center">
+                                      <p class="productUnitPriceMeasurement text-xs xs:text-sm">
+                                        Per-{{ item.unit_price_measurement.reference_value }}
+                                      </p>
+                                      <span class="productReferenceUnit text-xs xs:text-sm">
+                                        {{- item.unit_price_measurement.reference_unit -}}
+                                      </span>
+                                    </div>
+                                  {% endif %}
                                 </div>
                               {% endif %}
                             </div>
@@ -201,7 +208,7 @@
                                   {%- endif -%}
                                 {%- endfor -%}
                               </dl>
-      
+
                               <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
                             {%- endif -%}
                           </div>
@@ -224,8 +231,7 @@
                                   min="1"
                                   max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
                                 >
-                                <button type="button" class="increase bg-transparent outline-none inline-flex z-20"
-                                >
+                                <button type="button" class="increase bg-transparent outline-none inline-flex z-20">
                                   <span class="aria-label !text-[0px] !leading-[0px]">
                                     {{- 'cart-drawer.increase_quantity' | t -}}
                                   </span>
@@ -269,19 +275,25 @@
                     </h5>
                   </div>
                   <div class="flex flex-col justify-center cart-drawer-bottom gap-4">
-                      <div class="opacity-80 ">
-                          <small class="tax-note caption-large rte">
-                            {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
-                              {{ 'main-cart-body.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
-                            {%- elsif cart.taxes_included -%}
-                              {{ 'main-cart-body.taxes_included_but_shipping_at_checkout' | t }}
-                            {%- elsif shop.shipping_policy.body != blank -%}
-                              {{ 'main-cart-body.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
-                            {%- else -%}
-                              {{ 'main-cart-body.taxes_and_shipping_at_checkout' | t }}
-                            {%- endif -%}
-                          </small>
-                        </div>
+                    <div class="opacity-80 ">
+                      <small class="tax-note caption-large rte">
+                        {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                          {{
+                            'main-cart-body.taxes_included_and_shipping_policy_html'
+                            | t: link: shop.shipping_policy.url
+                          }}
+                        {%- elsif cart.taxes_included -%}
+                          {{ 'main-cart-body.taxes_included_but_shipping_at_checkout' | t }}
+                        {%- elsif shop.shipping_policy.body != blank -%}
+                          {{
+                            'main-cart-body.taxes_and_shipping_policy_at_checkout_html'
+                            | t: link: shop.shipping_policy.url
+                          }}
+                        {%- else -%}
+                          {{ 'main-cart-body.taxes_and_shipping_at_checkout' | t }}
+                        {%- endif -%}
+                      </small>
+                    </div>
                     {% if settings.show_cart_note != false %}
                       <!-- leave a note -->
                       <div class="py-3 flex flex-col gap-[15px]">
@@ -361,6 +373,13 @@
         </div>
       </div>
     {% endif %}
+    <button
+      type="button"
+      id="cartClose"
+      class="cursor-pointer w-5 h-5 absolute lg:top-7 top-7 right-5 ease-in-out duration-150 hover:scale-90 stroke"
+    >
+      {% render 'icon-close-thin', class: 'stroke' %}
+    </button>
   </aside>
 </section>
 

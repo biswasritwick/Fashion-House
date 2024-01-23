@@ -15,6 +15,9 @@
     <input
       class="quantity max-w-[40px] !border-none !bg-transparent h-full !m-0 focus:!outline-none"
       type="number"
+      {% if id != ' blank' %}
+        id="{{ id }}"
+      {% endif %}
       name="{% if name != blank %}{{ name }}{% else %}quantity{% endif %}"
       value="{% if value != blank %}{{ value }}{% else %}1{% endif %}"
       min="1"
