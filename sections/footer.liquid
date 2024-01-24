@@ -51,6 +51,20 @@
         font-size:14px;
       }
     }
+
+    .copyright-info a {
+    color: var(--footer-text-color);
+    text-decoration: underline;
+    transition: .3s ease;
+}
+
+.copyright-info a:hover {
+    opacity: calc(var(--product-item-shadow-opacity)/10);
+}
+
+.disclosure__button:focus{
+  outline: 1px solid {{ section.settings.content_color }};
+}
 {%- endstyle -%}
 <footer class="text-center sm:text-left w-full" style="background: {{ section.settings.background_color }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
@@ -239,14 +253,16 @@
     >
       <div class="py-10">
         <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-8">
-          <div class="flex items-center gap-8 flex-col 2xl:flex-row">
+          <div class="flex xl:items-start items-center gap-8 flex-col 2xl:flex-row">
+            <div class="copyright-info flex flex-col xl:items-start items-center">
             <span style="color: {{ section.settings.content_color }}"
               >&copy; {{ 'copyright.copyright' | t }}
               {{ 'now' | date: '%Y' }}
               {{ shop.name }}. {{ 'footer.all_rights_reserved' | t }}
-              {{ powered_by_link }}
             </span>
-            <ul class="flex flex-col lg:flex-row items-center gap-3">
+            {{ powered_by_link }}
+            </div>
+            <ul class="flex flex-col md:flex-row items-center gap-3">
               {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
                 <li class="modal-body">
                   <localization-form class="relative z-[299] w-[250px] inline-block rounded-md">
