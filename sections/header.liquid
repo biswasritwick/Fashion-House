@@ -134,8 +134,8 @@
         background-image:url('{{ 'icon-error1.svg' | asset_url }}');
       }
 
-      #searchInputField:focus{
-        border-color:{{ section.settings.header_content_color }} !important;
+      #searchInputField:focus-visible{
+        outline-color:{{ section.settings.header_content_color }} !important;
       }
 
        #nav_left{
@@ -198,13 +198,10 @@
           {%- if settings.logo_header != blank -%}
             {{
               settings.logo_header
-              | image_url: width: 100
+              | image_url: width: 1000
               | image_tag:
-                class: '',
-                widths: '50, 100, 150, 200, 250, 300, 400, 500',
-                sizes: '100px, 33vw',
-                height: 100,
-                width: 100,
+                widths: '250, 500, 800, 1024',
+                sizes: '(max-width:640px) 250px, 100',
                 alt: 'Fashionwear - logo header'
             }}
 

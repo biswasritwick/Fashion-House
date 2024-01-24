@@ -467,12 +467,12 @@ if (ariaDropdown) {
           }
         } else {
           if (dropdown.classList.contains("aria-hidden-active")) {
-            dropdownDiv.querySelectorAll("a,button,iframe,input,textarea").forEach(item => {
+            dropdownDiv.querySelectorAll("a,button,iframe,input,textarea,.filter-check-box,.checkbox-input,.filter-summary").forEach(item => {
               item.setAttribute("tabindex", "-1")
 
             })
           } else {
-            let dropdownDivItems = dropdownDiv.querySelectorAll("a,button,iframe,input,textarea")
+            let dropdownDivItems = dropdownDiv.querySelectorAll("a,button,iframe,input,textarea,.filter-check-box,.checkbox-input,.filter-summary")
             dropdownDivItems.forEach(item => {
               item.setAttribute("tabindex", "0")
               dropdownDivItems[0].focus();
@@ -541,6 +541,7 @@ if (inputSecondary) {
         input.style.outlineWidth = "0px"
       }
     })
+
   })
 }
 
@@ -667,12 +668,20 @@ window.Shopify.loadFeatures([
   },
 ]);
 
-// Lazy Load Div
+// Fliter click event
 
-let lazyDivs = document.querySelectorAll("[data-lazy]")
+function filterButtonClick() {
+  let filterBtns = document.querySelectorAll('.filter-check-box,.checkbox-input');
 
-if (lazyDivs) {
-  lazyDivs.forEach(div => {
-    div.lazyload()
-  })
+  if (filterBtns) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('keyup', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          btn.querySelector('input').click();
+        }
+      });
+    });
+  }
 }
+
+filterButtonClick();

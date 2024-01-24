@@ -79,9 +79,9 @@
               {%- render 'icon-filter', class: 'w-5 h-5 stroke' -%}
               Filters
             </p>
-            <span class="cursor-pointer" id="sidebar_close">
+            <button type="button" class="cursor-pointer" id="sidebar_close">
               {% render 'icon-close-thin', class: 'w-[20px] h-[20px]' %}
-            </span>
+            </button>
           </div>
           <div
             class="pt-6"
@@ -106,6 +106,10 @@
                       document.querySelector('#collectionTitle').innerHTML = title;
                       history.replaceState(null,null, '/collections/' + handle);
                       filterRange();
+                      document.querySelectorAll('.filter-check-box').forEach(button => {
+                        button.setAttribute('tabindex', 0)
+                      });
+                      filterButtonClick();
                       document.querySelectorAll('#productGridContainer .quick_view_btn').forEach((btn,index)=>{
                btn.addEventListener('click',(e)=>{
                  let quickViewModal = document.querySelector('#quickView')

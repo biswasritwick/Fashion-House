@@ -8,14 +8,7 @@
   .single_product_main svg.stroke path {
     stroke: var(--global-font-color);
   }
-  /* .product-block-wrapper form > div > div:nth-last-child(2):before {
-    background-color: var(--global-border-color);
-    height: 1px;
-    width: 100%;
-    display: block;
-    content: '';
-    margin-bottom: 20px;
-  } */
+
   .info_div .info_desc {
     display: none;
   }
@@ -79,28 +72,17 @@
         id="product_main_left"
       >
         <div class="xl:hidden mobile_images">
-          <div class="swiper singleProductSwiper overflow-hidden mb-6 h-[500px] sm:h-[700px] md:h-[1000px]">
+          <div
+            class="swiper singleProductSwiper overflow-hidden mb-6 h-[500px] sm:h-[700px] md:h-[1000px]"
+          >
             <div class="swiper-wrapper">
-              <div class="swiper-slide" id="variant_slide">
-                <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                  {% if product.featured_image != blank %}
-                    {{
-                      product.featured_image
-                      | image_url: width: 2048, height: 2048
-                      | image_tag:
-                        class: 'w-full h-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]',
-                        loading: 'lazy'
-                    }}
-                  {% else %}
-                    {{
-                      'product-2'
-                      | placeholder_svg_tag: 'h-full w-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px] bg-gray-300'
-                    }}
-                  {% endif %}
-                </div>
-              </div>
               {% for media in product.media %}
-                <div class="swiper-slide">
+                <div
+                  class="swiper-slide"
+                  {% if product.media.first %}
+                    id="variant_slide"
+                  {% endif %}
+                >
                   {% case media.media_type %}
                     {% when 'image' %}
                       <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
@@ -916,9 +898,7 @@
                               assign gift_card_recipient_feature_active = true
                             endif
 
-                            assign show_dynamic_checkout = false
                             if gift_card_recipient_feature_active == false
-                              assign show_dynamic_checkout = true
                             endif
                           %}
                           {%- if gift_card_recipient_feature_active -%}
@@ -1095,7 +1075,6 @@
 <script
   defer
 >
-  
 
 const infoDivs = document.querySelectorAll('.info_title');
 

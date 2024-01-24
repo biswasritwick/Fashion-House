@@ -52,6 +52,7 @@ async function cartFunctions() {
   cartDrawerBtns.forEach((btn) => {
     const isPlus = btn.classList.contains("increase");
     const input = btn.parentElement.querySelector("input")
+    const max = input.getAttribute("max")
     const key = btn.closest(".cart-item-drawer").getAttribute("data-key")
     input.addEventListener("keyup", (e) => {
       changeItemQuantity(key, input.value)
@@ -60,7 +61,8 @@ async function cartFunctions() {
       const value = Number(input.value)
 
       if (isPlus) {
-        const newValue = value + 1
+        const addValue = value + 1
+        const newValue = Math.min(max, addValue)
         input.value = newValue
         changeItemQuantity(key, newValue)
       } else if (value > 0) {
@@ -161,9 +163,25 @@ async function cartFunctions() {
       id: key,
       quantity
     }).then(res => {
+      const format = document.querySelector(".cart_drawer_main [data-money-format]").getAttribute("data-money-format")
+
+      cartCountUpdate(res.data.item_count);
+      const totalDiscount = cartDrawerMoneyFormat(res.data.total_discount, format)
+      const totalPrice = cartDrawerMoneyFormat(res.data.total_price, format)
+      const item = res.data.items.find(item => item.key === key)
+      freeDeliveryDrawer(res.data.total_price, format)
+      document.querySelector("#drawer-total-price").textContent = totalPrice
+      document.querySelector("#drawer-total-discount").textContent = totalDiscount
+      let itemDiv = document.querySelector(`.cart-item-drawer[data-key="${key}"]`)
+      let itemPrice
+      if (item) {
+        itemPrice = cartDrawerMoneyFormat(item.final_line_price, format)
+        document.querySelector(`[data-key="${key}"] .drawer_line_item_price`).textContent = itemPrice
+      } else {
+        itemDiv.remove()
+      }
       if (res.data.items.length === 0) {
         document.querySelector(".cart-drawer-header").remove();
-        console.log(document.querySelector(".cart-drawer-header"))
         document.querySelector(".cart-drawer-form").remove();
         cartCountUpdate(res.data.item_count);
         document.querySelector(".cart-drawer-empty").style.display = "flex";
@@ -171,25 +189,8 @@ async function cartFunctions() {
         document.querySelectorAll(".cart-icon-status").forEach(icon => {
           icon.classList.add("hidden")
         })
-      } else {
-        const format = document.querySelector(".cart_drawer_main [data-money-format]").getAttribute("data-money-format")
-
-        cartCountUpdate(res.data.item_count);
-        const totalDiscount = cartDrawerMoneyFormat(res.data.total_discount, format)
-        const totalPrice = cartDrawerMoneyFormat(res.data.total_price, format)
-        const item = res.data.items.find(item => item.key === key)
-        freeDeliveryDrawer(res.data.total_price, format)
-        document.querySelector("#drawer-total-price").textContent = totalPrice
-        document.querySelector("#drawer-total-discount").textContent = totalDiscount
-        let itemDiv = document.querySelector(`.cart-item-drawer[data-key="${key}"]`)
-        let itemPrice
-        if (item) {
-          itemPrice = cartDrawerMoneyFormat(item.final_line_price, format)
-          document.querySelector(`[data-key="${key}"] .drawer_line_item_price`).textContent = itemPrice
-        } else {
-          itemDiv.remove()
-        }
       }
+
     })
   }
 
