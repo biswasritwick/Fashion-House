@@ -312,6 +312,15 @@
                       </label>
                     </div>
                   {% endfor %}
+                  {% if option.values.size > 4 %}
+                    <a
+                      href="{{ product.url }}"
+                      rel="nofollow"
+                      class="!text-lg underline underline-offset-1 hover:no-underline"
+                    >
+                      <span class="swatch_number">+{{ option.values.size | minus: 3 }}</span>
+                    </a>
+                  {% endif %}
                 </div>
               </fieldset>
             {% endfor %}
@@ -322,7 +331,7 @@
         {% if product.price != blank %}
           {% if product.price_varies or product.compare_at_price > product.price %}
             <div
-              class="flex items-center md:justify-end gap-4"
+              class="flex items-center flex-row md:flex-col lg:flex-row md:justify-end gap-2 md:gap-0 lg:gap-4"
               style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
             >
               <p class="line-through">{{ product.compare_at_price_max | money_with_currency }}</p>
