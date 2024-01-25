@@ -7,11 +7,11 @@
 
 <section id="info_grid" class="flex items-center">
   <div class=" {% if settings.container == 'boxed' %}container{% else %}container{% endif %} mx-auto">
-    <div class="md:flex md:items-center md:justify-between gap-y-4 lg:gap-7 w-full grid grid-cols-2 ">
+    <div class="sm:flex sm:items-center sm:justify-between gap-y-4 lg:gap-7 w-full grid grid-cols-2 ">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'card' %}
-            <div class="flex items-center md:justify-start justify-center gap-4">
+            <div class="flex items-center justify-start gap-4">
               {% if block.settings.logo_img != blank %}
                 {{
                   block.settings.logo_img
