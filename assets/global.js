@@ -545,6 +545,33 @@ if (inputSecondary) {
   })
 }
 
+//  Zoom on Image Hover
+
+$(".zoom-image")
+  // tile mouse actions
+  .on("mouseover", function () {
+    $(this)
+      .children("img")
+      .css({ transform: "scale(" + $(this).attr("data-scale") + ")" });
+  })
+  .on("mouseout", function () {
+    $(this)
+      .children("img")
+      .css({ transform: "scale(1)" });
+  })
+  .on("mousemove", function (e) {
+    $(this)
+      .children("img")
+      .css({
+        "transform-origin":
+          ((e.pageX - $(this).offset().left) / $(this).width()) * 100 +
+          "% " +
+          ((e.pageY - $(this).offset().top) / $(this).height()) * 100 +
+          "%"
+      });
+  });
+
+
 // Accessibility Focused
 
 let isFocused = document.querySelectorAll(".isFocused");
@@ -685,3 +712,57 @@ function filterButtonClick() {
 }
 
 filterButtonClick();
+
+function featuredSwiper() {
+  let divs = document.querySelectorAll(".featured_product_section")
+
+  divs.forEach((div, index) => {
+
+    div.querySelector(".singleProductThumbs").setAttribute("data-index", index)
+    div.querySelector(".singleProductSwiper").setAttribute("data-index", index)
+
+    const swiperSingleThumbs = new Swiper(`.singleProductThumbs[data-index='${index}']`, {
+      slidesPerView: div.querySelector(".singleProductThumbs").getAttribute("data-col"),
+      spaceBetween: 10,
+      freeMode: true,
+      watchSlidesProgress: true,
+    });
+    const swiperSingle = new Swiper(`.singleProductSwiper[data-index='${index}']`, {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      observer: true,
+      observeParents: true,
+      loop: false,
+      navigation: {
+        nextEl: '.singleProductSwiper .swiper-button-next',
+        prevEl: '.singleProductSwiper .swiper-button-prev',
+      },
+      autoplay: {
+        delay: 3000,
+      },
+      thumbs: {
+        swiper: swiperSingleThumbs,
+      },
+    });
+
+    // Variant Option for Slider
+
+    let variantBtns = div.querySelectorAll(".product_options input[type='radio']");
+    let variantDropdowns = div.querySelectorAll('select.product-variant-dropdown');
+
+    if (variantBtns && variantDropdowns) {
+      variantBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          swiperSingle.slideTo(0);
+        });
+      });
+      variantDropdowns.forEach((select) => {
+        select.addEventListener('change', (e) => {
+          swiperSingle.slideTo(0);
+        });
+      });
+    }
+  })
+}
+
+featuredSwiper();

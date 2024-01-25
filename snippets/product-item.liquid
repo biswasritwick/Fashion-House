@@ -31,7 +31,7 @@
                 alt="{{ product.images[0].alt }}"
                 class="relative w-full h-full object-cover duration-500 ease-in-out group-hover/item:opacity-0"
                 loading="lazy"
-                sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 22vw"
+                sizes="(max-width: 960px) 450px, (max-width: 720px) 250px, 22vw"
                 srcset="
                               {%- if product.images[0].width >= 100 -%}{{ product.images[0] | image_url: width: 100 }} 100w,{%- endif -%}
                   {%- if product.images[0].width >= 375 -%}{{ product.images[0] | image_url: width: 375 }} 375w,{%- endif -%}
@@ -40,8 +40,8 @@
                   {%- if product.images[0].width >= 1100 -%}{{ product.images[0] | image_url: width: 1100 }} 1100w,{%- endif -%}
                   {{ product.images[0] | image_url }} {{ product.images[0].width }}w
                 "
-                width="{{ product.images[0].width }}"
-                height="auto"
+                width="100"
+                height="100"
               >
               <img
                 src="{{ product.images[1] | image_url }}"
@@ -101,7 +101,7 @@
                       <img
                         src="{{ image | image_url }}"
                         alt="{{ image.alt }}"
-                        sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 22vw"
+                        sizes="(max-width: 960px) 450px, (max-width: 720px) 250px, 22vw"
                         srcset="
                           {%- if image.width >= 100 -%}{{ image | image_url: width: 100 }} 100w,{%- endif -%}
                           {%- if image.width >= 375 -%}{{ image | image_url: width: 375 }} 375w,{%- endif -%}
@@ -112,8 +112,8 @@
                         "
                         class="relative w-full h-full object-cover"
                         loading="lazy"
-                        width="{{ image.width }}"
-                        height="auto"
+                        width="100"
+                        height="100"
                       >
                       {% if forloop.first %}
                         <div
@@ -157,7 +157,7 @@
               <img
                 src="{{ product.featured_image | image_url }}"
                 alt="{{ product.featured_image.alt }}"
-                sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 22vw"
+                sizes="(max-width: 960px) 450px, (max-width: 720px) 250px, 22vw"
                 srcset="
                   {%- if product.featured_image.width >= 100 -%}{{ product.featured_image | image_url: width: 100 }} 100w,{%- endif -%}
                   {%- if product.featured_image.width >= 375 -%}{{ product.featured_image | image_url: width: 375 }} 375w,{%- endif -%}
@@ -169,8 +169,8 @@
                 "
                 class="relative w-full h-full object-cover"
                 loading="lazy"
-                width="{{ product.featured_image.width }}"
-                height="auto"
+                width="100"
+                height="100"
               >
             {% else %}
               <div class="placeholder-div">
@@ -203,7 +203,7 @@
             <img
               src="{{ product.featured_image | image_url }}"
               alt="{{ product.featured_image.alt }}"
-              sizes="(max-width: 320px) 100px,(max-width: 640px) 200px,20vw"
+              sizes="(max-width: 320px) 250px,(max-width: 640px) 350px,22vw"
               srcset="
                 {%- if product.featured_image.width >= 100 -%}{{ product.featured_image | image_url: width: 100 }} 100w,{%- endif -%}
                 {%- if product.featured_image.width >= 375 -%}{{ product.featured_image | image_url: width: 375 }} 375w,{%- endif -%}
@@ -215,8 +215,8 @@
               "
               class="relative w-full h-full object-cover"
               loading="lazy"
-              width="{{ product.featured_image.width }}"
-              height="auto"
+              width="100"
+              height="100"
             >
           {% else %}
             <div class="placeholder-div scale-[1.5]">

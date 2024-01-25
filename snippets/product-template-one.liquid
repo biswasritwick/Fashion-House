@@ -60,7 +60,7 @@
   }
 {% endstyle %}
 <!-- Single Product -->
-<section class="single_product_main xl:py-0 py-5 border-t border-b global_border_color">
+<div class="single_product_main xl:py-0 py-5 border-t border-b global_border_color">
   <div
     class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
     id="single_product_div"
@@ -1017,6 +1017,7 @@
       </div>
     </div>
   </div>
+  </div>
 
   {%- liquid
     if product.selected_or_first_available_variant.featured_media
@@ -1070,7 +1071,7 @@
       ]
     }
   </script>
-</section>
+</div>
 
 <script
   defer
