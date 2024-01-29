@@ -292,6 +292,7 @@
               <div class="product-block-wrapper">
                 {% form 'product', featured_product, class: 'pb-8' %}
                   {% liquid
+                    assign current_variant = product.selected_or_first_available_variant
                     assign current_selling_plan_allocation = current_variant.selected_selling_plan_allocation
                     if current_selling_plan_allocation == null and current_variant.requires_selling_plan
                       assign current_selling_plan_allocation = current_variant.selling_plan_allocations | first
