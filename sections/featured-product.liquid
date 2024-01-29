@@ -431,7 +431,7 @@
                                                 type="radio"
                                                 name="{{ option.name }}{{ section.index }}"
                                                 value="{{ value }}"
-                                                id="{{ option.name | handleize }}-{{ value | handleize }}"
+                                                id="{{ option.name | handleize }}-{{ value | handleize }}-{{ section.index }}"
                                                 class="cursor-pointer"
                                                 ,
                                               >
@@ -439,7 +439,7 @@
                                                 class="cursor-pointer {% if featured_product.selected_or_first_available_variant.available == false %}out-of-stock{% endif %}"
                                                 title="{{ value }}"
 
-                                                for="{{ option.name | handleize }}-{{ value | handleize }}"
+                                                for="{{ option.name | handleize }}-{{ value | handleize }}-{{ section.index }}"
                                                 class="{% if option.name == 'Color' %}color_label{% endif %}"
                                               >
                                                 {% if option.name == 'Color' %}
@@ -779,7 +779,7 @@
 
 {% schema %}
 {
-  "name": "t:section.main-product.name",
+  "name": "t:section.featured_product.name",
   "settings": [
     {
       "type": "range",
@@ -922,7 +922,7 @@
   ],
   "presets": [
     {
-      "name": "Featured Product",
+      "name": "t:section.featured_product.name",
       "blocks": [
         {
           "type": "title"
