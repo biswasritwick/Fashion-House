@@ -43,7 +43,12 @@
   }
 {% endstyle %}
 <section class="{{ section.id }}">
-  <a href="{{ shop.url }}/pages/about-us" rel="nofollow" aria-label="About Us">
+  <a
+    href="{{ section.settings.link }}"
+    rel="nofollow"
+    aria-label="{{ section.settings.link }}"
+    class="w-full block overflow-x-clip"
+  >
     <div class="tilt flex items-center overflow-x-hidden gap-7 overflow-hidden">
       {% for i in (1..4) %}
         <div class="flex justify-between items-center gap-7 new-marquee flex-shrink-0">
@@ -125,6 +130,11 @@
           "value": "odd"
         }
       ]
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:section.new-marquee.settings.link"
     },
     {
       "type": "range",

@@ -6,7 +6,7 @@
       fill: {{ section.settings.content_color }};
     }
     footer .input_secondary{
-          outline-color: {{ section.settings.header_bg }} !important;
+          outline-color: {{ section.settings.content_color }} !important;
     }
     footer svg.stroke path,footer svg.stroke rect {
       stroke: {{ section.settings.content_color }};
@@ -45,7 +45,9 @@
     footer input::placeholder{
       color:{{ section.settings.content_color }};
     }
-
+    .newsletter-form input:focus{
+      outline:1px solid {{ section.settings.content_color }} !important;
+    }
     @media only screen and (max-width:767px){
       footer ul li a{
         font-size:14px;
@@ -70,67 +72,70 @@
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     <div class="grid grid-cols-12 relative">
       <div class="col-span-12 2xl:col-span-6 xl:col-span-5 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-0 2xl:pr-16 global_border_color">
-          <h3> {{ section.settings.footer_title }}</h3>
-          {% for block in section.blocks %}
-            {% case block.type %}
-              {% when 'liquid' %}
-                {{ block.settings.custom_liquid }}
-              {% when '@app' %}
+        <h3>{{ section.settings.footer_title }}</h3>
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'liquid' %}
+              {{ block.settings.custom_liquid }}
+            {% when '@app' %}
               {% render block %}
-              {% else %}
-            {% endcase %}
-          {% endfor %}
-          <div class="sm:w-2/3 xl:w-1/2 xl:mx-0 mx-auto relative ">
-            <p class="font-bold">Subscribe to our newsletter</p>
-            {% form 'customer', class: 'w-full flex flex-col gap-2 mt-4' %}
+            {% else %}
+
+          {% endcase %}
+        {% endfor %}
+        <div class="sm:w-2/3 xl:w-1/2 xl:mx-0 mx-auto relative ">
+          <p class="font-bold">Subscribe to our newsletter</p>
+          {% form 'customer', class: 'w-full flex flex-col gap-2 mt-4' %}
+            <input
+              type="hidden"
+              name="contact[tags]"
+              value="newsletter"
+            >
+            <div
+              class="w-full flex relative newsletter-form {% if form.errors %}input_error{% endif %}"
+            >
+              <span class="footer_content absolute left-0 top-0 w-full h-full opacity-20 rounded-md"></span>
               <input
-                type="hidden"
-                name="contact[tags]"
-                value="newsletter"
+                id="NewsletterForm--{{ section.id }}"
+                name="contact[email]"
+                class="newsletter-input block pl-4 py-[15px] w-full text-sm rounded-md !border-none relative z-20"
+                placeholder="Your email here"
+                type="email"
+                value="{{ form.email }}"
+                aria-required="true"
+                autocorrect="off"
+                autocapitalize="off"
+                style="border-radius:0 !important;color:{{ section.settings.content_color }};"
+                autocomplete="email"
+                required
               >
-              <div class="overflow-hidden w-full flex relative rounded-md newsletter-form input_secondary {% if form.errors %}input_error{% endif %}">
-                <span class="footer_content absolute left-0 top-0 w-full h-full opacity-20"></span>
+              <span class="absolute right-2 w-[50px] h-[50px] z-20">
+                {% render 'right-arrow-white', class: 'w-full h-full left-0 top-0 absolute p-2 stroke' %}
                 <input
-                  id="NewsletterForm--{{ section.id }}"
-                  name="contact[email]"
-                  class="newsletter-input block pl-4 py-[15px] w-full text-sm !rounded-none !border-none focus:!outline-none relative z-20"
-                  placeholder="Your email here"
-                  type="email"
-                  value="{{ form.email }}"
-                  aria-required="true"
-                  autocorrect="off"
-                  autocapitalize="off"
-                  style="border-radius:0 !important;color:{{ section.settings.content_color }};"
-                  autocomplete="email"
-                  required
+                  type="submit"
+                  value="Submit"
+                  class="newsletter-submit cursor-pointer relative z-20 !border-none w-full"
+                  style="padding:0 !important;font-size:0 !important;"
                 >
-                <span class="relative w-[50px] h-[50px] z-20">
-                  {% render 'right-arrow-white', class: 'w-full h-full left-0 top-0 absolute p-2 stroke' %}
-                  <input
-                    type="submit"
-                    value=""
-                    class="newsletter-submit cursor-pointer relative z-20 !border-none w-full"
-                    style="padding:0 !important;"
-                  >
-                </span>
-              </div>
-              {%- if form.errors -%}
-                <small id="Newsletter-error--{{ section.id }}" class="error_main">
-                  {{- form.errors.translated_fields.email | capitalize }}
-                  {{ form.errors.messages.email -}}
-                </small>
-              {%- endif -%}
-              {%- if form.posted_successfully? -%}
-                <p
-                  id="Newsletter-success--{{ section.id }}"
-                  class="w-full lg:text-left text-center"
-                >
-                  {{ 'newsletter.success' | t }}
-                </p>
-              {%- endif -%}
-            {% endform %}
-          </div>
-        <div> {{ shop | login_button: action: 'follow' }}</div>
+              </span>
+            </div>
+            {%- if form.errors -%}
+              <small id="Newsletter-error--{{ section.id }}" class="error_main">
+                {{- form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email -}}
+              </small>
+            {%- endif -%}
+            {%- if form.posted_successfully? -%}
+              <p
+                id="Newsletter-success--{{ section.id }}"
+                class="w-full lg:text-left text-center"
+              >
+                {{ 'newsletter.success' | t }}
+              </p>
+            {%- endif -%}
+          {% endform %}
+        </div>
+        <div>{{ shop | login_button: action: 'follow' }}</div>
         <div>
           <ul class="flex gap-10 justify-center xl:justify-start" id="social_footer">
             {% if settings.social_facebook_link != blank %}
@@ -166,83 +171,87 @@
 
       <div class="col-span-12 2xl:col-span-6 xl:col-span-7 footer_menu_div flex 2xl:justify-start justify-center 2xl:pl-24 xl:pl-8 pl-0 items-center overflow-hidden">
         <ul class="text-left grid md:grid-cols-4 grid-cols-2 2xl:gap-16 gap-6 min-w-[320px] md:min-w-[640px] xl:min-w-auto">
-          {% for block in section.blocks %}
-            {% case block.type %}
-              {% when 'page_links' %}
-                <li class="md:pl-0 pl-10" {{ block.shopify_attributes }}>
-                  <p
-                    class="mb-5 sm:mb-6 font-semibold"
-                    style="color:{{ section.settings.content_color }}"
-                  >
-                    {{ block.settings.title }}
-                  </p>
+          {% if section.blocks == blank %}
+            <li><a href="{{ routes.all_products_collection_url }}" rel="nofollow">Shop All</a></li>
+          {% else %}
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'page_links' %}
+                  <li class="md:pl-0 pl-10" {{ block.shopify_attributes }}>
+                    <p
+                      class="mb-5 sm:mb-6 font-semibold"
+                      style="color:{{ section.settings.content_color }}"
+                    >
+                      {{ block.settings.title }}
+                    </p>
 
-                  <ul class="list-none mb-0 footer_menu">
-                    {% assign menu_list = block.settings.menu_links %}
-                    {% for link in linklists[menu_list].links limit: block.settings.link_limit %}
-                      <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out">
-                        <a
-                          href="{{ link.url }}"
-                          rel="nofollow"
-                          {% if link.current %}
-                            aria-current="page"
-                          {% endif %}
-                        >
-                          {{ link.title | escape }}
-                        </a>
-                      </li>
-                    {% endfor %}
-                  </ul>
-                </li>
-              {% when 'collection_links' %}
-                <li class="md:pl-0 pl-10" {{ block.shopify_attributes }}>
-                  <p
-                    class="mb-5 sm:mb-6 font-semibold"
-                    style="color:{{ section.settings.content_color }}"
-                  >
-                    {{ block.settings.title }}
-                  </p>
-
-                  <ul class="list-none mb-0 footer_menu">
-                    <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
-                      <a
-                        href="{{ routes.all_products_collection_url }}"
-                        rel="nofollow"
-                      >
-                        {{ 'footer.all_collection' | t }}
-                      </a>
-                    </li>
-                    {% for collection in block.settings.collection_list limit: block.settings.link_limit %}
-                      {% if collection != blank %}
-                        <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
+                    <ul class="list-none mb-0 footer_menu">
+                      {% assign menu_list = block.settings.menu_links %}
+                      {% for link in linklists[menu_list].links limit: block.settings.link_limit %}
+                        <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out">
                           <a
-                            href="{{ collection.url }}"
+                            href="{{ link.url }}"
                             rel="nofollow"
-                            data-handle="{{ collection.handle }}"
+                            {% if link.current %}
+                              aria-current="page"
+                            {% endif %}
                           >
-                            {{ collection.title | escape }}
+                            {{ link.title | escape }}
                           </a>
                         </li>
-                      {% endif %}
-                    {% endfor %}
-                  </ul>
-                </li>
-              {% when 'quick_links' %}
-                <div class="md:pl-0 pl-10">
-                  <p class="mb-5 sm:mb-6 font-semibold">Quick Links</p>
-                  <ul>
-                    <li class="sm:pb-6 pb-5  hover:translate-x-2 duration-150 ease-in-out">
-                      <a href="{{ routes.cart_url }}" rel="nofollow">Cart</a>
-                    </li>
-                    <li class="hover:translate-x-2 duration-150 ease-in-out pb-3 ">
-                      <a href="{{ routes.account_url }}" rel="nofollow">Account</a>
-                    </li>
-                  </ul>
-                </div>
-              {% else %}
+                      {% endfor %}
+                    </ul>
+                  </li>
+                {% when 'collection_links' %}
+                  <li class="md:pl-0 pl-10" {{ block.shopify_attributes }}>
+                    <p
+                      class="mb-5 sm:mb-6 font-semibold"
+                      style="color:{{ section.settings.content_color }}"
+                    >
+                      {{ block.settings.title }}
+                    </p>
 
-            {% endcase %}
-          {% endfor %}
+                    <ul class="list-none mb-0 footer_menu">
+                      <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
+                        <a
+                          href="{{ routes.all_products_collection_url }}"
+                          rel="nofollow"
+                        >
+                          {{ 'footer.all_collection' | t }}
+                        </a>
+                      </li>
+                      {% for collection in block.settings.collection_list limit: block.settings.link_limit %}
+                        {% if collection != blank %}
+                          <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
+                            <a
+                              href="{{ collection.url }}"
+                              rel="nofollow"
+                              data-handle="{{ collection.handle }}"
+                            >
+                              {{ collection.title | escape }}
+                            </a>
+                          </li>
+                        {% endif %}
+                      {% endfor %}
+                    </ul>
+                  </li>
+                {% when 'quick_links' %}
+                  <li class="md:pl-0 pl-10">
+                    <p class="mb-5 sm:mb-6 font-semibold">Quick Links</p>
+                    <ul>
+                      <li class="sm:pb-6 pb-5  hover:translate-x-2 duration-150 ease-in-out">
+                        <a href="{{ routes.cart_url }}" rel="nofollow">Cart</a>
+                      </li>
+                      <li class="hover:translate-x-2 duration-150 ease-in-out pb-3 ">
+                        <a href="{{ routes.account_url }}" rel="nofollow">Account</a>
+                      </li>
+                    </ul>
+                  </li>
+                {% else %}
+
+              {% endcase %}
+            {% endfor %}
+          {% endif %}
         </ul>
       </div>
     </div>
@@ -251,7 +260,7 @@
     <div
       class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     >
-      <div class="py-10">
+      <div class="py-10 footer_bottom">
         <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-8">
           <div class="flex xl:items-start items-center gap-8 flex-col 2xl:flex-row">
             <div class="copyright-info flex flex-col xl:items-start items-center">
@@ -488,8 +497,8 @@
       "name": "t:section.footer.blocks.quick_links.name",
       "limit": 1
     },
-    { 
-    "type": "@app"
+    {
+      "type": "@app"
     },
     {
       "name": "Custom Block",
@@ -501,7 +510,7 @@
           "id": "custom_liquid",
           "label": "Custom Block",
           "info": "Add app snippets or other liquid code to create advanced customizations."
-       }
+        }
       ]
     }
   ],

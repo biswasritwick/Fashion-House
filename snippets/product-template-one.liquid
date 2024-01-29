@@ -8,6 +8,10 @@
   .single_product_main svg.stroke path {
     stroke: var(--global-font-color);
   }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 5e86e771f58fc79d8fa24cc5171e6972f8f71a21
   .info_div .info_desc {
     display: none;
   }
@@ -59,7 +63,7 @@
   }
 {% endstyle %}
 <!-- Single Product -->
-<section class="single_product_main xl:py-0 py-5 border-t border-b global_border_color">
+<div class="single_product_main xl:py-0 py-5 border-t border-b global_border_color">
   <div
     class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
     id="single_product_div"
@@ -71,33 +75,26 @@
         id="product_main_left"
       >
         <div class="xl:hidden mobile_images">
-          <div class="swiper singleProductSwiper overflow-hidden mb-6 h-[500px] sm:h-[700px] md:h-[1000px]">
+          <div
+            class="swiper singleProductSwiper overflow-hidden mb-6 h-[500px] sm:h-[700px] md:h-[1000px]"
+          >
             <div class="swiper-wrapper">
-              <div class="swiper-slide" id="variant_slide">
-                <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
-                  {% if product.featured_image != blank %}
-                    {{
-                      product.featured_image
-                      | image_url: width: 2048, height: 2048
-                      | image_tag: class: 'w-full h-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]'
-                    }}
-                  {% else %}
-                    {{
-                      'product-2'
-                      | placeholder_svg_tag: 'h-full w-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px] bg-gray-300'
-                    }}
-                  {% endif %}
-                </div>
-              </div>
               {% for media in product.media %}
-                <div class="swiper-slide">
+                <div
+                  class="swiper-slide"
+                  {% if product.media.first %}
+                    id="variant_slide"
+                  {% endif %}
+                >
                   {% case media.media_type %}
                     {% when 'image' %}
                       <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
                         {{
                           media
                           | image_url: width: 2048, height: 2048
-                          | image_tag: class: 'w-full h-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]'
+                          | image_tag:
+                            class: 'w-full h-full max-h-[500px] click_el sm:max-h-[700px] md:max-h-[1000px]',
+                            loading: 'lazy'
                         }}
                       </div>
                     {% when 'external_video' %}
@@ -202,8 +199,12 @@
                     >
                       {{
                         media
-                        | image_url: width: 2048, height: 2048
-                        | image_tag: class: 'w-full h-full click_el object-cover cursor-pointer'
+                        | image_url: width: 1000, height: 1000
+                        | image_tag:
+                          class: 'w-full h-full click_el object-cover cursor-pointer',
+                          loading: 'lazy',
+                          widths: '150, 350, 540, 800, 1080',
+                          sizes: '(max-width: 540px) 250px, 33vw'
                       }}
                     </div>
                   {% when 'external_video' %}
@@ -252,8 +253,12 @@
                       {{
                         media
                         | media_tag
-                        | image_url: width: 2048, height: 2048
-                        | image_tag: class: 'w-full h-full click_el cursor-pointer'
+                        | image_url: width: 1000, height: 1000
+                        | image_tag:
+                          class: 'w-full h-full click_el cursor-pointer',
+                          loading: 'lazy',
+                          widths: '150, 350, 540, 800, 1080',
+                          sizes: '(max-width: 540px) 250px, 33vw'
                       }}
                     </div>
                 {% endcase %}
@@ -534,7 +539,8 @@
                                       item.image
                                       | image_url: width: 600
                                       | image_tag:
-                                        class: 'w-full h-full max-h-[500px] object-contain my-5 object-center'
+                                        class: 'w-full h-full max-h-[500px] object-contain my-5 object-center',
+                                        loading: 'lazy'
                                     }}
                                   {% endif %}
                                 </p>
@@ -884,9 +890,7 @@
                               assign gift_card_recipient_feature_active = true
                             endif
 
-                            assign show_dynamic_checkout = false
                             if gift_card_recipient_feature_active == false
-                              assign show_dynamic_checkout = true
                             endif
                           %}
                           {%- if gift_card_recipient_feature_active -%}
@@ -1005,6 +1009,7 @@
       </div>
     </div>
   </div>
+  </div>
 
   {%- liquid
     if product.selected_or_first_available_variant.featured_media
@@ -1058,12 +1063,11 @@
       ]
     }
   </script>
-</section>
+</div>
 
 <script
   defer
 >
-  
 
 const infoDivs = document.querySelectorAll('.info_title');
 

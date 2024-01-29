@@ -467,12 +467,12 @@ if (ariaDropdown) {
           }
         } else {
           if (dropdown.classList.contains("aria-hidden-active")) {
-            dropdownDiv.querySelectorAll("a,button,iframe,input,textarea").forEach(item => {
+            dropdownDiv.querySelectorAll("a,button,iframe,input,textarea,.filter-check-box,.checkbox-input,.filter-summary").forEach(item => {
               item.setAttribute("tabindex", "-1")
 
             })
           } else {
-            let dropdownDivItems = dropdownDiv.querySelectorAll("a,button,iframe,input,textarea")
+            let dropdownDivItems = dropdownDiv.querySelectorAll("a,button,iframe,input,textarea,.filter-check-box,.checkbox-input,.filter-summary")
             dropdownDivItems.forEach(item => {
               item.setAttribute("tabindex", "0")
               dropdownDivItems[0].focus();
@@ -541,8 +541,36 @@ if (inputSecondary) {
         input.style.outlineWidth = "0px"
       }
     })
+
   })
 }
+
+//  Zoom on Image Hover
+
+$(".zoom-image")
+  // tile mouse actions
+  .on("mouseover", function () {
+    $(this)
+      .children("img")
+      .css({ transform: "scale(" + $(this).attr("data-scale") + ")" });
+  })
+  .on("mouseout", function () {
+    $(this)
+      .children("img")
+      .css({ transform: "scale(1)" });
+  })
+  .on("mousemove", function (e) {
+    $(this)
+      .children("img")
+      .css({
+        "transform-origin":
+          ((e.pageX - $(this).offset().left) / $(this).width()) * 100 +
+          "% " +
+          ((e.pageY - $(this).offset().top) / $(this).height()) * 100 +
+          "%"
+      });
+  });
+
 
 // Accessibility Focused
 
@@ -666,3 +694,75 @@ window.Shopify.loadFeatures([
     onLoad: setupShopifyXr,
   },
 ]);
+
+// Fliter click event
+
+function filterButtonClick() {
+  let filterBtns = document.querySelectorAll('.filter-check-box,.checkbox-input');
+
+  if (filterBtns) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('keyup', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          btn.querySelector('input').click();
+        }
+      });
+    });
+  }
+}
+
+filterButtonClick();
+
+function featuredSwiper() {
+  let divs = document.querySelectorAll(".featured_product_section")
+
+  divs.forEach((div, index) => {
+
+    div.querySelector(".singleProductThumbs").setAttribute("data-index", index)
+    div.querySelector(".singleProductSwiper").setAttribute("data-index", index)
+
+    const swiperSingleThumbs = new Swiper(`.singleProductThumbs[data-index='${index}']`, {
+      slidesPerView: div.querySelector(".singleProductThumbs").getAttribute("data-col"),
+      spaceBetween: 10,
+      freeMode: true,
+      watchSlidesProgress: true,
+    });
+    const swiperSingle = new Swiper(`.singleProductSwiper[data-index='${index}']`, {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      observer: true,
+      observeParents: true,
+      loop: false,
+      navigation: {
+        nextEl: '.singleProductSwiper .swiper-button-next',
+        prevEl: '.singleProductSwiper .swiper-button-prev',
+      },
+      autoplay: {
+        delay: 3000,
+      },
+      thumbs: {
+        swiper: swiperSingleThumbs,
+      },
+    });
+
+    // Variant Option for Slider
+
+    let variantBtns = div.querySelectorAll(".product_options input[type='radio']");
+    let variantDropdowns = div.querySelectorAll('select.product-variant-dropdown');
+
+    if (variantBtns && variantDropdowns) {
+      variantBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          swiperSingle.slideTo(0);
+        });
+      });
+      variantDropdowns.forEach((select) => {
+        select.addEventListener('change', (e) => {
+          swiperSingle.slideTo(0);
+        });
+      });
+    }
+  })
+}
+
+featuredSwiper();

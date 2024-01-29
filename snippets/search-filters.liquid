@@ -34,7 +34,7 @@
 
     {%- for filter in search.filters -%}
       <details>
-        <summary class="cursor-pointer font-semibold mb-5">
+        <summary class="cursor-pointer font-semibold mb-5 filter-summary" tabindex="-1">
           <div>{{ filter.label }}</div>
         </summary>
         <div class="filter_group">
@@ -93,7 +93,13 @@
                   <li class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}checkbox-filter{% endif %}">
                     {% assign color_swatch = filter_value.label | append: '.jpg' %}
                     <label for="Filter-{{ filter.param_name }}-{{ forloop.index }}" data="{{ filter_value.label }}">
-                      <span {% if filter.label == 'Color' %} class="color-input checkbox-input" {% else %} class="checkbox-input" {% endif -%}>
+                      <span
+                        {% if filter.label == 'Color' %}
+                          class="color-input checkbox-input"
+                        {% else %}
+                          class="checkbox-input"
+                        {% endif -%}
+                      >
                         <input
                           type="checkbox"
                           @change="$dispatch('filter-updated')"
@@ -110,7 +116,7 @@
                         {% if filter.label == 'Color' %}
                           <span class="color-shape" style="background:url('{{ color_swatch | file_img_url }}');"></span>
                         {% else %}
-                        {%- render 'icon-check', class: 'w-3 h-3' -%}
+                          {%- render 'icon-check', class: 'w-3 h-3' -%}
                         {% endif %}
                       </span>
                       <span>
@@ -131,8 +137,12 @@
                                 {{ color }} {{ angle }}deg{%- assign angle = angle | plus: angle_increment %} {{ angle }}deg{%- unless forloop.last %}, {%- endunless -%}
                               {%- endfor -%}
                             {%- endcapture -%}
-                            <span style=" width: 25px; height: 25px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
-                                background: conic-gradient({{ conic_gradient }}); transform: rotateZ({{ rotation }});"></span>
+                            <span
+                              style="
+                                width: 25px; height: 25px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+                                background: conic-gradient({{ conic_gradient }}); transform: rotateZ({{ rotation }});
+                              "
+                            ></span>
                           {%- when 'image' -%}
                             {{
                               filter_value.display.value
@@ -195,7 +205,6 @@
                 </div>
               </div>
 
-
               <div class="filter-group-display__submit text-btn">
                 {% render 'btn-secondary', src: 'Apply', type: 'submit' %}
               </div>
@@ -227,7 +236,9 @@
           {%- else -%}
             {%- for filter_value in filter.active_values -%}
               <div class="filter-active">
-                <a href="{{ filter_value.url_to_remove }}"> <p>{{ filter.label }}: {{ filter_value.label }}</p></a>
+                <a href="{{ filter_value.url_to_remove }}">
+                  <p>{{ filter.label }}: {{ filter_value.label }}</p>
+                </a>
               </div>
             {%- endfor -%}
           {%- endif -%}
