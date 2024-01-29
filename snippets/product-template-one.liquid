@@ -8,7 +8,10 @@
   .single_product_main svg.stroke path {
     stroke: var(--global-font-color);
   }
+<<<<<<< HEAD
+=======
 
+>>>>>>> 5e86e771f58fc79d8fa24cc5171e6972f8f71a21
   .info_div .info_desc {
     display: none;
   }
@@ -338,7 +341,7 @@
                           </div>
                         </div>
                       {% when 'model' %}
-                        <div>
+                        
                           <div class="slide-inner">
                             <div
                               class="product-single__media model_div relative h-full overflow-hidden"
@@ -347,19 +350,8 @@
                               {{ media | model_viewer_tag: class: 'w-full h-[300px] lg:h-[520px]' }}
                             </div>
                           </div>
-                          <div class="ar-button">
-                            <button
-                              data-shopify-xr
-                              data-shopify-model3d-id="{{ media.id }}"
-                              data-shopify-title="{{ product.title | escape }}"
-                              data-shopify-xr-hidden
-                              class="flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary min-w-[240px] h-[52px]"
-                            >
-                              <div class="overlay"></div>
-                              <div class="text">View in your space</div>
-                            </button>
-                          </div>
-                        </div>
+
+                        
                       {% else %}
                         <div class="slide-inner">
                           <div
@@ -385,7 +377,7 @@
         </div>
       </div>
       <div class="col-span-12 lg:col-span-5 2xl:col-span-6 flex justify-start flex-col text-left 2xl:p-10 xl:p-5 relative">
-        <div id="product_main_right" class="overflow-auto 2xl:h-[800px] lg:h-[767px] h-auto pr-2 sticky top-24 left-0">
+        <div id="product_main_right" class="overflow-auto 2xl:h-[800px] lg:h-[767px] h-auto pr-2 sticky top-24 left-0 scrollbar-none">
           <div class="single_product_div flex flex-col gap-[20px] text-left">
             <!-- form content -->
             <div class="product-block-wrapper">
