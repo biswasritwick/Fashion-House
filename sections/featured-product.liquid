@@ -298,7 +298,7 @@
                     endif
                     assign offer = current_selling_plan_allocation | default: current_variant
                   %}
-                  <div class="flex flex-col gap-5" {% assign full_url = request.host | append: request.path %}>
+                  <div class="flex flex-col gap-5">
                     {% for block in section.blocks %}
                       {% case block.type %}
                         {% when 'title' %}
