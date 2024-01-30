@@ -12,18 +12,20 @@
     >
       {% render 'icon-minus' %}
     </button>
-    <input
-      class="{{ class }} quantity max-w-[40px] !border-none !bg-transparent h-full !m-0 focus:!outline-none"
-      type="number"
-      {% if id != ' blank' %}
-        id="{{ id }}"
-      {% endif %}
-      name="{% if name != blank %}{{ name }}{% else %}quantity{% endif %}"
-      value="{% if value != blank %}{{ value }}{% else %}1{% endif %}"
-      min="1"
-      max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
-    >
-    <label for="{{ id }}" hidden>Quantity</label>
+    <div>
+      <input
+        class="{{ class }} quantity max-w-[40px] !border-none !bg-transparent h-full !m-0 focus:!outline-none"
+        type="number"
+        {% if id != ' blank' %}
+          id="{{ id }}"
+        {% endif %}
+        name="{% if name != blank %}{{ name }}{% else %}quantity{% endif %}"
+        value="{% if value != blank %}{{ value }}{% else %}1{% endif %}"
+        min="1"
+        max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
+      >
+      <label for="{{ id }}" class="!text-[0px]">Quantity</label>
+    </div>
     <button
       type="button"
       class="increase h-full bg-transparent outline-none cursor-pointer"

@@ -240,14 +240,14 @@
                       data-handle="{{ link.handle }}"
                       class="menu-link inline-flex items-center gap-2 w-fit justify-between xl:justify-start xl:w-auto duration-300 ease-in-out aria-hidden overflow-hidden"
                     >
-                      <h3 class="link_text duration-300 ease-in-out delay-200 flex items-center">
+                      <p class="link_text duration-300 ease-in-out delay-200 h3 flex items-center">
                         <span class="w-1/2 {% if link.links != blank -%}mobile-icon flex{% else %}hidden{%- endif %} dropdown-icon rotate-[-90deg] xl:rotate-0 w-fit h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn duration-200 ease-in-out">
                           {%- render 'icon-arrow',
                             class: 'w-4 xl:w-5 h-auto ml-0 stroke ease-in-out duration-300 xl:translate-x-10 rotate-90 xl:rotate-0'
                           -%}
                         </span>
                         {{- link.title -}}
-                      </h3>
+                      </p>
                     </a>
                     {% if forloop.index == 1 %}
                       {% if section.settings.link_icon_1 != blank %}
