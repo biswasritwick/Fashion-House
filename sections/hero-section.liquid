@@ -72,11 +72,15 @@
                       style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
                     ></span>
                     <div>
-                      <h2 class="z-10 relative px-10" style="color:{{ block.settings.color }}!important;">
+                      <h2 class="z-10 relative px-10 llp-text" style="color:{{ block.settings.color }}!important;">
                         {{ block.settings.title }}
                       </h2>
                       {% if block.settings.button != blank %}
-                        <a class="z-10 relative" href="{{ block.settings.button_url }}" rel="nofollow">
+                        <a
+                          class="z-10 relative flex justify-center"
+                          href="{{ block.settings.button_url }}"
+                          rel="nofollow"
+                        >
                           {% render 'btn-secondary', src: block.settings.button %}
                         </a>
                       {% endif %}
@@ -251,7 +255,7 @@
           "id": "button",
           "label": "t:section.hero-section.blocks.settings.button",
           "default": "Button",
-          "info": "Type something to add button in this section block"
+          "info": "t:section.hero-section.blocks.settings.show_button"
         },
         {
           "type": "url",

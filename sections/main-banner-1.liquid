@@ -20,7 +20,10 @@
     }
   }
 {% endstyle %}
-<section class="shopify-section-{{ section.id }} main-banner-1">
+<section
+  class="shopify-section-{{ section.id }} main-banner-1"
+  data-handle="{{ product.selected_variant.url | default: product.url | prepend: request.origin }}"
+>
   <div class="relative {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} md:py-10 py-5 md:px-10 mx-auto">
     <div class="lg:grid lg:grid-cols-12 flex flex-col-reverse gap-10 w-full">
       <div class="lg:col-span-6 col-span-12 flex flex-col lg:gap-10 gap-5">
@@ -38,7 +41,8 @@
                       block.settings.image
                       | image_url: width: 1000
                       | image_tag:
-                        class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out'
+                        class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out',
+                        loading: 'lazy'
                     }}
 
                   {% else %}
@@ -65,7 +69,8 @@
                       block.settings.image
                       | image_url: width: 1000
                       | image_tag:
-                        class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out'
+                        class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out',
+                        loading: 'lazy'
                     }}
                   {% else %}
                     {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-gray-300' }}
@@ -123,6 +128,12 @@
       "unit": "px"
     },
     {
+      "type": "text",
+      "id": "banner_text",
+      "label": "t:section.main-banner-1.settings.banner_text",
+      "default": "Modern"
+    },
+    {
       "type": "color",
       "id": "background_color",
       "label": "t:section.main-banner-1.settings.background_color"
@@ -131,12 +142,6 @@
       "type": "color",
       "id": "content_color",
       "label": "t:section.main-banner-1.settings.content_color"
-    },
-    {
-      "type": "text",
-      "id": "banner_text",
-      "label": "t:section.main-banner-1.settings.banner_text",
-      "default": "Modern"
     }
   ],
   "blocks": [

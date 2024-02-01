@@ -50,13 +50,16 @@ html {
 html,
 body {
   width: 100%;
-  overflow-x:clip;
   font-family: var(--body-font-family);
   font-size:var(--p-font-size);
   color: var(--global-font-color);
   background-color: var(--body-background);
   background: var(--gradient-background) !important;
   scroll-behavior: smooth;
+}
+
+body{
+  overflow-x: clip;
 }
 
 section{
@@ -67,32 +70,32 @@ section.sectionanimation{
   opacity: 1;
 }
 
-h1{
+h1,.h1{
   font-family: var(--header-font-family);
   font-size:var(--h1-font-size) !important;
   font-weight: 400;
 }
-h2{
+h2,.h2{
   font-family: var(--header-font-family);
   font-size:var(--h2-font-size) !important;
   font-weight: 400;
 }
-h3{
+h3,.h3{
   font-family: var(--header-font-family);
   font-size:var(--h3-font-size) !important;
   font-weight: 400;
 }
-h4{
+h4,.h4{
   font-family: var(--header-font-family);
   font-size:var(--h4-font-size) !important;
   font-weight: 400;
 }
-h5{
+h5,.h5{
   font-family: var(--header-font-family);
   font-size:var(--h5-font-size) !important;
   font-weight: 400;
 }
-h6{
+h6,.h6{
   font-family: var(--body-font-family);
   font-size:var(--h6-font-size) !important;
   font-weight: 400;
@@ -151,6 +154,13 @@ input,input[type="submit"],textarea{
 .input_secondary{
   outline-style: solid;
   outline-width: 0;
+  outline-offset: .25rem;
+}
+
+input:focus-visible,textarea:focus-visible,.input_secondary:focus-visible,select:focus-visible{
+  outline-width:1px !important;
+  outline-color: var(--global-font-color);
+  outline-offset: .25rem;
 }
 
 input::placeholder,textarea::placeholder{
@@ -248,7 +258,13 @@ form label{
   color: var(--form-label-color);
   display: block;
 }
-
+.single-product-border-color{
+  border-color: var(--form-border-color);
+}
+.single-product-border-color .arrow-down path{
+  stroke: var(--global-font-color);
+  fill: none !important;
+}
 .contain {
   max-width: 1170px !important;
 }
@@ -275,6 +291,9 @@ textarea{
   border-width: 1px;
 }
 
+
+
+
 .star-icon path{
   stroke: var(--global-font-color) !important;
 }
@@ -293,16 +312,11 @@ textarea{
 
 *::-webkit-scrollbar{
   width: 10px;
-  border-radius: var(--button-radius);
   padding: 0 1px;
 }
 
-*::-webkit-scrollbar-track {
-  border-radius: var(--button-radius);
-}
 *::-webkit-scrollbar-thumb {
   background-color: var(--global-font-color);
-  border-radius: var(--button-radius);
   transition: .3s ease;
 }
 *::-webkit-scrollbar-thumb:hover {
@@ -449,6 +463,10 @@ header.search-active:after{
 }
 header.hamburger-active .nav-logo,header.sticky-active .nav-logo{
   display:flex !important;
+}
+
+.nav-logo img{
+  width: 100%;
 }
 
 header.hamburger-active > nav{
@@ -810,6 +828,10 @@ input[type=checkbox]:focus,input[type=radio]:focus{
   opacity: 1;
 }
 
+.llp-text{
+  font-display: swap !important;
+}
+
 /* Quick View */
 
 #quickView{
@@ -889,6 +911,12 @@ transition: .5s;
 }
 .quickview_icon:hover .icon2::after{
   transform: scale(1);
+}
+
+/* Zoom Image */
+
+.zoom-image img{
+  transition: .5s ease;
 }
 
 /* Quickview */
@@ -1149,6 +1177,13 @@ summary::marker{
   height: 5px !important;
 }
 
+#addSaleTag{
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: var(--variant-pill-radius);
+  background-color: var(--theme-primary-color);
+  color: var(--body-background);
+}
 
 /* Banner */
 
@@ -1160,6 +1195,15 @@ summary::marker{
 
 svg.prev-arrow{
   transform: rotate(180deg);
+}
+
+.product_option .option_main:not(.hasStock){
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.product_option .option_main label.disabled{
+  opacity: .4;
 }
 
 .product-single__media img{
@@ -1177,6 +1221,19 @@ svg.prev-arrow{
   height: 520px;
 
 }
+
+
+.ar-button{
+  display: none!important;
+}
+
+@media screen and (max-width:980px){ 
+  .ar-button{
+    display: flex!important;
+  }
+}
+
+
 
 .product_item_main .product_option{
   overflow-x: auto;
@@ -1526,6 +1583,20 @@ svg.prev-arrow{
   outline: 1px solid #828282;
   width: 24px;
   height: 24px;
+  position: relative;
+}
+
+.color_swatch label .label-inner:after{
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleY(1.5);  
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .color_swatch input ~ label:after{
@@ -1547,7 +1618,18 @@ svg.prev-arrow{
 opacity: .3;
 }
 
+.ar-button{
+  position: absolute;
+    left: 0;
+    bottom: 20px;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
 
+.product_item_main .options > .color_swatch:nth-child(n+4){
+  display: none !important;
+}
 
 /* Collection Page */
 
@@ -1745,6 +1827,17 @@ display: none;
   justify-content: start;
   width: 200px;
 }
+.quantity-counter-main small{
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 5px 0;
+  color: red;
+  text-align: center;
+  opacity: 0;
+}
+
 .quantity-counter .inner-wrapper,.quantity-counter-main .inner-wrapper,.quantity-counter .main {
   border: 1px solid var(--form-border-color);
   border-radius: var(--form-input-radius);
@@ -1781,3 +1874,188 @@ input[type="number"] {
   border-inline: inherit;
 }
 
+/* Recipient form */
+
+.recipient-form {
+  --recipient-checkbox-margin-top: 0.6rem;
+  display: block;
+  position: relative;
+}
+
+.recipient-form-field-label {
+  margin: 10px 0;
+}
+
+.recipient-form-field-label--space-between {
+  display: flex;
+  justify-content: space-between;
+}
+
+.recipient-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+  width: fit-content;
+}
+
+.gift-card-form-link{
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.gift-card-form-link:hover{
+  text-decoration-thickness: 2px;
+}
+
+.recipient-form > input[type='checkbox'] {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.recipient-fields__field {
+  margin-bottom: 20px;
+}
+
+.recipient-fields .field__label {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.recipient-form .icon-checkmark{
+  width: 24px !important;
+  height: 24px !important;
+  padding: 4px;
+  position: relative;
+  border: 1px solid var(--global-font-color);
+  z-index: 5;
+}
+
+.customer {
+  margin-bottom: 20px;
+}
+
+.recipient-form .icon-checkmark svg{
+  opacity: 0;
+  visibility:hidden ;
+  width: 100%;
+  height: 100%;
+  transition: .3s ease;
+}
+
+.recipient-form > input[type='checkbox']:checked + label .icon-checkmark svg{
+  opacity: 1;
+  visibility: visible;
+}
+
+.recipient-fields {
+display: none;
+}
+
+input.field__input,textarea.field__input {
+  border-width: 1px;
+  padding: 8px 16px;
+  width: 100% !important;
+  border-color: var(--color-form-input-border) !important;
+  border-radius: 0 !important;
+}
+
+.recipient-fields hr {
+  margin: 1rem auto;
+}
+
+.recipient-form > input[type='checkbox']:checked ~ .recipient-fields {
+  display: block;  
+}
+.recipient-form > input[type='checkbox']:not(:checked, :disabled) ~ .recipient-fields,
+.recipient-email-label {
+  display: none;
+}
+
+.recipient-email-label.required,
+.recipient-email-label.optional {
+  display: inline;
+}
+
+.recipient-form ul {
+  line-height: 1.5;
+  padding-left: 2rem;
+  text-align: left;
+}
+
+.recipient-form ul a {
+  display: inline;
+}
+
+.recipient-form .error-message::first-letter {
+  text-transform: capitalize;
+}
+
+@media screen and (forced-colors: active) {
+  .recipient-fields > hr {
+    border-top: 1px solid rgba(0,0,0,.6);
+  }
+
+  .recipient-checkbox > svg {
+    background-color: inherit;
+    border: 1px solid rgba(0,0,0,.6);
+  }
+
+  .recipient-form > input[type='checkbox']:checked + label .icon-checkmark {
+    border: none;
+  }
+}
+
+/* Page Section */
+
+.page-inner{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin:0 auto 40px;
+  text-align: center;
+  max-width: 980px;
+}
+
+.page-image{
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.page-image img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-image svg{
+  width: 100%;
+  height: 100%;
+  background-color: #ccc;
+}
+
+.page-description,.page-description *{
+line-height: 1.8 ;
+}
+
+.copyright a{
+text-decoration: underline;
+}
+
+.copyright a:hover{
+  text-decoration: none;
+  }
+
+
+  .pickup-availability-preview .icon path {
+    fill: #108043!important
+  }

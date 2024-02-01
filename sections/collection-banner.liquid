@@ -46,29 +46,47 @@
 {% endstyle %}
 
 {% assign collection = section.settings.collection %}
-<section id="collection-{{ section.id }}-banner" class="section collection-banner overflow-hidden relative scroll-animation">
+<section
+  id="collection-{{ section.id }}-banner"
+  class="section collection-banner overflow-hidden relative scroll-animation"
+>
   <span class="w-full h-full absolute left-0 top-0">
     {% if section.settings.image != blank or collection.image != blank %}
       {% if section.settings.image != blank %}
         {{
           section.settings.image
           | image_url: width: 1000
-          | image_tag: class: 'w-full h-full object-cover object-center'
+          | image_tag: class: 'w-full h-full object-cover object-center', loading: 'lazy'
         }}
       {% else %}
-        {{ collection.image | image_url: width: 1000 | image_tag: class: 'w-full h-full object-cover object-center' }}
+        {{
+          collection.image
+          | image_url: width: 1000
+          | image_tag: class: 'w-full h-full object-cover object-center', loading: 'lazy'
+        }}
       {% endif %}
     {% else %}
       {{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
     {% endif %}
   </span>
-  <span class="absolute top-0 left-0 w-full h-full z-20" style="background:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"></span>
+  <span
+    class="absolute top-0 left-0 w-full h-full z-20"
+    style="background:{{ section.settings.overlay_color }};opacity:calc({{ section.settings.overlay_opacity }}/10);"
+  ></span>
 
-  <div id="section_height" class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40">
+  <div
+    id="section_height"
+    class="mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-40"
+  >
     {% if section.settings.image != blank %}
       {% assign collection = section.settings.collection %}
-      <div class="flex flex-col gap-[20px] banner-inner" style=" text-align:{{ section.settings.text_align }};
-          align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};">
+      <div
+        class="flex flex-col gap-[20px] banner-inner"
+        style="
+          text-align:{{ section.settings.text_align }};
+          align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
+        "
+      >
         {% if section.settings.custom_title != blank %}
           <span class="section-title">{{ section.settings.custom_title }}</span>
         {% else %}
@@ -81,12 +99,19 @@
         </div>
       </div>
     {% else %}
-      <div class="flex flex-col gap-[20px] banner-inner"
-        style=" text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
-          align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
-        data-handle="{{ collection.handle }}">
+      <div
+        class="flex flex-col gap-[20px] banner-inner"
+        style="
+          text-align:{% case section.settings.text_align %}{% when 'left' %}left{% when 'center' %}center{% when 'right' %}right{% endcase %};
+          align-items:{% case section.settings.text_align %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% endcase %};
+        "
+        data-handle="{{ collection.handle }}"
+      >
         {% if section.settings.title == true %}
-          <h2 style="color:{{ section.settings.text_color }};" class="text-center leading-none{% if section.settings.text_align == "center" %} md:text-center {% elsif section.settings.text_align == "right" %} md:text-right {% else %} md:text-left {% endif %} ">
+          <h2
+            style="color:{{ section.settings.text_color }};"
+            class="text-center leading-none{% if section.settings.text_align == "center" %} md:text-center {% elsif section.settings.text_align == "right" %} md:text-right {% else %} md:text-left {% endif %} "
+          >
             {% if collection.title %}
               {{ collection.title }}
             {% else %}
@@ -95,7 +120,10 @@
           </h2>
         {% endif %}
         {% if section.settings.description == true %}
-          <span class="max-w-[34rem] inline-block md:text-base text-sm banner-desc" style="color:{{ section.settings.text_color }};">
+          <span
+            class="max-w-[34rem] inline-block md:text-base text-sm banner-desc"
+            style="color:{{ section.settings.text_color }};"
+          >
             {% if collection.description %}
               {{ collection.description | truncatewords: 25 }}
             {% else %}
@@ -158,6 +186,10 @@
       "id": "custom_title",
       "label": "t:section.collection-banner.settings.custom_title",
       "default": "<h3>Formal wears Up to</h3>"
+    },
+    {
+      "type": "header",
+      "content": "t:section.collection-banner.settings.header.collection"
     },
     {
       "type": "checkbox",

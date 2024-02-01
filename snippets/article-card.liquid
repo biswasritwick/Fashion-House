@@ -87,7 +87,11 @@
           </p>
         {%- endif %}
         {% if show_author == true %}
-          <p class="font-normal text-base">By {{ article.author -}}</p>
+          <p class="font-normal text-base flex flex-col gap-2">By {{ article.author -}} 
+            {% if article.comments_count > 0 and blog.comments_enabled? %}
+              <span>Reviews: {{ article.comments_count }}</span>
+            {% endif %}
+          </p>
         {%- endif -%}
       </div>
     </div>

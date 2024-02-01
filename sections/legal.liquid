@@ -1,20 +1,15 @@
 {% style %}
-
-
     #legal{
       margin-bottom: {{ section.settings.margin_bottom }}px;
       }
 
-    
+
   @media screen and (max-width:767px) {
     #legal{
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px;
       }
   }
-
-
 {% endstyle %}
-
 
 <section id="legal" class="">
   <div class="flex flex-col gap-10">

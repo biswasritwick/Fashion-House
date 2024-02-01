@@ -24,7 +24,7 @@
                 {% if block.settings.icon != blank %}
                   {{
                     block.settings.icon
-                    | image_url: width: 1400
+                    | image_url: width: 500
                     | image_tag:
                       class: 'object-contain w-full h-full max-h-[60px] md:max-h-[80px] brightness-0 hover:brightness-100 mx-auto duration-300 ease'
                   }}
@@ -33,6 +33,10 @@
                 {% endif %}
               </figure>
             </li>
+          {% when 'liquid' %}
+            {{ block.settings.custom_liquid }}
+          {% when '@app' %}
+            {% render block %}
           {% else %}
 
         {% endcase %}
@@ -67,7 +71,7 @@
     {
       "type": "text",
       "id": "section_heading",
-      "label": "t:section.brands.settings.section_margin_section_heading"
+      "label": "t:section.brands.settings.section_heading"
     }
   ],
   "blocks": [
@@ -79,7 +83,24 @@
         {
           "type": "image_picker",
           "id": "icon",
-          "label": "t:section.brands.blocks.settings.icon"
+          "label": "t:section.brands.blocks.settings.icon",
+          "info": "t:section.brands.blocks.settings.size"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "name": "Custom Block",
+      "type": "liquid",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "Custom Block",
+          "info": "Add app snippets or other liquid code to create advanced customizations."
         }
       ]
     }

@@ -69,22 +69,19 @@
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto flex">
     <aside
       id="collection_sidebar"
-      class="sidebar sidebar-hidden overflow-hidden z-10 h-auto duration-500 ease-in-out flex-shrink-0"
+      class="sidebar sidebar-hidden overflow-auto scrollbar-none z-10 h-auto duration-500 ease-in-out flex-shrink-0"
       style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
     >
-      <div
-        class="relative w-full md:w-[400px] z-10 p-[20px] xl:p-0"
-        id="sidebar_inner"
-      >
+      <div class="relative w-full md:w-[400px] z-10 p-[20px] xl:p-0" id="sidebar_inner">
         <div class="filter_inner flex flex-col gap-7 max-h-[700px] h-full overflow-auto lg:overflow-visible scrollbar-none lg:pr-10 pr-0">
           <div class="sidebar-title flex items-center justify-between w-full z-40 -mb-5">
             <p class="flex items-center gap-2 !text-lg font-semibold">
               {%- render 'icon-filter', class: 'w-5 h-5 stroke' -%}
               Filters
             </p>
-            <span class="cursor-pointer" id="sidebar_close">
+            <button type="button" class="cursor-pointer" id="sidebar_close">
               {% render 'icon-close-thin', class: 'w-[20px] h-[20px]' %}
-            </span>
+            </button>
           </div>
           <div
             class="pt-6"
@@ -109,6 +106,10 @@
                       document.querySelector('#collectionTitle').innerHTML = title;
                       history.replaceState(null,null, '/collections/' + handle);
                       filterRange();
+                      document.querySelectorAll('.filter-check-box').forEach(button => {
+                        button.setAttribute('tabindex', 0)
+                      });
+                      filterButtonClick();
                       document.querySelectorAll('#productGridContainer .quick_view_btn').forEach((btn,index)=>{
                btn.addEventListener('click',(e)=>{
                  let quickViewModal = document.querySelector('#quickView')
@@ -135,7 +136,7 @@
               <fieldset>
                 <legend class="flex items-center justify-between">
                   <div>
-                    <span class="font-semibold">{{ 'main-collection.filter_collection' | t }}:</span>
+                    <span class="font-semibold">{{ 'main-collection.filter_collection' | t }}</span>
                   </div>
                 </legend>
 

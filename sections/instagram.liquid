@@ -36,7 +36,8 @@
                       block.settings.image
                       | image_url: width: 1000
                       | image_tag:
-                        class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out object-top'
+                        class: 'object-cover w-full h-full group-hover/image:scale-110 card duration-500 ease-in-out object-top',
+                        loading: 'lazy'
                     }}
                   {% else %}
                     {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-gray-300 brightness-75' }}
@@ -51,7 +52,7 @@
     </div>
     <div class="mt-10 flex justify-center items-center">
       <div class="text-center">
-        <p>{{ 'instagram.follow_us_instagram' | t }} </p>
+        <p>{{ 'instagram.follow_us_instagram' | t }}</p>
         <a class="font-semibold" rel="nofollow" href="{{ section.settings.social_url }}">
           {% render 'hover-link', src: section.settings.social_tag, class: 'inline-block' %}
         </a>

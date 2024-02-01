@@ -57,6 +57,11 @@
                         >
                           {{- article.author -}}
                         </span>
+                        <span>
+                            {%- if article.comments_count > 0 and blog.comments_enabled? -%}
+                              <span>Reviews: {{ article.comments_count }}</span>
+                            {%- endif -%}
+                        </span>
                       {% endif %}
                     </span>
                   {% endif %}
@@ -84,7 +89,7 @@
               <span
                 class=" text-justify article-content"
               >
-                {{ article.content }}
+                {{ article.excerpt_or_content }}
               </span>
             {% when 'article_share' %}
               <button type="button" class="flex items-center gap-2 share_main cursor-pointer w-fit">
@@ -108,7 +113,7 @@
                     <div class="border-b py-3 mb-3">
                       <h4 class=" ">{{ comments.author }}</h4>
                       <span class="opacity-80 my-3  inline-block">
-                        {{- comments.created_at | date: format: 'default' -}}
+                        {{- comments.created_at | date: format: 'date_at_time' -}}
                       </span>
                       <div class="">
                         <p>{{ comments.content }}</p>
@@ -132,7 +137,7 @@
               <div class="w-full">
                 <label for="firstname" class="">{{ 'main-contact.first_name' | t }}</label>
                 <input
-                  class="w-full pl-4 py-[12px] rounded-[6px] mt-2"
+                  class="w-full pl-4 py-[12px] rounded-[6px] mt-2 border"
                   id="comment_author"
                   name="comment[author]"
                   type="text"
@@ -143,7 +148,7 @@
               <div class="w-full ">
                 <label for="email" class="">{{ 'main-contact.email' | t }}</label>
                 <input
-                  class="w-full pl-4 py-[12px] rounded-[6px] mt-2"
+                  class="w-full pl-4 py-[12px] rounded-[6px] mt-2 border"
                   id="comment_email"
                   name="comment[email]"
                   type="email"
@@ -173,6 +178,37 @@
     </div>
   </div>
 </section>
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "articleBody": {{ article.content | strip_html | json }},
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": {{ request.origin | append: page.url | json }}
+    },
+    "headline": {{ article.title | json }},
+    {% if article.excerpt != blank %}
+      "description": {{ article.excerpt | strip_html | json }},
+    {% endif %}
+    {% if article.image %}
+      "image": [
+        {{ article | image_url: width: 1920 | prepend: "https:" | json }}
+      ],
+    {% endif %}
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "author": {
+      "@type": "Person",
+      "name": {{ article.author | json }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    }
+  }
+</script>
 
 {% schema %}
 {
@@ -249,10 +285,7 @@
 }
 {% endschema %}
 
-<script
-  defer
->
-  
+<script defer >
 let article = {{ article | json }}
   const shareData = {
     title: '',
@@ -268,3 +301,4 @@ let article = {{ article | json }}
     }
   });
 </script>
+

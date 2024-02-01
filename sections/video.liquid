@@ -44,7 +44,7 @@
       {% if section.settings.demo_video != blank %}
         {{
           section.settings.demo_video
-          | video_tag: class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: false
+          | video_tag: class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: true
         }}
       {% else %}
         {% if section.settings.video_url.id != blank %}
@@ -173,11 +173,11 @@
     {
       "name": "t:section.video.presets.name",
       "settings": {
-        "background_image": "",
+        "background_image": "shopify:\/\/shop_images\/video-feature-img.jpg",
         "overlay_opacity": 4,
         "overlay_color": "#000000",
         "demo_video": "",
-        "video_url": "",
+        "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
         "container_height": 800,
         "margin_top": 0,
         "margin_bottom": 0

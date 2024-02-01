@@ -3,8 +3,8 @@
     width: 40px;
     display: flex;
     height: 40px;
-    bottom: 60px;
-    right: 20px;
+    bottom: 40px;
+    right: 8px;
     align-items: center;
     justify-content: center;
     border-radius: 100%;
@@ -45,7 +45,11 @@
     }
   }
 {% endstyle %}
-<div id="product_sticky_main" class="fixed flex justify-center items-center py-[10px] bottom-0 right-0 w-full z-[899]" style="background-color: {{ section.settings.bar_bg }};">
+<div
+  id="product_sticky_main"
+  class="fixed flex justify-center items-center py-[10px] bottom-0 right-0 w-full z-[899]"
+  style="background-color: {{ section.settings.bar_bg }};"
+>
   <div class="absolute right-5 top-0 flex justify-center items-center h-full iconBox">
     {% render 'icon-close-thin', class: 'w-4 h-4 cursor-pointer close_sticky z-50 ease-in-out duration-150' %}
   </div>
@@ -54,7 +58,11 @@
       <div class="flex items-center gap-3">
         <figure class="w-[80px] h-[100px] overflow-hidden relative">
           {% if product.featured_image != blank %}
-            {{ product.featured_image | image_url: width: 100 | image_tag: class: 'w-full h-full object-cover' }}
+            {{
+              product.featured_image
+              | image_url: width: 100
+              | image_tag: class: 'w-full h-full object-cover', loading: 'lazy'
+            }}
           {% else %}
             {{ 'product-1' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
           {% endif %}
@@ -68,16 +76,23 @@
           </p>
         </div>
       </div>
-      <div class="flex items-center gap-6 xl:gap-10 2xl:gap-20">
+      <div class="flex items-center gap-6 xl:gap-10 2xl:gap-20 pr-8">
         <div class="varient-selector">
-          <input id="product_id_sticky" type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <input
+            id="product_id_sticky"
+            type="hidden"
+            name="id"
+            value="{{ product.selected_or_first_available_variant.id }}"
+          >
           <div class="relative inline-flex overflow-hidden form-radius down-arrow">
             <select name="id" id="variant_select_sticky" class="!h-[48px] min-w-[208px] !border-none z-20 relative">
               {% for variant in product.variants %}
-                <option value="{{ variant.id }}"
+                <option
+                  value="{{ variant.id }}"
                   {% if variant == product.selected_or_first_available_variant %}
                     selected="selected"
-                  {% endif %}>
+                  {% endif %}
+                >
                   {{ variant.title }} - {{ variant.price | money }}
                 </option>
               {% endfor %}
@@ -89,8 +104,11 @@
           <div class="quantity-counter">
             <div class="inner-wrapper min-w-[208px] !border-none">
               <span class="sticky_content absolute left-0 top-0 w-full h-full opacity-20"></span>
-              <button type="button" class="decrease h-full bg-transparent outline-none cursor-pointer relative z-20 px-4"
-                id="decrement-count">
+              <button
+                type="button"
+                class="decrease h-full bg-transparent outline-none cursor-pointer relative z-20 px-4"
+                id="decrement-count"
+              >
                 {% render 'icon-minus' %}
               </button>
               <input
@@ -101,14 +119,19 @@
                 min="1"
                 max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
               >
-              <button type="button" id="increment-count"
-                class="increase h-full bg-transparent outline-none cursor-pointer z-20 relative px-4">
+              <button
+                type="button"
+                id="increment-count"
+                class="increase h-full bg-transparent outline-none cursor-pointer z-20 relative px-4"
+              >
                 {% render 'icon-plus' %}
               </button>
             </div>
           </div>
         </div>
-        <button type="submit" id="sticky_add"
+        <button
+          type="submit"
+          id="sticky_add"
           class="product-add flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary 2xl:min-w-[240px] min-w-[208px] h-[48px]"
         >
           <span class="overlay"></span>
