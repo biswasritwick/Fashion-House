@@ -135,7 +135,11 @@
             {%- endif -%}
           {% endform %}
         </div>
-        <div>{{ shop | login_button: action: 'follow' }}</div>
+        {%- if section.settings.enable_follow_on_shop == true -%}
+        <div class="follow-shop-button">
+          {{ shop | login_button: action: 'follow' }}
+        </div>
+        {% endif %}
         <div>
           <ul class="flex gap-10 justify-center xl:justify-start" id="social_footer">
             {% if settings.social_facebook_link != blank %}
@@ -409,7 +413,7 @@
     {
       "type": "text",
       "id": "footer_title",
-      "label": "Footer Title",
+      "label": "t:section.footer.settings.footer_title",
       "default": "Footer Title"
     },
     {
@@ -434,6 +438,12 @@
       "id": "content_color",
       "label": "t:section.footer.settings.content_color",
       "default": "#fff"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_follow_on_shop",
+      "label": "t:section.footer.settings.enable_follow_on_shop",
+      "default": true
     }
   ],
   "blocks": [

@@ -1,40 +1,31 @@
 {%- style -%}
-    /* width */
       #nav_left::-webkit-scrollbar {
       width: 10px;
     }
-    /* Track */
     #nav_left::-webkit-scrollbar-track {
       box-shadow: inset 0 0 5px grey;
     }
-    /* Handle */
     #nav_left::-webkit-scrollbar-thumb {
       background: #ffffff70;
     }
-    /* Handle on hover */
     #nav_left::-webkit-scrollbar-thumb:hover {
       background: #ffffff;
     }
-
-                  header {
-
-                  margin-bottom: {{ section.settings.margin_bottom }}px;
-                  }
-
-                  header .search-input:-webkit-autofill,
-  header .search-input:-webkit-autofill:hover,
-  header .search-input:-webkit-autofill:focus{
+    header {
+     margin-bottom: {{ section.settings.margin_bottom }}px;
+    }
+    header .search-input:-webkit-autofill,
+    header .search-input:-webkit-autofill:hover,
+    header .search-input:-webkit-autofill:focus{
     -webkit-background-clip: text;
       -webkit-text-fill-color: {{ section.settings.header_content_color }};
       transition:  .5s ease 0s;
       box-shadow: inset 0 0 20px 10px #00000000;
-
-                  }
-
-                  .search_bar_main .search_inner{
-                    box-shadow: 1px 15px 20px #cccccc50;
-                  }
-                  .bg-header{
+    }
+    .search_bar_main .search_inner{
+      box-shadow: 1px 15px 20px #cccccc50;
+    }
+            .bg-header{
               background-color:{{ section.settings.header_bg }};
             }
             .content-header{
@@ -42,19 +33,18 @@
             }
             .search_bar_main .input_secondary{
             outline-color:{{ section.settings.header_content_color }} !important;
-      }
+            }
             header.hamburger-active:after{
               background-image:url('{{ section.settings.hamburger_img | image_url: width: 1000 }}');
               filter:brightness({{ section.settings.header_bg_opacity }}%);
             }
-
-             #header_main:not(.search-active,.hamburger-active):hover:after,header#header_main.sticky-active:not(.search-active,.hamburger-active):after{
+            #header_main:not(.search-active,.hamburger-active):hover:after,header#header_main.sticky-active:not(.search-active,.hamburger-active):after{
                 background-color:{{ section.settings.header_content_color | color_modify: 'alpha', 0.7 }};
              }
              #header_main:not(.header_2_active):hover:after,header#header_main.sticky-active:after,header.search-active:after{
-      backdrop-filter: blur({{ section.settings.header_bg_blur }}px);
-      -webkit-backdrop-filter: blur({{ section.settings.header_bg_blur }}px);
-    }
+              backdrop-filter: blur({{ section.settings.header_bg_blur }}px);
+              -webkit-backdrop-filter: blur({{ section.settings.header_bg_blur }}px);
+            }
              #header_main.search-active:after{
               background-color:{{ section.settings.header_bg }};
              }
@@ -66,14 +56,12 @@
              header#header_main.sticky-active:not(.search-active,.hamburger-active) .nav-logo,header.header_2_active:not(.search-active,.hamburger-active) .nav-logo{
                 filter:brightness(0%);
              }
-
              #nav_link_list::-webkit-scrollbar{
               width:0 !important;
              }
-
                  header *:not(input){
-              color: {{ section.settings.header_content_color }} !important;
-            }
+                  color: {{ section.settings.header_content_color }} !important;
+                }
             #header_main:not(.search-active,.hamburger-active):hover *:not(input),header#header_main.sticky-active:not(.search-active,.hamburger-active) *:not(input),header.header_2_active:not(.search-active,.hamburger-active) *:not(input) {
               color: #27272A !important;
               border-color:#27272A !important;
@@ -102,15 +90,12 @@
           .icon path{
             fill: #000!important;
           }
-
             .modal-body *{
             color: {{ section.settings.header_content_color }} !important;
-          }
-
+            }
           header .modal-body select,header .modal-body .select{
-        background-color:{{ section.settings.header_bg }} !important;
+          background-color:{{ section.settings.header_bg }} !important;
           }
-
           header .modal-body svg path{
             fill:{{ section.settings.header_content_color }} !important;
           }
@@ -118,8 +103,6 @@
             fill:none;
             stroke:{{ section.settings.header_content_color }} !important;
           }
-            /* Search Bar */
-
             header.hamburger-active:after{
               opacity:1 !important;
               background-color:{{ section.settings.header_bg }};
@@ -127,33 +110,25 @@
              #megaBlogSwiper .article_card_main{
               border-color:{{ section.settings.header_content_color }} !important;
              }
-
-      /* Search Bar */
-
       .search_empty .icon{
         background-image:url('{{ 'icon-error1.svg' | asset_url }}');
       }
-
       #searchInputField:focus-visible{
         outline-color:{{ section.settings.header_content_color }} !important;
       }
-
        #nav_left{
         max-height:550px;
        }
-
             @media screen and (min-width: 1280px){
                     .nav-main{
                       margin: -{{ section.settings.padding_top }}px 0 -{{ section.settings.padding_bottom }}px;
                     }
                   }
-
                   @media screen and (max-width: 1520px){
                     header .container{
                       max-width:100% !important;
                     }
                   }
-
                   @media screen and (max-width: 1200px){
                     #nav_left{
         max-height:100%;
@@ -164,7 +139,6 @@
                     header#header_main.sticky-active.hamburger-active:after{
                       opacity:1 !important;
                     }
-
                     .menu-item > a > .dropdown-icon:not(.mobile-icon){
                       display:none !important;
                     }
@@ -175,14 +149,11 @@
                     .sub-menu .bg-header{
                       background-color:#00000010;
                     }
-
                   }
 {%- endstyle -%}
-
 <header
   class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header{% endif %} {% if template.name != "index" and template.name != '404' %}{% if template.name == "collection" and request.path != routes.all_products_collection_url %}absolute top-0{% else %}header_2 relative header_2_active{% endif %}{% else %}absolute top-0{% endif %} z-[899]"
-  id="header_main"
->
+  id="header_main">
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">
     <div class="nav-logo xl:w-[15%] w-[50%] flex align-middle justify-start items-center z-[299] relative h-7">
       <h1 class="leading-normal">
@@ -193,8 +164,7 @@
           class="flex items-center max-w-[150px] header-font xl:max-w-full {% if settings.logo_header == blank %} !text-[1.125rem] lg:!text-[2rem] {% else %} !text-[0px]{% endif %}"
           {%- if settings.logo_header != blank -%}
             style="width:{{ settings.logo_width }}px;"
-          {% endif %}
-        >
+          {% endif %}>
           {%- if settings.logo_header != blank -%}
             {{
               settings.logo_header
@@ -204,9 +174,7 @@
                 sizes: '(max-width:640px) 250px, 100',
                 alt: 'Fashionwear - logo header'
             }}
-
             {{ shop.name }}
-
           {% else %}
             {{ shop.name }}
           {% endif %}
@@ -408,10 +376,8 @@
                       <span class="absolute footer_content left-0 top-0 w-full h-full opacity-20"></span>
                       {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
                       {{ localization.country.currency.symbol }})
-
                       {% render 'icon-arrow-down', class: 'w-4 h-4' %}
                     </button>
-
                     <ul
                       id="CountryList"
                       role="list"
@@ -436,7 +402,6 @@
                         </li>
                       {% endfor %}
                     </ul>
-
                     <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
                   </div>
                 {% endform %}
@@ -490,7 +455,6 @@
               >
                 {{- cart.item_count }}
               </span>
-
               {% if settings.cart_type == 'page' %}
                 <a href="{{ routes.cart_url }}" rel="nofollow" class="!text-[0px] flex items-center z-20">
                   {% render 'icon-cart',
@@ -526,7 +490,6 @@
       </div>
     </div>
   </nav>
-
   {% render 'search-bar', section: section %}
 </header>
 
@@ -858,7 +821,6 @@
   }
 
   // Hamburger Menu
-
   let hamburgerBtn = document.querySelector('#nav_mobile_btn');
   let navMobile = document.querySelector('#nav_mobile');
   let header = document.querySelector('header');
@@ -898,7 +860,6 @@
   // Close Hamburger
 
   // --------- Mega Menu
-
   function megaTabStatus(status, el) {
     let children = el.querySelectorAll('a,button');
     if (status == 'true') {
@@ -975,7 +936,6 @@
   }
 
   // Close Hamburger
-
   document.addEventListener('keyup', (e) => {
     if (e.key === 'Escape') {
       document.querySelector('header').classList.remove('hamburger-active');
@@ -1020,7 +980,6 @@
   }
 
   // Mega Links Open
-
   let menuItems = document.querySelectorAll('.mega-bottom .menu-item');
   if (menuItems) {
     menuItems.forEach((item) => {
