@@ -8,10 +8,6 @@
   .single_product_main svg.stroke path {
     stroke: var(--global-font-color);
   }
-<<<<<<< HEAD
-=======
-
->>>>>>> 5e86e771f58fc79d8fa24cc5171e6972f8f71a21
   .info_div .info_desc {
     display: none;
   }
@@ -520,9 +516,9 @@
                                   class="info_title {% if forloop.first %}active{% endif %}"
                                   aria-controls="info_desc_{{ forloop.index }}"
                                 >
-                                  <h5 class=" text-left whitespace-nowrap relative font-semibold !text-base cursor-pointer body-font">
+                                  <p class=" text-left whitespace-nowrap relative font-semibold !text-base cursor-pointer body-font h5">
                                     {{ item.info_title }}
-                                  </h5>
+                                  </p>
                                 </button>
                               {% endfor %}
                             </div>
@@ -1438,32 +1434,6 @@ if(ratingDiv){
     stars[i].classList.add("rating-active");
   }
 }
-
-function productScroll(){
-  let productDiv = document.querySelector(".single_product_main")
-  let productRight = document.querySelector("#product_main_right")
-  let productLeft = document.querySelector("#product_main_left")
-
-  // window.addEventListener("scroll",(e)=>{
-  //   if(productLeft.getBoundingClientRect().height > (productRight.getBoundingClientRect().height + 500)){
-     
-  //   if(window.pageYOffset >= productDiv.getBoundingClientRect().top && window.pageYOffset < (productDiv.getBoundingClientRect().top + (productDiv.getBoundingClientRect().height - 200)) ){
-  //     productRight.classList.add("scroll_active")
-  //     productRight.classList.remove("scroll_bottom")
-  //     }else if(window.pageYOffset > (productDiv.getBoundingClientRect().top + (productDiv.getBoundingClientRect().height - 200))){
-  //       productRight.classList.remove("scroll_active")
-  //       productRight.classList.add("scroll_bottom")  
-  //     }
-  //     else{
-  //       productRight.classList.remove("scroll_active")
-  //       productRight.classList.remove("scroll_bottom")
-  //   }
-  //   }
-  // })
-
-}
-
-productScroll();
 
 
 // Quantity Update
