@@ -81,6 +81,9 @@
             }
             {% endfor %}
 
+            {{ settings.type_header_font | font_face: font_display: 'swap' }}
+            {{ settings.type_body_font | font_face: font_display: 'swap' }}
+
             :root {
               /* Fonts */
 
@@ -153,10 +156,7 @@
               --blog-card-shadow-vertical: {{ settings.blog_card_shadow_vertical_offset }}px;
               --blog-card-shadow-blur: {{ settings.blog_card_shadow_blur }}px;
 
-            }
-
-            {{ settings.type_header_font | font_face: font_display: 'swap' }}
-              {{ settings.type_body_font | font_face: font_display: 'swap' }}
+            }          
 
               {%- assign bold_header_font = settings.type_header_font | font_modify: 'weight', 'bold' -%}
       {%- assign italic_header_font = settings.type_header_font | font_modify: 'style', 'italic' -%}
