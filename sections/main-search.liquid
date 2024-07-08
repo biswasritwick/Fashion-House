@@ -108,7 +108,7 @@
               >
                 {% render 'icon-filter' %}
                 <span class="font-semibold text-lg">Filter:</span>
-              </button>
+              </button>              
               {% case settings.search_only %}
                 {% when 'product' %}
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] search-grid">
@@ -157,6 +157,7 @@
                   </ul>
 
                 {% when 'product_page' %}
+                  <div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
                     {% for item in search.results %}
                       {% if item.object_type == 'product' %}
