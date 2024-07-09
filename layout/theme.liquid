@@ -52,7 +52,6 @@
     {% comment %} Font settings {% endcomment %}
     {% style %}
             {% for scheme in settings.color_schemes -%}
-              {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
               {% if forloop.index == 1 -%}
                 :root,
               {%- endif %}
@@ -80,6 +79,9 @@
 
             }
             {% endfor %}
+
+            {{ settings.type_header_font | font_face: font_display: 'swap' }}
+            {{ settings.type_body_font | font_face: font_display: 'swap' }}
 
             :root {
               /* Fonts */
@@ -153,19 +155,16 @@
               --blog-card-shadow-vertical: {{ settings.blog_card_shadow_vertical_offset }}px;
               --blog-card-shadow-blur: {{ settings.blog_card_shadow_blur }}px;
 
-            }
-
-            {{ settings.type_header_font | font_face: font_display: 'swap' }}
-              {{ settings.type_body_font | font_face: font_display: 'swap' }}
+            }          
 
               {%- assign bold_header_font = settings.type_header_font | font_modify: 'weight', 'bold' -%}
       {%- assign italic_header_font = settings.type_header_font | font_modify: 'style', 'italic' -%}
-      {%- assign heavy_header_font = settings.type_header_font | font_modify: 'weight', '900' | default: bold_font -%}
-      {%- assign oblique_header_font = settings.type_header_font | font_modify: 'style', 'oblique' | default: italic_font -%}
+      {%- assign heavy_header_font = settings.type_header_font | font_modify: 'weight', '900' | default: bold_header_font -%}
+      {%- assign oblique_header_font = settings.type_header_font | font_modify: 'style', 'oblique' | default: italic_header_font -%}
               {%- assign bold_body_font = settings.type_body_font | font_modify: 'weight', 'bold' -%}
       {%- assign italic_body_font = settings.type_body_font | font_modify: 'style', 'italic' -%}
-      {%- assign heavy_body_font = settings.type_body_font | font_modify: 'weight', '900' | default: bold_font -%}
-      {%- assign oblique_body_font = settings.type_body_font | font_modify: 'style', 'oblique' | default: italic_font -%}
+      {%- assign heavy_body_font = settings.type_body_font | font_modify: 'weight', '900' | default: bold_body_font -%}
+      {%- assign oblique_body_font = settings.type_body_font | font_modify: 'style', 'oblique' | default: italic_body_font -%}
 
       .body_font_style {
         {% if oblique_body_font -%}

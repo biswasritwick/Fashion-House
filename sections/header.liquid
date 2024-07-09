@@ -168,10 +168,10 @@
           {%- if settings.logo_header != blank -%}
             {{
               settings.logo_header
-              | image_url: width: 1000
+              | image_url: width: 100
               | image_tag:
-                widths: '250, 500, 800, 1024',
-                sizes: '(max-width:640px) 250px, 100',
+                widths: '250, 500',
+                sizes: '(min-width:540px) 250px, 100vw',
                 alt: 'Fashionwear - logo header'
             }}
             {{ shop.name }}
