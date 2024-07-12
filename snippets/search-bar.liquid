@@ -1,16 +1,11 @@
-{% style %}
-  .search_bar_main #close-btn::before {
-    background: var(--body-background);
-  }
-{% endstyle %}
 <div
-  class="search_bar_main hidden h-full w-full z-[399] bg-[#00000060] fixed lg:absolute left-0 top-0 lg:top-full md:overflow-y-visible overflow-y-auto"
+  class="search_bar_main hidden h-full w-full z-[399] fixed lg:absolute left-0 top-0 lg:top-full md:overflow-y-visible overflow-y-auto"
   id="search-bar"
 >
-  <div class="h-fit ml-auto duration-150 ease-in-out search_inner bg-header">
+  <div class="h-fit ml-auto duration-150 ease-in-out search_inner {% if header1 == true %}bg-header{% endif %}">
     <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
       <div class="flex flex-col items-center sm:px-0 mt-[-1px]">
-        <form action="{{ routes.search_url }}" method="get" class="w-full px-2 md:px-4 md:py-7 py-4">
+        <form action="{{ routes.search_url }}" method="get" class="w-full px-2 md:px-4 {% if header1 == true %}md:py-7 py-4{% else %}py-2{% endif %}">
           <div class="flex items-center justify-between md:flex-row flex-col-reverse gap-5">
             <div class="relative flex justify-center items-center search-box w-full input_secondary">
               <input
@@ -19,7 +14,7 @@
                 name="q"
                 placeholder="Search"
                 id="searchInputField"
-                class="search-input w-full !bg-transparent py-4 px-5 block leading-tight z-20 relative"
+                class="search-input w-full !bg-transparent py-4 px-5 block leading-tight z-20 relative border"
               >
               <button type="submit" class="absolute right-4 z-20">
                 {% render 'icon-search', class: 'stroke w-5 h-5' %}

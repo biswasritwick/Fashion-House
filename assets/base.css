@@ -409,7 +409,54 @@ svg.stroke path{
   width: fit-content;
   white-space: inherit;
 }
+
+
 /* Header */
+
+.header_group{
+  width: 100%;
+}
+
+.header_group.sticky_div{
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.header_group.sticky-active{
+  position: fixed;
+  left: 0;
+  top: 0;
+}
+
+header:after{
+  transition: .5s ease;
+}
+
+header.header2{
+  margin: 40px auto;
+}
+
+.nav_main > div{
+  flex: 1;
+}
+
+header.search-active:after{
+  height: 180px !important;
+  border-radius: 20px;
+}
+
+.header2 .search_empty .icon{
+  display: none;
+}
+
+header:has(.search--empty):after{
+   height: 250px !important;
+}
+
+header:has(.searching):after{
+  height: calc(100vh - 80px) !important;
+}
 
 header .dropdown-icon.rotate-icon svg{
   transform: rotate(180deg) translateX(0);
@@ -421,6 +468,39 @@ header#header_main.sticky-active{
     top: 0;
     box-shadow: 1px 1px 15px #00000020;
     z-index: 999;
+}
+
+#nav_link_list:after{
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: -1;
+  transition: .3s ease;
+}
+
+header.hamburger-active #nav_link_list:after{
+  opacity: 1;
+  pointer-events: all;
+}
+
+#nav_link_list{
+  transform: translateY(-60px);
+  opacity: 0;
+  visibility: hidden;
+}
+
+header.hamburger-active #nav_link_list{
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
 }
 
 .mega_menu_item:hover .menu-link .link_text{
@@ -446,10 +526,16 @@ header#header_main.sticky-active{
   background-size: cover;
   background-position: center;
   transition:.5s ease;
+  opacity: 0;
+  z-index: 20;
+}
+
+#header_main.header2:after{
+  opacity: 1 !important;
 }
 
 header.hamburger-active{
-  height:100vh !important;
+  height:90px !important;
 }
 header.search-active:after{
   opacity: 1 !important;
@@ -467,15 +553,6 @@ header.hamburger-active .nav-logo,header.sticky-active .nav-logo{
 
 .nav-logo img{
   width: 100%;
-}
-
-header.hamburger-active > nav{
-  align-items:flex-start !important;
-}
-
-header.hamburger-active #nav_link_list{
-   transform: scaleY(1) !important;
-   pointer-events: all;
 }
 
 /* Search */

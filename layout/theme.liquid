@@ -279,8 +279,9 @@
     </a>
     {% section 'main-modal' %}
     {% section 'quickview' %}
-
-    {% sections 'header-group' %}
+<div class="header_group z-[899]">
+  {% sections 'header-group' %}
+</div>
 
     {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
       {% section 'cart-drawer' %}

@@ -211,7 +211,7 @@
                         </ul>
                       {% endif %}
                     {% when 'collection_list' %}
-                      <ul class="grid grid-cols-12 w-1/3 gap-x-4 gap-y-2 w-fit">
+                      <ul class="grid grid-cols-12 gap-x-4 gap-y-2 w-fit">
                         {% for collection in block.settings.featured_collections limit: 8 %}
                           <li class="w-fit col-span-6">
                             <a href="{{ collection.url }}" rel="nofollow">

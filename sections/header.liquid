@@ -1,4 +1,17 @@
+{% assign header1 = true %}
+
+{% if section.settings.header_width != "full_width" %}
+  {% assign header1 = false %}
+{% endif %}
+
 {%- style -%}
+         header{
+          max-width:{% case section.settings.header_width %}{% when 'small' %}1220px{% when 'medium' %}1400px{% when 'full_width' %}100%{% endcase %};            
+         }
+         header:after{
+          border-radius:{{ section.settings.header_radius }}px;
+          background:{{ section.settings.header_gradient }};
+         }
       #nav_left::-webkit-scrollbar {
       width: 10px;
     }
@@ -26,7 +39,7 @@
       box-shadow: 1px 15px 20px #cccccc50;
     }
             .bg-header{
-              background-color:{{ section.settings.header_bg }};
+              background-color:{{ section.settings.header_accent }};
             }
             .content-header{
               background-color:{{ section.settings.header_content_color }};
@@ -34,59 +47,50 @@
             .search_bar_main .input_secondary{
             outline-color:{{ section.settings.header_content_color }} !important;
             }
-            header.hamburger-active:after{
+            {% if header1 == false %}
+            #nav_link_list *{
+              color:{{ section.settings.header_accent }} !important;
+            }
+            #nav_link_list svg path{
+              fill:transparent !important;
+              stroke:{{ section.settings.header_accent }};
+            }
+            {% endif %}
+            #nav_link_list:after{
               background-image:url('{{ section.settings.hamburger_img | image_url: width: 1000 }}');
-              filter:brightness({{ section.settings.header_bg_opacity }}%);
+              filter:brightness({{ section.settings.header_accent_opacity }}%);
             }
-            #header_main:not(.search-active,.hamburger-active):hover:after,header#header_main.sticky-active:not(.search-active,.hamburger-active):after{
-                background-color:{{ section.settings.header_content_color | color_modify: 'alpha', 0.7 }};
-             }
-             #header_main:not(.header_2_active):hover:after,header#header_main.sticky-active:after,header.search-active:after{
-              backdrop-filter: blur({{ section.settings.header_bg_blur }}px);
-              -webkit-backdrop-filter: blur({{ section.settings.header_bg_blur }}px);
-            }
+             {% if header1 == true %}
              #header_main.search-active:after{
-              background-color:{{ section.settings.header_bg }};
-             }
-             {% if section.settings.logo_overlay == true %}
-             #header_main:not(.search-active,.hamburger-active):hover .nav-logo{
-              filter:brightness(0%);
-             }
-             {% endif %}
-             header#header_main.sticky-active:not(.search-active,.hamburger-active) .nav-logo,header.header_2_active:not(.search-active,.hamburger-active) .nav-logo{
-                filter:brightness(0%);
-             }
+              background-color:{{ section.settings.header_accent }};
+             }          
+             {% endif %}   
              #nav_link_list::-webkit-scrollbar{
               width:0 !important;
              }
-                 header *:not(input){
-                  color: {{ section.settings.header_content_color }} !important;
-                }
-            #header_main:not(.search-active,.hamburger-active):hover *:not(input),header#header_main.sticky-active:not(.search-active,.hamburger-active) *:not(input),header.header_2_active:not(.search-active,.hamburger-active) *:not(input) {
-              color: #27272A !important;
-              border-color:#27272A !important;
-            }
+            header *{
+              color: {{ section.settings.header_content_color }} !important;
+              border-color:{{ section.settings.header_content_color }} !important;
+            }           
+            .search_bar_main #close-btn::before {
+    background: {{ section.settings.header_content_color }};
+  }
             header svg path{
               fill:{{ section.settings.header_content_color }};
-            }
-            #header_main:not(.search-active,.hamburger-active):hover svg path,header#header_main.sticky-active:not(.search-active,.hamburger-active) svg path,header.header_2_active svg path {
-              fill: #27272A !important;
             }
             header svg.stroke path{
               fill:transparent !important;
               stroke: {{ section.settings.header_content_color }};
-            }
-            #header_main:not(.search-active,.hamburger-active):hover svg.stroke path,header#header_main.sticky-active:not(.search-active,.hamburger-active) svg.stroke path,header.header_2_active:not(.search-active,.hamburger-active) svg.stroke path {
-              fill:transparent !important;
-              stroke: #27272A !important;
-            }
+            }           
             header .search_bar_main input,
             header .search_bar_main input::placeholder{
               color:{{ section.settings.header_content_color }} !important;
             }
+            {% if header1 == true%}
             header .search_bar_main .search-box:before{
               background-color:{{ section.settings.header_content_color }};
             }
+            {% endif %}
           .icon path{
             fill: #000!important;
           }
@@ -94,7 +98,7 @@
             color: {{ section.settings.header_content_color }} !important;
             }
           header .modal-body select,header .modal-body .select{
-          background-color:{{ section.settings.header_bg }} !important;
+          background-color:{{ section.settings.header_accent }} !important;
           }
           header .modal-body svg path{
             fill:{{ section.settings.header_content_color }} !important;
@@ -104,8 +108,7 @@
             stroke:{{ section.settings.header_content_color }} !important;
           }
             header.hamburger-active:after{
-              opacity:1 !important;
-              background-color:{{ section.settings.header_bg }};
+              opacity:1 !important;              
                     }
              #megaBlogSwiper .article_card_main{
               border-color:{{ section.settings.header_content_color }} !important;
@@ -119,6 +122,36 @@
        #nav_left{
         max-height:550px;
        }
+       {% if header1 == true %}
+
+        {% if section.settings.logo_overlay == true %}
+             #header_main:not(.search-active,.hamburger-active):hover .nav-logo{
+              filter:brightness(0%);
+             }
+             {% endif %}
+
+       #header_main:not(.search-active,.hamburger-active):hover:after,.header_group.sticky-active header:not(.search-active,.hamburger-active):after{
+         opacity:1;
+        }
+        #header_main:not(.search-active,.hamburger-active):hover *,.header_group.sticky-active header:not(.search-active,.hamburger-active) *,header.header_2_active *{
+           border-color:{{ section.settings.header_accent }};
+           color:{{ section.settings.header_accent }} !important;
+        }
+             #header_main:not(.header_2_active):hover:after,.header_group.sticky-active header:after,header.search-active:after{
+              backdrop-filter: blur({{ section.settings.header_accent_blur }}px);
+              -webkit-backdrop-filter: blur({{ section.settings.header_accent_blur }}px);
+            }
+            .header_group.sticky-active header:not(.search-active,.hamburger-active) .nav-logo,header.header_2_active:not(.search-active,.hamburger-active) .nav-logo{
+               filter:brightness(0%);
+            }
+            #header_main:not(.search-active,.hamburger-active):hover svg path,.header_group.sticky-active header:not(.search-active,.hamburger-active) svg path,header.header_2_active svg path {
+              fill: {{ section.settings.header_content_color }} !important;
+            }
+            #header_main:not(.search-active,.hamburger-active):hover svg.stroke path,.header_group.sticky-active header:not(.search-active,.hamburger-active) svg.stroke path,header.header_2_active svg.stroke path {
+              fill:transparent !important;
+              stroke: {{ section.settings.header_accent }} !important;
+            }
+            {% endif %}
             @media screen and (min-width: 1280px){
                     .nav-main{
                       margin: -{{ section.settings.padding_top }}px 0 -{{ section.settings.padding_bottom }}px;
@@ -133,10 +166,10 @@
                     #nav_left{
         max-height:100%;
        }
-                    #header_main:not(.hamburger-active):hover:after, header#header_main.sticky-active:after{
+                    #header_main:not(.hamburger-active):hover:after, .header_group.sticky-active header:after{
                       opacity:1 !important;
                     }
-                    header#header_main.sticky-active.hamburger-active:after{
+                    .header_group.sticky-active header:after{
                       opacity:1 !important;
                     }
                     .menu-item > a > .dropdown-icon:not(.mobile-icon){
@@ -151,11 +184,24 @@
                     }
                   }
 {%- endstyle -%}
+
+{% assign stickyHeader = true %}
+
+{% if template.name == "collection" and request.path != routes.all_products_collection_url %}
+  {% assign stickyHeader = true %}
+{% else %}
+{% assign stickyHeader = false %}
+{% endif %}
+
+{% if template.name == "index" or template.name == '404' %}
+  {% assign stickyHeader = true %}
+{% endif %}
+
 <header
-  class="w-full py-4 duration-150 ease-in-out {% if section.settings.sticky_header == true %}sticky-header{% endif %} {% if template.name != "index" and template.name != '404' %}{% if template.name == "collection" and request.path != routes.all_products_collection_url %}absolute top-0{% else %}header_2 relative header_2_active{% endif %}{% else %}absolute top-0{% endif %} z-[899]"
+  class="w-full py-4 relative mx-auto duration-150 ease-in-out {% if header1 == false %}header2{% endif %} {% if section.settings.sticky_header == true and stickyHeader == true %}sticky-header{% else %}header_2 relative header_2_active{% endif %}"
   id="header_main">
-  <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full flex justify-between items-center">
-    <div class="nav-logo xl:w-[15%] w-[50%] flex align-middle justify-start items-center z-[299] relative h-7">
+  <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} nav_main mx-auto h-full flex justify-between items-center">
+    <div class="nav-logo flex align-middle justify-start items-center z-[299] relative h-7">
       <h1 class="leading-normal">
         <a
           href="{{ routes.root_url }}"
@@ -182,12 +228,12 @@
       </h1>
     </div>
     <div
-      class="nav-main w-full xl:bg-transparent flex-row xl:h-auto flex items-center justify-end z-[99]"
+      class="nav-main xl:bg-transparent flex-row xl:h-auto flex items-center justify-end"
       id="nav_mobile"
       x-data="{mobileMenuOpen: false, searchBarOpen: false}"
     >
       <div
-        class="w-full h-full absolute left-0 top-0 scale-y-0 pointer-events-none pt-20 flex flex-col justify-between overflow-auto"
+        class="w-full h-full fixed left-0 top-0 pointer-events-none invisible pt-20 flex flex-col justify-between overflow-auto duration-300 ease-in-out"
         id="nav_link_list"
       >
         <div class="container mx-auto sm:h-[200px] w-full h-[350px] md:h-[370px] xl:h-full overflow-auto pb-10">
@@ -410,7 +456,7 @@
           {% endif %}
         </div>
       </div>
-      <div class="xl:justify-end items-center flex lg:gap-10 gap-5 xl:p-0 nav-right">
+      <div class="xl:justify-end items-center flex lg:gap-10 gap-5 xl:p-0 nav-right z-[299]">
         <ul class="flex justify-center align-middle items-center gap-6 xl:gap-7">
           <li>
             <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
@@ -490,14 +536,14 @@
       </div>
     </div>
   </nav>
-  {% render 'search-bar', section: section %}
+  {% render 'search-bar', section: section, header1: header1 %}
 </header>
 
 {% schema %}
 {
   "name": "t:section.header.name",
   "class": "header",
-  "settings": [
+  "settings": [   
     {
       "type": "range",
       "id": "margin_bottom",
@@ -524,9 +570,9 @@
       "id": "header_bg_opacity",
       "label": "t:section.header.settings.header_bg_opacity",
       "max": 100,
-      "min": 0,
-      "step": 5,
-      "default": 35
+      "min": 70,
+      "step": 10,
+      "default": 70
     },
     {
       "type": "range",
@@ -539,9 +585,15 @@
     },
     {
       "type": "color",
-      "id": "header_bg",
+      "id": "header_accent",
       "default": "#3A3A3A",
-      "label": "t:section.header.settings.header_bg"
+      "label": "t:section.header.settings.header_accent"
+    },
+    {
+      "type": "color_background",
+      "id": "header_gradient",
+      "default": "linear-gradient(180deg, #F7FEE7 14.14%, rgba(247, 254, 231, 0.00) 232.83%)",
+      "label": "t:section.header.settings.header_gradient"
     },
     {
       "type": "color",
@@ -557,8 +609,37 @@
       "default": true
     },
     {
+      "type": "select",
+      "id": "header_width",
+      "label": "t:section.header.settings.header_width.label",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:section.header.settings.header_width.options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:section.header.settings.header_width.options.medium"
+        },
+        {
+          "value": "full_width",
+          "label": "t:section.header.settings.header_width.options.full_width"
+        }
+      ],
+      "default":"full_width"
+    },
+    {
+      "type": "range",
+      "id": "header_radius",
+      "label": "t:section.header.settings.header_radius",
+      "max": 120,
+      "min": 0,
+      "step": 6,
+      "default":0
+    },
+    {
       "type": "header",
-      "content": "t:section.header.settings.Responsive_link_icons"
+      "content": "t:section.header.settings.responsive_link_icons"
     },
     {
       "type": "image_picker",
@@ -809,15 +890,20 @@
 {% javascript %}
   // Sticky Nav
   let headerDiv = document.querySelector('header#header_main');
+  let headerGroup = document.querySelector('.header_group');
 
   if (headerDiv.classList.contains('sticky-header')) {
     window.addEventListener('scroll', (e) => {
       if (window.pageYOffset > headerDiv.offsetTop) {
-        headerDiv.classList.add('sticky-active');
+        headerGroup.classList.add('sticky-active');
       } else {
-        headerDiv.classList.remove('sticky-active');
+        headerGroup.classList.remove('sticky-active');
       }
     });
+  }
+
+  if(headerDiv.classList.contains("sticky-header")){
+    headerGroup.classList.add("sticky_div");
   }
 
   // Hamburger Menu
@@ -1069,6 +1155,8 @@
         document.getElementById('search_results').style.marginTop = '0px';
         document.getElementById('search_results').style.transform = 'scaleY(0)';
         document.getElementById('search_results').innerHTML = '';
+        searchBar.classList.remove("searching");        
+        searchBar.classList.remove("search--empty");        
       }
     });
   }
@@ -1080,6 +1168,8 @@
         var products = data.resources.results.products;
         document.getElementById('search_results').innerHTML = '';
         if (products.length > 0) {
+          searchBar.classList.add("searching");        
+          searchBar.classList.remove("search--empty");  
           products.forEach(function (product, index) {
             document.getElementById('search_results').innerHTML += `
               <div class="search-item-single">
@@ -1097,6 +1187,8 @@
               </div>`;
           });
         } else {
+          searchBar.classList.remove("searching");        
+          searchBar.classList.add("search--empty");  
           document.getElementById(
             'search_results'
           ).innerHTML = `<div class="search_empty col-span-full"><span class="icon"></span><h4 class="text">Sorry, No Product Found :(</h4></div>`;
