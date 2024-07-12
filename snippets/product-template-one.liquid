@@ -59,7 +59,7 @@
   }
 {% endstyle %}
 <!-- Single Product -->
-<div class="single_product_main xl:py-0 py-5 border-t border-b global_border_color">
+<div class="single_product_main xl:py-0 py-5 {% if section.settings.enable_borders == true %}border-t border-b{% endif %} global_border_color">
   <div
     class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
     id="single_product_div"
@@ -67,7 +67,7 @@
     {% render 'question_form', id: 'productQuestion' %}
     <div class="grid grid-cols-12 gap-5 xl:gap-0">
       <div
-        class="col-span-12 lg:col-span-7 2xl:col-span-6 xl:border-r xl:p-10 global_border_color"
+        class="col-span-12 lg:col-span-7 2xl:col-span-6 {% if section.settings.enable_borders == true %}xl:border-r{% endif %} xl:p-10 global_border_color"
         id="product_main_left"
       >
         <div class="xl:hidden mobile_images">
@@ -337,17 +337,15 @@
                           </div>
                         </div>
                       {% when 'model' %}
-                        
-                          <div class="slide-inner">
-                            <div
-                              class="product-single__media model_div relative h-full overflow-hidden"
-                              data-media-id="{{ media.id }}"
-                            >
-                              {{ media | model_viewer_tag: class: 'w-full h-[300px] lg:h-[520px]' }}
-                            </div>
+                        <div class="slide-inner">
+                          <div
+                            class="product-single__media model_div relative h-full overflow-hidden"
+                            data-media-id="{{ media.id }}"
+                          >
+                            {{ media | model_viewer_tag: class: 'w-full h-[300px] lg:h-[520px]' }}
                           </div>
+                        </div>
 
-                        
                       {% else %}
                         <div class="slide-inner">
                           <div
@@ -373,7 +371,10 @@
         </div>
       </div>
       <div class="col-span-12 lg:col-span-5 2xl:col-span-6 flex justify-start flex-col text-left 2xl:p-10 xl:p-5 relative">
-        <div id="product_main_right" class="overflow-auto 2xl:h-[800px] lg:h-[767px] h-auto pr-2 sticky top-24 left-0 scrollbar-none">
+        <div
+          id="product_main_right"
+          class="overflow-auto 2xl:h-[800px] lg:h-[767px] h-auto pr-2 sticky top-24 left-0 scrollbar-none"
+        >
           <div class="single_product_div flex flex-col gap-[20px] text-left">
             <!-- form content -->
             <div class="product-block-wrapper">
@@ -1005,62 +1006,64 @@
       </div>
     </div>
   </div>
-  </div>
+</div>
 
-  {%- liquid
-    if product.selected_or_first_available_variant.featured_media
-      assign seo_media = product.selected_or_first_available_variant.featured_media
-    else
-      assign seo_media = product.featured_media
-    endif
-  -%}
+{%- liquid
+  if product.selected_or_first_available_variant.featured_media
+    assign seo_media = product.selected_or_first_available_variant.featured_media
+  else
+    assign seo_media = product.featured_media
+  endif
+-%}
 
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org/",
-      "@type": "Product",
-      "name": {{ product.title | json }},
-      "url": {{ request.origin | append: product.url | json }},
-      {% if seo_media -%}
-        "image": [
-          {{ seo_media | image_url: width: 1920 | prepend: "https:" | json }}
-        ],
-      {%- endif %}
-      "description": {{ product.description | strip_html | json }},
-      {% if product.selected_or_first_available_variant.sku != blank -%}
-        "sku": {{ product.selected_or_first_available_variant.sku | json }},
-      {%- endif %}
-      "brand": {
-        "@type": "Brand",
-        "name": {{ product.vendor | json }}
-      },
-      "offers": [
-        {%- for variant in product.variants -%}
-          {
-            "@type" : "Offer",
-            {%- if variant.sku != blank -%}
-              "sku": {{ variant.sku | json }},
-            {%- endif -%}
-            {%- if variant.barcode.size == 12 -%}
-              "gtin12": {{ variant.barcode }},
-            {%- endif -%}
-            {%- if variant.barcode.size == 13 -%}
-              "gtin13": {{ variant.barcode }},
-            {%- endif -%}
-            {%- if variant.barcode.size == 14 -%}
-              "gtin14": {{ variant.barcode }},
-            {%- endif -%}
-            "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
-            "price" : {{ variant.price | divided_by: 100.00 | json }},
-            "priceCurrency" : {{ cart.currency.iso_code | json }},
-            "url" : {{ request.origin | append: variant.url | json }}
-          }{% unless forloop.last %},{% endunless %}
-        {%- endfor -%}
-      ]
-    }
-  </script>
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ request.origin | append: product.url | json }},
+    {% if seo_media -%}
+      "image": [
+        {{ seo_media | image_url: width: 1920 | prepend: "https:" | json }}
+      ],
+    {%- endif %}
+    "description": {{ product.description | strip_html | json }},
+    {% if product.selected_or_first_available_variant.sku != blank -%}
+      "sku": {{ product.selected_or_first_available_variant.sku | json }},
+    {%- endif %}
+    "brand": {
+      "@type": "Brand",
+      "name": {{ product.vendor | json }}
+    },
+    "offers": [
+      {%- for variant in product.variants -%}
+        {
+          "@type" : "Offer",
+          {%- if variant.sku != blank -%}
+            "sku": {{ variant.sku | json }},
+          {%- endif -%}
+          {%- if variant.barcode.size == 12 -%}
+            "gtin12": {{ variant.barcode }},
+          {%- endif -%}
+          {%- if variant.barcode.size == 13 -%}
+            "gtin13": {{ variant.barcode }},
+          {%- endif -%}
+          {%- if variant.barcode.size == 14 -%}
+            "gtin14": {{ variant.barcode }},
+          {%- endif -%}
+          "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+          "price" : {{ variant.price | divided_by: 100.00 | json }},
+          "priceCurrency" : {{ cart.currency.iso_code | json }},
+          "url" : {{ request.origin | append: variant.url | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
 
-<script defer>
+<script
+  defer
+>
 
 const infoDivs = document.querySelectorAll('.info_title');
 
