@@ -151,7 +151,7 @@
     height: 300px;
   }
 
-  .swiper .swiper-pagination.swiper-pagi2{
+  .swiper[data-direction="vertical"] .swiper-pagination.swiper-pagi2{
     left: auto !important;
     right: 0 !important;
     width: fit-content !important;
@@ -195,6 +195,12 @@
      padding: 4px;
   }
 
+  header.search-active:after,
+  header:has(.searching):after{
+    height: calc(100vh - 40px) !important;
+  }
+
+  
   #search-bar .search-item-single img {
     height: 360px!important;
   }

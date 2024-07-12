@@ -1192,7 +1192,7 @@
     searchIcon.forEach((btn) => {
       btn.addEventListener('click', () => {
         // Toggle the hidden class of the search bar
-        searchBar.classList.toggle('hidden');
+        searchBar.classList.toggle('el-hidden');
         header.classList.remove('hamburger-active');
         header.classList.toggle('search-active');
         //  document.body.style.backgroundColor = "rgba(0,0,0,0.4)";
@@ -1200,7 +1200,7 @@
     });
     document.addEventListener('keyup', (e) => {
       if (e.key === 'Escape') {
-        searchBar.classList.add('hidden');
+        searchBar.classList.add('el-hidden');
         header.classList.remove('search-active');
       }
     });
@@ -1210,7 +1210,7 @@
     // Add a click event listener to the search icon
     searchClose.addEventListener('click', (e) => {
       // Toggle the hidden class of the search bar
-      searchBar.classList.add('hidden');
+      searchBar.classList.add('el-hidden');
       header.classList.remove('search-active');
     });
   }
@@ -1268,14 +1268,5 @@
           ).innerHTML = `<div class="search_empty col-span-full"><span class="icon"></span><h4 class="text">Sorry, No Product Found :(</h4></div>`;
         }
       });
-  }
-
-  let closeBtn = document.querySelector('.announcement-bar .close-btn');
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', (e) => {
-      let topBar = document.querySelector('#announcement_bar');
-      topBar.classList.add('hide-bar');
-    });
   }
 </script>
