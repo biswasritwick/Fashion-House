@@ -6,11 +6,19 @@
 
 {%- style -%}
          header{
-          max-width:{% case section.settings.header_width %}{% when 'small' %}1220px{% when 'medium' %}1400px{% when 'full_width' %}100%{% endcase %};            
+          max-width:{% case section.settings.header_width %}{% when 'small' %}1220px{% when 'medium' %}1400px{% when 'full_width' %}100%{% endcase %}; 
+            {% if section.settings.header_logo_style == "center" %} 
+              padding-left:80px !important;
+              padding-right:80px !important;
+              {% endif %}           
+              border-radius:{{ section.settings.header_radius }}px;
          }
          header:after{
           border-radius:{{ section.settings.header_radius }}px;
           background:{{ section.settings.header_gradient }};
+         }
+         .nav__menu ul > li:hover{
+          background-color:{{ section.settings.header_content_color }};
          }
       #nav_left::-webkit-scrollbar {
       width: 10px;
@@ -198,16 +206,64 @@
 {% endif %}
 
 <header
-  class="w-full py-4 relative mx-auto duration-150 ease-in-out {% if header1 == false %}header2{% endif %} {% if section.settings.sticky_header == true and stickyHeader == true %}sticky-header{% else %}header_2 relative header_2_active{% endif %}"
+  class="w-full py-4 relative mx-auto duration-150 ease-in-out {% if header1 == false %}header2{% endif %} {% if section.settings.header_logo_style == "center" %}logo-center{% endif %} {% if section.settings.sticky_header == true and stickyHeader == true %}sticky-header{% else %}header_2 relative header_2_active{% endif %}"
   id="header_main">
   <nav class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} nav_main mx-auto h-full flex justify-between items-center">
-    <div class="nav-logo flex align-middle justify-start items-center z-[299] relative h-7">
+    {% if section.settings.header_logo_style == "center" %}   
+      <div class="z-[299] relative nav_main-left nav__menu">
+      <ul class="flex items-center xl:gap-4 gap-2">   
+    <li class="{% if request.path == "/" %}active{% endif %} !hidden sm:!inline-flex">
+        <a href="{{ shop.url }}" rel="nofollow">          
+          {% render 'icon-home',
+            class: 'hover:opacity-50 opacity-80 ease-in-out duration-150 w-5 h-5 xl:w-6 xl:h-6 stroke'
+          %}
+        </a>
+      </li>            
+      <li {% if request.path contains "search" %}class="active"{% endif %}>
+        <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
+          {{ 'header.search' | t }}
+          {% render 'icon-search',
+            class: 'hover:opacity-50 opacity-80 ease-in-out duration-150 w-5 h-5 xl:w-6 xl:h-6 stroke'
+          %}
+        </button>
+      </li>
+      {%- if shop.customer_accounts_enabled -%}
+        {%- if customer -%}
+          <li class="flex items-center gap-3 {% if request.path contains "account" %}active{% endif %}">
+            <a
+              rel="nofollow"
+              aria-label="Account Page"
+              href="{{ routes.account_url }}"
+            >
+              {% render 'accounts-icon',
+                class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+              %}
+            </a>
+          </li>
+        {%- else -%}
+          <li {% if request.path contains "account" %}class="active"{% endif %}>
+            <a
+              rel="nofollow"
+              aria-label="Account Page"
+              href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+            >
+              {% render 'accounts-icon',
+                class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
+              %}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endif -%}
+      </ul>
+      </div>
+    {% endif %}
+    <div class="nav-logo flex align-middle {% if section.settings.header_logo_style == "center" %}justify-center{% else %}justify-start{% endif %} items-center z-[299] relative h-7">
       <h1 class="leading-normal">
         <a
           href="{{ routes.root_url }}"
           rel="nofollow"
           aria-label="{{ shop.name }}"
-          class="flex items-center max-w-[150px] header-font xl:max-w-full {% if settings.logo_header == blank %} !text-[1.125rem] lg:!text-[2rem] {% else %} !text-[0px]{% endif %}"
+          class="flex items-center header-font {% if settings.logo_header == blank %} !text-[1.125rem] md:!text-[1.25rem] lg:!text-[2rem] {% else %} !text-[0px]{% endif %}"
           {%- if settings.logo_header != blank -%}
             style="width:{{ settings.logo_width }}px;"
           {% endif %}>
@@ -233,7 +289,7 @@
       x-data="{mobileMenuOpen: false, searchBarOpen: false}"
     >
       <div
-        class="w-full h-full fixed left-0 top-0 pointer-events-none invisible pt-20 flex flex-col justify-between overflow-auto duration-300 ease-in-out"
+        class="w-full h-full fixed left-0 top-0 pointer-events-none invisible pt-[120px] lg:pt-[140px] xl:pt-20 flex flex-col justify-between overflow-auto duration-300 ease-in-out"
         id="nav_link_list"
       >
         <div class="container mx-auto sm:h-[200px] w-full h-[350px] md:h-[370px] xl:h-full overflow-auto pb-10">
@@ -456,8 +512,9 @@
           {% endif %}
         </div>
       </div>
-      <div class="xl:justify-end items-center flex lg:gap-10 gap-5 xl:p-0 nav-right z-[299]">
+      <div class="xl:justify-end items-center flex xl:p-0 nav-right z-[299] {% if section.settings.header_logo_style == "center" %}nav__menu xl:gap-5 gap-2{% else %}lg:gap-10 gap-5{% endif %}">
         <ul class="flex justify-center align-middle items-center gap-6 xl:gap-7">
+          {% if section.settings.header_logo_style == "left" %}                  
           <li>
             <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
               {{ 'header.search' | t }}
@@ -493,8 +550,9 @@
               </li>
             {%- endif -%}
           {%- endif -%}
+        {% endif %}
           {% if template.name != 'cart' %}
-            <li class="relative">
+            <li class="relative {% if request.path contains "cart" %}active{% endif %}">
               <span
                 style="color:white !important;"
                 class="cart-icon-status cart_count {% if cart.empty? == true %}hidden{% endif %} rounded-full theme-bg text-center !text-[.875rem] absolute right-[-10px] !leading-[0] top-[-10px] z-50 h-[18px] w-[18px] md:h-[22px] md:w-[22px] flex items-center justify-center pointer-events-none"
@@ -531,7 +589,7 @@
           aria-controls="nav_link_list"
         >
           {% render 'icon-menu', class: 'w-5 h-5 duration-200 ease-in-out stroke' %}
-          <h4 class="xl:inline-block hidden">{{ 'header.menu' | t }}</h4>
+          <h4 class="xl:inline-block hidden !text-[1.25rem] lg:!text-[2rem]">{{ 'header.menu' | t }}</h4>
         </button>
       </div>
     </div>
@@ -564,6 +622,22 @@
       "id": "sticky_header",
       "default": false,
       "label": "t:section.header.settings.sticky_header"
+    },
+    {
+       "type": "select",
+       "id": "header_logo_style",
+       "label": "t:section.header.settings.header_logo_style.label",
+       "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+       ],
+       "default":"left"
     },
     {
       "type": "range",

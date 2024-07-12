@@ -413,8 +413,17 @@ svg.stroke path{
 
 /* Header */
 
+header{
+  box-shadow: 0px 0px 12px rgba(0,0,0,.1);
+  height: 90px;
+}
+
 .header_group{
   width: 100%;
+}
+
+.header_group:has(.header2){
+  padding: 0 10px;
 }
 
 .header_group.sticky_div{
@@ -439,6 +448,26 @@ header.header2{
 
 .nav_main > div{
   flex: 1;
+}
+
+.nav__menu ul > li{
+   height: 44px;
+   width: 44px;
+   padding: 12px;
+   border-radius: 100%;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   transition: .3s ease;
+   position: relative;
+}
+
+.nav__menu ul > li:hover svg path{
+   stroke: #fff !important;
+}
+
+.nav__menu ul > li:hover svg:hover{
+  opacity: 1 !important;
 }
 
 header.search-active:after{

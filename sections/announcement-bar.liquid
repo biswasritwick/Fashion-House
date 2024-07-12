@@ -1,0 +1,43 @@
+<section id="{{ section.id }}">
+    <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %}">
+
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "t:section.announcement-bar.name",
+    "settings": [
+        {
+            "type": "range",
+            "id": "margin_top",
+            "label": "t:section.announcement-bar.settings.margin_top",
+            "max": 100,
+            "min": 0,
+            "step": 10,
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "margin_bottom",
+            "label": "t:section.announcement-bar.settings.margin_bottom",
+            "max": 100,
+            "min": 0,
+            "step": 10,
+            "default": 0
+        },
+        {
+            "type": "color",
+            "id": "bg_color",
+            "label": "t:section.announcement-bar.settings.bg_color",
+            "default":"#042F2E"
+        },
+        {
+            "type": "color",
+            "id": "content_color",
+            "label": "t:section.announcement-bar.settings.content_color",
+            "default":"#042F2E"
+        }
+        ]
+}
+{% endschema %}

@@ -71,8 +71,10 @@
 <footer class="text-center sm:text-left w-full" style="background: {{ section.settings.background_color }}">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     <div class="grid grid-cols-12 relative">
-      <div class="col-span-12 2xl:col-span-6 xl:col-span-5 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-0 2xl:pr-16 global_border_color">
-        <h3>{{ section.settings.footer_title }}</h3>
+      <div class="col-span-12 2xl:col-span-6 xl:col-span-5 xl:text-left flex flex-col gap-4 text-center {% if section.settings.enable_lines == true %}xl:border-r{% endif %} py-10 xl:pr-0 2xl:pr-16 global_border_color">
+        <div class="footer_title">
+          {{ section.settings.footer_title }}
+        </div>
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'liquid' %}
@@ -260,7 +262,7 @@
       </div>
     </div>
   </div>
-  <div class="relative border-t global_border_color lg:mt-0 mt-5">
+  <div class="relative {% if section.settings.enable_lines == true %}border-t{% endif %} global_border_color lg:mt-0 mt-5">
     <div
       class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     >
@@ -411,16 +413,22 @@
       "label": "t:section.footer.settings.margin_top"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "footer_title",
       "label": "t:section.footer.settings.footer_title",
-      "default": "Footer Title"
+      "default": "<h3>Footer Title</h3>"
     },
     {
       "type": "checkbox",
       "id": "border_top",
       "label": "t:section.footer.settings.border_top",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_lines",
+      "label": "t:section.footer.settings.footer_menu",
+      "default":true
     },
     {
       "type": "link_list",
