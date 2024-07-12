@@ -41,19 +41,14 @@
   .hero_section .swiper-pagination-bullet.swiper-pagination-bullet-active {
     background: var(--body-background) !important;
   }
-  @media only screen and (max-width: 1024px){
-    .hero_section .swiper-pagination{
-      display:none
-    }
-  }
 {% endstyle %}
 <section
   class="hero_section shopify-section-{{ section.id }}"
   style="{% if section.settings.background_image != blank %} background: url('{{ section.settings.background_image | image_url }}');{% endif %}"
 >
-  <span class=" overlay-span absolute top-0 left-0 w-full h-full pointer-events-none"></span>
+  <span class="overlay-span absolute top-0 left-0 w-full h-full pointer-events-none"></span>
   <div class="h-full">
-    <div class="h-full swiper heroSwiper">
+    <div class="h-full swiper heroSwiper" data-direction="{{ section.settings.slider_direction }}">
       <div class="swiper-wrapper">
         {% for block in section.blocks %}
           {% case block.type %}
@@ -61,38 +56,46 @@
               <div class="swiper-slide">
                 {% if block.settings.title != blank %}
                   <div
-                    class="card  flex h-full flex-col gap-y-5 items-center relative"
+                    class="card flex h-full flex-col gap-y-5 items-center relative"
                     style="background: url('{{ block.settings.card_background | image_url }}');"
                   >
                     <span
                       class="absolute top-0 left-0 w-full h-full pointer-events-none"
                       style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
                     ></span>
-                    <div>
-                      <h2 class="z-10 relative px-10 llp-text" style="color:{{ block.settings.color }}!important;">
-                        {{ block.settings.title }}
-                      </h2>
-                      {% if block.settings.button != blank %}
-                        <a
-                          class="z-10 relative flex justify-center"
-                          href="{{ block.settings.button_url }}"
-                          rel="nofollow"
-                        >
-                          {% render 'btn-secondary', src: block.settings.button %}
-                        </a>
-                      {% endif %}
-                      {% if block.settings.card_background == blank %}
-                        <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">
-                          {{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' }}
-                        </span>
-                      {% endif %}
-                      {% if block.settings.adr_text != blank %}
-                        <div class="absolute bottom-0 left-0 w-full h-auto advertisement-box">
-                          {% render 'hero-advertisement', block: block %}
-                        </div>
-                      {% endif %}
+                    <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative w-full h-fit">
+                    <div class="z-10 px-10 pt-20 pb-5 relative !text-center w-full h-full">
+                      {{ block.settings.card_featured_image | image_url: width: 1000 | image_tag: class: 'absolute hidden md:block left-0 top-0 w-full object-contain h-full origin-bottom scale-110' }}
+                      <div class="flex flex-col gap-4 lg:gap-10 z-20 relative">
+                        <h2 class="llp-text !leading-none" style="color:{{ block.settings.color }}!important;">
+                          {{ block.settings.title }}
+                        </h2>
+                        {% if block.settings.description != blank %}
+                          <p class="md:!text-[1.5rem]" style="color:{{ block.settings.color }}!important;">{{ block.settings.description }}</p>
+                        {% endif %}
+                        {% if block.settings.button != blank %}
+                          <a
+                            class="z-10 relative flex justify-center mt-6"
+                            href="{{ block.settings.button_url }}"
+                            rel="nofollow"
+                          >
+                            {% render 'btn-secondary', src: block.settings.button %}
+                          </a>
+                        {% endif %}
+                      </div>                      
+                    </div>                 
+                    {% if block.settings.adr_text != blank %}
+                      <div class="absolute bottom-0 left-0 w-full h-auto advertisement-box">
+                        {% render 'hero-advertisement', block: block %}
+                      </div>
+                    {% endif %}
                     </div>
-                  </div>
+                    {% if block.settings.card_background == blank %}
+                      <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">
+                        {{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' }}
+                      </span>
+                    {% endif %}
+                    </div>
                 {% endif %}
               </div>
             {% when 'video' %}
@@ -112,7 +115,6 @@
                       src="{{ 'test-video.mp4' | asset_url }}"
                       loop="true"
                       autoplay="true"
-                      controls="true"
                       loading="lazy"
                       class="object-cover h-full w-full"
                     ></video>
@@ -127,9 +129,11 @@
                       {% endif %}
                     </div>
                   </div>
-                  <div class=" z-20 absolute bottom-0 left-0 w-full h-auto advertisement-box">
-                    {% render 'hero-advertisement', block: block %}
-                  </div>
+                  {% if block.settings.adr_text != blank %}
+                    <div class=" z-20 absolute bottom-0 left-0 w-full h-auto advertisement-box">
+                      {% render 'hero-advertisement', block: block %}
+                    </div>                  
+                  {% endif %}
                 </div>
               </div>
             {% else %}
@@ -165,6 +169,22 @@
       "step": 10,
       "label": "t:section.hero-section.settings.section_margin_bottom",
       "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "slider_direction",
+      "label": "t:section.hero-section.settings.slider_direction.label",
+      "options": [
+        {
+          "label":"t:section.hero-section.settings.slider_direction.options.vertical",
+          "value":"vertical"
+        },
+        {
+          "label":"t:section.hero-section.settings.slider_direction.options.horizontal",
+          "value":"horizontal"
+        }
+      ],
+      "default":"vertical"
     },
     {
       "type": "image_picker",
@@ -219,6 +239,11 @@
           "label": "t:section.hero-section.blocks.settings.title"
         },
         {
+          "type": "inline_richtext",
+          "id": "description",
+          "label": "t:section.hero-section.blocks.settings.description"
+        },
+        {
           "type": "color",
           "id": "color",
           "label": "t:section.hero-section.blocks.settings.color"
@@ -242,6 +267,11 @@
           "type": "image_picker",
           "id": "card_background",
           "label": "t:section.hero-section.blocks.settings.card_background"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_featured_image",
+          "label": "t:section.hero-section.blocks.settings.card_featured_image"
         },
         {
           "type": "header",
@@ -419,7 +449,7 @@
     });
   }
   var mediaQuery = window.matchMedia('(max-width: 980px)');
-
+  let direction = document.querySelector(".heroSwiper").getAttribute("data-direction")
   if (mediaQuery.matches) {
     var heroSwiper = new Swiper('.heroSwiper', {
       slidesPerView: 1,
@@ -431,8 +461,8 @@
     });
   } else {
     var heroSwiper = new Swiper('.heroSwiper', {
-      direction: 'vertical',
-      mousewheel: true,
+      direction: direction,
+      mousewheel: direction == "vertical" ? true : false,
       slidesPerView: 1,
       speed: 1000,
       pagination: {
@@ -440,25 +470,26 @@
         clickable: true,
       },
     });
-
-    let section = document.querySelector('.hero_section');
-    heroSwiper.on('reachEnd', function () {
-      section.addEventListener('wheel', function (e) {
-        if (e.deltaY > 0 && heroSwiper.isEnd) {
-          heroSwiper.mousewheel.disable();
-        } else {
-          window.scrollTo(section.scrollTop, 0);
-          heroSwiper.mousewheel.enable();
-        }
+    if (direction == "vertical") {
+      let section = document.querySelector('.hero_section');
+      heroSwiper.on('reachEnd', function () {
+        section.addEventListener('wheel', function (e) {
+          if (e.deltaY > 0 && heroSwiper.isEnd) {
+            heroSwiper.mousewheel.disable();
+          } else {
+            window.scrollTo(section.scrollTop, 0);
+            heroSwiper.mousewheel.enable();
+          }
+        });
       });
-    });
-
-    section.addEventListener('wheel', function (e) {
-      if (e.deltaY < 0) {
-        heroSwiper.enable();
-        window.scrollTo(section.scrollTop, 0);
-      } else {
-      }
-    });
+  
+      section.addEventListener('wheel', function (e) {
+        if (e.deltaY < 0) {
+          heroSwiper.enable();
+          window.scrollTo(section.scrollTop, 0);
+        } else {
+        }
+      });    
+    }
   }
 {% endjavascript %}
