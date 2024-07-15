@@ -18,6 +18,10 @@
       border-top-width:0px;
     }
 
+    .modelNewAddress{
+      background-color: {{ section.settings.overlay_color | color_modify: 'alpha', 0.3 }}
+    }
+
 
     @media screen and (max-width:1200px) {
       #info_grid_cols {
@@ -25,7 +29,7 @@
       }
       .addressBlock:nth-child(n+3){
       border-top-width:0px;
-    }
+      }
     }
     @media screen and (max-width:980px) {
     #main-addersses{
@@ -360,11 +364,10 @@
 
                     {% endif %}
                     <div class="my-10">
-                      {%
-                        render 'btn-secondary',
+                      {% render 'btn-secondary',
                         src: block.settings.button,
                         color: block.settings.text_color,
-                        class: 'custom',
+                        class: 'custom'
                       %}
                     </div>
                   </div>
@@ -384,7 +387,7 @@
     </div>
   </div>
 
-  <div class="fixed w-full top-0 left-0 z-[999] bg-[#00000080] justify-center items-center h-screen modelNewAddress hidden sm:p-5 lg:p-10">
+  <div class="fixed w-full top-0 left-0 z-[999] justify-center items-center h-screen modelNewAddress hidden sm:p-5 lg:p-10">
     <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0 mx-auto w-full max-w-[900px] bg-body px-5 pt-10 md:pt-5 md:px-10 py-5 relative">
       {% render 'icon-plus',
         class: 'absolute md:right-10 right-5 top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] close cursor-pointer'
@@ -568,6 +571,28 @@
       "id": "address_bg",
       "default": "#ccc",
       "label": "t:section.main-addresses.settings.address_bg"
+    },
+    {
+      "type": "select",
+      "id": "heading_style",
+      "label": "Heading Style",
+      "options": [
+        {
+          "value": "style_1",
+          "label": "Style 1"
+        },
+        {
+          "value": "style_2",
+          "label": "Style 2"
+        }
+      ],
+      "default": "style_2"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "default": "#042F2E",
+      "label": "Overlay Color"
     },
     {
       "type": "checkbox",
