@@ -6,41 +6,57 @@
   {% endif %}
 {% endcapture %}
 
-{% capture direction %}
-   {% if section.settings.reverse_direction == true %}
-       from { transform: translateX(-3000px); } to { transform: translateX(0px);}
-       {% elsif section.settings.reverse_direction == false %}
-        from { transform: translateX(0px); } to { transform: translateX(-3000px);}
-      {% else %}
-   {% endif %}
-{% endcapture %}
-
 {% style %}
-  .{{ section.id }}{
-      margin-top:{{ section.settings.section_margin_top }}px;
-      margin-bottom:{{ section.settings.section_margin_bottom }}px;
+   .{{ section.id }}{
+       margin-top:{{ section.settings.section_margin_top }}px;
+       margin-bottom:{{ section.settings.section_margin_bottom }}px;
+     }
+   .{{ section.id }} .tilt{
+     transform: rotate(-5deg) scale(1.1);
+   }
+  {% if section.settings.marquee_style == 'style-1'  %}
+    .{{ section.id }} .new-marquee .marquee-block:nth-child({{ cssValue }}) h3{
+     border-radius: 60px;
+     padding: 10px 40px;
+     color: {{ section.settings.content_color }}!important;
+     background-color: {{ section.settings.background_color }};
     }
-  .{{ section.id }} .tilt{
-    transform: rotate(-5deg) scale(1.1);
-  }
-  .{{ section.id }} .new-marquee .marquee-block:nth-child({{ cssValue }}) h3{
-    border-radius: 60px;
-    padding: 10px 40px;
-    color: {{ section.settings.content_color }}!important;
-    background-color: {{ section.settings.background_color }};
-  }
-  .{{ section.id }} .new-marquee {
-    animation: {{ section.id }} {{ section.settings.marquee_speed }}s linear infinite;
-  }
-  @keyframes {{ section.id }} {
-    {{ direction }}
-  }
-  @media screen and (max-width: 1200px){
-    .{{ section.id }}{
-      margin-top:{{ section.settings.section_margin_top | divided_by: 4 }}px;
-      margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 4 }}px;
+    /* .new-marquee .img-div img{
+      width: 32px;
+      height: 32px;
+    } */
+   {% endif %}
+  /* {% if section.settings.marquee_style == 'style-2'  %}
+    .new-marquee .img-div img{
+      width: 80px;
+      height: 80px;
     }
-  }
+   {% endif %} */
+
+
+   .{{ section.id }} .new-marquee.reverse{
+     animation: {{ section.id }}-reverse {{ section.settings.marquee_speed }}s linear infinite;
+   }
+   .{{ section.id }} .new-marquee.forward{
+     animation: {{ section.id }}-forward {{ section.settings.marquee_speed }}s linear infinite;
+   }
+
+    @keyframes {{ section.id }}-reverse{
+      from { transform: translateX(-3000px); } to { transform: translateX(0px); }
+
+    }
+    @keyframes {{ section.id }}-forward{
+      from { transform: translateX(0px); } to { transform: translateX(-3000px); }
+
+    }
+
+
+   @media screen and (max-width: 1200px){
+     .{{ section.id }}{
+       margin-top:{{ section.settings.section_margin_top | divided_by: 4 }}px;
+       margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 4 }}px;
+     }
+   }
 {% endstyle %}
 <section class="{{ section.id }}">
   <a
@@ -49,15 +65,15 @@
     aria-label="{{ section.settings.link }}"
     class="w-full block overflow-x-clip"
   >
-    <div class="tilt flex items-center overflow-x-hidden gap-7 overflow-hidden">
+    <div class="{% if section.settings.marquee_style == 'style-1' %} tilt {%  else %} no-tilt {% endif %} flex items-center overflow-x-hidden gap-7 overflow-hidden">
       {% for i in (1..4) %}
-        <div class="flex justify-between items-center gap-7 new-marquee flex-shrink-0">
+        <div class="flex justify-between items-center gap-7 new-marquee {%  if section.settings.marquee_style == 'style-1' %} reverse {% elsif section.settings.marquee_style == 'style-2' %} forward {% endif %} flex-shrink-0">
           {% for block in section.blocks %}
             {% case block.type %}
               {% when 'marquee_block' %}
                 <div class="flex-shrink-0 marquee-block" {{ block.shopify_attributes }}>
                   <div class="flex items-center justify-center gap-7">
-                    <div class="flex-shrink-0">
+                    <div class="flex-shrink-0 img-div">
                       {% if block.settings.image != blank %}
                         {{
                           block.settings.image
@@ -66,14 +82,14 @@
                             loading: 'lazy',
                             sizes: '800',
                             widths: '100, 200, 260, 400',
-                            class: 'rounded-[100px] hover:grayscale grayscale-0 object-center ease duration-300 w-[32px] h-[32px] h-auto'
+                            class: 'rounded-[100px] hover:grayscale grayscale-0 object-center ease duration-300 w-full max-w-[80px] h-full max-h-[80px] '
                         -}}
                       {%- else %}
                         {{ 'product-3' | placeholder_svg_tag: 'h-[100px] scale-[1.5]' }}
                       {% endif %}
                     </div>
 
-                    <h3 class="flex-shrink-0 font-semibold">
+                    <h3 class="flex-shrink-0 font-normal">
                       {% if block.settings.title != blank %}
                         {{ block.settings.title }}
                       {% else %}
@@ -89,6 +105,49 @@
         </div>
       {% endfor %}
     </div>
+
+    {% if section.settings.marquee_style == 'style-1' %}
+      <div class="tilt flex items-center overflow-x-hidden gap-7 overflow-hidden {% if section.settings.marquee_style == 'style-1' %} mt-12 {% endif %}">
+        {% for i in (1..4) %}
+          <div class="flex justify-between items-center gap-7 new-marquee {%  if section.settings.marquee_style == 'style-1' %} forward  {% endif %} flex-shrink-0">
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'marquee_block' %}
+                  <div class="flex-shrink-0 marquee-block" {{ block.shopify_attributes }}>
+                    <div class="flex items-center justify-center gap-7">
+                      <div class="flex-shrink-0">
+                        {% if block.settings.image != blank %}
+                          {{
+                            block.settings.image
+                            | image_url: width: 200
+                            | image_tag:
+                              loading: 'lazy',
+                              sizes: '800',
+                              widths: '100, 200, 260, 400',
+                              class: 'rounded-[100px] hover:grayscale grayscale-0 object-center ease duration-300 w-[80px] h-[80px] h-auto'
+                          -}}
+                        {%- else %}
+                          {{ 'product-3' | placeholder_svg_tag: 'h-[100px] scale-[1.5]' }}
+                        {% endif %}
+                      </div>
+
+                      <h3 class="flex-shrink-0 font-normal">
+                        {% if block.settings.title != blank %}
+                          {{ block.settings.title }}
+                        {% else %}
+                          Marquee Text
+                        {% endif %}
+                      </h3>
+                    </div>
+                  </div>
+                {% else %}
+
+              {% endcase %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
   </a>
 </section>
 
@@ -159,6 +218,22 @@
       "type": "color",
       "id": "content_color",
       "label": "t:section.new-marquee.settings.content_color"
+    },
+    {
+      "type": "select",
+      "id": "marquee_style",
+      "label": "t:section.new-marquee.settings.marquee_style.label",
+      "options": [
+        {
+          "label": "style 1",
+          "value": "style-1"
+        },
+        {
+          "label": "style 2",
+          "value": "style-2"
+        }
+      ],
+      "default": "style-1"
     }
   ],
   "blocks": [

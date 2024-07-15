@@ -37,7 +37,7 @@
 {% endstyle %}
 
 <section
-  class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %}"
+  class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-10"
   id="about-us"
   style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
 >
@@ -79,12 +79,26 @@
     </div>
   </div>
 
-  <div class="flex justify-center items-center text-center xl:mt-20 mt-10 {% if settings.container == 'boxed' %}{% else %}container mx-auto{% endif %}  ">
-    <h3 class=" {%  if section.settings.text_align == 'left text' %} text-left {%  elsif section.settings.text_align == 'center text' %} text-center {%  else %} text-right {% endif %} ">
+  <div class="flex flex-col justify-center items-center text-center xl:mt-20 mt-10 {% if settings.container == 'boxed' %}{% else %}container mx-auto{% endif %}  ">
+    <figure class=" {%  if section.settings.toggle_logo == true %} flex {%  else %} hidden {% endif %} %}  items-center justify-center max-w-[5rem] w-full max-h-[5rem] h-full lg:mb-8 sm:mb-6  mb-4 rounded-full">
+      {% if section.settings.content_image != blank %}
+        <img
+          src="{{ section.settings.content_image |  image_url: width: 80 }}"
+          width="80"
+          height="80"
+          alt="logo image"
+          class="w-full h-full"
+        >
+      {% endif %}
+    </figure>
+    <h4 class=" {%  if section.settings.text_align == 'left text' %} text-left {%  elsif section.settings.text_align == 'center text' %} text-center {%  else %} text-right {% endif %} ">
       {{ section.settings.text_content_hero }}
-    </h3>
+    </h4>
   </div>
 </section>
+<span class="absolute w-full h-auto 2xl:bottom-[-31rem] xl:bottom-[-20rem] bottom-[-10rem]  right-0  z-0">
+  {% render 'hero-wave' %}
+</span>
 
 {% schema %}
 {
@@ -140,6 +154,17 @@
       "type": "image_picker",
       "id": "image",
       "label": "t:section.about-us.settings.image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "toggle_logo",
+      "label": "Show or hide logo",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "content_image",
+      "label": "t:section.about-us.settings.content_image.label"
     },
     {
       "type": "text",

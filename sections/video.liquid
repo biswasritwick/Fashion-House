@@ -102,89 +102,89 @@
 </section>
 
 {% schema %}
-  {
-    "name": "t:section.video.name",
-    "settings": [
-      {
-        "type": "range",
-        "id": "container_height",
-        "step": 50,
-        "max": 800,
-        "min": 300,
-        "unit": "px",
-        "label": "t:section.video.settings.container_height",
-        "default": 800
-      },
-      {
-        "type": "range",
-        "id": "margin_top",
-        "step": 20,
-        "max": 100,
-        "min": 0,
-        "default": 0,
-        "unit": "px",
-        "label": "t:section.video.settings.margin_top"
-      },
-      {
-        "type": "range",
-        "id": "margin_bottom",
-        "step": 20,
-        "max": 100,
-        "min": 0,
-        "default": 0,
-        "unit": "px",
-        "label": "t:section.video.settings.margin_bottom"
-      },
-      {
-        "type": "range",
-        "id": "overlay_opacity",
-        "label": "t:section.video.settings.overlay_opacity",
-        "step": 1,
-        "max": 10,
-        "min": 0,
-        "default": 4
-      },
-      {
-        "type": "color",
-        "id": "overlay_color",
-        "default": "#000000",
-        "label": "t:section.video.settings.overlay_color"
-      },
-      {
-        "type": "image_picker",
-        "id": "background_image",
-        "label": "t:section.video.settings.background_image"
-      },
-      {
-        "type": "video",
-        "id": "demo_video",
-        "label": "t:section.video.settings.demo_video.label",
-        "info": "t:section.video.settings.demo_video.info"
-      },
-      {
-        "type": "video_url",
-        "id": "video_url",
-        "label": "t:section.video.settings.video_url",
-        "accept": ["youtube", "vimeo"],
-        "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+{
+  "name": "t:section.video.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "container_height",
+      "step": 50,
+      "max": 800,
+      "min": 300,
+      "unit": "px",
+      "label": "t:section.video.settings.container_height",
+      "default": 800
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "step": 20,
+      "max": 100,
+      "min": 0,
+      "default": 0,
+      "unit": "px",
+      "label": "t:section.video.settings.margin_top"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "step": 20,
+      "max": 100,
+      "min": 0,
+      "default": 0,
+      "unit": "px",
+      "label": "t:section.video.settings.margin_bottom"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:section.video.settings.overlay_opacity",
+      "step": 1,
+      "max": 10,
+      "min": 0,
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "default": "#000000",
+      "label": "t:section.video.settings.overlay_color"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:section.video.settings.background_image"
+    },
+    {
+      "type": "video",
+      "id": "demo_video",
+      "label": "t:section.video.settings.demo_video.label",
+      "info": "t:section.video.settings.demo_video.info"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "t:section.video.settings.video_url",
+      "accept": ["youtube", "vimeo"],
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:section.video.presets.name",
+      "settings": {
+        "background_image": "shopify:\/\/shop_images\/video-feature-img.jpg",
+        "overlay_opacity": 4,
+        "overlay_color": "#000000",
+        "demo_video": "",
+        "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+        "container_height": 800,
+        "margin_top": 0,
+        "margin_bottom": 0
       }
-    ],
-    "presets": [
-      {
-        "name": "t:section.video.presets.name",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/video-feature-img.jpg",
-          "overlay_opacity": 4,
-          "overlay_color": "#000000",
-          "demo_video": "",
-          "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
-          "container_height": 800,
-          "margin_top": 0,
-          "margin_bottom": 0
-        }
-      }
-    ]
-  }
+    }
+  ]
+}
 {% endschema %}
 
 <script>
