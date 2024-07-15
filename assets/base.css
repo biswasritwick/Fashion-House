@@ -415,7 +415,6 @@ svg.stroke path{
 /* Header */
 
 header{
-  box-shadow: 0px 0px 12px rgba(0,0,0,.1);
   height: 90px;
 }
 
@@ -425,6 +424,10 @@ header{
 
 .header_group:has(.header2){
   padding: 0 10px;
+}
+
+header.header2:after{
+  box-shadow: 0px 0px 12px rgba(0,0,0,.2);
 }
 
 .header_group.sticky_div{
@@ -480,11 +483,11 @@ header.search-active:after{
   display: none;
 }
 
-header:has(.search--empty):after{
+header.search-active:has(.search--empty):after{
    height: 250px !important;
 }
 
-header:has(.searching):after{
+header.search-active:has(.searching):after{
   height: calc(100vh - 80px) !important;
 }
 
@@ -562,6 +565,12 @@ header.hamburger-active #nav_link_list{
 
 #header_main.header2:after{
   opacity: 1 !important;
+}
+
+.header_group:has(header.hamburger-active){
+  position: fixed;
+  left: 0;
+  top: 0;
 }
 
 header.hamburger-active{
@@ -1035,6 +1044,12 @@ transition: .5s;
 }
 .quickview_icon:hover .icon2::after{
   transform: scale(1);
+}
+
+/* Focal Banner 2 */
+
+.card-mini{
+  left: calc(100% + 14px);
 }
 
 /* Zoom Image */

@@ -1,0 +1,205 @@
+{% style %}
+    .card-mini {
+      display: none;
+    }
+    .card-mini.active {
+      display: flex;
+    }
+  
+    .focal-img-container {
+      max-height: calc(100vh - 60px);
+    }
+  {% endstyle %}
+  
+  <section class="relative xl:h-screen sm:h-[80vh] h-[60vh] md:overflow-hidden overflow-visible flex items-center justify-center" id="{{ section.id }}">
+     {{ section.settings.effect | image_url: width: 1000 | image_tag: class: 'absolute object-contain left-0 top-0 h-full w-full' }}
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'marquee_block' %}
+          {% render 'marquee2', section: section, block: block %}
+        {% else %}
+  
+      {% endcase %}
+    {% endfor %}
+  
+    <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center">
+      <div class="container mx-auto flex justify-center items-end h-full">
+        <div class="max-w-[740px] focal-img-container w-full h-full relative d-flex items-end">
+          <img
+            src="{{ section.settings.bg_image | image_url }}"
+            loading="lazy"
+            alt="{{ section.settings.bg_image.alt }}"
+            class="w-full h-full object-contain object-bottom"
+            width="100"
+            height="100"
+          >
+          <figure class="w-full h-full z-30 absolute left-0 top-0">
+            <img
+              src="{{ section.settings.image | image_url }}"
+              class="w-full h-full object-contain object-bottom"
+              alt="{{ section.settings.image.alt }}"
+              height="100"
+              width="100" />
+              <ul class="left-0 top-0 h-full w-full absolute">
+                {% for block in section.blocks %}
+                  {% case block.type %}
+                    {% when "focal_point" %}
+                      {% style %}
+                        #{{ section.id }} #{{ block.id }} .focal-btn{
+                          background-color: {{ block.settings.accent }};
+                        }
+                        #{{ section.id }} #{{ block.id }} .card-mini{
+                          background-color: {{ block.settings.accent | color_modify: 'alpha', 0.8 }};
+                        }
+                      {% endstyle %}
+                      <li {{ block.shopify_attributes }} id="{{ block.id }}" class="absolute focal-div" style="left:{{ block.settings.focal_image.presentation.focal_point.x }}%;top:{{ block.settings.focal_image.presentation.focal_point.y }}%;">
+                        <div class="relative flex items-start gap-7">
+                          <button type="button" class="focal-btn hover:scale-90 ease-in-out duration-200 p-3 rounded-full">
+                            <a href="{{ block.settings.featured_product.url }}" class="sm:hidden flex">
+                              {% render 'icon-bag' %}
+                              </a>
+                              {% render 'icon-bag' , class:"sm:flex hidden"%}
+                          </button>
+                          {% assign product = block.settings.featured_product %}
+                          <div class="card-mini h-fit w-max flex-col py-3 px-6 gap-2 absolute top-0 rounded-[8px] shadow-md md:min-w-[220px] min-w-[180px] overflow-hidden">
+                             <h4 class="!text-base !leading-[1.8] !font-bold body-font text-nowrap">
+                               {{ product.title }}
+                             </h4>
+                             {% if product.price > product.compare_at_price %}
+                              <p class="gap-4 flex"> 
+                                <span class="line-through color decoration-1 !text-[#525252]">{{ product.compare_at_price | money_with_currency }}</span>
+                                <span class="!font-bold text-[#042F2E]">{{ product.price | money_with_currency }}</span>
+                              </p>
+                            {% else %}
+                            <p class="!font-bold">{{ product.price | money_with_currency }}</p>
+                          {% endif %}
+                          <a
+                            href="{{ block.settings.featured_product.url }}"
+                            class="link_btn underline-animation w-max !font-bold !leading-[1.5]"
+                            >View Details</a
+                          >
+                        </div>
+                      </div>
+                    </li>
+                  {% else %}
+  
+                {% endcase %}
+              {% endfor %}
+            </ul>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  {% javascript %}
+    let focalDiv = document.querySelectorAll('.focal-div');
+    focalDiv.forEach((el) => {
+      let btn = el.querySelector('.focal-btn');
+      let card = el.querySelector('.card-mini');
+      btn.addEventListener('click', (e) => {
+        card.classList.toggle('active');
+      });
+    });
+  {% endjavascript %}
+  
+  {% schema %}
+  {
+    "name": "Focal Banner 2",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "effect",
+        "label": "Background Effect"
+      },
+      {
+        "type": "image_picker",
+        "id": "bg_image",
+        "label": "Background image"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Primary Image"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "focal_point",
+        "name": "Focal Point",
+        "limit": 3,
+        "settings": [
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Accent Color",
+            "default": "#fff"
+          },
+          {
+            "type": "image_picker",
+            "id": "focal_image",
+            "label": "Focal Image",
+            "info": "Please make sure you use the exact same image as sections 'Primary Image' but change file name"
+          },
+          {
+            "type": "product",
+            "id": "featured_product",
+            "label": "Featured Product"
+          }
+        ]
+      },
+      {
+        "type": "marquee_block",
+        "name": "Marquee Block",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Marquee"
+          },
+          {
+            "type": "range",
+            "id": "marquee_speed",
+            "max": 100,
+            "min": 0,
+            "default": 40,
+            "step": 10,
+            "label": "Marquee Speed"
+          },
+          {
+            "type": "select",
+            "id": "marquee_direction",
+            "default": "left",
+            "label": "Marquee Direction",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "right", "label": "Right" }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "marquee_text1",
+            "label": "Marquee Text 1",
+            "default": "Collections you’ll fall in love with"
+          },
+          {
+            "type": "image_picker",
+            "id": "marquee_icon1",
+            "label": "Marquee Icon 1"
+          },
+          {
+            "type": "image_picker",
+            "id": "marquee_icon2",
+            "label": "Marquee Icon 2"
+          },
+          {
+            "type": "text",
+            "id": "marquee_text2",
+            "label": "Marquee Text 2",
+            "default": "Collections you’ll fall in love with"
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+  

@@ -79,9 +79,52 @@
         "overlay_color": "#000000",
         "overlay_opacity": 2
       }
-    }
+    },
+    "focal-banner2": {
+      "type": "focal-banner2",
+      "blocks": {
+        "focal1": {
+          "type": "focal_point",
+          "settings": {
+            "accent": "#fff",
+            "focal_image": "shopify:\/\/shop_images\/plant1.png",
+            "featured_product": "small-plant-1"
+          }
+        },
+        "focal2": {
+          "type": "focal_point",
+          "settings": {
+            "accent": "#fff",
+            "focal_image": "shopify:\/\/shop_images\/plant2.png",
+            "featured_product": "small-plant-1"
+          }
+        },
+        "marquee-block-1": {
+          "type": "marquee_block",
+          "settings": {
+            "marquee_speed": 40,
+            "marquee_direction": "right",
+            "marquee_text1": "Collections you’ll fall in love with",
+            "marquee_icon1": "shopify:\/\/shop_images\/pot.png",
+            "marquee_icon2": "shopify:\/\/shop_images\/pot.png",
+            "marquee_text2": "Collections you’ll fall in love with"
+          }
+        }
+      },
+      "block_order": [
+        "marquee-block-1",
+        "focal1",
+        "focal2"
+      ],
+      "settings": {
+        "bg_image": "shopify:\/\/shop_images\/focalBg.png",
+        "image": "shopify:\/\/shop_images\/plant.png",
+        "effect": "shopify:\/\/shop_images\/focal-bg-effect.png",
+      }
+    },
   },
   "order": [
-    "hero-section"
+    "hero-section",
+    "focal-banner2",
   ]
 }
