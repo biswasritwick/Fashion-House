@@ -242,15 +242,15 @@
     <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute left-0 w-full bottom-full">
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
-          <h4 class="font-medium body-bg-text">{{ product.title }}</h4>
+          <h4 class="font-medium body-bg-text product-title">{{ product.title }}</h4>
         </a>
       {% else %}
         <a rel="nofollow" href="#">
-          <h4 class="font-medium body-bg-text">Sample Product</h4>
+          <h4 class="font-medium body-bg-text product-title">Sample Product</h4>
         </a>
       {% endif %}
     </div>
-    <div class="z-10 w-full delay-100 md:grid {% if product.variants.size > 1 and settings.enable_swatch == true %} md:grid-cols-2 md:justify-between {% else %} justify-end min-h-[60px] py-2 {% endif %} flex flex-col md:items-center items-start ease-in-out duration-500">
+    <div class="z-10 w-full delay-100 md:grid pt-5 {% if product.variants.size > 1 and settings.enable_swatch == true %} md:grid-cols-2 md:justify-between {% else %} justify-end min-h-[60px] py-2 {% endif %} flex flex-col md:items-center items-start ease-in-out duration-500">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
         {% form 'product', product, class: 'relative' %}
           <div class="product_option">

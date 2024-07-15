@@ -5,27 +5,47 @@
   }
 
   @media screen and (max-width: 1200px){
-    .{{ section.id }} .product_item_main{
+    #{{ section.id }} .product_item_main{
     margin-top: 0 !important;
   }
-  .{{ section.id }}.featured-collection-main{
+  #{{ section.id }}.featured-collection-main{
     margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
     margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
     }
   }
+
+  #{{ section.id }} .heading *{
+    color: {{ section.settings.heading_color }};
+  }
+
+  #{{ section.id }}.slider-style1 .heading *{
+    text-align:center;
+  }
+
+  #{{ section.id }}.slider-style2 .heading *{
+    font-size:var(--h4-font-size) !important;
+    font-weight: 400;
+    text-align:left;
+  }
+ 
 {% endstyle %}
 
 {% assign featured_collection = section.settings.collection %}
-<section
-  class="{{ section.id }} featured-collection-main xl:pt-0 lg:pt-0 pt-20"
+{% assign slider_style = section.settings.slider_style %}
+<section id="{{ section.id }}"
+  class="featured-collection-main xl:pt-0 lg:pt-0 pt-20 slider-{{ section.settings.slider_style }}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
     <div class="relative">
-      <h2 class=" lg:leading-[0.6] leading-[1.4] text-center">{{ section.settings.title }}</h2>
+      {% if section.settings.title != blank %}
+        <span class="heading mb-10 block">
+          {{ section.settings.title }}
+        </span>        
+      {% endif %}
       <div>
         <div
-          class="swiper productSwiper relative !pb-20 md:!pb-14 lg:!pb-10"
+          class="swiper productSwiper relative !pb-20 md:!pb-14 lg:!pb-10 {% if slider_style == "style2" %}mt-[-70px] !pt-[70px] lg:mt-[-100px] lg:!pt-[100px]{% endif %}"
           data-col="{{ section.settings.products_per_row }}"
         >
           <div class="swiper-wrapper relative">
@@ -39,13 +59,15 @@
               {% endfor %}
             {% endif %}
           </div>
-          <div class="swiper-button-prev !top-[33%] lg:!top-[40%]">{% render 'btn-swiper', class: 'rotate-180' %}</div>
-          <div class="swiper-button-next !top-[33%] lg:!top-[40%]">{% render 'btn-swiper' %}</div>
+          <div class="swiper-nav absolute flex items-center gap-5 {% if slider_style == "style1" %} left-0 lg:top-[40%] top-[33%] justify-between w-full{% else %}absolute right-0 top-0 w-fit{% endif %}">
+            <div class="swiper-button-prev !relative !top-auto !left-auto !right-auto !mt-0">{% render 'btn-swiper', class: 'rotate-180' %}</div>
+            <div class="swiper-button-next !relative !top-auto !left-auto !right-auto !mt-0">{% render 'btn-swiper' %}</div>
+          </div>
           <div class="swiper-pagination"></div>
         </div>
       </div>
       {% if section.settings.enable_collection_button == true %}
-        <div class="flex justify-center my-10 lg:my-20">
+        <div class="flex justify-center pb-10 lg:pb-[80px]">
           <a href="{{ section.settings.url }}">{% render 'btn-secondary', src: section.settings.button_text %}</a>
         </div>
       {% endif %}
@@ -56,12 +78,7 @@
 {% schema %}
 {
   "name": "t:section.feature-collection.name",
-  "settings": [
-    {
-      "type": "text",
-      "id": "title",
-      "label": "t:section.feature-collection.settings.title"
-    },
+  "settings": [   
     {
       "type": "range",
       "id": "section_margin_top",
@@ -93,6 +110,34 @@
       "unit": "px"
     },
     {
+      "type": "select",
+      "id": "slider_style",
+      "label": "Slider Style",
+      "options": [
+        {
+          "value": "style1",
+          "label": "Style 1"
+        },
+        {
+          "value": "style2",
+          "label": "Style 2"
+        }
+      ],
+      "default":"style1"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "t:section.feature-collection.settings.title",
+      "default":"<h2>Collection</h2>"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "t:section.feature-collection.settings.heading_color",
+      "default":"#27272A"
+    },
+    {
       "type": "collection",
       "id": "collection",
       "label": "t:section.feature-collection.settings.collection",
@@ -101,8 +146,7 @@
     {
       "type": "color",
       "id": "background_color",
-      "label": "t:section.feature-collection.settings.background_color",
-      "info": "Select Background color"
+      "label": "t:section.feature-collection.settings.background_color"
     },
     {
       "type": "range",
@@ -148,7 +192,7 @@
     {
       "name": "t:section.feature-collection.presets.name",
       "settings": {
-        "title": "Latest",
+        "title": "<h2>Latest</h2>",
         "section_margin_top": 0,
         "section_margin_bottom": 80,
         "padding": 0,

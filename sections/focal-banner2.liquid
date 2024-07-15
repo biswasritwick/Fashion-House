@@ -9,9 +9,28 @@
     .focal-img-container {
       max-height: calc(100vh - 60px);
     }
+
+    #{{ section.id }}{
+      margin-top:{{ section.settings.margin_top }}px;
+      margin-bottom:{{ section.settings.margin_bottom }}px;
+    }
+
+    @media screen and (max-width:980px){
+      #{{ section.id }}{
+      margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
+      margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
+    }
+    }
+
+    @media screen and (max-width:640px){
+      .focal-img-container {
+      max-height: calc(70vh - 40px);
+    }
+    }
+
   {% endstyle %}
   
-  <section class="relative xl:h-screen sm:h-[80vh] h-[60vh] md:overflow-hidden overflow-visible flex items-center justify-center" id="{{ section.id }}">
+  <section class="relative sm:h-screen h-[70vh] md:overflow-hidden overflow-visible flex items-center justify-center" id="{{ section.id }}">
      {{ section.settings.effect | image_url: width: 1000 | image_tag: class: 'absolute object-contain left-0 top-0 h-full w-full' }}
     {% for block in section.blocks %}
       {% case block.type %}
@@ -105,56 +124,74 @@
   
   {% schema %}
   {
-    "name": "Focal Banner 2",
+    "name": "t:section.focal-banner2.name",
     "settings": [
+      {
+            "type": "range",
+            "id": "margin_top",
+            "max": 100,
+            "min": 0,
+            "default":0,
+            "step": 10,
+            "label": "Section margin top"
+        },
+        {
+            "type": "range",
+            "id": "margin_bottom",
+            "max": 100,
+            "min": 0,
+            "default":0,
+            "step": 10,
+            "label": "Section margin bottom"
+        },
       {
         "type": "image_picker",
         "id": "effect",
-        "label": "Background Effect"
+        "label": "t:section.focal-banner2.settings.effect"
       },
       {
         "type": "image_picker",
         "id": "bg_image",
-        "label": "Background image"
+        "label": "t:section.focal-banner2.settings.bg_image"
       },
       {
         "type": "image_picker",
         "id": "image",
-        "label": "Primary Image"
+        "label": "t:section.focal-banner2.settings.image"
       }
     ],
     "blocks": [
       {
         "type": "focal_point",
-        "name": "Focal Point",
+        "name": "t:section.focal-banner2.blocks.focal_point.name",
         "limit": 3,
         "settings": [
           {
             "type": "color",
             "id": "accent",
-            "label": "Accent Color",
+            "label": "t:section.focal-banner2.blocks.focal_point.settings.accent",
             "default": "#fff"
           },
           {
             "type": "image_picker",
             "id": "focal_image",
-            "label": "Focal Image",
-            "info": "Please make sure you use the exact same image as sections 'Primary Image' but change file name"
+            "label": "t:section.focal-banner2.blocks.focal_point.settings.focal_image.label",
+            "info": "t:section.focal-banner2.blocks.focal_point.settings.focal_image.info"
           },
           {
             "type": "product",
             "id": "featured_product",
-            "label": "Featured Product"
+            "label": "t:section.focal-banner2.blocks.focal_point.settings.featured_product"
           }
         ]
       },
       {
         "type": "marquee_block",
-        "name": "Marquee Block",
+        "name": "t:section.focal-banner2.blocks.marquee_block.name",
         "settings": [
           {
             "type": "header",
-            "content": "Marquee"
+            "content": "t:section.focal-banner2.blocks.marquee_block.settings.header.marquee"
           },
           {
             "type": "range",
@@ -163,40 +200,40 @@
             "min": 0,
             "default": 40,
             "step": 10,
-            "label": "Marquee Speed"
+            "label": "t:section.focal-banner2.blocks.marquee_block.settings.marquee_speed"
           },
           {
             "type": "select",
             "id": "marquee_direction",
             "default": "left",
-            "label": "Marquee Direction",
+            "label": "t:section.focal-banner2.blocks.marquee_block.settings.marquee_direction.label",
             "options": [
-              { "value": "left", "label": "Left" },
-              { "value": "right", "label": "Right" }
+              { "value": "left", "label": "t:section.focal-banner2.blocks.marquee_block.settings.marquee_direction.options.left" },
+              { "value": "right", "label": "t:section.focal-banner2.blocks.marquee_block.settings.marquee_direction.options.right" }
             ]
           },
           {
             "type": "text",
             "id": "marquee_text1",
-            "label": "Marquee Text 1",
+            "label": "t:section.focal-banner2.blocks.marquee_block.settings.marquee_text1",
             "default": "Collections you’ll fall in love with"
           },
           {
             "type": "image_picker",
             "id": "marquee_icon1",
-            "label": "Marquee Icon 1"
-          },
-          {
-            "type": "image_picker",
-            "id": "marquee_icon2",
-            "label": "Marquee Icon 2"
+            "label": "t:section.focal-banner2.blocks.marquee_block.settings.marquee_icon1"
           },
           {
             "type": "text",
             "id": "marquee_text2",
-            "label": "Marquee Text 2",
+            "label": "t:section.focal-banner2.blocks.marquee_block.settings.marquee_text2",
             "default": "Collections you’ll fall in love with"
-          }
+          },
+          {
+            "type": "image_picker",
+            "id": "marquee_icon2",
+            "label": "t:section.focal-banner2.blocks.marquee_block.settings.marquee_icon2"
+          },
         ]
       }
     ]

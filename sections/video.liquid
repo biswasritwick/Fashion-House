@@ -1,5 +1,5 @@
 {% style %}
-  .{{ section.id }}{
+  #{{ section.id }}{
     height:{{ section.settings.container_height }}px;
     margin-top:{{ section.settings.margin_top }}px;
     margin-bottom:{{ section.settings.margin_bottom }}px;
@@ -12,19 +12,19 @@
     fill:#fff;
   }
   @media screen and (max-width:1024px){
-      .{{ section.id }}{
+      #{{ section.id }}{
       margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
       margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
     }
   }
   @media screen and (max-width:980px){
-     .{{ section.id }}{
+     #{{ section.id }}{
       height: 400px;
       }
    }
 {% endstyle %}
 
-<section class="video_section flex justify-center relative overflow-hidden {{ section.id }}">
+<section class="video_section flex justify-center relative overflow-hidden" id="{{ section.id }}">
   <div class="h-full w-full">
     {% if section.settings.demo_video == blank %}
       <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center z-50">
@@ -44,7 +44,7 @@
       {% if section.settings.demo_video != blank %}
         {{
           section.settings.demo_video
-          | video_tag: class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: true
+          | video_tag: class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: false, muted: section.settings.mute_video
         }}
       {% else %}
         {% if section.settings.video_url.id != blank %}
@@ -167,7 +167,23 @@
         "label": "t:section.video.settings.video_url",
         "accept": ["youtube", "vimeo"],
         "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
-      }
+      },
+      {
+        "type": "checkbox",
+        "id": "mute_video",
+        "default":false,
+        "label": "t:section.video.settings.mute_video"
+      },
+      {
+        "type": "header",
+        "content": "Video Card"
+      },
+      {
+        "type": "richtext",
+        "id": "video_card_heading",
+        "label": "Video Card Heading",
+        "default":"<h4>Decorative plants breathe life and personality</h4>"
+      },     
     ],
     "presets": [
       {
@@ -188,8 +204,8 @@
 {% endschema %}
 
 <script>
-  let playButton = document.querySelector('.{{ section.id }} .play-button');
-  let videoContainer = document.querySelector('.{{ section.id }}');
+  let playButton = document.querySelector('#{{ section.id }} .play-button');
+  let videoContainer = document.querySelector('#{{ section.id }}');
   if (playButton) {
     playButton.addEventListener('click', myFunction);
   }
