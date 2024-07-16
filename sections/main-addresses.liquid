@@ -57,7 +57,7 @@
     style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
   >
     <div class="mb-10">
-      <h3 class="lg:mb-10 mb-5 text-center">{{ 'main-addresses.addresses' | t }}</h3>
+      <h3 class="lg:mb-10 h4 mb-5 text-center">{{ 'main-addresses.addresses' | t }}</h3>
       {% paginate customer.addresses by 6 %}
         <div class="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1">
           {% for address in customer.addresses %}
@@ -160,14 +160,14 @@
                     {% render 'icon-plus',
                       class: 'absolute md:right-10 right-5 top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] closeDetails cursor-pointer'
                     %}
-                    <h4 class="pb-4 lg:text-left text-center">
+                    <h4 class="pb-4 lg:text-left text-center px-4">
                       {{ 'main-addresses.edit_details' | t }}
                       <span class="font-normal text-base text-Tertiary tracking-[0em]">
                         ({{ 'main-addresses.first_address' | t }})
                       </span>
                     </h4>
                     <div class="overflow-auto h-[90%]">
-                      <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 pr-4">
+                      <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 px-4">
                         <div>
                           <label for="first_name">{{ 'main-addresses.first_name' | t }}</label>
                           <input
@@ -651,13 +651,16 @@
   let closeButton = document.querySelectorAll('.close');
   let modelNewAddress = document.querySelector('.modelNewAddress');
   let addNewAddress = document.querySelector('.add-new-address');
+  let body = document.body;
 
   addNewAddress.addEventListener('click', () => {
+    body.classList.add('!overflow-hidden');
     modelNewAddress.style.display = 'flex';
   });
   closeButton.forEach((btn) => {
     btn.addEventListener('click', () => {
       modelNewAddress.style.display = 'none';
+      body.classList.remove('!overflow-hidden');
     });
   });
 
