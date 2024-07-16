@@ -93,7 +93,11 @@
           <h3 style="color:{{ section.settings.text_color }};">{{ collection.title }}</h3>
         {% endif %}
         <div class="shop-button">
-          <a class="flex justify-center gap-3 items-center" href="{{ collection.url }}" rel="nofollow">
+          <a
+            class="flex justify-center gap-3 items-center"
+            href="{{ collection.url }}"
+            rel="nofollow"
+          >
             {% render 'btn-secondary', src: section.settings.button_text %}
           </a>
         </div>

@@ -17,22 +17,28 @@
   #{{ section.id }} .heading *{
     color: {{ section.settings.heading_color }};
   }
+    {% if section.settings.style_picker == 'style-2' %}
+      #{{ section.id }}.slider-style1 .heading *{
+        text-align: left;
+      }
+      {% else %}
+      #{{ section.id }}.slider-style1 .heading *{
+        text-align: center;
+      }
+     {% endif %}
 
-  #{{ section.id }}.slider-style1 .heading *{
-    text-align:center;
-  }
 
   #{{ section.id }}.slider-style2 .heading *{
     font-size:var(--h4-font-size) !important;
     font-weight: 400;
     text-align:left;
   }
- 
 {% endstyle %}
 
 {% assign featured_collection = section.settings.collection %}
 {% assign slider_style = section.settings.slider_style %}
-<section id="{{ section.id }}"
+<section
+  id="{{ section.id }}"
   class="featured-collection-main xl:pt-0 lg:pt-0 pt-20 slider-{{ section.settings.slider_style }}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
@@ -40,8 +46,8 @@
     <div class="relative">
       {% if section.settings.title != blank %}
         <span class="heading mb-10 block">
-          {{ section.settings.title }}
-        </span>        
+          {{ section.settings.title | replace: '<h4>', '<h4 class="text-left">' }}
+        </span>
       {% endif %}
       <div>
         <div
@@ -60,8 +66,12 @@
             {% endif %}
           </div>
           <div class="swiper-nav absolute flex items-center gap-5 {% if slider_style == "style1" %} left-0 lg:top-[40%] top-[33%] justify-between w-full{% else %}absolute right-0 top-0 w-fit{% endif %}">
-            <div class="swiper-button-prev !relative !top-auto !left-auto !right-auto !mt-0">{% render 'btn-swiper', class: 'rotate-180' %}</div>
-            <div class="swiper-button-next !relative !top-auto !left-auto !right-auto !mt-0">{% render 'btn-swiper' %}</div>
+            <div class="swiper-button-prev !relative !top-auto !left-auto !right-auto !mt-0">
+              {% render 'btn-swiper', class: 'rotate-180' %}
+            </div>
+            <div class="swiper-button-next !relative !top-auto !left-auto !right-auto !mt-0">
+              {% render 'btn-swiper' %}
+            </div>
           </div>
           <div class="swiper-pagination"></div>
         </div>
@@ -78,7 +88,7 @@
 {% schema %}
 {
   "name": "t:section.feature-collection.name",
-  "settings": [   
+  "settings": [
     {
       "type": "range",
       "id": "section_margin_top",
@@ -123,19 +133,35 @@
           "label": "Style 2"
         }
       ],
-      "default":"style1"
+      "default": "style2"
+    },
+    {
+      "type": "select",
+      "id": "style_picker",
+      "label": "Layout Style",
+      "options": [
+        {
+          "value": "style-1",
+          "label": "Style 1"
+        },
+        {
+          "value": "style-2",
+          "label": "Style 2"
+        }
+      ],
+      "default": "style-2"
     },
     {
       "type": "richtext",
       "id": "title",
       "label": "t:section.feature-collection.settings.title",
-      "default":"<h2>Collection</h2>"
+      "default": "<h2>Collection</h2>"
     },
     {
       "type": "color",
       "id": "heading_color",
       "label": "t:section.feature-collection.settings.heading_color",
-      "default":"#27272A"
+      "default": "#27272A"
     },
     {
       "type": "collection",
