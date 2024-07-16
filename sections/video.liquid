@@ -1,9 +1,30 @@
 {% style %}
   #{{ section.id }}{
-    height:{{ section.settings.container_height }}px;
     margin-top:{{ section.settings.margin_top }}px;
     margin-bottom:{{ section.settings.margin_bottom }}px;
   }
+  #{{ section.id }} .video-div{
+    height:{{ section.settings.container_height }}px;
+  }
+  #{{ section.id }} .video_card *:not(button .text){
+    color:{{ section.settings.card_content_color }} !important;
+  }
+  #{{ section.id }} .video_card .card_inner{
+    max-width:{% case section.settings.card_width %}{% when 'sm' %}980px{% when 'md' %}1220px{% when 'lg' %}1600px{% endcase %};
+      background-color:{{ section.settings.card_bg }};
+      background-image:url('{{ section.settings.card_bg_image | image_url: width: 1000 }}');
+      background-repeat:no-repeat;
+      background-size:contain;
+      background-position:center;
+  }
+  #{{ section.id }} .video_card .play-btn2:before,
+  #{{ section.id }} .video_card .play-btn2:after{
+    background-color:{{ section.settings.card_content_color }} !important;
+  }
+  #{{ section.id }} .video_card .play-btn2 svg path{
+    fill:{{ section.settings.card_bg }} !important;
+  }
+
   .active{
     opacity:1;
     z-index:20;
@@ -18,14 +39,14 @@
     }
   }
   @media screen and (max-width:980px){
-     #{{ section.id }}{
+     #{{ section.id }} .video-div{
       height: 400px;
       }
    }
 {% endstyle %}
 
-<section class="video_section flex justify-center relative overflow-hidden" id="{{ section.id }}">
-  <div class="h-full w-full">
+<section class="video_section relative" id="{{ section.id }}">
+  <div class="w-full video-div relative overflow-hidden">
     {% if section.settings.demo_video == blank %}
       <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center z-50">
         <button class="play play-button w-[130px] h-[130px] bg-[#ffffff40] rounded-full flex justify-center items-center p-[40px] group/play_btn">
@@ -44,7 +65,7 @@
       {% if section.settings.demo_video != blank %}
         {{
           section.settings.demo_video
-          | video_tag: class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: false, muted: section.settings.mute_video
+          | video_tag: image_size: '500x', class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: false, muted: section.settings.mute_video
         }}
       {% else %}
         {% if section.settings.video_url.id != blank %}
@@ -99,6 +120,41 @@
       </div>
     {% endif %}
   </div>
+  {% if section.settings.enable_card == true %}
+      <div class="video_card relative w-full h-full mt-[-40px] xl:mt-[-180px] flex justify-center z-50 px-5">
+         <div class="card_inner relative sm:grid flex flex-col sm:grid-cols-12 gap-10 w-full lg:px-20 px-10 py-16">
+          <div class="video_controls w-full py-3 absolute left-0 bottom-full flex items-center justify-between gap-7">
+            <input type="range" min="0" class="w-full" value="0" class="cursor-pointer">
+            <div class="inline-flex items-center gap-5">
+              <button class="volume-btn" type="button">
+                {% render 'icon-volume' %}
+                {% render 'icon-mute' %}
+                </button>
+                <button class="fullscreen-btn" type="button">
+                {% render 'icon-fullscreen' %}                 
+              </button>
+            </div>
+          </div>
+            <div class="lg:col-span-9 col-span-12 flex flex-col gap-5">
+              <span class="title">
+                {{ section.settings.video_card_heading }}
+              </span>
+              <p>
+                {{ section.settings.video_card_para }}
+              </p>
+              {% if section.settings.button_text != blank %}
+                <a href="{{ section.settings.button_url }}" rel="nofollow">
+                  {% render 'btn-primary', src: section.settings.button_text %}
+                </a>
+              {% endif %}
+            </div>
+            <div class="lg:col-span-3 col-span-12 flex flex-col gap-8 items-start lg:items-center justify-center h-full">
+                 {% render 'play-btn2' %}
+               <span class="play-status uppercase font-bold !text-base"></span>
+            </div>
+         </div>
+      </div>
+  {% endif %}
 </section>
 
 {% schema %}
@@ -179,11 +235,72 @@
         "content": "Video Card"
       },
       {
+        "type": "checkbox",
+        "id": "enable_card",
+        "default": false,
+        "label": "t:section.video.settings.enable_card.label",
+        "info": "t:section.video.settings.enable_card.info"
+      },
+      {
+        "type": "select",
+        "id": "card_width",
+        "label": "Card width",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default":"md"
+      },
+      {
+        "type": "color",
+        "id": "card_bg",
+        "label": "Card background color",
+        "default":"#ECFCCB"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_bg_image",
+        "label": "Card background image"
+      },
+      {
+        "type": "color",
+        "id": "card_content_color",
+        "label": "Card content color",
+        "default":"#042F2E"
+      },
+      {
         "type": "richtext",
         "id": "video_card_heading",
         "label": "Video Card Heading",
         "default":"<h4>Decorative plants breathe life and personality</h4>"
-      },     
+      }, 
+      {
+        "type": "textarea",
+        "id": "video_card_para",
+        "label": "Video Card Paragraph",
+        "default":"into any space, transforming mere surroundings into vibrant sanctuaries of natural beauty"
+      },  
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button Text",
+        "default":"ABOUT US"
+      },  
+      {
+        "type": "url",
+        "id": "button_url",
+        "label": "Button URL"       
+      },   
     ],
     "presets": [
       {
@@ -213,4 +330,75 @@
   function myFunction() {
     videoContainer.classList.add('video_active');
   }
+
+  function videoCard(){
+    let video = document.querySelector('#{{ section.id }} video');
+    let videoCard = document.querySelector('#{{ section.id }} .video_card');
+    if(videoCard){
+      video.pause();
+      let videoBtn = videoCard.querySelector(".play-btn2")
+      let videoStatus = videoCard.querySelector(".play-status")
+      videoStatus.textContent = "Play Video"
+
+      // Controls
+
+      let controls = videoCard.querySelector(".video_controls")
+
+      let progress = controls.querySelector("input[type='range']")
+       let volumeBtn = controls.querySelector(".volume-btn")
+       let fullscreenBtn = controls.querySelector(".fullscreen-btn")
+       video.addEventListener('loadedmetadata', () => {
+    progress.max = video.duration;
+});
+        
+       video.addEventListener("timeupdate",(e)=>{
+        progress.value = video.currentTime
+       })
+
+       progress.addEventListener("input",(e)=>{
+        video.currentTime = progress.value
+       })           
+       
+       volumeBtn.addEventListener("click",(e)=>{
+        if(video.muted){
+          video.muted = false
+          volumeBtn.classList.add("muted")
+        }else{
+        video.muted = true
+         volumeBtn.classList.remove("muted")
+       }
+       })
+       
+       fullscreenBtn.addEventListener("click",(e)=>{
+        if (video.requestFullscreen) {
+  video.requestFullscreen();
+} else if (video.mozRequestFullScreen) {
+  video.mozRequestFullScreen();
+} else if (video.webkitRequestFullscreen) {
+  video.webkitRequestFullscreen();
+} else if (video.msRequestFullscreen) { 
+  video.msRequestFullscreen();
+}
+       })
+
+// Play Button
+
+      videoBtn.addEventListener('click', (e)=>{
+        controls.classList.add("active")
+        if(!video.paused){
+          video.pause();
+          videoStatus.textContent = "Play Video"
+        }else{
+          video.play();          
+          videoStatus.textContent = "Pause Video"
+        }
+          videoBtn.classList.toggle("playing")
+      });
+     
+    }
+
+  }
+
+  videoCard();
+
 </script>
