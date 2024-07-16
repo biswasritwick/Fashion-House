@@ -258,6 +258,7 @@
         "section_margin_top":0,
         "section_margin_bottom":0,
         "background_color":"#042F2E",
+        "bg_image":"shopify:\/\/shop_images\/focal-bg-effect.png",
         "featured_blog":"tree-details",
         "show_date":true,
         "show_author":true,
@@ -267,7 +268,56 @@
         "sticky_content":"<h3>Read what excites you more, visit our blog</h3>",
         "content_color":"#fff"
       }
-    }
+    },
+    "testimonial":{
+      "type": "testimonial",
+      "settings": {
+        "section_margin_top":100,
+        "section_margin_bottom":100
+      },
+      "blocks": {
+        "slide1":{
+          "type": "slide",
+          "settings": {
+            "text_content":"<h4>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa</h4>",
+            "rating":4,
+            "name":"Duis aute irure dolor "
+          }
+        },
+        "slide2":{
+          "type": "slide",
+          "settings": {
+            "text_content":"<h4>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa</h4>",
+            "rating":3,
+            "name":"Duis aute irure dolor 2"
+          }
+        },
+        "slide3":{
+          "type": "slide",
+          "settings": {
+            "text_content":"<h4>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa</h4>",
+            "rating":5,
+            "name":"Duis aute irure dolor 3"
+          }
+        }
+      },
+      "block_order": [
+        "slide1",
+        "slide2",
+        "slide3",
+      ]
+    },
+    "instagram-2": {
+      "type": "instagram-2",
+      "settings": {
+        "margin_top": 60,
+        "margin_bottom": 100,
+        "image": "shopify:\/\/shop_images\/insta-banner.jpg",
+        "insta_badge": "shopify:\/\/shop_images\/insta-badge.png",
+        "social_btn_text": "Visit our instagram",
+        "social_btn_url": "https:\/\/www.instagram.com\/"
+      }
+    },
   },
   "order": [
     "hero-section",
@@ -277,6 +327,8 @@
     "video",
     "focal-banner",
     "accessories",
-    "home-blog"
+    "home-blog",
+    "testimonial",
+    "instagram-2"
   ]
 }

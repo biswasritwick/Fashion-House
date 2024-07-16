@@ -2,6 +2,15 @@
     .blog.swiper-button-next {
       left: 80px;
     }
+
+
+    {% if section.settings.content_align == "left" %}
+    .{{ section.id }} .content-div{
+      order:2;
+    } 
+
+    {% endif %}
+
     .card-list .article_card_main:hover .article_card_image img{
       filter: grayscale(1);
     }
@@ -19,6 +28,11 @@
     }
   .{{ section.id }}{
         background-color:{{ section.settings.background_color }};
+        background-image:url('{{ section.settings.bg_image | image_url: width: 1000 }}');
+        background-attachment:fixed;
+        background-size:contain;
+        background-position:right 100px;
+        background-repeat:no-repeat;
       }
       .article_card_main{
         transition: .3s ease;
@@ -44,7 +58,7 @@
       <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
         {% if section.settings.slider_or_grid == 'grid' %}
-          <div class="flex-container grid grid-cols-12">
+          <div class="flex-container grid grid-cols-12 lg:gap-16 gap-10">
             {% if section.settings.post_row_limit <= 2 %}
               <div class="content-div 2xl:col-span-6 xl:col-span-5 col-span-12 my-10 relative">
                 <div class="mx-auto flex items-center xl:items-start text-center xl:text-left xl:pr-5 gap-5 flex-col home_blog_left scrollbar-none sticky top-[40%] left-0">
@@ -135,6 +149,11 @@
       "default": "#27272A"
     },
     {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "t:section.home-blog.settings.bg_image"
+    },
+    {
       "type": "blog",
       "id": "featured_blog",
       "label": "t:section.home-blog.settings.featured_blog"
@@ -163,6 +182,22 @@
     {
       "type": "header",
       "content": "t:section.home-blog.settings.product_view.content"
+    },
+    {
+      "type": "select",
+      "id": "content_align",
+      "label": "t:section.home-blog.settings.content_align.label",
+      "options": [
+        {
+          "label": "t:section.home-blog.settings.content_align.options.left",
+          "value": "left"
+        },
+        {
+          "label": "t:section.home-blog.settings.content_align.options.right",
+          "value": "right"
+        }
+      ],
+      "default":"left"
     },
     {
       "type": "radio",
@@ -218,6 +253,7 @@
         "show_date": true,
         "show_author": true,
         "post_row_limit": 2,
+        "content_align":"left",
         "slider_or_grid": "grid",
         "product_limit": 9
       }
