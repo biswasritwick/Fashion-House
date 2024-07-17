@@ -26,7 +26,7 @@
   }
 
   .cart_scroll_div{
-    height:55vh;
+    height:45vh;
   }
 
   .cart-drawer-inner svg path{
@@ -132,7 +132,7 @@
                   </div>
                 {% endif %}
               </div>
-              <div class="overflow-y-scroll scroll-cart cart_scroll_div pr-1">
+              <div class="overflow-y-auto scroll-cart cart_scroll_div pr-1">
                 {% for item in cart.items %}
                   <div class="cart-item-drawer" data-key="{{ item.key }}">
                     <div class="{% unless forloop.last %}border-b{% endunless %} pb-5 mb-5 global_border_color">

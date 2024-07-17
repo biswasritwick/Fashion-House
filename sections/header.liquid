@@ -195,12 +195,17 @@
                   }
 {%- endstyle -%}
 
-{% assign stickyHeader = true %}
-
-{% if template.name == "collection" and request.path != routes.all_products_collection_url %}
-  {% assign stickyHeader = true %}
-{% else %}
 {% assign stickyHeader = false %}
+{% if settings.theme_style == "style1" %}
+  {% if template.name == "collection" and request.path != routes.all_products_collection_url %}
+    {% assign stickyHeader = true %}
+  {% else %}
+  {% assign stickyHeader = false %}
+  {% endif %}
+{% else %}
+{% if template.name == "collection" %}
+  {% assign stickyHeader = true %}
+{% endif %}
 {% endif %}
 
 {% if template.name == "index" or template.name == '404' %}

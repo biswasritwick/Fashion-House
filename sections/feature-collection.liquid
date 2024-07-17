@@ -42,7 +42,7 @@
   class="featured-collection-main xl:pt-0 lg:pt-0 pt-20 slider-{{ section.settings.slider_style }}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
-  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto pb-10 lg:pb-[80px]">
     <div class="relative">
       {% if section.settings.title != blank %}
         <span class="heading mb-10 block">
@@ -77,7 +77,7 @@
         </div>
       </div>
       {% if section.settings.enable_collection_button == true %}
-        <div class="flex justify-center pb-10 lg:pb-[80px]">
+        <div class="flex justify-center lg:pt-10 pt-6">
           <a href="{{ section.settings.url }}">{% render 'btn-secondary', src: section.settings.button_text %}</a>
         </div>
       {% endif %}

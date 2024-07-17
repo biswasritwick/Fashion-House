@@ -22,7 +22,7 @@
     style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
   >
     {% assign full_url = request.host | append: request.path %}
-    <div class="{% if settings.container == 'boxed' %} container {% else %} container{% endif %} mx-auto">
+    <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
       <article class="flex flex-col gap-10">
         {% for block in section.blocks %}
           {% case block.type %}
@@ -30,7 +30,7 @@
               <div class="flex lg:grid lg:grid-cols-12 flex-col gap-10">
                 <div class="lg:col-span-6 col-span-12 flex flex-col justify-center lg:items-start items-center lg:text-left text-center">
                   <h3
-                    class="mb-5 md:mb-10"
+                    class="mb-5 md:mb-10 {{ section.settings.heading_size }}"
                     style="color:{{ block.settings.article_heading_color }};"
                   >
                     {{ article.title | escape }}
@@ -233,6 +233,30 @@
       "unit": "px",
       "label": "t:section.main-article.settings.margin_bottom",
       "default": 40
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:section.main-article.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:section.main-article.settings.heading_size.options.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:section.main-article.settings.heading_size.options.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:section.main-article.settings.heading_size.options.h4"
+        },
+        {
+          "value": "h5",
+          "label": "t:section.main-article.settings.heading_size.options.h5"
+        }
+      ],
+      "default":"h3"
     },
     {
       "type": "text",

@@ -57,7 +57,8 @@
                   card_collection: block.settings.collection,
                   section: section,
                   block: block,
-                  image: block.settings.featured_image
+                  image: block.settings.featured_image,
+                  heading_size: section.settings.heading_size
                 %}
               </div>
             {% else %}
@@ -117,6 +118,22 @@
       ],
       "default": "style1",
       "label": "t:section.main-collection-card.settings.heading_style.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:section.main-collection-card.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h4",
+          "label": "t:section.main-collection-card.settings.heading_size.options.h4"
+        },
+        {
+          "value":"h5",
+          "label":"t:section.main-collection-card.settings.heading_size.options.h5"
+        }
+      ],
+      "default":"h4"
     },
     {
       "type": "richtext",

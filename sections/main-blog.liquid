@@ -36,7 +36,7 @@
           <div class="2xl:col-span-6 xl:col-span-5 col-span-12 my-10 relative flex xl:justify-start justify-center">
             <div class="w-full home_blog_left xl:pr-5 sticky top-[40%] left-0 h-fit">
               <h3
-                class="mb-5 lg:max-w-full max-w-xl xl:text-left text-center lg:mx-0 mx-auto"
+                class="{{ section.settings.heading_size }} mb-5 lg:max-w-full max-w-xl xl:text-left text-center lg:mx-0 mx-auto"
                 style="color:{{ section.settings.content_color }}"
               >
                 {{ section.settings.section_title }}
@@ -147,6 +147,26 @@
       "label": "t:section.home-blog.settings.sticky_content.label",
       "info": "t:section.home-blog.settings.sticky_content.info",
       "default": "Read what excites you more, visit our blog"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:section.home-blog.settings.heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        }
+      ],
+      "default":"h3"
     },
     {
       "type": "color",
