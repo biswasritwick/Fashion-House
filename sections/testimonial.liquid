@@ -32,7 +32,7 @@
               <div class="swiper-slide">
                 <div class="card text-center">
                   <div class="mb-5 lg:mb-10">
-                    <h3 class="text">{{ block.settings.text_content }}</h3>
+                    {{ block.settings.text_content }}
                   </div>
                   <p class="mb-4">{{ block.settings.name }}</p>
                   <div class="flex justify-center">
@@ -61,7 +61,7 @@
 
       <div class="swiper-button-next !top-[35%]">{% render 'btn-swiper' %}</div>
       <div class="swiper-button-prev !top-[35%]">{% render 'btn-swiper', class: 'rotate-180' %}</div>
-      <div class="swiper-pagination !relative m-auto !mt-[30px]"></div>
+      <div class="swiper-pagination !relative m-auto !mt-[60px]"></div>
     </div>
   </div>
 </section>
@@ -88,17 +88,7 @@
       "step": 10,
       "label": "t:section.testimonial.settings.section_margin_bottom",
       "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "section_height",
-      "label": "t:section.testimonial.settings.section_height",
-      "max": 100,
-      "min": 10,
-      "step": 10,
-      "unit": "px",
-      "default": 40
-    }
+    }   
   ],
   "blocks": [
     {
@@ -107,9 +97,10 @@
       "type": "slide",
       "settings": [
         {
-          "type": "textarea",
+          "type": "richtext",
           "id": "text_content",
-          "label": "t:section.testimonial.blocks.settings.text_content"
+          "label": "t:section.testimonial.blocks.settings.text_content",
+          "default":"<h3>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa</h3>"
         },
         {
           "type": "range",
@@ -134,8 +125,7 @@
       "name": "t:section.testimonial.blocks.name",
       "settings": {
         "section_margin_top": 80,
-        "section_margin_bottom": 100,
-        "section_height": 40
+        "section_margin_bottom": 100
       },
       "blocks": [
         {
