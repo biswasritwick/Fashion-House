@@ -48,6 +48,10 @@ html {
   transition: .3s ease;
 }
 
+*:focus-visible{
+  outline-offset: .3rem;
+}
+
 html,
 body {
   width: 100%;
@@ -909,6 +913,27 @@ box-shadow: var(--button-shadow-horizontal) var(--button-shadow-vertical) var(--
 .btn-default .btn-text{
   color: var(--button-text-default);
   font-size: var(--p-font-size);
+}
+
+.btn-outline{
+  border: 2px solid var(--theme-primary-color);
+  border-radius: var(--button-radius);
+  color: var(--theme-primary-color) !important;
+  background-color: transparent;
+  padding: .8rem 3.1rem;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700 !important;
+  line-height: 1.8 !important;
+  font-size: 1rem !important;
+}
+
+.btn-outline:hover{
+  background-color: var(--theme-primary-color);
+  color: var(--body-background) !important;
+ 
 }
 
 .btn-main .overlay{

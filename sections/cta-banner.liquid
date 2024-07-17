@@ -1,0 +1,126 @@
+{% style %}
+    #{{ section.id }}{
+        background-color: {{ section.settings.bg_color }};
+        background-image:url('{{ section.settings.bg_image | image_url: width: 1000  }}');
+        background-position:center;
+        background-size:contain;
+        background-repeat:no-repeat;
+    }
+{% endstyle %}
+
+<section id="{{ section.id }}" class="relative overflow-hidden">
+<div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto xl:pb-[400px] sm:pb-[200px] pb-[150px]">
+   <div class="flex flex-col lg:gap-7 gap-5 items-center justify-center lg:py-[80px] py-[60px] max-w-2xl 2xl:max-w-6xl mx-auto !text-center">
+      {% for block in section.blocks %}
+        {% case block.type %}
+            {% when 'icon' %}
+                {{ block.settings.icon | image_url: width: 100 | image_tag: class: 'cta-icon md:h-[90px] md:w-[90px] w-[60px] h-[60px] object-contain'  }}
+                {% when 'heading' %}
+                 <span class="cta-heading">
+                    {{ block.settings.heading }}
+                 </span>
+                 {% when 'button' %}
+                    {% if block.settings.button_text != blank %}
+                        <a href="{{ block.settings.button_url }}" rel="nofollow">
+                            {% render 'btn-outline', src: block.settings.button_text %}                        
+                        </a>
+                    {% endif %}
+                    
+            {% else %}
+                
+        {% endcase %}
+      {% endfor %}
+   </div>
+   <figure class="absolute left-0 bottom-0 w-full flex items-end justify-center lg:px-[80px] px-5 xl:h-[400px] sm:h-[200px] h-[150px]">
+       {{ section.settings.featured_image | image_url: width: 1000 | image_tag: class: 'w-full h-full object-bottom object-contain' }}
+   </figure>
+</div>
+</section>
+
+{% schema %}
+{
+    "name": "CTA Banner",
+    "settings": [       
+        {
+           "type": "range",
+           "id": "margin_top",
+           "label": "Section margin top",
+           "max": 100,
+           "min": 0,
+           "step": 10,
+           "default":0
+        },
+        {
+           "type": "range",
+           "id": "margin_bottom",
+           "label": "Section margin bottom",
+           "max": 100,
+           "min": 0,
+           "step": 10,
+           "default":0
+        },
+        {
+            "type": "color",
+            "id": "bg_color",
+            "label": "Section background color",
+            "default":"#ECFCCB"
+        },
+        {
+            "type": "image_picker",
+            "id":"bg_image",
+            "label": "Background image"
+        },       
+               
+        {
+            "type": "image_picker",
+            "id": "featured_image",
+            "label": "Section featured image"
+        }
+        ],
+        "blocks": [
+            {
+                "type": "icon",
+                "name":"Icon",
+                "limit": 1,
+                "settings": [
+                    {
+            "type": "image_picker",
+            "id": "icon",
+            "label": "Icon"
+        }
+                ]
+            },
+            {
+                "type": "heading",
+                "name":"Heading",
+                "limit": 1,
+                "settings": [
+                    {
+            "type": "richtext",
+            "id": "heading",
+            "label": "Heading",
+            "default":"<h4>Offering solace, beauty, and a touch of nature's serenity within our homes</h4>"
+        }
+                ]
+            },
+            {
+                "type": "button",
+                "name":"Button",
+                "limit": 1,
+                "settings": [
+                    {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button Text",
+            "default":"SHOP OUR COLLECTION"
+        },
+        {
+            "type": "url",
+            "id": "button_url",
+            "label": "Button URL"
+        }
+                ]
+            }
+        ]
+}
+{% endschema %}
