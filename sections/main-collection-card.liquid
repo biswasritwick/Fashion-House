@@ -40,7 +40,10 @@
 
     {% endcase %}
 
-    <div class="swiper collectionCardSwiper" data-count="{{ section.settings.cards_to_show }}">
+    <div
+      class="swiper collectionCardSwiper flex items-center justify-between"
+      data-count="{{ section.settings.cards_to_show }}"
+    >
       <div class="swiper-wrapper">
         {% for block in section.blocks %}
           {% case block.type %}
