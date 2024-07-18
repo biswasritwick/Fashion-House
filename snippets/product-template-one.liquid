@@ -472,11 +472,11 @@
                           data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ block.settings.complementary_product_show }}&intent=complementary"
                         >
                           {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+                            <details
+                              class=" border single-product-border-color rounded-lg"
+                              {{ block.shopify_attributes }}
+                            >
                             {% if recommendations.intent == 'complementary' %}
-                              <details
-                                class=" border single-product-border-color rounded-lg"
-                                {{ block.shopify_attributes }}
-                              >
                                 <summary class="cursor-pointer mb-1 py-2 px-5 flex gap-5 justify-between items-center">
                                   <h4>{{ block.settings.title }}</h4>
                                   <span class="w-5 h-8 rotate-90">
