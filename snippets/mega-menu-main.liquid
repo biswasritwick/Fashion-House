@@ -11,14 +11,28 @@
     {% for block in section.blocks limit: 8 %}
       {% case block.type %}
         {% when 'mega-item' %}
+          {% assign banner_color = block.settings.banner_color %}
           <li
             data-mega="{{ block.settings.menu_index }}"
             id="{{ block.settings.menu_index }}-mega-item"
             tabindex="-1"
             data-tab="true"
-            class="left-0 top-0 absolute h-full w-full mega-item-main origin-top ease-in-out duration-500 z-10"
+            class="left-0 top-0 absolute h-full w-full mega-item-main origin-top ease-in-out duration-500 z-10 mega-menu-item"
           >
-            <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
+            {% if settings.theme_style == 'style2' and banner_color != blank %}
+              {% style %}
+                .mega_menu_div #{{ block.id }} * :not(.btn-secondary .text){
+                  color:{{ banner_color }} !important;
+                }
+                .banner-bg{
+                  background: linear-gradient(to top, #101F0B, transparent) !important;
+                }
+              {% endstyle %}
+            {% endif %}
+            <div
+              class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+              id="{{ block.id }}"
+            >
               <div class="flex flex-col gap-10 justify-between">
                 <div class="mega-top">
                   {% case block.settings.mega_top %}
@@ -37,12 +51,12 @@
                                 | image_tag: class: 'absolute left-0 top-0 w-full h-full z-10', loading: 'lazy'
                               }}
                             {% endif %}
-                            <span class="absolute left-0 top-0 w-full h-full z-20"></span>
+                            <span class="absolute left-0 bottom-0 w-full h-full z-20 banner-bg"></span>
                             <div
                               class="flex w-full gap-[20px] relative z-40"
                             >
                               <h4
-                                class="w-2/3 inline-block"
+                                class="w-2/3 inline-block mega-banner-title"
                                 style="text-align: {{ block.settings.banner_text_align }};"
                               >
                                 {{ block.settings.banner_title }}

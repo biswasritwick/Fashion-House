@@ -5,6 +5,13 @@
   aria-label="{{ label }}"
   class="{{ class }} flex btn-main items-center justify-center py-[12px] px-[32px] font-semibold duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary h-[48px]"
 >
+  {% if settings.theme_style == 'style2' %}
+    {% style %}
+      span.text {
+        color: var();
+      }
+    {% endstyle %}
+  {% endif %}
   <span class="overlay"></span>
   <span class="text">
     {{ src }}
