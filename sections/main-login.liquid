@@ -51,13 +51,13 @@
     {% render 'icon-wave', class: 'absolute bottom-0 left-0 w-full z-10' %}
   {% endif %}
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid {% if section.settings.theme_value == 'style_1' %} px-0 {% else %} px-5 {% endif %} {% endif %} mx-auto">
-    <div class="w-full {% if section.settings.theme_value == 'style_1' %} lg:flex-row flex-col-reverse {% else %} lg:flex-row-reverse flex-col-reverse {% endif %} flex justify-around items-center">
+    <div class="w-full {% if section.settings.theme_value == 'style_1' %} lg:flex-row flex-col-reverse {% else %} lg:flex-row-reverse flex-col {% endif %} flex justify-around items-center">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image' %}
             <div class="relative w-full lg:w-1/2">
               {% if section.settings.theme_value == 'style_2' %}
-                <div class="header_details absolute top-5 left-5 lg:top-20 lg:left-20 max-w-[650px] z-10">
+                <div class="header_details absolute px-5 top-5 left-5 lg:top-20 lg:left-15 xl:left-20 max-w-[650px] z-10">
                   <div class="flex flex-col gap-2 lg:gap-3 text-left">
                     <h3>{{ block.settings.title }}</h3>
                     <div class="side-blocks flex flex-col md:flex-row md:items-center items-start gap-9 mt-10">
@@ -100,7 +100,10 @@
               </div>
             </div>
           {% when 'form' %}
-            <div {{ block.shopify_attributes }} class="lg:w-1/2 w-full login_form py-10 z-20">
+            <div
+              {{ block.shopify_attributes }}
+              class="lg:w-1/2 w-full login_form flex justify-center items-center py-10 z-20"
+            >
               <div class="w-full relative overflow-hidden max-w-[760px] mx-auto px-5" id="login_form">
                 {% if section.settings.theme_value == 'style_2' %}
                   <div class="flex flex-col gap-2 lg:gap-3  text-left">
@@ -196,7 +199,7 @@
                   <input
                     type="email"
                     class="w-full mt-2 border rounded-[6px] py-[12px] pl-2 mb-[20px]"
-                    placeholder="Email"
+                    placeholder="Your Email here"
                     name="email"
                     required
                   >
@@ -340,10 +343,10 @@
 
   forgetButton.addEventListener('click', () => {
     resetContainer.style.display = 'block';
-    logInContainer.style.height = '0';
+    logInContainer.style.display = 'none';
   });
   backButton.addEventListener('click', () => {
     resetContainer.style.display = 'none';
-    logInContainer.style.height = '100%';
+    logInContainer.style.display = 'block';
   });
 {% endjavascript %}

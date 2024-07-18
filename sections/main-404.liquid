@@ -2,11 +2,15 @@
   .section-background{
     height: 120%;
   }
-  #main404{
-    padding:{{ section.settings.section_padding }}px 0px;
+  
+  #{{ section.id }}{
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: {{ section.settings.section_padding }}px;
+    padding-bottom: {{ section.settings.section_padding }}px;
   }
   @media screen and (max-width:980px) {
-    #main404{
+    #{{ section.id }}{
       margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
       }
@@ -24,7 +28,7 @@
     {% endif %}
   </span>
   <div
-    id="main404"
+    id="{{ section.id }}"
     class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} z-10 relative mx-auto"
     style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
   >
@@ -49,20 +53,12 @@
                 {% endif %}
               </div>
             {% endif %}
-          {% when '404_title' %}
-            {% if section.settings.theme_value == 'style_1' %}
-              <div {{ block.shopify_attributes }}>
-                <h2 class="!leading-none" style="color:{{ block.settings.error_heading_color }};">
-                  {{ block.settings.error_heading }}
-                </h2>
-              </div>
-            {% endif %}
           {% when 'featured_image' %}
             {% if section.settings.theme_value == 'style_2' %}
               <div {{ block.shopify_attributes }} class="">
-                {% if block.settings.image != blank %}
+                {% if block.settings.image_style2 != blank %}
                   {{
-                    block.settings.image
+                    block.settings.image_style2
                     | image_url: width: 1500
                     | image_tag:
                       loading: 'lazy',
@@ -73,6 +69,14 @@
                 {% else %}
                   {{ 'lifestyle-1' | placeholder_svg_tag: 'max-w-6xl w-full h-full' }}
                 {% endif %}
+              </div>
+            {% endif %}
+          {% when '404_title' %}
+            {% if section.settings.theme_value == 'style_1' %}
+              <div {{ block.shopify_attributes }}>
+                <h2 class="!leading-none" style="color:{{ block.settings.error_heading_color }};">
+                  {{ block.settings.error_heading }}
+                </h2>
               </div>
             {% endif %}
           {% when 'subtext_title' %}
@@ -187,6 +191,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "t:section.main-404.blocks.featured_image.settings.image",
+          "info": "t:section.main-404.blocks.featured_image.settings.png"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_style2",
+          "label": "t:section.main-404.blocks.featured_image.settings.image_style2",
           "info": "t:section.main-404.blocks.featured_image.settings.png"
         }
       ]

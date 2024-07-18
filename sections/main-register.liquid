@@ -41,7 +41,7 @@
     {% render 'icon-wave', class: 'absolute bottom-0 left-0 w-full z-10' %}
   {% endif %}
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% if section.settings.theme_value == 'style_1' %} px-0 {% else %} px-5 {% endif %} {% endif %} mx-auto">
-    <div class="w-full  {% if section.settings.theme_value == 'style_1' %} lg:flex-row flex-col-reverse {% else %} lg:flex-row-reverse flex-col-reverse {% endif %} flex justify-around items-stretch relative">
+    <div class="w-full  {% if section.settings.theme_value == 'style_1' %} lg:flex-row flex-col-reverse {% else %} lg:flex-row-reverse flex-col {% endif %} flex justify-around items-stretch relative">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image' %}
@@ -91,8 +91,8 @@
               </div>
             </div>
           {% when 'form' %}
-            <div class="w-full lg:w-1/2 z-20">
-              <div class="flex flex-col gap-[20px] text-center p-10 lg:text-left max-w-[800px] mx-auto ">
+            <div class="w-full lg:w-1/2 z-20 flex items-center justify-center">
+              <div class="flex flex-col w-full gap-[20px] text-center py-10 px-0 lg:px-10 lg:py-10 lg:text-left max-w-[800px] mx-auto ">
                 {% if section.settings.theme_value == 'style_2' %}
                   <h4 class="">{{ block.settings.title }}</h4>
                 {% else %}

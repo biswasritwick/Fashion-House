@@ -95,9 +95,14 @@
         <div class="h-screen w-screen flex justify-center items-center">
           <div class="flex relative justify-center overflow-hidden items-center w-full 2xl:max-w-[670px] lg:!max-w-[575px] md:max-w-[475px] sm:max-w-[420px] max-w-[320px] max-h-[90%] h-[400px] md:h-[500px] sm:h-[450px] mx-auto bg-body z-[99]">
             <span
-              class="absolute left-0 top-0 z-20 w-full h-full"
+              class="absolute left-0 bottom-0 z-20 w-full h-[50%]"
               style="background:linear-gradient(to top, {{ section.settings.overlay_color }}, transparent);opacity:calc({{ section.settings.overlay_opacity }} / 10);"
             ></span>
+            {{
+              section.settings.wave_image
+              | image_url: width: 500
+              | image_tag: class: 'rotate-[-25deg] absolute top-[50%] left-0 w-full'
+            }}
             {{
               section.settings.image
               | image_url: width: 500
@@ -136,12 +141,12 @@
                               type="email"
                               id="email"
                               autocomplete="on"
-                              placeholder="Your email here"
+                              placeholder="Your Email here"
                             >
                           </span>
 
                           <div class="submit form-input mt-[24px]">
-                            {% render 'btn-primary', src: 'Subscribe', class: 'w-full', type: 'submit' %}
+                            {% render 'btn-primary', src: block.settings.button_text, class: 'w-full', type: 'submit' %}
                           </div>
                         {% endform %}
                       </div>
@@ -209,6 +214,11 @@
       "type": "image_picker",
       "id": "image",
       "label": "t:section.main-modal.settings.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "wave_image",
+      "label": "Background Wave"
     },
     {
       "type": "color",
@@ -329,6 +339,7 @@
 
 {% javascript %}
   const modal = document.querySelector('#modal');
+  const html = document.html;
 
   if (modal) {
     const closeModalBtn = modal.querySelector('.btn-close');
