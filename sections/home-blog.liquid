@@ -7,7 +7,7 @@
     {% if section.settings.content_align == "left" %}
     .{{ section.id }} .content-div{
       order:2;
-    } 
+    }
 
     {% endif %}
 
@@ -39,7 +39,7 @@
       }
       .article_card_main:hover{
     box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
-    outline: 2px solid var(--gradient-background);
+    outline: 1px solid var(--gradient-background);
     }
     @media only screen and (max-width: 980px){
       .{{ section.id }}{
@@ -197,7 +197,7 @@
           "value": "right"
         }
       ],
-      "default":"left"
+      "default": "left"
     },
     {
       "type": "radio",
@@ -253,7 +253,7 @@
         "show_date": true,
         "show_author": true,
         "post_row_limit": 2,
-        "content_align":"left",
+        "content_align": "left",
         "slider_or_grid": "grid",
         "product_limit": 9
       }
