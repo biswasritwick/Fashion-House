@@ -44,7 +44,7 @@
   <div class="relative  flex xl:flex-row flex-col items-center gap-10 2xl:h-dvh xl:h-[50rem] h-auto ">
     <div class="text_area relative  z-10 flex flex-col gap-[15px] text-center xl:items-start items-center w-full xl:px-[15px] heading xl:text-left">
       {% if section.settings.header_content != blank %}
-        <h2 class=" xl:max-w-[77.5625rem]  leading-none">
+        <h2 class=" xl:max-w-[77.5625rem]  leading-none {{ section.settings.font_size }}">
           {{ section.settings.header_content | upcase }}
         </h2>
       {% else %}
@@ -133,6 +133,26 @@
       "unit": "px",
       "label": "Content padding left",
       "default": 160
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "Header font size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "Heading 1"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 3"
+        }
+      ],
+      "default": "h2"
     },
     {
       "type": "select",
