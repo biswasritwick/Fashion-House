@@ -59,7 +59,6 @@
   !important;
   }
 
-  {% if settings.theme_style == 'style1' %}
     {% if header1 == false %}
     #nav_link_list * {
       color: {{ section.settings.header_accent }}!important;
@@ -70,9 +69,6 @@
       stroke: {{ section.settings.header_accent }};
     }
 
-    {% endif %}
-
-    {% else %}
       #nav_link_list .link_text {
         color: {{ section.settings.header_accent }}!important;
       }
@@ -89,24 +85,16 @@
         stroke: {{ section.settings.header_accent }} !important;
       }
 
-      .global_border_color p{
-        color: {{ section.settings.header_accent }} !important;
-      }
-      .global_border_color ul li span svg rect,
-      .global_border_color ul li span svg path{
-        stroke: {{ section.settings.header_accent }} !important;
-      }
-
       header .menu-item:hover .nav-arrow.stroke path{
         fill: transparent !important;
         stroke: #fff !important;
       }
 
       header .sub-menu a{
-        color: #FFF !important;
+        color: #fff !important;
       }
       header .icon_white path{
-        stroke: #FFF !important;
+        stroke: #fff !important;
       }
   {% endif %}
   #nav_link_list:after {
@@ -138,7 +126,7 @@
   header svg path {
     fill: {{ section.settings.header_content_color }};
   }
-
+      {% if header_1 == false %}
        #header_main:not(.search-active,.hamburger-active):hover:after,.header_group.sticky-active header:not(.search-active,.hamburger-active):after{
          opacity:1;
         }
@@ -159,8 +147,8 @@
             #header_main:not(.search-active,.hamburger-active):hover svg.stroke path,.header_group.sticky-active header:not(.search-active,.hamburger-active) svg.stroke path,header.header_2_active svg.stroke path {
               fill:transparent !important;
               stroke: {{ section.settings.header_accent }} !important;
-            }
-                     
+            }         
+                     {% endif %}
             @media screen and (min-width: 1280px){
                     .nav-main{
                       margin: -{{ section.settings.padding_top }}px 0 -{{ section.settings.padding_bottom }}px;
@@ -341,11 +329,7 @@
 {% endif %}
 
 <header
-  class="
-    w-full py-4 relative mx-auto duration-150 ease-in-out z-[999] {% if header1 == false %}header2{% endif %} {% if section.settings.header_logo_style == "
-    center" %}logo-center{% endif %} {% if section.settings.sticky_header==true and stickyHeader==true %}sticky-header{%
-    else %}header_2 relative header_2_active{% endif %}
-  "
+  class="w-full py-4 relative mx-auto duration-150 ease-in-out z-[999] {% if header1 == false %}header2{% endif %} {% if section.settings.header_logo_style == "center" %}logo-center{% endif %} {% if section.settings.sticky_header == true and stickyHeader == true %}sticky-header{% else %}header_2 relative header_2_active{% endif %}"
   id="header_main"
 >
   <nav
@@ -403,7 +387,7 @@
         </ul>
       </div>
     {% endif %}
-    <div class="nav-logo flex align-middle {% if section.settings.header_logo_style == " center" %}justify-center{% else %}justify-start{% endif %} items-center z-[299] relative h-7">
+    <div class="nav-logo flex align-middle {% if section.settings.header_logo_style == "center" %}justify-center{% else %}justify-start{% endif %} items-center z-[299] relative h-7">
       <h1 class="leading-normal">
         <a
           href="{{ routes.root_url }}"
@@ -665,12 +649,7 @@
           {% endif %}
         </div>
       </div>
-      <div
-        class="
-          xl:justify-end items-center flex xl:p-0 nav-right z-[299] {% if section.settings.header_logo_style == "
-          center" %}nav__menu xl:gap-5 gap-2{% else %}lg:gap-10 gap-5{% endif %}
-        "
-      >
+      <div class="xl:justify-end items-center flex xl:p-0 nav-right z-[299] {% if section.settings.header_logo_style == "center" %}nav__menu xl:gap-5 gap-2{% else %}lg:gap-10 gap-5{% endif %}">
         <ul class="flex justify-center align-middle items-center gap-6 xl:gap-7">
           {% if section.settings.header_logo_style == 'left' %}
             <li>
