@@ -9,6 +9,12 @@
   #main-list-collection{
     padding-top:calc(var(--page-title-font-size)/1.2);
   }
+   
+  {% if section.settings.enable_banner == true %}
+     .{{ section.id }} .collection-list li:nth-child(3n){
+        grid-column:span 12 / span 12 !important;
+     }
+    {% endif %}
 
   @media screen and (max-width:1366px){
     #main-list-collection{
@@ -32,7 +38,7 @@
 
 <section
   id="main-list-collection"
-  class="list_collection w-full relative"
+  class="list_collection w-full relative {{ section.id }}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
@@ -59,7 +65,7 @@
         >
           {%- for collection in collections -%}
             <li
-              class="col-span-12 md:col-span-6 {% case section.settings.cards_to_show %}{% when 1 %}lg:col-span-12{% when 2 %}lg:col-span-6{% when 3 %}lg:col-span-4{% when 4 %}lg:col-span-3{% else %}{% endcase %}"
+              class="collection-item col-span-12 md:col-span-6 {% case section.settings.cards_to_show %}{% when 1 %}lg:col-span-12{% when 2 %}lg:col-span-6{% when 3 %}lg:col-span-4{% when 4 %}lg:col-span-3{% else %}{% endcase %}"
             >
               {% render 'card-collection', card_collection: collection, section: section %}
             </li>
@@ -135,6 +141,12 @@
       ],
       "default": "alphabetical",
       "label": "t:section.main-list-collections.settings.sort.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_banner",
+      "label": "t:section.main-list-collections.settings.enable_banner",
+      "default": false
     },
     {
       "type": "range",
