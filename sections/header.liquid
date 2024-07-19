@@ -6,8 +6,7 @@
 
 {%- style -%}
   header {
-  max-width: {% case section.settings.header_width %}{% when 'small' %}1220px{% when 'medium' %}1400px{% when 'full_width'
-  %}100%{% endcase %};
+  max-width: {% case section.settings.header_width %}{% when 'small' %}1220px{% when 'medium' %}1400px{% when 'full_width' %}100%{% endcase %};
   {% if section.settings.header_logo_style == "center" %}
   padding-left: 80px !important;
   padding-right: 80px !important;
@@ -263,12 +262,7 @@
         </ul>
       </div>
     {% endif %}
-    <div
-      class="
-        nav-logo flex align-middle {% if section.settings.header_logo_style == " center" %}justify-center{% else
-        %}justify-start{% endif %} items-center z-[299] relative h-7
-      "
-    >
+    <div class="nav-logo flex align-middle {% if section.settings.header_logo_style == " center" %}justify-center{% else %}justify-start{% endif %} items-center z-[299] relative h-7">
       <h1 class="leading-normal">
         <a
           href="{{ routes.root_url }}"
