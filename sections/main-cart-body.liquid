@@ -166,14 +166,14 @@
                       </td>
                       <td class="p-5">
                         <div class="flex flex-col gap-2">
+                          <div>
                           {% if item.original_price != item.final_price %}
-                            <div>
                               <s class="line-through">{{ item.original_price | money }}</s>
                               <p>{{ item.final_price | money }}</p>
                           {% else %}
                             <p>{{ item.final_price | money }}</p>
-                            </div>
                           {% endif %}
+                          </div>
                           {% if item.unit_price_measurement != blank %}
                             <div class="xs:text-sm text-xs opacity-50 flex gap-2">
                               {{ item.unit_price | money }}
@@ -294,18 +294,7 @@
                   <p class="flex justify-between gap-5">
                     <strong>{{ 'main-cart-body.discount' | t }}:</strong>
                     <span id="total-discount">{{ cart.total_discount | money }}</span>
-                  </p>
-                  {% if item.line_level_discount_allocations.size > 0 %}
-                    {{ 'main-cart-body.discounts' | t }}:
-                    <ul>
-                      {% for discount_allocation in item.line_level_discount_allocations %}
-                        <li>
-                          {{ discount_allocation.discount_application.title }}-
-                          {{- discount_allocation.amount | money }}
-                        </li>
-                      {% endfor %}
-                    </ul>
-                  {% endif %}
+                  </p>                
                 </div>
               </div>
               <div class="flex gap-5 lg:flex-row flex-col px-5 justify-between">
