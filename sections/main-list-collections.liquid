@@ -6,24 +6,19 @@
     background-color:{{ section.settings.overlay_color }}{{ section.settings.overlay_opacity }};
   }
 
-  #{{ section.id }}{
+  #main-list-collection{
     padding-top:calc(var(--page-title-font-size)/1.2);
   }
 
-  {% if section.settings.enable_banner == true %}
-    ul.collection-list li:nth-child(3n){
-      grid-column:span 12 / span 12 !important;
-    }
- {% endif %}
   @media screen and (max-width:1366px){
-    #{{ section.id }}{
+    #main-list-collection{
     padding-top:calc(var(--h2-font-size)/1.2);
   }
   }
 
   @media screen and (max-width:980px) {
 
-  #{{ section.id }}{
+    #main-list-collection{
       margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
     }
@@ -36,7 +31,7 @@
 {% endstyle %}
 
 <section
-  id="{{ section.id }}"
+  id="main-list-collection"
   class="list_collection w-full relative"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
@@ -64,7 +59,7 @@
         >
           {%- for collection in collections -%}
             <li
-              class="list-collection-item col-span-12 md:col-span-6 {% case section.settings.cards_to_show %}{% when 1 %}lg:col-span-12{% when 2 %}lg:col-span-6{% when 3 %}lg:col-span-4{% when 4 %}lg:col-span-3{% else %}{% endcase %}"
+              class="col-span-12 md:col-span-6 {% case section.settings.cards_to_show %}{% when 1 %}lg:col-span-12{% when 2 %}lg:col-span-6{% when 3 %}lg:col-span-4{% when 4 %}lg:col-span-3{% else %}{% endcase %}"
             >
               {% render 'card-collection', card_collection: collection, section: section %}
             </li>
@@ -149,12 +144,6 @@
       "min": 400,
       "step": 50,
       "default": 450
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_banner",
-      "label": "t:section.main-list-collections.settings.enable_banner",
-      "default": false
     },
     {
       "type": "color",

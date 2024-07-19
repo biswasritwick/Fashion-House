@@ -30,31 +30,7 @@
   .product_images_col .product_images_el {
     height: 520px;
   }
-  
-  {% if settings.theme_style == "style2" %}
 
-   .single-product-purchase .btn-secondary{
-    border: 1px solid var(--theme-primary-color) !important;
-   }
-
-   .single-product-purchase .btn-secondary .overlay{
-    opacity:0 !important;
-   }
-
-   .single-product-purchase .btn-secondary .text{
-    color: var(--theme-primary-color) !important;
-   }
-
-   .single-product-purchase .btn-secondary:hover .overlay{
-    opacity:1 !important;
-    background-color:var(--theme-primary-color) !important;
-   }
-
-   .single-product-purchase .btn-secondary:hover .text{
-    color: #fff !important;
-   }
-
-{% endif %}
   .product_images_col:nth-child(3n + 1) .product_images_el {
     height: 1000px;
   }
@@ -496,11 +472,11 @@
                           data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ block.settings.complementary_product_show }}&intent=complementary"
                         >
                           {%- if recommendations.performed? and recommendations.products_count > 0 -%}
-                            <details
-                              class=" border single-product-border-color rounded-lg"
-                              {{ block.shopify_attributes }}
-                            >
                             {% if recommendations.intent == 'complementary' %}
+                              <details
+                                class=" border single-product-border-color rounded-lg"
+                                {{ block.shopify_attributes }}
+                              >
                                 <summary class="cursor-pointer mb-1 py-2 px-5 flex gap-5 justify-between items-center">
                                   <h4>{{ block.settings.title }}</h4>
                                   <span class="w-5 h-8 rotate-90">

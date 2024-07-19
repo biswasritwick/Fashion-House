@@ -176,7 +176,7 @@ async function cartFunctions() {
         itemPrice = cartDrawerMoneyFormat(item.final_line_price, format)
         document.querySelector(`[data-key="${key}"] .drawer_line_item_price`).textContent = itemPrice
       } 
-      freeDeliveryDrawer(res.data.total_price, format)
+      // freeDeliveryDrawer(res.data.total_price, format)
       if (res.data.items.length === 0) {
         document.querySelector(".cart-drawer-header").remove();
         document.querySelector(".cart-drawer-form").remove();
