@@ -65,7 +65,13 @@
       {% if section.settings.demo_video != blank %}
         {{
           section.settings.demo_video
-          | video_tag: image_size: '500x', class: 'object-cover h-full w-full', loop: true, autoplay: true, controls: false, muted: section.settings.mute_video
+          | video_tag:
+            image_size: '500x',
+            class: 'object-cover h-full w-full',
+            loop: true,
+            autoplay: true,
+            controls: false,
+            muted: section.settings.mute_video
         }}
       {% else %}
         {% if section.settings.video_url.id != blank %}
@@ -121,203 +127,203 @@
     {% endif %}
   </div>
   {% if section.settings.enable_card == true %}
-      <div class="video_card relative w-full h-full mt-[-40px] xl:mt-[-180px] flex justify-center z-50 px-5">
-         <div class="card_inner relative sm:grid flex flex-col sm:grid-cols-12 gap-10 w-full lg:px-20 px-10 py-16">
-          <div class="video_controls w-full py-3 absolute left-0 bottom-full flex items-center justify-between gap-7">
-            <input type="range" min="0" class="w-full" value="0" class="cursor-pointer">
-            <div class="inline-flex items-center gap-5">
-              <button class="volume-btn" type="button">
-                {% render 'icon-volume' %}
-                {% render 'icon-mute' %}
-                </button>
-                <button class="fullscreen-btn" type="button">
-                {% render 'icon-fullscreen' %}                 
-              </button>
-            </div>
+    <div class="video_card relative w-full h-full mt-[-40px] xl:mt-[-180px] flex justify-center z-50 px-5">
+      <div class="card_inner relative sm:grid flex flex-col sm:grid-cols-12 gap-10 w-full lg:px-20 px-10 py-16">
+        <div class="video_controls w-full py-3 absolute left-0 bottom-full flex items-center justify-between gap-7">
+          <input type="range" min="0" class="w-full" value="0" class="cursor-pointer">
+          <div class="inline-flex items-center gap-5">
+            <button class="volume-btn" type="button">
+              {% render 'icon-volume' %}
+              {% render 'icon-mute' %}
+            </button>
+            <button class="fullscreen-btn" type="button">
+              {% render 'icon-fullscreen' %}
+            </button>
           </div>
-            <div class="lg:col-span-9 col-span-12 flex flex-col gap-5">
-              <span class="title">
-                {{ section.settings.video_card_heading }}
-              </span>
-              <p>
-                {{ section.settings.video_card_para }}
-              </p>
-              {% if section.settings.button_text != blank %}
-                <a href="{{ section.settings.button_url }}" rel="nofollow">
-                  {% render 'btn-primary', src: section.settings.button_text %}
-                </a>
-              {% endif %}
-            </div>
-            <div class="lg:col-span-3 col-span-12 flex flex-col gap-8 items-start lg:items-center justify-center h-full">
-                 {% render 'play-btn2' %}
-               <span class="play-status uppercase font-bold !text-base"></span>
-            </div>
-         </div>
+        </div>
+        <div class="lg:col-span-9 col-span-12 flex flex-col gap-5">
+          <span class="title">
+            {{ section.settings.video_card_heading }}
+          </span>
+          <p>
+            {{ section.settings.video_card_para }}
+          </p>
+          {% if section.settings.button_text != blank %}
+            <a href="{{ section.settings.button_url }}" rel="nofollow">
+              {% render 'btn-primary', src: section.settings.button_text %}
+            </a>
+          {% endif %}
+        </div>
+        <div class="lg:col-span-3 col-span-12 flex flex-col gap-8 items-start lg:items-center justify-center h-full">
+          {% render 'play-btn2' %}
+          <span class="play-status uppercase font-bold !text-base"></span>
+        </div>
       </div>
+    </div>
   {% endif %}
 </section>
 
 {% schema %}
-  {
-    "name": "t:section.video.name",
-    "settings": [
-      {
-        "type": "range",
-        "id": "container_height",
-        "step": 50,
-        "max": 800,
-        "min": 300,
-        "unit": "px",
-        "label": "t:section.video.settings.container_height",
-        "default": 800
-      },
-      {
-        "type": "range",
-        "id": "margin_top",
-        "step": 20,
-        "max": 100,
-        "min": 0,
-        "default": 0,
-        "unit": "px",
-        "label": "t:section.video.settings.margin_top"
-      },
-      {
-        "type": "range",
-        "id": "margin_bottom",
-        "step": 20,
-        "max": 100,
-        "min": 0,
-        "default": 0,
-        "unit": "px",
-        "label": "t:section.video.settings.margin_bottom"
-      },
-      {
-        "type": "range",
-        "id": "overlay_opacity",
-        "label": "t:section.video.settings.overlay_opacity",
-        "step": 1,
-        "max": 10,
-        "min": 0,
-        "default": 4
-      },
-      {
-        "type": "color",
-        "id": "overlay_color",
-        "default": "#000000",
-        "label": "t:section.video.settings.overlay_color"
-      },
-      {
-        "type": "image_picker",
-        "id": "background_image",
-        "label": "t:section.video.settings.background_image"
-      },
-      {
-        "type": "video",
-        "id": "demo_video",
-        "label": "t:section.video.settings.demo_video.label",
-        "info": "t:section.video.settings.demo_video.info"
-      },
-      {
-        "type": "video_url",
-        "id": "video_url",
-        "label": "t:section.video.settings.video_url",
-        "accept": ["youtube", "vimeo"],
-        "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
-      },
-      {
-        "type": "checkbox",
-        "id": "mute_video",
-        "default":false,
-        "label": "t:section.video.settings.mute_video"
-      },
-      {
-        "type": "header",
-        "content": "Video Card"
-      },
-      {
-        "type": "checkbox",
-        "id": "enable_card",
-        "default": false,
-        "label": "t:section.video.settings.enable_card.label",
-        "info": "t:section.video.settings.enable_card.info"
-      },
-      {
-        "type": "select",
-        "id": "card_width",
-        "label": "Card width",
-        "options": [
-          {
-            "value": "sm",
-            "label": "Small"
-          },
-          {
-            "value": "md",
-            "label": "Medium"
-          },
-          {
-            "value": "lg",
-            "label": "Large"
-          }
-        ],
-        "default":"md"
-      },
-      {
-        "type": "color",
-        "id": "card_bg",
-        "label": "Card background color",
-        "default":"#ECFCCB"
-      },
-      {
-        "type": "image_picker",
-        "id": "card_bg_image",
-        "label": "Card background image"
-      },
-      {
-        "type": "color",
-        "id": "card_content_color",
-        "label": "Card content color",
-        "default":"#042F2E"
-      },
-      {
-        "type": "richtext",
-        "id": "video_card_heading",
-        "label": "Video Card Heading",
-        "default":"<h4>Decorative plants breathe life and personality</h4>"
-      }, 
-      {
-        "type": "textarea",
-        "id": "video_card_para",
-        "label": "Video Card Paragraph",
-        "default":"into any space, transforming mere surroundings into vibrant sanctuaries of natural beauty"
-      },  
-      {
-        "type": "text",
-        "id": "button_text",
-        "label": "Button Text",
-        "default":"ABOUT US"
-      },  
-      {
-        "type": "url",
-        "id": "button_url",
-        "label": "Button URL"       
-      },   
-    ],
-    "presets": [
-      {
-        "name": "t:section.video.presets.name",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/video-feature-img.jpg",
-          "overlay_opacity": 4,
-          "overlay_color": "#000000",
-          "demo_video": "",
-          "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
-          "container_height": 800,
-          "margin_top": 0,
-          "margin_bottom": 0
+{
+  "name": "t:section.video.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "container_height",
+      "step": 50,
+      "max": 800,
+      "min": 300,
+      "unit": "px",
+      "label": "t:section.video.settings.container_height",
+      "default": 800
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "step": 20,
+      "max": 100,
+      "min": 0,
+      "default": 0,
+      "unit": "px",
+      "label": "t:section.video.settings.margin_top"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "step": 20,
+      "max": 100,
+      "min": 0,
+      "default": 0,
+      "unit": "px",
+      "label": "t:section.video.settings.margin_bottom"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:section.video.settings.overlay_opacity",
+      "step": 1,
+      "max": 10,
+      "min": 0,
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "default": "#000000",
+      "label": "t:section.video.settings.overlay_color"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:section.video.settings.background_image"
+    },
+    {
+      "type": "video",
+      "id": "demo_video",
+      "label": "t:section.video.settings.demo_video.label",
+      "info": "t:section.video.settings.demo_video.info"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "t:section.video.settings.video_url",
+      "accept": ["youtube", "vimeo"],
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+    },
+    {
+      "type": "checkbox",
+      "id": "mute_video",
+      "default": false,
+      "label": "t:section.video.settings.mute_video"
+    },
+    {
+      "type": "header",
+      "content": "Video Card"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_card",
+      "default": false,
+      "label": "t:section.video.settings.enable_card.label",
+      "info": "t:section.video.settings.enable_card.info"
+    },
+    {
+      "type": "select",
+      "id": "card_width",
+      "label": "Card width",
+      "options": [
+        {
+          "value": "sm",
+          "label": "Small"
+        },
+        {
+          "value": "md",
+          "label": "Medium"
+        },
+        {
+          "value": "lg",
+          "label": "Large"
         }
+      ],
+      "default": "md"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background color",
+      "default": "#ECFCCB"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_bg_image",
+      "label": "Card background image"
+    },
+    {
+      "type": "color",
+      "id": "card_content_color",
+      "label": "Card content color",
+      "default": "#042F2E"
+    },
+    {
+      "type": "richtext",
+      "id": "video_card_heading",
+      "label": "Video Card Heading",
+      "default": "<h4>Decorative plants breathe life and personality</h4>"
+    },
+    {
+      "type": "textarea",
+      "id": "video_card_para",
+      "label": "Video Card Paragraph",
+      "default": "into any space, transforming mere surroundings into vibrant sanctuaries of natural beauty"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "ABOUT US"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:section.video.presets.name",
+      "settings": {
+        "background_image": "shopify:\/\/shop_images\/video-feature-img.jpg",
+        "overlay_opacity": 4,
+        "overlay_color": "#000000",
+        "demo_video": "",
+        "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+        "container_height": 800,
+        "margin_top": 0,
+        "margin_bottom": 0
       }
-    ]
-  }
+    }
+  ]
+}
 {% endschema %}
 
 <script>
@@ -331,74 +337,71 @@
     videoContainer.classList.add('video_active');
   }
 
-  function videoCard(){
+  function videoCard() {
     let video = document.querySelector('#{{ section.id }} video');
     let videoCard = document.querySelector('#{{ section.id }} .video_card');
-    if(videoCard){
+    if (videoCard) {
       video.pause();
-      let videoBtn = videoCard.querySelector(".play-btn2")
-      let videoStatus = videoCard.querySelector(".play-status")
-      videoStatus.textContent = "Play Video"
+      let videoBtn = videoCard.querySelector('.play-btn2');
+      let videoStatus = videoCard.querySelector('.play-status');
+      videoStatus.textContent = 'Play Video';
 
       // Controls
 
-      let controls = videoCard.querySelector(".video_controls")
+      let controls = videoCard.querySelector('.video_controls');
 
-      let progress = controls.querySelector("input[type='range']")
-       let volumeBtn = controls.querySelector(".volume-btn")
-       let fullscreenBtn = controls.querySelector(".fullscreen-btn")
-       video.addEventListener('loadedmetadata', () => {
-    progress.max = video.duration;
-});
-        
-       video.addEventListener("timeupdate",(e)=>{
-        progress.value = video.currentTime
-       })
-
-       progress.addEventListener("input",(e)=>{
-        video.currentTime = progress.value
-       })           
-       
-       volumeBtn.addEventListener("click",(e)=>{
-        if(video.muted){
-          video.muted = false
-          volumeBtn.classList.add("muted")
-        }else{
-        video.muted = true
-         volumeBtn.classList.remove("muted")
-       }
-       })
-       
-       fullscreenBtn.addEventListener("click",(e)=>{
-        if (video.requestFullscreen) {
-  video.requestFullscreen();
-} else if (video.mozRequestFullScreen) {
-  video.mozRequestFullScreen();
-} else if (video.webkitRequestFullscreen) {
-  video.webkitRequestFullscreen();
-} else if (video.msRequestFullscreen) { 
-  video.msRequestFullscreen();
-}
-       })
-
-// Play Button
-
-      videoBtn.addEventListener('click', (e)=>{
-        controls.classList.add("active")
-        if(!video.paused){
-          video.pause();
-          videoStatus.textContent = "Play Video"
-        }else{
-          video.play();          
-          videoStatus.textContent = "Pause Video"
-        }
-          videoBtn.classList.toggle("playing")
+      let progress = controls.querySelector("input[type='range']");
+      let volumeBtn = controls.querySelector('.volume-btn');
+      let fullscreenBtn = controls.querySelector('.fullscreen-btn');
+      video.addEventListener('loadedmetadata', () => {
+        progress.max = video.duration;
       });
-     
-    }
 
+      video.addEventListener('timeupdate', (e) => {
+        progress.value = video.currentTime;
+      });
+
+      progress.addEventListener('input', (e) => {
+        video.currentTime = progress.value;
+      });
+
+      volumeBtn.addEventListener('click', (e) => {
+        if (video.muted) {
+          video.muted = false;
+          volumeBtn.classList.add('muted');
+        } else {
+          video.muted = true;
+          volumeBtn.classList.remove('muted');
+        }
+      });
+
+      fullscreenBtn.addEventListener('click', (e) => {
+        if (video.requestFullscreen) {
+          video.requestFullscreen();
+        } else if (video.mozRequestFullScreen) {
+          video.mozRequestFullScreen();
+        } else if (video.webkitRequestFullscreen) {
+          video.webkitRequestFullscreen();
+        } else if (video.msRequestFullscreen) {
+          video.msRequestFullscreen();
+        }
+      });
+
+      // Play Button
+
+      videoBtn.addEventListener('click', (e) => {
+        controls.classList.add('active');
+        if (!video.paused) {
+          video.pause();
+          videoStatus.textContent = 'Play Video';
+        } else {
+          video.play();
+          videoStatus.textContent = 'Pause Video';
+        }
+        videoBtn.classList.toggle('playing');
+      });
+    }
   }
 
   videoCard();
-
 </script>
