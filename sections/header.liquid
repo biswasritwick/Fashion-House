@@ -101,11 +101,7 @@
   background-image: url('{{ section.settings.hamburger_img | image_url: width: 1000 }}');
   filter:brightness({{ section.settings.header_accent_opacity }}%);
   }
-  {% if header1 == true %}
-  #header_main.search-active:after {
-  background-color: {{ section.settings.header_accent }};
-  }
-  {% endif %}
+
   #nav_link_list::-webkit-scrollbar {
     width: 0 !important;
   }
@@ -250,8 +246,23 @@
   #header_main:not(.search-active, .hamburger-active):hover *,
   .header_group.sticky-active header:not(.search-active, .hamburger-active) *,
   header.header_2_active * {
-    border-color: {{ section.settings.header_accent }};
+    border-color: {{ section.settings.header_accent }} !important;
     color: {{ section.settings.header_accent }}!important;
+  }
+
+  #header_main.hamburger-active:after{
+    opacity:0 !important;
+  }
+
+  #header_main.search-active:after{
+     opacity:1 !important;
+     background:{{ section.settings.accent_color }} !important;
+  }
+
+  #header_main.search-active svg.stroke path,
+  #header_main.hamburger-active svg.stroke path{
+    fill: transparent !important;
+    stroke: {{ section.settings.header_content_color }} !important;
   }
   #header_main:not(.header_2_active):hover:after,
   .header_group.sticky-active header:after,
@@ -263,18 +274,22 @@
   header.header_2_active:not(.search-active,.hamburger-active) .nav-logo {
   filter: brightness(0%);
   }
+
+  header:not(.search-active, .hamburger-active) svg.stroke path{
+    fill: transparent !important;
+    stroke: {{ section.settings.header_content_color }} !important;
+  }
+
   #header_main:not(.search-active, .hamburger-active):hover svg path,
   .header_group.sticky-active header:not(.search-active, .hamburger-active) svg path,
   header.header_2_active svg path {
-  fill: {{ section.settings.header_content_color }}
-  !important;
+  fill: {{ section.settings.header_content_color }} !important;
   }
   #header_main:not(.search-active, .hamburger-active):hover svg.stroke path,
   .header_group.sticky-active header:not(.search-active, .hamburger-active) svg.stroke path,
   header.header_2_active svg.stroke path {
   fill: transparent !important;
-  stroke: {{ section.settings.header_accent }}
-  !important;
+  stroke: {{ section.settings.header_accent }} !important;
   }
   {% endif %}
   @media screen and (min-width: 1280px) {
