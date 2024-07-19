@@ -193,6 +193,16 @@
                       background-color:#00000010;
                     }
                   }
+
+                  {% if section.settings.header_logo_style == "center" %} 
+                  @media screen and (max-width:767px){
+                        header{
+                          padding-left:20px !important;
+                          padding-right:20px !important;
+                        }
+                    }
+                    {% endif %}
+
 {%- endstyle -%}
 
 {% assign stickyHeader = false %}
