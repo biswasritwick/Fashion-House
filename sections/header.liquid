@@ -17,7 +17,8 @@
   border-radius: {{ section.settings.header_radius }}px;
   background: {{ section.settings.header_gradient }};
   }
-  .nav__menu ul > li:hover {
+  .nav__menu ul > li:hover,
+  .nav__menu ul > li.active {
     background-color: {{ section.settings.header_content_color }};
   }
   #nav_left::-webkit-scrollbar {
@@ -347,7 +348,7 @@
     {% if section.settings.header_logo_style == 'center' %}
       <div class="z-[299] relative nav_main-left nav__menu">
         <ul class="flex items-center xl:gap-4 gap-2">
-          <li class="{% if request.path == " /" %}active{% endif %} !hidden sm:!inline-flex">
+          <li class="{% if request.path == "/" %}active{% endif %} !hidden sm:!inline-flex">
             <a href="{{ shop.url }}" rel="nofollow">
               {% render 'icon-home',
                 class: 'hover:opacity-50 opacity-80 ease-in-out duration-150 w-5 h-5 xl:w-6 xl:h-6 stroke'

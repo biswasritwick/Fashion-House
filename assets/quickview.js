@@ -71,7 +71,13 @@ async function quickView(product_handle) {
     let compareAtPrice = ""
     let optionsList = quickViewModal.querySelector(".product_options_list")
     form.setAttribute("id", `product_form_${product.id}`)
-    title.innerText = product.title
+    let newTitle
+    if(product.title.length > 40){
+       newTitle = `${product.title.substring(0, 40)}...`
+    }else{
+        newTitle = product.title
+    }
+    title.innerText = newTitle
     quantity.setAttribute("max", 100)
     function removeTags(str) {
         if ((str === null) || (str === ''))
