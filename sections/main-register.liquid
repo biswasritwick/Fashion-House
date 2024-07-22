@@ -25,6 +25,10 @@
     #{{ section.id }} .overlayBg{
       display: block;
     }
+    #{{ section.id }}{
+    margin-top: {{ section.settings.section_margin_top |  divided_by: 2 }}px;
+    margin-bottom: {{ section.settings.section_margin_bottom |  divided_by: 2 }}px;
+  }
   }
 
   #{{ section.id }} .form-image{
@@ -92,9 +96,9 @@
             </div>
           {% when 'form' %}
             <div class="w-full lg:w-1/2 z-20 flex items-center justify-center">
-              <div class="flex flex-col w-full gap-[20px] text-center py-10 px-0 lg:px-10 lg:py-10 lg:text-left max-w-[800px] mx-auto ">
+              <div class="flex flex-col w-full gap-[20px] text-center py-10 {% if section.settings.theme_value == 'style_2' %} px-0 lg:px-10 {% else %} px-5 {% endif %} lg:py-10 lg:text-left max-w-[800px] mx-auto ">
                 {% if section.settings.theme_value == 'style_2' %}
-                  <h4 class="">{{ block.settings.title }}</h4>
+                  <h4>{{ block.settings.title }}</h4>
                 {% else %}
                   <h3 class="h4">{{ block.settings.title }}</h3>
                   <span>{{ block.settings.description }}</span>
