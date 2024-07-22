@@ -242,7 +242,7 @@
     <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute left-0 w-full bottom-full">
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
-          <h4 class="font-medium body-bg-text product-title">{{ product.title }}</h4>
+          <h4 class="font-medium body-bg-text product-title">{{ product.title | truncatewords: 8 }}</h4>
         </a>
       {% else %}
         <a rel="nofollow" href="#">
@@ -272,13 +272,22 @@
                 </option>
               {% endfor %}
             </select>
+            {% if variant_type == blank %}
+              {% assign variant_type = "Color" %}              
+            {% endif %}
             {% for option in product.options_with_values %}
-              <fieldset class="{% if option.name != 'Color' %}hidden{% endif -%}">
+              <fieldset class="{% if option.name != variant_type %}hidden{% endif -%}">
                 <div
-                  class="options flex gap-3 sm:my-4 my-3"
+                  class="options flex gap-3 sm:my-4 my-3 items-center"
                   style="justify-content:{% case settings.product_text_alignment %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %} ;"
                 >
-                  {% for value in option.values %}
+                {% if variant_type != "Color" %}
+                  
+                  {% assign valLimit = 3 %}
+                  {% else %}
+                  {% assign valLimit = 4 %}
+                {% endif %}
+                  {% for value in option.values limit: valLimit %}
                     <div class="relative option_main {% if option.name == "Color" %}color_swatch {% else %}product-variant-option {% endif %}">
                       <input
                         class="absolute top-0 left-0 h-[100%] w-[100%] z-99 opacity-0"
@@ -299,20 +308,24 @@
                       >
                         {% if option.name == 'Color' %}
                           <div
-                            class="label-inner "
+                            class="label-inner"
                             style="background-color:{{ product.variants[forloop.index0].metafields.color.value }};"
                           >
                             {{ value }}
                           </div>
                         {% else %}
-                          <a rel="nofollow">
-                            {{ value }}
-                          </a>
+                          <div>
+                            {% if settings.theme_style == "style2" %}
+                              {{ value | slice: 0 }}
+                              {% else %}   
+                              {{ value }}                         
+                            {% endif %}
+                          </div>
                         {% endif %}
                       </label>
                     </div>
                   {% endfor %}
-                  {% if option.values.size > 4 %}
+                  {% if option.values.size > valLimit %}
                     <a
                       href="{{ product.url }}"
                       rel="nofollow"

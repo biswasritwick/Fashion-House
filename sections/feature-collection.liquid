@@ -57,7 +57,7 @@
           <div class="swiper-wrapper relative">
             {% if featured_collection != blank %}
               {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
-                <div class="swiper-slide">{% render 'product-item', product: product, section: section %}</div>
+                <div class="swiper-slide">{% render 'product-item', product: product, section: section, variant_type: section.settings.variant_type %}</div>
               {%- endfor -%}
             {% else %}
               {% for i in (1..5) %}
@@ -191,6 +191,26 @@
       "step": 1,
       "default": 3,
       "label": "t:section.feature-collection.settings.products_per_row"
+    },
+    {
+      "type": "select",
+      "id": "variant_type",
+      "label": "t:section.feature-collection.settings.variant_type.label",
+      "options": [
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Size",
+          "value": "Size"
+        },
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Color",
+          "value": "Color"
+        },
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Material",
+          "value": "Material"
+        }
+      ],
+      "default":"Color"
     },
     {
       "type": "header",

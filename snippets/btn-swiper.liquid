@@ -1,4 +1,7 @@
 {% style %}
+.btn-swiper{
+  transition:.5s ease;
+}
   {% if settings.theme_style == "style1" %}
     .btn-swiper svg path {
       fill: transparent !important;
@@ -17,15 +20,24 @@
     }
     {% else %}
     .btn-swiper{
-      background-color:var(--theme-primary-color) !important;
+      border:2px solid var(--theme-primary-color);
+      background-color:var(--body-background) !important;
       box-shadow:none !important;
     }
     .btn-swiper svg path {
       fill:transparent !important;
+      stroke:var(--theme-primary-color) !important;
+    }
+    .btn-swiper:hover{
+      background-color:var(--theme-primary-color) !important;
+      box-shadow:none !important;
+    }
+    .btn-swiper:hover svg path {
+      fill:transparent !important;
       stroke:var(--body-background) !important;
     }
     .swiper-button-next.swiper-button-disabled, .swiper-button-prev.swiper-button-disabled{
-      opacity: 1 !important;
+      opacity: .5 !important;
     }
     .swiper-button-disabled .btn-swiper{
       border:2px solid var(--theme-primary-color) !important;
