@@ -141,26 +141,25 @@
               </button>
             </div>
           </div>
-        </div>
-        <div class="lg:col-span-9 col-span-12 flex flex-col gap-5">
-          <span class="title">
-            {{ section.settings.video_card_heading }}
-          </span>
-          <p>
-            {{ section.settings.video_card_para }}
-          </p>
-          {% if section.settings.button_text != blank %}
-            <a href="{{ section.settings.button_url }}" rel="nofollow">
-              {% render 'btn-primary', src: section.settings.button_text %}
-            </a>
-          {% endif %}
-        </div>
-        <div class="lg:col-span-3 col-span-12 flex flex-col gap-8 items-start lg:items-center justify-center h-full">
-          {% render 'play-btn2' %}
-          <span class="play-status uppercase font-bold !text-base"></span>
-        </div>
+          <div class="lg:col-span-9 col-span-12 flex flex-col gap-5">
+            <span class="title">
+              {{ section.settings.video_card_heading }}
+            </span>
+            <p>
+              {{ section.settings.video_card_para }}
+            </p>
+            {% if section.settings.button_text != blank %}
+              <a href="{{ section.settings.button_url }}" rel="nofollow">
+                {% render 'btn-primary', src: section.settings.button_text %}
+              </a>
+            {% endif %}
+          </div>
+          <div class="lg:col-span-3 col-span-12 flex flex-col gap-8 items-start lg:items-center justify-center h-full">
+            {% render 'play-btn2' %}
+            <span class="play-status uppercase font-bold !text-base"></span>
+          </div>
+        </div>      
       </div>
-    </div>
   {% endif %}
 </section>
 
