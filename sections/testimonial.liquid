@@ -1,26 +1,23 @@
 {% style %}
-  .testimonial-{{ section.id }} .card{
-    padding:0px 120px;
+  .testimonial-{{ section.id }}{
+    margin-top:{{ section.settings.section_margin_top }}px;
+    margin-bottom:{{ section.settings.section_margin_bottom }}px;
   }
+  @media only screen and (max-width:980px){
     .testimonial-{{ section.id }}{
-      margin-top:{{ section.settings.section_margin_top }}px;
-      margin-bottom:{{ section.settings.section_margin_bottom }}px;
+      margin-top:{{ section.settings.section_margin_top | divided_by: 2 }}px;
+      margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
     }
-    @media only screen and (max-width:980px){
-      .testimonial-{{ section.id }}{
-        margin-top:{{ section.settings.section_margin_top | divided_by: 2 }}px;
-        margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
-      }
-    }
+  }
 
-    @media screen and (max-width:767px){
-      .testimonial_main .swiper-slide .text{
-      font-size:1.5rem !important;
-      }
-      .testimonial-{{ section.id }} .card{
-        padding: 0px 60px;
-      }
+  @media screen and (max-width:767px){
+    .testimonial_main .swiper-slide .text{
+    font-size:1.5rem !important;
     }
+    .testimonial-{{ section.id }} .card{
+      padding: 0px 60px;
+    }
+  }
 {% endstyle %}
 <section class="testimonial-{{ section.id }} testimonial_main">
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
@@ -30,7 +27,7 @@
           {% case block.type %}
             {% when 'slide' %}
               <div class="swiper-slide">
-                <div class="card text-center">
+                <div class="card text-center {% if settings.theme_style == 'style2' %} max-w-6xl flex justify-center items-center flex-col-reverse mx-auto px-0 {% else %} px-[120px] {% endif %}">
                   <div class="mb-5 lg:mb-10">
                     {{ block.settings.text_content }}
                   </div>
@@ -47,7 +44,9 @@
                         {% render 'icon-star' %}
                         {% render 'icon-star' %}
                         {% render 'icon-star' %}
-                        {{- block.settings.rating -}}
+                        {% if settings.theme_style == 'style1' %}
+                          {{ block.settings.rating }}
+                        {% endif %}
                       </div>
                     {% endif %}
                   </div>
@@ -88,7 +87,7 @@
       "step": 10,
       "label": "t:section.testimonial.settings.section_margin_bottom",
       "unit": "px"
-    }   
+    }
   ],
   "blocks": [
     {
@@ -100,7 +99,7 @@
           "type": "richtext",
           "id": "text_content",
           "label": "t:section.testimonial.blocks.settings.text_content",
-          "default":"<h3>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa</h3>"
+          "default": "<h3>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa</h3>"
         },
         {
           "type": "range",

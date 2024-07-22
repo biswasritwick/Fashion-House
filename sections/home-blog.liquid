@@ -61,11 +61,11 @@
           <div class="flex-container sm:grid flex flex-col grid-cols-12 lg:gap-16 gap-10">
             {% if section.settings.post_row_limit <= 2 %}
               <div class="content-div 2xl:col-span-6 xl:col-span-5 col-span-12 my-10 sm:!mt-10 !mt-0 relative">
-                <div class="mx-auto flex items-center xl:items-start text-center xl:text-left xl:pr-5 gap-5 flex-col home_blog_left scrollbar-none sticky top-[40%] left-0">
+                <div class="mx-auto flex items-center xl:items-start text-center xl:text-left xl:pr-5 gap-5 flex-col home_blog_left scrollbar-none sticky top-[140px] left-0">
                   <span class="section-title">
                     {{ section.settings.sticky_content | truncatewords: 10 }}
                   </span>
-                  <a class="block" href="{{ blog.url }}">{% render 'btn-secondary', src: 'View all our Blogs' %}</a>
+                  <a class="block" href="{{ blog.url }}">{% render 'btn-secondary', src: 'EXPLORE ALL BLOGS' %}</a>
                 </div>
               </div>
             {% endif %}

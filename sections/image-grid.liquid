@@ -29,16 +29,13 @@
 {% endstyle %}
 
 <section class="collection-grid-div relative" id="{{ section.id }}">
-  {% comment %}
-    {% render 'wave-svg'
-    , class: 'absolute left-0 top-[-10%] h-full w-full z-[1] rotate-[150deg]'%}
-  {% endcomment %}
+  {% render 'wave-svg', class: 'absolute left-0 top-[-10%] h-full w-full z-[1]' %}
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto z-20 relative">
     <ul class="flex flex-col gap-[60px] collection-grid mx-auto">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'card' %}
-            <li class="collection-item lg:grid lg:grid-cols-2 flex flex-col gap-10">
+            <li class="collection-item lg:grid lg:grid-cols-2 flex flex-col gap-20">
               <figure>
                 <img
                   src="{{ block.settings.image | image_url }}"
