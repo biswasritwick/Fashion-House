@@ -1,7 +1,7 @@
 <button
   {{ attr }}
   type="{% if type == 'submit' %}submit{% else %}button{% endif %}"
-  class="{{ class }} uppercase flex btn-main items-center justify-center {% if settings.theme_style == 'style1'%} py-[12px] px-[32px] h-[48px]{% else %} py-[14px] px-[50px] {% endif %}font-semibold duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary"
+  class="{{ class }} uppercase flex btn-main items-center justify-center {% if settings.theme_style == 'style1'%} py-[12px] px-[32px] h-[48px]{% else %} py-[10px] px-[32px] md:py-[12px] md:px-[50px] {% endif %}font-semibold duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary"
 >
   <span class="overlay"></span>
   <span class="text">
