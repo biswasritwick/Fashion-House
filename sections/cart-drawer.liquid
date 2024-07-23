@@ -43,22 +43,44 @@
     color:{{ section.settings.cart_total_content }};
   }
   .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
-    background-color:{{ section.settings.cart_content_color }};
+    background-color:{{ section.settings.cart_scrollbar_bg }};
   }
   .cart-drawer-inner::-webkit-scrollbar {
     width: 0px !important;
   }
 
+  .cart_drawer_main * ::-webkit-scrollbar {
+    width: 8px;
+  }
+  .cart_drawer_main * ::-webkit-scrollbar-track {
+    -webkit-box-shadow:  0 0 6px rgba(0,0,0,0.3);
+  }
+  .cart_drawer_main * ::-webkit-scrollbar-thumb {
+    -webkit-box-shadow:  0 0 6px rgba(0,0,0,0.5);
+  }
+
+  button.custom-checkout-btn{
+    color: #fff !important;
+    border: 1px solid #C3FF5C;
+  }
+  button.custom-checkout-btn:hover {
+    background-color: rgba(195, 255, 92, 0.5);
+
+  }
+
+  .cart-billing.top-border{
+    border-top: 1px solid #4C6F46 !important;
+  }
   @media screen and (max-width:1600px){
     .cart_scroll_div{
-    height:50vh;
-  }
+      height:50vh;
+    }
   }
 
   @media screen and (max-width:1366px){
     .cart_scroll_div{
-    height:45vh;
-  }
+      height:45vh;
+    }
   }
 
   @media screen and (max-width:767px){
@@ -262,7 +284,7 @@
               <!-- billing section -->
               <div class="mb-0 col-span-12 absolute bottom-0 left-0 w-full z-[99]">
                 <div
-                  class="cart-billing py-[20px] px-[30px]"
+                  class="cart-billing py-[20px] px-[30px] {% if section.settings.enable_border == true %} top-border {% endif %} "
                 >
                   <div class="flex flex-col gap-[10px]">
                     <p>
@@ -325,11 +347,11 @@
                     <a href="{{ routes.cart_url }}" rel="nofollow" class="w-full">
                       {% render 'btn-primary', src: 'Go to Cart', class: 'w-full' %}
                     </a>
-                    {% render 'btn-secondary',
+                    {% render 'btn-outline',
                       attr: "name='checkout'",
-                      src: 'Checkout',
+                      src: 'CHECKOUT',
                       type: 'submit',
-                      class: 'w-full'
+                      class: 'w-full custom-checkout-btn'
                     %}
                   </div>
                 </div>
@@ -346,7 +368,7 @@
         <div class="flex gap-3 w-full items-center px-5 pt-5">
           <h4>{{ 'main-cart-body.title' | t }}</h4>
         </div>
-        <div class="flex flex-col gap-4 px-5 w-full h-full justify-center">
+        <div class="flex flex-col gap-6 px-5 w-full h-full justify-center">
           {% render 'icon-empty-cart', class: 'w-[60px] stroke mx-auto' %}
           <h4 class="text-center !text-[1.25rem] lg:!text-[2rem]">{{ section.settings.empty_cart_title }}</h4>
           <div class="flex justify-center">
@@ -362,7 +384,7 @@
         <div class="flex gap-3 w-full items-center px-5 pt-5">
           <h4>{{ 'main-cart-body.title' | t }}</h4>
         </div>
-        <div class="flex flex-col gap-4 px-5 w-full h-full justify-center">
+        <div class="flex flex-col gap-6 px-5 w-full h-full justify-center">
           {% render 'icon-empty-cart', class: 'w-[60px] stroke mx-auto' %}
           <h4 class="text-center !text-[1.25rem] lg:!text-[2rem]">{{ section.settings.empty_cart_title }}</h4>
           <div class="flex justify-center">
@@ -426,6 +448,18 @@
       "id": "cart_total_content",
       "default": "#27272A",
       "label": "t:section.cart-drawer.settings.cart_total_content"
+    },
+    {
+      "type": "color",
+      "id": "cart_scrollbar_bg",
+      "default": "#748554",
+      "label": "t:section.cart-drawer.settings.cart_scrollbar_bg"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": true,
+      "label": "t:section.cart-drawer.settings.enable_border"
     }
   ]
 }

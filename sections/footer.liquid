@@ -1,77 +1,84 @@
 {%- style -%}
-    footer {
-      margin-top: {{ section.settings.margin_top }}px;
-    }
-  footer svg:not(.stroke,.app_payments) path {
-      fill: {{ section.settings.content_color }};
-    }
-    footer .input_secondary{
-          outline-color: {{ section.settings.content_color }} !important;
-    }
-    footer svg.stroke path,footer svg.stroke rect {
-      stroke: {{ section.settings.content_color }};
-    }
-    footer .newsletter-form{
-      border-color:{{ section.settings.content_color }} !important;
-    }
-    footer .modal-body select,footer .modal-body .select{
-      background:{{ section.settings.background_color }} !important;
-    }
-    footer .modal-body *{
-      color:{{ section.settings.content_color }} !important;
-    }
-    .currency-div .select{
-      background:{{ section.settings.background_color }};
-    }
-    .footer_content{
-      background-color:{{ section.settings.content_color }};
-    }
-    .currency-div .select > ul{
-      border:1px solid {{ section.settings.content_color }};
-    }
-    .currency-div .select *{
-      color:{{ section.settings.content_color }};
-    }
-    .currency-div .select svg path{
-      fill:{{ section.settings.content_color }};
-    }
-    footer *{
-      color: {{ section.settings.content_color }};
-    }
-    .currency-div svg path{
-      fill:var(--global-font-color);
-    }
-
-    footer input::placeholder{
-      color:{{ section.settings.content_color }};
-    }
-    .newsletter-form .footer-input:focus{
-      outline:1px solid {{ section.settings.content_color }} !important;
-    }
-    @media only screen and (max-width:767px){
-      footer ul li a{
-        font-size:14px;
+      footer {
+        margin-top: {{ section.settings.margin_top }}px;
       }
-    }
+    footer svg:not(.stroke,.app_payments) path {
+        fill: {{ section.settings.content_color }};
+      }
+      footer .input_secondary{
+            outline-color: {{ section.settings.content_color }} !important;
+      }
+      footer svg.stroke path,footer svg.stroke rect {
+        stroke: {{ section.settings.content_color }};
+      }
+      footer .newsletter-form{
+        border-color:{{ section.settings.content_color }} !important;
+      }
+      footer .modal-body select,footer .modal-body .select{
+        background:{{ section.settings.background_color }} !important;
+      }
+      footer .modal-body *{
+        color:{{ section.settings.content_color }} !important;
+      }
+      .currency-div .select{
+        background:{{ section.settings.background_color }};
+      }
+      .footer_content{
+        background-color:{{ section.settings.content_color }};
+      }
+      .currency-div .select > ul{
+        border:1px solid {{ section.settings.content_color }};
+      }
+      .currency-div .select *{
+        color:{{ section.settings.content_color }};
+      }
+      .currency-div .select svg path{
+        fill:{{ section.settings.content_color }};
+      }
+      footer *{
+        color: {{ section.settings.content_color }};
+      }
+      .currency-div svg path{
+        fill:var(--global-font-color);
+      }
 
-    .copyright-info a {
-    color: var(--footer-text-color);
-    text-decoration: underline;
-    transition: .3s ease;
-}
+      footer input::placeholder{
+        color:{{ section.settings.content_color }};
+      }
+      .newsletter-form .footer-input:focus{
+        outline:1px solid {{ section.settings.content_color }} !important;
+      }
+      @media only screen and (max-width:767px){
+        footer ul li a{
+          font-size:14px;
+        }
+      }
 
-.copyright-info a:hover {
-    opacity: calc(var(--product-item-shadow-opacity)/10);
-}
+      footer.footer-padding{
+        padding: 0 {{ section.settings.footer_padding }}px;
+      }
 
-.disclosure__button:focus{
-  outline: 1px solid {{ section.settings.content_color }};
-}
+      .copyright-info a {
+      color: var(--footer-text-color);
+      text-decoration: underline;
+      transition: .3s ease;
+  }
+
+  .copyright-info a:hover {
+      opacity: calc(var(--product-item-shadow-opacity)/10);
+  }
+
+  .disclosure__button:focus{
+    outline: 1px solid {{ section.settings.content_color }};
+  }
 {%- endstyle -%}
-<footer class="text-center sm:text-left w-full" style="background: {{ section.settings.background_color }}">
+<footer
+  class="text-center sm:text-left w-full footer-padding"
+  style="background: {{ section.settings.background_color }}"
+>
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
     <div class="grid grid-cols-12 relative">
-      <div class="col-span-12 2xl:col-span-6 xl:col-span-5 xl:text-left flex flex-col gap-4 text-center {% if section.settings.enable_lines == true %}xl:border-r{% endif %} py-10 xl:pr-0 2xl:pr-16 global_border_color">
+      <div class="col-span-12 2xl:col-span-6 xl:col-span-5 xl:text-left flex flex-col gap-4 text-center {% if section.settings.enable_lines == true %} xl:border-r {% endif %} py-10 xl:pr-0 2xl:pr-16 global_border_color">
         <div class="footer_title">
           {{ section.settings.footer_title }}
         </div>
@@ -138,9 +145,9 @@
           {% endform %}
         </div>
         {%- if section.settings.enable_follow_on_shop == true -%}
-        <div class="follow-shop-button">
-          {{ shop | login_button: action: 'follow' }}
-        </div>
+          <div class="follow-shop-button">
+            {{ shop | login_button: action: 'follow' }}
+          </div>
         {% endif %}
         <div>
           <ul class="flex gap-10 justify-center xl:justify-start" id="social_footer">
@@ -176,7 +183,7 @@
       </div>
 
       <div class="col-span-12 2xl:col-span-6 xl:col-span-7 footer_menu_div flex 2xl:justify-start justify-center 2xl:pl-24 xl:pl-8 pl-0 items-center overflow-hidden">
-        <ul class="text-left grid md:grid-cols-4 grid-cols-2 2xl:gap-16 gap-6 min-w-[320px] md:min-w-[640px] xl:min-w-auto">
+        <ul class="text-left grid md:grid-cols-4 grid-cols-2 2xl:gap-10 gap-6 min-w-[320px] md:min-w-[640px] xl:min-w-auto">
           {% if section.blocks == blank %}
             <li><a href="{{ routes.all_products_collection_url }}" rel="nofollow">Shop All</a></li>
           {% else %}
@@ -262,7 +269,7 @@
       </div>
     </div>
   </div>
-  <div class="relative {% if section.settings.enable_lines == true %}border-t{% endif %} global_border_color lg:mt-0 mt-5">
+  <div class="relative {% if section.settings.enable_lines == true %} border-t {% endif %} global_border_color lg:mt-0 mt-5">
     <div
       class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     >
@@ -270,12 +277,12 @@
         <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-8">
           <div class="flex xl:items-start items-center gap-8 flex-col 2xl:flex-row">
             <div class="copyright-info flex flex-col xl:items-start items-center">
-            <span style="color: {{ section.settings.content_color }}"
-              >&copy; {{ 'copyright.copyright' | t }}
-              {{ 'now' | date: '%Y' }}
-              {{ shop.name }}. {{ 'footer.all_rights_reserved' | t }}
-            </span>
-            {{ powered_by_link }}
+              <span style="color: {{ section.settings.content_color }}"
+                >&copy; {{ 'copyright.copyright' | t }}
+                {{ 'now' | date: '%Y' }}
+                {{ shop.name }}. {{ 'footer.all_rights_reserved' | t }}
+              </span>
+              {{ powered_by_link }}
             </div>
             <ul class="flex flex-col md:flex-row items-center gap-3">
               {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
@@ -413,6 +420,15 @@
       "label": "t:section.footer.settings.margin_top"
     },
     {
+      "type": "range",
+      "id": "footer_padding",
+      "default": 0,
+      "max": 150,
+      "min": 0,
+      "step": 10,
+      "label": "t:section.footer.settings.footer_padding"
+    },
+    {
       "type": "richtext",
       "id": "footer_title",
       "label": "t:section.footer.settings.footer_title",
@@ -428,7 +444,7 @@
       "type": "checkbox",
       "id": "enable_lines",
       "label": "t:section.footer.settings.footer_menu",
-      "default":true
+      "default": true
     },
     {
       "type": "link_list",
