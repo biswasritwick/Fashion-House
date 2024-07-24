@@ -18,7 +18,8 @@
       border-top-width:0px;
     }
 
-    .modelNewAddress{
+    .modelNewAddress,
+    .modalNew{
       background-color: {{ section.settings.overlay_color | color_modify: 'alpha', 0.3 }}
     }
 
@@ -155,7 +156,7 @@
               </div>
 
               {% form 'customer_address', address, class: 'modalDetails hidden' %}
-                <div class="fixed w-full top-0 left-0 justify-center items-center flex bg-[#00000080] h-screen z-[999] sm:p-5 lg:p-10">
+                <div class="fixed w-full top-0 left-0 justify-center items-center flex modalNew h-screen z-[999] sm:p-5 lg:p-10">
                   <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto max-w-[900px] w-full bg-body px-5 pt-10 md:pt-5 md:px-10 py-5 relative">
                     {% render 'icon-plus',
                       class: 'absolute md:right-10 right-5 top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] closeDetails cursor-pointer'
@@ -167,7 +168,7 @@
                       </span>
                     </h4>
                     <div class="overflow-auto h-[90%]">
-                      <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 px-4">
+                      <ol class="flex flex-col gap-6 xxs:max-sm:gap-5 px-4">
                         <div>
                           <label for="first_name">{{ 'main-addresses.first_name' | t }}</label>
                           <input
@@ -227,6 +228,7 @@
                           <label for="address_1">{{ 'main-addresses.address_1' | t }}</label>
                           <input
                             name="address[address1]"
+                            type="text"
                             id="address_address1_{{ form.id }}"
                             value="{{ form.address1 }}"
                             name="text"
@@ -238,6 +240,7 @@
                           <label for="address_2">{{ 'main-addresses.address_2' | t }}</label>
                           <input
                             name="address[address2]"
+                            type="text" 
                             id="address_address2_{{ form.id }}"
                             value="{{ form.address2 }}"
                             name="text"
@@ -290,7 +293,7 @@
                           >
                         </div>
                       </ol>
-                      <div class="flex items-center gap-2 default_address">
+                      <div class="flex items-center gap-2 default_address px-4">
                         {{ form.set_as_default_checkbox }}
                         <label for="address_default_address_{{ form.id }}">
                           {{ 'customer.addresses.set_default' | t }}
@@ -403,7 +406,7 @@
         aria-labelledBy: 'AddressNewHeading',
         class: 'overflow-auto h-[90%]'
       %}
-        <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 pr-4">
+        <ol class="flex flex-col gap-6 xxs:max-sm:gap-5 px-4">
           <div>
             <label for="first_name">{{ 'main-addresses.first_name' | t }}</label>
             <input
@@ -672,11 +675,13 @@
     let editDetails = item.querySelector('.editDetails');
 
     editDetails.addEventListener('click', (e) => {
+      body.classList.add('!overflow-hidden');
       modalDetails.style.display = 'flex';
     });
     closeDetails.forEach((btn) => {
       btn.addEventListener('click', () => {
         modalDetails.style.display = 'none';
+        body.classList.remove('!overflow-hidden');
       });
     });
   });
