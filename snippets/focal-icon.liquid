@@ -1,4 +1,4 @@
-{% if settings.theme_style == 'style1' and url == blank %}
+{% if settings.theme_style == 'style1' %}
   {% style %}
     .focal-item {
       width: 28px;
@@ -71,7 +71,7 @@
     <div
       class="focal-btn-2 z-20 ease-in-out duration-200 p-1 md:p-3 pointer-events-auto rounded-full"
     >
-      <a href="{{ url }}" rel="nofollow" class="sm:hidden flex">
+      <a href="{{ url }}" rel="nofollow" class="xl:hidden flex">
         {% render 'icon-bag', class: 'w-[18px] md:w-[24px] h-[18px] md:h-[24px]' %}
       </a>
       {% render 'icon-bag', class: 'sm:flex hidden w-[18px] md:w-[24px] h-[18px] md:h-[24px]' %}
