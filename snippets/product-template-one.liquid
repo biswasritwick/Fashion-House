@@ -447,10 +447,10 @@
                       {% when 'features' %}
                         <div
                           {{ block.shopify_attributes }}
-                          class="features_div flex items-center pb-8 border-b border-b-[#B6C1B6] "
+                          class="features_div flex items-center border-b border-b-[#B6C1B6] "
                         >
                           {% if product.metafields.custom.product_features.value != blank %}
-                            <div class="sm:flex sm:items-center sm:justify-between gap-3 md:gap-10 2xl:gap-7 w-full grid grid-cols-2 overflow-x-scroll scrollbar-none mb-[-6px]">
+                            <div class="sm:flex sm:items-center pb-8 sm:justify-between gap-3 md:gap-10 2xl:gap-7 w-full grid grid-cols-2 overflow-x-scroll mb-[-6px]">
                               {% for item in product.metafields.custom.product_features.value limit: 6 %}
                                 <div class="flex items-center gap-3" data-attri="{{ item.image }}">
                                   {{ item.image | image_url: width: 100 | image_tag: class: 'w-6 h-6 object-contain' }}
@@ -1447,7 +1447,12 @@ let quantityInput = document.querySelector("#main-product #single_quantity_wrapp
 
 quantityInput.addEventListener("keyup",(e)=>{
   let val = e.target.value
-  document.querySelector("#main-product #total-count").innerHTML = val;
+  let max = e.target.getAttribute("max")
+  if(val <= max){
+    document.querySelector("#main-product #total-count").innerHTML = val;
+  }else{
+    document.querySelector("#main-product #total-count").innerHTML = max;
+  }
 })
 
 quantityBtns.forEach(btn => {
