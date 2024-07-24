@@ -54,9 +54,13 @@
         }
       }
 
-      footer.footer-padding{
-        padding: 0 {{ section.settings.footer_padding }}px;
+      @media only screen and (min-width: 1200px){
+        footer.footer-padding{
+         padding: 0 {{ section.settings.footer_padding }}px;
+        }
+
       }
+
 
       .copyright-info a {
       color: var(--footer-text-color);
@@ -182,8 +186,8 @@
         </div>
       </div>
 
-      <div class="col-span-12 2xl:col-span-6 xl:col-span-7 footer_menu_div flex 2xl:justify-start justify-center 2xl:pl-24 xl:pl-8 pl-0 items-center overflow-hidden">
-        <ul class="text-left grid md:grid-cols-4 grid-cols-2 2xl:gap-10 gap-6 min-w-[320px] md:min-w-[640px] xl:min-w-auto">
+      <div class="col-span-12 2xl:col-span-6 xl:col-span-7 footer_menu_div flex 2xl:justify-start justify-center 2xl:pl-24 xl:pl-8 pl-0  xl:pt-10 lg:pt-8 pt-5  items-center overflow-hidden">
+        <ul class="text-left w-full grid md:grid-cols-4 grid-cols-2 2xl:gap-10 gap-6 ">
           {% if section.blocks == blank %}
             <li><a href="{{ routes.all_products_collection_url }}" rel="nofollow">Shop All</a></li>
           {% else %}

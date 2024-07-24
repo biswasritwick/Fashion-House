@@ -30,8 +30,15 @@
     color: var(--primary-btn-bg);
   }
 
-  span.price-min * input:focus {
-    border-width: 0 px;
+  span.price-min input:focus,
+  span.price-max input:focus {
+    border-width: 0px !important;
+  }
+  @media screen and (max-width: 1200px) {
+    span.price-min input,
+    span.price-max input {
+      background-color: var(--button-text-default) !important;
+    }
   }
   @media screen and (max-width: 980px) {
     .filter_clear {

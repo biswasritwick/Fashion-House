@@ -1,107 +1,110 @@
 {% style %}
-  .active {
-    height: auto;
-  }
-  .rotate {
-    transform: rotate(45deg);
-  }
-  .drawer-trash-item .hover-link {
-    color: var(--body-background)!important;
-  }
-  .drawer-trash-item .hover-link::before{
-    background: var(--body-background)!important;
-  }
-  .cart_drawer_main svg path {
-    fill: var(--global-font-color);
-  }
-  .scroll-cart::-webkit-scrollbar-thumb,
-  .scroll-cart::-webkit-scrollbar-thumb:hover{
-    background-color:{{ section.settings.cart_total_content }};
-  }
-  .cart-drawer-inner {
-    background-color: {{ section.settings.cart_bg }};
-  }
-  .cart-drawer-inner *{
-    color:{{ section.settings.cart_content_color }};
-  }
-
-  .cart_scroll_div{
-    height:45vh;
-  }
-
-  .cart-drawer-inner svg path{
-    fill:{{ section.settings.cart_content_color }};
-  }
-  .cart-drawer-inner svg.stroke path{
-    fill:transparent;
-    stroke:{{ section.settings.cart_content_color }};
-  }
-  .cart-drawer-inner .cart-billing{
-    background-color:{{ section.settings.cart_total_bg }};
-  }
-  .cart-drawer-inner .cart-billing *{
-    color:{{ section.settings.cart_total_content }};
-  }
-  .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
-    background-color:{{ section.settings.cart_scrollbar_bg }};
-  }
-  .cart-drawer-inner::-webkit-scrollbar {
-    width: 0px !important;
-  }
-
-  .cart_drawer_main * ::-webkit-scrollbar {
-    width: 8px;
-  }
-  .cart_drawer_main * ::-webkit-scrollbar-track {
-    -webkit-box-shadow:  0 0 6px rgba(0,0,0,0.3);
-  }
-  .cart_drawer_main * ::-webkit-scrollbar-thumb {
-    -webkit-box-shadow:  0 0 6px rgba(0,0,0,0.5);
-  }
-
-  button.custom-checkout-btn{
-    color: #fff !important;
-    border: 1px solid #C3FF5C;
-  }
-  button.custom-checkout-btn:hover {
-    background-color: rgba(195, 255, 92, 0.5);
-
-  }
-
-  .cart-billing.top-border{
-    border-top: 1px solid #4C6F46 !important;
-  }
-  @media screen and (max-width:1600px){
-    .cart_scroll_div{
-      height:50vh;
+    .active {
+      height: auto;
     }
-  }
+    .rotate {
+      transform: rotate(45deg);
+    }
+    .drawer-trash-item .hover-link {
+      color: var(--body-background)!important;
+    }
+    .drawer-trash-item .hover-link::before{
+      background: var(--body-background)!important;
+    }
+    .cart_drawer_main svg path {
+      fill: var(--global-font-color);
+    }
+    .scroll-cart::-webkit-scrollbar-thumb,
+    .scroll-cart::-webkit-scrollbar-thumb:hover{
+      background-color:{{ section.settings.cart_total_content }};
+    }
+    .cart-drawer-inner {
+      background-color: {{ section.settings.cart_bg }};
+    }
+    .cart-drawer-inner *{
+      color:{{ section.settings.cart_content_color }};
+    }
 
-  @media screen and (max-width:1366px){
     .cart_scroll_div{
       height:45vh;
     }
-  }
 
-  @media screen and (max-width:767px){
-    .cart_scroll_div{
-    height:auto;
-    max-height:30vh;
-  }
-  }
-  @media screen and (max-width:540px){
-    .cart_scroll_div{
-    height:auto;
-    max-height:45vh;
-  }
-  }
-
-
-  @media screen (min-width: 540px) and (max-width: 980px) {
-    .cart-drawer-inner {
-      border-radius: var(--button-radius);
+    .cart-drawer-inner svg path{
+      fill:{{ section.settings.cart_content_color }};
     }
-  }
+    .cart-drawer-inner svg.stroke path{
+      fill:transparent;
+      stroke:{{ section.settings.cart_content_color }};
+    }
+    .cart-drawer-inner .cart-billing{
+      background-color:{{ section.settings.cart_total_bg }};
+    }
+    .cart-drawer-inner .cart-billing *{
+      color:{{ section.settings.cart_total_content }};
+    }
+    .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
+      background-color:{{ section.settings.cart_scrollbar_bg }};
+    }
+    .cart-drawer-inner::-webkit-scrollbar {
+      width: 0px !important;
+    }
+
+    .cart_drawer_main * ::-webkit-scrollbar {
+      width: 8px;
+    }
+    .cart_drawer_main * ::-webkit-scrollbar-track {
+      -webkit-box-shadow:  0 0 6px rgba(0,0,0,0.3);
+    }
+    .cart_drawer_main * ::-webkit-scrollbar-thumb {
+      -webkit-box-shadow:  0 0 6px rgba(0,0,0,0.5);
+    }
+
+  {% if settings.theme_style == "style2" %}
+    button.custom-checkout-btn{
+      color: {{ section.settings.cart_content_color }} !important;
+      border: 1px solid var(--primary-btn-bg) !important;
+    }
+    button.custom-checkout-btn:hover {
+        background-color: var(--primary-btn-bg) !important;
+        color:var(--primary-btn-text) !important;
+    }
+    .cart-billing.top-border{
+      border-top: 1px solid var(--primary-btn-bg) !important;
+    }
+
+  {% endif %}
+
+    @media screen and (max-width:1600px){
+      .cart_scroll_div{
+        height:50vh;
+      }
+    }
+
+    @media screen and (max-width:1366px){
+      .cart_scroll_div{
+        height:45vh;
+      }
+    }
+
+    @media screen and (max-width:767px){
+      .cart_scroll_div{
+      height:auto;
+      max-height:30vh;
+    }
+    }
+    @media screen and (max-width:540px){
+      .cart_scroll_div{
+      height:auto;
+      max-height:45vh;
+    }
+    }
+
+
+    @media screen (min-width: 540px) and (max-width: 980px) {
+      .cart-drawer-inner {
+        border-radius: var(--button-radius);
+      }
+    }
 {% endstyle %}
 
 <section
@@ -347,12 +350,17 @@
                     <a href="{{ routes.cart_url }}" rel="nofollow" class="w-full">
                       {% render 'btn-primary', src: 'Go to Cart', class: 'w-full' %}
                     </a>
-                    {% render 'btn-outline',
-                      attr: "name='checkout'",
-                      src: 'CHECKOUT',
-                      type: 'submit',
-                      class: 'w-full custom-checkout-btn'
-                    %}
+                    {% if settings.theme_style == 'style1' %}
+                      {% render 'btn-secondary', src: 'Checkout', class: 'w-full' %}
+                    {% endif %}
+                    {% if settings.theme_style == 'style2' %}
+                      {% render 'btn-outline',
+                        attr: "name='checkout'",
+                        src: 'CHECKOUT',
+                        type: 'submit',
+                        class: 'w-full custom-checkout-btn'
+                      %}
+                    {% endif %}
                   </div>
                 </div>
               </div>
