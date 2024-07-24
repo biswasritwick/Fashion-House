@@ -3,6 +3,9 @@
       left: 80px;
     }
 
+    .{{ section.id }} .article_card_main{
+      border-color:{{ section.settings.content_color | color_modify: 'alpha', 0.5 }};
+    }
 
     {% if section.settings.content_align == "left" %}
     .{{ section.id }} .content-div{

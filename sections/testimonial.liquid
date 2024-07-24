@@ -27,7 +27,7 @@
           {% case block.type %}
             {% when 'slide' %}
               <div class="swiper-slide">
-                <div class="card text-center {% if settings.theme_style == 'style2' %} max-w-6xl flex justify-center items-center flex-col-reverse mx-auto px-[80px] lg:px-0 {% else %} px-[120px] {% endif %}">
+                <div class="card text-center {% if settings.theme_style == 'style2' %} max-w-6xl flex justify-center items-center flex-col-reverse mx-auto px-[120px] 2xl:!px-0 {% else %} px-[120px] {% endif %}">
                   <div class="mb-5 lg:mb-10">
                     {{ block.settings.text_content }}
                   </div>

@@ -61,8 +61,12 @@
       {% endif %}
     </div>
     <div class="flex xl:absolute relative  xl:top-0 xl:left-0 w-full h-full xl:justify-end justify-center">
-      <div class="about-img-box 2xl:w-[66.0625rem] xl:w-[50rem]  w-full flex items-center justify-center 2xl:h-[60rem] xl:h-[50rem] sm:h-[600px] h-[350px] overflow-hidden 
-      {%  if section.settings.border_radius == 'round top'  %} rounded-top-all {% else %} rounded-none {% endif %} ">
+      <div
+        class="
+          about-img-box 2xl:w-[66.0625rem] xl:w-[50rem]  w-full flex items-center justify-center 2xl:h-[60rem] xl:h-[50rem] sm:h-[600px] h-[350px] overflow-hidden
+          {%  if section.settings.border_radius == 'round top'  %} rounded-top-all {% else %} rounded-none {% endif %}
+        "
+      >
         {% if section.settings.image %}
           {{
             section.settings.image
@@ -80,7 +84,7 @@
     </div>
   </div>
 
-  <div class="flex flex-col justify-center items-center text-center xl:mt-20 2xl:mt-60 mt-10 {% if settings.container == 'boxed' %}{% else %}container mx-auto{% endif %}  ">
+  <div class="flex flex-col justify-center items-center text-center xl:mt-20 2xl:mt-56 mt-10 {% if settings.container == 'boxed' %}container{% else %} container-fluid {% endif %}  mx-auto">
     <figure class=" {%  if section.settings.toggle_logo == true %} flex {%  else %} hidden {% endif %} %}  items-center justify-center max-w-[5rem] w-full max-h-[5rem] h-full lg:mb-8 sm:mb-6  mb-4 rounded-full">
       {% if section.settings.content_image != blank %}
         <img

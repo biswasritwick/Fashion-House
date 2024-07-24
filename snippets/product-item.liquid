@@ -273,7 +273,7 @@
               {% endfor %}
             </select>
             {% if variant_type == blank %}
-              {% assign variant_type = "Color" %}              
+              {% assign variant_type = 'Color' %}
             {% endif %}
             {% for option in product.options_with_values %}
               <fieldset class="{% if option.name != variant_type %}hidden{% endif -%}">
@@ -281,12 +281,11 @@
                   class="options flex gap-3 sm:my-4 my-3 items-center"
                   style="justify-content:{% case settings.product_text_alignment %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %} ;"
                 >
-                {% if variant_type != "Color" %}
-                  
-                  {% assign valLimit = 3 %}
+                  {% if variant_type != 'Color' %}
+                    {% assign valLimit = 3 %}
                   {% else %}
-                  {% assign valLimit = 4 %}
-                {% endif %}
+                    {% assign valLimit = 4 %}
+                  {% endif %}
                   {% for value in option.values limit: valLimit %}
                     <div class="relative option_main {% if option.name == "Color" %}color_swatch {% else %}product-variant-option {% endif %}">
                       <input
@@ -315,10 +314,10 @@
                           </div>
                         {% else %}
                           <div>
-                            {% if settings.theme_style == "style2" %}
+                            {% if settings.theme_style == 'style2' %}
                               {{ value | slice: 0 }}
-                              {% else %}   
-                              {{ value }}                         
+                            {% else %}
+                              {{ value }}
                             {% endif %}
                           </div>
                         {% endif %}
@@ -329,9 +328,9 @@
                     <a
                       href="{{ product.url }}"
                       rel="nofollow"
-                      class="!text-lg underline underline-offset-1 hover:no-underline"
+                      class="!text-lg {% if settings.theme_style=='style1' %} underline underline-offset-1 hover:no-underline {% endif %}"
                     >
-                      <span class="swatch_number">+{{ option.values.size | minus: 3 }} more</span>
+                      <span class="swatch_number whitespace-nowrap">+{{ option.values.size | minus: 3 }} more</span>
                     </a>
                   {% endif %}
                 </div>
@@ -347,8 +346,17 @@
               class="flex items-center flex-row md:flex-col lg:flex-row md:justify-end gap-2 md:gap-0 lg:gap-4"
               style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
             >
-              <p class="line-through">{{ product.compare_at_price_max | money_with_currency }}</p>
-              <p class="md:font-normal font-semibold">
+              {% if settings.theme_style == 'style2' %}
+                {% style %}
+                  p.compared_price,
+                  span.swatch_number,
+                  .product-compare-price {
+                    color: var(--theme-secondary-color);
+                  }
+                {% endstyle %}
+              {% endif %}
+              <p class="line-through compared_price">{{ product.compare_at_price_max | money_with_currency }}</p>
+              <p class="font-semibold">
                 {{- product.price | money_with_currency }}
               </p>
             </div>
@@ -370,7 +378,7 @@
               </div>
             {% endif %}
           {% else %}
-            <p class="md:font-normal font-semibold md:text-right">
+            <p class="font-semibold md:text-right">
               {{ product.price | money_with_currency }}
             </p>
           {% endif %}
@@ -379,7 +387,7 @@
             class="flex gap-5"
             style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
           >
-            <p class="line-through">{{ 100 | money_with_currency }}</p>
+            <p class="line-through compared_price">{{ 100 | money_with_currency }}</p>
             <p class="text-lg  font-medium ">{{- 80 | money_with_currency }}</p>
           </div>
         {% endif %}
