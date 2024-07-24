@@ -9,9 +9,9 @@
       border-right:1px solid var(--global-border-color);
     }
 
-       .sidebar-title{
+       /* .sidebar-title{
         background-color:var(--body-background);
-       }
+       } */
 
      .collection-main input[type='range']::-webkit-slider-thumb {
       background-image:url('{{ 'icon-filter-thumb.png' | asset_url }}');
@@ -65,7 +65,7 @@
        }
 {%- endstyle -%}
 
-<section class="collection-main border-t border-b global_border_color">
+<section class="collection-main {% if section.settings.border_top == true %} border-t border-b {% endif %}  global_border_color">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto flex">
     <aside
       id="collection_sidebar"
@@ -261,6 +261,12 @@
       "min": 2,
       "step": 1,
       "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "t:section.main-collection-card.settings.border_top",
+      "default": true
     }
   ]
 }
