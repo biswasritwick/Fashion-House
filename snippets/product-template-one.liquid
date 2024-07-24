@@ -1443,6 +1443,12 @@ if (ratingDiv) {
 
 let quantityBtns = document.querySelectorAll("#main-product .quantity-counter button");
 // let quantityVal = document.getElementById("single_quantity");
+let quantityInput = document.querySelector("#main-product #single_quantity_wrapper input[name='quantity']")
+
+quantityInput.addEventListener("keyup",(e)=>{
+  let val = e.target.value
+  document.querySelector("#main-product #total-count").innerHTML = val;
+})
 
 quantityBtns.forEach(btn => {
     btn.addEventListener("click", (e) => {
