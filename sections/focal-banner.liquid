@@ -57,13 +57,22 @@
               {% assign product = block.settings.focal_product %}
               <div
                 class="z-50 absolute focal_outer"
-                
                 style="top :{{ block.settings.image.presentation.focal_point.y }}%; left :{{ block.settings.image.presentation.focal_point.x }}%;"
               >
                 <div class="relative focal-point min-w-10 min-h-10 rounded-full">
-                  <button class="relative focal_button overflow-visible">
-                    {% render 'focal-icon' %} <a href="{{ product.url }}" class=" w-[40px] h-[40px] bg-red-400 block opacity-0 pointer-events-auto xl:pointer-events-none left-0 absolute top-0"></a>
-                  </button>
+                  {% if settings.theme_style == 'stytle1' %}
+                    <button class="relative focal_button overflow-visible">
+                      {% render 'focal-icon', url: product.url %}
+                      <a
+                        href="{{ product.url }}"
+                        class=" w-[40px] h-[40px] bg-red-400 block opacity-0 pointer-events-auto xl:pointer-events-none left-0 absolute top-0"
+                      ></a>
+                    </button>
+                  {% else %}
+                    <button class="relative focal_button overflow-visible">
+                      {% render 'focal-icon', url: product.url %}
+                    </button>
+                  {% endif %}
                   <div
                     class="bg-body lg:p-[10px] md:p-[6px] focal-content hidden lg:w-[280px] md:w-[250px] lg:h-[120px] md:h-[100px] absolute {% if block.settings.image.presentation.focal_point.x >= 50 %}right-0{% endif %} {% if block.settings.image.presentation.focal_point.y >= 50 %} bottom-0 translate-y-[-50px] translate-x-[-50px] {% endif %}"
                     focal-handel="{{ product.handle }}"

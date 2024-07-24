@@ -904,7 +904,7 @@
                           >
                             <button
                               type="submit"
-                              class="flex items-center product-add btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary min-w-[240px] h-[52px]"
+                              class="flex items-center product-add btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-outline btn-outline min-w-[240px] h-[52px]"
                             >
                               <span class="overlay"></span>
                               <span class="text">
@@ -914,13 +914,13 @@
                                   {{ 'main-product.out_of_stock' | t }}
                                 {% endif %}
 
-                                <span class="pl-4 relative">
+                                <span class="pl-4 relative {% if settings.theme_value == 'style2' %} hidden {% endif %}">
                                   {% for i in (1..2) %}
                                     {% liquid
                                       if forloop.index == 1
-                                        assign class = 'absolute top-0 left-0 opacity-0 group-hover/btn-secondary:left-6 group-hover/btn-secondary:opacity-100 duration-300 w-[24px] h-[24px] ease-in-out stroke'
+                                        assign class = 'absolute top-0 left-0 opacity-0 group-hover/btn-outline:left-6 group-hover/btn-outline:opacity-100 duration-300 w-[24px] h-[24px] ease-in-out stroke'
                                       else
-                                        assign class = 'group-hover/btn-secondary:opacity-0 group-hover/btn-secondary:translate-x-10 duration-300 ease-in-out stroke w-[24px] h-[24px]'
+                                        assign class = 'group-hover/btn-outline:opacity-0 group-hover/btn-outline:translate-x-10 duration-300 ease-in-out stroke w-[24px] h-[24px]'
                                       endif
                                     %}
                                     {% if settings.btn_secondary_icon != blank %}
