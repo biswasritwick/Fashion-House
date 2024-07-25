@@ -1,12 +1,12 @@
 {% style %}
   /* Add this CSS to your stylesheet */
   .accordion-button:last-child {
-    border-bottom: 1px solid var(--global-border-color);
+    border-bottom: 1px solid var(--form-border-color);
   }
   /* Adjust the color as needed */
   .faq_item,
   .faq_item * {
-    border-color: var(--global-border-color);
+    border-color: var(--form-border-color);
   }
 {% endstyle %}
 
@@ -18,10 +18,12 @@
       aria-controls="{{ block.id }}"
     >
       <div class="flex justify-between items-center gap-3">
-        <h4 class="leading-none md:tracking-[0.08em] sm:tracking-wider text-left">
+        <h4 class="leading-none text-left {{ title_size }}">
           {{ block.settings.faq_title }}
         </h4>
-        <span class="accordion-icon flex-shrink-0 leading-none rounded-full w-[36px] h-[36px] text-[32px]  border">+</span>
+        <span class="accordion-icon flex-shrink-0 leading-none rounded-full w-[36px] h-[36px] text-[32px]  border"
+          >+</span
+        >
       </div>
     </button>
     <div

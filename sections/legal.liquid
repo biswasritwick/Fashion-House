@@ -36,7 +36,7 @@
 
     {% elsif page.handle == 'faqs' %}
       <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-        <h2 class=" font-medium text-center">{{ pages.faqs.title }}</h2>
+        <h2 class=" font-medium text-center {{section.settings.heading_size}}">{{ pages.faqs.title }}</h2>
         <span class="text-justify">
           {{ pages.faqs.content }}
         </span>
@@ -87,6 +87,26 @@
       "step": 10,
       "unit": "px",
       "default": 60
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:section.main-collection-banner.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:section.main-collection-banner.settings.heading_size.options.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:section.main-collection-banner.settings.heading_size.options.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:section.main-collection-banner.settings.heading_size.options.h4"
+        }
+      ],
+      "default": "h2"
     }
   ]
 }
