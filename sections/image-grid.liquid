@@ -35,7 +35,7 @@
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'card' %}
-            <li class="collection-item lg:grid lg:grid-cols-2 flex flex-col gap-20">
+            <li class="collection-item lg:grid lg:grid-cols-2 flex flex-col gap-10 md:gap-20">
               <figure>
                 <img
                   src="{{ block.settings.image | image_url }}"
