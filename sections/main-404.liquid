@@ -13,6 +13,8 @@
     #{{ section.id }}{
       margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
+      padding-top: {{ section.settings.section_padding | divided_by: 2 }}px;
+      padding-bottom: {{ section.settings.section_padding | divided_by: 2 }}px;
       }
   }
 {% endstyle %}
@@ -88,7 +90,7 @@
               {{ block.settings.error_paragraph }}
             </div>
           {% when 'banner_button' %}
-            <div {{ block.shopify_attributes }} class="flex items-center gap-10">
+            <div {{ block.shopify_attributes }} class="flex items-center gap-10 justify-center flex-wrap">
               {% style %}
                 .back-to-collection *{
                   color: {{ block.settings.color }} !important;
