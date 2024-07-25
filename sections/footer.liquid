@@ -54,7 +54,7 @@
         }
       }
 
-      @media only screen and (min-width: 1200px){
+      @media screen and (min-width: 1200px){
         footer.footer-padding{
          padding: 0 {{ section.settings.footer_padding }}px;
         }
@@ -96,7 +96,7 @@
 
           {% endcase %}
         {% endfor %}
-        <div class="w-full sm:w-2/3 lg:w-1/2 xl:mx-0 mx-auto relative">
+        <div class="w-full sm:max-w-[320px] xl:mx-0 mx-auto relative">
           <p class="font-bold">Subscribe to our newsletter</p>
           {% form 'customer', class: 'w-full flex flex-col gap-2 mt-4' %}
             <input
@@ -427,7 +427,7 @@
       "type": "range",
       "id": "footer_padding",
       "default": 0,
-      "max": 150,
+      "max": 120,
       "min": 0,
       "step": 10,
       "label": "t:section.footer.settings.footer_padding"

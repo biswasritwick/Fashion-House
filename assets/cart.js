@@ -210,8 +210,7 @@ if (note) {
 }
 
 function changeItemQuantity(key, quantity) {
-  quantity = Number(quantity)
-
+  
   axios.post("/cart/change.js", {
     id: key,
     quantity

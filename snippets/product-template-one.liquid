@@ -1090,8 +1090,6 @@ if (infoDivs) {
   })
 }
 
-
-
 // Product Form Variants
 var product = {{ product | json }}
 
@@ -1159,13 +1157,22 @@ document.querySelectorAll("#product_options input[type='radio'], select.product-
       document.querySelector("#product_id").value = matchedVariant.id;
 
       document.querySelector("#variant_select").value = matchedVariant.id;
-    }
+    }    
 
       //  Set quantity max
-      if (matchedVariant) {
+      if (matchedVariant) {    
+        let quantityArr = []
+        {% for variant in product.variants %}
+          quantityArr.push({id:'{{ variant.id }}', maxQuantity: '{{ variant.inventory_quantity }}'})         
+          {% endfor %}
+          quantityArr.map((item,index)=>{            
+            if(item.id == matchedVariant.id){
+              document.querySelector("#single_quantity_wrapper input[name='quantity']").setAttribute("max", item.maxQuantity)
+            }
+          })
           let quantityInput = document.querySelector("#single_quantity")
-          quantityInput.setAttribute("max", matchedVariant.inventory_quantity);
           quantityInput.setAttribute("value", 1);
+          quantityInput.value = 1;
           let maxMsg = document.querySelector("#single_quantity_wrapper .max-msg")
           if (maxMsg) {
             maxMsg.remove();
