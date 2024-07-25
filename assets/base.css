@@ -811,10 +811,16 @@ header.sticky-active .nav-logo {
 	width: 150px;
 	display: flex;
 	justify-content: space-between;
-	border: 1px solid var(--global-font-color);
+	border: 1px solid var(--form-border-color);
 	border-radius: var(--input-field-border-radius);
 	position: relative;
 	overflow: hidden;
+}
+
+.global-style2 .quantity-counter:has(*:focus) .inner-wrapper,
+.global-style2 .quantity-counter-drawer:has(*:focus) .inner-wrapper {
+	outline: 1px solid var(--theme-secondary-color);
+	outline-offset: 0px;
 }
 
 .quantity-counter-bg .inner-wrapper::after {
@@ -1323,8 +1329,32 @@ input[type="radio"]:focus {
 	transition: 0.5s;
 }
 
+
 .quickview_icon:hover .icon2::after {
 	transform: scale(1);
+}
+
+/* style 2 quickview */
+
+.global-style2 .quickview_icon .icon1 .circle{
+	fill: #fff;
+}
+
+.global-style2 .quickview_icon .icon2 .circle{
+	fill: var(--global-font-color);
+}
+
+.global-style2 .quickview_icon .icon2:after{
+	background-color: #fff;
+}
+
+.global-style2 .quickview_icon .icon2 .eye {
+	fill: transparent;
+	stroke: var(--body-background);
+}
+
+.global-style2 .quickview_icon .icon2 .eye_inner {
+	stroke: var(--body-background);
 }
 
 /* Focal Banner 2 */

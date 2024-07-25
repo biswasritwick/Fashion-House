@@ -1,6 +1,12 @@
-<section id="{{ section.id }}">
-    <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %}">
+{% style %}
+    #{{ section.id }} *{
+        color:{{ section.settings.content_color }};
+    }
+{% endstyle %}
 
+<section id="{{ section.id }}" style="background-color:{{ section.settings.bg_color }};">
+    <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
+       
     </div>
 </section>
 
@@ -38,6 +44,39 @@
             "label": "t:section.announcement-bar.settings.content_color",
             "default":"#042F2E"
         }
+        ],
+        "blocks": [
+            {
+                "type": "text",
+                "name":"Text",
+                "limit": 2,
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "content",
+                        "label": "Content",
+                        "default":"New Drop coming - 1.00pm EST"
+                    }
+                ]
+            },
+            {
+                "type": "link",
+                "name":"Link",
+                "limit": 1,
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "link_text",
+                        "label": "Link text",
+                        "default":"View more"
+                    },
+                    {
+                        "type": "url",
+                        "id": "link_url",
+                        "label": "Link URL"
+                    }
+                ]
+            }
         ]
 }
 {% endschema %}
