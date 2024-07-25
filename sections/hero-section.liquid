@@ -65,38 +65,45 @@
                       style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
                     ></span>
                     <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative w-full h-fit">
-                    <div class="z-10 px-10 pt-20 pb-5 relative !text-center w-full h-full">
-                      {{ block.settings.card_featured_image | image_url: width: 1000 | image_tag: class: 'absolute hidden md:block left-0 top-0 w-full object-contain h-full origin-bottom scale-110' }}
-                      <div class="flex flex-col gap-4 lg:gap-10 z-20 relative">
-                        <h2 class="llp-text !leading-none" style="color:{{ block.settings.color }}!important;">
-                          {{ block.settings.title }}
-                        </h2>
-                        {% if block.settings.description != blank %}
-                          <p class="md:!text-[1.5rem]" style="color:{{ block.settings.color }}!important;">{{ block.settings.description }}</p>
-                        {% endif %}
-                        {% if block.settings.button != blank %}
-                          <a
-                            class="z-10 relative flex justify-center mt-6"
-                            href="{{ block.settings.button_url }}"
-                            rel="nofollow"
-                          >
-                            {% render 'btn-secondary', src: block.settings.button %}
-                          </a>
-                        {% endif %}
-                      </div>                      
-                    </div>                 
-                    {% if block.settings.adr_text != blank %}
-                      <div class="absolute bottom-0 left-0 w-full h-auto advertisement-box">
-                        {% render 'hero-advertisement', block: block %}
+                      <div class="z-10 px-10 pt-20 pb-5 relative !text-center w-full h-full flex justify-center items-center">
+                        {{
+                          block.settings.card_featured_image
+                          | image_url: width: 1000
+                          | image_tag:
+                            class: 'absolute hidden md:block left-0 top-0 w-full object-contain h-full origin-bottom scale-110'
+                        }}
+                        <div class="flex flex-col justify-center items-center gap-4 lg:gap-10 z-20 relative">
+                          <h2 class="llp-text !leading-none" style="color:{{ block.settings.color }}!important;">
+                            {{ block.settings.title }}
+                          </h2>
+                          {% if block.settings.description != blank %}
+                            <p class="md:!text-[1.5rem]" style="color:{{ block.settings.adr_text_color }}!important;">
+                              {{ block.settings.description }}
+                            </p>
+                          {% endif %}
+                          {% if block.settings.button != blank %}
+                            <a
+                              class="z-10 relative flex justify-center mt-6 w-fit"
+                              href="{{ block.settings.button_url }}"
+                              rel="nofollow"
+                            >
+                              {% render 'btn-secondary', src: block.settings.button %}
+                            </a>
+                          {% endif %}
+                        </div>
                       </div>
-                    {% endif %}
+                      {% if block.settings.adr_text != blank %}
+                        <div class="absolute bottom-0 left-0 w-full h-auto advertisement-box">
+                          {% render 'hero-advertisement', block: block %}
+                        </div>
+                      {% endif %}
                     </div>
                     {% if block.settings.card_background == blank %}
                       <span class="flex items-center absolute top-0 left-0 w-full h-full pointer-events-none">
                         {{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full bg-gray-300 brightness-75' }}
                       </span>
                     {% endif %}
-                    </div>
+                  </div>
                 {% endif %}
               </div>
             {% when 'video' %}
@@ -133,7 +140,7 @@
                   {% if block.settings.adr_text != blank %}
                     <div class=" z-20 absolute bottom-0 left-0 w-full h-auto advertisement-box">
                       {% render 'hero-advertisement', block: block %}
-                    </div>                  
+                    </div>
                   {% endif %}
                 </div>
               </div>
@@ -177,15 +184,15 @@
       "label": "t:section.hero-section.settings.slider_direction.label",
       "options": [
         {
-          "label":"t:section.hero-section.settings.slider_direction.options.vertical",
-          "value":"vertical"
+          "label": "t:section.hero-section.settings.slider_direction.options.vertical",
+          "value": "vertical"
         },
         {
-          "label":"t:section.hero-section.settings.slider_direction.options.horizontal",
-          "value":"horizontal"
+          "label": "t:section.hero-section.settings.slider_direction.options.horizontal",
+          "value": "horizontal"
         }
       ],
-      "default":"vertical"
+      "default": "vertical"
     },
     {
       "type": "image_picker",
@@ -450,7 +457,7 @@
     });
   }
   var mediaQuery = window.matchMedia('(max-width: 980px)');
-  let direction = document.querySelector(".heroSwiper").getAttribute("data-direction")
+  let direction = document.querySelector('.heroSwiper').getAttribute('data-direction');
   if (mediaQuery.matches) {
     var heroSwiper = new Swiper('.heroSwiper', {
       slidesPerView: 1,
@@ -463,7 +470,7 @@
   } else {
     var heroSwiper = new Swiper('.heroSwiper', {
       direction: direction,
-      mousewheel: direction == "vertical" ? true : false,
+      mousewheel: direction == 'vertical' ? true : false,
       slidesPerView: 1,
       speed: 1000,
       pagination: {
@@ -471,7 +478,7 @@
         clickable: true,
       },
     });
-    if (direction == "vertical") {
+    if (direction == 'vertical') {
       let section = document.querySelector('.hero_section');
       heroSwiper.on('reachEnd', function () {
         section.addEventListener('wheel', function (e) {
@@ -483,14 +490,14 @@
           }
         });
       });
-  
+
       section.addEventListener('wheel', function (e) {
         if (e.deltaY < 0) {
           heroSwiper.enable();
           window.scrollTo(section.scrollTop, 0);
         } else {
         }
-      });    
+      });
     }
   }
 {% endjavascript %}
