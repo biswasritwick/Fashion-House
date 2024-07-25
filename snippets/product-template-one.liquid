@@ -428,12 +428,12 @@
                             {% if product.available %}
                               {% assign variantSale = product.selected_or_first_available_variant %}
                               {% if variantSale.compare_at_price > variantSale.price -%}
-                                <span id="addSaleTag" class="absolute  top-0 right-[-6rem] ">Sale</span>
+                                <span id="addSaleTag" class="absolute  top-0 sm:right-[-6rem] right-0 ">Sale</span>
                               {% else %}
                                 <span id="addSaleTag" style="display: none;"></span>
                               {% endif %}
                             {% else %}
-                              <span id="addSaleTag" class="absolute top-0 right-[-6rem] ">Sold Out</span>
+                              <span id="addSaleTag" class="absolute top-0 sm:right-[-6rem] right-0 ">Sold Out</span>
                             {% endif %}
                           </div>
                         </div>
