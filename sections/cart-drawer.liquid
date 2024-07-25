@@ -351,13 +351,13 @@
                       {% render 'btn-primary', src: 'Go to Cart', class: 'w-full' %}
                     </a>
                     {% if settings.theme_style == 'style1' %}
-                      {% render 'btn-secondary', src: 'Checkout', class: 'w-full' %}
+                      {% render 'btn-secondary', src: 'Checkout', class: 'w-full', attr: "name='checkout'" %}
                     {% endif %}
                     {% if settings.theme_style == 'style2' %}
                       {% render 'btn-outline',
                         attr: "name='checkout'",
                         src: 'CHECKOUT',
-                        type: 'submit',
+                        submit: true,
                         class: 'w-full custom-checkout-btn'
                       %}
                     {% endif %}
