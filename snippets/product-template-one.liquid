@@ -1,6 +1,10 @@
 {% style %}
   .price-wrap p {
-    font-weight: 600;
+    font-weight: 700;
+  }
+  .price-wrap p.product-compare-price{
+    font-weight: 400;
+    color: #525252;
   }
   .single_product_main svg:not(.stroke) path {
     fill: var(--global-font-color);
@@ -395,7 +399,7 @@
                           class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center"
                           {{ block.shopify_attributes }}
                         >
-                          <div class="flex flex-col gap-3 relative">
+                          <div class="gap-3 relative flex flex-row items-end">
                             <a
                               rel="nofollow"
                               href="{{ product.url }}"
@@ -428,12 +432,12 @@
                             {% if product.available %}
                               {% assign variantSale = product.selected_or_first_available_variant %}
                               {% if variantSale.compare_at_price > variantSale.price -%}
-                                <span id="addSaleTag" class="absolute  top-0 sm:right-[-6rem] right-0 ">Sale</span>
+                                <span id="addSaleTag" class="mb-7">Sale</span>
                               {% else %}
                                 <span id="addSaleTag" style="display: none;"></span>
                               {% endif %}
                             {% else %}
-                              <span id="addSaleTag" class="absolute top-0 sm:right-[-6rem] right-0 ">Sold Out</span>
+                              <span id="addSaleTag" class="mb-7">Sold Out</span>
                             {% endif %}
                           </div>
                         </div>
@@ -804,11 +808,11 @@
                               </span>
                             {% endif %}
                             {% if product.compare_at_price > product.price %}
-                              <p class="product-price on-sale " var-id="{{- variant.id -}}">
-                                {{ variant.price | money }}
-                              </p>
                               <p class="product-compare-price line-through" var-id="{{- variant.id -}}">
                                 {{ variant.compare_at_price | money }}
+                              </p>
+                              <p class="product-price on-sale " var-id="{{- variant.id -}}">
+                                {{ variant.price | money }}
                               </p>
                             {% else %}
                               <p class="product-price body-font" var-id="{{- variant.id -}}">

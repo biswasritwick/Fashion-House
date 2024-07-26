@@ -348,13 +348,6 @@
               style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
             >
               {% if settings.theme_style == 'style2' %}
-                {% style %}
-                  p.compared_price,
-                  span.swatch_number,
-                  .product-compare-price {
-                    color: var(--theme-secondary-color);
-                  }
-                {% endstyle %}
               {% endif %}
               <p class="line-through compared_price">{{ product.compare_at_price_max | money_with_currency }}</p>
               <p class="font-semibold">

@@ -3,7 +3,7 @@
   type="{% if type == 'submit' %}submit{% else %}button{% endif %}"
   {{ attr }}
   aria-label="{{ label }}"
-  class="{{ class }} uppercase flex btn-main items-center justify-center py-[12px] px-[32px] font-semibold duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary h-[48px]"
+  class="{{ class }} !uppercase flex btn-main items-center justify-center py-[12px] px-[32px] font-semibold duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary h-[48px]"
 >
   {% if settings.theme_style == 'style2' %}
     {% style %}

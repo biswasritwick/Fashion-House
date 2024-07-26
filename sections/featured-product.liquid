@@ -308,7 +308,7 @@
                             class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center"
                             {{ block.shopify_attributes }}
                           >
-                            <div class="flex flex-col gap-3">
+                            <div class="flex flex-col gap-3 {%  if settings.theme_value=='style2' %} flex flex-row h-[80px] items-end {% endif %}">
                               <a
                                 rel="nofollow"
                                 href="{{ featured_product.url }}"
@@ -601,11 +601,11 @@
                                 </span>
                               {% endif %}
                               {% if featured_product.compare_at_price > featured_product.price %}
-                                <p class="product-price on-sale " var-id="{{- variant.id -}}">
-                                  {{ variant.price | money }}
-                                </p>
                                 <p class="product-compare-price line-through" var-id="{{- variant.id -}}">
                                   {{ variant.compare_at_price | money }}
+                                </p>
+                                <p class="product-price on-sale " var-id="{{- variant.id -}}">
+                                  {{ variant.price | money }}
                                 </p>
                               {% else %}
                                 <p class="product-price body-font" var-id="{{- variant.id -}}">
