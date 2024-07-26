@@ -450,7 +450,7 @@
                           class="features_div flex items-center border-b border-b-[#B6C1B6] "
                         >
                           {% if product.metafields.custom.product_features.value != blank %}
-                            <div class="sm:flex sm:items-center pb-8 sm:justify-between gap-3 md:gap-10 2xl:gap-7 w-full grid grid-cols-2 overflow-x-scroll mb-[-6px]">
+                            <div class="sm:flex sm:flex-wrap sm:items-center pb-8 sm:justify-between gap-3 md:gap-10 2xl:gap-7 w-full grid grid-cols-2  mb-[-6px]">
                               {% for item in product.metafields.custom.product_features.value limit: 6 %}
                                 <div class="flex items-center gap-3" data-attri="{{ item.image }}">
                                   {{ item.image | image_url: width: 100 | image_tag: class: 'w-6 h-6 object-contain' }}
@@ -513,7 +513,7 @@
                       {% when 'info' %}
                         <div {{ block.shopify_attributes }} class="info_div">
                           {% if product.metafields.custom.product_info.value != blank %}
-                            <div class="flex sm:gap-10 gap-5 sm:justify-start justify-between flex-wrap w-full overflow-x-scroll scrollbar-none pb-3">
+                            <div class="flex sm:gap-10 lg:gap-20 gap-5 sm:justify-start justify-between flex-wrap w-full overflow-x-scroll scrollbar-none pb-3">
                               {% for item in product.metafields.custom.product_info.value limit: 6 %}
                                 <button
                                   type="button"

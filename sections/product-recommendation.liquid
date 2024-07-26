@@ -17,7 +17,7 @@
             assign items_row = section.settings.post_row_limit | plus: 0
           %}
           {% if product_view == 'grid' %}
-            <h2 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-center">
+            <h2 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-center {{ section.settings.font_size }}">
               {{ section.settings.section_title }}
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 {% case items_row %}{% when '1' %}lg:grid-cols-1{% when '2' %}lg:grid-cols-2{% when '3' %}lg:grid-cols-3{% when '4' %}lg:grid-cols-4{% endcase %}  gap-[20px]">
@@ -35,7 +35,7 @@
                 {{ section.settings.section_title }}
               </h2>
             {% else %}
-              <h4 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-left absolute left-4 sm:top-[3%] top-[4%]">
+              <h4 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-left absolute left-4 sm:top-[3%] top-[4%] {{ section.settings.font_size }} ">
                 {{ section.settings.section_title }}
               </h4>
             {% endif %}
@@ -186,6 +186,26 @@
         }
       ],
       "default": "style-2"
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "Font Size",
+      "options": [
+        {
+          "label": "header 1",
+          "value": "h2"
+        },
+        {
+          "label": "Header 2",
+          "value": "h3"
+        },
+        {
+          "label": "Header 3",
+          "value": "h4"
+        }
+      ],
+      "default": "h3"
     }
   ]
 }
