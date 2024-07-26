@@ -333,6 +333,9 @@ if (collectionSection) {
         item.addEventListener("mouseleave",(e)=>{
           pagi.setAttribute('style',`bottom:20px !important;`);
         })
+        if(window.matchMedia("(max-width:980px)").matches){
+          pagi.setAttribute('style',`bottom:${cardContent.offsetHeight + 20}px !important;`);
+        }
       }
     })
     productSingle.forEach((item, index) => {      

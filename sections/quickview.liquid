@@ -34,6 +34,11 @@
     opacity:0.2;
   }
  
+  #quickView .color_input.color-active:has(input:checked){
+	outline: 1px solid {{ section.settings.content_color }} !important;
+  outline-offset:0.25rem;
+}
+
   #quickView .radio_input input:hover ~ label .val,#quickView .radio_input input:checked ~ label .val{
        color:{{ section.settings.bg_color }} !important;
   }

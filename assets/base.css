@@ -864,7 +864,7 @@ header.sticky-active .nav-logo {
 	overflow: hidden;
 }
 
-.global-style2 .quantity-counter:has(*:focus) .inner-wrapper,
+.global-style2 .quantity-counter.quantity-counter-bg:has(*:focus) .inner-wrapper,
 .global-style2 .quantity-counter-drawer:has(*:focus) .inner-wrapper {
 	outline: 1px solid var(--theme-secondary-color);
 	outline-offset: 0px;
@@ -1137,6 +1137,10 @@ button[disabled] {
 	opacity: calc(var(--button-opacity) / 10);
 }
 
+.btn-primary:hover .overlay {
+	background-color: var(--primary-btn-hover) !important;
+}
+
 .btn-primary svg.stroke path {
 	stroke: var(--primary-btn-text) !important;
 }
@@ -1294,6 +1298,18 @@ input[type="radio"]:focus {
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
+}
+
+#quickView .color_input.color-active{
+	width: 24px;
+    height: 24px;
+    border-radius: 100%;
+    padding: 0;
+    font-size: 0 !important;
+}
+
+#quickView .color_input.color-active label{
+	display: none !important;
 }
 
 #quickView.quickview_active {
@@ -2515,7 +2531,7 @@ svg.prev-arrow {
 
 .quantity-counter .inner-wrapper:focus-within,
 .quantity-counter-main .inner-wrapper:focus-within {
-	border: 1px solid var(--primary-btn-bg);
+	border: 1px solid var(--global-font-color);
 }
 
 .decrease,

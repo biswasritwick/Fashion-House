@@ -135,6 +135,16 @@
     fill: {{ section.settings.header_content_color }};
   }
       {% if header1 == false %}
+        header .menu_btn:hover{
+           background-color:{{ section.settings.header_content_color }};           
+        }
+        header .menu_btn:hover *{
+          color:var(--body-background) !important;
+        }
+        header .menu_btn:hover svg path{
+           stroke:var(--body-background);
+        }
+
         #search-bar .search-item-single img{
           height:380px !important;
         }
