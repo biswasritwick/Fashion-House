@@ -192,11 +192,7 @@
           font-style: {{ heavy_header_font.style }};
         {%- endif %}
       }
-
-              .single-product-options .product_option .option_main.product-variant-option:not(.hasStock),
-              .single-product-options .product_option .option_main.color_swatch:not(.hasStock) .label-inner:after{
-                background-image:url('{{ 'disabled-x.svg' | asset_url }}');
-              }
+            
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}

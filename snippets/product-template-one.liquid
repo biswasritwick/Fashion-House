@@ -399,7 +399,7 @@
                           class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center"
                           {{ block.shopify_attributes }}
                         >
-                          <div class="gap-3 relative flex flex-row items-end">
+                          <div class="gap-7 relative flex flex-row items-center">
                             <a
                               rel="nofollow"
                               href="{{ product.url }}"
@@ -432,12 +432,12 @@
                             {% if product.available %}
                               {% assign variantSale = product.selected_or_first_available_variant %}
                               {% if variantSale.compare_at_price > variantSale.price -%}
-                                <span id="addSaleTag" class="mb-7">Sale</span>
+                                <span id="addSaleTag">Sale</span>
                               {% else %}
                                 <span id="addSaleTag" style="display: none;"></span>
                               {% endif %}
                             {% else %}
-                              <span id="addSaleTag" class="mb-7">Sold Out</span>
+                              <span id="addSaleTag">Sold Out</span>
                             {% endif %}
                           </div>
                         </div>
