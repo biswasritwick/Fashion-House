@@ -41,12 +41,18 @@
       .currency-div svg path{
         fill:var(--global-font-color);
       }
-
+      .global-style2 footer svg:hover path,
+      .global-style2 footer svg:hover rect{
+        stroke:var(--theme-secondary-color) !important;
+      }
       footer input::placeholder{
         color:{{ section.settings.content_color }};
       }
       .newsletter-form .footer-input:focus{
         outline:1px solid {{ section.settings.content_color }} !important;
+      }
+      .global-style2 .newsletter-form .footer-input:focus{
+        outline:1px solid var(--theme-secondary-color) !important;
       }
       @media only screen and (max-width:767px){
         footer ul li a{
@@ -111,14 +117,14 @@
               <input
                 id="NewsletterForm--{{ section.id }}"
                 name="contact[email]"
-                class="newsletter-input footer-input block pl-4 py-[15px] w-full text-sm rounded-md !border-none relative z-20"
+                class="newsletter-input footer-input block pl-4 py-[15px] w-full text-sm !rounded-md !border-none relative z-20"
                 placeholder="Your email here"
                 type="email"
                 value="{{ form.email }}"
                 aria-required="true"
                 autocorrect="off"
                 autocapitalize="off"
-                style="border-radius:0 !important;color:{{ section.settings.content_color }};"
+                style="color:{{ section.settings.content_color }};"
                 autocomplete="email"
                 required
               >

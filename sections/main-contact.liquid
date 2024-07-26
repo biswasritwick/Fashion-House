@@ -155,13 +155,13 @@
                         <div class=" flex flex-col justify-center gap-2">
                           <div class="flex flex-row items-center md:justify-start justify-center gap-2">
                             {% render 'icon-location', class: 'stroke' %}
-                            <a href="http://maps.google.com/?q={{ block.settings.shop_address }}" target="_blank">
+                            <a href="http://maps.google.com/?q={{ block.settings.shop_address }}" target="_blank" class="hover-link">
                               {{- block.settings.shop_address -}}
                             </a>
                           </div>
                           <div class="flex flex-row items-center md:justify-start justify-center gap-2">
                             {% render 'icon-contact', class: 'stroke' %}
-                            <a href="callto:{{ block.settings.contact }}" target="_blank">{{ block.settings.contact }}</a>
+                            <a href="callto:{{ block.settings.contact }}" target="_blank" class="hover-link">{{ block.settings.contact }}</a>
                           </div>
                         </div>
                         <div class="flex flex-col md:items-start items-center gap-2">

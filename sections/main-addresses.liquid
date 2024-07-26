@@ -158,9 +158,11 @@
               {% form 'customer_address', address, class: 'modalDetails hidden' %}
                 <div class="fixed w-full top-0 left-0 justify-center items-center flex modalNew h-screen z-[999] sm:p-5 lg:p-10">
                   <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto max-w-[900px] w-full bg-body px-5 pt-10 md:pt-5 md:px-10 py-5 relative">
-                    {% render 'icon-plus',
-                      class: 'absolute md:right-10 right-5 top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] closeDetails cursor-pointer'
-                    %}
+                    <button type="button" class="absolute md:right-10 right-5 top-[1.5rem] closeDetails cursor-pointer">
+                      {% render 'icon-plus',
+                        class: 'w-[2rem] h-[2rem] rotate-[45deg]'
+                      %}
+                    </button>
                     <h4 class="pb-4 lg:text-left text-center px-4">
                       {{ 'main-addresses.edit_details' | t }}
                       <span class="font-normal text-base text-Tertiary tracking-[0em]">
@@ -381,9 +383,11 @@
 
   <div class="fixed w-full top-0 left-0 z-[999] justify-center items-center h-screen modelNewAddress hidden sm:p-5 lg:p-10">
     <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0 mx-auto w-full max-w-[900px] bg-body px-5 pt-10 md:pt-5 md:px-10 py-5 relative">
-      {% render 'icon-plus',
-        class: 'absolute md:right-10 right-5 top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] close cursor-pointer'
-      %}
+      <button type="button" class="close absolute md:right-10 right-5 top-[1.5rem] cursor-pointer">
+        {% render 'icon-plus',
+          class: 'w-[2rem] h-[2rem] rotate-[45deg]'
+        %}
+      </button>
       <h4 class="pb-4 lg:text-left text-center">
         {{ 'main-addresses.new_address' | t }}
         <span class="font-normal text-base text-Tertiary tracking-[0em] hidden">

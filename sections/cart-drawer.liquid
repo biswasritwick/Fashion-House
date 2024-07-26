@@ -24,7 +24,13 @@
     .cart-drawer-inner *{
       color:{{ section.settings.cart_content_color }};
     }
+    .cart-drawer-inner ::-webkit-progress-bar {
+	background-color: {{ section.settings.cart_content_color |  color_modify: 'alpha', 0.3 }};
+}
 
+.cart-drawer-inner ::-webkit-progress-value {
+	background-color: {{ section.settings.cart_content_color }};
+}
     .cart_scroll_div{
       height:45vh;
     }
@@ -348,7 +354,7 @@
                       <!-- leave a note -->
                     {% endif %}
                     <a href="{{ routes.cart_url }}" rel="nofollow" class="w-full">
-                      {% render 'btn-primary', src: 'Go to Cart', class: 'w-full' %}
+                      {% render 'btn-primary', src: 'Go to Cart', class: 'w-full', attr: 'tabindex="-1"' %}
                     </a>
                     {% if settings.theme_style == 'style1' %}
                       {% render 'btn-secondary', src: 'Checkout', class: 'w-full', attr: "name='checkout'" %}
@@ -406,7 +412,7 @@
     <button
       type="button"
       id="cartClose"
-      class="cursor-pointer w-5 h-5 absolute lg:top-7 top-7 right-5 ease-in-out duration-150 hover:scale-90 stroke"
+      class="cursor-pointer w-5 h-5 absolute lg:top-7 top-7 right-5 ease-in-out duration-150 hover:scale-90 stroke close_dark"
     >
       {% render 'icon-close-thin', class: 'stroke' %}
     </button>

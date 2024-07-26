@@ -309,7 +309,11 @@ const productItemSlider = new Swiper('.productItemSlider', {
   navigation: {
     nextEl: '.productItemSlider .swiper-button-next',
     prevEl: '.productItemSlider .swiper-button-prev',
-  }
+  },
+  pagination: {
+    el: '.productItemSlider .swiper-pagination',
+    clickable: true,
+  },
 })
 
 
@@ -318,7 +322,20 @@ let collectionSection = document.querySelectorAll(".featured-collection-main")
 if (collectionSection) {
   collectionSection.forEach(section => {
     let productSingle = section.querySelectorAll('.product_item_main[data-slider]')
-    productSingle.forEach((item, index) => {
+    section.querySelectorAll('.product_item_main').forEach(item => {
+      let productSwiper = item.querySelector(".productItemSlider")
+      if(productSwiper){
+        let cardContent = item.querySelector(".product-item-content")
+        let pagi = productSwiper.querySelector(".swiper-pagination")
+        item.addEventListener("mouseenter",(e)=>{
+          pagi.setAttribute('style',`bottom:${cardContent.offsetHeight + 20}px !important;`);
+        })
+        item.addEventListener("mouseleave",(e)=>{
+          pagi.setAttribute('style',`bottom:20px !important;`);
+        })
+      }
+    })
+    productSingle.forEach((item, index) => {      
       item.querySelectorAll("input[type='radio']").forEach((radio) => {
         radio.addEventListener('change', () => {
           if (productItemSlider) {

@@ -40,9 +40,6 @@ select:focus {
 form input#nofocus-input:focus {
 	outline: none !important;
 }
-input:focus-visible:not(#nofocus-input){
-	outline: none !important;
-}
 
 html {
 	box-sizing: border-box;
@@ -189,12 +186,18 @@ textarea {
 	transition: 0.3s ease !important;
 }
 
-input:focus,
-input[type="text"]:focus,
-input[type="email"]:focus,
-select:focus,
-textarea:focus {
+input:focus-visible,
+input[type="text"]:focus-visible,
+input[type="email"]:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:hover,
+input[type="text"]:hover,
+input[type="email"]:hover,
+select:hover,
+textarea:hover {
 	border-width: 1px !important;
+	outline: 1px solid var(--global-font-color);
 }
 
 input,
@@ -482,14 +485,6 @@ progress {
 	border-radius: 20px;
 }
 
-.cart-drawer-inner ::-webkit-progress-bar {
-	background-color: var(--global-border-color);
-}
-
-.cart-drawer-inner ::-webkit-progress-value {
-	background-color: #e4e4e4;
-}
-
 svg.stroke path {
 	fill: none !important;
 	stroke: var(--global-font-color);
@@ -528,8 +523,25 @@ header {
 	width: 100%;
 }
 
-.header_group:has(.header_container) {
-	padding: 0 10px;
+.announcement-bar{
+	transform-origin: top;
+}
+
+.header_group.sticky-active .announcement-bar,
+.announcement-bar:has(section.bar-hide),
+.header_group:has(header.search-active) .announcement-bar,
+.header_group:has(header.hamburger-active) .announcement-bar{
+	transform: translateY(-100%);
+	opacity: 0;
+	height: 0px;
+}
+
+button[disabled]{
+	pointer-events: none !important;
+}
+
+.shopify-section-group-header-group.header {
+	margin: 0 10px;
 }
 
 header.header_container:after {
@@ -558,6 +570,28 @@ header.header_container {
 
 .nav_main > div {
 	flex: 1;
+}
+
+.global-style2 .close_dark{
+	background-color: var(--body-background) !important;
+	height: 36px;
+	width: 36px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.global-style2 .close_dark svg{
+	height: 14px;
+	width: 14px;
+}
+
+.global-style2 .close_dark svg path{
+	stroke:var(--global-font-color) !important;
+}
+
+.global-style2 .close_dark:hover{
+	transform: scale(.9);
 }
 
 .nav__menu ul > li {
@@ -1022,8 +1056,12 @@ header.sticky-active .nav-logo {
 	font-size: var(--p-font-size);
 }
 
+button.border{
+	border-width: 1.5px !important;
+}
+
 .btn-outline {
-	border: 2px solid var(--theme-primary-color);
+	border: 1.5px solid var(--theme-primary-color);
 	border-radius: var(--button-radius);
 	color: var(--theme-primary-color);
 	background-color: transparent;
@@ -1288,7 +1326,7 @@ input[type="radio"]:focus {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 1.5rem;
+	gap: 1.5rem 1rem;
 }
 
 .quickview_icon .icon1 .eye {
@@ -1418,6 +1456,20 @@ input[type="radio"]:focus {
 	top: 0;
 	width: 100%;
 	height: 100%;
+	border-radius: var(--variant-pill-radius);
+	overflow: hidden;
+}
+
+.global-style2 #quickView .radio_input label:after{
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: var(--variant-pill-radius);
+	overflow: hidden;
+	z-index: 20;
 }
 
 /* Sidebar Active */
@@ -1543,7 +1595,7 @@ input[type="radio"]:focus {
 
 .swiper-button-next.swiper-button-disabled,
 .swiper-button-prev.swiper-button-disabled {
-	pointer-events: all !important;
+	pointer-events: none !important;
 }
 
 .swiper-pagination-progressbar {
@@ -2006,6 +2058,8 @@ svg.prev-arrow {
 
 .product_item_main .product-item-content {
 	border-radius: var(--product-item-border-radius);
+	max-height: 170px;
+	overflow: hidden;
 }
 
 /* Size Style */

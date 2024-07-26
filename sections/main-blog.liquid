@@ -5,6 +5,19 @@
   .card-list .article_card_main:hover .article_card_image img{
     filter: grayscale(1);
   }
+
+  #{{ section.id }} *{
+    color:{{ section.settings.content_color }} !important;
+  }
+
+  #{{ section.id }} .article_card_main{
+    border-color:{{ section.settings.content_color | color_modify: 'alpha', 0.5 }} !important;
+  }
+
+  #{{ section.id }} .article_card_main:hover{
+    outline-color:{{ section.settings.content_color | color_modify: 'alpha', 1 }} !important;
+  }
+
   @media only screen and (min-width: 1200px){
     {% if section.settings.post_row_limit != 1 %}
     .card-box .card-list:nth-child(even){
@@ -24,6 +37,7 @@
   }
 {% endstyle %}
 <section
+  id="{{ section.id }}"
   class="home-blog h-full scrollbar-none"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >

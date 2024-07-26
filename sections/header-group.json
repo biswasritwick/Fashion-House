@@ -11,6 +11,24 @@
   "name": "Header",
   "type": "header",
   "sections": {
+    "announcement-bar":{
+      "type": "announcement-bar",
+      "settings": {
+        "margin_top":0,
+        "margin_bottom":0,
+        "bg_color":"#042F2E",
+        "content_color":"#fff"
+      },
+      "blocks": {
+        "content":{
+          "type": "text",
+          "settings": {
+            "content":"New Drop coming - 1.00pm EST"
+          }
+        }
+      },
+      "block_order": ["content"]
+    },
     "header": {
       "type": "header",
       "blocks": {
@@ -117,6 +135,7 @@
     }
   },
   "order": [
+    "announcement-bar",
     "header"
   ]
 }

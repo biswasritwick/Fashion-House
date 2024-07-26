@@ -27,12 +27,18 @@
       }
      {% endif %}
 
-
-  #{{ section.id }}.slider-style2 .heading *{
-    font-size:var(--h4-font-size) !important;
-    font-weight: 400;
-    text-align:left;
-  }
+      #{{ section.id }}.slider-style2 .heading *{
+        font-size:var(--h4-font-size) !important;
+        font-weight: 400;
+        text-align:left;
+      }   
+      
+      @media screen and (max-width:1536px){
+        #{{ section.id }}.slider-style2 .heading *{
+        font-size:2.5rem !important;
+    }
+      }
+      
 {% endstyle %}
 
 {% assign featured_collection = section.settings.collection %}
@@ -46,7 +52,7 @@
     <div class="relative">
       {% if section.settings.title != blank %}
         <span class="heading mb-10 block">
-          {{ section.settings.title | replace: '<h4>', '<h4 class="text-left">' }}
+          {{ section.settings.title }}
         </span>
       {% endif %}
       <div>
