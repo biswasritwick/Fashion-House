@@ -1,5 +1,5 @@
 /*
-! tailwindcss v3.4.6 | MIT License | https://tailwindcss.com
+! tailwindcss v3.4.7 | MIT License | https://tailwindcss.com
 */
 
 /*
@@ -866,10 +866,6 @@ video {
   right: -6px;
 }
 
-.right-\[-6rem\] {
-  right: -6rem;
-}
-
 .right-\[15px\] {
   right: 15px;
 }
@@ -1020,6 +1016,14 @@ video {
 
 .top-full {
   top: 100%;
+}
+
+.\!left-\[\.4rem\] {
+  left: .4rem !important;
+}
+
+.\!right-\[\.4rem\] {
+  right: .4rem !important;
 }
 
 .isolate {
@@ -2491,10 +2495,6 @@ video {
   max-width: 80px;
 }
 
-.max-w-\[8rem\] {
-  max-width: 8rem;
-}
-
 .max-w-\[900px\] {
   max-width: 900px;
 }
@@ -3422,6 +3422,10 @@ video {
 
 .whitespace-nowrap {
   white-space: nowrap;
+}
+
+.text-wrap {
+  text-wrap: wrap;
 }
 
 .text-nowrap {
@@ -4759,6 +4763,11 @@ video {
   line-height: 1;
 }
 
+.text-6xl {
+  font-size: 3.75rem;
+  line-height: 1;
+}
+
 .text-\[1\.125rem\] {
   font-size: 1.125rem;
 }
@@ -4806,11 +4815,6 @@ video {
 .text-xs {
   font-size: 0.75rem;
   line-height: 1rem;
-}
-
-.text-6xl {
-  font-size: 3.75rem;
-  line-height: 1;
 }
 
 .\!font-bold {
@@ -5645,6 +5649,10 @@ video {
     right: 0px;
   }
 
+  .sm\:right-\[-6rem\] {
+    right: -6rem;
+  }
+
   .sm\:top-0 {
     top: 0px;
   }
@@ -5659,10 +5667,6 @@ video {
 
   .sm\:top-\[40\%\] {
     top: 40%;
-  }
-
-  .sm\:right-\[-6rem\] {
-    right: -6rem;
   }
 
   .sm\:z-50 {
@@ -5766,10 +5770,6 @@ video {
     max-height: 700px;
   }
 
-  .sm\:w-2\/3 {
-    width: 66.666667%;
-  }
-
   .sm\:w-36 {
     width: 9rem;
   }
@@ -5795,6 +5795,10 @@ video {
     min-width: 420px;
   }
 
+  .sm\:max-w-\[320px\] {
+    max-width: 320px;
+  }
+
   .sm\:max-w-\[32rem\] {
     max-width: 32rem;
   }
@@ -5807,10 +5811,6 @@ video {
     max-width: 420px;
   }
 
-  .sm\:max-w-\[320px\] {
-    max-width: 320px;
-  }
-
   .sm\:grid-cols-12 {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
@@ -5821,6 +5821,14 @@ video {
 
   .sm\:flex-row {
     flex-direction: row;
+  }
+
+  .sm\:flex-wrap {
+    flex-wrap: wrap;
+  }
+
+  .sm\:items-start {
+    align-items: flex-start;
   }
 
   .sm\:items-end {
@@ -5963,10 +5971,6 @@ video {
 
   .sm\:leading-none {
     line-height: 1;
-  }
-
-  .sm\:tracking-wider {
-    letter-spacing: 0.05em;
   }
 }
 
@@ -6176,10 +6180,6 @@ video {
     max-width: 56rem;
   }
 
-  .md\:max-w-\[10rem\] {
-    max-width: 10rem;
-  }
-
   .md\:max-w-\[320px\] {
     max-width: 320px;
   }
@@ -6337,6 +6337,11 @@ video {
     padding-right: 1rem;
   }
 
+  .md\:px-5 {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
   .md\:px-\[50px\] {
     padding-left: 50px;
     padding-right: 50px;
@@ -6347,14 +6352,14 @@ video {
     padding-bottom: 2.5rem;
   }
 
+  .md\:py-7 {
+    padding-top: 1.75rem;
+    padding-bottom: 1.75rem;
+  }
+
   .md\:py-\[12px\] {
     padding-top: 12px;
     padding-bottom: 12px;
-  }
-
-  .md\:px-5 {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
   }
 
   .md\:\!pb-14 {
@@ -6377,6 +6382,10 @@ video {
     padding-top: 0px;
   }
 
+  .md\:pt-10 {
+    padding-top: 2.5rem;
+  }
+
   .md\:pt-5 {
     padding-top: 1.25rem;
   }
@@ -6391,6 +6400,11 @@ video {
 
   .md\:text-right {
     text-align: right;
+  }
+
+  .md\:\!text-6xl {
+    font-size: 3.75rem !important;
+    line-height: 1 !important;
   }
 
   .md\:\!text-\[0\.875rem\] {
@@ -6414,17 +6428,8 @@ video {
     line-height: 1.5rem;
   }
 
-  .md\:\!text-6xl {
-    font-size: 3.75rem !important;
-    line-height: 1 !important;
-  }
-
   .md\:leading-none {
     line-height: 1;
-  }
-
-  .md\:tracking-\[0\.08em\] {
-    letter-spacing: 0.08em;
   }
 
   .hover\:md\:rounded-\[16px\]:hover {
@@ -6491,6 +6496,10 @@ video {
 
   .lg\:order-2 {
     order: 2;
+  }
+
+  .lg\:col-span-12 {
+    grid-column: span 12 / span 12;
   }
 
   .lg\:col-span-3 {
@@ -6736,6 +6745,10 @@ video {
     transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   }
 
+  .lg\:grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
   .lg\:grid-cols-12 {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
@@ -6746,6 +6759,10 @@ video {
 
   .lg\:grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .lg\:flex-row {
@@ -6798,6 +6815,10 @@ video {
 
   .lg\:gap-\[30px\] {
     gap: 30px;
+  }
+
+  .lg\:gap-20 {
+    gap: 5rem;
   }
 
   .lg\:gap-y-0 {

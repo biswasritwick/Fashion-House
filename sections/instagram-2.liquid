@@ -15,7 +15,14 @@
         margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
         margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
     }
+
    }
+  @media screen and (max-with: 640px) {
+     #{{ section.id }} .content{
+      align-items: center;
+      text-align: center;
+    }
+  }
   @media screen and (min-width:981px){
       #{{ section.id }} .collection-grid .collection-item:nth-child(even) .content{
         order:1;
@@ -57,7 +64,7 @@
             {% endif %}
           </span>
         </figure>
-        <div class="content flex flex-col justify-center h-full gap-2">
+        <div class="content flex flex-col justify-center sm:items-start sm:text-left  items-center text-center h-full gap-2">
           <h3 class="heading font-medium  leading-[1]">
             {{ section.settings.card_heading | capitalize }}
           </h3>

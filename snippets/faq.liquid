@@ -8,6 +8,15 @@
   .faq_item * {
     border-color: var(--form-border-color);
   }
+  .faq_item.active .accordion-icon {
+    background-color: var(--theme-primary-color);
+    color: var(--button-text-default);
+  }
+
+  .faq_item .accordion-icon:hover {
+    background-color: var(--theme-primary-color);
+    color: var(--button-text-default);
+  }
 {% endstyle %}
 
 <article class="faq_item border-t {% if last %}border-b{% endif %} relative overflow-hidden lg:py-10 py-6 sm:px-4 lg:px-[60px]">
