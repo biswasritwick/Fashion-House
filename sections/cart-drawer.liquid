@@ -75,7 +75,11 @@
         color:var(--primary-btn-text) !important;
     }
     .cart-billing.top-border{
-      border-top: 1px solid var(--primary-btn-bg) !important;
+      border-top: 1px solid {{ section.settings.cart_border |  color_modify: 'alpha', 0.3 }} !important;
+    }
+
+    .cart-item-drawer .top-border{
+      border-color: {{ section.settings.cart_border |  color_modify: 'alpha', 0.3 }} !important;
     }
 
   {% endif %}
@@ -166,7 +170,7 @@
               <div class="overflow-y-auto scroll-cart cart_scroll_div pr-1">
                 {% for item in cart.items %}
                   <div class="cart-item-drawer" data-key="{{ item.key }}">
-                    <div class="{% unless forloop.last %}border-b{% endunless %} pb-5 mb-5 global_border_color">
+                    <div class="{% unless forloop.last %}border-b{% endunless %} pb-5 mb-5 {%  if settings.theme_style=='style1' %} global_border_color {% else %}top-border {% endif %}">
                       <div class="flex flex-col gap-5 px-5">
                         <div class="flex gap-6">
                           <figure class="relative w-[80px] h-[100px] shrink-0 overflow-hidden">
@@ -444,6 +448,12 @@
       "id": "cart_bg",
       "default": "#042F2E",
       "label": "t:section.cart-drawer.settings.cart_bg"
+    },
+    {
+      "type": "color",
+      "id": "cart_border",
+      "default": "#B6C1B6",
+      "label": "Border Color"
     },
     {
       "type": "color",

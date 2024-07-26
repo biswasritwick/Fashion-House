@@ -38,7 +38,7 @@
     background: url({{'arrow-down.svg'|asset_url}}) no-repeat center right 10px;
   }
   .varient-selector #variant_select_sticky {
-    padding: 10px 30px 10px 10px !important;
+    padding: 10px 30px 10px 15px !important;
   }
   @media screen and (max-width: 1024px) {
     #product_sticky_main {
@@ -86,7 +86,7 @@
             value="{{ product.selected_or_first_available_variant.id }}"
           >
           <div class="relative inline-flex overflow-hidden form-radius down-arrow">
-            <select name="id" id="variant_select_sticky" class="!h-[48px] min-w-[208px] !border-none z-20 relative">
+            <select name="id" id="variant_select_sticky" class="!h-[48px] min-w-[240px] !border-none z-20 relative">
               {% for variant in product.variants %}
                 <option
                   value="{{ variant.id }}"
