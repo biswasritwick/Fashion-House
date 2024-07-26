@@ -1,8 +1,20 @@
 {% style %}
-  #quickView *:not(.product-buy,.product-buy *){
-      color:{{ section.settings.content_color }} !important;
-      border-color:{{ section.settings.content_color }} !important;
+  {% if settings.theme_style=='style1' %}
+    #quickView *:not(.product-buy,.product-buy *){
+        color:{{ section.settings.content_color }} !important;
+        border-color:{{ section.settings.content_color }} !important;
+    }
+    {% else %}
+    #quickView *:not(.product-buy,.product-buy *, .product_price span){
+        color:{{ section.settings.content_color }} !important;
+        border-color:{{ section.settings.content_color }} !important;
+    }
+  {% endif %}
+  {% if settings.theme_style=='style2' %}
+    #quickView .product_price span{
+      color: var(--theme-secondary-color) !important;
   }
+  {% endif %}
   #quickView svg path{
       fill:{{ section.settings.content_color }};
   }

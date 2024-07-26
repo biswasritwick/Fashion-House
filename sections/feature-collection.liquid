@@ -7,10 +7,17 @@
   @media screen and (max-width: 1200px){
     #{{ section.id }} .product_item_main{
     margin-top: 0 !important;
+    }
+
+    #{{ section.id }}.featured-collection-main{
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+    }
   }
-  #{{ section.id }}.featured-collection-main{
-    margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
-    margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+  @media screen and (max-width: 640px){
+    #{{ section.id }}.featured-collection-main{
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 4 }}px !important;
     }
   }
 
@@ -33,6 +40,26 @@
     font-weight: 400;
     text-align:left;
   }
+
+  @media screen and (max-width: 980px) {
+    .global-style2 #{{ section.id }} .productSwiper .swiper-nav{
+      top: 40%;
+      transform: translateY(-50%);
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+    }
+    .global-style2 #{{ section.id }} .productSwiper .swiper-nav .swiper-button-prev{
+      left: 10px !important;
+    }
+
+    #{{ section.id }}.slider-style2 .heading *{
+    font-size:var(--h3-font-size) !important;
+    font-weight: 400;
+    text-align:left;
+  }
+  }
 {% endstyle %}
 
 {% assign featured_collection = section.settings.collection %}
@@ -42,7 +69,7 @@
   class="featured-collection-main xl:pt-0 lg:pt-0 pt-20 slider-{{ section.settings.slider_style }}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
-  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto pb-10 lg:pb-[80px]">
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto pb-0 lg:pb-[80px]">
     <div class="relative">
       {% if section.settings.title != blank %}
         <span class="heading mb-10 block">
@@ -57,7 +84,13 @@
           <div class="swiper-wrapper relative">
             {% if featured_collection != blank %}
               {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
-                <div class="swiper-slide">{% render 'product-item', product: product, section: section, variant_type: section.settings.variant_type %}</div>
+                <div class="swiper-slide">
+                  {% render 'product-item',
+                    product: product,
+                    section: section,
+                    variant_type: section.settings.variant_type
+                  %}
+                </div>
               {%- endfor -%}
             {% else %}
               {% for i in (1..5) %}
@@ -210,7 +243,7 @@
           "value": "Material"
         }
       ],
-      "default":"Color"
+      "default": "Color"
     },
     {
       "type": "header",

@@ -31,7 +31,7 @@
   class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %}  collection-grid-div relative"
   id="{{ section.id }}"
 >
-  <span class="absolute left-0 top-[-10%] h-auto w-full z-[1] rotate-[180deg]"> {% render 'insta-wave' %} </span>
+  <span class="absolute left-0 md:top-[-10%] top-[50%] h-auto w-full z-[1] rotate-[180deg]"> {% render 'insta-wave' %} </span>
   <div class="container mx-auto z-20 relative">
     <ul class="flex flex-col gap-[60px] collection-grid">
       <li class="collection-item lg:grid lg:grid-cols-2 flex flex-col xl:gap-20 md:gap-16 sm:gap-12 gap-8 ">
@@ -58,7 +58,7 @@
           </span>
         </figure>
         <div class="content flex flex-col justify-center h-full gap-2">
-          <h3 class="heading font-medium  leading-[1]">
+          <h3 class="heading font-bold leading-[1]">
             {{ section.settings.card_heading | capitalize }}
           </h3>
           <a href="{{ section.settings.social_btn_url}}" rel="nofollow" class="mt-10">
@@ -80,7 +80,7 @@
         const lastWord = words.pop();
         const secLastWord = words.pop().toLocaleLowerCase();
         const remainingText = words.join(' ').toUpperCase();
-        const newHtml = `${remainingText} <span class="heading_span h3 italic   font-normal">${secLastWord} <span class="capitalize heading_span h3 italic   font-normal"> ${lastWord}</span></span>`;
+        const newHtml = `${remainingText} <span class="heading_span h3 italic block font-normal">${secLastWord} <span class="capitalize heading_span h3 italic   font-normal"> ${lastWord}</span></span>`;
         heading.innerHTML = newHtml;
       }
     });

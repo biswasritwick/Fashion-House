@@ -35,11 +35,11 @@
         {% endcase %}
       {% endfor %}
     </div>
-    <figure class="absolute left-0 bottom-0 w-full flex items-end justify-center lg:px-[80px] px-5 xl:h-[450px] sm:h-[200px] h-[150px]">
+    <figure class="absolute left-0 bottom-0 w-full flex items-end justify-center xl:h-[450px] sm:h-[200px] h-[150px]">
       {{
         section.settings.featured_image
         | image_url: width: 1000
-        | image_tag: class: 'w-full h-full object-bottom object-contain'
+        | image_tag: class: 'w-full h-full object-bottom lg:object-contain object-cover'
       }}
     </figure>
   </div>

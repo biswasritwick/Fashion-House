@@ -21,7 +21,7 @@
           >
             {% if settings.theme_style == 'style2' and banner_color != blank %}
               {% style %}
-                .mega_menu_div #{{ block.id }} * :not(.btn-secondary .text){
+                .mega_menu_div #{{ block.id }} *:not(.btn-secondary .text):not(.menu-link){
                   color:{{ banner_color }} !important;
                 }
                 .banner-bg{

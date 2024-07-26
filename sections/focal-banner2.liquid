@@ -90,9 +90,10 @@
                     style="left:{{ block.settings.focal_image.presentation.focal_point.x }}%;top:{{ block.settings.focal_image.presentation.focal_point.y }}%;"
                   >
                     <div class="relative flex items-start gap-7">
+                      <span class="focal-after z-10"></span>
                       <button
                         type="button"
-                        class="focal-btn hover:scale-90 ease-in-out duration-200 p-3 pointer-events-auto rounded-full"
+                        class="z-20 focal-btn hover:scale-90 ease-in-out duration-200 p-3 pointer-events-auto rounded-full"
                       >
                         <a href="{{ block.settings.featured_product.url }}" rel="nofollow" class="sm:hidden flex">
                           {% render 'icon-bag' %}
