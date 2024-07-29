@@ -96,7 +96,7 @@
                 <tbody>
                   {% for item in cart.items %}
                     <tr
-                      class="cart-item-main border-t {% if forloop.last %}border-b{% endif %} global_border_color"
+                      class="cart-item-main border-t global_border_color"
                       data-key="{{ item.key }}"
                     >
                       <td class="flex gap-3 relative p-5">
@@ -267,7 +267,7 @@
 
           <!-- billing section -->
           <div class="">
-            <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto px-0 lg:pt-6 sm:pt-10 pt-3">
+            <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto px-0 lg:pt-6 sm:pt-10 pt-3 border-t global_border_color">
               <div class="px-5 mb-6 pb-6 border-b global_border_color flex justify-end">
                 <div class="flex flex-col gap-5 sm:min-w-[420px] justify-between">
                   <div class="discount cart-total-main flex justify-between gap-5">

@@ -61,7 +61,7 @@
       }
 
       @media screen and (min-width: 1200px){
-        footer.footer-padding{
+        footer .footer-padding{
          padding: 0 {{ section.settings.footer_padding }}px;
         }
 
@@ -83,10 +83,10 @@
   }
 {%- endstyle -%}
 <footer
-  class="text-center sm:text-left w-full footer-padding"
+  class="text-center sm:text-left w-full"
   style="background: {{ section.settings.background_color }}"
 >
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto footer-padding">
     <div class="grid grid-cols-12 relative">
       <div class="col-span-12 2xl:col-span-6 xl:col-span-5 xl:text-left flex flex-col gap-4 text-center {% if section.settings.enable_lines == true %} xl:border-r {% endif %} py-10 xl:pr-0 2xl:pr-16 global_border_color">
         <div class="footer_title">
@@ -279,7 +279,7 @@
       </div>
     </div>
   </div>
-  <div class="relative {% if section.settings.enable_lines == true %} border-t {% endif %} global_border_color lg:mt-0 mt-5">
+  <div class="relative {% if section.settings.enable_lines == true %} border-t {% endif %} global_border_color lg:mt-0 mt-5 footer-padding">
     <div
       class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     >

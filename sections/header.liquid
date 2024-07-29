@@ -424,16 +424,17 @@
           href="{{ routes.root_url }}"
           rel="nofollow"
           aria-label="{{ shop.name }}"
-          class="flex items-center header-font {% if settings.logo_header == blank %} !text-[1.125rem] md:!text-[1.25rem] lg:!text-[2rem] {% else %} !text-[0px]{% endif %}"
+          class="flex items-center header-font w-full {% if settings.logo_header == blank %} !text-[1.125rem] md:!text-[1.25rem] lg:!text-[2rem] {% else %} !text-[0px]{% endif %}"
           {%- if settings.logo_header != blank -%}
-            style="width:{{ settings.logo_width }}px;"
+            style="max-width:{{ settings.logo_width }}px;"
           {% endif %}
         >
           {%- if settings.logo_header != blank -%}
             {{
               settings.logo_header
-              | image_url: width: 100
-              | image_tag: widths: '250, 500', sizes: '(min-width:540px) 250px, 100vw', alt: 'Fashionwear - logo header'
+              | image_url: width: 700
+              | image_tag: widths: '250, 500', sizes: '(min-width:540px) 250px, 100vw', alt: shop.name,
+              class: 'max-md:max-w-[150px] max-sm:max-w-[120px] max-md:mx-auto'
             }}
             {{ shop.name }}
           {% else %}
@@ -451,7 +452,7 @@
         class="w-full h-full fixed left-0 top-0 pointer-events-none invisible pt-[120px] lg:pt-[140px] xl:pt-20 flex flex-col justify-between overflow-auto duration-300 ease-in-out"
         id="nav_link_list"
       >
-        <div class="container header_list mx-auto sm:h-[200px] w-full h-[350px] md:h-[370px] xl:h-full overflow-auto pb-10">
+        <div class="container header_list mx-auto w-full h-full overflow-auto pb-10">
           <nav class="w-full grid grid-cols-12">
             <ul
               class="flex flex-col gap-5 col-span-12 xl:col-span-5 xl:mt-[120px] overflow-auto scrollbar-none"
@@ -1422,7 +1423,7 @@
                 </a>
                 <div class="search_content">
                   <div class="search_title">
-                    <h4 style="color:var(--global-font-color)!important;">${product.title}</h4>
+                    <h4>${product.title}</h4>
                   </div>
                   <div class="search_price">
                   <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>

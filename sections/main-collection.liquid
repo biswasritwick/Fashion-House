@@ -38,7 +38,8 @@
            visibility:hidden;
            background-color:#00000020;
         }
-        #sidebar_inner{
+        #sidebar_inner,
+        #sidebar_inner .filter_clear{
           background-color:{{ section.settings.sidebar_bg }};
         }
         .sidebar-active{
@@ -69,11 +70,11 @@
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto flex">
     <aside
       id="collection_sidebar"
-      class="sidebar sidebar-hidden overflow-auto scrollbar-none z-10 h-auto duration-500 ease-in-out flex-shrink-0"
+      class="sidebar sidebar-hidden overflow-hidden scrollbar-none z-10 h-auto duration-500 ease-in-out flex-shrink-0"
       style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
     >
-      <div class="relative w-full md:w-[400px] z-10 p-[20px] xl:p-0" id="sidebar_inner">
-        <div class="filter_inner flex flex-col gap-7 max-h-[700px] h-full overflow-auto lg:overflow-visible scrollbar-none lg:pr-10 pr-0">
+      <div class="relative w-full z-10 p-[20px] xl:p-0" id="sidebar_inner">
+        <div class="filter_inner flex flex-col gap-7 h-full overflow-y-auto scrollbar-none lg:pr-7 pr-0">
           <div class="sidebar-title flex items-center justify-between w-full z-40 -mb-5">
             <p class="flex items-center gap-2 !text-lg font-semibold">
               {%- render 'icon-filter', class: 'w-5 h-5 stroke' -%}
@@ -204,7 +205,7 @@
               id="collection_grid"
             >
               {% for product in collection.products %}
-                {% render 'product-item', product: product %}
+                {% render 'product-item', product: product,variant_type: section.settings.variant_type %}
               {% endfor %}
             </div>
             <div class="lg:max-w-6xl mx-auto">
@@ -245,6 +246,26 @@
       "unit": "px",
       "label": "t:section.main-collection.settings.margin_bottom",
       "default": 0
+    },
+    {
+      "type": "select",
+      "id": "variant_type",
+      "label": "t:section.feature-collection.settings.variant_type.label",
+      "options": [
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Size",
+          "value": "Size"
+        },
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Color",
+          "value": "Color"
+        },
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Material",
+          "value": "Material"
+        }
+      ],
+      "default": "Color"
     },
     {
       "type": "color",

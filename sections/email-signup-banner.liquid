@@ -25,17 +25,17 @@
 
 <div id="Banner-{{ section.id }}" class="relative h-[100dvh] flex justify-center items-center overflow-hidden {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %}">
     {%- if section.settings.image == blank -%}
-      <span class="w-full h-full absolute top-0 left-0" style="background: url('https://cdn.shopify.com/s/files/1/2096/8839/files/coming-soon-banner.jpg?v=1703135618') no-repeat center center; background-size: cover;">{% comment %} {{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full' }} {% endcomment %}</span>
+      <span class="w-full h-full absolute top-0 left-0"> {{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full' }}</span>
     {%- endif -%}
     <div class="flex flex-col gap-2 items-center z-10 text-box rounded-xl md:px-16 px-5 py-5 md:py-10 md:w-auto w-full">
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'heading' -%}
-            <h3 class="" {{ block.shopify_attributes }}>
+            <h3 class="lg:!text-5xl" {{ block.shopify_attributes }}>
               {{ block.settings.heading | escape }}
             </h3>
           {%- when 'paragraph' -%}
-            <div class="lg:mb-14 mb-5 password-body-text" {{ block.shopify_attributes }}>
+            <div class="mb-5 password-body-text" {{ block.shopify_attributes }}>
               {{ block.settings.text }}
               {%- if shop.password_message != blank -%}
                 <div class="password-content text-center">

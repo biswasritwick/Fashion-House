@@ -7,6 +7,7 @@
   .faq_item,
   .faq_item * {
     border-color: var(--form-border-color);
+    text-transform:none !important;
   }
   .faq_item.active .accordion-icon {
     background-color: var(--theme-primary-color);
@@ -27,7 +28,7 @@
       aria-controls="{{ block.id }}"
     >
       <div class="flex justify-between items-center gap-3">
-        <h4 class="leading-none text-left {{ title_size }}">
+        <h4 class="leading-none text-left !normal-case {{ title_size }}">
           {{ block.settings.faq_title }}
         </h4>
         <span class="accordion-icon flex-shrink-0 leading-none rounded-full w-[36px] h-[36px] text-[32px]  border"

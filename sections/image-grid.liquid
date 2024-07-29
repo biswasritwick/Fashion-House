@@ -72,7 +72,7 @@
       if (words.length > 1) {
         const lastWord = words.pop();
         const remainingText = words.join(' ').toUpperCase();
-        const newHtml = `<span class="body-font block h3 font-bold">${remainingText}</span> <span class="italic inline">${lastWord}</span>`;
+        const newHtml = `<span class="body-font block">${remainingText}</span> <span class="italic inline">${lastWord}</span>`;
         heading.innerHTML = newHtml;
       }
     });
