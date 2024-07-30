@@ -623,10 +623,10 @@ header.header_container {
 }
 
 #product_sticky_main.minimize_sticky form{
-   transform: translateY(-60px);
-   opacity: 0;
-   max-height: 0px;
-   pointer-events: none;
+	transform: translateY(-60px);
+	opacity: 0;
+	max-height: 0px;
+	pointer-events: none;
 }
 
 #product_sticky_main.minimize_sticky {	  
@@ -636,6 +636,10 @@ header.header_container {
     justify-content: center;
 	animation: hideSticky .7s ease 1 forwards;
   } 
+
+  #product_sticky_main.minimize_sticky .iconBox {
+	animation: hideIconBox .7s ease 1 forwards;
+  }	 
 
   @keyframes hideSticky {
 	0%{
@@ -665,6 +669,21 @@ header.header_container {
 		border-radius: 100%;
 		bottom: 40px;
 		right: 20px;
+	}
+  }
+
+  @keyframes hideIconBox {
+	0%{
+		right: 1.25rem;
+		width: auto;
+	}	
+	70%{
+		width: auto;
+		right: 1.25rem;
+	}
+	100%{
+		width: 100%;
+		right: 0px;
 	}
   }
 
@@ -1258,7 +1277,7 @@ button[disabled] {
 }
 
 .btn-primary:hover .overlay {
-	background-color: var(--primary-btn-bg) !important;
+	background-color: var(--primary-btn-hover) !important;
 }
 
 .btn-primary:hover,
@@ -1722,6 +1741,10 @@ input[type="radio"]:focus {
 	justify-content: center;
 	gap: 12px;
 	bottom: 20px !important;
+}
+
+.swiper-pagination{
+	transition: .3s ease !important;
 }
 
 .global-style2 .swiper[data-direction="vertical"] .swiper-pagination {

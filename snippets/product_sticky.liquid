@@ -11,9 +11,6 @@
     -webkit-appearance: none;
     position: relative;
   }
-  .rightToggle {
-    right: auto;
-  }
   .down-arrow::before {
     content: '';
     pointer-events: none;
@@ -160,6 +157,5 @@
   let closeSticky = document.querySelector('.close_sticky');
   closeSticky.addEventListener('click', (e) => {
     document.querySelector('#product_sticky_main').classList.toggle('minimize_sticky');
-    document.querySelector('.iconBox').classList.toggle('rightToggle');
   });
 </script>

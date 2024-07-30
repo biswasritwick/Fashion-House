@@ -31,7 +31,7 @@
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'heading' -%}
-            <h3 class="lg:!text-5xl" {{ block.shopify_attributes }}>
+            <h3 class="lg:!text-8xl" {{ block.shopify_attributes }}>
               {{ block.settings.heading | escape }}
             </h3>
           {%- when 'paragraph' -%}
@@ -89,12 +89,12 @@
                       display: none;
                     }
                   {% endstyle %}
-                  <h4 class="w-full h-full  flex flex-col items-center justify-center text-center gap-5 max-w-lg mx-auto"
+                  <h4 class="w-full h-full  flex flex-col items-center justify-center text-center !outline-none !leading-5 gap-5 max-w-lg mx-auto mt-10 !text-3xl lg:!text-4xl"
                     id="Newsletter-success--{{ section.id }}"
                     tabindex="-1"
                     autofocus>
                     {% render 'icon-success', class: 'w-8' -%}
-                    We will be opening shortly and  appreciate your patience. Thank You :)
+                    We will be opening shortly and  appreciate your patience.<br> Thank You :)
                   </h4>
                   {%- elsif form.errors -%}
                     <div class="">
