@@ -18,12 +18,26 @@
   .info_div .info_desc.active {
     display: block;
   }
-  .info_div .info_title {
-    opacity: 0.5;
-  }
-  .info_div .info_title.active {
-    opacity: 1;
-  }
+  {% if settings.theme_style == 'style1' %}
+    .info_div .info_title {
+      opacity: 0.5;
+    }
+    .info_div .info_title.active {
+      opacity: 1;
+    }
+  {% else %}
+    .info_div .info_title {
+      color: var(--theme-secondary-color) !important;
+      opacity: 0.8
+    }
+    .info_div .info_title.active {
+      color: var(--primary-btn-text) !important;
+      opacity: 1;
+    }
+    .info_div .info_title p{
+      text-transform: capitalize !important;
+    }
+  {% endif %}
   .product_images_col {
     grid-column: span 6 / span 6;
   }
