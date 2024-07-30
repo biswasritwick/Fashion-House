@@ -473,7 +473,7 @@ progress {
 }
 
 ::-webkit-progress-bar {
-	background-color: #e4e4e4;
+	background-color: var(--global-border-color);
 	border-radius: 999px;
 }
 
@@ -483,7 +483,7 @@ progress {
 }
 
 ::-webkit-progress-value {
-	background-color: var(--global-border-color);
+	background-color: var(--global-font-color);
 	opacity: 0.9;
 	border-radius: 999px;
 }
@@ -884,6 +884,13 @@ header.sticky-active .nav-logo {
 }
 
 /* quantity counter */
+
+.quantity-counter-drawer input,
+.quantity-counter-drawer input:hover,
+.quantity-counter-drawer input:focus,
+.quantity-counter-main input,
+.quantity-counter-main input:hover,
+.quantity-counter-main input:focus,
 .quantity-counter input,
 .quantity-counter input:hover,
 .quantity-counter input:focus{
@@ -914,6 +921,11 @@ header.sticky-active .nav-logo {
 {
 	outline: 1px solid var(--theme-secondary-color);
 	outline-offset: 0px;
+}
+
+.global-style2 #product_sticky_main .varient-selector .form-radius:focus-within{
+ outline: 1px solid var(--theme-secondary-color) !important;  
+ outline-offset: 0px !important;   
 }
 
 .quantity-counter-bg .inner-wrapper::after {
