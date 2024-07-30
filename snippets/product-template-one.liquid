@@ -908,6 +908,9 @@
                           >
                             <button
                               type="submit"
+                              {% if variant.available != true %}
+                                disabled
+                              {% endif %}
                               class="flex items-center product-add btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-outline btn-outline min-w-[240px] h-[52px]"
                             >
                               <span class="overlay"></span>

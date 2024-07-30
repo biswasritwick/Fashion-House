@@ -1482,19 +1482,49 @@ input[type="radio"]:focus {
 
 /* Focal Banner 2 */
 
-.focal-after {
+.focal-btn-2 {
+	background: #fff;
+	height: 44px !important;
+	width: 44px !important;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px !important;
+  }
+  .focal-after {
 	content: '';
 	position: absolute;
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
 	background: #fff;
-	width: 50px;
-	height: 50px;
-	border-radius: 50px;
+	width: 100%;
+	height: 100%;
+	border-radius: 100%;
 	animation: pulse-animation 1.5s linear infinite;
 	opacity: 1;
-}
+  }
+
+  .focal-btn-2.active {
+	outline: 1px solid var(--global-font-color);
+	outline-offset: 0px;
+  }
+
+  .global-style2 .focal-btn-2.active {
+	outline: none !important;
+	background-color: var(--global-font-color);
+  }
+
+  .global-style2 .focal-btn-2.active svg path {
+     stroke: #fff !important;
+  }
+
+  @keyframes pulse-animation {
+	100% {
+	  transform: translate(-50%, -50%) scale(1.6);
+	  opacity: 0;
+	}
+  }
 
 .card-mini {
 	left: calc(100% + 14px);
