@@ -201,11 +201,11 @@
         {% if collection.products.size > 0 %}
           {% paginate collection.products by section.settings.items_page %}
             <div
-              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 lg:gap-10 gap-8"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 lg:gap-6 2xl:gap-10 gap-8"
               id="collection_grid"
             >
               {% for product in collection.products %}
-                {% render 'product-item', product: product,variant_type: section.settings.variant_type %}
+                {% render 'product-item', product: product, variant_type: section.settings.variant_type %}
               {% endfor %}
             </div>
             <div class="lg:max-w-6xl mx-auto">
