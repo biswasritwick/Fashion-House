@@ -77,10 +77,15 @@
   .copyright-info a:hover {
       opacity: calc(var(--product-item-shadow-opacity)/10);
   }
-
+  {% if settings.theme_style == "style1" %}
   .disclosure__button:focus{
     outline: 1px solid {{ section.settings.content_color }};
   }
+  {% else %}
+  .disclosure__button:focus{
+    outline: 1px solid var(--theme-secondary-color) !important;
+  }
+  {% endif %}
 {%- endstyle -%}
 <footer
   class="text-center sm:text-left w-full"
