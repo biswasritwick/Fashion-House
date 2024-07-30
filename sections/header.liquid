@@ -67,11 +67,22 @@
   }
 
     {% if header1 == false %}
-    #nav_link_list *:not(.menuBlogs .text):not(.menu-link) {
+    #nav_link_list *:not(.menuBlogs .text,.menu-link) {
       color: {{ section.settings.header_accent }}!important;
     }
-
-    #nav_link_list svg * {
+    
+    header .modal-body select,
+    header .modal-body .select{
+      background-color:transparent !important;
+      border:1px solid {{ section.settings.header_accent }} !important;
+    }
+    header .modal-body button span{
+      display:none !important;
+    }
+    header .modal-body svg path{
+      fill:{{ section.settings.header_accent }} !important;
+    }
+    #nav_link_list svg.stroke * {
       fill: transparent !important;
       stroke: {{ section.settings.header_accent }};
     }
@@ -212,14 +223,6 @@
   header .search_bar_main input::placeholder{
     color:{{ section.settings.header_content_color }};
   }
-  {% endif %}
-  .icon path {
-  fill: #000 !important;
-  }
-  .modal-body * {
-  color: {{ section.settings.header_content_color }}
-  !important;
-  }
   header .modal-body select,
   header .modal-body .select {
   background-color: {{ section.settings.header_accent }}
@@ -228,6 +231,15 @@
   header .modal-body svg path {
   fill: {{ section.settings.header_content_color }} !important;
   }
+  {% endif %}
+  .icon path {
+  fill: #000 !important;
+  }
+  .modal-body * {
+  color: {{ section.settings.header_content_color }}
+  !important;
+  }  
+
   header .modal-body svg.stroke path {
   fill: none;
   stroke: {{ section.settings.header_content_color }} !important;
@@ -637,7 +649,7 @@
             <div class="modal-body">
               <localization-form class="relative z-[299] w-full max-w-[240px] inline-block rounded-md">
                 {% form 'localization', id: 'modal_localization_form' %}
-                  <div class="disclosure w- select relative z-[99]">
+                  <div class="disclosure w- select relative z-[99] rounded-md">
                     <button
                       type="button"
                       class="disclosure__button flex items-center justify-between w-full px-4 py-3 gap-4 overflow-hidden relative form-radius"
