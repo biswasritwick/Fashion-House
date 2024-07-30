@@ -1,7 +1,4 @@
 {% style %}
-#product_sticky_main{
-  transition:0s ease !important;
-}
   #product_sticky_main *{
       color:{{ section.settings.bar_content }};
     }
@@ -301,17 +298,17 @@
     let productTop = productMain.offsetTop;
     let productBottom = productMain.offsetTop + productMain.offsetHeight;
     if (window.scrollY > productBottom) {
-      stickyBar.style.display = 'flex';
+      stickyBar.classList.add("sticky-active")
     } else {
-      stickyBar.style.display = 'none';
+      stickyBar.classList.remove("sticky-active")
     }
     window.addEventListener('scroll', (e) => {
       productTop = productMain.offsetTop;
       productBottom = productMain.offsetTop + productMain.offsetHeight;
       if (window.scrollY >= productBottom) {
-        stickyBar.style.display = 'flex';
+        stickyBar.classList.add("sticky-active")
       } else {
-        stickyBar.style.display = 'none';
+        stickyBar.classList.remove("sticky-active")
       }
     });
   }

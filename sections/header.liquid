@@ -168,11 +168,7 @@
              #header_main:not(.header_2_active):hover:after,.header_group.sticky-active header:after,header.search-active:after{
               backdrop-filter: blur({{ section.settings.header_accent_blur }}px);
               -webkit-backdrop-filter: blur({{ section.settings.header_accent_blur }}px);
-            }
-            .header_group.sticky-active header:not(.search-active,.hamburger-active) .nav-logo,header.header_2_active:not(.search-active,.hamburger-active) .nav-logo{
-               filter:brightness(0%);
-            }
-
+            }          
       {% endif %}
             @media screen and (min-width: 1280px){
                     .nav-main{
@@ -231,6 +227,9 @@
   header .modal-body svg path {
   fill: {{ section.settings.header_content_color }} !important;
   }
+  .header_group.sticky-active header:not(.search-active,.hamburger-active) .nav-logo,header.header_2_active:not(.search-active,.hamburger-active) .nav-logo{
+               filter:brightness(0%);
+            }
   {% endif %}
   .icon path {
   fill: #000 !important;
