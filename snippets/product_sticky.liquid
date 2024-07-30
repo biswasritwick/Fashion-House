@@ -59,7 +59,10 @@
           <h6 class="!text-lg">
             {{ product.title }}
           </h6>
-          <p>
+          <p data="flex ">
+            <span class="line-through compared_price mr-4 ">
+              {{- product.selected_or_first_available_variant.compare_at_price | money_with_currency -}}
+            </span>
             {{ product.selected_or_first_available_variant.price | money_with_currency }}
           </p>
         </div>

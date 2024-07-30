@@ -74,7 +74,7 @@
           </a>
         </figure>
       {% elsif settings.product_card_style == 'slider' %}
-        <div class="swiper productItemSlider product_outer h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} z-40 relative">         
+        <div class="swiper productItemSlider product_outer h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} z-40 relative">
           {% if product.available == true and product.type != blank %}
             <span
               class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out "
@@ -279,7 +279,7 @@
             {% for option in product.options_with_values %}
               <fieldset class="{% if option.name != variant_type %}hidden{% endif -%}">
                 <div
-                  class="options flex gap-3 sm:my-4 my-3 items-center"
+                  class="options flex gap-3 sm:my-4 my-3 items-center flex-wrap"
                   style="justify-content:{% case settings.product_text_alignment %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %} ;"
                 >
                   {% if variant_type != 'Color' %}
@@ -344,8 +344,8 @@
         {% if product.price != blank %}
           {% if product.price_varies or product.compare_at_price > product.price %}
             <div
-              class="flex items-center pl-2 flex-row md:flex-col lg:flex-row md:justify-end gap-2 md:gap-0 lg:gap-4"
-              style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+              class="flex flex-wrap items-center pl-2 flex-row md:flex-col lg:flex-row md:justify-end gap-2 md:gap-0 lg:gap-4"
+              style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-end {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
             >
               {% if settings.theme_style == 'style2' %}
               {% endif %}
@@ -390,7 +390,10 @@
   </div>
 </div>
 
-<script defer class="product_item_js">
+<script
+  defer
+  class="product_item_js"
+>
   function productItemSingleOptions(){
   document.querySelectorAll('.product_item_main').forEach((item) => {
     if(item.getAttribute("data-id") == {{ product.id }}){

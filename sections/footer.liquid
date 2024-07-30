@@ -54,6 +54,16 @@
       .global-style2 .newsletter-form .footer-input:focus{
         outline:1px solid var(--theme-secondary-color) !important;
       }
+
+      input.newsletter-submit:hover {
+        outline: none !important;
+      }
+
+      input.newsletter-input:hover{
+        outline: none !important;
+        border-width: 0 !important;
+      }
+
       @media only screen and (max-width:767px){
         footer ul li a{
           font-size:14px;
@@ -79,7 +89,11 @@
   }
   {% if settings.theme_style == "style1" %}
   .disclosure__button:focus{
-    outline: 1px solid {{ section.settings.content_color }};
+    outline: 1px solid var(--theme-secondary-color);
+  }
+  footer .disclosure__list {
+    border: 0 !important;
+    outline: 1px solid var(--theme-secondary-color);
   }
   {% else %}
   .disclosure__button:focus{
