@@ -230,7 +230,9 @@
                     <ul class="list-none mb-0 footer_menu">
                       {% assign menu_list = block.settings.menu_links %}
                       {% for link in linklists[menu_list].links limit: block.settings.link_limit %}
-                        <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out">
+                        <li
+                          class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out"
+                        >
                           <a
                             href="{{ link.url }}"
                             rel="nofollow"
@@ -254,7 +256,9 @@
                     </p>
 
                     <ul class="list-none mb-0 footer_menu">
-                      <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
+                      <li
+                        class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out "
+                      >
                         <a
                           href="{{ routes.all_products_collection_url }}"
                           rel="nofollow"
@@ -262,6 +266,7 @@
                           {{ 'footer.all_collection' | t }}
                         </a>
                       </li>
+
                       {% for collection in block.settings.collection_list limit: block.settings.link_limit %}
                         {% if collection != blank %}
                           <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
@@ -552,6 +557,11 @@
           "min": 2,
           "max": 7,
           "step": 1
+        },
+        {
+          "type": "collection",
+          "id": "footer_url",
+          "label": "Footer url"
         }
       ]
     },

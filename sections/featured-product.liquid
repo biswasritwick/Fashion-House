@@ -374,17 +374,15 @@
                         {% when 'stock' %}
                           <div {{ block.shopify_attributes }}>
                             <p class="font-bold flex items-center gap-2">
-                              {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
-                              <span class="product_stock_main">
-                                {% if featured_product.available %}
-                                  {% assign variantStock = featured_product.selected_or_first_available_variant %}
-                                  {% if variantStock.available %}
-                                    In Stock
-                                  {% else %}
-                                    Out of Stock
-                                  {% endif %}
-                                {% endif %}
-                              </span>
+                              {% if featured_product.available
+                                and featured_product.selected_or_first_available_variant.available
+                              %}
+                                {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
+                                <span class="product_stock_main">In Stock</span>
+                              {% else %}
+                                {% render 'out-of-stock', class: 'w-5 h-5 stroke' %}
+                                <span class="product_stock_main">Out of Stock</span>
+                              {% endif %}
                             </p>
                           </div>
                         {% when 'options' %}
