@@ -435,6 +435,21 @@ if (ariaDropdown) {
     let dropdownId = dropdown.getAttribute("aria-controls")
     let dropdownDiv = document.querySelector(`#${dropdownId}`)
     // Accessible Mega Menu
+
+    window.addEventListener("keyup",(e)=>{
+      if(e.key == "Enter" && e.target == dropdown){
+        dropdownDiv.setAttribute("tabindex","1")
+        let els = dropdownDiv.querySelectorAll("input,a,button,select,textarea")
+        els.forEach(el=>{
+        el.setAttribute("tabindex","1")
+        setTimeout(()=>{
+          els[0].focus();          
+        },400)
+        })
+        console.log(document.activeElement)
+      }
+    })
+
     if (dropdown.classList.contains("aria-hidden")) {
       dropdown.classList.add("aria-hidden-active")
       dropdownDiv.querySelectorAll("a,button,iframe,input,textarea").forEach(item => {

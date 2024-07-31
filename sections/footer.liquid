@@ -260,13 +260,22 @@
                         class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out "
                       >
                         <a
-                          href="{{ routes.all_products_collection_url }}"
+                          href="{{ routes.collections_url }}"
                           rel="nofollow"
                         >
                           {{ 'footer.all_collection' | t }}
                         </a>
                       </li>
-
+                      <li
+                      class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out "
+                    >
+                      <a
+                        href="{{ routes.all_products_collection_url }}"
+                        rel="nofollow"
+                      >
+                        {{ 'footer.shop_all' | t }}
+                      </a>
+                    </li>
                       {% for collection in block.settings.collection_list limit: block.settings.link_limit %}
                         {% if collection != blank %}
                           <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
