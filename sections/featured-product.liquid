@@ -345,12 +345,12 @@
                               {% if featured_product.available %}
                                 {% assign variantSale = featured_product.selected_or_first_available_variant %}
                                 {% if variantSale.compare_at_price > variantSale.price -%}
-                                  <span class="addSaleTag">Sale</span>
+                                  <span class="addSaleTag">SALE</span>
                                 {% else %}
                                   <span class="addSaleTag" style="display: none;"></span>
                                 {% endif %}
                               {% else %}
-                                <span class="addSaleTag">Sold Out</span>
+                                <span class="addSaleTag">SOLD OUT</span>
                               {% endif %}
                             </div>
                           </div>
@@ -374,6 +374,14 @@
                         {% when 'stock' %}
                           <div {{ block.shopify_attributes }}>
                             <p class="font-bold flex items-center gap-2">
+                              {% if featured_product.available
+                                and featured_product.selected_or_first_available_variant.available
+                              %}
+                                {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
+                              {% else %}
+                                {% render 'out-of-stock', class: 'w-5 h-5 stroke' %}
+                              {% endif %}
+
                               {% if featured_product.available
                                 and featured_product.selected_or_first_available_variant.available
                               %}

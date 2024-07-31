@@ -446,12 +446,12 @@
                             {% if product.available %}
                               {% assign variantSale = product.selected_or_first_available_variant %}
                               {% if variantSale.compare_at_price > variantSale.price -%}
-                                <span id="addSaleTag">Sale</span>
+                                <span id="addSaleTag">SALE</span>
                               {% else %}
                                 <span id="addSaleTag" style="display: none;"></span>
                               {% endif %}
                             {% else %}
-                              <span id="addSaleTag">Sold Out</span>
+                              <span id="addSaleTag">SOLD OUT</span>
                             {% endif %}
                           </div>
                         </div>
@@ -591,11 +591,50 @@
                       {% when 'stock' %}
                         <div {{ block.shopify_attributes }} class="ata">
                           <p class="font-bold flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              class="w-5 h-5 stroke"
+                              id="emptyStock"
+                              {% if product.available and product.selected_or_first_available_variant.available %}
+                                hidden
+                              {% endif %}
+                            >
+                              <g clip-path="url(#clip0_1490_1167)">
+                              <path d="M4.23077 15H2.07692C1.79131 15 1.51739 14.8829 1.31542 14.6746C1.11346 14.4662 1 14.1836 1 13.8889V5H15V13.8889C15 14.1836 14.8865 14.4662 14.6846 14.6746C14.4826 14.8829 14.2087 15 13.9231 15H11.7692" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M12.62 1.5C12.5279 1.35174 12.3964 1.22791 12.238 1.14036C12.0796 1.05282 11.8996 1.00449 11.7154 1H4.28462C4.10035 1.00449 3.92042 1.05282 3.76203 1.14036C3.60364 1.22791 3.4721 1.35174 3.38 1.5L1 5H15L12.62 1.5Z" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M8 1V5" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M10 12L6 8" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M10 8L6 12" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </g>
+                              <defs>
+                              <clipPath id="clip0_1490_1167">
+                              <rect width="16" height="16" fill="white"/>
+                              </clipPath>
+                              </defs>
+                            </svg>
+                            <svg
+                              width="17"
+                              height="16"
+                              viewBox="0 0 17 16"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              class="w-5 h-5 stroke"
+                              id="fullStock"
+                              {% unless product.available and product.selected_or_first_available_variant.available %}
+                                hidden
+                              {% endunless %}
+                            >
+                              <path d="M8.50014 0.999512C9.88463 0.999512 11.238 1.41006 12.3892 2.17925C13.5404 2.94843 14.4376 4.0417 14.9674 5.32081C15.4972 6.59992 15.6359 8.00741 15.3658 9.3653C15.0957 10.7232 14.429 11.9705 13.45 12.9495C12.471 13.9285 11.2237 14.5952 9.8658 14.8653C8.5079 15.1354 7.10041 14.9967 5.8213 14.4669C4.5422 13.9371 3.44892 13.0399 2.67974 11.8887C1.91056 10.7375 1.5 9.38414 1.5 7.99964C1.49779 5.99435 2.26932 4.06551 3.65389 2.61493" stroke="#27272A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M1.5 3.15371L3.65389 2.61523L4.19236 4.76912" stroke="#27272A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M8.5 4.23047V8.53824L11.3001 9.93827" stroke="#27272A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
                             {% if product.available and product.selected_or_first_available_variant.available %}
-                              {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
                               <span class="product_stock_main">In Stock</span>
                             {% else %}
-                              {% render 'out-of-stock', class: 'w-5 h-5 stroke' %}
                               <span class="product_stock_main">Out of Stock</span>
                             {% endif %}
                           </p>
@@ -1262,13 +1301,20 @@ document.querySelectorAll("#product_options input[type='radio'], select.product-
       }
 
       // Stock Status
-      let stock = document.querySelector(".product_stock_main")
+      let stock = document.querySelector(".product_stock_main");
+      let stockFull = document.querySelector("#fullStock");
+      let stockEmpty = document.querySelector("#emptyStock");
+      
 
       if (stock) {
           if (matchedVariant && matchedVariant.available) {
-              stock.textContent = "In Stock"
+              stock.textContent = "In Stock";
+              stockFull.removeAttribute("hidden");
+              stockEmpty.setAttribute("hidden", "true");
           } else {
-              stock.textContent = "Out of Stock"
+              stock.textContent = "Out of Stock";
+              stockFull.setAttribute("hidden", "true");
+              stockEmpty.removeAttribute("hidden");
           }
       }
 
