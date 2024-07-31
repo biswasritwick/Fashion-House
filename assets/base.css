@@ -587,7 +587,7 @@ header.header_container {
 
 .global-style2 .close_dark,
 .global-style2 .close_light{
-	background-color: var(--body-background) !important;
+	background-color: var(--body-background);
 	height: 36px;
 	width: 36px;
 	display: inline-flex;
@@ -596,8 +596,8 @@ header.header_container {
 	cursor: pointer;
 }
 
-.global-style2 .close_light{
-	background-color: var(--global-font-color) !important;
+.global-style2 .close_light svg path{
+	stroke: var(--global-font-color) !important;
 }
 
 #product_sticky_main{
@@ -701,16 +701,12 @@ header.header_container {
 
 .global-style2 .close_dark svg,
 .global-style2 .close_light svg{
-	height: 14px;
-	width: 14px;
+	height: 18px;
+	width: 18px;
 }
 
 .global-style2 .close_dark svg path{
 	stroke:var(--global-font-color) !important;
-}
-
-.global-style2 .close_light svg path{
-	stroke:var(--body-background) !important;
 }
 
 .global-style2 .close_dark:hover,
@@ -1575,7 +1571,7 @@ input[type="radio"]:focus {
 /* Focal Banner 2 */
 
 .focal-btn-2 {
-	background: #fff;
+	background: var(--body-background);
 	height: 44px !important;
 	width: 44px !important;
 	display: flex;
@@ -1589,7 +1585,7 @@ input[type="radio"]:focus {
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
-	background: #fff;
+	background: var(--body-background);
 	width: 100%;
 	height: 100%;
 	border-radius: 100%;
@@ -1608,7 +1604,7 @@ input[type="radio"]:focus {
   }
 
   .global-style2 .focal-btn-2.active svg path {
-     stroke: #fff !important;
+     stroke: var(--body-background) !important;
   }
 
   @keyframes pulse-animation {
@@ -1640,6 +1636,12 @@ input[type="radio"]:focus {
 	align-items: center;
 	height: 40px;
 	cursor: pointer;
+}
+
+.range-input input:hover,
+.range-input input:focus{
+   border: none !important;
+   outline: none !important;
 }
 
 .radio_input input {
@@ -2313,6 +2315,11 @@ svg.prev-arrow {
 	overflow: hidden;
 }
 
+.global-style2 .product_item_main .product-variant-option label.value_large{
+	border-radius: var(--variant-pill-radius);
+	width: fit-content !important;
+}
+
 .global-style2 .product_item_main .product-variant-option input:checked~label {
 	background-color: var(--theme-primary-color) !important;
 	color: var(--body-background);
@@ -2412,6 +2419,9 @@ svg.prev-arrow {
 	scrollbar-width: thin;
 }
 
+.sidebar .filter_inner > div{
+	width: 100% !important;
+}
 .color_swatch {
 	width: 40px;
 	height: 40px;

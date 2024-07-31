@@ -10,6 +10,9 @@
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px;
    }
   }
+  #search_filters summary{
+    background-image:url('{{ 'icon_arrow.svg' | asset_url }}');
+  }
 {% endstyle %}
 
 <section class="{{ section.id }}">
@@ -134,7 +137,7 @@
                 aria-controls="search-filter-modal"
               >
                 {% render 'icon-filter' %}
-                <span class="font-semibold text-lg">Filter:</span>
+                <span class="font-semibold text-lg !capitalize">{{ 'main-collection.filter' | t }}:</span>
               </button>
               {% case settings.search_only %}
                 {% when 'product' %}
@@ -163,7 +166,7 @@
                   {% endfor %}
 
                   {% if hasArticles %}
-                    <h3 class="sm:text-left text-center uppercase font-semibold">Blog</h3>
+                    <h3 class="sm:text-left text-center uppercase font-semibold search_heading">Blog</h3>
                   {% endif %}
 
                   <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
@@ -225,7 +228,7 @@
                     {% endfor %}
 
                     {% if hasArticles %}
-                      <h3 class="sm:text-left text-center uppercase font-semibold">Blog</h3>
+                      <h3 class="sm:text-left text-center uppercase font-semibold search_heading">Blog</h3>
                     {% endif %}
 
                     <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
@@ -245,7 +248,7 @@
                       {%- endfor -%}
                     </ul>
                   </div>
-                  <div>
+                  <div class="search_pages">
                     {% assign hasPages = false %}
                     {% for item in search.results %}
                       {% if item.object_type == 'page' %}
@@ -254,9 +257,9 @@
                       {% endif %}
                     {% endfor %}
                     {% if hasPages %}
-                      <h3 class="sm:text-left text-center uppercase font-semibold">Pages</h3>
+                      <h3 class="sm:text-left text-center uppercase font-semibold search_heading">Pages</h3>
                     {% endif %}
-                    <ul class="list-none flex flex-col gap-[10px]">
+                    <ul class="list-none flex flex-col gap-5">
                       {%- for item in search.results -%}
                         {% if item.object_type == 'page' %}
                           <li>

@@ -300,11 +300,10 @@
                         id="{{ section.id }}-{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}"
                         class="cursor-pointer"
                       >
-                      <label
-                        class="cursor-pointer"
+                      <label                
                         title="{{ value }}"
                         for="{{ section.id }}-{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}"
-                        class="{% if option.name == 'Color' %}color_label{% endif %}"
+                        class="cursor-pointer {% if option.name == 'Color' %}color_label{% else %}{% if value.size > 3 %}value_large{% endif %}{% endif %}"
                       >
                         {% if option.name == 'Color' %}
                           <div
@@ -316,7 +315,7 @@
                         {% else %}
                           <div>
                             {% if settings.theme_style == 'style2' %}
-                              {{ value | slice: 0 }}
+                              {{ value }}
                             {% else %}
                               {{ value }}
                             {% endif %}

@@ -8,6 +8,7 @@
 .search_filter_title {
 	margin-bottom: 30px;
 }
+
 .search_filter_modal .close-sidebar {
 	position: absolute;
 	right: 20px;
@@ -175,7 +176,7 @@
 	left: 0;
 	width: 0px;
 	height: 100%;
-	z-index: 998;
+	z-index: 1299;
 	transition: 0.3s ease-in-out;
 	overflow: hidden;
 }
@@ -208,6 +209,26 @@
 	margin-block: 32px;
 	width: fit-content;
 }
+
+.filter-button svg path{
+	stroke: var(--global-font-color);
+}
+
+.search_heading{
+	font-size: 2.25rem !important;
+	font-weight: 600 !important;
+	margin: 20px 0;
+}
+
+.search_pages ul li a{
+	width: fit-content;
+	font-size: 1.25rem !important;
+}
+
+.search_pages ul li a:hover{
+	text-decoration: underline;
+	opacity: 1 !important;
+}
 @media only screen and (max-width: 1366px) {
 	.search_filter_modal {
 		top: 80px;
@@ -221,17 +242,29 @@
 	}
 }
 @media only screen and (max-width: 1280px) {
-	.search_filter_modal.modal-active {
+	.search_filter_modal {
 		position: fixed;
 		height: 100%;
-		width: 100%;
+		width: 100% !important;
 		background-color: #00000060;
 		top: 0px;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+	}
+	.search_filter_modal.modal-active{
+		opacity: 1;
+		visibility: visible;
+		pointer-events: all;
 	}
 	.search_filter_modal aside {
-		background-color: white;
+		background-color: var(--body-background);
 		padding-top: 80px;
 		padding-bottom: 40px;
+		transform: translateX(-60px);
+	}
+	.search_filter_modal.modal-active aside{
+		transform: translateX(0);
 	}
 	.search_filter_modal .close-sidebar {
 		right: 41px;

@@ -68,6 +68,7 @@
               --theme-primary-color: {{ scheme.settings.primary_theme_color }};
               --theme-secondary-color: {{ scheme.settings.secondary_theme_color }};
               --primary-btn-bg: {{ scheme.settings.primary_button }};
+              --primary-btn: {{ scheme.settings.primary_button.red }},{{ scheme.settings.primary_button.green }},{{ scheme.settings.primary_button.blue }};
               --primary-btn-text: {{ scheme.settings.primary_button_text }};
               --primary-btn-hover: {{ scheme.settings.primary_button_hover }};
               --secondary-btn-bg: {{ scheme.settings.secondary_button }};
@@ -193,6 +194,10 @@
         {%- endif %}
       }
             
+      .global-style2 .close_light{
+	background-color: rgba(var(--primary-btn),.4) !important;
+}
+
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}

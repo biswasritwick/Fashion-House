@@ -67,7 +67,7 @@
   }
 
     {% if header1 == false %}
-    #nav_link_list *:not(.menuBlogs .text,.menu-link,.header_social *) {
+    #nav_link_list *:not(.menuBlogs .text,.menu-link,.header_social *,.disclosure__list *) {
       color: {{ section.settings.header_accent }}!important;
     }
     .header_social *{
@@ -84,6 +84,9 @@
     }
     header .modal-body .select .disclosure__list{
       background-color:var(--body-background) !important;
+    }
+    header .modal-body .select .disclosure__list *{
+      color:var(--global-font-color) !important;
     }
     header .modal-body button span{
       display:none !important;
