@@ -67,8 +67,11 @@
   }
 
     {% if header1 == false %}
-    #nav_link_list *:not(.menuBlogs .text,.menu-link) {
+    #nav_link_list *:not(.menuBlogs .text,.menu-link,.header_social *) {
       color: {{ section.settings.header_accent }}!important;
+    }
+    .header_social *{
+      color:var(--body-background) !important;
     }
     .header_social svg path,
     .header_social svg rect{
