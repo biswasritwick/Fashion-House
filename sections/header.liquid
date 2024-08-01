@@ -62,9 +62,6 @@
   .menu-link{
     color: #ffffff !important;
   }
-  .menu-link:hover{
-    color: #95AF5F !important;
-  }
 
     {% if header1 == false %}
     #nav_link_list *:not(.menuBlogs .text,.menu-link,.header_social *,.disclosure__list *) {
@@ -98,7 +95,9 @@
       fill: transparent !important;
       stroke: {{ section.settings.header_accent }};
     }
-
+    .menu-link:hover{
+    color: var(--theme-secondary-color) !important;
+  }
       #nav_link_list .link_text {
         color: {{ section.settings.header_accent }}!important;
       }
