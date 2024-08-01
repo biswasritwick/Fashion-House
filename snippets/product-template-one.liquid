@@ -600,7 +600,7 @@
                               viewBox="0 0 16 16"
                               fill="none"
                               class="w-5 h-5 stroke"
-                              id="emptyStock"
+                              id="productMainEmpty"
                               {% if product.available and product.selected_or_first_available_variant.available %}
                                style="display:none;"
                               {% endif %}
@@ -625,7 +625,7 @@
                               fill="none"
                               xmlns="http://www.w3.org/2000/svg"
                               class="w-5 h-5 stroke"
-                              id="fullStock"
+                              id="productMainStock"
                               {% unless product.available and product.selected_or_first_available_variant.available %}
                                 style="display:none;"
                               {% endunless %}
@@ -1304,8 +1304,8 @@ document.querySelectorAll("#product_options input[type='radio'], select.product-
 
       // Stock Status
       let stock = document.querySelector(".product_stock_main");
-      let stockFull = document.querySelector("#fullStock");
-      let stockEmpty = document.querySelector("#emptyStock");
+      let stockFull = document.querySelector("#productMainStock");
+      let stockEmpty = document.querySelector("#productMainEmpty");
       
 
       if (stock) {
