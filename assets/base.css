@@ -2518,6 +2518,55 @@ svg.prev-arrow {
 	display: none !important;
 }
 
+#subscribeTitle{
+	line-height: 1.5 !important;
+}
+
+/* Password */
+
+.password-header *{
+	color:#fff !important;
+}
+.password-header .modalContent *{
+	color:var(--global-font-color) !important;	
+}
+
+.password-header svg path{
+	stroke:#fff !important;
+}
+
+.password-header .modalContent svg path{
+	stroke:var(--global-font-color) !important;
+}
+
+/* hover link */
+
+.hover-link {
+    font-weight: 600;
+    font-size: 1rem !important;
+    color: var(--title-text-color);
+    text-transform:none !important;
+    position:relative;
+  }
+  .hover-link::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    transition: 0.3s ease;
+    bottom: 0px;
+    background: var(--title-text-color);
+  }
+  .hover-link:hover::before {
+    width: 100%;
+  }
+  @media only screen and (max-width: 767px) {
+    .hover-link {
+      font-size: 14px !important;
+    }
+  }
 /* Collection Page */
 
 #collection_filter_main .color-swatch {

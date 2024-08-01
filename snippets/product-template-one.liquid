@@ -602,7 +602,7 @@
                               class="w-5 h-5 stroke"
                               id="emptyStock"
                               {% if product.available and product.selected_or_first_available_variant.available %}
-                                hidden
+                               style="display:none;"
                               {% endif %}
                             >
                               <g clip-path="url(#clip0_1490_1167)">
@@ -627,7 +627,7 @@
                               class="w-5 h-5 stroke"
                               id="fullStock"
                               {% unless product.available and product.selected_or_first_available_variant.available %}
-                                hidden
+                                style="display:none;"
                               {% endunless %}
                             >
                               <path d="M8.50014 0.999512C9.88463 0.999512 11.238 1.41006 12.3892 2.17925C13.5404 2.94843 14.4376 4.0417 14.9674 5.32081C15.4972 6.59992 15.6359 8.00741 15.3658 9.3653C15.0957 10.7232 14.429 11.9705 13.45 12.9495C12.471 13.9285 11.2237 14.5952 9.8658 14.8653C8.5079 15.1354 7.10041 14.9967 5.8213 14.4669C4.5422 13.9371 3.44892 13.0399 2.67974 11.8887C1.91056 10.7375 1.5 9.38414 1.5 7.99964C1.49779 5.99435 2.26932 4.06551 3.65389 2.61493" stroke="#27272A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1309,14 +1309,15 @@ document.querySelectorAll("#product_options input[type='radio'], select.product-
       
 
       if (stock) {
+        console.log(stockFull.style.display)
           if (matchedVariant && matchedVariant.available) {
               stock.textContent = "In Stock";
-              stockFull.removeAttribute("hidden");
-              stockEmpty.setAttribute("hidden", "true");
+              stockFull.style.display = "inline-block"
+              stockEmpty.style.display = "none"
           } else {
               stock.textContent = "Out of Stock";
-              stockFull.setAttribute("hidden", "true");
-              stockEmpty.removeAttribute("hidden");
+              stockFull.style.display = "none"
+              stockEmpty.style.display = "inline-block"
           }
       }
 
