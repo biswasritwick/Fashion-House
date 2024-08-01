@@ -446,7 +446,6 @@ if (ariaDropdown) {
           els[0].focus();          
         },400)
         })
-        console.log(document.activeElement)
       }
     })
 
