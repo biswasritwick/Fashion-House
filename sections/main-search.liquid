@@ -10,8 +10,8 @@
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px;
    }
   }
-  #search_filters summary{
-    background-image:url('{{ 'icon_arrow.svg' | asset_url }}');
+  #search_filters summary:after{
+    background-image:url('{{ 'icon_chevron.svg' | asset_url }}');
   }
 {% endstyle %}
 
@@ -55,6 +55,18 @@
 
              let html_dom = html_div.querySelector('#searchProductGrid').innerHTML;
              document.querySelector('#searchProductGrid').innerHTML = html_dom;
+                document.querySelectorAll('#searchProductGrid .quick_view_btn').forEach((btn,index)=>{
+               btn.addEventListener('click',(e)=>{
+                 let quickViewModal = document.querySelector('#quickView')
+               let product = btn.getAttribute('data-handle')
+               if(product){
+                   quickViewModal.classList.add('quickview_active')
+                   quickView(product)
+               }
+               })
+              })
+               filterButtonClick();
+               searchPage();
              history.replaceState(null, null, '/search/?' + queryString);
             })
             .catch(error => console.log('Error:', error))
@@ -319,7 +331,8 @@
   ]
 }
 {% endschema %}
-{% javascript %}
+<script defer>
+function searchPage(){
   let searchFilterButton = document.querySelector('#search_filter_btn');
   if (searchFilterButton) {
     let searchGrid = document.querySelector('.search-grid');
@@ -341,18 +354,8 @@
         searchSidebar.classList.remove('modal-active');
       }
     });
-    let filterSummary = document.querySelectorAll('#search_filters summary');
-    filterSummary.forEach((item) => {
-      item.addEventListener('click', (e) => {
-        let icon = item.querySelector('svg');
-        icon.classList.toggle('active');
-      });
-    });
+    let filterSummary = document.querySelectorAll('#search_filters summary');  
   }
-
-  window.addEventListener('keyup', (e) => {
-    if (e.key == 'Tab') {
-      console.log(e.target);
-    }
-  });
-{% endjavascript %}
+  }
+  searchPage();
+</script>

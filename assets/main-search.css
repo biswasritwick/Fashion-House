@@ -114,9 +114,23 @@
 	flex-direction: column;
 }
 #search_filters summary {
+	position: relative;
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+}
+#search_filters summary:after{
+    content: '';
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+	transition: .5s ease;
+}
+#search_filters details[open] summary:after{
+	transform: rotate(180deg);
 }
 #search_filters summary svg {
 	width: 20px;
