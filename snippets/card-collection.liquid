@@ -6,6 +6,10 @@
     height: {{ section.settings.cards_height }}px;
   }
 
+  .collection_card_main:hover .card-main-image{
+    filter: grayscale(100%);
+  }
+
   @media only screen and (max-width: 1024px) {
     .collection_card_main {
       height: 400px;
@@ -19,7 +23,7 @@
   }
 {% endstyle %}
 {% if card_collection != blank %}
-  <div class="collection_card_main group/collection block overflow-hidden bg-gray-300 hover:grayscale">
+  <div class="collection_card_main group/collection block overflow-hidden bg-gray-300 ">
     <div class="overflow-hidden relative h-full flex justify-center items-center bg-gray-500">
       {%- if card_collection.featured_image -%}
         <img
@@ -45,7 +49,7 @@
           height="{{ card_collection.featured_image.height }}"
           width="{{ card_collection.featured_image.width }}"
           loading="lazy"
-          class="h-full w-full object-cover z-[10] brightness-90"
+          class="h-full w-full object-cover z-[10] brightness-90  card-main-image"
           style="object-position: {{ section.settings.image_position }}%;"
         >
       {% else %}

@@ -1,0 +1,55 @@
+{% style %}
+    .marqueeH3 {
+       text-wrap: nowrap;
+     }
+
+     #{{ section.id }} .marquee_list {
+       animation: marquee {{ block.settings.marquee_speed }}s linear infinite;
+     }
+ {% if block.settings.marquee_direction == "left" %}
+     @keyframes marquee {
+       0% {
+         transform: translateX(-100%);
+       }
+       100% {
+         transform: translateX(0%);
+       }
+     }
+     {% else %}
+     @keyframes marquee {
+       0% {
+         transform: translateX(0%);
+       }
+       100% {
+         transform: translateX(-100%);
+       }
+     }
+   {% endif %}
+{% endstyle %}
+
+<ul class="marquee relative w-full flex items-center gap-8 z-20 overflow-x-hidden">
+ {% for i in (1..4) %}
+   <li class="marquee_list flex items-center gap-10">
+     <div class="flex items-center mr-[20px] lg:mr-16">
+       <h3 class="mr-5 marqueeH3">{{ block.settings.marquee_text1 }}</h3>
+       <img
+         src="{{ block.settings.marquee_icon1 |  image_url }}"
+         alt="{{ block.settings.marquee_icon1.alt }}"
+         class="w-[40px] h-[40px] lg:w-[80px] lg:h-[80px]"
+         width="50"
+         height="50"
+       >
+     </div>
+     <div class="flex items-center  mr-[20px] lg:mr-16">
+       <h3 class="mr-5 marqueeH3">{{ block.settings.marquee_text2 }}</h3>
+       <img
+         src="{{ block.settings.marquee_icon2 |  image_url }}"
+         alt="{{ block.settings.marquee_icon2.alt }}"
+         class="w-[40px] h-[40px] lg:w-[80px] lg:h-[80px]"
+         width="50"
+         height="50"
+       >
+     </div>
+   </li>
+ {% endfor %}
+</ul>

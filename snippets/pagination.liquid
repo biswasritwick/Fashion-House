@@ -1,9 +1,9 @@
 {% if pagination.pages > 1 %}
-  <div class="flex justify-center mt-5 pagination_main">
+  <div class="flex justify-center mt-5 pagination_main {% if settings.theme_style == "style2" %}pagi-2{% endif %}">
     <nav>
       <ul class="flex list-style-none items-center">
         {% if pagination.previous %}
-          <li>
+          <li class="prev">
             <a
               rel="nofollow"
               href="{{ pagination.previous.url }}"
@@ -13,27 +13,27 @@
           </li>
         {% endif %}
 
-        <li class="relative py-2 px-10 font-normal text-base flex gap-6">
+        <li class="relative py-2 px-10 font-normal text-base flex gap-6 numbers">
           {% for part in pagination.parts %}
             {% if part.is_link %}
               <a
                 rel="nofollow"
                 href="{{ part.url }}"
-                class="duration-150 ease-in-out hover:opacity-70 pb-2 cursor-pointer"
+                class="pagi-el duration-150 ease-in-out hover:opacity-70 pb-2 cursor-pointer link"
               >
                 {{- part.title -}}
               </a>
             {% else %}
-              <span class="duration-150 ease-in-out hover:opacity-70 relative flex flex-col items-center gap-2 pb-2 px-1">
+              <span class="pagi-el pagi-active duration-150 ease-in-out hover:opacity-70 relative flex flex-col items-center justify-center gap-2 pb-2 px-1">
                 {{- part.title -}}
-                <span class="h-1 w-full background-font-color rounded-lg absolute bottom-0 left-0"></span>
+                <span class="h-1 w-full background-font-color rounded-lg absolute bottom-0 left-0 line"></span>
               </span>
             {% endif %}
           {% endfor %}
         </li>
 
         {% if pagination.next %}
-          <li>
+          <li class="next">
             <a rel="nofollow" class="duration-150 ease-in-out hover:opacity-80" href="{{ pagination.next.url }}">
               {% render 'icon-swiper', class: 'w-7 h-7' %}
             </a>

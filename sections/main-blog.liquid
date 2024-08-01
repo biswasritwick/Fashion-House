@@ -5,6 +5,20 @@
   .card-list .article_card_main:hover .article_card_image img{
     filter: grayscale(1);
   }
+
+  #{{ section.id }} *{
+    color:{{ section.settings.content_color }} !important;
+  }
+
+  #{{ section.id }} .article_card_main{
+    border-color:{{ section.settings.content_color | color_modify: 'alpha', 0.5 }} !important;
+    transition: .3s ease;
+  }
+
+  #{{ section.id }} .article_card_main:hover{
+    outline-color:{{ section.settings.content_color | color_modify: 'alpha', 1 }} !important;
+  }
+
   @media only screen and (min-width: 1200px){
     {% if section.settings.post_row_limit != 1 %}
     .card-box .card-list:nth-child(even){
@@ -12,6 +26,15 @@
     }
     {% endif %}
   }
+
+  {% if settings.theme_style == 'style2' %}
+    @media only screen and (max-width: 1280px){
+      .{{ section.id }} .section-title h3{
+      margin-bottom: 0.5rem !important;
+      }
+    }
+  {% endif %}
+
   @media only screen and (max-width: 980px){
     #home-blog{
       margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
@@ -20,10 +43,12 @@
     }
   .article_card_main:hover{
     box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
-    outline: 2px solid;
+    outline: 1px solid var(--global-font-color) ;
+
   }
 {% endstyle %}
 <section
+  id="{{ section.id }}"
   class="home-blog h-full scrollbar-none"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
@@ -31,12 +56,11 @@
     {% if blog != blank %}
       <div class="relative product-grid-view-inner">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
-
         <div class="flex-container grid grid-cols-12">
-          <div class="2xl:col-span-6 xl:col-span-5 col-span-12 my-10 relative flex xl:justify-start justify-center">
-            <div class="w-full home_blog_left xl:pr-5 sticky top-[40%] left-0 h-fit">
+          <div class="{% if settings.theme_style == 'style2' %} xl:order-2 order-none {% endif %}  2xl:col-span-6 xl:col-span-5 col-span-12 mt-10 mb-2 relative flex xl:justify-start justify-center">
+            <div class="w-full home_blog_left xl:pr-5 sticky top-[80px] left-0 h-fit {% if settings.theme_style == 'style2' %} flex items-end flex-col justify-between{% endif %}">
               <h3
-                class="mb-5 lg:max-w-full max-w-xl xl:text-left text-center lg:mx-0 mx-auto"
+                class="{{ section.settings.heading_size }} mb-5 lg:max-w-full max-w-xl xl:text-left !leading-none text-center lg:mx-0 mx-auto {% if settings.theme_style == 'style2' %} xl:w-[80%] {% endif %}"
                 style="color:{{ section.settings.content_color }}"
               >
                 {{ section.settings.section_title }}
@@ -147,6 +171,26 @@
       "label": "t:section.home-blog.settings.sticky_content.label",
       "info": "t:section.home-blog.settings.sticky_content.info",
       "default": "Read what excites you more, visit our blog"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:section.home-blog.settings.heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        }
+      ],
+      "default": "h3"
     },
     {
       "type": "color",

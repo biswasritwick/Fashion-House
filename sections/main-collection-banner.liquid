@@ -1,36 +1,87 @@
+{% style %}
+    .{{ section.id }} .collection-title *{
+      text-align:center;
+      margin-bottom:0px;
+      z-index:50;
+    }
+
+    .{{ section.id }}{
+      margin-top:{{ section.settings.section_margin_top }}px;
+      margin-bottom:{{ section.settings.section_margin_bottom }}px;
+    }
+
+  @media screen and (max-width:980px){
+     .{{ section.id }} .collection-title *{
+      text-align:left;
+      margin-bottom:20px;
+     }
+     .{{ section.id }}{
+      margin-top:{{ section.settings.section_margin_top | divided_by: 2 }}px;
+      margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
+    }
+  }
+
+  .{{ section.id }} .collection-banner *{
+    color:{{ section.settings.content_color }} !important;
+  }
+{% endstyle %}
+
 <section
-  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
+  class="{{ section.id }}"
   id="productBanner"
 >
   {% if request.path == routes.all_products_collection_url %}
-    {% render 'breadcrumb' %}
-    {% if section.settings.image1 == blank and section.settings.image2 == blank %}
-      {% assign noCol = true %}
+    {% if settings.theme_style == "style1" %}
+      {% render 'breadcrumb' %}    
     {% endif %}
-    <div class="{% if settings.container == 'boxed' %}container {% else %}container-fluid{% endif %} mx-auto">
-      <div class="relative mt-5 lg:mt-10">
-        {% if noCol != true %}
-          <div class="lg:absolute lg:left-0 lg:top-0 w-full lg:h-full flex items-center justify-center text-center mb-0 z-50">
-            <h2>{{ section.settings.title }}</h2>
-          </div>
+    {% if section.settings.image1 == blank and section.settings.image2 == blank %}
+      {% assign no_col = true %}
+    {% endif %}
+    <div class="{% if settings.theme_style == "style1" %}{% if settings.container == 'boxed' %}container {% else %}container-fluid{% endif %}{% endif %} mx-auto collection-banner ">
+      <div class="relative {% if settings.theme_style == "style1" %}mt-5 lg:mt-10{% endif %} h-full overflow-hidden">
+      {% if settings.theme_style == "style1" %}
+        <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center text-center mb-0 z-50">
+          {% if no_col != true %}
+            <div>
+              {{ section.settings.title }}
+              </div>
+              {% else %}
+              <span class="collection-title">
+                {{ section.settings.title }}
+                </span>
+              {% endif %}
+              </div>
         {% else %}
-          <h3 class="lg:text-center mb-5 lg:mb-0 z-50">{{ section.settings.title }}</h3>
-        {% endif %}
+        <div class="mx-auto absolute left-0 top-0 w-full h-full flex items-center justify-center text-center mb-0 z-50">
+        <div class="{% if settings.container == 'boxed' %}container {% else %}container-fluid{% endif %} mx-auto">
+          {% if no_col != true %}
+            <div>
+              {{ section.settings.title }}
+            </div>
+  {% else %}
+    <span class="collection-title">
+      {{ section.settings.title }}
+    </span>
+  {% endif %}
+        </div>
+        </div>
+      {% endif %}
+       
         <div class="grid grid-cols-12 gap-5 lg:gap-10">
           {% if section.settings.image1 == blank or section.settings.image2 == blank %}
-            {% assign singleCol = true %}
+            {% assign single_col = true %}
           {% endif %}
           {% if section.settings.image1 != blank %}
-            <div class="{% if singleCol == true %}col-span-12{% else %}col-span-12 lg:col-span-6{% endif %}">
+            <div class=" {% if single_col == true %} col-span-12 {% else %}col-span-12 lg:col-span-6{% endif %}">
               <figure class="w-full relative">
-                {% if singleCol == true %}
+                {% if single_col == true %}
                   <span class="absolute left-0 top-0 w-full h-full bg-white opacity-20 z-20"></span>
                 {% endif %}
                 {{
                   section.settings.image1
                   | image_url: width: 1000
                   | image_tag:
-                    class: 'object-cover w-full h-[400px] lg:h-[800px] object-top relative',
+                    class: 'object-cover w-full h-[400px] lg:h-[800px] object-bottom relative',
                     widths: '165, 360, 535, 750, 1070',
                     sizes: '(max-width:640px) 250px, 100'
                 }}
@@ -38,16 +89,16 @@
             </div>
           {% endif %}
           {% if section.settings.image2 != blank %}
-            <div class="{% if singleCol == true %}col-span-12{% else %}col-span-12 lg:col-span-6 lg:mt-[200px]{% endif %}">
+            <div class="{% if single_col == true %}col-span-12{% else %}col-span-12 lg:col-span-6 lg:mt-[200px]{% endif %}">
               <figure class="w-full relative">
-                {% if singleCol == true %}
+                {% if single_col == true %}
                   <span class="absolute left-0 top-0 w-full h-full bg-white opacity-20 z-20"></span>
                 {% endif %}
                 {{
                   section.settings.image2
                   | image_url: width: 1000
                   | image_tag:
-                    class: 'object-cover w-full h-[400px] lg:h-[800px] object-top relative',
+                    class: 'object-cover w-full h-[400px] lg:h-[800px] object-bottom relative',
                     widths: '165, 360, 535, 750, 1070',
                     sizes: '(max-width:640px) 250px, 100'
                 }}
@@ -59,17 +110,17 @@
     </div>
 
   {% else %}
-    <div class="w-full">
+    <div class="w-full collection-banner">
       <figure class="relative w-full h-screen">
         {{
           collection.featured_image
           | image_url: width: 1500
           | image_tag:
-            class: 'w-full h-full object-cover object-top brightness-90',
+            class: 'w-full h-full object-cover object-bottom brightness-90',
             widths: '165, 360, 535, 750, 1070, 1500'
         }}
-        <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center">
-          <h2 class="!text-white">{{ collection.title | escape }}</h2>
+        <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center lg:py-20 py-10">
+          <h2 class="!text-white !leading-none !text-center {{ section.settings.heading_size }}">{{ collection.title | escape }}</h2>
         </div>
       </figure>
     </div>
@@ -101,14 +152,40 @@
       "unit": "px"
     },
     {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:section.main-collection-banner.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:section.main-collection-banner.settings.heading_size.options.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:section.main-collection-banner.settings.heading_size.options.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:section.main-collection-banner.settings.heading_size.options.h4"
+        }
+      ],
+      "default":"h2"
+    },
+    {
       "type": "header",
       "content": "t:section.main-collection-banner.settings.all_collection_page"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:section.main-collection-banner.settings.title",
-      "default": "Shop"
+      "default": "<h2>Shop</h2>"
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "label": "t:section.main-collection-banner.settings.content_color",
+      "default": "#fff"
     },
     {
       "type": "image_picker",
@@ -127,9 +204,9 @@
       "settings": {
         "section_margin_top": 0,
         "section_margin_bottom": 40,
-        "title": "Shop",
-        "image1": "shopify:\/\/shop_images\/image1.jpg",
-        "image2": "shopify:\/\/shop_images\/image2.jpg"
+        "title": "<h2>Shop</h2>",
+        "image1": "shopify:\/\/shop_images\/home-banner.jpg",
+        "image2": "shopify:\/\/shop_images\/gardening-banner.jpg"
       }
     }
   ]

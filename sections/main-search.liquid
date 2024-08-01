@@ -10,6 +10,9 @@
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px;
    }
   }
+  #search_filters summary{
+    background-image:url('{{ 'icon_arrow.svg' | asset_url }}');
+  }
 {% endstyle %}
 
 <section class="{{ section.id }}">
@@ -17,12 +20,24 @@
     class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto px-0"
     id="searchProductGrid"
   >
-    <div class="flex flex-col items-center sm:px-0">
-      <h3 class="sm:text-[40px] text-[30px] font-normal leading-none mb-[30px]">
+    {% style %}
+      .searchHead h3{
+        font-size: {{ section.settings.heading_font }}px !important;
+      }
+
+      @media screen and (max-width: 640px){
+        .searchHead h3{
+        font-size: calc({{ section.settings.heading_font }}px / 2) !important;
+      }
+      }
+    {% endstyle %}
+    <div class="flex flex-col searchHead items-center sm:px-0">
+      <h3 class="font-normal leading-none mb-[30px]">
         {{ 'main-search.search_products' | t }}
       </h3>
 
-      <div class="w-full container mx-auto"
+      <div
+        class="w-full container mx-auto"
         x-data="
           {
             loading: false
@@ -75,8 +90,8 @@
       {% paginate search.results by 9 %}
         {% if search.results_count == 0 %}
           <div class="flex flex-col items-center gap-[15px] my-[40px]">
-            {% render 'icon-empty-search', class: 'w-[120px] stroke' %}
-            <h3 class="leading-none font-medium">{{ 'main-search.not_found' | t }}</h3>
+            {% render 'icon-empty-search', class: 'w-[80px] h-auto stroke' %}
+            <h3 class="leading-none font-medium !text-[30px] sm:!text-[40px]">{{ 'main-search.not_found' | t }}</h3>
             <p class="text-center !text-lg">
               {{ 'main-search.search_term' | t }}
               <span>"{{ search.terms }}"</span>
@@ -84,7 +99,7 @@
           </div>
         {% else %}
           <div class="flex justify-center my-[30px]">
-            <h5>
+            <h5 class="!text-[20px] sm:!text-[24px]">
               {{ search.results.size }}
               {{ 'main-search.results' | t }}
               <span>"{{ search.terms }}"</span>
@@ -92,6 +107,12 @@
           </div>
 
           <div class="flex result-filter-box">
+              {% style %}
+                .result-filter-box {
+                  border-top: 1px solid var(--global-border-color);
+                  border-bottom: 1px solid var(--global-border-color);
+                }
+              {% endstyle %}          
             {% if section.settings.search_filter == true %}
               <div class="search_filter_modal shrink-0" id="search-filter-modal">
                 <aside class="md:max-w-[420px] w-full h-full">
@@ -107,8 +128,8 @@
                 aria-controls="search-filter-modal"
               >
                 {% render 'icon-filter' %}
-                <span class="font-semibold text-lg">Filter:</span>
-              </button>              
+                <span class="font-semibold text-lg !capitalize">{{ 'main-collection.filter' | t }}:</span>
+              </button>
               {% case settings.search_only %}
                 {% when 'product' %}
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] search-grid">
@@ -136,7 +157,7 @@
                   {% endfor %}
 
                   {% if hasArticles %}
-                    <h3 class="sm:text-left text-center uppercase font-semibold">Blog</h3>
+                    <h3 class="sm:text-left text-center uppercase font-semibold search_heading">Blog</h3>
                   {% endif %}
 
                   <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
@@ -158,26 +179,26 @@
 
                 {% when 'product_page' %}
                   <div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
-                    {% for item in search.results %}
-                      {% if item.object_type == 'product' %}
-                        {% render 'product-item' with product: item %}
-                      {% endif %}
-                    {% endfor %}
-                  </div>
-                  <ul class="list-none mt-[20px] flex flex-col gap-[10px]">
-                    {%- for item in search.results -%}
-                      {% if item.object_type == 'page' %}
-                        <li>
-                          <a class="hover:opacity-90 duration-150 ease-in-out" href="{{ item.url }}">
-                            <h3>
-                              {{- item.title -}}
-                            </h3>
-                          </a>
-                        </li>
-                      {% endif %}
-                    {%- endfor -%}
-                  </ul>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
+                      {% for item in search.results %}
+                        {% if item.object_type == 'product' %}
+                          {% render 'product-item' with product: item %}
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                    <ul class="list-none mt-[20px] flex flex-col gap-[10px]">
+                      {%- for item in search.results -%}
+                        {% if item.object_type == 'page' %}
+                          <li>
+                            <a class="hover:opacity-90 duration-150 ease-in-out" href="{{ item.url }}">
+                              <h3>
+                                {{- item.title -}}
+                              </h3>
+                            </a>
+                          </li>
+                        {% endif %}
+                      {%- endfor -%}
+                    </ul>
                   </div>
                 {% when 'product_page_article' %}
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
@@ -198,7 +219,7 @@
                     {% endfor %}
 
                     {% if hasArticles %}
-                      <h3 class="sm:text-left text-center uppercase font-semibold">Blog</h3>
+                      <h3 class="sm:text-left text-center uppercase font-semibold search_heading">Blog</h3>
                     {% endif %}
 
                     <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
@@ -218,7 +239,7 @@
                       {%- endfor -%}
                     </ul>
                   </div>
-                  <div>
+                  <div class="search_pages">
                     {% assign hasPages = false %}
                     {% for item in search.results %}
                       {% if item.object_type == 'page' %}
@@ -227,9 +248,9 @@
                       {% endif %}
                     {% endfor %}
                     {% if hasPages %}
-                      <h3 class="sm:text-left text-center uppercase font-semibold">Pages</h3>
+                      <h3 class="sm:text-left text-center uppercase font-semibold search_heading">Pages</h3>
                     {% endif %}
-                    <ul class="list-none flex flex-col gap-[10px]">
+                    <ul class="list-none flex flex-col gap-5">
                       {%- for item in search.results -%}
                         {% if item.object_type == 'page' %}
                           <li>
@@ -280,6 +301,20 @@
       "step": 10,
       "unit": "px",
       "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Heading Text"
+    },
+    {
+      "type": "range",
+      "id": "heading_font",
+      "label": "Heading Font Size",
+      "max": 100,
+      "min": 20,
+      "step": 5,
+      "unit": "px",
+      "default": 40
     }
   ]
 }

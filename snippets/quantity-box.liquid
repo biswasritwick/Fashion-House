@@ -22,7 +22,7 @@
         name="{% if name != blank %}{{ name }}{% else %}quantity{% endif %}"
         value="{% if value != blank %}{{ value }}{% else %}1{% endif %}"
         min="1"
-        max="{{ product.selected_or_first_available_variant.inventory_quantity }}"
+        max="{{ product.selected_or_first_available_variant.inventory_quantity | at_least: 0 }}"
       >
       <label for="{{ id }}" class="!text-[0px]">Quantity</label>
     </div>

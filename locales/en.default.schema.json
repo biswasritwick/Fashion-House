@@ -9,6 +9,13 @@
         "name": "Apps wrapper"
       }
     },
+    "announcement-bar":{
+      "name":"Announcement Bar",
+      "settings":{
+        "margin_top":"Margin top",
+        "margin_bottom":"Margin bottom",
+      }
+    },
     "hero-section": {
       "name": "Slideshow",
       "settings": {
@@ -21,6 +28,13 @@
           "center": "Center",
           "right": "Right"
         },
+        "slider_direction":{
+          "label":"Slider direction",
+          "options":{
+            "vertical":"Vertical",
+            "horizontal":"Horizontal"
+          }
+        },
         "overlay_color": "Overlay color",
         "overlay_opacity": "Overlay opacity"
       },
@@ -29,7 +43,9 @@
         "video": "Video",
         "settings": {
           "title": "Heading",
+          "description": "Description",
           "color": "Text color",
+          "card_featured_image": "Featured image",
           "card_background": "Background image",
           "button": "Button label",
           "button_url": "Button link",
@@ -92,7 +108,8 @@
         "featured_image": {
           "name": "Image",
           "settings": {
-            "image": "Section image",
+            "image": "Style 1 image",
+            "image_style2": "Style 2 image",
             "png": ".png recommended"
           }
         },
@@ -157,6 +174,25 @@
         "name": "Image banner"
       }
     },
+    "image-grid":{
+      "name":"Image Grid",
+      "settings":{
+        "margin_top":"Section margin top",
+        "margin_bottom":"Section margin bottom",
+      },
+      "blocks":{
+        "card":{
+          "name":"Card",
+          "settings":{
+            "card_heading":"Heading",
+            "card_para":"Card Paragraph",
+            "image":"Card Image",
+            "button_text":"Button Text",
+            "url":"Button URL",
+          }
+        }
+      }
+    },
     "main-addresses": {
       "name": "Customer account",
       "settings": {
@@ -188,6 +224,15 @@
         "enable_author": "Show author",
         "enable_button": "Show button",
         "enable_review": "Show review section",
+        "heading_size": {
+          "label":"Heading size",
+          "options":{
+            "h2":"Heading 2",
+            "h3":"Heading 3",
+            "h4":"Heading 4",
+            "h5":"Heading 5",
+          }
+        },
         "submit_button": "Button label"
       },
       "blocks": {
@@ -284,6 +329,15 @@
       "settings": {
         "section_margin_top": "Margin top",
         "section_margin_bottom": "Margin bottom",
+        "content_color": "Content color",
+        "heading_size": {
+          "label":"Heading size",
+          "options":{
+            "h2":"Heading 2",
+            "h3":"Heading 3",
+            "h4":"Heading 4"
+          }
+        },
         "all_collection_page": "All Collections Page",
         "title": "Heading",
         "image1": "First image",
@@ -334,6 +388,13 @@
           "label": "Heading style",
           "style_1": "Style 1",
           "style_2": "Style 2"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options": {
+            "h4":"Heading 4",
+            "h5":"Heading 5",
+          }
         },
         "section_heading": "Heading",
         "border_top": "Show border top",
@@ -439,6 +500,8 @@
         },
         "section_margin_top": "Margin top",
         "section_margin_bottom": "Margin bottom",
+        "enable_banner": "Enable banner style",
+        "header_style": "Choose header style",
         "heading": {
           "label": "Heading",
           "placeholder": "Heading text"
@@ -488,7 +551,8 @@
       "name": "Newsletter pop-up",
       "settings": {
         "enable_modal": "Show pop-up",
-        "image": "Image"
+        "image": "Image",
+        "modal_bg":"Modal background"
       },
       "blocks": {
         "title": {
@@ -589,6 +653,7 @@
       "name": "Main Product",
       "settings": {
         "section_margin_top": "Margin top",
+        "enable_borders": "Enable borders",
         "section_margin_bottom": "Margin bottom",
         "products_per_row": "Products per row",
         "stickey_bar": "Sticky bar",
@@ -836,7 +901,12 @@
         "video_url": "URL",
         "container_height": "Section height",
         "margin_top": "Margin top",
-        "margin_bottom": "Margin bottom"
+        "margin_bottom": "Margin bottom",
+        "mute_video":"Mute Video",
+        "enable_card":{
+          "label":"Enable video card",
+          "info":"Enables a card that displays information with your video",
+        }
       },
       "presets": {
         "name": "Video"
@@ -914,6 +984,10 @@
           "label": "Select background image",
           "info": "If this option is left blank, above background color will be enabled"
         },
+        "content_image": {
+          "label": "Select logo image",
+          "info": "logo image"
+        },
         "text_content": "Text"
       },
       "presets": {
@@ -975,6 +1049,47 @@
         }
       }
     },
+    "focal-banner2":{
+      "name":"Focal Banner 2",
+      "settings":{
+        "effect":"Background Effect",
+        "bg_image":"Background image",
+        "image":"Primary Image",
+      },
+      "blocks":{
+        "focal_point":{
+          "name":"Focal Point",
+          "settings":{
+            "accent":"Accent Color",
+            "focal_image":{
+              "label":"Focal Image",
+              "info":"Please make sure you use the exact same image as sections 'Primary Image' but change file name",
+            },
+            "featured_product":"Featured Product"
+          }
+        },
+        "marquee_block":{
+          "name":"Marquee Block",
+          "settings":{
+            "header":{
+              "marquee":"Marquee"
+            },
+            "marquee_speed":"Marquee Speed",
+            "marquee_direction":{
+              "label":"Marquee Direction",
+              "options":{
+                "left":"Left",
+                "right":"Right"
+              }
+            },
+            "marquee_text1":"Marquee Text 1",
+            "marquee_icon1":"Marquee Icon 1",
+            "marquee_text2":"Marquee Text 2",
+            "marquee_icon2":"Marquee Icon 2",
+          }
+        }
+      }
+    },
     "breadcrumb": {
       "name": "Breadcrumb",
       "settings": {
@@ -994,7 +1109,9 @@
         "cart_content_color": "Cart content color",
         "cart_bg": "Cart background color",
         "cart_total_bg": "Card background color",
-        "cart_total_content": "Card content color"
+        "cart_total_content": "Card content color",
+        "cart_scrollbar_bg": "card scrollbar background color",
+        "enable_border": "Enable bottom border",
       }
     },
     "collection-banner": {
@@ -1037,6 +1154,15 @@
         "padding": "Section height",
         "collection": "Collection",
         "background_color": "Background color",
+        "variant_type": {
+          "label":"Display variant type",
+          "options":{
+            "Size":"Size",
+            "Color":"Color",
+            "Material":"Material",
+          }
+        },
+        "heading_color": "Heading color",
         "product_view": {
           "label": "Product view",
           "options": {
@@ -1088,12 +1214,14 @@
       "name": "Footer",
       "settings": {
         "margin_top": "Margin top",
+        "footer_padding": "Footer Padding",
         "border_top": "Show border",
+        "footer_title": "Footer title",
         "description": "Show footer address",
         "footer_menu": "Featured menu",
+        "enable_lines": "Enable line dividers in footer section",
         "background_color": "Footer background color",
         "content_color": "Footer content color",
-        "footer_title": "Footer title",
         "enable_follow_on_shop": "Show follow on shop button"
       },
       "blocks": {
@@ -1122,7 +1250,8 @@
       "name": "Quickview",
       "settings": {
         "bg_color": "Modal background color",
-        "content_color": "Modal content color"
+        "content_color": "Modal content color",
+        "hover_color": "Hover background color"
       }
     },
     "instagram": {
@@ -1148,19 +1277,39 @@
     "header": {
       "name": "Header",
       "settings": {
+        "header_style": "Header Style",
         "header_height": "Height",
         "margin_bottom": "Margin bottom",
         "sticky_header": "Enable sticky header",
-        "header_bg": "Background color",
-        "header_bg_opacity": "Opacity",
+        "header_logo_style": {
+          "label":"Header logo style",
+          "options":{
+            "center":"Center",
+            "left":"Left",
+          }
+        },
+        "header_accent": "Accent Color",
+        "header_gradient": "Header Background Gradient",
+        "header_bg_opacity": "Hamburger Background Opacity",
         "header_bg_blur": "Background blur",
         "hamburger_img": "Mobile logo",
+        "header_width": {
+          "label":"Header Width",
+          "options": {
+            "small":"Small",
+            "medium":"Medium",
+            "full_width":"Full Width",
+          }
+        },
+        "header_logo_align": "Logo Align",
+        "header_radius": "Header Border Radius",
         "header_content_color": "Content color",
+        "hamburger_content_color": "Hamburger Content color",
         "logo_overlay": {
           "label": "Show logo overlay",
           "info": "Will apply an overlay to logo in header on hover or sticky"
         },
-        "Responsive_link_icons": "Tag logo",
+        "responsive_link_icons": "Responsive Links - Icons",
         "link_icon_1": "Logo for first menu item",
         "link_icon_2": "Logo for second menu item",
         "link_icon_3": "Logo for third menu item",
@@ -1275,14 +1424,30 @@
         },
         "section_margin_top": "Margin top",
         "section_margin_bottom": "Margin bottom",
+        "bg_image": "Background Image",
         "background_color": "Select background color",
         "featured_blog": "Featured blog",
         "sticky_content": {
-          "label": "Text",
+          "label": "Heading",
           "info": "Display sticky content only when number of blogs in a row is minimum two and the product show settings are set to grid."
+        },
+        "heading_size":{
+          "label":"Heading size",
+          "options":{
+            "h2":"Heading 2",
+            "h3":"Heading 3",
+            "h4":"Heading 4"
+          }
         },
         "content_color": "Content color",
         "show_date": "Show date",
+        "content_align": {
+          "label":"Content Align",
+          "options":{
+            "left":"Left",
+            "right":"Right"
+          }
+        },
         "show_author": "Show author",
         "post_row_limit": "Blog per row",
         "product_view": {
@@ -1315,6 +1480,9 @@
         "reverse_direction": "Reverse direction",
         "background_color": "Background color",
         "content_color": "Content color",
+        "marquee_style": {
+          "label": "Marquee style",
+        },
         "marquee_speed": "Marquee speed"
       },
       "blocks": {

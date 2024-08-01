@@ -41,25 +41,32 @@ function quickMoneyFormat(cents, format) {
 
     return formatString.replace(placeholderRegex, value);
 };
+async function quickviewOpen(bool){
+   return bool;
+}
 
 let btns = document.querySelectorAll(".quick_view_btn")
 btns.forEach(btn => {
-    btn.addEventListener("click", (e) => {
+    btn.addEventListener("click", async (e) => {
         let quickViewModal = document.querySelector("#quickView")
         let product = btn.getAttribute("data-handle")
         if (product) {
+            await quickView(product)
             quickViewModal.classList.add("quickview_active")
-            quickView(product)
         }
     })
 })
+
+let quickOpen = false
 
 async function quickView(product_handle) {
     const response = await fetch('/products/' + product_handle + '.js');
     const product = await response.json();
 
+    quickOpen = true
     let quickViewModal = document.querySelector("#quickView")
     let format = quickViewModal.getAttribute("data-money-quickview")
+    quickViewModal.setAttribute("data-id",product.id)
     let form = quickViewModal.querySelector("form")
     let title = quickViewModal.querySelector(".product_title")
     let description = quickViewModal.querySelector(".product_description")
@@ -71,7 +78,13 @@ async function quickView(product_handle) {
     let compareAtPrice = ""
     let optionsList = quickViewModal.querySelector(".product_options_list")
     form.setAttribute("id", `product_form_${product.id}`)
-    title.innerText = product.title
+    let newTitle
+    if(product.title.length > 40){
+       newTitle = `${product.title.substring(0, 40)}...`
+    }else{
+        newTitle = product.title
+    }
+    title.innerText = newTitle
     quantity.setAttribute("max", 100)
     function removeTags(str) {
         if ((str === null) || (str === ''))
@@ -227,15 +240,18 @@ async function quickView(product_handle) {
     img.setAttribute("src", `${product.featured_image}`)
 }
 
+
 let modalClose = document.querySelector("#quickView .modal-close")
 modalClose.addEventListener("click", (e) => {
     let quickViewModal = document.querySelector("#quickView")
     quickViewModal.classList.remove("quickview_active")
+    quickOpen = false
 })
 
 window.addEventListener("keyup", (e) => {
     let quickViewModal = document.querySelector("#quickView")
     if (e.key == "Escape" && quickViewModal.classList.contains("quickview_active")) {
         quickViewModal.classList.remove("quickview_active")
+        quickOpen = false
     }
 })

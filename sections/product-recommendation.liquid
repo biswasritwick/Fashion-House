@@ -1,4 +1,6 @@
-<section class="product-recommendations" style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
+<section
+  class="product-recommendations"
+  style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
   data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4&intent={{ section.settings.product_type }}"
 >
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
@@ -8,14 +10,14 @@
       {% endif %}
     >
       {%- if recommendations.performed and recommendations.products_count > 0 -%}
-        <div class="product-recommendations-inner pt-0 xl:pt-10">
+        <div class="product-recommendations-inner pt-0 xl:pt-10 relative">
           {% liquid
             assign product_view = section.settings.product_view
             assign items_number = section.settings.items_number
             assign items_row = section.settings.post_row_limit | plus: 0
           %}
           {% if product_view == 'grid' %}
-            <h2 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-center">
+            <h2 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-center {{ section.settings.font_size }}">
               {{ section.settings.section_title }}
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 {% case items_row %}{% when '1' %}lg:grid-cols-1{% when '2' %}lg:grid-cols-2{% when '3' %}lg:grid-cols-3{% when '4' %}lg:grid-cols-4{% endcase %}  gap-[20px]">
@@ -28,15 +30,21 @@
               {%- endfor -%}
             </div>
           {% elsif product_view == 'slider' %}
-            <h2 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-center">
-              {{ section.settings.section_title }}
-            </h2>
+            {% if section.settings.style_picker == 'style-1' %}
+              <h2 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-center">
+                {{ section.settings.section_title }}
+              </h2>
+            {% else %}
+              <h4 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-left absolute left-4 sm:top-[3%] top-[4%] {{ section.settings.font_size }} ">
+                {{ section.settings.section_title }}
+              </h4>
+            {% endif %}
             <div
               class="swiper recommendedSwiper"
               data-count="{{ items_row }}"
               id="recommendations-swiper"
             >
-              <div class="swiper-wrapper sm:pb-10 pb-16">
+              <div class="swiper-wrapper {%  if section.settings.style_picker == 'style-2' %} pt-[6rem] {% endif %} sm:pb-10 pb-16">
                 {% for product in recommendations.products limit: items_number %}
                   {% if product.available %}
                     <div class="swiper-slide">
@@ -46,15 +54,26 @@
                 {%- endfor -%}
               </div>
 
-              {% if section.settings.slider_arrows %}
-                <div class="absolute sm:top-[40%] sm:right-0 slider-5 flex w-full items-center sm:gap-5 justify-between top-[40%]">
-                  <div class="swiper-button-prev !relative">
-                    {% render 'btn-swiper', class: 'rotate-180' %}
+              {% if section.settings.slider_arrows == true %}
+                {% if section.settings.style_picker == 'style-1' %}
+                  <div class="absolute sm:top-[40%] sm:right-0 slider-5 flex w-full items-center sm:gap-5 justify-between top-[40%]">
+                    <div class="swiper-button-prev !relative">
+                      {% render 'btn-swiper', class: 'rotate-180' %}
+                    </div>
+                    <div class="swiper-button-next !relative">
+                      {% render 'btn-swiper' %}
+                    </div>
                   </div>
-                  <div class="swiper-button-next !relative">
-                    {% render 'btn-swiper' %}
+                {% elsif section.settings.style_picker == 'style-2' %}
+                  <div class="absolute lg:top-[3%] sm:right-0 slider-5 flex w-full items-center justify-between lg:justify-end sm:gap-[3rem] gap-[3.5rem] top-[50%]">
+                    <div class="swiper-button-prev !relative">
+                      {% render 'btn-swiper', class: 'rotate-180' %}
+                    </div>
+                    <div class="swiper-button-next !relative">
+                      {% render 'btn-swiper' %}
+                    </div>
                   </div>
-                </div>
+                {% endif %}
               {% endif %}
               <div class="swiper-pagination !mt-[60px]"></div>
             </div>
@@ -147,10 +166,46 @@
     },
     {
       "type": "checkbox",
-      "label": "t:section.product-recommendation.settings.slider_arrows.label",
+      "label": "t:section.product-recommendation.settings.slider_arrows == true.label",
       "default": true,
       "id": "slider_arrows",
       "info": "t:section.product-recommendation.settings.slider_arrows.info"
+    },
+    {
+      "type": "select",
+      "id": "style_picker",
+      "label": "Style Picker",
+      "options": [
+        {
+          "label": "Style 1",
+          "value": "style-1"
+        },
+        {
+          "label": "Style 2",
+          "value": "style-2"
+        }
+      ],
+      "default": "style-2"
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "Font Size",
+      "options": [
+        {
+          "label": "header 1",
+          "value": "h2"
+        },
+        {
+          "label": "Header 2",
+          "value": "h3"
+        },
+        {
+          "label": "Header 3",
+          "value": "h4"
+        }
+      ],
+      "default": "h3"
     }
   ]
 }

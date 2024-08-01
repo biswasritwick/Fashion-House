@@ -40,7 +40,10 @@
 
     {% endcase %}
 
-    <div class="swiper collectionCardSwiper" data-count="{{ section.settings.cards_to_show }}">
+    <div
+      class="swiper collectionCardSwiper flex items-center justify-between"
+      data-count="{{ section.settings.cards_to_show }}"
+    >
       <div class="swiper-wrapper">
         {% for block in section.blocks %}
           {% case block.type %}
@@ -54,7 +57,8 @@
                   card_collection: block.settings.collection,
                   section: section,
                   block: block,
-                  image: block.settings.featured_image
+                  image: block.settings.featured_image,
+                  heading_size: section.settings.heading_size
                 %}
               </div>
             {% else %}
@@ -63,10 +67,10 @@
         {% endfor %}
       </div>
       {% if section.settings.slider_arrows == true %}
-        <div class="swiper-button-prev !top-[40%] lg:!top-[50%] !left-0 lg:!left-[10px]">
+        <div class="swiper-button-prev !top-[40%] lg:!top-[50%] !left-[.4rem] lg:!left-[10px]">
           {% render 'btn-swiper', class: 'rotate-180' %}
         </div>
-        <div class="swiper-button-next !top-[40%] lg:!top-[50%] !right-0 lg:!right-[10px]">
+        <div class="swiper-button-next !top-[40%] lg:!top-[50%] !right-[.4rem] lg:!right-[10px]">
           {% render 'btn-swiper' %}
         </div>
       {% endif %}
@@ -114,6 +118,22 @@
       ],
       "default": "style1",
       "label": "t:section.main-collection-card.settings.heading_style.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:section.main-collection-card.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h4",
+          "label": "t:section.main-collection-card.settings.heading_size.options.h4"
+        },
+        {
+          "value": "h5",
+          "label": "t:section.main-collection-card.settings.heading_size.options.h5"
+        }
+      ],
+      "default": "h4"
     },
     {
       "type": "richtext",

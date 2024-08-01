@@ -1,29 +1,15 @@
 {% style %}
-  #product_sticky_main.minimize_sticky {
-    width: 40px;
-    display: flex;
-    height: 40px;
-    bottom: 40px;
-    right: 8px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 100%;
-  }
-  #product_sticky_main.minimize_sticky form {
-    display: none;
-  }
   #product_sticky_main.minimize_sticky .close_sticky {
     transform: rotate(45deg);
     position: relative;
     top: auto;
     right: auto;
+    border-radius:100%;
+    background-color:transparent !important;
   }
   #variant_select_sticky {
     -webkit-appearance: none;
     position: relative;
-  }
-  .rightToggle {
-    right: auto;
   }
   .down-arrow::before {
     content: '';
@@ -34,10 +20,10 @@
     left: 0px;
     width: 100%;
     height: 100%;
-    background: url({{ 'arrow-down.svg' | asset_url }}) no-repeat center right 10px;
+    background: url({{'arrow-down.svg'|asset_url}}) no-repeat center right 10px;
   }
-  .varient-selector #variant_select_sticky{
-    padding: 10px 30px 10px 10px !important;
+  .varient-selector #variant_select_sticky {
+    padding: 10px 30px 10px 15px !important;
   }
   @media screen and (max-width: 1024px) {
     #product_sticky_main {
@@ -48,10 +34,12 @@
 <div
   id="product_sticky_main"
   class="fixed flex justify-center items-center py-[10px] bottom-0 right-0 w-full z-[899]"
-  style="background-color: {{ section.settings.bar_bg }};"
 >
+<span class="absolute left-0 top-0 w-full h-full" style="background-color: {{ section.settings.bar_bg }};"></span>
   <div class="absolute right-5 top-0 flex justify-center items-center h-full iconBox">
-    {% render 'icon-close-thin', class: 'w-4 h-4 cursor-pointer close_sticky z-50 ease-in-out duration-150' %}
+    <button type="button" class="close_dark close_sticky z-50">
+      {% render 'icon-close-thin', class: 'w-4 h-4' %}
+    </button>
   </div>
   {% form 'product', product, class: 'w-full relative' %}
     <div class="container mx-auto flex items-center 2xl:justify-evenly justify-between gap-5">
@@ -71,7 +59,10 @@
           <h6 class="!text-lg">
             {{ product.title }}
           </h6>
-          <p>
+          <p data="flex ">
+            <span class="line-through compared_price mr-4 ">
+              {{- product.selected_or_first_available_variant.compare_at_price | money_with_currency -}}
+            </span>
             {{ product.selected_or_first_available_variant.price | money_with_currency }}
           </p>
         </div>
@@ -85,7 +76,7 @@
             value="{{ product.selected_or_first_available_variant.id }}"
           >
           <div class="relative inline-flex overflow-hidden form-radius down-arrow">
-            <select name="id" id="variant_select_sticky" class="!h-[48px] min-w-[208px] !border-none z-20 relative">
+            <select name="id" id="variant_select_sticky" class="!h-[48px] min-w-[240px] !border-none z-20 relative">
               {% for variant in product.variants %}
                 <option
                   value="{{ variant.id }}"
@@ -112,6 +103,7 @@
                 {% render 'icon-minus' %}
               </button>
               <input
+                id=" nofocus-input "
                 class="quantity max-w-[40px] !border-none !bg-transparent h-full !m-0 relative z-20"
                 type="number"
                 name="{% if name != blank %}{{ name }}{% else %}quantity{% endif %}"
@@ -168,6 +160,5 @@
   let closeSticky = document.querySelector('.close_sticky');
   closeSticky.addEventListener('click', (e) => {
     document.querySelector('#product_sticky_main').classList.toggle('minimize_sticky');
-    document.querySelector('.iconBox').classList.toggle('rightToggle');
   });
 </script>

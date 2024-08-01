@@ -164,7 +164,9 @@ document.querySelectorAll(".trash-item").forEach(remove => {
         }
         item.remove();
       }
-    })
+    }).catch(error => {
+      console.error('Error updating quantity:', error);
+    });
   })
 })
 
@@ -208,6 +210,7 @@ if (note) {
 }
 
 function changeItemQuantity(key, quantity) {
+  
   axios.post("/cart/change.js", {
     id: key,
     quantity
@@ -226,8 +229,6 @@ function changeItemQuantity(key, quantity) {
       if (item) {
         itemPrice = cartMoneyFormat(item.final_line_price, format)
         document.querySelector(`[data-key="${key}"] .line_item_price`).textContent = itemPrice
-      } else {
-        document.querySelector(`.cart-item-main[data-key="${key}"]`).remove()
       }
       freeDelivery(res.data.total_price, format)
       document.querySelector("#total-price").textContent = totalPrice
@@ -250,7 +251,9 @@ function changeItemQuantity(key, quantity) {
 
     }
 
-  })
+  }).catch(error => {
+    console.error('Error updating quantity:', error);
+  });
 }
 
 
