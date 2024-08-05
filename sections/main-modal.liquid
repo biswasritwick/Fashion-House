@@ -31,11 +31,11 @@
               {% if section.settings.image != blank %}
                 {{
                   section.settings.image
-                  | image_url: width: 1500
+                  | image_url: width: 500
                   | image_tag:
                     loading: 'lazy',
-                    sizes: '100',
-                    widths: '165, 360, 535, 750, 1070, 1500',
+                    sizes: '(min-width: 768px) 300px, 50vw',
+                    widths: '165, 360, 535, 750, 1070',
                     class: 'w-full bottom-0 left-0 object-contain h-fit'
                 }}
               {% else %}

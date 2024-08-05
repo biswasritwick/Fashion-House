@@ -454,8 +454,8 @@
           {%- if settings.logo_header != blank -%}
             {{
               settings.logo_header
-              | image_url: width: 700
-              | image_tag: widths: '250, 500', sizes: '(min-width:540px) 250px, 100vw', alt: shop.name,
+              | image_url: width: 500
+              | image_tag: widths: '250, 500', sizes: '(min-width:540px) 250px, 50vw', alt: shop.name,
               class: 'max-md:max-w-[150px] max-sm:max-w-[120px] max-md:mx-auto'
             }}
             {{ shop.name }}
