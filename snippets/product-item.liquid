@@ -489,6 +489,9 @@
                           if(colorArr.length > 0){
                             label.style.backgroundColor = `${colorArr[index].colorVal}`
                           }
+                         if(!colorArr[index].colorVal){
+                          label.classList.add("default_color")
+                         }
                       })
                   }
                 })

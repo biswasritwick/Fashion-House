@@ -107,7 +107,7 @@
     </div>
 
     {% if section.settings.marquee_style == 'style-1' %}
-      <div class="tilt flex items-center overflow-x-hidden gap-7 overflow-hidden {% if section.settings.marquee_style == 'style-1' %} mt-12 {% endif %}">
+      <div class="tilt flex items-center overflow-x-hidden gap-7 overflow-hidden {% if section.settings.marquee_style == 'style-1' %}mt-10{% endif %}">
         {% for i in (1..4) %}
           <div class="flex justify-between items-center gap-7 new-marquee {%  if section.settings.marquee_style == 'style-1' %} forward  {% endif %} flex-shrink-0">
             {% for block in section.blocks %}
