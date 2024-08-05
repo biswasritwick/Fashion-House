@@ -1355,13 +1355,13 @@ document.querySelectorAll("#product_options input[type='radio'], select.product-
           if (additionCheckout) {
               additionCheckout.classList.remove("disabled");
           }
-          buy.disabled = false;
-          add.disabled = false;
+          add.removeAttribute("disabled")
+          buy.removeAttribute("disabled")
       } else {
           add.querySelector(".text").textContent = "Out of Stock"
-          add.disabled = true;
+          add.setAttribute("disabled",true)
           buy.textContent = "Out of Stock"
-          buy.disabled = true;
+          buy.setAttribute("disabled",true)
           if (additionCheckout) {
               additionCheckout.classList.add("disabled");
           }
