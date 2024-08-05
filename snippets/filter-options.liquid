@@ -111,7 +111,7 @@
                     <li
                       class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}checkbox-filter{% endif %}"
                     >
-                      {% assign color_swatch = filter_value.label | append: '.jpg' %}
+                      {% assign color_swatch = filter_value.label | replace: " ", "_" | append: '.jpg' %}
                       <div class="filter-check-box">
                         <input
                           type="checkbox"
@@ -131,6 +131,7 @@
                           {% if filter.label == 'Color' %}
                             style="background:url('{{ color_swatch | file_img_url }}');"
                           {% endif -%}
+                          data-val="{{ color_swatch }}"
                         >
                           {%- render 'icon-check', class: 'w-3 h-3' -%}
                         </span>

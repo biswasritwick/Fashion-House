@@ -6,14 +6,13 @@
   "
   @filter-updated.window="
     $nextTick(()=>{
-      const queryString = new URLSearchParams(new FormData($refs.search_form)).toString()
+      const queryString = new URLSearchParams(new FormData($refs.search_filters)).toString()
       loading = true;
-      fetch('search?' + queryString)
+      fetch(`${window.location.origin}/search/?${queryString}`)
       .then(response => response.text())
       .then(data => {
         let html_div = document.createElement('div');
        html_div.innerHTML = data;
-
        let html_dom = html_div.querySelector('.search-grid').innerHTML;
        document.querySelector('.search-grid').innerHTML = html_dom;
        history.replaceState(null, null, '?' + queryString);
@@ -29,7 +28,7 @@
     {% render 'icon-close' %}
   </button>
   <p class="search_filter_title font-semibold text-lg flex gap-2 items-center">{% render 'icon-filter' %} Filter:</p>
-  <form x-ref="search_form" id="search_filters">
+  <form x-ref="search_filters" id="search_filters">
     <input type="hidden" name="q" value="{{ search.terms }}" id="search_hidden">
 
     {%- for filter in search.filters -%}
