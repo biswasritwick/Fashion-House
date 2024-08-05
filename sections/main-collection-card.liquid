@@ -1,6 +1,6 @@
 {% style %}
   .collection-card-title *{
-    line-height: 0.6;
+    line-height: 0.5;
   }
   .{{ section.id }}{
     padding-bottom: {{ section.settings.padding_bottom }}px;
@@ -30,11 +30,11 @@
     {% case section.settings.heading_style %}
       {% when 'style1' %}
         <span class="text-center collection-card-title">
-          {{ section.settings.section_heading }}
+          {{ section.settings.section_heading | replace: '<h2>', '<h2 class="">' }}
         </span>
       {% when 'style2' %}
         <span class="text-center mb-5 block">
-          {{ section.settings.section_heading }}
+          {{ section.settings.section_heading | replace: '<h2>', '<h2 class="">' }}
         </span>
       {% else %}
 
