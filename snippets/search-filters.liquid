@@ -15,6 +15,16 @@
        html_div.innerHTML = data;
        let html_dom = html_div.querySelector('.search-grid').innerHTML;
        document.querySelector('.search-grid').innerHTML = html_dom;
+        document.querySelectorAll('.search-grid .quick_view_btn').forEach((btn,index)=>{
+               btn.addEventListener('click',(e)=>{
+                 let quickViewModal = document.querySelector('#quickView')
+               let product = btn.getAttribute('data-handle')
+               if(product){
+                   quickViewModal.classList.add('quickview_active')
+                   quickView(product)
+               }
+               })
+              })
        history.replaceState(null, null, '?' + queryString);
       })
       .catch(error => console.log('Error:', error))
@@ -91,7 +101,7 @@
                 {%- for filter_value in filter.values -%}
                   <li class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}checkbox-filter{% endif %}">
                     {% assign color_swatch = filter_value.label | append: '.jpg' %}
-                    <label for="Filter-{{ filter.param_name }}-{{ forloop.index }}" data="{{ filter_value.label }}">
+                    <label for="Filter-{{ filter.param_name }}-{{ forloop.index }}" data="{{ filter_value.label }}" title="{{ filter_value.value }}">
                       <span
                         {% if filter.label == 'Color' %}
                           class="color-input checkbox-input"

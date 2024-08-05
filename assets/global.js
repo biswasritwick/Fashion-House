@@ -269,9 +269,14 @@ function quantityCounter() {
       });
 
 
-      quantityInput.addEventListener('change', () => {
-        let max = quantityInput.getAttribute("max")
-        toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton, max);
+      quantityInput.addEventListener('change', (e) => {
+        let max = parseInt(quantityInput.getAttribute("max"))
+        let val = parseInt(e.target.value)
+        if(val > max){
+          val = max
+          quantityInput.value = max
+        }
+        toggleButtonState(val, decreaseButton, increaseButton, max);
       });
 
       toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton);

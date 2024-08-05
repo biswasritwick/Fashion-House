@@ -962,7 +962,7 @@
                               {% if variant.available != true %}
                                 disabled
                               {% endif %}
-                              class="flex items-center product-add btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-outline btn-outline min-w-[240px] h-[52px]"
+                              class="flex items-center product-add btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary {% if settings.theme_style == "style1" %}btn-secondary{% else %}btn-outline{% endif %} min-w-[240px] h-[52px]"
                             >
                               <span class="overlay"></span>
                               <span class="text">
@@ -1518,12 +1518,12 @@ let quantityBtns = document.querySelectorAll("#main-product .quantity-counter bu
 let quantityInput = document.querySelector("#main-product #single_quantity_wrapper input[name='quantity']")
 
 quantityInput.addEventListener("keyup",(e)=>{
-  let val = e.target.value
-  let max = e.target.getAttribute("max")
-  if(val <= max){
-    document.querySelector("#main-product #total-count").innerHTML = val;
-  }else{
+  let val = parseInt(e.target.value)
+  let max = parseInt(e.target.getAttribute("max"))
+  if(val > max){
     document.querySelector("#main-product #total-count").innerHTML = max;
+  }else{
+    document.querySelector("#main-product #total-count").innerHTML = val;
   }
 })
 
