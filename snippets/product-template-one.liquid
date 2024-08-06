@@ -591,47 +591,47 @@
                       {% when 'stock' %}
                         <div {{ block.shopify_attributes }} class="ata">
                           <p class="font-bold flex items-center gap-2">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 16 16"
-                              fill="none"
-                              class="w-5 h-5 stroke"
-                              id="productMainEmpty"
-                              {% if product.available and product.selected_or_first_available_variant.available %}
-                                style="display:none;"
-                              {% endif %}
-                            >
-                              <g clip-path="url(#clip0_1490_1167)">
-                              <path d="M4.23077 15H2.07692C1.79131 15 1.51739 14.8829 1.31542 14.6746C1.11346 14.4662 1 14.1836 1 13.8889V5H15V13.8889C15 14.1836 14.8865 14.4662 14.6846 14.6746C14.4826 14.8829 14.2087 15 13.9231 15H11.7692" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                              <path d="M12.62 1.5C12.5279 1.35174 12.3964 1.22791 12.238 1.14036C12.0796 1.05282 11.8996 1.00449 11.7154 1H4.28462C4.10035 1.00449 3.92042 1.05282 3.76203 1.14036C3.60364 1.22791 3.4721 1.35174 3.38 1.5L1 5H15L12.62 1.5Z" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                              <path d="M8 1V5" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                              <path d="M10 12L6 8" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                              <path d="M10 8L6 12" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                              </g>
-                              <defs>
-                              <clipPath id="clip0_1490_1167">
-                              <rect width="16" height="16" fill="white"/>
-                              </clipPath>
-                              </defs>
-                            </svg>
+                            {% comment %}
+                              {% render 'emptyStock', class: 'w-5 h-5 stroke hidden' %}
+                              {% render 'icon-stock', class: 'w-5 h-5 stroke hidden' %}
+                            {% endcomment %}
+
                             <svg
                               width="17"
                               height="16"
                               viewBox="0 0 17 16"
                               fill="none"
                               xmlns="http://www.w3.org/2000/svg"
-                              class="w-5 h-5 stroke"
-                              id="productMainStock"
+                              class="{{ class }} w-5 h-5 stroke in-stock-icon"
+                              id="singleProductInStock"
                               {% unless product.available and product.selected_or_first_available_variant.available %}
-                                style="display:none;"
+                                hidden
                               {% endunless %}
                             >
                               <path d="M8.50014 0.999512C9.88463 0.999512 11.238 1.41006 12.3892 2.17925C13.5404 2.94843 14.4376 4.0417 14.9674 5.32081C15.4972 6.59992 15.6359 8.00741 15.3658 9.3653C15.0957 10.7232 14.429 11.9705 13.45 12.9495C12.471 13.9285 11.2237 14.5952 9.8658 14.8653C8.5079 15.1354 7.10041 14.9967 5.8213 14.4669C4.5422 13.9371 3.44892 13.0399 2.67974 11.8887C1.91056 10.7375 1.5 9.38414 1.5 7.99964C1.49779 5.99435 2.26932 4.06551 3.65389 2.61493" stroke="#27272A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                               <path d="M1.5 3.15371L3.65389 2.61523L4.19236 4.76912" stroke="#27272A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                               <path d="M8.5 4.23047V8.53824L11.3001 9.93827" stroke="#27272A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
+
+                            <svg
+                              id="singleProductEmpty"
+                              {% if product.available and product.selected_or_first_available_variant.available %}
+                                hidden
+                              {% endif %}
+                              class="w-5 h-5 stroke sold-out-icon"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path d="M4.23077 15H2.07692C1.79131 15 1.51739 14.8829 1.31542 14.6746C1.11346 14.4662 1 14.1836 1 13.8889V5H15V13.8889C15 14.1836 14.8865 14.4662 14.6846 14.6746C14.4826 14.8829 14.2087 15 13.9231 15H11.7692" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M12.62 1.5C12.5279 1.35174 12.3964 1.22791 12.238 1.14036C12.0796 1.05282 11.8996 1.00449 11.7154 1H4.28462C4.10035 1.00449 3.92042 1.05282 3.76203 1.14036C3.60364 1.22791 3.4721 1.35174 3.38 1.5L1 5H15L12.62 1.5Z" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M8 1V5" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M10 12L6 8" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M10 8L6 12" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+
                             {% if product.available and product.selected_or_first_available_variant.available %}
                               <span class="product_stock_main">In Stock</span>
                             {% else %}
@@ -1123,516 +1123,558 @@
 <script
   defer
 >
+document.addEventListener("DOMContentLoaded", function () {
+	const infoDivs = document.querySelectorAll(".info_title");
 
-const infoDivs = document.querySelectorAll('.info_title');
+	if (infoDivs) {
+		infoDivs.forEach((div, index) => {
+			div.addEventListener("click", () => {
+				infoDivs.forEach((el) => {
+					if (el.classList.contains("active")) {
+						el.classList.remove("active");
+					}
+				});
+				div.classList.add("active");
+				document.querySelectorAll(`.info_desc`).forEach((el) => {
+					if (el.classList.contains("active")) {
+						el.classList.remove("active");
+					}
+				});
+				document
+					.querySelector(`.info_desc:nth-child(${index + 1})`)
+					.classList.add("active");
+			});
+		});
+	}
 
-if (infoDivs) {
-  infoDivs.forEach((div, index) => {
-    div.addEventListener('click', () => {
-      infoDivs.forEach(el => {
-          if (el.classList.contains("active")) {
-              el.classList.remove("active")
-          }
-      })
-      div.classList.add("active")
-      document.querySelectorAll(`.info_desc`).forEach(el => {
-          if (el.classList.contains("active")) {
 
-              el.classList.remove("active")
-          }
-      })
-      document.querySelector(`.info_desc:nth-child(${index + 1})`).classList.add("active")
-    })
-  })
-}
+  // Product Form Variants
+	var product = {{ product | json }}
 
-// Product Form Variants
-var product = {{ product | json }}
+	// Populate Selections
+	let newImg = document.createElement("img");
+	let newSlide = document.querySelectorAll("#variant_slide");
 
-// Populate Selections
-let newImg = document.createElement("img")
-let newSlide = document.querySelectorAll("#variant_slide")
+	// Update Variant Statuses
 
-// Update Variant Statuses
+	function updateVariantStatuses(variant, inputField) {
+		const selectedOptionOneVariants = variant.filter(
+			(variant) =>
+				inputField.querySelector(":checked").value === variant.option1
+		);
+		const inputWrappers = [
+			...inputField.querySelectorAll("#single_options fieldset"),
+		];
+		inputWrappers.forEach((option, index) => {
+			if (index === 0) return;
+			const optionInputs = [
+				...option.querySelectorAll('input[type="radio"], option'),
+			];
+			const previousOptionSelected =
+				inputWrappers[index - 1].querySelector(":checked").value;
+			const availableOptionInputsValue = selectedOptionOneVariants
+				.filter(
+					(variant) =>
+						variant.available &&
+						variant[`option${index}`] === previousOptionSelected
+				)
+				.map((variantOption) => variantOption[`option${index + 1}`]);
+			setInputAvailability(optionInputs, availableOptionInputsValue);
+		});
+	}
 
-function updateVariantStatuses(variant, inputField) {
-    const selectedOptionOneVariants = variant.filter(
-      (variant) => inputField.querySelector(':checked').value === variant.option1
-    );
-    const inputWrappers = [...inputField.querySelectorAll('#single_options fieldset')];
-    inputWrappers.forEach((option, index) => {
-      if (index === 0) return;
-      const optionInputs = [...option.querySelectorAll('input[type="radio"], option')];
-      const previousOptionSelected = inputWrappers[index - 1].querySelector(':checked').value;
-      const availableOptionInputsValue = selectedOptionOneVariants
-        .filter((variant) => variant.available && variant[`option${index}`] === previousOptionSelected)
-        .map((variantOption) => variantOption[`option${index + 1}`]);
-      setInputAvailability(optionInputs, availableOptionInputsValue);
-    });
-}
 
-function setInputAvailability(listOfOptions, listOfAvailableOptions) {
-  listOfOptions.forEach((input) => {
-    if (listOfAvailableOptions.includes(input.getAttribute('value'))) {
-        input.innerText = input.getAttribute('value');
-        input.closest(".option_main").querySelector("label").classList.remove('disabled');
-    } else {
-        input.closest(".option_main").querySelector("label").classList.add('disabled');
-    }
-  });
-}
-
-document.querySelectorAll("#product_options input[type='radio'], select.product-variant-dropdown").forEach(radio => {
-  radio.addEventListener('change', () => {
-
-      let selectedOptions = [];
-
-    document.querySelectorAll("#product_options input[type='radio']:checked,select.product-variant-dropdown option:checked").forEach(radio => {
-        selectedOptions.push(radio.value)
-    })
-
-      // Match Variant with Selections
-
-    let matchedVariant = product.variants.find(variant => {
-      let pass = true
-
-      for (let i = 0; i < selectedOptions.length; i++) {
-        if (selectedOptions.indexOf(variant.options[i]) === -1) {
-          pass = false;
-          break
-        }
-      }
-
-      return pass
-    })
-
-      // Change Product Variant ID
-
-    radio.closest("fieldset").querySelector(".option_value").innerHTML = radio.value
-    if (matchedVariant) {
-      document.querySelector("#product_id").value = matchedVariant.id;
-
-      document.querySelector("#variant_select").value = matchedVariant.id;
-    }    
-
-      //  Set quantity max
-      if (matchedVariant) {    
-        let quantityArr = []
-        {% for variant in product.variants %}
-          quantityArr.push({id:'{{ variant.id }}', maxQuantity: '{{ variant.inventory_quantity }}'})         
-          {% endfor %}
-          quantityArr.map((item,index)=>{            
-            if(item.id == matchedVariant.id){
-              document.querySelector("#single_quantity_wrapper input[name='quantity']").setAttribute("max", item.maxQuantity)
-            }
-          })
-          let quantityInput = document.querySelector("#single_quantity")
-          quantityInput.setAttribute("value", 1);
-          quantityInput.value = 1;
-          let maxMsg = document.querySelector("#single_quantity_wrapper .max-msg")
-          if (maxMsg) {
-            maxMsg.remove();
-          }
-      }
-
-      // Update Variant Statuses 
-
-      updateVariantStatuses(product.variants, radio.closest(".single-product-options"))
-
-      let pickupEl = document.querySelector("pickup-availability")
-      let pickupVariant = document.querySelector(".pickup-availability-variant")
-      if (matchedVariant) {
-        if (pickupVariant) {
-          pickupVariant.innerHTML = matchedVariant.title;
-        }
-        if (pickupEl) {
-          pickupEl.setAttribute("data-variant-id", matchedVariant.id)
-
-        }
-      }
-
-      // Change Variant Image
-
-      if (matchedVariant && matchedVariant.featured_image) {
-        newImg.setAttribute("src", matchedVariant.featured_image.src)
-        newImg.setAttribute("alt", matchedVariant.featured_image.alt)
-        newImg.setAttribute("loading", "lazy")
-        newImg.setAttribute("height", "100")
-        newImg.setAttribute("width", "100")
-
-        newSlide.forEach(slide => {
-
-            slide.innerHTML = newImg.outerHTML
-        })
-
-      }
-
-      let url = new URLParse(window.location.href, true)
-      if (matchedVariant) {
-        url.query.variant = matchedVariant.id;
-      }
-      window.history.replaceState(null, null, url.toString());
-
-      // Product Price
-      if (matchedVariant && matchedVariant.price) {
-        document.querySelectorAll(".product-price").forEach(price => {
-          price.textContent = formatMoney(matchedVariant.price, "{{ shop.money_format }}");
-        })
-      }
-      if (matchedVariant && matchedVariant.compare_at_price) {
-        document.querySelectorAll(".product-compare-price").forEach(price => {
-          matchedVariant.compare_at_price !== null ? price.textContent = formatMoney(matchedVariant.compare_at_price, "{{ shop.money_format }}") : price.textContent = '';
-        })
-      }
-
-      if (matchedVariant && matchedVariant.unit_price) {
-          document.querySelectorAll(".productUnitPrice").forEach(price => {
-              price.textContent = formatMoney(matchedVariant.unit_price, "{{ shop.money_format }}");
-          })
-
-      }
-      if (matchedVariant && matchedVariant.unit_price_measurement) {
-          document.querySelectorAll(".productUnitPriceMeasurement").forEach(price => {
-              price.textContent = matchedVariant.unit_price_measurement.reference_value;
-          })
-          document.querySelectorAll(".productReferenceUnit").forEach(price => {
-              price.textContent = matchedVariant.unit_price_measurement.reference_unit;
-          })
-      }
-
-      // Stock Status
-      let stock = document.querySelector(".product_stock_main");
-      let stockFull = document.querySelector("#productMainStock");
-      let stockEmpty = document.querySelector("#productMainEmpty");
-      
-
-      if (stock) {
-          if (matchedVariant && matchedVariant.available) {
-              stock.textContent = "In Stock";
-              stockFull.style.display = "inline-block"
-              stockEmpty.style.display = "none"
-          } else {
-              stock.textContent = "Out of Stock";
-              stockFull.style.display = "none"
-              stockEmpty.style.display = "inline-block"
-          }
-      }
-
-      // Sale tag
-      const saleTag = document.querySelector('#addSaleTag');
-      if (saleTag && matchedVariant) {
-          if (matchedVariant.available) {
-              if (matchedVariant.compare_at_price > matchedVariant.price) {
-                  saleTag.style.display = "block";
-                  saleTag.textContent = 'SALE'
-              } else {
-                  saleTag.style.display = "none";
-              }
-          } else {
-              saleTag.style.display = "block";
-              saleTag.textContent = 'SOLD OUT';
-          }
-      }
-
-      //SKU
-      if (matchedVariant && matchedVariant.sku) {
-          document.querySelectorAll(".product-sku").forEach(sku => {
-              sku.textContent = matchedVariant.sku;
-          })
-      }
-
-      // Change Variant
-
-      let add = document.querySelector(".single-product-purchase .product-add");
-      let buy = document.querySelector(".single-product-purchase .product-buy");
-      let additionCheckout = document.querySelector(".single-product-purchase .additional-checkout-buttons");
-
-      if (matchedVariant && matchedVariant.available) {
-          add.querySelector(".text").textContent = "Add to Cart"
-          buy.textContent = "Buy Now"
-          if (additionCheckout) {
-              additionCheckout.classList.remove("disabled");
-          }
-          buy.disabled = false;
-          add.disabled = false;
+  function setInputAvailability(listOfOptions, listOfAvailableOptions) {
+    listOfOptions.forEach((input) => {
+      if (listOfAvailableOptions.includes(input.getAttribute('value'))) {
+          input.innerText = input.getAttribute('value');
+          input.closest(".option_main").querySelector("label").classList.remove('disabled');
       } else {
-          add.querySelector(".text").textContent = "Out of Stock"
-          add.disabled = true;
-          buy.textContent = "Out of Stock"
-          buy.disabled = true;
-          if (additionCheckout) {
-              additionCheckout.classList.add("disabled");
-          }
+          input.closest(".option_main").querySelector("label").classList.add('disabled');
       }
-  })
-
-})
-
-document.querySelector("#buy_now").addEventListener("click", (e) => {
-    e.preventDefault();
-
-    let form = document.querySelector("#single_product_div .shopify-product-form");
-
-    let input = document.createElement("input")
-    input.value = "/checkout"
-    input.type = "hidden"
-    input.name = "return_to"
-
-    form.appendChild(input)
-    form.submit();
-
-})
-
-// Hide Unavailable Variants
-
-function hideVariants() {
-    let availableVariants = document.querySelectorAll("#variant_select option.available")
-    let newOption1 = []
-    let newOption2 = []
-    let newOption3 = []
-    // Get available
-    availableVariants.forEach(option => {
-        let optionVal = option.value
-        let newVariant = product.variants.find(variant => variant.id == optionVal)
-        newOption1.push(newVariant.option1)
-        newOption2.push(newVariant.option2)
-        newOption3.push(newVariant.option3)
-    })
-
-    let option1 = document.querySelector("#single_options > fieldset[data-option='1']")
-    let option2 = document.querySelector("#single_options > fieldset[data-option='2']")
-    let option3 = document.querySelector("#single_options > fieldset[data-option='3']")
-
-    if (option1) {
-        let values1 = option1.querySelectorAll(".option_main")
-        values1.forEach((val, index) => {
-            newOption1.forEach(newVal => {
-                if (val.querySelector("input[type='radio']").value == newVal) {
-                    val.classList.add("hasStock")
-                }
-            })
-        })
-    }
-    if (option2) {
-        let values2 = option2.querySelectorAll(".option_main")
-        values2.forEach((val, index) => {
-            newOption2.forEach(newVal => {
-                if (val.querySelector("input[type='radio']").value == newVal) {
-                    val.classList.add("hasStock")
-                }
-            })
-        })
-    }
-    if (option3) {
-        let values3 = option3.querySelectorAll(".option_main")
-        values3.forEach((val, index) => {
-            newOption3.forEach(newVal => {
-                if (val.querySelector("input[type='radio']").value == newVal) {
-                    val.classList.add("hasStock")
-                }
-            })
-        })
-    }
-
-}
-
-hideVariants()
-
-// Selling Plan Variant Select
-
-var sellingPlanContainer = document.querySelector('.selling-plan-fieldset')
-if (sellingPlanContainer != null) {
-    var product = JSON.parse(sellingPlanContainer.dataset.product);
-    var productForm = document.querySelector('.shopify-product-form');
-
-    var findSelectedVariant = function () {
-        var selectedVariantId = parseInt(document.querySelector('.shopify-product-form [name="id"]').value);
-        var selectedVariant;
-
-        for (var i = 0; i < product.variants.length; i++) {
-            if (product.variants[i].id === selectedVariantId) {
-                selectedVariant = product.variants[i];
-                break;
-            }
-        }
-
-        return selectedVariant;
-    }
-
-    // Watch for variant selection to update selling plan option selectors
-    productForm.addEventListener('change', function () {
-        var selectedVariant = findSelectedVariant();
-        var availableSellingPlanAllocations = selectedVariant.selling_plan_allocations;
-
-        // Update the selling plan option selectors based on the available selling plan allocations
-        // for the selected variant
     });
-}
-
-// Space Option Select
-
-let options = document.querySelectorAll(".option_main")
-
-options.forEach(option => {
-    option.addEventListener("keyup", (e) => {
-        if (e.key == "Enter" || e.key == " ") {
-            option.querySelector("input").click()
-        }
-    })
-})
-
-const shareData = {
-    title: ``,
-    text: `${product.title}`,
-    url: '{{ full_url }}',
-};
-
-const btn = document.querySelector(".share_main");
-
-btn.addEventListener("click", async () => {
-    try {
-        await navigator.share(shareData);
-    } catch (err) {
-        console.log(`Error: ${err}`);
-    }
-});
-
-
-let ratingDiv = document.querySelector(".star-rating");
-if (ratingDiv) {
-    let rating = Number(ratingDiv.getAttribute("data-star"));
-    let stars = ratingDiv.querySelectorAll("svg")
-
-    for (let i = 0; i < rating; i++) {
-        stars[i].classList.add("rating-active");
-    }
-}
-
-
-// Quantity Update
-
-let quantityBtns = document.querySelectorAll("#main-product .quantity-counter button");
-// let quantityVal = document.getElementById("single_quantity");
-let quantityInput = document.querySelector("#main-product #single_quantity_wrapper input[name='quantity']")
-
-quantityInput.addEventListener("keyup",(e)=>{
-  let val = e.target.value
-  let max = e.target.getAttribute("max")
-  if(val <= max){
-    document.querySelector("#main-product #total-count").innerHTML = val;
-  }else{
-    document.querySelector("#main-product #total-count").innerHTML = max;
   }
-})
-
-quantityBtns.forEach(btn => {
-    btn.addEventListener("click", (e) => {
-        setTimeout(() => {
-            let quantityVal = btn.parentElement.querySelector("input[name=quantity]").value
-            document.querySelector("#main-product #total-count").innerHTML = quantityVal;
-        }, 50)
-    })
-})
-
-// Zoom Feature
-
-function productZoomFeature() {
-
-    let productImages = document.querySelectorAll(".click_el")
-    let zoomModal = document.querySelector(".product_zoom_main")
-    let zoomClose = document.querySelector(".product_zoom_main .zoom-close")
-
-    if (productImages) {
-        productImages.forEach(image => {
-            image.addEventListener("click", (e) => {
-                zoomModal.classList.add("zoom-active")
-                if (zoomModal.classList.contains("zoom-active")) {
-                    window.scrollTo({
-                        top: 0,
-                        left: 0,
-                        behavior: 'instant',
-                    });
-                }
-            })
-
-            zoomClose.addEventListener("click", (e) => {
-                zoomModal.classList.remove("zoom-active")
-            })
-
-            window.addEventListener("keyup", (e) => {
-                if (e.key === "Escape") {
-                    if (zoomModal) {
-                        zoomModal.classList.remove("zoom-active")
-                    }
-                }
-            })
-        })
-
-        document.querySelectorAll(".productZoomSwiper .swiper-slide").forEach(item => {
-            let img = item.querySelector(".slide-inner")
-
-            img.addEventListener('click', (e) => {
-                img.classList.toggle("image-zoom-active");
-                img.style.transition = ".5s ease";
-            })
-            item.addEventListener('mousemove', (e) => {
-                img.style.transition = "0s ease";
-                img.style.transformOrigin = `${((e.pageX - item.getBoundingClientRect().left) / item.offsetWidth) * 100 + '% ' + ((e.pageY - item.getBoundingClientRect().top) / item.offsetHeight) * 100 + '%'}`
-
-            })
-
-        })
 
 
-        window.addEventListener("scroll", (e) => {
-            if (zoomModal.classList.contains("zoom-active")) {
-                window.scrollTo({
-                    top: 0,
-                    left: 0,
-                    behavior: 'instant',
-                });
-            }
-        })
+  document.querySelectorAll("#product_options input[type='radio'], select.product-variant-dropdown").forEach(radio => {
+		radio.addEventListener('change', () => {
+
+			let selectedOptions = [];
+
+			document.querySelectorAll("#product_options input[type='radio']:checked,select.product-variant-dropdown option:checked").forEach(radio => {
+				selectedOptions.push(radio.value)
+			})
+
+			// Match Variant with Selections
+
+			let matchedVariant = product.variants.find(variant => {
+				let pass = true
+
+				for (let i = 0; i < selectedOptions.length; i++) {
+					if (selectedOptions.indexOf(variant.options[i]) === -1) {
+						pass = false;
+						break
+					}
+				}
+
+				return pass
+			})
+
+			// Change Product Variant ID
+
+			radio.closest("fieldset").querySelector(".option_value").innerHTML = radio.value
+			if (matchedVariant) {
+				document.querySelector("#product_id").value = matchedVariant.id;
+
+				document.querySelector("#variant_select").value = matchedVariant.id;
+			}
+
+			//  Set quantity max
+
+			if (matchedVariant) {
+				let quantityArr = [];
+				{% for variant in product.variants %}
+				quantityArr.push({
+					id: "{{ variant.id }}",
+					maxQuantity: "{{ variant.inventory_quantity }}",
+				});
+				{% endfor %}
+				quantityArr.map((item, index) => {
+					if (item.id == matchedVariant.id) {
+						document
+							.querySelector("#single_quantity_wrapper input[name='quantity']")
+							.setAttribute("max", item.maxQuantity);
+					}
+				});
+				let quantityInput = document.querySelector("#single_quantity");
+				quantityInput.setAttribute("value", 1);
+				quantityInput.value = 1;
+				let maxMsg = document.querySelector("#single_quantity_wrapper .max-msg");
+				if (maxMsg) {
+					maxMsg.remove();
+				}
+			}
+
+			// Update Variant Statuses
+
+			updateVariantStatuses(
+				product.variants,
+				radio.closest(".single-product-options")
+			);
+
+			let pickupEl = document.querySelector("pickup-availability");
+			let pickupVariant = document.querySelector(".pickup-availability-variant");
+			if (matchedVariant) {
+				if (pickupVariant) {
+					pickupVariant.innerHTML = matchedVariant.title;
+				}
+				if (pickupEl) {
+					pickupEl.setAttribute("data-variant-id", matchedVariant.id);
+				}
+			}
+
+			// Change Variant Image
+
+			if (matchedVariant && matchedVariant.featured_image) {
+				newImg.setAttribute("src", matchedVariant.featured_image.src)
+				newImg.setAttribute("alt", matchedVariant.featured_image.alt)
+				newImg.setAttribute("loading", "lazy")
+				newImg.setAttribute("height", "100")
+				newImg.setAttribute("width", "100")
+
+				newSlide.forEach(slide => {
+
+					slide.innerHTML = newImg.outerHTML
+				})
+
+			}
+
+			let url = new URLParse(window.location.href, true)
+			if (matchedVariant) {
+				url.query.variant = matchedVariant.id;
+			}
+			window.history.replaceState(null, null, url.toString());
+
+			// Product Price
+
+			if (matchedVariant && matchedVariant.price) {
+				document.querySelectorAll(".product-price").forEach(price => {
+					price.textContent = formatMoney(matchedVariant.price, "{{ shop.money_format }}");
+				})
+			}
+			if (matchedVariant && matchedVariant.compare_at_price) {
+				document.querySelectorAll(".product-compare-price").forEach(price => {
+					matchedVariant.compare_at_price !== null ? price.textContent = formatMoney(matchedVariant.compare_at_price, "{{ shop.money_format }}") : price.textContent = '';
+				})
+			}
+
+			if (matchedVariant && matchedVariant.unit_price) {
+				document.querySelectorAll(".productUnitPrice").forEach(price => {
+					price.textContent = formatMoney(matchedVariant.unit_price, "{{ shop.money_format }}");
+				})
+
+			}
+			if (matchedVariant && matchedVariant.unit_price_measurement) {
+				document.querySelectorAll(".productUnitPriceMeasurement").forEach(price => {
+					price.textContent = matchedVariant.unit_price_measurement.reference_value;
+				})
+				document.querySelectorAll(".productReferenceUnit").forEach(price => {
+					price.textContent = matchedVariant.unit_price_measurement.reference_unit;
+				})
+			}
+
+			// Stock Status
+
+			let stock = document.querySelector(".product_stock_main");
+			let stockFull = document.querySelector("#singleProductInStock");
+			let stockEmpty = document.querySelector("#singleProductEmpty");
 
 
-    };
-};
+			// console.log(stockEmpty);
+			if (stock) {
 
-productZoomFeature();
 
-let selectedVariant = function () {
-    var selectedVariantId = parseInt(document.querySelector('#variant_select').value);
-    var selectedVariant;
+				if (matchedVariant && matchedVariant.available) {
+					stock.textContent = "In Stock";
+					stockFull.style.display = "inline-block";
+					stockEmpty.style.display = "none";
 
-    for (var i = 0; i < product.variants.length; i++) {
-        if (product.variants[i].id === selectedVariantId) {
-            selectedVariant = product.variants[i];
-            break;
-        }
-    }
+				} else {
+					stock.textContent = "Out of Stock";
+				stockFull.style.display = "none";
+					stockEmpty.style.display = "inline-block";
+				}
+			}
 
-    return selectedVariant;
-}
+			// Sale tag
 
-//  Max quantity message   
-let maxQuantity = document.createElement("span")
-maxQuantity.classList.add("max-msg")
-//  max quantity message on button event
-let quantityButtons = document.querySelectorAll("#single_quantity_wrapper button")
-quantityButtons.forEach(btn => {
-    btn.addEventListener("click", (e) => {
-        maxQuantity.innerText = `Max limit reached: ${selectedVariant().inventory_quantity}`
-        setTimeout(() => {
-            if (Number(document.querySelector("#single_quantity").value) >= Number(document.querySelector("#single_quantity").getAttribute("max"))) {
-                document.querySelector("#single_quantity_wrapper").append(maxQuantity)
-            } else {
-                if (document.querySelector("#single_quantity_wrapper .max-msg")) {
-                    document.querySelector("#single_quantity_wrapper .max-msg").remove();
-                }
-            }
-        }, 150)
-    })
-})
+			const saleTag = document.querySelector('#addSaleTag');
+			if (saleTag && matchedVariant) {
+				if (matchedVariant.available) {
+					if (matchedVariant.compare_at_price > matchedVariant.price) {
+						saleTag.style.display = "block";
+						saleTag.textContent = 'SALE'
+					} else {
+						saleTag.style.display = "none";
+					}
+				} else {
+					saleTag.style.display = "block";
+					saleTag.textContent = 'SOLD OUT';
+				}
+			}
+
+			//SKU
+
+			if (matchedVariant && matchedVariant.sku) {
+				document.querySelectorAll(".product-sku").forEach(sku => {
+					sku.textContent = matchedVariant.sku;
+				})
+			}
+
+			// Change Variant
+
+			let add = document.querySelector(".single-product-purchase .product-add");
+			let buy = document.querySelector(".single-product-purchase .product-buy");
+			let additionCheckout = document.querySelector(".single-product-purchase .additional-checkout-buttons");
+
+			if (matchedVariant && matchedVariant.available) {
+				add.querySelector(".text").textContent = "Add to Cart"
+				buy.textContent = "Buy Now"
+				if (additionCheckout) {
+					additionCheckout.classList.remove("disabled");
+				}
+				buy.disabled = false;
+				add.disabled = false;
+			} else {
+				add.querySelector(".text").textContent = "Out of Stock"
+				add.disabled = true;
+				buy.textContent = "Out of Stock"
+				buy.disabled = true;
+				if (additionCheckout) {
+					additionCheckout.classList.add("disabled");
+				}
+			}
+
+		})
+
+	});
+
+  document.querySelector("#buy_now").addEventListener("click", (e) => {
+		e.preventDefault();
+
+		let form = document.querySelector("#single_product_div .shopify-product-form");
+
+		let input = document.createElement("input")
+		input.value = "/checkout"
+		input.type = "hidden"
+		input.name = "return_to"
+
+		form.appendChild(input)
+		form.submit();
+
+	})
+
+
+  // Hide Unavailable Variants
+
+	function hideVariants() {
+		let availableVariants = document.querySelectorAll("#variant_select option.available")
+		let newOption1 = []
+		let newOption2 = []
+		let newOption3 = []
+		// Get available
+		availableVariants.forEach(option => {
+			let optionVal = option.value
+			let newVariant = product.variants.find(variant => variant.id == optionVal)
+			newOption1.push(newVariant.option1)
+			newOption2.push(newVariant.option2)
+			newOption3.push(newVariant.option3)
+		})
+
+		let option1 = document.querySelector("#single_options > fieldset[data-option='1']")
+		let option2 = document.querySelector("#single_options > fieldset[data-option='2']")
+		let option3 = document.querySelector("#single_options > fieldset[data-option='3']")
+
+		if (option1) {
+			let values1 = option1.querySelectorAll(".option_main")
+			values1.forEach((val, index) => {
+				newOption1.forEach(newVal => {
+					if (val.querySelector("input[type='radio']").value == newVal) {
+						val.classList.add("hasStock")
+					}
+				})
+			})
+		}
+		if (option2) {
+			let values2 = option2.querySelectorAll(".option_main")
+			values2.forEach((val, index) => {
+				newOption2.forEach(newVal => {
+					if (val.querySelector("input[type='radio']").value == newVal) {
+						val.classList.add("hasStock")
+					}
+				})
+			})
+		}
+		if (option3) {
+			let values3 = option3.querySelectorAll(".option_main")
+			values3.forEach((val, index) => {
+				newOption3.forEach(newVal => {
+					if (val.querySelector("input[type='radio']").value == newVal) {
+						val.classList.add("hasStock")
+					}
+				})
+			})
+		}
+
+	}
+
+	hideVariants()
+
+
+  // Selling Plan Variant Select
+
+	var sellingPlanContainer = document.querySelector('.selling-plan-fieldset')
+	if (sellingPlanContainer != null) {
+		var product = JSON.parse(sellingPlanContainer.dataset.product);
+		var productForm = document.querySelector('.shopify-product-form');
+
+		var findSelectedVariant = function () {
+			var selectedVariantId = parseInt(document.querySelector('.shopify-product-form [name="id"]').value);
+			var selectedVariant;
+
+			for (var i = 0; i < product.variants.length; i++) {
+				if (product.variants[i].id === selectedVariantId) {
+					selectedVariant = product.variants[i];
+					break;
+				}
+			}
+
+			return selectedVariant;
+		}
+
+		// Watch for variant selection to update selling plan option selectors
+		productForm.addEventListener('change', function () {
+			var selectedVariant = findSelectedVariant();
+			var availableSellingPlanAllocations = selectedVariant.selling_plan_allocations;
+
+			// Update the selling plan option selectors based on the available selling plan allocations
+			// for the selected variant
+		});
+	}
+
+
+  // Space Option Select
+
+	let options = document.querySelectorAll(".option_main")
+
+	options.forEach(option => {
+		option.addEventListener("keyup", (e) => {
+			if (e.key == "Enter" || e.key == " ") {
+				option.querySelector("input").click()
+			}
+		})
+	})
+
+	const shareData = {
+		title: ``,
+		text: `${product.title}`,
+		url: '{{ full_url }}',
+	};
+
+	const btn = document.querySelector(".share_main");
+
+	btn.addEventListener("click", async () => {
+		try {
+			await navigator.share(shareData);
+		} catch (err) {
+			console.log(`Error: ${err}`);
+		}
+	});
+
+
+	let ratingDiv = document.querySelector(".star-rating");
+	if (ratingDiv) {
+		let rating = Number(ratingDiv.getAttribute("data-star"));
+		let stars = ratingDiv.querySelectorAll("svg")
+
+		for (let i = 0; i < rating; i++) {
+			stars[i].classList.add("rating-active");
+		}
+	}
+
+
+  // Quantity Update
+
+	let quantityBtns = document.querySelectorAll("#main-product .quantity-counter button");
+	// let quantityVal = document.getElementById("single_quantity");
+	let quantityInput = document.querySelector("#main-product #single_quantity_wrapper input[name='quantity']")
+
+	quantityInput.addEventListener("keyup", (e) => {
+		let val = e.target.value
+		let max = e.target.getAttribute("max")
+		if (val <= max) {
+			document.querySelector("#main-product #total-count").innerHTML = val;
+		} else {
+			document.querySelector("#main-product #total-count").innerHTML = max;
+		}
+	})
+
+	quantityBtns.forEach(btn => {
+		btn.addEventListener("click", (e) => {
+			setTimeout(() => {
+				let quantityVal = btn.parentElement.querySelector("input[name=quantity]").value
+				document.querySelector("#main-product #total-count").innerHTML = quantityVal;
+			}, 50)
+		})
+	})
+
+
+
+  // Zoom Feature
+
+	function productZoomFeature() {
+
+		let productImages = document.querySelectorAll(".click_el")
+		let zoomModal = document.querySelector(".product_zoom_main")
+		let zoomClose = document.querySelector(".product_zoom_main .zoom-close")
+
+		if (productImages) {
+			productImages.forEach(image => {
+				image.addEventListener("click", (e) => {
+					zoomModal.classList.add("zoom-active")
+					if (zoomModal.classList.contains("zoom-active")) {
+						window.scrollTo({
+							top: 0,
+							left: 0,
+							behavior: 'instant',
+						});
+					}
+				})
+
+				zoomClose.addEventListener("click", (e) => {
+					zoomModal.classList.remove("zoom-active")
+				})
+
+				window.addEventListener("keyup", (e) => {
+					if (e.key === "Escape") {
+						if (zoomModal) {
+							zoomModal.classList.remove("zoom-active")
+						}
+					}
+				})
+			})
+
+			document.querySelectorAll(".productZoomSwiper .swiper-slide").forEach(item => {
+				let img = item.querySelector(".slide-inner")
+
+				img.addEventListener('click', (e) => {
+					img.classList.toggle("image-zoom-active");
+					img.style.transition = ".5s ease";
+				})
+				item.addEventListener('mousemove', (e) => {
+					img.style.transition = "0s ease";
+					img.style.transformOrigin = `${((e.pageX - item.getBoundingClientRect().left) / item.offsetWidth) * 100 + '% ' + ((e.pageY - item.getBoundingClientRect().top) / item.offsetHeight) * 100 + '%'}`
+
+				})
+
+			})
+
+
+			window.addEventListener("scroll", (e) => {
+				if (zoomModal.classList.contains("zoom-active")) {
+					window.scrollTo({
+						top: 0,
+						left: 0,
+						behavior: 'instant',
+					});
+				}
+			})
+
+
+		};
+	};
+
+	productZoomFeature();
+
+
+  let selectedVariant = function () {
+		var selectedVariantId = parseInt(document.querySelector('#variant_select').value);
+		var selectedVariant;
+
+		for (var i = 0; i < product.variants.length; i++) {
+			if (product.variants[i].id === selectedVariantId) {
+				selectedVariant = product.variants[i];
+				break;
+			}
+		}
+
+		return selectedVariant;
+	};
+
+
+  //  Max quantity message   
+	let maxQuantity = document.createElement("span")
+	maxQuantity.classList.add("max-msg")
+	//  max quantity message on button event
+	let quantityButtons = document.querySelectorAll("#single_quantity_wrapper button")
+	quantityButtons.forEach(btn => {
+		btn.addEventListener("click", (e) => {
+			maxQuantity.innerText = `Max limit reached: ${selectedVariant().inventory_quantity}`
+			setTimeout(() => {
+				if (Number(document.querySelector("#single_quantity").value) >= Number(document.querySelector("#single_quantity").getAttribute("max"))) {
+					document.querySelector("#single_quantity_wrapper").append(maxQuantity)
+				} else {
+					if (document.querySelector("#single_quantity_wrapper .max-msg")) {
+						document.querySelector("#single_quantity_wrapper .max-msg").remove();
+					}
+				}
+			}, 150)
+		})
+	})
+
+
+  
+});
 </script>
 
 <script defer>
