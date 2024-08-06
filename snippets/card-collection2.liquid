@@ -60,21 +60,21 @@
           >
             <span class="inline-block px-4">
               {%- if card_collection.title != blank -%}
-                <h4
-                  class="card-title {{ heading_size }}"
+                <h3
+                  class="card-title h4 {{ heading_size }}"
                   style="color:{{ settings.collection_card_content_color }};"
                 >
                   {{- card_collection.title | escape -}}
-                </h4>
+                </h3>
               {%- else -%}
-                <h4
+                <h3
                   {% if settings.enable_hover_collection == true %}
-                    class="card-title {{ heading_size }}"
+                    class="card-title h4 {{ heading_size }}"
                   {% endif %}
                   style="color:{{ settings.collection_card_content_color }};"
                 >
                   {{ 'card-collection.no_title' | t }}
-                </h4>
+                </h3>
               {%- endif -%}
             </span>
           </span>
