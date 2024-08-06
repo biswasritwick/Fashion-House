@@ -20,7 +20,7 @@
     <!-- modal section -->
     {% case section.settings.theme_value %}
       {% when 'style_1' %}
-        <div class="absolute flex justify-end items-end h-auto w-full 2xl:max-w-[480px] sm:max-w-[375px] max-w-[320px] max-h-[90%]  mx-auto bg-body z-[99] overflow-auto">
+        <div class="absolute flex h-auto w-full 2xl:max-w-[480px] sm:max-w-[375px] max-w-[320px] max-h-[90%]  mx-auto bg-body z-[99] overflow-auto">
           <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
             <div class="absolute right-5 top-5 sm:z-50 z-50">
               <button class="btn-close" type="button" aria-label="close modal">
