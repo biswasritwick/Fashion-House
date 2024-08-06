@@ -84,8 +84,8 @@ async function quickView(product_handle) {
 	let variantSelect = quickViewModal.querySelector(
 		".product_options select[name='id']"
 	);
-	let stockEmpty = document.querySelector("#productMainEmpty");
-	let stockFull = document.querySelector("#productMainStock");
+	let stockFull = document.querySelector("svg.in-stock-icon");
+	let stockEmpty = document.querySelector("svg.sold-out-icon");
 
 	let compareAtPrice = "";
 	let optionsList = quickViewModal.querySelector(".product_options_list");
@@ -119,12 +119,12 @@ async function quickView(product_handle) {
 	}
 	if (product.available == true) {
 		stock.innerText = "In Stock";
-        stockEmpty.style.display = "none";
-        stockFull.style.display = "inline-block";
+		stockEmpty.style.display = "none";
+		stockFull.style.display = "inline-block";
 	} else {
 		stock.innerText = "Out of Stock";
-        stockEmpty.style.display = "inline-block";
-        stockFull.style.display = "none";
+		stockEmpty.style.display = "inline-block";
+		stockFull.style.display = "none";
 	}
 	let add = document.querySelector("#quickView .product-add");
 	let buy = document.querySelector("#quickView .product-buy");
@@ -239,17 +239,17 @@ async function quickView(product_handle) {
 				if (matchedVariant) {
 					if (matchedVariant.available) {
 						stock.innerText = "In Stock";
-                        stockEmpty.style.display = "none";
-                        stockFull.style.display = "inline-block";
+						stockEmpty.style.display = "none";
+						stockFull.style.display = "inline-block";
 						add.querySelector(".text").textContent = "Add to Cart";
 						buy.querySelector(".text").textContent = "Buy Now";
 						buy.disabled = false;
 						add.disabled = false;
 					} else {
 						stock.innerText = "Out of Stock";
-                        stockEmpty.style.display = "inline-block";
-                        stockFull.style.display = "none";
-                        add.querySelector(".text").textContent = "Out of Stock";
+						stockEmpty.style.display = "inline-block";
+						stockFull.style.display = "none";
+						add.querySelector(".text").textContent = "Out of Stock";
 						add.querySelector(".text").textContent = "Out of Stock";
 						add.disabled = true;
 						buy.querySelector(".text").textContent = "Out of Stock";
