@@ -1,20 +1,54 @@
 {% style %}
-  .btn-swiper svg path {
-    fill: transparent !important;
-    stroke: var(--global-font-color) !important;
-  }
-
-  .btn-swiper {
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, var(--body-background) 70%) !important;
-  }
-
-  .swiper-button-next .btn-swiper {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  }
-
-  .swiper-button-prev .btn-swiper {
-    box-shadow: 0 -10px 15px -3px rgba(0, 0, 0, 0.1);
-  }
+.btn-swiper{
+  transition:.5s ease;
+}
+  {% if settings.theme_style == "style1" %}
+    .btn-swiper svg path {
+      fill: transparent !important;
+      stroke: var(--global-font-color) !important;
+    }
+    .btn-swiper {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, var(--body-background) 70%) !important;
+    }
+  
+    .swiper-button-next .btn-swiper {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+  
+    .swiper-button-prev .btn-swiper {
+      box-shadow: 0 -10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    {% else %}
+    .btn-swiper{
+      border:2px solid var(--theme-primary-color);
+      background-color:var(--body-background) !important;
+      box-shadow:none !important;
+    }
+    .btn-swiper svg path {
+      fill:transparent !important;
+      stroke:var(--theme-primary-color) !important;
+    }
+    .btn-swiper:hover{
+      background-color:var(--theme-primary-color) !important;
+      box-shadow:none !important;
+    }
+    .btn-swiper:hover svg path {
+      fill:transparent !important;
+      stroke:var(--body-background) !important;
+    }
+    .swiper-button-next.swiper-button-disabled, .swiper-button-prev.swiper-button-disabled{
+      opacity: .5 !important;
+      pointer-events: none !important;
+    }
+    .swiper-button-disabled .btn-swiper{
+      border:2px solid var(--theme-primary-color) !important;
+      background-color:var(--body-background) !important;
+    }
+    .swiper-button-disabled .btn-swiper svg path{
+      fill: transparent !important;
+      stroke: var(--theme-primary-color) !important;
+    }
+    {% endif %}
 {% endstyle %}
 <div class="{{ class }} btn-swiper px-2 py-2 lg:px-4 lg:py-4 rounded-full flex items-center justify-center relative group transition duration-300 ease overflow-hidden h-[50px] w-[50px] lg:w-[60px] lg:h-[60px] flex-shrink-0">
   {% render 'icon-swiper',

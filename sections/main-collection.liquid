@@ -9,9 +9,9 @@
       border-right:1px solid var(--global-border-color);
     }
 
-       .sidebar-title{
+       /* .sidebar-title{
         background-color:var(--body-background);
-       }
+       } */
 
      .collection-main input[type='range']::-webkit-slider-thumb {
       background-image:url('{{ 'icon-filter-thumb.png' | asset_url }}');
@@ -21,11 +21,11 @@
 
       @media screen and (max-width:1440px){
       .sidebar-active{
-           width:250px;
+           width:270px;
         }
       }
 
-      @media screen and (max-width:1200px){
+      @media screen and (max-width:1024px){
         .sidebar{
           border:none;
            position:fixed;
@@ -38,7 +38,8 @@
            visibility:hidden;
            background-color:#00000020;
         }
-        #sidebar_inner{
+        #sidebar_inner,
+        #sidebar_inner .filter_clear{
           background-color:{{ section.settings.sidebar_bg }};
         }
         .sidebar-active{
@@ -65,15 +66,15 @@
        }
 {%- endstyle -%}
 
-<section class="collection-main border-t border-b global_border_color">
+<section class="collection-main {% if section.settings.border_top == true %} border-t border-b {% endif %}  global_border_color">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto flex">
     <aside
       id="collection_sidebar"
-      class="sidebar sidebar-hidden overflow-auto scrollbar-none z-10 h-auto duration-500 ease-in-out flex-shrink-0"
+      class="sidebar sidebar-hidden overflow-hidden scrollbar-none z-10 h-auto duration-500 ease-in-out flex-shrink-0"
       style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
     >
-      <div class="relative w-full md:w-[400px] z-10 p-[20px] xl:p-0" id="sidebar_inner">
-        <div class="filter_inner flex flex-col gap-7 max-h-[700px] h-full overflow-auto lg:overflow-visible scrollbar-none lg:pr-10 pr-0">
+      <div class="relative w-full relative z-10 p-5 xl:p-0" id="sidebar_inner">
+        <div class="filter_inner !w-full flex flex-col gap-7 h-full overflow-y-auto overflow-x-hidden xl:overflow-y-visible !items-start scrollbar-none pr-0 lg:pr-5">
           <div class="sidebar-title flex items-center justify-between w-full z-40 -mb-5">
             <p class="flex items-center gap-2 !text-lg font-semibold">
               {%- render 'icon-filter', class: 'w-5 h-5 stroke' -%}
@@ -84,7 +85,7 @@
             </button>
           </div>
           <div
-            class="pt-6"
+            class="pt-6 w-full"
             x-data="
                              {
                                loading: false,
@@ -99,7 +100,6 @@
                       let html_banner = html_div.querySelector('#productBanner').innerHTML;
                       let html_filter = html_div.querySelector('#collection_filter_main').innerHTML;
                       let title = html_div.querySelector('#collectionTitle').innerHTML;
-                      document.querySelector('header').setAttribute('class','w-full py-4 duration-150 ease-in-out sticky-header absolute top-0 z-[899]')
                       document.querySelector('#productGridContainer').innerHTML = html_dom;
                       document.querySelector('#productBanner').innerHTML = html_banner;
                       document.querySelector('#collection_filter_main').innerHTML = html_filter;
@@ -201,11 +201,11 @@
         {% if collection.products.size > 0 %}
           {% paginate collection.products by section.settings.items_page %}
             <div
-              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 lg:gap-10 gap-8"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 lg:gap-6 2xl:gap-10 gap-8"
               id="collection_grid"
             >
               {% for product in collection.products %}
-                {% render 'product-item', product: product %}
+                {% render 'product-item', product: product, variant_type: section.settings.variant_type %}
               {% endfor %}
             </div>
             <div class="lg:max-w-6xl mx-auto">
@@ -248,6 +248,26 @@
       "default": 0
     },
     {
+      "type": "select",
+      "id": "variant_type",
+      "label": "t:section.feature-collection.settings.variant_type.label",
+      "options": [
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Size",
+          "value": "Size"
+        },
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Color",
+          "value": "Color"
+        },
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Material",
+          "value": "Material"
+        }
+      ],
+      "default": "Color"
+    },
+    {
       "type": "color",
       "id": "sidebar_bg",
       "label": "t:section.main-collection.settings.sidebar_bg",
@@ -261,6 +281,12 @@
       "min": 2,
       "step": 1,
       "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "t:section.main-collection-card.settings.border_top",
+      "default": true
     }
   ]
 }

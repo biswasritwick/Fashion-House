@@ -1,116 +1,129 @@
 {% style %}
-  .overlay{
-    background-color: {{ section.settings.overlay_color }};
-    opacity: calc({{ section.settings.overlay_value }}/10);
-  }
-  #announcement-bar{
-    height: {{ section.settings.bar_height }}px;
-  }
-  @media screen and (max-width:639px){
-    #announcement-bar{
-    height: 40px;
-  }
-   }
+ #{{ section.id }}{
+    margin-top:{{ section.settings.margin_top }}px;
+    margin-bottom:{{ section.settings.margin_bottom }}px;
+ }
+    #{{ section.id }} *{
+        color:{{ section.settings.content_color }};
+    }
+
+    #{{ section.id }} svg.stroke path{
+        stroke:{{ section.settings.content_color }};
+    }
+
+    @media screen and (max-width:980px){
+        #{{ section.id }}{
+    margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
+    margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
+ }
+    }
+
 {% endstyle %}
-<section
-  id="announcement-bar"
-  class="announcement-bar section relative bg-no-repeat bg-cover bg-center overflow-hidden ease-in-out duration-300"
-  style="{% if section.settings.top_bar_bg != blank %} background-image: url({{ section.settings.top_bar_bg | image_url }}) {% endif %}"
-  id="announcement_bar"
->
-  <div class="absolute w-full h-full opacity-30 z-20"></div>
-  {% if section.settings.top_bar_bg == blank %}
-    <span class="absolute left-0 top-0 w-full h-full flex items-center">
-      {{- 'lifestyle-1' | placeholder_svg_tag: 'w-full' -}}
-    </span>
-  {% endif %}
-  <span class="overlay absolute left-0 top-0 w-full h-full"></span>
-  <div class="close-btn h-full absolute top-0 sm:right-[20px] right-[10px] flex items-center cursor-pointer duration-150 ease-in- z-50">
-    {% render 'icon-closed', color: section.settings.content_color, class: 'w-[14px] h-[14px]' %}
-  </div>
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto h-full z-40 relative">
-    <ul class="flex justify-center whitespace-nowrap h-full items-center overflow-x-auto sm:overflow-x-hidden scrollbar-none sm:gap-[15px] py-[10px]">
-      <li
-        class=" md:text-base text-sm sm:mr-0 mr-1"
-        style="color:{{ section.settings.content_color }};"
-        {{ block.shopify_attributes }}
-      >
-        <p>
-          {% if section.settings.top_text != blank %}
-            {{ section.settings.top_text }}
-          {% else %}
-            {{ 'announcement-bar.text' | t }}
-          {% endif %}
-        </p>
-      </li>
-    </ul>
-  </div>
+
+<section id="{{ section.id }}" style="background-color:{{ section.settings.bg_color }};" class="h-[60px] py-5 w-full flex items-center !pointer-events-auto">
+    <button type="button" class="bar-close w-10 h-10 inline-flex items-center justify-center absolute right-3 top-3">
+        {% render 'icon-close', class: 'stroke' %}
+    </button>
+    <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
+        <div class="flex items-center justify-center gap-5">
+            {% for block in section.blocks %}
+               {% case block.type %}
+                 {% when 'text' %}
+                    {% if block.settings.content != blank %}
+                        <p>{{ block.settings.content | truncatewords: 10 }}</p>                        
+                    {% endif %}
+                 {% when 'link' %}
+                     {% if block.settings.link_text != blank %}
+                        <a href="{{ block.settings.link_url }}" rel="nofollow">
+                            {{ block.settings.link_text }}
+                        </a>
+                     {% endif %}
+                 {% else %}
+                     
+               {% endcase %}
+            {% endfor %}
+        </div>
+    </div>
 </section>
+
+<script defer>
+
+let section = document.querySelector("#{{ section.id }}")
+let closeBtn = section.querySelector(".bar-close")
+closeBtn.addEventListener("click",(e)=>{
+    section.classList.add("bar-hide")
+})
+
+</script>
 
 {% schema %}
 {
-  "name": "t:section.announcement-bar.name",
-  "settings": [
-    {
-      "type": "range",
-      "id": "bar_height",
-      "step": 10,
-      "max": 80,
-      "min": 40,
-      "unit": "px",
-      "label": "t:section.announcement-bar.settings.bar_height",
-      "default": 60
-    },
-    {
-      "type": "image_picker",
-      "id": "top_bar_bg",
-      "label": "t:section.announcement-bar.settings.top_bar_bg"
-    },
-    {
-      "type": "text",
-      "id": "top_text",
-      "default": "FRIDAY SALE",
-      "label": "t:section.announcement-bar.settings.top_text"
-    },
-    {
-      "type": "color",
-      "label": "t:section.announcement-bar.settings.overlay_color",
-      "id": "overlay_color",
-      "default": "#000"
-    },
-    {
-      "type": "range",
-      "id": "overlay_value",
-      "label": "t:section.announcement-bar.settings.overlay_value",
-      "max": 10,
-      "min": 0,
-      "step": 1,
-      "default": 10
-    },
-    {
-      "type": "color",
-      "id": "content_color",
-      "default": "#fff",
-      "label": "t:section.announcement-bar.settings.content_color"
-    }
-  ],
-  "presets": [
-    {
-      "name": "t:section.announcement-bar.presets.name",
-      "settings": {
-        "top_bar_bg": "",
-        "top_text": "New Drop coming - 1.00pm EST",
-        "overlay_color": "#000000",
-        "overlay_value": 10,
-        "content_color": "#ffffff"
-      }
-    }
-  ]
+    "name": "t:section.announcement-bar.name",
+    "class": "announcement-bar",
+    "settings": [
+        {
+            "type": "range",
+            "id": "margin_top",
+            "label": "t:section.announcement-bar.settings.margin_top",
+            "max": 100,
+            "min": 0,
+            "step": 10,
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "margin_bottom",
+            "label": "t:section.announcement-bar.settings.margin_bottom",
+            "max": 100,
+            "min": 0,
+            "step": 10,
+            "default": 0
+        },
+        {
+            "type": "color",
+            "id": "bg_color",
+            "label": "t:section.announcement-bar.settings.bg_color",
+            "default":"#042F2E"
+        },
+        {
+            "type": "color",
+            "id": "content_color",
+            "label": "t:section.announcement-bar.settings.content_color",
+            "default":"#042F2E"
+        }
+        ],
+        "blocks": [
+            {
+                "type": "text",
+                "name":"Text",
+                "limit": 2,
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "content",
+                        "label": "Content",
+                        "default":"New Drop coming - 1.00pm EST"
+                    }
+                ]
+            },
+            {
+                "type": "link",
+                "name":"Link",
+                "limit": 1,
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "link_text",
+                        "label": "Link text",
+                        "default":"View more"
+                    },
+                    {
+                        "type": "url",
+                        "id": "link_url",
+                        "label": "Link URL"
+                    }
+                ]
+            }
+        ]
 }
 {% endschema %}
-
-<script>
-  let button = document.querySelector('.close-btn').addEventListener('click', () => {
-    document.querySelector('.announcement-bar').style.display = 'none';
-  });
-</script>

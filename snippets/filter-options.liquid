@@ -5,11 +5,12 @@
     pointer-events: none;
   }
 
-  input[type='range']::-webkit-slider-thumb {
-    height: 17px;
-    width: 17px;
+  .range-input input[type='range']::-webkit-slider-thumb {
+    height: 23px;
+    width: 23px;
     border-radius: 50%;
     pointer-events: auto;
+    margin-top: -19px;
     -webkit-appearance: none;
     background-color: black;
   }
@@ -28,6 +29,18 @@
     border: 1px solid var(--primary-btn-bg);
     color: var(--primary-btn-bg);
   }
+
+  span.price-min input:focus,
+  span.price-max input:focus {
+    border-width: 0px !important;
+  }
+  span.price-min input:hover,
+  span.price-max input:hover {
+    outline: 0px !important;
+    border: none !important;
+    border-inline: none !important;
+  }
+
   @media screen and (max-width: 980px) {
     .filter_clear {
       position: absolute;
@@ -98,7 +111,7 @@
                     <li
                       class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}checkbox-filter{% endif %}"
                     >
-                      {% assign color_swatch = filter_value.label | append: '.jpg' %}
+                      {% assign color_swatch = filter_value.label | replace: " ", "_" | append: '.jpg' %}
                       <div class="filter-check-box">
                         <input
                           type="checkbox"
@@ -118,6 +131,7 @@
                           {% if filter.label == 'Color' %}
                             style="background:url('{{ color_swatch | file_img_url }}');"
                           {% endif -%}
+                          data-val="{{ color_swatch }}"
                         >
                           {%- render 'icon-check', class: 'w-3 h-3' -%}
                         </span>
@@ -166,7 +180,7 @@
                       </div>
                     </div>
 
-                    <div class="flex justify-between items-center price-input gap-x-3">
+                    <div class="flex justify-between items-center flex-wrap price-input gap-x-3">
                       <span class="price-min">
                         <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
                           <div class="flex items-center justify-between">
@@ -188,7 +202,7 @@
                           </div>
                         </div>
                       </span>
-                      <div class="flex justify-center w-[100%] items-center">to</div>
+                      <div class="flex w-full items-center px-2">to</div>
                       <span class="price-max">
                         <div>
                           {% comment %} <label for="Filter-{{ filter.max_value.param_name }}">To:</label> {% endcomment %}
@@ -250,7 +264,7 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
-    <div class="flex flex-col gap-4 items-center px-5 pb-5 lg:px-0 filter_clear mt-5">
+    <div class="flex flex-col gap-4 items-center px-5 py-5 lg:px-0 filter_clear mt-5">
       <a
         rel="nofollow"
         href="{{ routes.all_products_collection_url }}?sort_by={{ collection.sort_by }}"

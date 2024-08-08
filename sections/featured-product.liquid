@@ -308,7 +308,7 @@
                             class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center"
                             {{ block.shopify_attributes }}
                           >
-                            <div class="flex flex-col gap-3">
+                            <div class="flex flex-col gap-3 {%  if settings.theme_value=='style2' %} flex flex-row h-[80px] items-end {% endif %}">
                               <a
                                 rel="nofollow"
                                 href="{{ featured_product.url }}"
@@ -345,12 +345,12 @@
                               {% if featured_product.available %}
                                 {% assign variantSale = featured_product.selected_or_first_available_variant %}
                                 {% if variantSale.compare_at_price > variantSale.price -%}
-                                  <span class="addSaleTag">Sale</span>
+                                  <span class="addSaleTag">SALE</span>
                                 {% else %}
                                   <span class="addSaleTag" style="display: none;"></span>
                                 {% endif %}
                               {% else %}
-                                <span class="addSaleTag">Sold Out</span>
+                                <span class="addSaleTag">SOLD OUT</span>
                               {% endif %}
                             </div>
                           </div>
@@ -374,17 +374,23 @@
                         {% when 'stock' %}
                           <div {{ block.shopify_attributes }}>
                             <p class="font-bold flex items-center gap-2">
-                              {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
-                              <span class="product_stock_main">
-                                {% if featured_product.available %}
-                                  {% assign variantStock = featured_product.selected_or_first_available_variant %}
-                                  {% if variantStock.available %}
-                                    In Stock
-                                  {% else %}
-                                    Out of Stock
-                                  {% endif %}
-                                {% endif %}
-                              </span>
+                              {% if featured_product.available
+                                and featured_product.selected_or_first_available_variant.available
+                              %}
+                                {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
+                              {% else %}
+                                {% render 'out-of-stock', class: 'w-5 h-5 stroke' %}
+                              {% endif %}
+
+                              {% if featured_product.available
+                                and featured_product.selected_or_first_available_variant.available
+                              %}
+                                {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
+                                <span class="product_stock_main">In Stock</span>
+                              {% else %}
+                                {% render 'out-of-stock', class: 'w-5 h-5 stroke' %}
+                                <span class="product_stock_main">Out of Stock</span>
+                              {% endif %}
                             </p>
                           </div>
                         {% when 'options' %}
@@ -601,11 +607,11 @@
                                 </span>
                               {% endif %}
                               {% if featured_product.compare_at_price > featured_product.price %}
-                                <p class="product-price on-sale " var-id="{{- variant.id -}}">
-                                  {{ variant.price | money }}
-                                </p>
                                 <p class="product-compare-price line-through" var-id="{{- variant.id -}}">
                                   {{ variant.compare_at_price | money }}
+                                </p>
+                                <p class="product-price on-sale " var-id="{{- variant.id -}}">
+                                  {{ variant.price | money }}
                                 </p>
                               {% else %}
                                 <p class="product-price body-font" var-id="{{- variant.id -}}">
@@ -670,7 +676,7 @@
                             >
                               <button
                                 type="submit"
-                                class="flex items-center product-add btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary min-w-[240px] h-[52px]"
+                                class="flex items-center product-add btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary {% if settings.theme_style == "style1" %}btn-secondary{% else %}btn-outline{% endif %} min-w-[240px] h-[52px]"
                               >
                                 <span class="overlay"></span>
                                 <span class="text">
@@ -1105,13 +1111,13 @@ if( saleTag && matchedVariant ){
   if(matchedVariant.available){
     if(matchedVariant.compare_at_price > matchedVariant.price){
       saleTag.style.display = "block";
-      saleTag.textContent = 'Sale'
+      saleTag.textContent = 'SALE'
     } else{
       saleTag.style.display = "none";
     }
   }else{
     saleTag.style.display = "block";
-    saleTag.textContent = 'Sold Out';    
+    saleTag.textContent = 'SOLD OUT';    
   }
 }
  

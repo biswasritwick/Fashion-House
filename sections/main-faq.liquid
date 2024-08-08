@@ -16,7 +16,7 @@
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'accordion' %}
-            {% render 'faq', block: block, last: forloop.last %}
+            {% render 'faq', block: block, last: forloop.last, title_size: section.settings.title_size %}
         {% endcase %}
       {% endfor %}
     </div>
@@ -46,6 +46,26 @@
       "step": 10,
       "unit": "px",
       "default": 60
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:section.main-collection-banner.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h4",
+          "label": "t:section.main-collection-banner.settings.heading_size.options.h2"
+        },
+        {
+          "value": "h5",
+          "label": "t:section.main-collection-banner.settings.heading_size.options.h3"
+        },
+        {
+          "value": "h6",
+          "label": "t:section.main-collection-banner.settings.heading_size.options.h4"
+        }
+      ],
+      "default": "h6"
     }
   ],
   "blocks": [
@@ -96,23 +116,26 @@
 {% endschema %}
 
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [{
-    "@type": "Question",
-    "name": "Is this article helpful?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "I hope so, but feel free to contact us and let us know!"
-    }
-  },{
-    "@type": "Question",
-    "name": "How do I find my perfect size?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Consult our detailed sizing chart on each product page for accurate measurements and fit guidance. If you have further questions, our customer service is here to assist."
-    }
-  }]
-}
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this article helpful?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "I hope so, but feel free to contact us and let us know!"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find my perfect size?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Consult our detailed sizing chart on each product page for accurate measurements and fit guidance. If you have further questions, our customer service is here to assist."
+        }
+      }
+    ]
+  }
 </script>

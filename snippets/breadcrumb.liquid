@@ -1,6 +1,6 @@
 {% unless template == 'index' or template == 'cart' or template == 'list-collections' %}
   <nav
-    class="breadcrumb_main flex items-baseline lg:justify-start justify-center  gap-3 {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+    class="breadcrumb_main flex flex-wrap items-baseline justify-start gap-3 {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
     role="navigation"
     aria-label="breadcrumbs"
   >
@@ -15,7 +15,7 @@
       {% if collection.url %}
         <span aria-hidden="true"> / </span>
 
-        <p>{{ collection.title | link_to: collection.url }}</p>
+        <p>{{ collection.title | link_to: collection.url, class: 'bread-home !no-underline' }}</p>
       {% endif %}
 
       <span aria-hidden="true"> / </span>
@@ -28,7 +28,7 @@
       {% if current_tags %}
         {% capture url %}/collections/{{ collection.handle }}{% endcapture %}
 
-        {{ collection.title | link_to: url }}
+        {{ collection.title | link_to: url, class: 'bread-home !no-underline' }}
 
         <span aria-hidden="true"> / </span>
 
@@ -42,7 +42,7 @@
       <span aria-hidden="true"> / </span>
 
       {% if current_tags %}
-        {{ blog.title | link_to: blog.url }}
+        {{ blog.title | link_to: blog.url, class: 'bread-home !no-underline' }}
 
         <span aria-hidden="true"> / </span>
 
@@ -55,7 +55,7 @@
     {% elsif template == 'article' %}
       <span aria-hidden="true"> / </span>
 
-      {{ blog.title | link_to: blog.url }}
+      {{ blog.title | link_to: blog.url, class: 'bread-home !no-underline' }}
 
       <span aria-hidden="true"> / </span>
 

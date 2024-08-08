@@ -79,7 +79,7 @@
         <div class="flex flex-col gap-5 lg:gap-10 w-full">
           <!-- products -->
           <div class="w-full {% if settings.container == 'boxed' %} container {% else %} container-fluid px-0 {% endif %} mx-auto">
-            <div class="max-h-[500px] overflow-y-auto">
+            <div class="sm:max-h-[500px] overflow-y-auto">
               <table
                 id="cart_table"
                 class="w-full"
@@ -96,7 +96,7 @@
                 <tbody>
                   {% for item in cart.items %}
                     <tr
-                      class="cart-item-main border-t {% if forloop.last %}border-b{% endif %} global_border_color"
+                      class="cart-item-main border-t global_border_color"
                       data-key="{{ item.key }}"
                     >
                       <td class="flex gap-3 relative p-5">
@@ -167,12 +167,12 @@
                       <td class="p-5">
                         <div class="flex flex-col gap-2">
                           <div>
-                          {% if item.original_price != item.final_price %}
+                            {% if item.original_price != item.final_price %}
                               <s class="line-through">{{ item.original_price | money }}</s>
                               <p>{{ item.final_price | money }}</p>
-                          {% else %}
-                            <p>{{ item.final_price | money }}</p>
-                          {% endif %}
+                            {% else %}
+                              <p>{{ item.final_price | money }}</p>
+                            {% endif %}
                           </div>
                           {% if item.unit_price_measurement != blank %}
                             <div class="xs:text-sm text-xs opacity-50 flex gap-2">
@@ -267,8 +267,8 @@
 
           <!-- billing section -->
           <div class="">
-            <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto px-0">
-              <div class="px-5 mb-6 pb-6 border-b border-slate-600 flex justify-end">
+            <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto px-0 lg:pt-6 sm:pt-10 pt-3 border-t global_border_color">
+              <div class="px-5 mb-6 pb-6 border-b global_border_color flex justify-end">
                 <div class="flex flex-col gap-5 sm:min-w-[420px] justify-between">
                   <div class="discount cart-total-main flex justify-between gap-5">
                     <p class="data font-semibold">Total Cart Price</p>
@@ -294,7 +294,7 @@
                   <p class="flex justify-between gap-5">
                     <strong>{{ 'main-cart-body.discount' | t }}:</strong>
                     <span id="total-discount">{{ cart.total_discount | money }}</span>
-                  </p>                
+                  </p>
                 </div>
               </div>
               <div class="flex gap-5 lg:flex-row flex-col px-5 justify-between">
@@ -303,7 +303,7 @@
                   <div class="flex flex-col gap-4 w-full lg:min-w-[400px]">
                     <div class="bg-opacity-20 w-full rounded-t-md accordion">
                       <div class="flex justify-between w-full">
-                        <p>{{ 'main-cart-body.add_note' | t }}</p>
+                        <p class="font-bold">{{ 'main-cart-body.add_note' | t }}</p>
                       </div>
                     </div>
                     <div class="w-full">
@@ -319,34 +319,58 @@
                   <!-- leave a note -->
                 </div>
                 <div class="sm:min-w-[420px]">
-                  <h5 class="lg:text-2xl text-lg lg:mb-4 mb-2">
-                    <strong>{{ 'main-cart-body.total' | t }}:</strong>
+                  <h5 class="!text-2xl lg:mb-4 mb-2 {% if settings.theme_style=='style2' %} font-normal h6{% endif %}">
+                    {% if settings.theme_style == 'style1' %}
+                      <strong>{{ 'main-cart-body.total' | t }}:</strong>
+                    {% else %}
+                      {{ 'main-cart-body.total' | t }}:
+                    {% endif %}
                     <span id="total-price">{{ cart.total_price | money }}</span>
                   </h5>
-                  <div class="opacity-80 lg:mb-10">
-                    <small class="tax-note caption-large rte">
-                      {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
-                        {{
-                          'main-cart-body.taxes_included_and_shipping_policy_html'
-                          | t: link: shop.shipping_policy.url
-                        }}
-                      {%- elsif cart.taxes_included -%}
-                        {{ 'main-cart-body.taxes_included_but_shipping_at_checkout' | t }}
-                      {%- elsif shop.shipping_policy.body != blank -%}
-                        {{
-                          'main-cart-body.taxes_and_shipping_policy_at_checkout_html'
-                          | t: link: shop.shipping_policy.url
-                        }}
-                      {%- else -%}
-                        {{ 'main-cart-body.taxes_and_shipping_at_checkout' | t }}
-                      {%- endif -%}
-                    </small>
+                  <div class="opacity-80 {% if settings.theme_style=='style2'%} lg:mb-5 {% else %} lg:mb-10 {% endif %}">
+                    {% if settings.theme_style=='style1'%}
+                      <small class="tax-note caption-large rte">
+                        {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                          {{
+                            'main-cart-body.taxes_included_and_shipping_policy_html'
+                            | t: link: shop.shipping_policy.url
+                          }}
+                        {%- elsif cart.taxes_included -%}
+                          {{ 'main-cart-body.taxes_included_but_shipping_at_checkout' | t }}
+                        {%- elsif shop.shipping_policy.body != blank -%}
+                          {{
+                            'main-cart-body.taxes_and_shipping_policy_at_checkout_html'
+                            | t: link: shop.shipping_policy.url
+                          }}
+                        {%- else -%}
+                          {{ 'main-cart-body.taxes_and_shipping_at_checkout' | t }}
+                        {%- endif -%}
+                      </small>
+                    {% else %}
+                      <p class="tax-note caption-large rte">
+                        {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                          {{
+                            'main-cart-body.taxes_included_and_shipping_policy_html'
+                            | t: link: shop.shipping_policy.url
+                          }}
+                        {%- elsif cart.taxes_included -%}
+                          {{ 'main-cart-body.taxes_included_but_shipping_at_checkout' | t }}
+                        {%- elsif shop.shipping_policy.body != blank -%}
+                          {{
+                            'main-cart-body.taxes_and_shipping_policy_at_checkout_html'
+                            | t: link: shop.shipping_policy.url
+                          }}
+                        {%- else -%}
+                          {{ 'main-cart-body.taxes_and_shipping_at_checkout' | t }}
+                        {%- endif -%}
+                      </p>
+                    {% endif %}
                   </div>
                   {% render 'btn-primary',
                     attr: "name='checkout'",
-                    src: 'Checkout',
+                    src: 'CHECKOUT',
                     type: 'submit',
-                    class: ' my-10 min-w-[200px]'
+                    class: ' my-5 min-w-[200px]'
                   %}
                   <div class="flex flex-col gap-3">
                     <p class="!text-sm">{{ 'main-cart-body.accepted_payment' | t }}</p>
@@ -366,9 +390,9 @@
       </form>
     </div>
 
-    <div class="justify-center my-[40px] cart-empty">
+    <div class="justify-center my-[80px] cart-empty">
       <div class="flex flex-col">
-        <h3 class="my-5 text-2xl">{{ section.settings.empty_cart_title }}</h3>
+        <h3 class="my-5 lg:!text-6xl">{{ section.settings.empty_cart_title }}</h3>
         <div class="my-5 flex justify-center">
           <a href="{{ routes.all_products_collection_url }}" rel="nofollow">
             {%- render 'btn-primary', src: section.settings.banner_button_text -%}
@@ -378,10 +402,10 @@
     </div>
 
   {% else %}
-    <div class="flex justify-center my-[40px]">
+    <div class="flex justify-center my-[80px]">
       <div class="flex flex-col">
-        <h3 class="my-5 text-2xl">{{ section.settings.empty_cart_title }}</h3>
-        <div class="my-5 flex justify-center">
+        <h3 class="my-5 md:!text-6xl">{{ section.settings.empty_cart_title }}</h3>
+        <div class="flex justify-center">
           <a href="{{ routes.all_products_collection_url }}" rel="nofollow">
             {%- render 'btn-primary', src: section.settings.banner_button_text -%}
           </a>

@@ -68,8 +68,11 @@
               --theme-primary-color: {{ scheme.settings.primary_theme_color }};
               --theme-secondary-color: {{ scheme.settings.secondary_theme_color }};
               --primary-btn-bg: {{ scheme.settings.primary_button }};
+              --primary-btn: {{ scheme.settings.primary_button.red }},{{ scheme.settings.primary_button.green }},{{ scheme.settings.primary_button.blue }};
               --primary-btn-text: {{ scheme.settings.primary_button_text }};
+              --primary-btn-hover: {{ scheme.settings.primary_button_hover }};
               --secondary-btn-bg: {{ scheme.settings.secondary_button }};
+              --secondary-btn-hover: {{ scheme.settings.secondary_button_hover }};
               --secondary-btn-text: {{ scheme.settings.secondary_button_text }};
               --icons-color: {{ scheme.settings.icons }};
               --links-color: {{ scheme.settings.links }};
@@ -128,6 +131,7 @@
               --product-item-border-thickness: {{ settings.product_border_thickness }}px;
               --product-item-border-color: {{ settings.product_border_color }};
               --product-item-border-radius: {{ settings.product_corner_radius }}px;
+              --product-item-font-size: {{ settings.product_title_font_size }}px;
               --product-item-shadow-opacity: {{ settings.product_shadow_opacity }};
               --product-item-shadow-horizontal: {{ settings.product_shadow_horizontal_offset }}px;
               --product-item-shadow-vertical: {{ settings.product_shadow_vertical_offset }}px;
@@ -189,11 +193,11 @@
           font-style: {{ heavy_header_font.style }};
         {%- endif %}
       }
+            
+      .global-style2 .close_light{
+	background-color: rgba(var(--primary-btn),.4) !important;
+}
 
-              .single-product-options .product_option .option_main.product-variant-option:not(.hasStock),
-              .single-product-options .product_option .option_main.color_swatch:not(.hasStock) .label-inner:after{
-                background-image:url('{{ 'disabled-x.svg' | asset_url }}');
-              }
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
@@ -240,13 +244,7 @@
     {%- endunless -%}
     <meta name="google-site-verification" content="cB4pVon80fleoX5alFsGEE6xKATkjfkD2e8UUzoLFOc">
   </head>
-  <body
-    {% if template == 'product' or template == 'search' %}
-      class="overflow-auto"
-    {% else %}
-      class="overflow-x-clip"
-    {% endif %}
-  >
+  <body class="global-{{ settings.theme_style }} {% if template == 'product' or template == 'search' %}overflow-auto{% else %}overflow-x-clip{% endif %}">
     {% if settings.enable_page_transition %}
       <div
         id="page_loader"
@@ -279,8 +277,9 @@
     </a>
     {% section 'main-modal' %}
     {% section 'quickview' %}
-
-    {% sections 'header-group' %}
+<div class="header_group z-[899]">
+  {% sections 'header-group' %}
+</div>
 
     {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
       {% section 'cart-drawer' %}

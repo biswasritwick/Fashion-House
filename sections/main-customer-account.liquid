@@ -72,7 +72,7 @@
     class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     style="margin-bottom:{{ section.settings.margin_bottom }}px; margin-top:{{ section.settings.margin_top }}px;"
   >
-    <h3 class="md:mb-10 mb-5  text-center">{{ 'main-customer-account.my_account' | t }}</h3>
+    <h3 class="md:mb-10 mb-5 h4 text-center">{{ 'main-customer-account.my_account' | t }}</h3>
     <div class="grid grid-cols-12 gap-5">
       {% for block in section.blocks %}
         {% case block.type %}

@@ -45,6 +45,23 @@
           }
         ],
         "default": "boxed"
+      },
+      {
+        "type": "select",
+        "id": "theme_style",
+        "label": "Theme Style",
+        "options": [
+          {
+            "label": "Style 1",
+            "value": "style1",
+          },
+          {
+            "label": "Style 2",
+            "value": "style2",
+          }
+        ],
+        "default":"style1",
+        "info": "Changing this option will effect the overall look and feel of your theme"
       }
     ]
   },
@@ -76,7 +93,7 @@
         "type": "range",
         "id": "section_title_font_size",
         "min": 28,
-        "max": 72,
+        "max": 108,
         "step": 2,
         "unit": "px",
         "label": "Section Title - Font Size",
@@ -86,7 +103,7 @@
         "type": "range",
         "id": "heading_font_size",
         "min": 18,
-        "max": 60,
+        "max": 84,
         "step": 2,
         "unit": "px",
         "label": "Heading - Font Size",
@@ -206,7 +223,7 @@
             "type": "color",
             "id": "primary_button",
             "label": "Primary Button",
-            "default": "#E20000"
+            "default": "#FFF0E1"
           },
           {
             "type": "color",
@@ -216,9 +233,21 @@
           },
           {
             "type": "color",
+            "id": "primary_button_hover",
+            "label": "Primary Button Hover",
+            "default": "#eddbca"
+          },
+          {
+            "type": "color",
             "id": "secondary_button",
             "label": "Secondary Button",
             "default": "#FFF0E1"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_hover",
+            "label": "Secondary Button Hover",
+            "default": "#eddbca"
           },
           {
             "type": "color",
@@ -593,7 +622,7 @@
       {
         "type": "color",
         "id": "sale_badge_color",
-        "default": "#27272A",
+        "default": "#042F2E",
         "label": "Sale badge color"
       },
       {
@@ -644,6 +673,15 @@
         "id": "enable_product_range",
         "label": "Enable Product Price Range",
         "default": false
+      },
+      {
+        "type": "range",
+        "id": "product_title_font_size",
+        "label": "Product Title Font Size",
+        "max": 64,
+        "min": 22,
+        "step": 2,
+        "default":36
       },
       {
         "type": "range",
@@ -942,7 +980,7 @@
         "type": "color",
         "id": "blog_card_border_color",
         "label": "Border Color",
-        "default": "#737373"
+        "default": "#042F2E"
       },
       {
         "type": "range",

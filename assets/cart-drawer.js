@@ -59,7 +59,6 @@ async function cartFunctions() {
     })
     btn.addEventListener('click', (e) => {
       const value = Number(input.value)
-
       if (isPlus) {
         const addValue = value + 1
         const newValue = Math.min(max, addValue)
@@ -73,16 +72,6 @@ async function cartFunctions() {
 
     });
   });
-
-  let cartDrawerGoal = document.querySelector(".cart-drawer-goal")
-  let goalDrawerMsg = ""
-  let goalDrawerProgress = ""
-  let drawerFreeDel = ""
-  if (cartDrawerGoal) {
-    drawerFreeDel = cartDrawerGoal.getAttribute("data-free")
-    goalDrawerMsg = cartDrawerGoal.querySelector(".drawer-goal-msg")
-    goalDrawerProgress = cartDrawerGoal.querySelector("progress")
-  }
 
   document.querySelectorAll(".drawer-trash-item").forEach(remove => {
     remove.addEventListener("click", (e) => {
@@ -116,15 +105,25 @@ async function cartFunctions() {
           document.querySelector("#drawer-total-discount").textContent = totalDiscount
           item.remove();
         }
-      })
+      }).catch(error => {
+        console.error('Error updating quantity:', error);
+      });
     })
   })
 
   function freeDeliveryDrawer(totalPrice, format) {
+    let cartDrawerGoal = document.querySelector(".cart-drawer-goal")
+    let goalDrawerMsg = ""
+    let goalDrawerProgress = ""
+    let drawerFreeDel = ""
     if (cartDrawerGoal) {
+      drawerFreeDel = cartDrawerGoal.getAttribute("data-free")
+      goalDrawerMsg = cartDrawerGoal.querySelector(".drawer-goal-msg")
+      goalDrawerProgress = cartDrawerGoal.querySelector("progress")
+      drawerFreeDel = Number(drawerFreeDel);
       if (totalPrice >= drawerFreeDel) {
         goalDrawerMsg.innerHTML = "You've got free shipping"
-        goalDrawerProgress.value = totalPrice
+        goalDrawerProgress.value = Math.min(totalPrice,drawerFreeDel)
       } else {
         let goalDiff = drawerFreeDel - totalPrice
         goalDrawerMsg.innerHTML = `You're only ${cartDrawerMoneyFormat(goalDiff, format)} away from free shipping.`
@@ -159,6 +158,7 @@ async function cartFunctions() {
   }
 
   function changeItemQuantity(key, quantity) {
+    
     axios.post("/cart/change.js", {
       id: key,
       quantity
@@ -169,17 +169,14 @@ async function cartFunctions() {
       const totalDiscount = cartDrawerMoneyFormat(res.data.total_discount, format)
       const totalPrice = cartDrawerMoneyFormat(res.data.total_price, format)
       const item = res.data.items.find(item => item.key === key)
-      freeDeliveryDrawer(res.data.total_price, format)
       document.querySelector("#drawer-total-price").textContent = totalPrice
       document.querySelector("#drawer-total-discount").textContent = totalDiscount
-      let itemDiv = document.querySelector(`.cart-item-drawer[data-key="${key}"]`)
       let itemPrice
       if (item) {
         itemPrice = cartDrawerMoneyFormat(item.final_line_price, format)
         document.querySelector(`[data-key="${key}"] .drawer_line_item_price`).textContent = itemPrice
-      } else {
-        itemDiv.remove()
-      }
+      } 
+      freeDeliveryDrawer(res.data.total_price, format)
       if (res.data.items.length === 0) {
         document.querySelector(".cart-drawer-header").remove();
         document.querySelector(".cart-drawer-form").remove();
@@ -191,7 +188,9 @@ async function cartFunctions() {
         })
       }
 
-    })
+    }).catch(error => {
+      console.error('Error updating quantity:', error);
+    });
   }
 
   function lineItemPrice() {

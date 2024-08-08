@@ -5,33 +5,93 @@
   }
 
   @media screen and (max-width: 1200px){
-    .{{ section.id }} .product_item_main{
+    #{{ section.id }} .product_item_main{
     margin-top: 0 !important;
-  }
-  .{{ section.id }}.featured-collection-main{
-    margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
-    margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+    }
+
+    #{{ section.id }}.featured-collection-main{
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
     }
   }
+  @media screen and (max-width: 640px){
+    #{{ section.id }}.featured-collection-main{
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 4 }}px !important;
+    }
+  }
+
+  #{{ section.id }} .heading *{
+    color: {{ section.settings.heading_color }};
+  }
+    {% if section.settings.style_picker == 'style-2' %}
+    #{{ section.id }}.slider-style1 .heading *{
+      text-align: left;
+    }
+    {% else %}
+    #{{ section.id }}.slider-style1 .heading *{
+      text-align: center;
+    }
+    {% endif %}
+
+    #{{ section.id }}.slider-style2 .heading *{
+      font-size:var(--h4-font-size) !important;
+      font-weight: 400;
+      text-align:left;
+    }   
+    
+    @media screen and (max-width:1536px){
+      #{{ section.id }}.slider-style2 .heading *{
+        font-size:2.5rem !important;
+      }
+    }
+    @media screen and (max-width:1280px){
+      #{{ section.id }}.slider-style2 .heading *{
+        font-size:2.5rem !important;
+      }
+    }
+    @media screen and (max-width:980px){
+      #{{ section.id }} .swiper-nav{
+        width: 100%;
+    top: 40%;
+    justify-content: space-between;
+      }
+      #{{ section.id }} .swiper-nav .swiper-button-prev{
+        left: 10px !important;
+      }
+    }
+      
 {% endstyle %}
 
 {% assign featured_collection = section.settings.collection %}
+{% assign slider_style = section.settings.slider_style %}
 <section
-  class="{{ section.id }} featured-collection-main xl:pt-0 lg:pt-0 pt-20"
+  id="{{ section.id }}"
+  class="featured-collection-main xl:pt-0 lg:pt-0 pt-20 slider-{{ section.settings.slider_style }}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
-  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto pb-0 lg:pb-[80px]">
     <div class="relative">
-      <h2 class=" lg:leading-[0.6] leading-[1.4] text-center">{{ section.settings.title }}</h2>
+      {% if section.settings.title != blank %}
+        <span class="heading mb-10 block">
+          {{ section.settings.title }}
+        </span>
+      {% endif %}
       <div>
         <div
-          class="swiper productSwiper relative !pb-20 md:!pb-14 lg:!pb-10"
+          class="swiper productSwiper relative !pb-20 md:!pb-14 lg:!pb-10 {% if slider_style == "style2" %}mt-[-70px] !pt-[70px] lg:mt-[-100px] lg:!pt-[100px]{% endif %}"
           data-col="{{ section.settings.products_per_row }}"
         >
           <div class="swiper-wrapper relative">
             {% if featured_collection != blank %}
               {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
-                <div class="swiper-slide">{% render 'product-item', product: product, section: section %}</div>
+                <div class="swiper-slide">
+                  {% render 'product-item',
+                    product: product,
+                    section: section,
+                    variant_type: section.settings.variant_type
+                  %}
+                </div>
               {%- endfor -%}
             {% else %}
               {% for i in (1..5) %}
@@ -39,13 +99,19 @@
               {% endfor %}
             {% endif %}
           </div>
-          <div class="swiper-button-prev !top-[33%] lg:!top-[40%]">{% render 'btn-swiper', class: 'rotate-180' %}</div>
-          <div class="swiper-button-next !top-[33%] lg:!top-[40%]">{% render 'btn-swiper' %}</div>
+          <div class="swiper-nav absolute flex items-center gap-5 {% if slider_style == "style1" %} left-0 lg:top-[40%] top-[33%] justify-between w-full{% else %}absolute right-[5px] top-[5px] w-fit{% endif %}">
+            <div class="swiper-button-prev !relative !top-auto !left-auto !right-auto !mt-0">
+              {% render 'btn-swiper', class: 'rotate-180' %}
+            </div>
+            <div class="swiper-button-next !relative !top-auto !left-auto !right-auto !mt-0">
+              {% render 'btn-swiper' %}
+            </div>
+          </div>
           <div class="swiper-pagination"></div>
         </div>
       </div>
       {% if section.settings.enable_collection_button == true %}
-        <div class="flex justify-center my-10 lg:my-20">
+        <div class="flex justify-center lg:pt-10 pt-6">
           <a href="{{ section.settings.url }}">{% render 'btn-secondary', src: section.settings.button_text %}</a>
         </div>
       {% endif %}
@@ -57,11 +123,6 @@
 {
   "name": "t:section.feature-collection.name",
   "settings": [
-    {
-      "type": "text",
-      "id": "title",
-      "label": "t:section.feature-collection.settings.title"
-    },
     {
       "type": "range",
       "id": "section_margin_top",
@@ -93,6 +154,50 @@
       "unit": "px"
     },
     {
+      "type": "select",
+      "id": "slider_style",
+      "label": "Slider Style",
+      "options": [
+        {
+          "value": "style1",
+          "label": "Style 1"
+        },
+        {
+          "value": "style2",
+          "label": "Style 2"
+        }
+      ],
+      "default": "style2"
+    },
+    {
+      "type": "select",
+      "id": "style_picker",
+      "label": "Layout Style",
+      "options": [
+        {
+          "value": "style-1",
+          "label": "Style 1"
+        },
+        {
+          "value": "style-2",
+          "label": "Style 2"
+        }
+      ],
+      "default": "style-2"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "t:section.feature-collection.settings.title",
+      "default": "<h2>Collection</h2>"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "t:section.feature-collection.settings.heading_color",
+      "default": "#27272A"
+    },
+    {
       "type": "collection",
       "id": "collection",
       "label": "t:section.feature-collection.settings.collection",
@@ -101,8 +206,7 @@
     {
       "type": "color",
       "id": "background_color",
-      "label": "t:section.feature-collection.settings.background_color",
-      "info": "Select Background color"
+      "label": "t:section.feature-collection.settings.background_color"
     },
     {
       "type": "range",
@@ -121,6 +225,26 @@
       "step": 1,
       "default": 3,
       "label": "t:section.feature-collection.settings.products_per_row"
+    },
+    {
+      "type": "select",
+      "id": "variant_type",
+      "label": "t:section.feature-collection.settings.variant_type.label",
+      "options": [
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Size",
+          "value": "Size"
+        },
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Color",
+          "value": "Color"
+        },
+        {
+          "label": "t:section.feature-collection.settings.variant_type.options.Material",
+          "value": "Material"
+        }
+      ],
+      "default": "Color"
     },
     {
       "type": "header",
@@ -148,7 +272,7 @@
     {
       "name": "t:section.feature-collection.presets.name",
       "settings": {
-        "title": "Title",
+        "title": "<h2>Title</h2>",
         "section_margin_top": 0,
         "section_margin_bottom": 80,
         "padding": 0,

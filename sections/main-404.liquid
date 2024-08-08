@@ -2,13 +2,19 @@
   .section-background{
     height: 120%;
   }
-  #main404{
-    padding:{{ section.settings.section_padding }}px 0px;
+  
+  #{{ section.id }}{
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: {{ section.settings.section_padding }}px;
+    padding-bottom: {{ section.settings.section_padding }}px;
   }
   @media screen and (max-width:980px) {
-    #main404{
+    #{{ section.id }}{
       margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
+      padding-top: {{ section.settings.section_padding | divided_by: 2 }}px;
+      padding-bottom: {{ section.settings.section_padding | divided_by: 2 }}px;
       }
   }
 {% endstyle %}
@@ -24,7 +30,7 @@
     {% endif %}
   </span>
   <div
-    id="main404"
+    id="{{ section.id }}"
     class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} z-10 relative mx-auto"
     style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
   >
@@ -32,39 +38,59 @@
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'featured_image' %}
-            <div {{ block.shopify_attributes }} class="mb-[-2rem] lg:mb-[-7rem]">
-              {% if block.settings.image != blank %}
-                {{
-                  block.settings.image
-                  | image_url: width: 1500
-                  | image_tag:
-                    loading: 'lazy',
-                    sizes: '100',
-                    widths: '165, 360, 535, 750, 1070, 1500',
-                    class: 'lg:h-[200px] h-[80px] object-contain sm:w-full w-auto'
-                }}
-              {% else %}
-                {{ 'lifestyle-1' | placeholder_svg_tag: 'max-w-6xl w-full h-full' }}
-              {% endif %}
-            </div>
+            {% if section.settings.theme_value == 'style_1' %}
+              <div {{ block.shopify_attributes }} class="mb-[-2rem] lg:mb-[-7rem]">
+                {% if block.settings.image != blank %}
+                  {{
+                    block.settings.image
+                    | image_url: width: 1500
+                    | image_tag:
+                      loading: 'lazy',
+                      sizes: '100',
+                      widths: '165, 360, 535, 750, 1070, 1500',
+                      class: 'lg:h-[200px] h-[80px] object-contain sm:w-full w-auto'
+                  }}
+                {% else %}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'max-w-6xl w-full h-full' }}
+                {% endif %}
+              </div>
+            {% endif %}
+          {% when 'featured_image' %}
+            {% if section.settings.theme_value == 'style_2' %}
+              <div {{ block.shopify_attributes }} class="">
+                {% if block.settings.image_style2 != blank %}
+                  {{
+                    block.settings.image_style2
+                    | image_url: width: 1500
+                    | image_tag:
+                      loading: 'lazy',
+                      sizes: '100',
+                      widths: '165, 360, 535, 750, 1070, 1500',
+                      class: 'lg:h-[500px] h-[200px] object-contain sm:w-full w-auto'
+                  }}
+                {% else %}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'max-w-6xl w-full h-full' }}
+                {% endif %}
+              </div>
+            {% endif %}
           {% when '404_title' %}
-            <div {{ block.shopify_attributes }}>
-              <h2 class="!leading-none" style="color:{{ block.settings.error_heading_color }};">
-                {{ block.settings.error_heading }}
-              </h2>
-            </div>
-
+            {% if section.settings.theme_value == 'style_1' %}
+              <div {{ block.shopify_attributes }}>
+                <h2 class="!leading-none" style="color:{{ block.settings.error_heading_color }};">
+                  {{ block.settings.error_heading }}
+                </h2>
+              </div>
+            {% endif %}
           {% when 'subtext_title' %}
             <div
-              class="md:max-w-4xl w-full text-center relative"
+              class="md:max-w-4xl mb-10 w-full text-center relative"
               style="color: {{ block.settings.error_paragraph_color }}"
               {{ block.shopify_attributes }}
             >
               {{ block.settings.error_paragraph }}
             </div>
-
           {% when 'banner_button' %}
-            <div {{ block.shopify_attributes }} class="flex items-center gap-10">
+            <div {{ block.shopify_attributes }} class="flex items-center gap-10 justify-center flex-wrap">
               {% style %}
                 .back-to-collection *{
                   color: {{ block.settings.color }} !important;
@@ -77,7 +103,7 @@
                   stroke: {{ block.settings.color }};
                 }
                 .hover-link::before{
-                  background: var(--body-background) !important;
+                  background: {% if section.settings.theme_value == "style_1" %} var(--body-background) {% else %} #042F2E {% endif %} !important;
                 }
               {% endstyle %}
 
@@ -105,6 +131,22 @@
 {
   "name": "t:section.main-404.name",
   "settings": [
+    {
+      "type": "select",
+      "id": "theme_value",
+      "label": "Theme Styles",
+      "options": [
+        {
+          "value": "style_1",
+          "label": "Style 1"
+        },
+        {
+          "value": "style_2",
+          "label": "Style 2"
+        }
+      ],
+      "default": "style_2"
+    },
     {
       "type": "range",
       "id": "margin_top",
@@ -151,6 +193,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "t:section.main-404.blocks.featured_image.settings.image",
+          "info": "t:section.main-404.blocks.featured_image.settings.png"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_style2",
+          "label": "t:section.main-404.blocks.featured_image.settings.image_style2",
           "info": "t:section.main-404.blocks.featured_image.settings.png"
         }
       ]
@@ -207,7 +255,7 @@
           "type": "color",
           "id": "color",
           "label": "Text Color",
-          "default": "#fff"
+          "default": "#042F2E"
         }
       ],
       "limit": 1

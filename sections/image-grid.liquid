@@ -1,0 +1,163 @@
+{% style %}
+    #{{ section.id }}{
+        margin-top:{{ section.settings.margin_top }}px;
+        margin-bottom:{{ section.settings.margin_bottom }}px;
+    }
+
+    #{{ section.id }} .collection-grid{
+        max-width:{% case section.settings.container %}{% when "sm" %}1280px{% when "md" %}1500px{% when "lg" %}100%{% endcase %};
+    }
+    #{{ section.id }} .content p{
+        line-height: 180% !important;
+    }
+
+   @media screen and (max-width:980px){
+    #{{ section.id }}{
+        margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
+        margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
+    }
+   }
+  @media screen and (min-width:981px){
+      #{{ section.id }} .collection-grid .collection-item:nth-child(even) .content{
+        order:1;
+      }
+
+      #{{ section.id }} .collection-grid .collection-item:nth-child(even) figure{
+        order:2;
+      }
+  }
+{% endstyle %}
+
+<section class="collection-grid-div relative" id="{{ section.id }}">
+  {% render 'wave-svg', class: 'absolute left-0 top-[-10%] h-full w-full z-[1]' %}
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto z-20 relative">
+    <ul class="flex flex-col gap-[60px] collection-grid mx-auto">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'card' %}
+            <li class="collection-item lg:grid lg:grid-cols-2 flex flex-col gap-10 md:gap-20">
+              <figure>
+                <img
+                  src="{{ block.settings.image | image_url }}"
+                  height="100"
+                  width="100"
+                  class="w-full h-full lg:hover:rounded-t-[50%] ease-in-out duration-500 lg:max-h-[800px] max-h-[400px] object-cover collection_image"
+                  alt="{{ block.settings.image.alt }}"
+                >
+              </figure>
+              <div class="content flex flex-col justify-center h-full gap-4">
+                <h3 class="heading !leading-none">
+                  {{ block.settings.card_heading }}
+                </h3>
+                <p>{{ block.settings.card_para }}</p>
+                <a href="{{ block.settings.url }}" rel="nofollow" class="lg:mt-10 mt-5">
+                  {% render 'btn-primary', src: block.settings.button_text %}
+                </a>
+              </div>
+            </li>
+          {% else %}
+
+        {% endcase %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<script defer>
+  document.addEventListener('DOMContentLoaded', () => {
+    const headingEls = document.querySelectorAll('#{{ section.id }} .heading');
+    headingEls.forEach((heading) => {
+      let headingText = heading.textContent;
+      const words = headingText.trim().split(' ');
+      if (words.length > 1) {
+        const lastWord = words.pop();
+        const remainingText = words.join(' ').toUpperCase();
+        const newHtml = `<span class="body-font block">${remainingText}</span> <span class="italic inline">${lastWord}</span>`;
+        heading.innerHTML = newHtml;
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Image Grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "margin_top",
+      "max": 100,
+      "min": 0,
+      "default": 0,
+      "step": 10,
+      "label": "t:section.image-grid.settings.margin_top"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "max": 100,
+      "min": 0,
+      "default": 0,
+      "step": 10,
+      "label": "t:section.image-grid.settings.margin_bottom"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Max Width",
+      "options": [
+        {
+          "value": "sm",
+          "label": "Small"
+        },
+        {
+          "value": "md",
+          "label": "Medium"
+        },
+        {
+          "value": "lg",
+          "label": "Large"
+        }
+      ],
+      "default": "md"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "t:section.image-grid.blocks.card.name",
+      "type": "card",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "card_heading",
+          "label": "t:section.image-grid.blocks.card.settings.card_heading",
+          "default": "plants for interior"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "card_para",
+          "label": "t:section.image-grid.blocks.card.settings.card_para",
+          "default": "Interior plants bring life and vitality into indoor spaces, transforming them into vibrant sanctuaries of tranquility. Beyond their aesthetic appeal, these green companions purify the air, enhancing overall well-being. From lush foliage to delicate blooms, interior plants offer endless possibilities for personal expression and creativity in interior design. They evoke a sense of connection to nature, fostering a peaceful and harmonious environment within our homes and workplaces."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:section.image-grid.blocks.card.settings.image"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "t:section.image-grid.blocks.card.settings.button_text",
+          "default": "Explore Collection"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:section.image-grid.blocks.card.settings.url"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

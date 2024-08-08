@@ -1,78 +1,108 @@
 {%- style -%}
-    footer {
-      margin-top: {{ section.settings.margin_top }}px;
-    }
-  footer svg:not(.stroke,.app_payments) path {
-      fill: {{ section.settings.content_color }};
-    }
-    footer .input_secondary{
-          outline-color: {{ section.settings.content_color }} !important;
-    }
-    footer svg.stroke path,footer svg.stroke rect {
-      stroke: {{ section.settings.content_color }};
-    }
-    footer .newsletter-form{
-      border-color:{{ section.settings.content_color }} !important;
-    }
-    footer .modal-body select,footer .modal-body .select{
-      background:{{ section.settings.background_color }} !important;
-    }
-    footer .modal-body *{
-      color:{{ section.settings.content_color }} !important;
-    }
-    .currency-div .select{
-      background:{{ section.settings.background_color }};
-    }
-    .footer_content{
-      background-color:{{ section.settings.content_color }};
-    }
-    .currency-div .select > ul{
-      border:1px solid {{ section.settings.content_color }};
-    }
-    .currency-div .select *{
-      color:{{ section.settings.content_color }};
-    }
-    .currency-div .select svg path{
-      fill:{{ section.settings.content_color }};
-    }
-    footer *{
-      color: {{ section.settings.content_color }};
-    }
-    .currency-div svg path{
-      fill:var(--global-font-color);
-    }
-
-    footer input::placeholder{
-      color:{{ section.settings.content_color }};
-    }
-    .newsletter-form input:focus{
-      outline:1px solid {{ section.settings.content_color }} !important;
-    }
-    @media only screen and (max-width:767px){
-      footer ul li a{
-        font-size:14px;
+      footer {
+        margin-top: {{ section.settings.margin_top }}px;
       }
-    }
+    footer svg:not(.stroke,.app_payments) path {
+        fill: {{ section.settings.content_color }};
+      }
+      footer .input_secondary{
+            outline-color: {{ section.settings.content_color }} !important;
+      }
+      footer svg.stroke path,footer svg.stroke rect {
+        stroke: {{ section.settings.content_color }};
+      }
+      footer .newsletter-form{
+        border-color:{{ section.settings.content_color }} !important;
+      }
+      footer .modal-body select,footer .modal-body .select{
+        background:{{ section.settings.background_color }} !important;
+      }
+      footer .modal-body *{
+        color:{{ section.settings.content_color }} !important;
+      }
+      .currency-div .select{
+        background:{{ section.settings.background_color }};
+      }
+      .footer_content{
+        background-color:{{ section.settings.content_color }};
+      }
+      .currency-div .select > ul{
+        border:1px solid {{ section.settings.content_color }};
+      }
+      .currency-div .select *{
+        color:{{ section.settings.content_color }};
+      }
+      .currency-div .select svg path{
+        fill:{{ section.settings.content_color }};
+      }
+      footer *{
+        color: {{ section.settings.content_color }};
+      }
+      .currency-div svg path{
+        fill:var(--global-font-color);
+      }
+      .global-style2 footer svg:hover path,
+      .global-style2 footer svg:hover rect{
+        stroke:var(--theme-secondary-color) !important;
+      }
+      footer input::placeholder{
+        color:{{ section.settings.content_color }};
+      }
+      .newsletter-form .footer-input:focus{
+        outline:1px solid {{ section.settings.content_color }} !important;
+      }
+      .global-style2 .newsletter-form .footer-input:focus{
+        outline:1px solid var(--theme-secondary-color) !important;
+      }
 
-    .copyright-info a {
-    color: var(--footer-text-color);
-    text-decoration: underline;
-    transition: .3s ease;
-}
+      input.newsletter-submit:hover {
+        outline: none !important;
+      }
 
-.copyright-info a:hover {
-    opacity: calc(var(--product-item-shadow-opacity)/10);
-}
+      input.newsletter-input:hover{
+        outline: none;
+        border-width: 0;
+      }
 
-.disclosure__button:focus{
-  outline: 1px solid {{ section.settings.content_color }};
-}
+      @media only screen and (max-width:767px){
+        footer ul li a{
+          font-size:14px;
+        }
+      }
+   
+      .copyright-info a {
+      color: var(--footer-text-color);
+      text-decoration: underline;
+      transition: .3s ease;
+  }
+
+  .copyright-info a:hover {
+      opacity: calc(var(--product-item-shadow-opacity)/10);
+  }
+  {% if settings.theme_style == "style1" %}
+  .disclosure__button:focus{
+    outline: 1px solid var(--theme-secondary-color);
+  }
+  footer .disclosure__list {
+    border: 0 !important;
+    outline: 1px solid var(--theme-secondary-color);
+  }
+  {% else %}
+  .disclosure__button:focus{
+    outline: 1px solid var(--theme-secondary-color) !important;
+  }
+  {% endif %}
 {%- endstyle -%}
-<footer class="text-center sm:text-left w-full" style="background: {{ section.settings.background_color }}">
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
+<footer
+  class="text-center sm:text-left w-full"
+  style="background: {{ section.settings.background_color }}"
+>
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto footer-padding">
     <div class="grid grid-cols-12 relative">
-      <div class="col-span-12 2xl:col-span-6 xl:col-span-5 xl:text-left flex flex-col gap-4 text-center xl:border-r py-10 xl:pr-0 2xl:pr-16 global_border_color">
-        <h3>{{ section.settings.footer_title }}</h3>
+      <div class="col-span-12 2xl:col-span-6 xl:col-span-5 xl:text-left flex flex-col gap-4 text-center {% if section.settings.enable_lines == true %} xl:border-r {% endif %} py-10 xl:pr-0 2xl:pr-16 global_border_color">
+        <div class="footer_title">
+          {{ section.settings.footer_title }}
+        </div>
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'liquid' %}
@@ -83,7 +113,7 @@
 
           {% endcase %}
         {% endfor %}
-        <div class="sm:w-2/3 xl:w-1/2 xl:mx-0 mx-auto relative ">
+        <div class="w-full sm:max-w-[320px] xl:mx-0 mx-auto relative">
           <p class="font-bold">Subscribe to our newsletter</p>
           {% form 'customer', class: 'w-full flex flex-col gap-2 mt-4' %}
             <input
@@ -98,14 +128,14 @@
               <input
                 id="NewsletterForm--{{ section.id }}"
                 name="contact[email]"
-                class="newsletter-input block pl-4 py-[15px] w-full text-sm rounded-md !border-none relative z-20"
+                class="newsletter-input footer-input block pl-4 py-[15px] w-full text-sm !rounded-md !border-none relative z-20"
                 placeholder="Your email here"
                 type="email"
                 value="{{ form.email }}"
                 aria-required="true"
                 autocorrect="off"
                 autocapitalize="off"
-                style="border-radius:0 !important;color:{{ section.settings.content_color }};"
+                style="color:{{ section.settings.content_color }};"
                 autocomplete="email"
                 required
               >
@@ -136,9 +166,9 @@
           {% endform %}
         </div>
         {%- if section.settings.enable_follow_on_shop == true -%}
-        <div class="follow-shop-button">
-          {{ shop | login_button: action: 'follow' }}
-        </div>
+          <div class="follow-shop-button">
+            {{ shop | login_button: action: 'follow' }}
+          </div>
         {% endif %}
         <div>
           <ul class="flex gap-10 justify-center xl:justify-start" id="social_footer">
@@ -173,8 +203,8 @@
         </div>
       </div>
 
-      <div class="col-span-12 2xl:col-span-6 xl:col-span-7 footer_menu_div flex 2xl:justify-start justify-center 2xl:pl-24 xl:pl-8 pl-0 items-center overflow-hidden">
-        <ul class="text-left grid md:grid-cols-4 grid-cols-2 2xl:gap-16 gap-6 min-w-[320px] md:min-w-[640px] xl:min-w-auto">
+      <div class="col-span-12 2xl:col-span-6 xl:col-span-7 footer_menu_div flex 2xl:justify-start justify-center 2xl:pl-24 xl:pl-8 pl-0  xl:pt-10 lg:pt-8 pt-5  items-center overflow-hidden">
+        <ul class="text-left w-full grid md:grid-cols-4 grid-cols-2 2xl:gap-10 gap-6 ">
           {% if section.blocks == blank %}
             <li><a href="{{ routes.all_products_collection_url }}" rel="nofollow">Shop All</a></li>
           {% else %}
@@ -192,7 +222,9 @@
                     <ul class="list-none mb-0 footer_menu">
                       {% assign menu_list = block.settings.menu_links %}
                       {% for link in linklists[menu_list].links limit: block.settings.link_limit %}
-                        <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out">
+                        <li
+                          class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out"
+                        >
                           <a
                             href="{{ link.url }}"
                             rel="nofollow"
@@ -216,14 +248,26 @@
                     </p>
 
                     <ul class="list-none mb-0 footer_menu">
-                      <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
+                      <li
+                        class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out "
+                      >
                         <a
-                          href="{{ routes.all_products_collection_url }}"
+                          href="{{ routes.collections_url }}"
                           rel="nofollow"
                         >
                           {{ 'footer.all_collection' | t }}
                         </a>
                       </li>
+                      <li
+                      class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out "
+                    >
+                      <a
+                        href="{{ routes.all_products_collection_url }}"
+                        rel="nofollow"
+                      >
+                        {{ 'footer.shop_all' | t }}
+                      </a>
+                    </li>
                       {% for collection in block.settings.collection_list limit: block.settings.link_limit %}
                         {% if collection != blank %}
                           <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">
@@ -260,7 +304,7 @@
       </div>
     </div>
   </div>
-  <div class="relative border-t global_border_color lg:mt-0 mt-5">
+  <div class="relative {% if section.settings.enable_lines == true %} border-t {% endif %} global_border_color lg:mt-0 mt-5 footer-padding">
     <div
       class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     >
@@ -268,12 +312,12 @@
         <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-8">
           <div class="flex xl:items-start items-center gap-8 flex-col 2xl:flex-row">
             <div class="copyright-info flex flex-col xl:items-start items-center">
-            <span style="color: {{ section.settings.content_color }}"
-              >&copy; {{ 'copyright.copyright' | t }}
-              {{ 'now' | date: '%Y' }}
-              {{ shop.name }}. {{ 'footer.all_rights_reserved' | t }}
-            </span>
-            {{ powered_by_link }}
+              <span style="color: {{ section.settings.content_color }}"
+                >&copy; {{ 'copyright.copyright' | t }}
+                {{ 'now' | date: '%Y' }}
+                {{ shop.name }}. {{ 'footer.all_rights_reserved' | t }}
+              </span>
+              {{ powered_by_link }}
             </div>
             <ul class="flex flex-col md:flex-row items-center gap-3">
               {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
@@ -380,7 +424,7 @@
                 {{ type | payment_type_svg_tag: class: 'w-[40px] app_payments' }}
               {% endfor %}
             </span>
-            <span class="flex items-center gap-2 go_to_top cursor-pointer">
+            <span class="flex items-center gap-2 go_to_top cursor-pointer hover:opacity-50 opacity-100">
               <p>{{ 'footer.back_to_top' | t }}</p>
               <button
                 type="button"
@@ -411,15 +455,30 @@
       "label": "t:section.footer.settings.margin_top"
     },
     {
-      "type": "text",
+      "type": "range",
+      "id": "footer_padding",
+      "default": 0,
+      "max": 120,
+      "min": 0,
+      "step": 10,
+      "label": "t:section.footer.settings.footer_padding"
+    },
+    {
+      "type": "richtext",
       "id": "footer_title",
       "label": "t:section.footer.settings.footer_title",
-      "default": "Footer Title"
+      "default": "<h3>Footer Title</h3>"
     },
     {
       "type": "checkbox",
       "id": "border_top",
       "label": "t:section.footer.settings.border_top",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_lines",
+      "label": "t:section.footer.settings.footer_menu",
       "default": true
     },
     {
@@ -499,6 +558,11 @@
           "min": 2,
           "max": 7,
           "step": 1
+        },
+        {
+          "type": "collection",
+          "id": "footer_url",
+          "label": "Footer url"
         }
       ]
     },

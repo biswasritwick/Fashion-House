@@ -12,7 +12,7 @@
           <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
             {% if product.available == true and product.type != blank %}
               <span
-                class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
+                class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out uppercase"
                 style="{{ settings.badge_position }}:10px;"
               >
                 <p>{{- product.type -}}</p>
@@ -77,14 +77,14 @@
         <div class="swiper productItemSlider product_outer h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} z-40 relative">
           {% if product.available == true and product.type != blank %}
             <span
-              class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out "
+              class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out uppercase"
               style="{{ settings.badge_position }}:10px;"
             >
               <p>{{- product.type -}}</p>
             </span>
           {% elsif product.available != true %}
             <span
-              class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm "
+              class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
               style="{{ settings.badge_position }}:10px;"
             >
               Sold Out
@@ -110,7 +110,7 @@
                           {%- if image.width >= 1100 -%}{{ image | image_url: width: 1100 }} 1100w,{%- endif -%}
                           {{ image | image_url }} {{ image.width }}w
                         "
-                        class="relative w-full h-full object-cover"
+                        class="relative w-full h-full object-cover bg-[#ECECEC]"
                         loading="lazy"
                         width="100"
                         height="100"
@@ -134,13 +134,14 @@
           </div>
           <div class="swiper-button-prev" tabindex="-1"></div>
           <div class="swiper-button-next" tabindex="-1"></div>
+          <div class="swiper-pagination"></div>
         </div>
       {% elsif settings.product_card_style == 'default' %}
         <figure class="product-image product_outer relative overflow-hidden h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full z-40">
           <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
             {% if product.available == true and product.type != blank %}
               <span
-                class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
+                class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out uppercase"
                 style="{{ settings.badge_position }}:10px;"
               >
                 <p>{{- product.type -}}</p>
@@ -186,7 +187,7 @@
         <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
           {% if product.available == true and product.type != blank %}
             <span
-              class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out  uppercase"
+              class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out uppercase"
               style="{{ settings.badge_position }}:10px;"
             >
               <p>{{- product.type -}}</p>
@@ -230,6 +231,7 @@
     <button
       type="button"
       data-handle="{{ product.handle }}"
+      aria-controls="quickView"
       class="absolute right-3 top-3 z-[99] quick_view_btn drop-shadow-md hover:drop-shadow-md"
     >
       {% render 'icon-quickview', class: 'w-12 h-12' %}
@@ -242,15 +244,15 @@
     <div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute left-0 w-full bottom-full">
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
-          <h4 class="font-medium body-bg-text">{{ product.title }}</h4>
+          <h4 class="font-medium body-bg-text product-title">{{ product.title | truncatewords: 8 }}</h4>
         </a>
       {% else %}
         <a rel="nofollow" href="#">
-          <h4 class="font-medium body-bg-text">Sample Product</h4>
+          <h4 class="font-medium body-bg-text product-title">Sample Product</h4>
         </a>
       {% endif %}
     </div>
-    <div class="z-10 w-full delay-100 md:grid {% if product.variants.size > 1 and settings.enable_swatch == true %} md:grid-cols-2 md:justify-between {% else %} justify-end min-h-[60px] py-2 {% endif %} flex flex-col md:items-center items-start ease-in-out duration-500">
+    <div class="z-10 w-full delay-100 md:grid pt-5 {% if product.variants.size > 1 and settings.enable_swatch == true %} md:grid-cols-2 md:justify-between {% else %} justify-end min-h-[60px] py-2 {% endif %} flex flex-col md:items-center items-start ease-in-out duration-500">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
         {% form 'product', product, class: 'relative' %}
           <div class="product_option">
@@ -272,13 +274,21 @@
                 </option>
               {% endfor %}
             </select>
+            {% if variant_type == blank %}
+              {% assign variant_type = 'Color' %}
+            {% endif %}
             {% for option in product.options_with_values %}
-              <fieldset class="{% if option.name != 'Color' %}hidden{% endif -%}">
+              <fieldset class="{% if option.name != variant_type %}hidden{% endif -%}">
                 <div
-                  class="options flex gap-3 sm:my-4 my-3"
+                  class="options flex gap-3 sm:my-4 my-3 items-center flex-wrap"
                   style="justify-content:{% case settings.product_text_alignment %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %} ;"
                 >
-                  {% for value in option.values %}
+                  {% if variant_type != 'Color' %}
+                    {% assign valLimit = 3 %}
+                  {% else %}
+                    {% assign valLimit = 4 %}
+                  {% endif %}
+                  {% for value in option.values limit: valLimit %}
                     <div class="relative option_main {% if option.name == "Color" %}color_swatch {% else %}product-variant-option {% endif %}">
                       <input
                         class="absolute top-0 left-0 h-[100%] w-[100%] z-99 opacity-0"
@@ -291,34 +301,37 @@
                         id="{{ section.id }}-{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}"
                         class="cursor-pointer"
                       >
-                      <label
-                        class="cursor-pointer"
+                      <label                
                         title="{{ value }}"
                         for="{{ section.id }}-{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}"
-                        class="{% if option.name == 'Color' %}color_label{% endif %}"
+                        class="cursor-pointer {% if option.name == 'Color' %}color_label{% else %}{% if value.size > 3 %}value_large{% endif %}{% endif %}"
                       >
                         {% if option.name == 'Color' %}
                           <div
-                            class="label-inner "
+                            class="label-inner"
                             style="background-color:{{ product.variants[forloop.index0].metafields.color.value }};"
                           >
                             {{ value }}
                           </div>
                         {% else %}
-                          <a rel="nofollow">
-                            {{ value }}
-                          </a>
+                          <div>
+                            {% if settings.theme_style == 'style2' %}
+                              {{ value }}
+                            {% else %}
+                              {{ value }}
+                            {% endif %}
+                          </div>
                         {% endif %}
                       </label>
                     </div>
                   {% endfor %}
-                  {% if option.values.size > 4 %}
+                  {% if option.values.size > valLimit %}
                     <a
                       href="{{ product.url }}"
                       rel="nofollow"
-                      class="!text-lg underline underline-offset-1 hover:no-underline"
+                      class="!text-lg {% if settings.theme_style=='style1' %} underline underline-offset-1 hover:no-underline {% endif %}"
                     >
-                      <span class="swatch_number">+{{ option.values.size | minus: 3 }} more</span>
+                      <span class="swatch_number whitespace-nowrap">+{{ option.values.size | minus: 3 }} more</span>
                     </a>
                   {% endif %}
                 </div>
@@ -331,11 +344,13 @@
         {% if product.price != blank %}
           {% if product.price_varies or product.compare_at_price > product.price %}
             <div
-              class="flex items-center flex-row md:flex-col lg:flex-row md:justify-end gap-2 md:gap-0 lg:gap-4"
-              style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+              class="flex flex-wrap items-center pl-2 flex-row md:flex-col lg:flex-row md:justify-end gap-2 md:gap-0 lg:gap-4"
+              style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-end {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
             >
-              <p class="line-through">{{ product.compare_at_price_max | money_with_currency }}</p>
-              <p class="md:font-normal font-semibold">
+              {% if settings.theme_style == 'style2' %}
+              {% endif %}
+              <p class="line-through compared_price">{{ product.compare_at_price_max | money_with_currency }}</p>
+              <p class="font-semibold">
                 {{- product.price | money_with_currency }}
               </p>
             </div>
@@ -357,16 +372,16 @@
               </div>
             {% endif %}
           {% else %}
-            <p class="md:font-normal font-semibold md:text-right">
+            <p class="font-semibold md:text-right">
               {{ product.price | money_with_currency }}
             </p>
           {% endif %}
         {% else %}
           <div
             class="flex gap-5"
-            style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+            style="pl-2 justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
           >
-            <p class="line-through">{{ 100 | money_with_currency }}</p>
+            <p class="line-through compared_price">{{ 100 | money_with_currency }}</p>
             <p class="text-lg  font-medium ">{{- 80 | money_with_currency }}</p>
           </div>
         {% endif %}
@@ -375,7 +390,10 @@
   </div>
 </div>
 
-<script defer class="product_item_js">
+<script
+  defer
+  class="product_item_js"
+>
   function productItemSingleOptions(){
   document.querySelectorAll('.product_item_main').forEach((item) => {
     if(item.getAttribute("data-id") == {{ product.id }}){
@@ -440,6 +458,49 @@
       });
       }
     });
+
+    // Quickview
+
+    let quickBtn = item.querySelector(".quickview_icon")
+    quickBtn.addEventListener("click",(e)=>{
+
+      let colorArr = [];
+      {% for option in product.options_with_values %}
+        {% for value in option.values %}
+          {% if option.name == "Color" %}
+            colorArr.push({
+              name:"{{ value }}",
+              colorVal: "{{ product.variants[forloop.index0].metafields.color.value }}"
+            }) 
+            {% endif %}
+            {% endfor %}
+            {% endfor %}
+            if(colorArr.length > 0){
+              setTimeout(()=>{
+                let quickview = document.querySelector("#quickView")
+                if(quickview && quickview.getAttribute("data-id") == "{{ product.id }}"){
+              let fields = quickview.querySelectorAll("fieldset")
+              if(fields){
+                fields.forEach(field=>{
+                  if(field.querySelector("legend").textContent.includes("Color")){
+                    field.querySelectorAll("input").forEach((input,index)=>{
+                          let label = input.closest("li").querySelector(".color_input")
+                          label.classList.add("color-active")
+                          if(colorArr.length > 0){
+                            label.style.backgroundColor = `${colorArr[index].colorVal}`
+                          }
+                         if(!colorArr[index].colorVal){
+                          label.classList.add("default_color")
+                         }
+                      })
+                  }
+                })
+              }
+            }                 
+              },500)
+            }
+    })
+
     }
   });
   }

@@ -2,26 +2,63 @@
     .blog.swiper-button-next {
       left: 80px;
     }
+
+    .{{ section.id }} .article_card_main{
+      border-color:{{ section.settings.content_color | color_modify: 'alpha', 0.5 }};
+    }
+
+    {% if section.settings.content_align == "left" %}
+    .{{ section.id }} .content-div{
+      order:2;
+    }
+
+    @media screen and (max-width: 1280px){
+      .{{ section.id }} .content-div{
+      order: 0;
+      }
+    }
+
+    {% endif %}
+
     .card-list .article_card_main:hover .article_card_image img{
       filter: grayscale(1);
     }
+     .{{ section.id }} .section-title *{
+      color: {{ section.settings.content_color }} !important;
+      line-height:1.2 !important;
+      margin-bottom:30px;
+     }
 
+  {% if settings.theme_style == 'style2' %}
+    @media only screen and (max-width: 1280px){
+      .{{ section.id }} .section-title h3{
+      margin-bottom: 0px !important;
+      }
+    }
+  {% endif %}
+
+  {% if section.settings.post_row_limit != 1 %}
     @media only screen and (min-width: 1200px){
-      {% if section.settings.post_row_limit != 1 %}
       .card-box .card-list:nth-child(even){
         margin-top: 40px;
       }
-      {% endif %}
     }
+  {% endif %}
+
   .{{ section.id }}{
         background-color:{{ section.settings.background_color }};
+        background-image:url('{{ section.settings.bg_image | image_url: width: 1000 }}');
+        background-attachment:fixed;
+        background-size:contain;
+        background-position:right 100px;
+        background-repeat:no-repeat;
       }
       .article_card_main{
         transition: .3s ease;
       }
       .article_card_main:hover{
     box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
-    outline: 2px solid var(--gradient-background);
+    outline: 1px solid var(--gradient-background);
     }
     @media only screen and (max-width: 980px){
       .{{ section.id }}{
@@ -40,19 +77,18 @@
       <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
         {% if section.settings.slider_or_grid == 'grid' %}
-          {% assign item_number = section.settings.post_row_limit | plus: 0 %}
-          <div class="flex-container grid grid-cols-12">
+          <div class="flex-container sm:grid flex flex-col {% if settings.theme_style=='style1' %} flex-col  {% else %} flex-col-reverse {% endif %} grid-cols-12 lg:gap-16 gap-10">
             {% if section.settings.post_row_limit <= 2 %}
-              <div class="2xl:col-span-6 xl:col-span-5 col-span-12 my-10 relative">
-                <div class="mx-auto flex items-center xl:items-start text-center xl:text-left xl:pr-5 gap-5 flex-col home_blog_left scrollbar-none sticky top-[40%] left-0">
-                  <h3 style="color:{{ section.settings.content_color }}">
+              <div class="content-div 2xl:col-span-6 xl:col-span-5 col-span-12 {% if settings.theme_style=='style1' %} my-10 {% else %} my-0  {% endif %} sm:!mt-10 !mt-0 relative">
+                <div class="mx-auto flex items-center xl:items-start text-center xl:text-left xl:pr-5 gap-5 flex-col home_blog_left scrollbar-none sticky top-[140px] left-0">
+                  <span class="section-title">
                     {{ section.settings.sticky_content | truncatewords: 10 }}
-                  </h3>
-                  <a class="block" href="{{ blog.url }}">{% render 'btn-secondary', src: 'View all our Blogs' %}</a>
+                  </span>
+                  <a class="block" href="{{ blog.url }}">{% render 'btn-secondary', src: 'EXPLORE ALL BLOGS' %}</a>
                 </div>
               </div>
             {% endif %}
-            <ul class="card-box    {% if section.settings.post_row_limit <= 2 %} w-full 2xl:col-span-6 xl:col-span-7 col-span-12 {% else %} col-span-12 {% endif %} grid gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}md:grid-cols-2 grid-cols-1 mx-0{%elsif item_number == 3 %}lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mx-0{% endif %}">
+            <ul class="card-box {% if section.settings.post_row_limit <= 2 %} w-full 2xl:col-span-6 xl:col-span-7 col-span-12 {% else %} col-span-12 {% endif %} sm:grid flex flex-col gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}md:grid-cols-2 grid-cols-1 mx-0{%elsif item_number == 3 %}lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mx-0{% endif %}">
               {% paginate blog.articles by section.settings.product_limit %}
                 {% for article in blog.articles limit: 6 %}
                   <li class="card-list col-span-1">
@@ -134,6 +170,11 @@
       "default": "#27272A"
     },
     {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "t:section.home-blog.settings.bg_image"
+    },
+    {
       "type": "blog",
       "id": "featured_blog",
       "label": "t:section.home-blog.settings.featured_blog"
@@ -164,6 +205,22 @@
       "content": "t:section.home-blog.settings.product_view.content"
     },
     {
+      "type": "select",
+      "id": "content_align",
+      "label": "t:section.home-blog.settings.content_align.label",
+      "options": [
+        {
+          "label": "t:section.home-blog.settings.content_align.options.left",
+          "value": "left"
+        },
+        {
+          "label": "t:section.home-blog.settings.content_align.options.right",
+          "value": "right"
+        }
+      ],
+      "default": "left"
+    },
+    {
       "type": "radio",
       "id": "slider_or_grid",
       "options": [
@@ -192,11 +249,11 @@
       "content": "t:section.home-blog.settings.header.sticky_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "sticky_content",
       "label": "t:section.home-blog.settings.sticky_content.label",
       "info": "t:section.home-blog.settings.sticky_content.info",
-      "default": "Read what excites you more, visit our blog"
+      "default": "<h3>Read what excites you more, visit our blog</h3>"
     },
     {
       "type": "color",
@@ -216,6 +273,7 @@
         "show_date": true,
         "show_author": true,
         "post_row_limit": 2,
+        "content_align": "left",
         "slider_or_grid": "grid",
         "product_limit": 9
       }

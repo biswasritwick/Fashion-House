@@ -18,6 +18,11 @@
       border-top-width:0px;
     }
 
+    .modelNewAddress,
+    .modalNew{
+      background-color: {{ section.settings.overlay_color | color_modify: 'alpha', 0.3 }}
+    }
+
 
     @media screen and (max-width:1200px) {
       #info_grid_cols {
@@ -25,7 +30,7 @@
       }
       .addressBlock:nth-child(n+3){
       border-top-width:0px;
-    }
+      }
     }
     @media screen and (max-width:980px) {
     #main-addersses{
@@ -53,7 +58,7 @@
     style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
   >
     <div class="mb-10">
-      <h3 class="lg:mb-10 mb-5 text-center">{{ 'main-addresses.addresses' | t }}</h3>
+      <h3 class="lg:mb-10 h4 mb-5 text-center">{{ 'main-addresses.addresses' | t }}</h3>
       {% paginate customer.addresses by 6 %}
         <div class="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1">
           {% for address in customer.addresses %}
@@ -135,7 +140,7 @@
                   </div>
                 </div>
 
-                <div class="flex items-center gap-5 flex-wrap justify-center md:justify-start">
+                <div class="flex items-center gap-5 flex-wrap justify-center py-10 md:justify-start">
                   <div class="editDetails flex items-center gap-3">
                     {% render 'icon-edit' %}
                     {% render 'hover-link', src: 'Edit Address', buttonType: 'button' %}
@@ -151,19 +156,21 @@
               </div>
 
               {% form 'customer_address', address, class: 'modalDetails hidden' %}
-                <div class="fixed w-full top-0 left-0 justify-center items-center flex bg-[#00000080] h-screen z-[999] sm:p-5 lg:p-10">
+                <div class="fixed w-full top-0 left-0 justify-center items-center flex modalNew h-screen z-[999] sm:p-5 lg:p-10">
                   <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto max-w-[900px] w-full bg-body px-5 pt-10 md:pt-5 md:px-10 py-5 relative">
-                    {% render 'icon-plus',
-                      class: 'absolute md:right-10 right-5 top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] closeDetails cursor-pointer'
-                    %}
-                    <h4 class="pb-4 lg:text-left text-center">
+                    <button type="button" class="absolute md:right-10 right-5 top-[1.5rem] closeDetails cursor-pointer close_light">
+                      {% render 'icon-plus',
+                        class: 'w-[2rem] h-[2rem] rotate-[45deg]'
+                      %}
+                    </button>
+                    <h4 class="pb-4 lg:text-left text-center px-4">
                       {{ 'main-addresses.edit_details' | t }}
                       <span class="font-normal text-base text-Tertiary tracking-[0em]">
                         ({{ 'main-addresses.first_address' | t }})
                       </span>
                     </h4>
                     <div class="overflow-auto h-[90%]">
-                      <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 pr-4">
+                      <ol class="flex flex-col gap-6 xxs:max-sm:gap-5 px-4">
                         <div>
                           <label for="first_name">{{ 'main-addresses.first_name' | t }}</label>
                           <input
@@ -185,18 +192,7 @@
                             placeholder="Last Name"
                             class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           >
-                        </div>
-                        <div>
-                          <label for="email">{{ 'main-addresses.email' | t }}</label>
-                          <input
-                            type="text"
-                            name="address[email]"
-                            id="address_email_{{ form.id }}"
-                            value="{{ form.email }}"
-                            placeholder="Email"
-                            class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
-                          >
-                        </div>
+                        </div>                        
                         <div>
                           <label for="company_name">{{ 'main-addresses.company_name' | t }}</label>
                           <input
@@ -223,6 +219,7 @@
                           <label for="address_1">{{ 'main-addresses.address_1' | t }}</label>
                           <input
                             name="address[address1]"
+                            type="text"
                             id="address_address1_{{ form.id }}"
                             value="{{ form.address1 }}"
                             name="text"
@@ -234,6 +231,7 @@
                           <label for="address_2">{{ 'main-addresses.address_2' | t }}</label>
                           <input
                             name="address[address2]"
+                            type="text" 
                             id="address_address2_{{ form.id }}"
                             value="{{ form.address2 }}"
                             name="text"
@@ -286,20 +284,22 @@
                           >
                         </div>
                       </ol>
-                      <div class="flex items-center gap-2 default_address">
+                      <div class="flex items-center gap-2 default_address px-4">
                         {{ form.set_as_default_checkbox }}
                         <label for="address_default_address_{{ form.id }}">
                           {{ 'customer.addresses.set_default' | t }}
                         </label>
                       </div>
-                      <div class="flex flex-col sm:flex-row w-full gap-[20px] justify-center pt-10 md:mb-0 mb-10 items-center">
+                      <div class="flex flex-col sm:flex-row w-full gap-[20px] justify-center py-10 md:mb-0 mb-10 items-center">
                         <li class="list-none">
                           {% render 'btn-secondary', src: 'Save Changes', type: 'submit' %}
                         </li>
                         <li class="list-none text-lg font-semibold">
                           <button type="reset" class="closeDetails flex items-center justify-center gap-3">
                             <span>{% render 'icon-close-thin' %}</span>
-                            {{ 'main-addresses.cancel' | t }}
+                            <span class="hover-link">
+                              {{ 'main-addresses.cancel' | t }}
+                            </span>
                           </button>
                         </li>
                       </div>
@@ -360,11 +360,10 @@
 
                     {% endif %}
                     <div class="my-10">
-                      {%
-                        render 'btn-secondary',
+                      {% render 'btn-secondary',
                         src: block.settings.button,
                         color: block.settings.text_color,
-                        class: 'custom',
+                        class: 'custom'
                       %}
                     </div>
                   </div>
@@ -384,11 +383,13 @@
     </div>
   </div>
 
-  <div class="fixed w-full top-0 left-0 z-[999] bg-[#00000080] justify-center items-center h-screen modelNewAddress hidden sm:p-5 lg:p-10">
+  <div class="fixed w-full top-0 left-0 z-[999] justify-center items-center h-screen modelNewAddress hidden sm:p-5 lg:p-10">
     <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0 mx-auto w-full max-w-[900px] bg-body px-5 pt-10 md:pt-5 md:px-10 py-5 relative">
-      {% render 'icon-plus',
-        class: 'absolute md:right-10 right-5 top-[1.5rem] w-[2rem] h-[2rem] rotate-[45deg] close cursor-pointer'
-      %}
+      <button type="button" class="close absolute md:right-10 right-5 top-[1.5rem] cursor-pointer close_light">
+        {% render 'icon-plus',
+          class: 'w-[2rem] h-[2rem] rotate-[45deg]'
+        %}
+      </button>
       <h4 class="pb-4 lg:text-left text-center">
         {{ 'main-addresses.new_address' | t }}
         <span class="font-normal text-base text-Tertiary tracking-[0em] hidden">
@@ -400,7 +401,7 @@
         aria-labelledBy: 'AddressNewHeading',
         class: 'overflow-auto h-[90%]'
       %}
-        <ol class="flex flex-col gap-8 xxs:max-sm:gap-5 pr-4">
+        <ol class="flex flex-col gap-6 xxs:max-sm:gap-5 px-4">
           <div>
             <label for="first_name">{{ 'main-addresses.first_name' | t }}</label>
             <input
@@ -433,18 +434,7 @@
               placeholder="Company Name"
               class=" pl-[30px] block p-3 rounded-md border w-full"
             >
-          </div>
-          <div>
-            <label for="email">{{ 'main-addresses.email' | t }}</label>
-            <input
-              type="text"
-              name="address[email]"
-              id="address_email_{{ form.id }}"
-              value="{{ form.email }}"
-              placeholder="Email"
-              class=" pl-[30px] block p-3 rounded-md border w-full"
-            >
-          </div>
+          </div>        
           <div>
             <label for="phone_no">{{ 'main-addresses.phone_number' | t }}</label>
             <input
@@ -531,7 +521,9 @@
           <li class="list-none text-lg font-semibold">
             <button type="reset" class="close flex justify-center items-center gap-3">
               <span>{% render 'icon-close-thin' %}</span>
-              {{ 'main-addresses.cancel' | t }}
+              <span class="hover-link">
+                {{ 'main-addresses.cancel' | t }}
+              </span>
             </button>
           </li>
         </div>
@@ -568,6 +560,28 @@
       "id": "address_bg",
       "default": "#ccc",
       "label": "t:section.main-addresses.settings.address_bg"
+    },
+    {
+      "type": "select",
+      "id": "heading_style",
+      "label": "Heading Style",
+      "options": [
+        {
+          "value": "style_1",
+          "label": "Style 1"
+        },
+        {
+          "value": "style_2",
+          "label": "Style 2"
+        }
+      ],
+      "default": "style_2"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "default": "#042F2E",
+      "label": "Overlay Color"
     },
     {
       "type": "checkbox",
@@ -626,13 +640,16 @@
   let closeButton = document.querySelectorAll('.close');
   let modelNewAddress = document.querySelector('.modelNewAddress');
   let addNewAddress = document.querySelector('.add-new-address');
+  let body = document.body;
 
   addNewAddress.addEventListener('click', () => {
+    body.classList.add('!overflow-hidden');
     modelNewAddress.style.display = 'flex';
   });
   closeButton.forEach((btn) => {
     btn.addEventListener('click', () => {
       modelNewAddress.style.display = 'none';
+      body.classList.remove('!overflow-hidden');
     });
   });
 
@@ -644,11 +661,13 @@
     let editDetails = item.querySelector('.editDetails');
 
     editDetails.addEventListener('click', (e) => {
+      body.classList.add('!overflow-hidden');
       modalDetails.style.display = 'flex';
     });
     closeDetails.forEach((btn) => {
       btn.addEventListener('click', () => {
         modalDetails.style.display = 'none';
+        body.classList.remove('!overflow-hidden');
       });
     });
   });

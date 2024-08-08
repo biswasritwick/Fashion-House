@@ -11,7 +11,9 @@
    }
 {% endstyle %}
 
-<section id="newsletter" class="newsletter-div mx-auto w-full relative"
+<section
+  id="newsletter"
+  class="newsletter-div mx-auto w-full relative"
   style="background: {{ section.settings.background_color }}"
 >
   <div class=" mb-[-1px] {% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
@@ -66,25 +68,23 @@
                 {% render 'icon-success', class: 'w-5 h-5' %}
                 Form Posted Successfully !
               </h5>
-              {%- elsif form.errors -%}
-                <div class="">
-                  <h5 class="text-red-400 text-body " role="alert" tabindex="-1" autofocus>
-                    Submitted Failed !
-                  </h5>
-                </div>
-                <ul>
-                  {% for error in form.errors %}
-                     <li class="error_main">
-                       {% if error == 'form' %}
-                         {{ form.errors.messages[error] }}
-                       {% else %}
-                         {{ form.errors.translated_fields[error] }} - {{ form.errors.messages[error] }}
-                       {% endif %}
-                     </li>
-                  {% endfor %}
-                </ul>
-              {%- endif -%}
-            {% endform %}
+            {%- elsif form.errors -%}
+              <div class="">
+                <h5 class="text-red-400 text-body " role="alert" tabindex="-1" autofocus>Submitted Failed !</h5>
+              </div>
+              <ul>
+                {% for error in form.errors %}
+                  <li class="error_main">
+                    {% if error == 'form' %}
+                      {{ form.errors.messages[error] }}
+                    {% else %}
+                      {{ form.errors.translated_fields[error] }} - {{ form.errors.messages[error] }}
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            {%- endif -%}
+          {% endform %}
         </div>
       </div>
     </div>

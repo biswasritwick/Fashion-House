@@ -269,9 +269,14 @@ function quantityCounter() {
       });
 
 
-      quantityInput.addEventListener('change', () => {
-        let max = quantityInput.getAttribute("max")
-        toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton, max);
+      quantityInput.addEventListener('change', (e) => {
+        let max = parseInt(quantityInput.getAttribute("max"))
+        let val = parseInt(e.target.value)
+        if(val > max){
+          val = max
+          quantityInput.value = max
+        }
+        toggleButtonState(val, decreaseButton, increaseButton, max);
       });
 
       toggleButtonState(parseInt(quantityInput.value), decreaseButton, increaseButton);
@@ -309,7 +314,11 @@ const productItemSlider = new Swiper('.productItemSlider', {
   navigation: {
     nextEl: '.productItemSlider .swiper-button-next',
     prevEl: '.productItemSlider .swiper-button-prev',
-  }
+  },
+  pagination: {
+    el: '.productItemSlider .swiper-pagination',
+    clickable: true,
+  },
 })
 
 
@@ -318,7 +327,23 @@ let collectionSection = document.querySelectorAll(".featured-collection-main")
 if (collectionSection) {
   collectionSection.forEach(section => {
     let productSingle = section.querySelectorAll('.product_item_main[data-slider]')
-    productSingle.forEach((item, index) => {
+    section.querySelectorAll('.product_item_main').forEach(item => {
+      let productSwiper = item.querySelector(".productItemSlider")
+      if(productSwiper){
+        let cardContent = item.querySelector(".product-item-content")
+        let pagi = productSwiper.querySelector(".swiper-pagination")
+        item.addEventListener("mouseenter",(e)=>{
+          pagi.setAttribute('style',`bottom:${cardContent.offsetHeight + 20}px !important;`);
+        })
+        item.addEventListener("mouseleave",(e)=>{
+          pagi.setAttribute('style',`bottom:20px !important;`);
+        })
+        if(window.matchMedia("(max-width:980px)").matches){
+          pagi.setAttribute('style',`bottom:${cardContent.offsetHeight + 20}px !important;`);
+        }
+      }
+    })
+    productSingle.forEach((item, index) => {      
       item.querySelectorAll("input[type='radio']").forEach((radio) => {
         radio.addEventListener('change', () => {
           if (productItemSlider) {
@@ -415,6 +440,20 @@ if (ariaDropdown) {
     let dropdownId = dropdown.getAttribute("aria-controls")
     let dropdownDiv = document.querySelector(`#${dropdownId}`)
     // Accessible Mega Menu
+
+    window.addEventListener("keyup",(e)=>{
+      if(e.key == "Enter" && e.target == dropdown){
+        dropdownDiv.setAttribute("tabindex","1")
+        let els = dropdownDiv.querySelectorAll("input,a,button,select,textarea")
+        els.forEach(el=>{
+        el.setAttribute("tabindex","1")
+        setTimeout(()=>{
+          els[0].focus();          
+        },400)
+        })
+      }
+    })
+
     if (dropdown.classList.contains("aria-hidden")) {
       dropdown.classList.add("aria-hidden-active")
       dropdownDiv.querySelectorAll("a,button,iframe,input,textarea").forEach(item => {
