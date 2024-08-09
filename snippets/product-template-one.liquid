@@ -77,15 +77,15 @@
   }
 {% endstyle %}
 <!-- Single Product -->
-<div class="single_product_main xl:py-0 py-5 {% if section.settings.enable_borders == true %}border-t border-b{% endif %} global_border_color">
+<div class="single_product_main xl:py-0 py-5 {% if section.settings.enable_borders == true %} border-t border-b{% endif %} global_border_color">
   <div
-    class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     id="single_product_div"
   >
     {% render 'question_form', id: 'productQuestion' %}
     <div class="grid grid-cols-12 gap-5 xl:gap-0">
       <div
-        class="col-span-12 lg:col-span-7 2xl:col-span-6 {% if section.settings.enable_borders == true %}xl:border-r{% endif %} xl:p-10 global_border_color"
+        class="col-span-12 lg:col-span-7 2xl:col-span-6 {% if section.settings.enable_borders == true %} xl:border-r {% endif %} xl:p-10 global_border_color"
         id="product_main_left"
       >
         <div class="xl:hidden mobile_images">
@@ -504,6 +504,7 @@
                                     {%- render 'icon-arrow', class: 'arrow-down w-5 h-8 ' -%}
                                   </span>
                                 </summary>
+                              </details>
                             {% endif %}
                             <div class="grid 2xl:grid-cols-3 xl:grid-cols-2 md:grid-cols-3 xs:grid-cols-2 border-t single-product-border-color gap-3 md:p-5 p-3">
                               {%- for product in recommendations.products -%}
@@ -514,7 +515,6 @@
                                       src="{{ product.featured_image | image_url: width: 300, height: 300 }}"
                                       alt="{{ product.featured_image.alt }}"
                                       height="600"
-                                      ,
                                       width="400"
                                       loading="lazy"
                                     >
@@ -524,7 +524,6 @@
                                 </div>
                               {%- endfor -%}
                             </div>
-                            </details>
                           {%- endif -%}
                         </product-recommendations>
 
@@ -591,11 +590,6 @@
                       {% when 'stock' %}
                         <div {{ block.shopify_attributes }} class="ata">
                           <p class="font-bold flex items-center gap-2">
-                            {% comment %}
-                              {% render 'emptyStock', class: 'w-5 h-5 stroke hidden' %}
-                              {% render 'icon-stock', class: 'w-5 h-5 stroke hidden' %}
-                            {% endcomment %}
-
                             <svg
                               width="17"
                               height="16"

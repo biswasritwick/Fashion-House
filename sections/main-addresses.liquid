@@ -29,14 +29,14 @@
         grid-template-columns: auto auto;
       }
       .addressBlock:nth-child(n+3){
-      border-top-width:0px;
+        border-top-width:0px;
       }
     }
     @media screen and (max-width:980px) {
     #main-addersses{
       margin-top: {{ section.settings.margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px !important;
-      }
+    }
   }
 
   @media screen and (max-width:767px){
@@ -74,7 +74,7 @@
                   {% if address.name != blank %}
                     <div>
                       <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
-                        <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm leading-7 opacity-80">
+                        <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden {% endif %} font-normal sm:text-base text-sm leading-7 opacity-80">
                           <strong> {{ 'main-addresses.name' | t }} </strong>
                         </span>
                         {{- address.first_name }}
@@ -85,7 +85,7 @@
                   {% if address.phone != blank %}
                     <div>
                       <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
-                        <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
+                        <span class=" {% if section.settings.title_enable == true %} block  {% else %} hidden {% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
                           <strong> {{ 'main-addresses.phone_number' | t }} </strong></span
                         >
                         {{- address.phone }}
@@ -95,7 +95,7 @@
                   {% if address.company != blank %}
                     <div>
                       <p class="font-medium sm:text-lg text-base leading-8 flex items-center justify-center md:justify-start gap-3">
-                        <span class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
+                        <span class="{% if section.settings.title_enable == true %} block  {% else %} hidden {% endif %} font-normal sm:text-base text-sm  leading-7 opacity-80">
                           <strong> {{ 'main-addresses.company_name' | t }} </strong>
                         </span>
                         {{- address.company }}
@@ -104,7 +104,7 @@
                   {% endif %}
 
                   <div class="text-center md:text-left flex flex-col gap-2">
-                    <p class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %} font-normal sm:text-base text-sm leading-7 opacity-80 text-Tertiary">
+                    <p class="{% if section.settings.title_enable == true %} block  {% else %} hidden {% endif %} font-normal sm:text-base text-sm leading-7 opacity-80 text-Tertiary">
                       <strong> {{ 'main-addresses.shipping_addresses' | t }} </strong>
                     </p>
                     {% if address.address1 != blank %}
@@ -115,7 +115,7 @@
                     {% endif %}
                     {% if address.city != blank %}
                       <p class=" font-medium leading-8">
-                        <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}">
+                        <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden {% endif %}">
                           {{ 'main-addresses.city' | t }}
                         </strong>
                         {{ address.city }}
@@ -123,7 +123,7 @@
                     {% endif %}
                     {% if address.country != blank %}
                       <p class="font-medium leading-8">
-                        <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}">
+                        <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden {% endif %}">
                           {{ 'main-addresses.country' | t }}
                         </strong>
                         {{ address.country }}
@@ -131,7 +131,7 @@
                     {% endif %}
                     {% if address.country != blank %}
                       <p class="font-medium leading-8">
-                        <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden{% endif %}">
+                        <strong class="{% if section.settings.title_enable == true %} block  {% else %} hidden {% endif %}">
                           {{ 'main-addresses.zip' | t }}
                         </strong>
                         {{ address.zip }}
@@ -158,10 +158,11 @@
               {% form 'customer_address', address, class: 'modalDetails hidden' %}
                 <div class="fixed w-full top-0 left-0 justify-center items-center flex modalNew h-screen z-[999] sm:p-5 lg:p-10">
                   <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0  mx-auto max-w-[900px] w-full bg-body px-5 pt-10 md:pt-5 md:px-10 py-5 relative">
-                    <button type="button" class="absolute md:right-10 right-5 top-[1.5rem] closeDetails cursor-pointer close_light">
-                      {% render 'icon-plus',
-                        class: 'w-[2rem] h-[2rem] rotate-[45deg]'
-                      %}
+                    <button
+                      type="button"
+                      class="absolute md:right-10 right-5 top-[1.5rem] closeDetails cursor-pointer close_light"
+                    >
+                      {% render 'icon-plus', class: 'w-[2rem] h-[2rem] rotate-[45deg]' %}
                     </button>
                     <h4 class="pb-4 lg:text-left text-center px-4">
                       {{ 'main-addresses.edit_details' | t }}
@@ -192,7 +193,7 @@
                             placeholder="Last Name"
                             class="pl-[30px] block p-3 rounded-md border border-spacing-2  border-Tertiary placeholder:text-Tertiary w-full"
                           >
-                        </div>                        
+                        </div>
                         <div>
                           <label for="company_name">{{ 'main-addresses.company_name' | t }}</label>
                           <input
@@ -231,7 +232,7 @@
                           <label for="address_2">{{ 'main-addresses.address_2' | t }}</label>
                           <input
                             name="address[address2]"
-                            type="text" 
+                            type="text"
                             id="address_address2_{{ form.id }}"
                             value="{{ form.address2 }}"
                             name="text"
@@ -386,9 +387,7 @@
   <div class="fixed w-full top-0 left-0 z-[999] justify-center items-center h-screen modelNewAddress hidden sm:p-5 lg:p-10">
     <div class="h-full overflow-hidden container xxs:max-sm:w-full xxs:max-sm:h-full xxs:max-sm:m-0 mx-auto w-full max-w-[900px] bg-body px-5 pt-10 md:pt-5 md:px-10 py-5 relative">
       <button type="button" class="close absolute md:right-10 right-5 top-[1.5rem] cursor-pointer close_light">
-        {% render 'icon-plus',
-          class: 'w-[2rem] h-[2rem] rotate-[45deg]'
-        %}
+        {% render 'icon-plus', class: 'w-[2rem] h-[2rem] rotate-[45deg]' %}
       </button>
       <h4 class="pb-4 lg:text-left text-center">
         {{ 'main-addresses.new_address' | t }}
@@ -434,7 +433,7 @@
               placeholder="Company Name"
               class=" pl-[30px] block p-3 rounded-md border w-full"
             >
-          </div>        
+          </div>
           <div>
             <label for="phone_no">{{ 'main-addresses.phone_number' | t }}</label>
             <input

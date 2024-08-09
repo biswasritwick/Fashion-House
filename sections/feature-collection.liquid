@@ -38,8 +38,8 @@
       font-size:var(--h4-font-size) !important;
       font-weight: 400;
       text-align:left;
-    }   
-    
+    }
+
     @media screen and (max-width:1536px){
       #{{ section.id }}.slider-style2 .heading *{
         font-size:2.5rem !important;
@@ -53,14 +53,13 @@
     @media screen and (max-width:980px){
       #{{ section.id }} .swiper-nav{
         width: 100%;
-    top: 40%;
-    justify-content: space-between;
+        top: 40%;
+        justify-content: space-between;
       }
       #{{ section.id }} .swiper-nav .swiper-button-prev{
         left: 10px !important;
       }
     }
-      
 {% endstyle %}
 
 {% assign featured_collection = section.settings.collection %}
@@ -79,7 +78,7 @@
       {% endif %}
       <div>
         <div
-          class="swiper productSwiper relative !pb-20 md:!pb-14 lg:!pb-10 {% if slider_style == "style2" %}mt-[-70px] !pt-[70px] lg:mt-[-100px] lg:!pt-[100px]{% endif %}"
+          class="swiper productSwiper relative !pb-20 md:!pb-14 lg:!pb-10 {% if slider_style == "style2" %}mt-[-70px] !pt-[70px] lg:mt-[-100px] lg:!pt-[100px] {% endif %}"
           data-col="{{ section.settings.products_per_row }}"
         >
           <div class="swiper-wrapper relative">

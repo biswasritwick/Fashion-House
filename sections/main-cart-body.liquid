@@ -41,7 +41,7 @@
 
 <section class="cart_main_sec my-[40px]">
   {% if cart.item_count > 0 %}
-    <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid {% endif %} mx-auto cart-header">
+    <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto cart-header">
       <h3 class="flex items- justify-center font-medium sm:mb mb-5">
         {{ 'main-cart-body.title' | t }}
       </h3>
@@ -319,7 +319,7 @@
                   <!-- leave a note -->
                 </div>
                 <div class="sm:min-w-[420px]">
-                  <h5 class="!text-2xl lg:mb-4 mb-2 {% if settings.theme_style=='style2' %} font-normal h6{% endif %}">
+                  <h5 class="!text-2xl lg:mb-4 mb-2 {% if settings.theme_style == 'style2' %} font-normal h6 {% endif %}">
                     {% if settings.theme_style == 'style1' %}
                       <strong>{{ 'main-cart-body.total' | t }}:</strong>
                     {% else %}
@@ -327,8 +327,8 @@
                     {% endif %}
                     <span id="total-price">{{ cart.total_price | money }}</span>
                   </h5>
-                  <div class="opacity-80 {% if settings.theme_style=='style2'%} lg:mb-5 {% else %} lg:mb-10 {% endif %}">
-                    {% if settings.theme_style=='style1'%}
+                  <div class="opacity-80 {% if settings.theme_style == 'style2'%} lg:mb-5 {% else %} lg:mb-10 {% endif %}">
+                    {% if settings.theme_style == 'style1' %}
                       <small class="tax-note caption-large rte">
                         {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
                           {{

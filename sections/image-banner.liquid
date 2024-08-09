@@ -5,8 +5,8 @@
 
   @media screen and (max-width:767px){
     #{{ section.id }}.image-banner-main{
-    min-height:550px;
-  }
+      min-height:550px;
+    }
   }
 {% endstyle %}
 <section
@@ -27,7 +27,7 @@
   ></span>
   <div
     class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto py-10 relative z-40 flex flex-col gap-3"
-    style="align-items: {% case section.settings.text_align %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %};"
+    style="align-items: {% case section.settings.text_align %} {% when "left" %} flex-start {% when "center" %} center {% when "right" %} flex-end {% else %} {% endcase %};"
   >
     {% for block in section.blocks %}
       {% case block.type %}

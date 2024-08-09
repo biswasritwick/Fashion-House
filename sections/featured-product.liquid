@@ -327,11 +327,9 @@
                                   class="flex items-center gap-2 star-rating"
                                   data-star="{{ featured_product.metafields.reviews.rating.value }}"
                                 >
-                                  {% render 'icon-star', class: 'star-icon' %}
-                                  {% render 'icon-star', class: 'star-icon' %}
-                                  {% render 'icon-star', class: 'star-icon' %}
-                                  {% render 'icon-star', class: 'star-icon' %}
-                                  {% render 'icon-star', class: 'star-icon' %}
+                                  {% for i in (1..5) %}
+                                    {% render 'icon-star', class: 'star-icon ' %}
+                                  {% endfor %}
 
                                   ({{ featured_product.metafields.reviews.rating_count.value -}}
                                   &nbsp;
