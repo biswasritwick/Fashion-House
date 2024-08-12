@@ -1,13 +1,12 @@
 {% style %}
     #legal{
       margin-bottom: {{ section.settings.margin_bottom }}px;
-      }
-
+    }
 
   @media screen and (max-width:767px) {
     #legal{
       margin-bottom: {{ section.settings.margin_bottom | divided_by: 2 }}px;
-      }
+    }
   }
 {% endstyle %}
 
@@ -15,7 +14,7 @@
   <div class="flex flex-col gap-10">
     {% if page.handle == 'refund-policy' %}
       <div
-        class=" sm:text-center text-justify {% if settings.container == 'boxed' %} container {% else %} container {% endif %} mx-auto refund"
+        class=" sm:text-center text-justify {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto refund"
       >
         <h3 class=" text-center mb-[20px] ">
           {{ pages['refund-policy'].title }}
@@ -26,7 +25,7 @@
       </div>
 
     {% elsif page.handle == 'privacy-policy' %}
-      <div class=" sm:text-center text-justify  {% if settings.container == 'boxed' %} container {% else %} container {% endif %} mx-auto privacy">
+      <div class=" sm:text-center text-justify  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto privacy">
         <h3 class="text-center mb-[20px]">
           {{ pages['privacy-policy'].title }}
         </h3>
@@ -37,7 +36,7 @@
       </div>
 
     {% elsif page.handle == 'faqs' %}
-      <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto faq">
+      <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto faq">
         <h2 class=" font-medium text-center {{section.settings.heading_size}}">{{ pages.faqs.title }}</h2>
         <span class="text-justify">
           {{ pages.faqs.content }}
@@ -45,7 +44,7 @@
       </div>
 
     {% elsif page.handle == 'terms-of-services' %}
-      <div class="sm:text-center text-justify  {% if settings.container == 'boxed' %} container {% else %} container {% endif %} mx-auto terms-of-services">
+      <div class="sm:text-center text-justify  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto terms-of-services">
         <h3 class="text-center mb-[20px]">
           {{ pages['terms-of-services'].title }}
         </h3>

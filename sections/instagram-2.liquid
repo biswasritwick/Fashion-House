@@ -1,44 +1,46 @@
 {% style %}
     #{{ section.id }}{
-        margin-top:{{ section.settings.margin_top }}px;
-        margin-bottom:{{ section.settings.margin_bottom }}px;
+      margin-top:{{ section.settings.margin_top }}px;
+      margin-bottom:{{ section.settings.margin_bottom }}px;
     }
 
     .heading{
-        font-family: "DM sans",sans-serif;
-        display: block;
-        max-width: 40rem;
+      font-family: "DM sans",sans-serif;
+      display: block;
+      max-width: 40rem;
     }
 
    @media screen and (max-width:980px){
     #{{ section.id }}{
-        margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
-        margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
+      margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
+      margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
     }
 
    }
   @media screen and (max-with: 640px) {
-     #{{ section.id }} .content{
+    #{{ section.id }} .content{
       align-items: center;
       text-align: center;
     }
   }
   @media screen and (min-width:981px){
-      #{{ section.id }} .collection-grid .collection-item:nth-child(even) .content{
-        order:1;
-      }
+    #{{ section.id }} .collection-grid .collection-item:nth-child(even) .content{
+      order:1;
+    }
 
-      #{{ section.id }} .collection-grid .collection-item:nth-child(even) figure{
-        order:2;
-      }
+    #{{ section.id }} .collection-grid .collection-item:nth-child(even) figure{
+      order:2;
+    }
   }
 {% endstyle %}
 
 <section
-  class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %}  collection-grid-div relative"
+  class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %}  collection-grid-div relative"
   id="{{ section.id }}"
 >
-  <span class="absolute left-0 md:top-[-10%] top-[50%] h-auto w-full z-[1] rotate-[180deg]"> {% render 'insta-wave' %} </span>
+  <span class="absolute left-0 md:top-[-10%] top-[50%] h-auto w-full z-[1] rotate-[180deg]">
+    {% render 'insta-wave' %}
+  </span>
   <div class="container mx-auto z-20 relative">
     <ul class="flex flex-col gap-[60px] collection-grid">
       <li class="collection-item lg:grid lg:grid-cols-2 flex flex-col xl:gap-20 md:gap-16 sm:gap-12 gap-8 ">
@@ -54,7 +56,7 @@
             {% if section.settings.insta_badge != blank %}
               <figure class="absolute xl:left-[20px] lg:left-4 md:left-[4rem] sm:left-[3rem] left-8   xl:top-[50px] lg:top-[4rem] md:top-8 sm:top-[3rem] top-8 z-[1]">
                 <img
-                  src="{{ section.settings.insta_badge |  image_url: width: 160 }}"
+                  src="{{ section.settings.insta_badge | image_url: width: 160 }}"
                   width="160"
                   height="160"
                   alt="insta badge"
