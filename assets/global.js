@@ -153,6 +153,7 @@ if (productSlider) {
           spaceBetween: 20,
         },
       },
+      
     });
 
   })

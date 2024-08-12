@@ -1,3 +1,11 @@
+{% style %}
+  {% if settings.theme_style == "style1" %}
+    svg path.circle{
+      stroke: none !important;
+    }
+  {% endif %}
+{% endstyle %}
+
 <span class="group/quickview relative quickview_icon {{ class }} inline-flex justify-center items-center">
   <svg
     width="46"

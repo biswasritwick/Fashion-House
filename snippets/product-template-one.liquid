@@ -25,6 +25,13 @@
     .info_div .info_title.active {
       opacity: 1;
     }
+    .price-wrap p.product-compare-price {
+      font-weight: 400;
+     color: #525252;
+    }
+    #addSaleTag{
+      text-transform: capitalize !important;
+    }
   {% else %}
     .info_div .info_title {
       color: var(--theme-secondary-color) !important;
@@ -36,6 +43,13 @@
     }
     .info_div .info_title p{
       text-transform: capitalize !important;
+    }
+    .price-wrap p.product-compare-price {
+      font-weight: 400;
+      color: var(--theme-secondary-color);
+    }
+    #addSaleTag{
+      text-transform: uppercase !important;
     }
   {% endif %}
   .product_images_col {
@@ -446,12 +460,12 @@
                             {% if product.available %}
                               {% assign variantSale = product.selected_or_first_available_variant %}
                               {% if variantSale.compare_at_price > variantSale.price -%}
-                                <span id="addSaleTag">SALE</span>
+                                <span id="addSaleTag">Sale</span>
                               {% else %}
                                 <span id="addSaleTag" style="display: none;"></span>
                               {% endif %}
                             {% else %}
-                              <span id="addSaleTag">SOLD OUT</span>
+                              <span id="addSaleTag">Sold Out</span>
                             {% endif %}
                           </div>
                         </div>
@@ -1347,13 +1361,13 @@ document.addEventListener("DOMContentLoaded", function () {
 				if (matchedVariant.available) {
 					if (matchedVariant.compare_at_price > matchedVariant.price) {
 						saleTag.style.display = "block";
-						saleTag.textContent = 'SALE'
+						saleTag.textContent = 'Sale'
 					} else {
 						saleTag.style.display = "none";
 					}
 				} else {
 					saleTag.style.display = "block";
-					saleTag.textContent = 'SOLD OUT';
+					saleTag.textContent = 'Sold Out';
 				}
 			}
 
