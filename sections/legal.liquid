@@ -2,6 +2,11 @@
     #legal{
       margin-bottom: {{ section.settings.margin_bottom }}px;
     }
+    #legal span{
+      display: block;
+      width: 100%;
+      max-width: 1440px;
+    }
 
   @media screen and (max-width:767px) {
     #legal{
@@ -51,6 +56,16 @@
 
         <span class="text-justify">
           {{ pages['terms-of-services'].content }}
+        </span>
+      </div>
+    {% elsif page.handle == 'refund' %}
+      <div class="sm:text-center text-justify  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto refund-policy">
+        <h3 class="text-center mb-[20px]">
+          {{ pages.refund.title }}
+        </h3>
+
+        <span class="text-justify">
+          {{ pages.refund.content }}
         </span>
       </div>
     {% endif %}

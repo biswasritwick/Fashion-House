@@ -1,93 +1,121 @@
 {% style %}
-  .price-wrap p {
-    font-weight: 700;
-  }
-  .price-wrap p.product-compare-price {
-    font-weight: 400;
-    color: var(--theme-secondary-color);
-  }
-  .single_product_main svg:not(.stroke) path {
-    fill: var(--global-font-color);
-  }
-  .single_product_main svg.stroke path {
-    stroke: var(--global-font-color);
-  }
-  .info_div .info_desc {
-    display: none;
-  }
-  .info_div .info_desc.active {
-    display: block;
-  }
-  {% if settings.theme_style == 'style1' %}
-    .info_div .info_title {
-      opacity: 0.5;
-    }
-    .info_div .info_title.active {
-      opacity: 1;
-    }
-    .price-wrap p.product-compare-price {
-      font-weight: 400;
-     color: #525252;
-    }
-    #addSaleTag{
-      text-transform: capitalize !important;
-    }
-  {% else %}
-    .info_div .info_title {
-      color: var(--theme-secondary-color) !important;
-      opacity: 0.8
-    }
-    .info_div .info_title.active {
-      color: var(--primary-btn-text) !important;
-      opacity: 1;
-    }
-    .info_div .info_title p{
-      text-transform: capitalize !important;
+    .price-wrap p {
+      font-weight: 700;
     }
     .price-wrap p.product-compare-price {
       font-weight: 400;
       color: var(--theme-secondary-color);
     }
-    #addSaleTag{
-      text-transform: uppercase !important;
+    /* .single_product_main svg:not(.stroke) path {
+      fill: var(--global-font-color);
+    } */
+    .single_product_main svg.stroke path {
+      stroke: var(--global-font-color);
     }
-  {% endif %}
-  .product_images_col {
-    grid-column: span 6 / span 6;
-  }
-  .product_images_col:nth-child(3n + 1) {
-    grid-column: span 12 / span 12;
-  }
+    .info_div .info_desc {
+      display: none;
+    }
+    .info_div .info_desc.active {
+      display: block;
+    }
+    {% if settings.theme_style == 'style1' %}
+      .info_div .info_title {
+        opacity: 0.5;
+      }
+      .info_div .info_title.active {
+        opacity: 1;
+      }
+      .price-wrap p.product-compare-price {
+        font-weight: 400;
+       color: #525252;
+      }
+      #addSaleTag{
+        text-transform: capitalize !important;
+      }
+    {% else %}
+      .info_div .info_title {
+        color: var(--theme-secondary-color) !important;
+        opacity: 0.8
+      }
+      .info_div .info_title.active {
+        color: var(--primary-btn-text) !important;
+        opacity: 1;
+      }
+      .info_div .info_title p{
+        text-transform: capitalize !important;
+      }
+      .price-wrap p.product-compare-price {
+        font-weight: 400;
+        color: var(--theme-secondary-color);
+      }
+      #addSaleTag{
+        text-transform: uppercase !important;
+      }
+    {% endif %}
+    .product_images_col {
+      grid-column: span 6 / span 6;
+    }
+    .product_images_col:nth-child(3n + 1) {
+      grid-column: span 12 / span 12;
+    }
 
-  .product_images_col .product_images_el {
-    height: 520px;
-  }
-
-  .product_images_col:nth-child(3n + 1) .product_images_el {
-    height: 1000px;
-  }
-
-  .product_zoom_main.zoom-active {
-    opacity: 1 !important;
-    pointer-events: all !important;
-  }
-
-  .productZoomSwiper .swiper-slide .slide-inner {
-    cursor: zoom-in;
-    scale: 1;
-  }
-  .productZoomSwiper .swiper-slide .slide-inner.image-zoom-active {
-    cursor: zoom-out;
-    scale: 1.5;
-  }
-  .zoom_modal .swiper-pagination-progressbar {
-    left: calc(50% - 150px) !important;
-  }
-
-  @media screen and (max-width: 1200px) {
     .product_images_col .product_images_el {
-      height: 400px !important;
+      height: 520px;
     }
+
+    .product_images_col:nth-child(3n + 1) .product_images_el {
+      height: 1000px;
+    }
+
+    .product_zoom_main.zoom-active {
+      opacity: 1 !important;
+      pointer-events: all !important;
+    }
+
+    .productZoomSwiper .swiper-slide .slide-inner {
+      cursor: zoom-in;
+      scale: 1;
+    }
+    .productZoomSwiper .swiper-slide .slide-inner.image-zoom-active {
+      cursor: zoom-out;
+      scale: 1.5;
+    }
+    .zoom_modal .swiper-pagination-progressbar {
+      left: calc(50% - 150px) !important;
+    }
+
+    @media screen and (max-width: 1200px) {
+      .product_images_col .product_images_el {
+        height: 400px !important;
+      }
+    }
+
+
+   div.rec-product-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+  }
+
+  details ~ div.rec-product-grid div {
+    display: none;
+  }
+
+  details[open] ~ div.rec-product-grid {
+    max-height: fit-content;
+  }
+
+  details[open] ~ div.rec-product-grid div {
+    display: grid;
+  }
+
+  details[open] .arrow-down {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease-in-out;
   }
 {% endstyle %}
 <!-- Single Product -->
@@ -509,7 +537,7 @@
                           {%- if recommendations.performed? and recommendations.products_count > 0 -%}
                             {% if recommendations.intent == 'complementary' %}
                               <details
-                                class=" border single-product-border-color rounded-lg"
+                                class="detail-box border single-product-border-color rounded-lg"
                                 {{ block.shopify_attributes }}
                               >
                                 <summary class="cursor-pointer mb-1 py-2 px-5 flex gap-5 justify-between items-center">
@@ -520,23 +548,25 @@
                                 </summary>
                               </details>
                             {% endif %}
-                            <div class="grid 2xl:grid-cols-3 xl:grid-cols-2 md:grid-cols-3 xs:grid-cols-2 border-t single-product-border-color gap-3 md:p-5 p-3">
-                              {%- for product in recommendations.products -%}
-                                <div class="product">
-                                  <a href="{{ product.url }}">
-                                    <img
-                                      class="product__img w-full"
-                                      src="{{ product.featured_image | image_url: width: 300, height: 300 }}"
-                                      alt="{{ product.featured_image.alt }}"
-                                      height="600"
-                                      width="400"
-                                      loading="lazy"
-                                    >
-                                    <p class="product__title font-semibold hover:underline">{{ product.title }}</p>
-                                    <p class="product__price">{{ product.price | money }}</p>
-                                  </a>
-                                </div>
-                              {%- endfor -%}
+                            <div class="rec-product-grid">
+                              <div class=" grid 2xl:grid-cols-3 xl:grid-cols-2 md:grid-cols-3 xs:grid-cols-2  single-product-border-color gap-3 md:p-5 p-3">
+                                {%- for product in recommendations.products -%}
+                                  <div class="product">
+                                    <a href="{{ product.url }}">
+                                      <img
+                                        class="product__img w-full"
+                                        src="{{ product.featured_image | image_url: width: 300, height: 300 }}"
+                                        alt="{{ product.featured_image.alt }}"
+                                        height="600"
+                                        width="400"
+                                        loading="lazy"
+                                      >
+                                      <p class="product__title font-semibold hover:underline">{{ product.title }}</p>
+                                      <p class="product__price">{{ product.price | money }}</p>
+                                    </a>
+                                  </div>
+                                {%- endfor -%}
+                              </div>
                             </div>
                           {%- endif -%}
                         </product-recommendations>
@@ -930,7 +960,7 @@
                               <template>
                                 <pickup-availability-preview class="pickup-availability-preview">
                                   <div class="pickup-availability-info">
-                                    <p class="caption-large">
+                                    <p class="caption-large gap-3">
                                       {% render 'icon-unavailable' -%}
                                       {{ 'main-product.unavailable' | t }}
                                     </p>

@@ -643,6 +643,8 @@ if (document.querySelector('.product-complementary')) {
 
     const url = productRecommendationsSection.dataset.url;
 
+    
+
     fetch(url)
       .then(response => response.text())
       .then(text => {
@@ -658,9 +660,10 @@ if (document.querySelector('.product-complementary')) {
         console.error(e);
       });
   };
-
+  
   const productRecommendationsSection = document.querySelector('.product-complementary');
   const newObserver = new IntersectionObserver(handleIntersection, { rootMargin: '0px 0px 200px 0px' });
+  
 
   newObserver.observe(productRecommendationsSection);
 }

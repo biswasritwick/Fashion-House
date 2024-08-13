@@ -11,12 +11,28 @@
       .{{ section.id }} .content-div{
         order:2;
       }
-
       @media screen and (max-width: 1280px){
         .{{ section.id }} .content-div{
         order: 0;
         }
       }
+    {%  elsif section.settings.content_align == "right"  %}
+      @media screen and (min-width: 1536px){
+        .{{ section.id }} .content-div{
+          padding-left: 10rem;
+        }
+      }
+      @media screen and (max-width: 1535px){
+        .{{ section.id }} .content-div{
+          padding-left: 5rem;
+        }
+      }
+      @media screen and (max-width: 1280px){
+        .{{ section.id }} .content-div{
+          padding-left: 0;
+        }
+      }
+
     {% endif %}
 
     .card-list .article_card_main:hover .article_card_image img{
@@ -216,7 +232,7 @@
           "value": "right"
         }
       ],
-      "default": "left"
+      "default": "right"
     },
     {
       "type": "radio",

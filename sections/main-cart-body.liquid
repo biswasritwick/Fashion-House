@@ -37,6 +37,9 @@
   .overflow-y-scroll::-webkit-scrollbar-thumb:hover {
     background: #777777;
   }
+  span.cart-payment-bullets svg path{
+    stroke: none !important;
+  }
 {% endstyle %}
 
 <section class="cart_main_sec my-[40px]">
@@ -368,15 +371,15 @@
                   </div>
                   {% render 'btn-primary',
                     attr: "name='checkout'",
-                    src: 'CHECKOUT',
+                    src: 'Checkout',
                     type: 'submit',
                     class: ' my-5 min-w-[200px]'
                   %}
                   <div class="flex flex-col gap-3">
                     <p class="!text-sm">{{ 'main-cart-body.accepted_payment' | t }}</p>
-                    <span class="flex flex-wrap gap-3">
+                    <span class="flex flex-wrap gap-3 cart-payment-bullets">
                       {% for type in shop.enabled_payment_types -%}
-                        {{ type | payment_type_svg_tag: class: 'w-[40px]' }}
+                        {{ type | payment_type_svg_tag: class: 'w-[40px] ' }}
                       {% endfor %}
                     </span>
                   </div>
