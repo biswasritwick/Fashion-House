@@ -289,7 +289,7 @@
                     {% assign valLimit = 4 %}
                   {% endif %}
                   {% for value in option.values limit: valLimit %}
-                    <div class="relative option_main {% if option.name == "Color" %}color_swatch {% else %}product-variant-option {% endif %}">
+                    <div class="relative option_main {% if option.name == "Color" %} color_swatch {% else %}product-variant-option {% endif %}">
                       <input
                         class="absolute top-0 left-0 h-[100%] w-[100%] z-99 opacity-0"
                         type="radio"
@@ -304,7 +304,7 @@
                       <label
                         title="{{ value }}"
                         for="{{ section.id }}-{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}"
-                        class="cursor-pointer {% if option.name == 'Color' %}color_label{% else %}{% if value.size > 3 %}value_large{% endif %}{% endif %}"
+                        class="cursor-pointer {% if option.name == 'Color' %} color_label {% else %}{% if value.size > 3 %} value_large {% endif %}{% endif %}"
                       >
                         {% if option.name == 'Color' %}
                           <div
