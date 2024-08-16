@@ -162,7 +162,7 @@ async function quickView(product_handle) {
 			let listItem = document.createElement("li");
 			listItem.innerHTML = `<div class="${
 				option.name == "Color" ? "color_input radio_input" : "radio_input"
-			}"><input type="radio" value="${value}" name="${
+			}" title="${value}"><input type="radio" value="${value}" name="${
 				option.name
 			}" /><label><span class="val">${value}</span></label></div>`;
 			list.append(listItem);
@@ -171,17 +171,13 @@ async function quickView(product_handle) {
 		field.append(list);
 		optionsList.append(field);
 	});
-	document
-		.querySelectorAll("#quickview_options input[type='radio']")
-		.forEach((radio) => {
+	document.querySelectorAll("#quickview_options input[type='radio']").forEach((radio) => {
 			radio.addEventListener("change", () => {
 				let selectedOptions = [];
 
-				document
-					.querySelectorAll(
+				document.querySelectorAll(
 						"#quickview_options input[type='radio']:checked"
-					)
-					.forEach((radio) => {
+					).forEach((radio) => {
 						selectedOptions.push(radio.value);
 					});
 
@@ -264,9 +260,7 @@ async function quickView(product_handle) {
 				}
 			});
 		});
-	document
-		.querySelector("#quickView .product-buy")
-		.addEventListener("click", (e) => {
+		document.querySelector("#quickView .product-buy").addEventListener("click", (e) => {
 			e.preventDefault();
 
 			let form = document.querySelector("#quickView form");
@@ -281,6 +275,8 @@ async function quickView(product_handle) {
 		});
 
 	img.setAttribute("src", `${product.featured_image}`);
+
+	
 }
 
 let modalClose = document.querySelector("#quickView .modal-close");
