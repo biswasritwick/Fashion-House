@@ -2,7 +2,7 @@
     #legal{
       margin-bottom: {{ section.settings.margin_bottom }}px;
     }
-    #legal span{
+    #legal span:not(.copy-right){
       display: block;
       width: 100%;
       max-width: 1440px;
@@ -76,7 +76,7 @@
         {% else %}
           <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
         {% endif %}
-        <span class="font-semibold" style="color: {{ section.settings.content_color }}">
+        <span class="font-semibold copy-right" style="color: {{ section.settings.content_color }}">
           &copy; {{ 'now' | date: '%Y' }}
           {{ 'copyright.copyright' | t -}}
         </span>
