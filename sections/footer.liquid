@@ -2,11 +2,14 @@
       footer {
         margin-top: {{ section.settings.margin_top }}px;
       }
-    footer svg:not(.stroke,.app_payments) path {
+      footer svg:not(.stroke,.app_payments) path {
         fill: {{ section.settings.content_color }};
       }
+      footer svg.app_payments path {
+        stroke: none !important;
+      }
       footer .input_secondary{
-            outline-color: {{ section.settings.content_color }} !important;
+        outline-color: {{ section.settings.content_color }} !important;
       }
       footer svg.stroke path,footer svg.stroke rect {
         stroke: {{ section.settings.content_color }};
@@ -60,8 +63,8 @@
       }
 
       input.newsletter-input:hover{
-        outline: none !important;
-        border-width: 0 !important;
+        outline: none;
+        border-width: 0;
       }
 
       @media only screen and (max-width:767px){
@@ -70,14 +73,6 @@
         }
       }
 
-      @media screen and (min-width: 1200px){
-        footer .footer-padding{
-         padding: 0 {{ section.settings.footer_padding }}px;
-        }
-
-      }
-
-
       .copyright-info a {
       color: var(--footer-text-color);
       text-decoration: underline;
@@ -85,27 +80,32 @@
   }
 
   .copyright-info a:hover {
-      opacity: calc(var(--product-item-shadow-opacity)/10);
+    opacity: calc(var(--product-item-shadow-opacity)/10);
   }
+
   {% if settings.theme_style == "style1" %}
-  .disclosure__button:focus{
-    outline: 1px solid var(--theme-secondary-color);
-  }
-  footer .disclosure__list {
-    border: 0 !important;
-    outline: 1px solid var(--theme-secondary-color);
-  }
+    .disclosure__button:focus{
+      outline: 1px solid {{ section.settings.content_color }};
+    }
+    footer .disclosure__list {
+      border: 0 !important;
+      outline: 1px solid {{ section.settings.content_color }};
+    }
   {% else %}
-  .disclosure__button:focus{
-    outline: 1px solid var(--theme-secondary-color) !important;
-  }
+    .disclosure__button:focus{
+      outline: 1px solid var(--theme-secondary-color) !important;
+    }
+    footer .disclosure__list {
+      border: 0 !important;
+      outline: 1px solid var(--theme-secondary-color) !important;
+    }
   {% endif %}
 {%- endstyle -%}
 <footer
   class="text-center sm:text-left w-full"
   style="background: {{ section.settings.background_color }}"
 >
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto footer-padding">
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto footer-padding">
     <div class="grid grid-cols-12 relative">
       <div class="col-span-12 2xl:col-span-6 xl:col-span-5 xl:text-left flex flex-col gap-4 text-center {% if section.settings.enable_lines == true %} xl:border-r {% endif %} py-10 xl:pr-0 2xl:pr-16 global_border_color">
         <div class="footer_title">
@@ -130,7 +130,7 @@
               value="newsletter"
             >
             <div
-              class="w-full flex relative newsletter-form {% if form.errors %}input_error{% endif %}"
+              class="w-full flex relative newsletter-form {% if form.errors %} input_error {% endif %}"
             >
               <span class="footer_content absolute left-0 top-0 w-full h-full opacity-20 rounded-md"></span>
               <input
@@ -267,15 +267,15 @@
                         </a>
                       </li>
                       <li
-                      class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out "
-                    >
-                      <a
-                        href="{{ routes.all_products_collection_url }}"
-                        rel="nofollow"
+                        class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out "
                       >
-                        {{ 'footer.shop_all' | t }}
-                      </a>
-                    </li>
+                        <a
+                          href="{{ routes.all_products_collection_url }}"
+                          rel="nofollow"
+                        >
+                          {{ 'footer.shop_all' | t }}
+                        </a>
+                      </li>
                       {% for collection in block.settings.collection_list limit: block.settings.link_limit %}
                         {% if collection != blank %}
                           <li class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out ">

@@ -31,7 +31,6 @@
                 <div class="lg:col-span-6 col-span-12 flex flex-col justify-center lg:items-start items-center lg:text-left text-center">
                   <h3
                     class="mb-5 md:mb-10 {{ section.settings.heading_size }}"
-                    style="color:{{ block.settings.article_heading_color }};"
                   >
                     {{ article.title | escape }}
                   </h3>
@@ -58,9 +57,9 @@
                           {{- article.author -}}
                         </span>
                         <span>
-                            {%- if article.comments_count > 0 and blog.comments_enabled? -%}
-                              <span>Reviews: {{ article.comments_count }}</span>
-                            {%- endif -%}
+                          {%- if article.comments_count > 0 and blog.comments_enabled? -%}
+                            <span>Reviews: {{ article.comments_count }}</span>
+                          {%- endif -%}
                         </span>
                       {% endif %}
                     </span>
@@ -256,7 +255,7 @@
           "label": "t:section.main-article.settings.heading_size.options.h5"
         }
       ],
-      "default":"h3"
+      "default": "h3"
     },
     {
       "type": "text",
@@ -309,7 +308,9 @@
 }
 {% endschema %}
 
-<script defer >
+<script
+  defer
+>
 let article = {{ article | json }}
   const shareData = {
     title: '',
@@ -325,4 +326,3 @@ let article = {{ article | json }}
     }
   });
 </script>
-

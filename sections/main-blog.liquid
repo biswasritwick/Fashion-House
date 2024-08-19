@@ -58,7 +58,7 @@
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
         <div class="flex-container grid grid-cols-12">
           <div class="{% if settings.theme_style == 'style2' %} xl:order-2 order-none {% endif %}  2xl:col-span-6 xl:col-span-5 col-span-12 mt-10 mb-2 relative flex xl:justify-start justify-center">
-            <div class="w-full home_blog_left xl:pr-5 sticky top-[80px] left-0 h-fit {% if settings.theme_style == 'style2' %} flex items-end flex-col justify-between{% endif %}">
+            <div class="w-full home_blog_left xl:pr-5 sticky lg:top-[40%] left-0 h-fit {% if settings.theme_style == 'style2' %} flex items-end flex-col justify-between {% endif %}">
               <h3
                 class="{{ section.settings.heading_size }} mb-5 lg:max-w-full max-w-xl xl:text-left !leading-none text-center lg:mx-0 mx-auto {% if settings.theme_style == 'style2' %} xl:w-[80%] {% endif %}"
                 style="color:{{ section.settings.content_color }}"
@@ -69,7 +69,7 @@
           </div>
           <div class="2xl:col-span-6 xl:col-span-7 col-span-12">
             {% paginate blog.articles by section.settings.item_limit %}
-              <ul class="card-box grid gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}lg:grid-cols-2 grid-cols-1{% elsif item_number == 3 %}xl:grid-cols-3 lg:grid-cols-2 grid-cols-1{% endif %}">
+              <ul class="card-box grid gap-5 {% if item_number == 1 %} grid-cols-1 {% elsif item_number == 2 %} lg:grid-cols-2 grid-cols-1 {% elsif item_number == 3 %} xl:grid-cols-3 lg:grid-cols-2 grid-cols-1 {% endif %}">
                 {% for article in blog.articles %}
                   <li class="card-list">
                     {%- render 'article-card',

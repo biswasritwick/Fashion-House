@@ -8,7 +8,7 @@
 {% endstyle %}
 
 <section class="section" style="background-color: {{ section.settings.backgorund_color }}">
-  <div class="py-8 lg:py-16 mx-auto {% if settings.container == 'boxed' %}container{% else %}container-fluid {% endif %}">
+  <div class="py-8 lg:py-16 mx-auto {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %}">
     <h2
       class="mb-8 lg:mb-16 tracking-tight leading-tight text-center "
       style="color: {{ section.settings.heading_color }}"

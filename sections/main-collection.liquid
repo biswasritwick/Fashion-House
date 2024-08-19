@@ -1,69 +1,69 @@
 {%- style -%}
-      .sidebar-active{
-        left:0;
-      }
+  .sidebar-active{
+    left:0;
+  }
   .filter_inner svg path,.filter_btn_group svg path{
     fill:var(--global-font-color);
   }
-    .sidebar{
-      border-right:1px solid var(--global-border-color);
+  .sidebar{
+    border-right:1px solid var(--global-border-color);
+    height: 200px;
+  }
+  .sidebar.sidebar-active{
+    height: auto !important;
+  }
+
+  .collection-main input[type='range']::-webkit-slider-thumb {
+    background-image:url('{{ 'icon-filter-thumb.png' | asset_url }}');
+    background-size:contain;
+    background-repeat:no-repeat;
+  }
+
+  @media screen and (max-width:1440px){
+    .sidebar-active{
+      width:270px;
     }
+  }
 
-       /* .sidebar-title{
-        background-color:var(--body-background);
-       } */
+  @media screen and (max-width:1024px){
+    .sidebar{
+      border:none;
+      position:fixed;
+      z-index:9999;
+      left:0;
+      top:0;
+      width:100%;
+      height:100%;
+      opacity:0;
+      visibility:hidden;
+      background-color:#00000020;
+    }
+    #sidebar_inner,
+    #sidebar_inner .filter_clear{
+      background-color:{{ section.settings.sidebar_bg }};
+    }
+    .sidebar-active{
+      opacity:1;
+      visibility:visible;
+    }
+    .collection-main aside{
+      padding:0 !important;
+    }
+  }
 
-     .collection-main input[type='range']::-webkit-slider-thumb {
-      background-image:url('{{ 'icon-filter-thumb.png' | asset_url }}');
-      background-size:contain;
-      background-repeat:no-repeat;
-     }
-
-      @media screen and (max-width:1440px){
-      .sidebar-active{
-           width:270px;
-        }
-      }
-
-      @media screen and (max-width:1024px){
-        .sidebar{
-          border:none;
-           position:fixed;
-           z-index:9999;
-           left:0;
-           top:0;
-           width:100%;
-           height:100%;
-           opacity:0;
-           visibility:hidden;
-           background-color:#00000020;
-        }
-        #sidebar_inner,
-        #sidebar_inner .filter_clear{
-          background-color:{{ section.settings.sidebar_bg }};
-        }
-        .sidebar-active{
-          opacity:1;
-          visibility:visible;
-        }
-        .collection-main aside{
-          padding:0 !important;
-       }
-      }
-
-       @media screen and (min-width:768px){
-         .collection-main #collection_grid{
-             {% case section.settings.items_per_row %}
-               {% when "2" %}
-                grid-template-columns:repeat(2,minmax(0,1fr));
-               {% when "3" %}
-                grid-template-columns:repeat(3,minmax(0,1fr));
-               {% when "4" %}
-                grid-template-columns:repeat(4,minmax(0,1fr));
-                 {% else %}
-             {% endcase %}
-         }
-       }
+  @media screen and (min-width:768px){
+    .collection-main #collection_grid{
+      {% case section.settings.items_per_row %}
+        {% when "2" %}
+          grid-template-columns:repeat(2,minmax(0,1fr));
+        {% when "3" %}
+          grid-template-columns:repeat(3,minmax(0,1fr));
+        {% when "4" %}
+          grid-template-columns:repeat(4,minmax(0,1fr));
+        {% else %}
+      {% endcase %}
+    }
+  }
 {%- endstyle -%}
 
 <section class="collection-main {% if section.settings.border_top == true %} border-t border-b {% endif %}  global_border_color">
@@ -73,7 +73,7 @@
       class="sidebar sidebar-hidden overflow-hidden scrollbar-none z-10 h-auto duration-500 ease-in-out flex-shrink-0"
       style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
     >
-      <div class="relative w-full relative z-10 p-5 xl:p-0" id="sidebar_inner">
+      <div class="relative w-full  z-10 p-5 xl:p-0" id="sidebar_inner">
         <div class="filter_inner !w-full flex flex-col gap-7 h-full overflow-y-auto overflow-x-hidden xl:overflow-y-visible !items-start scrollbar-none pr-0 lg:pr-5">
           <div class="sidebar-title flex items-center justify-between w-full z-40 -mb-5">
             <p class="flex items-center gap-2 !text-lg font-semibold">

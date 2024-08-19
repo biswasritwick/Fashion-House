@@ -7,9 +7,9 @@
   }
 
   @media only screen and (max-width: 1023px)  {
-  .heading{
-    align-items: center;
-  }
+    .heading{
+      align-items: center;
+    }
   }
 
   .rounded-top-all{
@@ -17,7 +17,7 @@
   }
 
 
-  @media only screen and (min-width: 1920px)  {
+  @media only screen and (min-width: 1950px)  {
     .text_area{
     padding-left: {{ section.settings.padding_left | divided_by: 2 }}px ;
   }
@@ -37,12 +37,12 @@
 {% endstyle %}
 
 <section
-  class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative z-10"
+  class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} relative z-10"
   id="about-us"
   style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
 >
   <div class="relative  flex xl:flex-row flex-col items-center gap-10 2xl:h-dvh xl:h-[50rem] h-auto ">
-    <div class="text_area relative  z-10 flex flex-col gap-[15px] text-center xl:items-start items-center w-full xl:px-[15px] heading xl:text-left">
+    <div class="text_area relative  z-10 flex flex-col {%  if settings.theme_style == "style1" %} 2xl:!pl-[10rem] {% endif %}    gap-[15px] text-center xl:items-start items-center w-full xl:px-[15px] heading xl:text-left">
       {% if section.settings.header_content != blank %}
         <h2 class=" xl:max-w-[77.5625rem]  leading-none {{ section.settings.font_size }}">
           {{ section.settings.header_content | upcase }}
@@ -64,7 +64,7 @@
       <div
         class="
           about-img-box 2xl:w-[66.0625rem] xl:w-[50rem]  w-full flex items-center justify-center 2xl:h-full xl:h-[50rem] sm:h-[600px] h-[350px] overflow-hidden
-          {%  if section.settings.border_radius == 'round top'  %} rounded-top-all {% else %} rounded-none {% endif %}
+          {% if section.settings.border_radius == 'rounded'  %} rounded-top-all {% else %} rounded-none {% endif %}
         "
       >
         {% if section.settings.image %}
@@ -83,27 +83,30 @@
       </div>
     </div>
   </div>
-
-  <div class="flex flex-col justify-center items-center text-center xl:mt-20 2xl:mt-16 mt-10 {% if settings.container == 'boxed' %}container{% else %} container-fluid {% endif %}  mx-auto">
-    <figure class=" {%  if section.settings.toggle_logo == true %} flex {%  else %} hidden {% endif %} %}  items-center justify-center max-w-[5rem] w-full max-h-[5rem] h-full lg:mb-8 sm:mb-6  mb-4 rounded-full">
-      {% if section.settings.content_image != blank %}
-        <img
-          src="{{ section.settings.content_image |  image_url: width: 80 }}"
-          width="80"
-          height="80"
-          alt="logo image"
-          class="w-full h-full"
-        >
-      {% endif %}
-    </figure>
-    <h4 class=" {%  if section.settings.text_align == 'left text' %} text-left {%  elsif section.settings.text_align == 'center text' %} text-center {%  else %} text-right {% endif %} ">
-      {{ section.settings.text_content_hero }}
-    </h4>
-  </div>
+  {% if section.settings.content_image != blank and section.settings.text_content_hero != blank %}
+    <div class="flex flex-col justify-center items-center text-center xl:mt-20 2xl:mt-16 mt-10 {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %}  mx-auto">
+      <figure class=" {%  if section.settings.toggle_logo == true %} flex {% else %} hidden {% endif %} %}  items-center justify-center max-w-[5rem] w-full max-h-[5rem] h-full lg:mb-8 sm:mb-6  mb-4 rounded-full">
+        {% if section.settings.content_image != blank %}
+          <img
+            src="{{ section.settings.content_image | image_url: width: 80 }}"
+            width="80"
+            height="80"
+            alt="logo image"
+            class="w-full h-full"
+          >
+        {% endif %}
+      </figure>
+      <h4 class=" {%  if section.settings.text_align == 'left text' %} text-left {% elsif section.settings.text_align == 'center text' %} text-center {% else %} text-right {% endif %} ">
+        {{ section.settings.text_content_hero }}
+      </h4>
+    </div>
+  {% endif %}
+  {% if section.settings.toggle_logo == true %}
+    <span class="absolute w-full h-auto 2xl:bottom-[-30rem] xl:bottom-[-20rem] bottom-[-10rem] right-0 z-0">
+      {% render 'hero-wave' %}
+    </span>
+  {% endif %}
 </section>
-<span class="absolute w-full h-auto 2xl:bottom-[-31rem] xl:bottom-[-20rem] bottom-[-10rem]  right-0  z-0">
-  {% render 'hero-wave' %}
-</span>
 
 {% schema %}
 {
@@ -137,7 +140,7 @@
       "step": 5,
       "unit": "px",
       "label": "Content padding left",
-      "default": 160
+      "default": 0
     },
     {
       "type": "select",
@@ -165,15 +168,15 @@
       "label": "Image border radius",
       "options": [
         {
-          "value": "round top",
+          "value": "rounded",
           "label": "Rounded"
         },
         {
-          "value": "No radius",
+          "value": "none",
           "label": "None"
         }
       ],
-      "default": "round top"
+      "default": "rounded"
     },
     {
       "type": "image_picker",
@@ -184,7 +187,7 @@
       "type": "checkbox",
       "id": "toggle_logo",
       "label": "Show or hide logo",
-      "default": true
+      "default": false
     },
     {
       "type": "image_picker",

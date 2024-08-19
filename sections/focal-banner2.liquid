@@ -17,18 +17,18 @@
 
   @media screen and (max-width:980px){
     #{{ section.id }}{
-    margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
-    margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
-  }
+      margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
+      margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
+    }
   }
 
   @media screen and (max-width:640px){
     .focal-img-container {
     max-height: calc(70vh - 40px);
-  }
-  .card-mini {
-    display: none !important;
-  }
+    }
+    .card-mini {
+      display: none !important;
+    }
   }
 {% endstyle %}
 

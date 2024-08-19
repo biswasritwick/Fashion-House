@@ -1,17 +1,17 @@
 {% style %}
   .shopify-section-{{ section.id }}{
-      height: 100dvh;
-      margin-top: {{ section.settings.section_margin_top }};
-      margin-bottom: {{ section.settings.section_margin_bottom }};
+    height: 100dvh;
+    margin-top: {{ section.settings.section_margin_top }};
+    margin-bottom: {{ section.settings.section_margin_bottom }};
   }
   .shopify-section-{{ section.id }} .card{
     background-repeat: no-repeat !important;
-      background-size: cover !important;
-      background-position: center top !important;
+    background-size: cover !important;
+    background-position: center top !important;
   }
   .text-alignment{
-      justify-content: {{ section.settings.text_alignment }};
-      align-items: center;
+    justify-content: {{ section.settings.text_alignment }};
+    align-items: center;
   }
   .swiper-slide .advertisement-box{
     transform: translate(0px, 60px);
@@ -23,17 +23,17 @@
     opacity: 1;
   }
   .overlay-span{
-      background: {{ section.settings.overlay_color }};
-      opacity: calc({{ section.settings.overlay_opacity }}/10);
+    background: {{ section.settings.overlay_color }};
+    opacity: calc({{ section.settings.overlay_opacity }}/10);
   }
   .heroSwiper .swiper-slide .card{
-      background-size: cover !important;
-      height:100%;
-      width:100%;
-      background-position: center top !important;
-      transition: 1s ease;
-      overflow: hidden;
-      position: relative;
+    background-size: cover !important;
+    height:100%;
+    width:100%;
+    background-position: center top !important;
+    transition: 1s ease;
+    overflow: hidden;
+    position: relative;
   }
   .heroSwiper .card{
     justify-content: {{ section.settings.text_alignment }};
@@ -45,7 +45,7 @@
 {% endstyle %}
 <section
   class="hero_section shopify-section-{{ section.id }}"
-  style="{% if section.settings.background_image != blank %} background: url('{{ section.settings.background_image | image_url }}');{% endif %}"
+  style="{% if section.settings.background_image != blank %} background: url('{{ section.settings.background_image | image_url }}'); {% endif %}"
 >
   <span class="overlay-span absolute top-0 left-0 w-full h-full pointer-events-none"></span>
   <div class="h-full">
@@ -64,14 +64,16 @@
                       class="absolute top-0 left-0 w-full h-full pointer-events-none"
                       style="background: {{ block.settings.overlay_color }}; opacity: calc({{ block.settings.overlay_opacity }}/10);"
                     ></span>
-                    <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} relative w-full h-fit">
+                    <div class="{% if settings.container == 'boxed' %} container{ % else %} container-fluid {% endif %} relative w-full {% if section.settings.slider_direction == "horizontal" %} h-fit {% else %} h-full {% endif %}">
                       <div class="z-10 px-10 pt-20 pb-5 relative !text-center w-full h-full flex justify-center items-center">
-                        {{
-                          block.settings.card_featured_image
-                          | image_url: width: 1000
-                          | image_tag:
-                            class: 'absolute hidden md:block left-0 top-0 w-full object-contain h-full origin-bottom scale-110'
-                        }}
+                        {% if block.settings.card_featured_image != blank %}
+                          {{
+                            block.settings.card_featured_image
+                            | image_url: width: 1000
+                            | image_tag:
+                              class: 'absolute hidden md:block left-0 top-0 w-full object-contain h-full origin-bottom scale-110'
+                          }}
+                        {% endif %}
                         <div class="flex flex-col justify-center items-center gap-4 lg:gap-10 z-20 relative">
                           <h2 class="llp-text !leading-none" style="color:{{ block.settings.color }}!important;">
                             {{ block.settings.title }}
@@ -93,7 +95,7 @@
                         </div>
                       </div>
                       {% if block.settings.adr_text != blank %}
-                        <div class="absolute bottom-0 left-0 w-full h-auto advertisement-box">
+                        <div class="absolute bottom-0 left-0 w-full h-auto advertisement-box z-20">
                           {% render 'hero-advertisement', block: block %}
                         </div>
                       {% endif %}
@@ -138,7 +140,7 @@
                     </div>
                   </div>
                   {% if block.settings.adr_text != blank %}
-                    <div class=" z-20 absolute bottom-0 left-0 w-full h-auto advertisement-box">
+                    <div class="z-20 absolute bottom-0 left-0 w-full h-auto advertisement-box">
                       {% render 'hero-advertisement', block: block %}
                     </div>
                   {% endif %}

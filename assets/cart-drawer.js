@@ -164,18 +164,21 @@ async function cartFunctions() {
       quantity
     }).then(res => {
       const format = document.querySelector(".cart_drawer_main [data-money-format]").getAttribute("data-money-format")
-
       cartCountUpdate(res.data.item_count);
       const totalDiscount = cartDrawerMoneyFormat(res.data.total_discount, format)
       const totalPrice = cartDrawerMoneyFormat(res.data.total_price, format)
-      const item = res.data.items.find(item => item.key === key)
+      const item = res.data.items.find(item => item.id === Number(key))
       document.querySelector("#drawer-total-price").textContent = totalPrice
       document.querySelector("#drawer-total-discount").textContent = totalDiscount
       let itemPrice
-      if (item) {
-        itemPrice = cartDrawerMoneyFormat(item.final_line_price, format)
-        document.querySelector(`[data-key="${key}"] .drawer_line_item_price`).textContent = itemPrice
-      } 
+
+        if(item && item.quantity > 0){
+          itemPrice = cartDrawerMoneyFormat(item.final_line_price, format)
+          document.querySelector(`[data-key="${key}"] .drawer_line_item_price`).textContent = itemPrice
+        }else{
+          document.querySelector(`[data-key="${key}"]`).remove();
+        }
+      
       freeDeliveryDrawer(res.data.total_price, format)
       if (res.data.items.length === 0) {
         document.querySelector(".cart-drawer-header").remove();

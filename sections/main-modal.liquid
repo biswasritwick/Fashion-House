@@ -20,7 +20,7 @@
     <!-- modal section -->
     {% case section.settings.theme_value %}
       {% when 'style_1' %}
-        <div class="absolute flex justify-end items-end h-auto w-full 2xl:max-w-[480px] sm:max-w-[375px] max-w-[320px] max-h-[90%]  mx-auto bg-body z-[99] overflow-auto">
+        <div class="absolute flex h-auto w-full 2xl:max-w-[480px] sm:max-w-[375px] max-w-[320px] max-h-[90%]  mx-auto bg-body z-[99] overflow-auto">
           <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
             <div class="absolute right-5 top-5 sm:z-50 z-50">
               <button class="btn-close" type="button" aria-label="close modal">
@@ -31,11 +31,11 @@
               {% if section.settings.image != blank %}
                 {{
                   section.settings.image
-                  | image_url: width: 1500
+                  | image_url: width: 500
                   | image_tag:
                     loading: 'lazy',
-                    sizes: '100',
-                    widths: '165, 360, 535, 750, 1070, 1500',
+                    sizes: '(min-width: 768px) 300px, 50vw',
+                    widths: '165, 360, 535, 750, 1070',
                     class: 'w-full bottom-0 left-0 object-contain h-fit'
                 }}
               {% else %}
@@ -94,16 +94,20 @@
               class="absolute left-0 bottom-0 z-20 w-full h-[50%]"
               style="background:linear-gradient(to top, {{ section.settings.overlay_color }}, transparent);opacity:calc({{ section.settings.overlay_opacity }} / 10);"
             ></span>
-            {{
-              section.settings.wave_image
-              | image_url: width: 500
-              | image_tag: class: 'rotate-[-25deg] absolute top-[50%] left-0 w-full'
-            }}
-            {{
-              section.settings.image
-              | image_url: width: 500
-              | image_tag: class: 'w-full h-full absolute bottom-[-50%] left-0 object-cover'
-            }}
+            {% if section.settings.wave_image != blank %}
+              {{
+                section.settings.wave_image
+                | image_url: width: 500
+                | image_tag: class: 'rotate-[-25deg] absolute top-[50%] left-0 w-full'
+              }}
+            {% endif %}
+            {% if section.settings.image != blank %}
+              {{
+                section.settings.image
+                | image_url: width: 500
+                | image_tag: class: 'w-full h-full absolute bottom-[-50%] left-0 object-cover'
+              }}
+            {% endif %}
             <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
               <div class="absolute bg-[#ECFCCB] p-3 right-5 top-5 sm:z-50 z-50 flex justify-center items-center">
                 <button class="btn-close" type="button" aria-label="close modal">

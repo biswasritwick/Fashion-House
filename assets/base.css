@@ -553,7 +553,7 @@ button[disabled]{
 	pointer-events: none !important;
 }
 
-.shopify-section-group-header-group.header {
+.shopify-section-group-header-group.header:has(header.header_container) {
 	margin: 0 10px;
 }
 
@@ -633,11 +633,13 @@ svg path{
 	pointer-events: none;
 }
 
+
 #product_sticky_main.minimize_sticky {	  
 	overflow: hidden; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
 	animation: hideSticky .7s ease 1 forwards;
   } 
 
@@ -946,7 +948,9 @@ header.sticky-active .nav-logo {
 	left: 0;
 	padding: 15px;
 }
-
+header.header_full #search-bar .search-item-single .search_price *{
+	color: var(--body-background) !important;
+}
 /* Placeholder */
 
 .placeholder-div {
@@ -1456,6 +1460,10 @@ input[type="radio"]:focus {
     border-radius: 100%;
     padding: 0;
     font-size: 0 !important;
+}
+
+#quickView .color_input.default_color{
+	background-color: rgba(255,255,255,.4);
 }
 
 #quickView .color_input.color-active label{
@@ -2246,7 +2254,7 @@ svg.prev-arrow {
 .faq_item.active .accordion-content {
 	opacity: 1;
 	visibility: visible;
-	height: 100%;
+	height: auto;
 	margin-top: 20px;
 }
 
@@ -2347,6 +2355,7 @@ svg.prev-arrow {
  top: calc(50% - -1px);
  width: calc(100% + 20px);
  height: 1px;
+ z-index: -1;
  background-color: var(--form-border-color);
  transform: rotate(-154deg);
 }

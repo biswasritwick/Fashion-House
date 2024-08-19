@@ -1,120 +1,121 @@
 {% style %}
-    .active {
-      height: auto;
-    }
-    .rotate {
-      transform: rotate(45deg);
-    }
-    .drawer-trash-item .hover-link {
-      color: var(--body-background)!important;
-    }
-    .drawer-trash-item .hover-link::before{
-      background: var(--body-background)!important;
-    }
-    .cart_drawer_main svg path {
-      fill: var(--global-font-color);
-    }
-    .scroll-cart::-webkit-scrollbar-thumb,
-    .scroll-cart::-webkit-scrollbar-thumb:hover{
-      background-color:{{ section.settings.cart_total_content }};
-    }
-    .cart-drawer-inner {
-      background-color: {{ section.settings.cart_bg }};
-    }
-    .cart-drawer-inner *{
-      color:{{ section.settings.cart_content_color }};
-    }
-    .cart-drawer-inner ::-webkit-progress-bar {
-	background-color: {{ section.settings.cart_content_color |  color_modify: 'alpha', 0.3 }};
-}
-
-.cart-drawer-inner ::-webkit-progress-value {
-	background-color: {{ section.settings.cart_content_color }};
-}
-    .cart_scroll_div{
-      height:45vh;
-    }
-
-    .cart-drawer-inner svg path{
-      fill:{{ section.settings.cart_content_color }};
-    }
-    .cart-drawer-inner svg.stroke path{
-      fill:transparent;
-      stroke:{{ section.settings.cart_content_color }};
-    }
-    .cart-drawer-inner .cart-billing{
-      background-color:{{ section.settings.cart_total_bg }};
-    }
-    .cart-drawer-inner .cart-billing *{
-      color:{{ section.settings.cart_total_content }};
-    }
-    .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
-      background-color:{{ section.settings.cart_scrollbar_bg }};
-    }
-    .cart-drawer-inner::-webkit-scrollbar {
-      width: 0px !important;
-    }
-
-    .cart_drawer_main * ::-webkit-scrollbar {
-      width: 8px;
-    }
-    .cart_drawer_main * ::-webkit-scrollbar-track {
-      -webkit-box-shadow:  0 0 6px rgba(0,0,0,0.3);
-    }
-    .cart_drawer_main * ::-webkit-scrollbar-thumb {
-      -webkit-box-shadow:  0 0 6px rgba(0,0,0,0.5);
-    }
-
-  {% if settings.theme_style == "style2" %}
-    button.custom-checkout-btn{
-      color: {{ section.settings.cart_content_color }} !important;
-      border: 1px solid var(--primary-btn-bg) !important;
-    }
-    button.custom-checkout-btn:hover {
-        background-color: var(--primary-btn-bg) !important;
-        color:var(--primary-btn-text) !important;
-    }
-    .cart-billing.top-border{
-      border-top: 1px solid {{ section.settings.cart_border |  color_modify: 'alpha', 0.3 }} !important;
-    }
-
-    .cart-item-drawer .top-border{
-      border-color: {{ section.settings.cart_border |  color_modify: 'alpha', 0.3 }} !important;
-    }
-
-  {% endif %}
-
-    @media screen and (max-width:1600px){
-      .cart_scroll_div{
-        height:50vh;
+      .active {
+        height: auto;
       }
-    }
+      .rotate {
+        transform: rotate(45deg);
+      }
+      .drawer-trash-item .hover-link {
+        color: var(--body-background)!important;
+      }
+      .drawer-trash-item .hover-link::before{
+        background: var(--body-background)!important;
+      }
+      .cart_drawer_main svg path {
+        fill: var(--global-font-color);
+      }
+      .scroll-cart::-webkit-scrollbar-thumb,
+      .scroll-cart::-webkit-scrollbar-thumb:hover{
+        background-color:{{ section.settings.cart_total_content }};
+      }
+      .cart-drawer-inner {
+        background-color: {{ section.settings.cart_bg }};
+      }
+      .cart-drawer-inner *{
+        color:{{ section.settings.cart_content_color }};
+      }
+      .cart-drawer-inner ::-webkit-progress-bar {
+  	background-color: {{ section.settings.cart_content_color | color_modify: 'alpha', 0.3 }};
+  }
 
-    @media screen and (max-width:1366px){
+  .cart-drawer-inner ::-webkit-progress-value {
+  	background-color: {{ section.settings.cart_content_color }};
+  }
       .cart_scroll_div{
         height:45vh;
       }
-    }
 
-    @media screen and (max-width:767px){
-      .cart_scroll_div{
-      height:auto;
-      max-height:30vh;
-    }
-    }
-    @media screen and (max-width:540px){
-      .cart_scroll_div{
-      height:auto;
-      max-height:45vh;
-    }
-    }
-
-
-    @media screen (min-width: 540px) and (max-width: 980px) {
-      .cart-drawer-inner {
-        border-radius: var(--button-radius);
+      .cart-drawer-inner svg path{
+        fill:{{ section.settings.cart_content_color }};
       }
-    }
+      .cart-drawer-inner svg.stroke path{
+        fill:transparent;
+        stroke:{{ section.settings.cart_content_color }};
+      }
+      .cart-drawer-inner .cart-billing{
+        background-color:{{ section.settings.cart_total_bg }};
+      }
+      .cart-drawer-inner .cart-billing *{
+        color:{{ section.settings.cart_total_content }};
+      }
+      .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
+        background-color:{{ section.settings.cart_scrollbar_bg }};
+        opacity: 1;
+      }
+      .cart-drawer-inner::-webkit-scrollbar {
+        width: 0px !important;
+      }
+
+      .cart_drawer_main * ::-webkit-scrollbar {
+        width: 8px;
+      }
+      .cart_drawer_main * ::-webkit-scrollbar-track {
+        -webkit-box-shadow:  0 0 6px rgba(0,0,0,0.3);
+      }
+      .cart_drawer_main * ::-webkit-scrollbar-thumb {
+        -webkit-box-shadow:  0 0 6px rgba(0,0,0,0.5);
+      }
+
+    {% if settings.theme_style == "style2" %}
+      button.custom-checkout-btn{
+        color: {{ section.settings.cart_content_color }} !important;
+        border: 1px solid var(--primary-btn-bg) !important;
+      }
+      button.custom-checkout-btn:hover {
+          background-color: var(--primary-btn-bg) !important;
+          color:var(--primary-btn-text) !important;
+      }
+      .cart-billing.top-border{
+        border-top: 1px solid {{ section.settings.cart_border | color_modify: 'alpha', 0.3 }} !important;
+      }
+
+      .cart-item-drawer .top-border{
+        border-color: {{ section.settings.cart_border | color_modify: 'alpha', 0.3 }} !important;
+      }
+
+    {% endif %}
+
+      @media screen and (max-width:1600px){
+        .cart_scroll_div{
+          height:50vh;
+        }
+      }
+
+      @media screen and (max-width:1366px){
+        .cart_scroll_div{
+          height:45vh;
+        }
+      }
+
+      @media screen and (max-width:767px){
+        .cart_scroll_div{
+          height:auto;
+          max-height:30vh;
+        }
+      }
+      @media screen and (max-width:540px){
+        .cart_scroll_div{
+          height:auto;
+          max-height:45vh;
+        }
+      }
+
+
+      @media screen (min-width: 540px) and (max-width: 980px) {
+        .cart-drawer-inner {
+          border-radius: var(--button-radius);
+        }
+      }
 {% endstyle %}
 
 <section
@@ -124,9 +125,9 @@
   <aside class="cart-drawer-inner h-full w-full md:w-[440px] sm:w-[420px] overflow-auto lg:overflow-hidden ml-auto relative ease-in-out duration-500">
     {% if cart.item_count > 0 %}
       <div class="cart-drawer-header px-5 pt-5">
-        <h4>
+        <h3 class="h4">
           {{ 'cart-drawer.cart' | t }}
-        </h4>
+        </h3>
       </div>
 
       <div class="cart" data-money-format="{{ shop.money_format }}">
@@ -169,8 +170,8 @@
               </div>
               <div class="overflow-y-auto scroll-cart cart_scroll_div pr-1">
                 {% for item in cart.items %}
-                  <div class="cart-item-drawer" data-key="{{ item.key }}">
-                    <div class="{% unless forloop.last %}border-b{% endunless %} pb-5 mb-5 {%  if settings.theme_style=='style1' %} global_border_color {% else %}top-border {% endif %}">
+                  <div class="cart-item-drawer" data-key="{{ item.variant_id }}">
+                    <div class="{% unless forloop.last %} border-b {% endunless %} pb-5 mb-5 {%  if settings.theme_style == 'style1' %} global_border_color {% else %} top-border {% endif %}">
                       <div class="flex flex-col gap-5 px-5">
                         <div class="flex gap-6">
                           <figure class="relative w-[80px] h-[100px] shrink-0 overflow-hidden">
@@ -258,14 +259,17 @@
                                   </span>
                                   {% render 'icon-minus', class: 'stroke' %}
                                 </button>
-                                <input
-                                  class="quantity max-w-[40px] !border-none !bg-transparent z-20 relative"
-                                  type="number"
-                                  name="updates[]"
-                                  value="{{ item.quantity }}"
-                                  min="0"
-                                  max="{{ item.variant.inventory_quantity }}"
-                                >
+                                <label for="quantity-{{ item.id }}" class="flex ">
+                                  <input
+                                    id="quantity-{{ item.id }}"
+                                    class="quantity max-w-[40px] !border-none !bg-transparent z-20 relative"
+                                    type="number"
+                                    name="updates[]"
+                                    value="{{ item.quantity }}"
+                                    min="0"
+                                    max="{{ item.variant.inventory_quantity }}"
+                                  >
+                                </label>
                                 <button type="button" class="increase bg-transparent outline-none inline-flex z-20">
                                   <span class="aria-label !text-[0px] !leading-[0px]">
                                     {{- 'cart-drawer.increase_quantity' | t -}}
@@ -304,10 +308,10 @@
                       {{ 'cart-drawer.discount' | t }}
                       <span id="drawer-total-discount">{{ cart.total_discounts | money }}</span>
                     </p>
-                    <h5>
+                    <h4 class="h5">
                       {{ 'cart-drawer.total' | t }}
                       <span id="drawer-total-price">{{ cart.total_price | money }}</span>
-                    </h5>
+                    </h4>
                   </div>
                   <div class="flex flex-col justify-center cart-drawer-bottom gap-4">
                     <div class="opacity-80 ">
@@ -361,7 +365,12 @@
                       {% render 'btn-primary', src: 'Go to Cart', class: 'w-full', attr: 'tabindex="-1"' %}
                     </a>
                     {% if settings.theme_style == 'style1' %}
-                      {% render 'btn-secondary', src: 'Checkout', class: 'w-full', attr: "name='checkout'" %}
+                      {% render 'btn-secondary',
+                        src: 'Checkout',
+                        type: 'submit',
+                        class: 'w-full',
+                        attr: "name='checkout'"
+                      %}
                     {% endif %}
                     {% if settings.theme_style == 'style2' %}
                       {% render 'btn-outline',
@@ -382,7 +391,7 @@
         </form>
       </div>
 
-      <div class="items-center justify-start flex-col h-full cart-drawer-empty {% if cart.item_count == 0 %}drawer_empty_main{% endif %}">
+      <div class="items-center justify-start flex-col h-full cart-drawer-empty {% if cart.item_count == 0 %} drawer_empty_main {% endif %}">
         <div class="flex gap-3 w-full items-center px-5 pt-5">
           <h4>{{ 'main-cart-body.title' | t }}</h4>
         </div>
@@ -476,7 +485,7 @@
     {
       "type": "color",
       "id": "cart_scrollbar_bg",
-      "default": "#748554",
+      "default": "#525252",
       "label": "t:section.cart-drawer.settings.cart_scrollbar_bg"
     },
     {
