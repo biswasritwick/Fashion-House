@@ -164,7 +164,6 @@ async function cartFunctions() {
       quantity
     }).then(res => {
       const format = document.querySelector(".cart_drawer_main [data-money-format]").getAttribute("data-money-format")
-
       cartCountUpdate(res.data.item_count);
       const totalDiscount = cartDrawerMoneyFormat(res.data.total_discount, format)
       const totalPrice = cartDrawerMoneyFormat(res.data.total_price, format)
