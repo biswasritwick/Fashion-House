@@ -103,7 +103,13 @@ async function quickView(product_handle) {
 		else str = str.toString();
 		return str.replace(/(<([^>]+)>)/gi, "");
 	}
-	description.innerText = removeTags(product.description);
+	if(removeTags(product.description) != false){
+		description.parentElement.style.display = "block"
+		description.innerText = removeTags(product.description);
+	}else{
+			description.parentElement.style.display = "none"
+		description.innerText = "";
+	}
 	price.innerText = quickMoneyFormat(product.price, format);
 	if (
 		product.compare_at_price != product.price &&
