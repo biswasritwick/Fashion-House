@@ -353,6 +353,7 @@
     function videoCard() {
       let videoCard = document.querySelector('#{{ section.id }} .video_card');
       if (videoCard) {
+        video.controls = false
         video.pause();
         let videoBtn = videoCard.querySelector('.play-btn2');
         let videoStatus = videoCard.querySelector('.play-status');
@@ -365,9 +366,7 @@
         let progress = controls.querySelector("input[type='range']");
         let volumeBtn = controls.querySelector('.volume-btn');
         let fullscreenBtn = controls.querySelector('.fullscreen-btn');
-        video.addEventListener('loadedmetadata', () => {
-          progress.max = video.duration;
-        });
+        progress.setAttribute("max",`${video.duration}`);       
 
         video.addEventListener('timeupdate', () => {
           progress.value = video.currentTime;

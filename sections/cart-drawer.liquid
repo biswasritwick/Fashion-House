@@ -48,8 +48,12 @@
       .cart-drawer-inner .cart-billing *{
         color:{{ section.settings.cart_total_content }};
       }
-      .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
+      .global-style1 .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
         background-color:{{ section.settings.cart_scrollbar_bg }};
+        opacity: 1;
+      }
+      .global-style2 .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
+        background-color:{{ section.settings.cart_content_color | color_modify: 'alpha', 0.15 }};
         opacity: 1;
       }
       .cart-drawer-inner::-webkit-scrollbar {
