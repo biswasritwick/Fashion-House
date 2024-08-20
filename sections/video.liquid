@@ -353,6 +353,7 @@
     function videoCard() {
       let videoCard = document.querySelector('#{{ section.id }} .video_card');
       if (videoCard) {
+        video.controls = false
         video.pause();
         let videoBtn = videoCard.querySelector('.play-btn2');
         let videoStatus = videoCard.querySelector('.play-status');

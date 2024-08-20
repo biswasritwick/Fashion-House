@@ -1424,13 +1424,13 @@ document.addEventListener("DOMContentLoaded", function () {
 				if (additionCheckout) {
 					additionCheckout.classList.remove("disabled");
 				}
-				buy.disabled = false;
-				add.disabled = false;
+				buy.removeAttribute("disabled")
+				add.removeAttribute("disabled")
 			} else {
 				add.querySelector(".text").textContent = "Out of Stock"
-				add.disabled = true;
+				add.setAttribute("disabled",true)
 				buy.textContent = "Out of Stock"
-				buy.disabled = true;
+				buy.setAttribute("disabled",true)
 				if (additionCheckout) {
 					additionCheckout.classList.add("disabled");
 				}
