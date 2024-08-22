@@ -23,6 +23,9 @@
   .{{ section.id }} .collection-banner *{
       color:{{ section.settings.content_color }} !important;
     }
+    .{{ section.id }} .no-col-title *{
+      color:var(--global-font-color) !important;
+    }
 {% endstyle %}
 
 <section
@@ -41,7 +44,7 @@
         {% if settings.theme_style == 'style1' %}
           <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center text-center mb-0 z-50">
             {% if no_col != true %}
-              <div>
+              <div class="no-col-title">
                 {{ section.settings.title }}
               </div>
             {% else %}
