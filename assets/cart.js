@@ -210,13 +210,11 @@ if (note) {
 }
 
 function changeItemQuantity(key, quantity) {
-  
   axios.post("/cart/change.js", {
     id: key,
     quantity
   }).then(res => {
     if (res.data.items.length === 0) {
-      console.log(res.data.items.length)
       document.querySelector(".cart-header").remove();
       document.querySelector(".cart-form-main").remove();
       document.querySelector(".cart-empty").style.display = "flex";
@@ -224,12 +222,15 @@ function changeItemQuantity(key, quantity) {
       const format = document.querySelector("[data-money-format]").getAttribute("data-money-format")
       const totalDiscount = cartMoneyFormat(res.data.total_discount, format)
       const totalPrice = cartMoneyFormat(res.data.total_price, format)
-      const item = res.data.items.find(item => item.key === key)
+      const item = res.data.items.find(item => item.id === Number(key))
       let itemPrice
-      if (item) {
-        itemPrice = cartMoneyFormat(item.final_line_price, format)
-        document.querySelector(`[data-key="${key}"] .line_item_price`).textContent = itemPrice
-      }
+   
+        if(item && item.quantity > 0){
+          itemPrice = cartMoneyFormat(item.final_line_price, format)
+          document.querySelector(`[data-key="${key}"] .line_item_price`).textContent = itemPrice
+        }else{
+          document.querySelector(`[data-key="${key}"]`).remove()
+        }
       freeDelivery(res.data.total_price, format)
       document.querySelector("#total-price").textContent = totalPrice
       document.querySelector("#total-discount").textContent = totalDiscount

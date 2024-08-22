@@ -153,6 +153,7 @@ if (productSlider) {
           spaceBetween: 20,
         },
       },
+      
     });
 
   })
@@ -323,11 +324,11 @@ const productItemSlider = new Swiper('.productItemSlider', {
 
 
 
-let collectionSection = document.querySelectorAll(".featured-collection-main")
-if (collectionSection) {
-  collectionSection.forEach(section => {
-    let productSingle = section.querySelectorAll('.product_item_main[data-slider]')
-    section.querySelectorAll('.product_item_main').forEach(item => {
+
+    let productSingle = document.querySelectorAll('.product_item_main[data-slider]')
+    let allProducts = document.querySelectorAll('.product_item_main')
+    if(allProducts){
+    allProducts.forEach(item => {
       let productSwiper = item.querySelector(".productItemSlider")
       if(productSwiper){
         let cardContent = item.querySelector(".product-item-content")
@@ -343,6 +344,8 @@ if (collectionSection) {
         }
       }
     })
+
+    }
     productSingle.forEach((item, index) => {      
       item.querySelectorAll("input[type='radio']").forEach((radio) => {
         radio.addEventListener('change', () => {
@@ -352,8 +355,6 @@ if (collectionSection) {
         })
       })
     })
-  })
-}
 
 
 let chartBtn = document.querySelector(".chart_btn")
@@ -642,6 +643,8 @@ if (document.querySelector('.product-complementary')) {
 
     const url = productRecommendationsSection.dataset.url;
 
+    
+
     fetch(url)
       .then(response => response.text())
       .then(text => {
@@ -657,9 +660,10 @@ if (document.querySelector('.product-complementary')) {
         console.error(e);
       });
   };
-
+  
   const productRecommendationsSection = document.querySelector('.product-complementary');
   const newObserver = new IntersectionObserver(handleIntersection, { rootMargin: '0px 0px 200px 0px' });
+  
 
   newObserver.observe(productRecommendationsSection);
 }

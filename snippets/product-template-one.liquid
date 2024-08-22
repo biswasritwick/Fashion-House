@@ -1,91 +1,138 @@
 {% style %}
-  .price-wrap p {
-    font-weight: 700;
+    .price-wrap p {
+      font-weight: 700;
+    }
+    .price-wrap p.product-compare-price {
+      font-weight: 400;
+      color: var(--theme-secondary-color);
+    }
+    /* .single_product_main svg:not(.stroke) path {
+      fill: var(--global-font-color);
+    } */
+    .single_product_main svg.stroke path {
+      stroke: var(--global-font-color);
+    }
+    .info_div .info_desc {
+      display: none;
+    }
+    .info_div .info_desc.active {
+      display: block;
+    }
+    {% if settings.theme_style == 'style1' %}
+      .info_div .info_title {
+        opacity: 0.5;
+      }
+      .info_div .info_title.active {
+        opacity: 1;
+      }
+      .price-wrap p.product-compare-price {
+        font-weight: 400;
+       color: #525252;
+      }
+      #addSaleTag{
+        text-transform: capitalize !important;
+      }
+    {% else %}
+      .info_div .info_title {
+        color: var(--theme-secondary-color) !important;
+        opacity: 0.8
+      }
+      .info_div .info_title.active {
+        color: var(--primary-btn-text) !important;
+        opacity: 1;
+      }
+      .info_div .info_title p{
+        text-transform: capitalize !important;
+      }
+      .price-wrap p.product-compare-price {
+        font-weight: 400;
+        color: var(--theme-secondary-color);
+      }
+      #addSaleTag{
+        text-transform: uppercase !important;
+      }
+    {% endif %}
+    .product_images_col {
+      grid-column: span 6 / span 6;
+    }
+    .product_images_col:nth-child(3n + 1) {
+      grid-column: span 12 / span 12;
+    }
+
+    .product_images_col .product_images_el {
+      height: 520px;
+    }
+
+    .product_images_col:nth-child(3n + 1) .product_images_el {
+      height: 1000px;
+    }
+
+    .product_zoom_main.zoom-active {
+      opacity: 1 !important;
+      pointer-events: all !important;
+    }
+
+    .productZoomSwiper .swiper-slide .slide-inner {
+      cursor: zoom-in;
+      scale: 1;
+    }
+    .productZoomSwiper .swiper-slide .slide-inner.image-zoom-active {
+      cursor: zoom-out;
+      scale: 1.5;
+    }
+    .zoom_modal .swiper-pagination-progressbar {
+      left: calc(50% - 150px) !important;
+    }
+
+    @media screen and (max-width: 1200px) {
+      .product_images_col .product_images_el {
+        height: 400px !important;
+      }
+    }
+
+    #buy_now:disabled {
+      display: none !important;
+    }
+
+
+   div.rec-product-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
   }
-  .price-wrap p.product-compare-price {
-    font-weight: 400;
-    color: var(--theme-secondary-color);
-  }
-  .single_product_main svg:not(.stroke) path {
-    fill: var(--global-font-color);
-  }
-  .single_product_main svg.stroke path {
-    stroke: var(--global-font-color);
-  }
-  .info_div .info_desc {
+
+
+  details ~ div.rec-product-grid div {
     display: none;
   }
-  .info_div .info_desc.active {
-    display: block;
-  }
-  {% if settings.theme_style == 'style1' %}
-    .info_div .info_title {
-      opacity: 0.5;
-    }
-    .info_div .info_title.active {
-      opacity: 1;
-    }
-  {% else %}
-    .info_div .info_title {
-      color: var(--theme-secondary-color) !important;
-      opacity: 0.8
-    }
-    .info_div .info_title.active {
-      color: var(--primary-btn-text) !important;
-      opacity: 1;
-    }
-    .info_div .info_title p{
-      text-transform: capitalize !important;
-    }
-  {% endif %}
-  .product_images_col {
-    grid-column: span 6 / span 6;
-  }
-  .product_images_col:nth-child(3n + 1) {
-    grid-column: span 12 / span 12;
+
+  details[open] ~ div.rec-product-grid {
+    max-height: fit-content;
   }
 
-  .product_images_col .product_images_el {
-    height: 520px;
+  details[open] ~ div.rec-product-grid div {
+    display: grid;
   }
 
-  .product_images_col:nth-child(3n + 1) .product_images_el {
-    height: 1000px;
-  }
-
-  .product_zoom_main.zoom-active {
-    opacity: 1 !important;
-    pointer-events: all !important;
-  }
-
-  .productZoomSwiper .swiper-slide .slide-inner {
-    cursor: zoom-in;
-    scale: 1;
-  }
-  .productZoomSwiper .swiper-slide .slide-inner.image-zoom-active {
-    cursor: zoom-out;
-    scale: 1.5;
-  }
-  .zoom_modal .swiper-pagination-progressbar {
-    left: calc(50% - 150px) !important;
-  }
-
-  @media screen and (max-width: 1200px) {
-    .product_images_col .product_images_el {
-      height: 400px !important;
-    }
+  details[open] .arrow-down {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease-in-out;
   }
 {% endstyle %}
 <!-- Single Product -->
-<div class="single_product_main xl:py-0 py-5 {% if section.settings.enable_borders == true %}border-t border-b{% endif %} global_border_color">
+<div class="single_product_main xl:py-0 py-5 {% if section.settings.enable_borders == true %} border-t border-b{% endif %} global_border_color">
   <div
-    class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
     id="single_product_div"
   >
     {% render 'question_form', id: 'productQuestion' %}
     <div class="grid grid-cols-12 gap-5 xl:gap-0">
       <div
-        class="col-span-12 lg:col-span-7 2xl:col-span-6 {% if section.settings.enable_borders == true %}xl:border-r{% endif %} xl:p-10 global_border_color"
+        class="col-span-12 lg:col-span-7 2xl:col-span-6 {% if section.settings.enable_borders == true %} xl:border-r {% endif %} xl:p-10 global_border_color"
         id="product_main_left"
       >
         <div class="xl:hidden mobile_images">
@@ -396,7 +443,7 @@
           <div class="single_product_div flex flex-col gap-[20px] text-left">
             <!-- form content -->
             <div class="product-block-wrapper">
-              {% form 'product', product, class: 'pb-8' %}
+              {% form 'product', product, class: 'pb-8 shopify-product-form' %}
                 {% liquid
                   assign current_selling_plan_allocation = current_variant.selected_selling_plan_allocation
                   if current_selling_plan_allocation == null and current_variant.requires_selling_plan
@@ -443,15 +490,15 @@
                                 {{- product.metafields.reviews.rating_count.value | pluralize: 'Review', 'Reviews' }})
                               </div>
                             {% endif %}
-                            {% if product.available %}
+                            {% if product.selected_or_first_available_variant.available %}
                               {% assign variantSale = product.selected_or_first_available_variant %}
                               {% if variantSale.compare_at_price > variantSale.price -%}
-                                <span id="addSaleTag">SALE</span>
+                                <span id="addSaleTag">Sale</span>
                               {% else %}
                                 <span id="addSaleTag" style="display: none;"></span>
                               {% endif %}
                             {% else %}
-                              <span id="addSaleTag">SOLD OUT</span>
+                              <span id="addSaleTag">Sold Out</span>
                             {% endif %}
                           </div>
                         </div>
@@ -495,7 +542,7 @@
                           {%- if recommendations.performed? and recommendations.products_count > 0 -%}
                             {% if recommendations.intent == 'complementary' %}
                               <details
-                                class=" border single-product-border-color rounded-lg"
+                                class="detail-box border single-product-border-color rounded-lg"
                                 {{ block.shopify_attributes }}
                               >
                                 <summary class="cursor-pointer mb-1 py-2 px-5 flex gap-5 justify-between items-center">
@@ -504,27 +551,28 @@
                                     {%- render 'icon-arrow', class: 'arrow-down w-5 h-8 ' -%}
                                   </span>
                                 </summary>
+                              </details>
                             {% endif %}
-                            <div class="grid 2xl:grid-cols-3 xl:grid-cols-2 md:grid-cols-3 xs:grid-cols-2 border-t single-product-border-color gap-3 md:p-5 p-3">
-                              {%- for product in recommendations.products -%}
-                                <div class="product">
-                                  <a href="{{ product.url }}">
-                                    <img
-                                      class="product__img w-full"
-                                      src="{{ product.featured_image | image_url: width: 300, height: 300 }}"
-                                      alt="{{ product.featured_image.alt }}"
-                                      height="600"
-                                      ,
-                                      width="400"
-                                      loading="lazy"
-                                    >
-                                    <p class="product__title font-semibold hover:underline">{{ product.title }}</p>
-                                    <p class="product__price">{{ product.price | money }}</p>
-                                  </a>
-                                </div>
-                              {%- endfor -%}
+                            <div class="rec-product-grid">
+                              <div class=" grid 2xl:grid-cols-3 xl:grid-cols-2 md:grid-cols-3 xs:grid-cols-2  single-product-border-color gap-3 md:p-5 p-3">
+                                {%- for product in recommendations.products -%}
+                                  <div class="product">
+                                    <a href="{{ product.url }}">
+                                      <img
+                                        class="product__img w-full"
+                                        src="{{ product.featured_image | image_url: width: 300, height: 300 }}"
+                                        alt="{{ product.featured_image.alt }}"
+                                        height="600"
+                                        width="400"
+                                        loading="lazy"
+                                      >
+                                      <p class="product__title font-semibold hover:underline">{{ product.title }}</p>
+                                      <p class="product__price">{{ product.price | money }}</p>
+                                    </a>
+                                  </div>
+                                {%- endfor -%}
+                              </div>
                             </div>
-                            </details>
                           {%- endif -%}
                         </product-recommendations>
 
@@ -591,11 +639,6 @@
                       {% when 'stock' %}
                         <div {{ block.shopify_attributes }} class="ata">
                           <p class="font-bold flex items-center gap-2">
-                            {% comment %}
-                              {% render 'emptyStock', class: 'w-5 h-5 stroke hidden' %}
-                              {% render 'icon-stock', class: 'w-5 h-5 stroke hidden' %}
-                            {% endcomment %}
-
                             <svg
                               width="17"
                               height="16"
@@ -922,7 +965,7 @@
                               <template>
                                 <pickup-availability-preview class="pickup-availability-preview">
                                   <div class="pickup-availability-info">
-                                    <p class="caption-large">
+                                    <p class="caption-large gap-3 flex-wrap">
                                       {% render 'icon-unavailable' -%}
                                       {{ 'main-product.unavailable' | t }}
                                     </p>
@@ -1000,17 +1043,15 @@
                               {% if variant.available != true %}
                                 disabled
                               {% endif %}
-                              class="flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary min-w-[240px] h-[52px]"
+                              class="flex product-buy items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary min-w-[240px] h-[52px]"
                             >
                               <span class="overlay"></span>
                               <span class="text">
-                                <span class="product-buy">
-                                  {% if variant.available == true %}
-                                    {{ 'main-product.buy_now' | t }}
-                                  {% else %}
-                                    {{ 'main-product.out_of_stock' | t }}
-                                  {% endif -%}
-                                </span>
+                                {% if variant.available == true %}
+                                  {{ 'main-product.buy_now' | t }}
+                                {% else %}
+                                  {{ 'main-product.out_of_stock' | t }}
+                                {% endif -%}
                                 <span class="pl-4 relative">
                                   {% for i in (1..2) %}
                                     {% liquid
@@ -1125,6 +1166,7 @@
 >
 document.addEventListener("DOMContentLoaded", function () {
 	const infoDivs = document.querySelectorAll(".info_title");
+  let sva = document.querySelector("#quickView .product-buy");
 
 	if (infoDivs) {
 		infoDivs.forEach((div, index) => {
@@ -1353,13 +1395,13 @@ document.addEventListener("DOMContentLoaded", function () {
 				if (matchedVariant.available) {
 					if (matchedVariant.compare_at_price > matchedVariant.price) {
 						saleTag.style.display = "block";
-						saleTag.textContent = 'SALE'
+						saleTag.textContent = 'Sale'
 					} else {
 						saleTag.style.display = "none";
 					}
 				} else {
 					saleTag.style.display = "block";
-					saleTag.textContent = 'SOLD OUT';
+					saleTag.textContent = 'Sold Out';
 				}
 			}
 
@@ -1379,17 +1421,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
 			if (matchedVariant && matchedVariant.available) {
 				add.querySelector(".text").textContent = "Add to Cart"
-				buy.textContent = "Buy Now"
+				buy.querySelector(".text").textContent = "Buy Now"
 				if (additionCheckout) {
 					additionCheckout.classList.remove("disabled");
 				}
-				buy.disabled = false;
-				add.disabled = false;
+				buy.removeAttribute("disabled")
+				add.removeAttribute("disabled")
 			} else {
 				add.querySelector(".text").textContent = "Out of Stock"
-				add.disabled = true;
-				buy.textContent = "Out of Stock"
-				buy.disabled = true;
+				add.setAttribute("disabled",true)
+				buy.querySelector(".text").textContent = "Out of Stock"
+				buy.setAttribute("disabled",true)
 				if (additionCheckout) {
 					additionCheckout.classList.add("disabled");
 				}
@@ -1408,7 +1450,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		input.value = "/checkout"
 		input.type = "hidden"
 		input.name = "return_to"
-
+    
 		form.appendChild(input)
 		form.submit();
 

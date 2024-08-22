@@ -1,36 +1,36 @@
 {% style %}
-    #{{ section.id }}{
-        margin-top:{{ section.settings.margin_top }}px;
-        margin-bottom:{{ section.settings.margin_bottom }}px;
-    }
+  #{{ section.id }}{
+    margin-top:{{ section.settings.margin_top }}px;
+    margin-bottom:{{ section.settings.margin_bottom }}px;
+  }
 
-    #{{ section.id }} .collection-grid{
-        max-width:{% case section.settings.container %}{% when "sm" %}1280px{% when "md" %}1500px{% when "lg" %}100%{% endcase %};
-    }
-    #{{ section.id }} .content p{
-        line-height: 180% !important;
-    }
+  #{{ section.id }} .collection-grid{
+    max-width:{% case section.settings.container %}{% when "sm" %}1280px{% when "md" %}1500px{% when "lg" %}100%{% endcase %};
+  }
+  #{{ section.id }} .content p{
+    line-height: 180% !important;
+  }
 
    @media screen and (max-width:980px){
     #{{ section.id }}{
-        margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
-        margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
+      margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
+      margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
     }
    }
   @media screen and (min-width:981px){
-      #{{ section.id }} .collection-grid .collection-item:nth-child(even) .content{
-        order:1;
-      }
+    #{{ section.id }} .collection-grid .collection-item:nth-child(even) .content{
+      order:1;
+    }
 
-      #{{ section.id }} .collection-grid .collection-item:nth-child(even) figure{
-        order:2;
-      }
+    #{{ section.id }} .collection-grid .collection-item:nth-child(even) figure{
+      order:2;
+    }
   }
 {% endstyle %}
 
 <section class="collection-grid-div relative" id="{{ section.id }}">
   {% render 'wave-svg', class: 'absolute left-0 top-[-10%] h-full w-full z-[1]' %}
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto z-20 relative">
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto z-20 relative">
     <ul class="flex flex-col gap-[60px] collection-grid mx-auto">
       {% for block in section.blocks %}
         {% case block.type %}
@@ -50,7 +50,7 @@
                   {{ block.settings.card_heading }}
                 </h3>
                 <p>{{ block.settings.card_para }}</p>
-                <a href="{{ block.settings.url }}" rel="nofollow" class="lg:mt-10 mt-5">
+                <a href="{{ block.settings.url }}" rel="nofollow" class="lg:mt-10 mt-5  ata to?">
                   {% render 'btn-primary', src: block.settings.button_text %}
                 </a>
               </div>

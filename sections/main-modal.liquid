@@ -99,14 +99,14 @@
                 section.settings.wave_image
                 | image_url: width: 500
                 | image_tag: class: 'rotate-[-25deg] absolute top-[50%] left-0 w-full'
-              }}            
+              }}
             {% endif %}
             {% if section.settings.image != blank %}
               {{
                 section.settings.image
                 | image_url: width: 500
                 | image_tag: class: 'w-full h-full absolute bottom-[-50%] left-0 object-cover'
-              }}            
+              }}
             {% endif %}
             <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
               <div class="absolute bg-[#ECFCCB] p-3 right-5 top-5 sm:z-50 z-50 flex justify-center items-center">

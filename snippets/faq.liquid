@@ -7,7 +7,7 @@
   .faq_item,
   .faq_item * {
     border-color: var(--form-border-color);
-    text-transform:none !important;
+    text-transform: none !important;
   }
   .faq_item.active .accordion-icon {
     background-color: var(--theme-primary-color);
@@ -23,7 +23,7 @@
 <article class="faq_item border-t {% if last %}border-b{% endif %} relative overflow-hidden lg:py-10 py-6 sm:px-4 lg:px-[60px]">
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
     <button
-      class="accordion-button info_item w-full"
+      class="accordion-button info_item w-full overflow-visible"
       onclick="toggleAccordion(this)"
       aria-controls="{{ block.id }}"
     >

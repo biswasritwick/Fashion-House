@@ -11,24 +11,21 @@
     }
 
   @media screen and (max-width:980px){
-     .{{ section.id }} .collection-title *{
+    .{{ section.id }} .collection-title *{
       text-align:left;
       margin-bottom:20px;
-     }
-     .{{ section.id }}{
+    }
+    .{{ section.id }}{
       margin-top:{{ section.settings.section_margin_top | divided_by: 2 }}px;
       margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
     }
   }
-  {% if request.path == routes.all_products_collection_url %}
-    .{{ section.id }} .collection-banner *{
-      color:var(--global-font-color) !important;
-    }
-    {% else %}
-    .{{ section.id }} .collection-banner *{
+  .{{ section.id }} .collection-banner *{
       color:{{ section.settings.content_color }} !important;
     }
-  {% endif %}
+    .{{ section.id }} .no-col-title *{
+      color:var(--global-font-color) !important;
+    }
 {% endstyle %}
 
 <section
@@ -36,48 +33,48 @@
   id="productBanner"
 >
   {% if request.path == routes.all_products_collection_url %}
-    {% if settings.theme_style == "style1" %}
-      {% render 'breadcrumb' %}    
+    {% if settings.theme_style == 'style1' %}
+      {% render 'breadcrumb' %}
     {% endif %}
     {% if section.settings.image1 == blank and section.settings.image2 == blank %}
       {% assign no_col = true %}
     {% endif %}
-    <div class="{% if settings.theme_style == "style1" %}{% if settings.container == 'boxed' %}container {% else %}container-fluid{% endif %}{% endif %} mx-auto collection-banner ">
-      <div class="relative {% if settings.theme_style == "style1" %}mt-5 lg:mt-10{% endif %} h-full overflow-hidden">
-      {% if settings.theme_style == "style1" %}
-        <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center text-center mb-0 z-50">
-          {% if no_col != true %}
-            <div>
-              {{ section.settings.title }}
+    <div class="{% if settings.theme_style == "style1" %}{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} {% endif %} mx-auto collection-banner ">
+      <div class="relative {% if settings.theme_style == "style1" %} mt-5 lg:mt-10 {% endif %} h-full overflow-hidden">
+        {% if settings.theme_style == 'style1' %}
+          <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center text-center mb-0 z-50">
+            {% if no_col != true %}
+              <div class="no-col-title">
+                {{ section.settings.title }}
               </div>
-              {% else %}
+            {% else %}
               <span class="collection-title">
                 {{ section.settings.title }}
+              </span>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="mx-auto absolute left-0 top-0 w-full h-full flex items-center justify-center text-center mb-0 z-50">
+            <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
+              {% if no_col != true %}
+                <div>
+                  {{ section.settings.title }}
+                </div>
+              {% else %}
+                <span class="collection-title">
+                  {{ section.settings.title }}
                 </span>
               {% endif %}
-              </div>
-        {% else %}
-        <div class="mx-auto absolute left-0 top-0 w-full h-full flex items-center justify-center text-center mb-0 z-50">
-        <div class="{% if settings.container == 'boxed' %}container {% else %}container-fluid{% endif %} mx-auto">
-          {% if no_col != true %}
-            <div>
-              {{ section.settings.title }}
             </div>
-  {% else %}
-    <span class="collection-title">
-      {{ section.settings.title }}
-    </span>
-  {% endif %}
-        </div>
-        </div>
-      {% endif %}
-       
+          </div>
+        {% endif %}
+
         <div class="grid grid-cols-12 gap-5 lg:gap-10">
           {% if section.settings.image1 == blank or section.settings.image2 == blank %}
             {% assign single_col = true %}
           {% endif %}
           {% if section.settings.image1 != blank %}
-            <div class=" {% if single_col == true %} col-span-12 {% else %}col-span-12 lg:col-span-6{% endif %}">
+            <div class=" {% if single_col == true %} col-span-12 {% else %} col-span-12 lg:col-span-6 {% endif %}">
               <figure class="w-full relative">
                 {% if single_col == true %}
                   <span class="absolute left-0 top-0 w-full h-full bg-white opacity-20 z-20"></span>
@@ -94,7 +91,7 @@
             </div>
           {% endif %}
           {% if section.settings.image2 != blank %}
-            <div class="{% if single_col == true %}col-span-12{% else %}col-span-12 lg:col-span-6 lg:mt-[200px]{% endif %}">
+            <div class="{% if single_col == true %} col-span-12 {% else %} col-span-12 lg:col-span-6 lg:mt-[200px] first-letter:{% endif %}">
               <figure class="w-full relative">
                 {% if single_col == true %}
                   <span class="absolute left-0 top-0 w-full h-full bg-white opacity-20 z-20"></span>
@@ -125,7 +122,9 @@
             widths: '165, 360, 535, 750, 1070, 1500'
         }}
         <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center lg:py-20 py-10">
-          <h2 class="!text-white !leading-none !text-center {{ section.settings.heading_size }}">{{ collection.title | escape }}</h2>
+          <h2 class="!text-white !leading-none !text-center {{ section.settings.heading_size }}">
+            {{ collection.title | escape }}
+          </h2>
         </div>
       </figure>
     </div>
@@ -174,7 +173,7 @@
           "label": "t:section.main-collection-banner.settings.heading_size.options.h4"
         }
       ],
-      "default":"h2"
+      "default": "h2"
     },
     {
       "type": "header",

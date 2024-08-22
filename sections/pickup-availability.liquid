@@ -10,7 +10,7 @@
 
     <div class="pickup-availability-info ">
       {%- if closest_location.available -%}
-        <p class="caption-large gap-3">
+        <p class="caption-large gap-3 flex-wrap">
           {% liquid
             if closest_location.available
               render 'icon-pickup', class: 'stroke'
@@ -43,7 +43,7 @@
         </button>
       {%- else -%}
         <div>
-          <p class="caption-large">
+          <p class="caption-large gap-3 flex-wrap">
             {% render 'icon-unavailable' %}
             {{ 'pickup.unavailable_at' | t }}
             <strong> {{ closest_location.location.name }}</strong>

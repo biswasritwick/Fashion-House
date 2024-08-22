@@ -8,15 +8,30 @@
     }
 
     {% if section.settings.content_align == "left" %}
-    .{{ section.id }} .content-div{
-      order:2;
-    }
-
-    @media screen and (max-width: 1280px){
       .{{ section.id }} .content-div{
-      order: 0;
+        order:2;
       }
-    }
+      @media screen and (max-width: 1280px){
+        .{{ section.id }} .content-div{
+        order: 0;
+        }
+      }
+    {%  elsif section.settings.content_align == "right"  %}
+      @media screen and (min-width: 1536px){
+        .{{ section.id }} .content-div{
+          padding-left: 10rem;
+        }
+      }
+      @media screen and (max-width: 1535px){
+        .{{ section.id }} .content-div{
+          padding-left: 5rem;
+        }
+      }
+      @media screen and (max-width: 1280px){
+        .{{ section.id }} .content-div{
+          padding-left: 0;
+        }
+      }
 
     {% endif %}
 
@@ -46,49 +61,50 @@
   {% endif %}
 
   .{{ section.id }}{
-        background-color:{{ section.settings.background_color }};
-        background-image:url('{{ section.settings.bg_image | image_url: width: 1000 }}');
-        background-attachment:fixed;
-        background-size:contain;
-        background-position:right 100px;
-        background-repeat:no-repeat;
-      }
-      .article_card_main{
-        transition: .3s ease;
-      }
-      .article_card_main:hover{
+    background-color:{{ section.settings.background_color }};
+    background-image:url('{{ section.settings.bg_image | image_url: width: 1000 }}');
+    background-attachment:fixed;
+    background-size:cover;
+    background-position:right 100px;
+    background-repeat:no-repeat;
+  }
+  .article_card_main{
+    transition: .3s ease;
+  }
+  .article_card_main:hover{
     box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
     outline: 1px solid var(--gradient-background);
+  }
+  @media only screen and (max-width: 980px){
+    .{{ section.id }}{
+      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
     }
-    @media only screen and (max-width: 980px){
-      .{{ section.id }}{
-        margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
-        margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
-        }
-      }
+  }
 {% endstyle %}
+
 {% assign blog = section.settings.featured_blog %}
 <section
   class="{{ section.id }} {% if section.settings.slider_or_grid == 'grid' %} h-full {% endif %} home-blog"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px;"
 >
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto sm:py-10 py-8">
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto sm:py-10 py-8">
     {% if blog != blank %}
-      <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
+      <div class="relative {% if section.settings.slider_or_grid == 'grid' %} product-grid-view-inner {% endif %}">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
         {% if section.settings.slider_or_grid == 'grid' %}
-          <div class="flex-container sm:grid flex flex-col {% if settings.theme_style=='style1' %} flex-col  {% else %} flex-col-reverse {% endif %} grid-cols-12 lg:gap-16 gap-10">
+          <div class="flex-container sm:grid flex flex-col {% if settings.theme_style == 'style1' %} flex-col {% else %} flex-col-reverse {% endif %} grid-cols-12 lg:gap-16 gap-10">
             {% if section.settings.post_row_limit <= 2 %}
-              <div class="content-div 2xl:col-span-6 xl:col-span-5 col-span-12 {% if settings.theme_style=='style1' %} my-10 {% else %} my-0  {% endif %} sm:!mt-10 !mt-0 relative">
+              <div class="content-div 2xl:col-span-6 xl:col-span-5 col-span-12 {% if settings.theme_style =='style1' %} my-10 {% else %} my-0  {% endif %} sm:!mt-10 !mt-0 relative">
                 <div class="mx-auto flex items-center xl:items-start text-center xl:text-left xl:pr-5 gap-5 flex-col home_blog_left scrollbar-none sticky top-[140px] left-0">
                   <span class="section-title">
                     {{ section.settings.sticky_content | truncatewords: 10 }}
                   </span>
-                  <a class="block" href="{{ blog.url }}">{% render 'btn-secondary', src: 'EXPLORE ALL BLOGS' %}</a>
+                  <a class="block" href="{{ blog.url }}">{% render 'btn-secondary', src: 'View all our Blogs' %}</a>
                 </div>
               </div>
             {% endif %}
-            <ul class="card-box {% if section.settings.post_row_limit <= 2 %} w-full 2xl:col-span-6 xl:col-span-7 col-span-12 {% else %} col-span-12 {% endif %} sm:grid flex flex-col gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}md:grid-cols-2 grid-cols-1 mx-0{%elsif item_number == 3 %}lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mx-0{% endif %}">
+            <ul class="card-box {% if section.settings.post_row_limit <= 2 %} w-full 2xl:col-span-6 xl:col-span-7 col-span-12 {% else %} col-span-12 {% endif %} sm:grid flex flex-col gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}md:grid-cols-2 grid-cols-1 mx-0 {%elsif item_number == 3 %} lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mx-0 {% endif %}">
               {% paginate blog.articles by section.settings.product_limit %}
                 {% for article in blog.articles limit: 6 %}
                   <li class="card-list col-span-1">

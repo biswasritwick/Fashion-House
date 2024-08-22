@@ -37,7 +37,7 @@
   <button type="button" class="close-sidebar close_light">
     {% render 'icon-close' %}
   </button>
-  <p class="search_filter_title font-semibold text-lg flex gap-2 items-center">{% render 'icon-filter' %} Filter:</p>
+  <p class="search_filter_title font-semibold text-lg flex gap-2 items-center">{% render 'icon-filter' %} Filters:</p>
   <form x-ref="search_filters" id="search_filters">
     <input type="hidden" name="q" value="{{ search.terms }}" id="search_hidden">
 
@@ -101,7 +101,11 @@
                 {%- for filter_value in filter.values -%}
                   <li class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}checkbox-filter{% endif %}">
                     {% assign color_swatch = filter_value.label | append: '.jpg' %}
-                    <label for="Filter-{{ filter.param_name }}-{{ forloop.index }}" data="{{ filter_value.label }}" title="{{ filter_value.value }}">
+                    <label
+                      for="Filter-{{ filter.param_name }}-{{ forloop.index }}"
+                      data="{{ filter_value.label }}"
+                      title="{{ filter_value.value }}"
+                    >
                       <span
                         {% if filter.label == 'Color' %}
                           class="color-input checkbox-input"

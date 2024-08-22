@@ -30,9 +30,9 @@
     }
   }
   @media only screen and (max-width:767px){
-      .card{
-          height: auto;
-      }
+    .card{
+      height: auto;
+    }
   }
 {% endstyle %}
 
@@ -42,7 +42,7 @@
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px; padding-top: {% if section.settings.Header_style == 'style-1' %} calc(var(--h2-font-size)/1.2) {% else %} 0 {% endif %}"
 >
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
-    <h2 class="leading-none text-center w-full {% if section.settings.Header_style == 'style-1' %} absolute {% else %} relative {% endif %} top-0 left-0">
+    <h2 class="collection-header leading-none text-center w-full {% if section.settings.Header_style == 'style-1' %} absolute  {% else %} relative uppercase {% endif %} top-0 left-0">
       {{ section.settings.heading }}
     </h2>
     {%- liquid

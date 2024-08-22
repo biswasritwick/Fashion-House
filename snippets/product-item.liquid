@@ -1,3 +1,9 @@
+{% style %}
+  .product-badge p {
+    text-transform: capitalize !important;
+  }
+{% endstyle %}
+
 <div
   class="product_item_main relative group/product-item h-fit"
   data-id="{{ product.id }}"
@@ -33,7 +39,7 @@
                 loading="lazy"
                 sizes="(max-width: 960px) 450px, (max-width: 720px) 250px, 22vw"
                 srcset="
-                              {%- if product.images[0].width >= 100 -%}{{ product.images[0] | image_url: width: 100 }} 100w,{%- endif -%}
+                  {%- if product.images[0].width >= 100 -%}{{ product.images[0] | image_url: width: 100 }} 100w,{%- endif -%}
                   {%- if product.images[0].width >= 375 -%}{{ product.images[0] | image_url: width: 375 }} 375w,{%- endif -%}
                   {%- if product.images[0].width >= 550 -%}{{ product.images[0] | image_url: width: 550 }} 550w,{%- endif -%}
                   {%- if product.images[0].width >= 750 -%}{{ product.images[0] | image_url: width: 750 }} 750w,{%- endif -%}
@@ -49,7 +55,7 @@
                 class="w-full h-full object-cover duration-500 absolute left-0 top-0 z-[20] ease-in-out opacity-0 group-hover/item:opacity-100"
                 sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
                 srcset="
-                              {%- if product.images[1].width >= 100 -%}{{ product.images[1] | image_url: width: 100 }} 100w,{%- endif -%}
+                  {%- if product.images[1].width >= 100 -%}{{ product.images[1] | image_url: width: 100 }} 100w,{%- endif -%}
                   {%- if product.images[1].width >= 375 -%}{{ product.images[1] | image_url: width: 375 }} 375w,{%- endif -%}
                   {%- if product.images[1].width >= 550 -%}{{ product.images[1] | image_url: width: 550 }} 550w,{%- endif -%}
                   {%- if product.images[1].width >= 750 -%}{{ product.images[1] | image_url: width: 750 }} 750w,{%- endif -%}
@@ -289,7 +295,7 @@
                     {% assign valLimit = 4 %}
                   {% endif %}
                   {% for value in option.values limit: valLimit %}
-                    <div class="relative option_main {% if option.name == "Color" %}color_swatch {% else %}product-variant-option {% endif %}">
+                    <div class="relative option_main {% if option.name == "Color" %} color_swatch {% else %}product-variant-option {% endif %}">
                       <input
                         class="absolute top-0 left-0 h-[100%] w-[100%] z-99 opacity-0"
                         type="radio"
@@ -301,10 +307,10 @@
                         id="{{ section.id }}-{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}"
                         class="cursor-pointer"
                       >
-                      <label                
+                      <label
                         title="{{ value }}"
                         for="{{ section.id }}-{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}"
-                        class="cursor-pointer {% if option.name == 'Color' %}color_label{% else %}{% if value.size > 3 %}value_large{% endif %}{% endif %}"
+                        class="cursor-pointer {% if option.name == 'Color' %} color_label {% else %}{% if value.size > 3 %} value_large {% endif %}{% endif %}"
                       >
                         {% if option.name == 'Color' %}
                           <div

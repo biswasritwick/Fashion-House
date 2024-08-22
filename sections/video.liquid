@@ -334,81 +334,97 @@
 {% endschema %}
 
 <script>
-  let playButton = document.querySelector('#{{ section.id }} .play-button');
-  let videoContainer = document.querySelector('#{{ section.id }}');
-  if (playButton) {
-    playButton.addEventListener('click', myFunction);
-  }
-
-  function myFunction() {
-    videoContainer.classList.add('video_active');
-  }
-
-  function videoCard() {
+  document.addEventListener('DOMContentLoaded', () => {
+    let playButton = document.querySelector('#{{ section.id }} .play-button');
+    let videoContainer = document.querySelector('#{{ section.id }}');
     let video = document.querySelector('#{{ section.id }} video');
-    let videoCard = document.querySelector('#{{ section.id }} .video_card');
-    if (videoCard) {
-      video.pause();
-      let videoBtn = videoCard.querySelector('.play-btn2');
-      let videoStatus = videoCard.querySelector('.play-status');
-      videoStatus.textContent = 'Play';
 
-      // Controls
+    if (playButton) {
+      playButton.addEventListener('click', myFunction);
+    }
 
-      let controls = videoCard.querySelector('.video_controls');
+    function myFunction() {
+      videoContainer.classList.add('video_active');
+      if (video) {
+        video.play();
+      }
+    }
 
-      let progress = controls.querySelector("input[type='range']");
-      let volumeBtn = controls.querySelector('.volume-btn');
-      let fullscreenBtn = controls.querySelector('.fullscreen-btn');
-      video.addEventListener('loadedmetadata', () => {
-        progress.max = video.duration;
-      });
+    function videoCard() {
+      let videoCard = document.querySelector('#{{ section.id }} .video_card');
+      if (videoCard) {
+        video.controls = false
+        video.pause();
+        let videoBtn = videoCard.querySelector('.play-btn2');
+        let videoStatus = videoCard.querySelector('.play-status');
+        videoStatus.textContent = 'Play';
 
-      video.addEventListener('timeupdate', (e) => {
-        progress.value = video.currentTime;
-      });
+        // Controls
 
-      progress.addEventListener('input', (e) => {
-        video.currentTime = progress.value;
-      });
+        let controls = videoCard.querySelector('.video_controls');
 
-      volumeBtn.addEventListener('click', (e) => {
-        if (video.muted) {
-          video.muted = false;
-          volumeBtn.classList.add('muted');
-        } else {
-          video.muted = true;
-          volumeBtn.classList.remove('muted');
-        }
-      });
+        let progress = controls.querySelector("input[type='range']");
+        let volumeBtn = controls.querySelector('.volume-btn');
+        let fullscreenBtn = controls.querySelector('.fullscreen-btn');
+        video.addEventListener("load",(e)=>{
+          progress.setAttribute("max",`${video.duration}`);       
+        })
 
-      fullscreenBtn.addEventListener('click', (e) => {
-        if (video.requestFullscreen) {
-          video.requestFullscreen();
-        } else if (video.mozRequestFullScreen) {
-          video.mozRequestFullScreen();
-        } else if (video.webkitRequestFullscreen) {
-          video.webkitRequestFullscreen();
-        } else if (video.msRequestFullscreen) {
-          video.msRequestFullscreen();
-        }
-      });
+        video.addEventListener('timeupdate', () => {
+          progress.value = video.currentTime;
+        });
 
-      // Play Button
+        progress.addEventListener('input', () => {
+          video.currentTime = progress.value;
+        });
 
-      videoBtn.addEventListener('click', (e) => {
-        controls.classList.add('active');
-        if (!video.paused) {
-          video.pause();
-          videoStatus.textContent = 'Play';
-        } else {
-          video.play();
-          videoStatus.textContent = 'Pause';
-        }
-        videoBtn.classList.toggle('playing');
+        volumeBtn.addEventListener('click', () => {
+          if (video.muted) {
+            video.muted = false;
+            volumeBtn.classList.add('muted');
+          } else {
+            video.muted = true;
+            volumeBtn.classList.remove('muted');
+          }
+        });
+
+        fullscreenBtn.addEventListener('click', () => {
+          if (video.requestFullscreen) {
+            video.requestFullscreen();
+          } else if (video.mozRequestFullScreen) {
+            video.mozRequestFullScreen();
+          } else if (video.webkitRequestFullscreen) {
+            video.webkitRequestFullscreen();
+          } else if (video.msRequestFullscreen) {
+            video.msRequestFullscreen();
+          }
+        });
+
+        // Play Button
+
+        videoBtn.addEventListener('click', () => {
+          controls.classList.add('active');
+          if (!video.paused) {
+            video.pause();
+            videoStatus.textContent = 'Play';
+          } else {
+            video.play();
+            videoStatus.textContent = 'Pause';
+          }
+          videoBtn.classList.toggle('playing');
+        });
+      }
+    }
+
+    // Attempt to autoplay the video when the page loads
+    if (video) {
+      video.muted = true;
+      video.controls = true;
+      video.play().catch((error) => {
+        console.log('Autoplay was prevented:', error);
       });
     }
-  }
 
-  videoCard();
+    videoCard();
+  });
 </script>
