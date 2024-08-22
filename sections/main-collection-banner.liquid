@@ -20,15 +20,9 @@
       margin-bottom:{{ section.settings.section_margin_bottom | divided_by: 2 }}px;
     }
   }
-  {% if request.path == routes.all_products_collection_url %}
-    .{{ section.id }} .collection-banner *{
-      color:var(--global-font-color) !important;
-    }
-    {% else %}
-    .{{ section.id }} .collection-banner *{
+  .{{ section.id }} .collection-banner *{
       color:{{ section.settings.content_color }} !important;
     }
-  {% endif %}
 {% endstyle %}
 
 <section

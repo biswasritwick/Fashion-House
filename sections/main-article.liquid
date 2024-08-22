@@ -103,20 +103,19 @@
       </article>
 
       {% if section.settings.enable_review == true %}
-        <div class="my-5">
-          {% if blog.comments_enabled? %}
-            {% if article.comments_count > 0 %}
+        <div class="border-t pt-8 mt-8">
+        {% if blog.comments_enabled? %}
+          {% if article.comments_count > 0 %}
+            <div class="mb-10">
               <div>
                 {% paginate article.comments by 5 %}
                   {% for comments in article.comments %}
-                    <div class="border-b py-3 mb-3">
-                      <h4 class=" ">{{ comments.author }}</h4>
-                      <span class="opacity-80 my-3  inline-block">
+                    <div class="border-b pb-8 mb-5">
+                      <h4 class="!text-2xl !font-semibold">{{ comments.author }}</h4>
+                      <span class="opacity-80 my-3 inline-block">
                         {{- comments.created_at | date: format: 'date_at_time' -}}
                       </span>
-                      <div class="">
                         <p>{{ comments.content }}</p>
-                      </div>
                     </div>
                   {% endfor %}
                   {% if paginate.pages > 1 %}
@@ -124,13 +123,13 @@
                   {% endif %}
                 {% endpaginate %}
               </div>
+              </div>
             {% else %}
-              <p class=" text-center">{{ 'main-article.no_comment' | t }}</p>
+              <p class="text-3xl text-center">{{ 'main-article.no_comment' | t }}</p>
             {% endif %}
           {% endif %}
-        </div>
         <div class="mt-10">
-          <h3 class="mb-[40px]  lg:text-left text-center">{{ 'main-article.post_comments' | t }}</h3>
+          <h3 class="mb-7 !text-5xl lg:text-left text-center">{{ 'main-article.post_comments' | t }}</h3>
           {% form 'new_comment', article %}
             <div class="flex justify-center md:flex-row flex-col gap-[15px] items-center">
               <div class="w-full">
@@ -169,9 +168,10 @@
               ></textarea>
             </div>
             <div class="flex md:justify-start justify-center">
-              {% render 'btn-primary', type: 'submit', src: 'Post comments', class: '' %}
+              {% render 'btn-primary', type: 'submit', src: 'Post comment', class: '' %}
             </div>
           {% endform %}
+        </div>
         </div>
       {% endif %}
     </div>

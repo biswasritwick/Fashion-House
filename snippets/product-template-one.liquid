@@ -90,6 +90,10 @@
       }
     }
 
+    #buy_now:disabled {
+      display: none !important;
+    }
+
 
    div.rec-product-grid {
     display: flex;
@@ -100,6 +104,7 @@
     overflow: hidden;
     transition: max-height 0.3s ease-in-out;
   }
+
 
   details ~ div.rec-product-grid div {
     display: none;
@@ -438,7 +443,7 @@
           <div class="single_product_div flex flex-col gap-[20px] text-left">
             <!-- form content -->
             <div class="product-block-wrapper">
-              {% form 'product', product, class: 'pb-8' %}
+              {% form 'product', product, class: 'pb-8 shopify-product-form' %}
                 {% liquid
                   assign current_selling_plan_allocation = current_variant.selected_selling_plan_allocation
                   if current_selling_plan_allocation == null and current_variant.requires_selling_plan
@@ -485,7 +490,7 @@
                                 {{- product.metafields.reviews.rating_count.value | pluralize: 'Review', 'Reviews' }})
                               </div>
                             {% endif %}
-                            {% if product.available %}
+                            {% if product.selected_or_first_available_variant.available %}
                               {% assign variantSale = product.selected_or_first_available_variant %}
                               {% if variantSale.compare_at_price > variantSale.price -%}
                                 <span id="addSaleTag">Sale</span>
@@ -1038,17 +1043,15 @@
                               {% if variant.available != true %}
                                 disabled
                               {% endif %}
-                              class="flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary min-w-[240px] h-[52px]"
+                              class="flex product-buy items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary min-w-[240px] h-[52px]"
                             >
                               <span class="overlay"></span>
                               <span class="text">
-                                <span class="product-buy">
-                                  {% if variant.available == true %}
-                                    {{ 'main-product.buy_now' | t }}
-                                  {% else %}
-                                    {{ 'main-product.out_of_stock' | t }}
-                                  {% endif -%}
-                                </span>
+                                {% if variant.available == true %}
+                                  {{ 'main-product.buy_now' | t }}
+                                {% else %}
+                                  {{ 'main-product.out_of_stock' | t }}
+                                {% endif -%}
                                 <span class="pl-4 relative">
                                   {% for i in (1..2) %}
                                     {% liquid
@@ -1164,8 +1167,6 @@
 document.addEventListener("DOMContentLoaded", function () {
 	const infoDivs = document.querySelectorAll(".info_title");
   let sva = document.querySelector("#quickView .product-buy");
-	console.log(sva);
-	
 
 	if (infoDivs) {
 		infoDivs.forEach((div, index) => {
@@ -1420,17 +1421,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
 			if (matchedVariant && matchedVariant.available) {
 				add.querySelector(".text").textContent = "Add to Cart"
-				buy.textContent = "Buy Now"
+				buy.querySelector(".text").textContent = "Buy Now"
 				if (additionCheckout) {
 					additionCheckout.classList.remove("disabled");
 				}
-				buy.disabled = false;
-				add.disabled = false;
+				buy.removeAttribute("disabled")
+				add.removeAttribute("disabled")
 			} else {
 				add.querySelector(".text").textContent = "Out of Stock"
-				add.disabled = true;
-				buy.textContent = "Out of Stock"
-				buy.disabled = true;
+				add.setAttribute("disabled",true)
+				buy.querySelector(".text").textContent = "Out of Stock"
+				buy.setAttribute("disabled",true)
 				if (additionCheckout) {
 					additionCheckout.classList.add("disabled");
 				}
@@ -1449,7 +1450,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		input.value = "/checkout"
 		input.type = "hidden"
 		input.name = "return_to"
-
+    
 		form.appendChild(input)
 		form.submit();
 

@@ -15,7 +15,7 @@
 {% endstyle %}
 
 <section
-  class=" {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} relative z-10 flex flex-col xl:gap-y-[5.625rem] gap-y-10 "
+  class=" {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} !px-0 relative z-10 flex flex-col xl:gap-y-[5.625rem] gap-y-10 "
   style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
 >
   <div class="container mx-auto section-block-container flex flex-col 2x:gap-y-[5rem] xl:gap-y-[4rem] gap-y-12  ">
@@ -42,7 +42,7 @@
                   <h4 class="lg:text-[4rem] text-[2.75rem]">{{ block.settings.block_header_text }}</h4>
                 {% endif %}
               </div>
-              <div class="containt-para w-full h-auto flex justify-start md:items-center items-start 2xl:gap-x-[2.1875rem] gap-x-[1rem] ">
+              <div class="containt-para w-full h-auto flex justify-start items-start 2xl:gap-x-[2.1875rem] gap-x-[1rem] ">
                 <span
                   class="number-span flex items-center justify-center text-[#000] text-[1.5rem] shrink-0"
                   style="background-color: {{ block.settings.button_color }}"

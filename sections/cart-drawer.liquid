@@ -48,8 +48,12 @@
       .cart-drawer-inner .cart-billing *{
         color:{{ section.settings.cart_total_content }};
       }
-      .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
+      .global-style1 .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
         background-color:{{ section.settings.cart_scrollbar_bg }};
+        opacity: 1;
+      }
+      .global-style2 .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
+        background-color:{{ section.settings.cart_content_color | color_modify: 'alpha', 0.15 }};
         opacity: 1;
       }
       .cart-drawer-inner::-webkit-scrollbar {
@@ -362,7 +366,11 @@
                       <!-- leave a note -->
                     {% endif %}
                     <a href="{{ routes.cart_url }}" rel="nofollow" class="w-full">
-                      {% render 'btn-primary', src: 'Go to Cart', class: 'w-full', attr: 'tabindex="-1"' %}
+                      {% render 'btn-outline',
+                        src: 'Go to Cart',
+                        class: 'w-full custom-checkout-btn',
+                        attr: 'tabindex="-1"'
+                      %}
                     </a>
                     {% if settings.theme_style == 'style1' %}
                       {% render 'btn-secondary',
@@ -373,11 +381,12 @@
                       %}
                     {% endif %}
                     {% if settings.theme_style == 'style2' %}
-                      {% render 'btn-outline',
+                      {% render 'btn-primary',
+                        type: 'submit',
                         attr: "name='checkout'",
                         src: 'CHECKOUT',
                         submit: true,
-                        class: 'w-full custom-checkout-btn'
+                        class: 'w-full '
                       %}
                     {% endif %}
                   </div>
