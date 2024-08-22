@@ -127,7 +127,11 @@
     }
   {% endif %}
   #nav_link_list:after {
-    background-image: url('{{ section.settings.hamburger_img | image_url: width: 1000 }}');
+    {% if section.settings.hamburger_img != blank %}
+    background-image:url('{{ section.settings.hamburger_img | image_url: width: 1000 }}');
+    {% else %}
+    background-color:{{ section.settings.header_accent }};
+    {% endif %}
     filter:brightness({{ section.settings.header_bg_opacity }}%);
   }
 
