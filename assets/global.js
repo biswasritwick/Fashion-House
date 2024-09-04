@@ -809,3 +809,6 @@ function featuredSwiper() {
 }
 
 featuredSwiper();
+
+// Size Chart
+

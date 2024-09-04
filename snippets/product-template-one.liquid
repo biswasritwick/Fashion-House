@@ -698,17 +698,29 @@
                           {% if product.variants.size > 1 %}
                             <div class="product_option" id="single_options">
                               {% for option in product.options_with_values %}
+                                {% if option.name == 'Size'
+                                  and product.collections[0].metafields.custom.size_chart.value != blank
+                                %}
+                                  {% assign hasSizeChart = true %}
+                                {% endif %}
                                 {% case block.settings.option_style %}
                                   {% when 'pill' %}
                                     <fieldset
                                       class="flex flex-col  {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
                                       data-option="{{ forloop.index }}"
                                     >
-                                      <div class="flex">
+                                      <div class="flex max-w-[34.25rem] w-full justify-between items-center ">
                                         <legend class="!text-[1rem] font-semibold">
                                           {{ option.name }} :
                                           <span class="option_value font-medium">{{ option.selected_value }}</span>
                                         </legend>
+                                        {% assign option_name = option.name | downcase %}
+                                        {% if option.name == 'Size' and product.collections[0].metafields.custom.size_chart.value != blank %}
+                                          <button type="button" id="size_chart_btn">
+                                            {% render 'size-icon', class: 'size-stroke' %}
+                                            <p class=" font-semibold hover-link ">Size Chart</p>
+                                          </button>
+                                        {% endif %}
                                       </div>
                                       <div
                                         class="options flex flex-wrap gap-x-4 gap-y-2 mt-4 mb-5"
@@ -1108,6 +1120,9 @@
   </div>
 </div>
 
+{% if hasSizeChart %}
+  {% render 'size-chart'. product: product %}
+{% endif %}
 {%- liquid
   if product.selected_or_first_available_variant.featured_media
     assign seo_media = product.selected_or_first_available_variant.featured_media
