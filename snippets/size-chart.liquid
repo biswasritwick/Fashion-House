@@ -27,5 +27,11 @@
     sizeChartClose.addEventListener('click', (e) => {
       sizeChart.classList.remove('modal-active');
     });
+
+    window.addEventListener("keyup",(e)=>{
+      if(e.key === "Escape"){
+        sizeChart.classList.remove('modal-active');
+      }
+    })
   }
 </script>
