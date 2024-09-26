@@ -371,7 +371,7 @@
 
 {% assign stickyHeader = false %}
 {% if settings.theme_style == 'style1' %}
-  {% if template.name == 'collection' and request.path != routes.all_products_collection_url %}
+  {% if template.name == '404' or template.name == 'collection' and request.path != routes.all_products_collection_url %}
     {% assign stickyHeader = true %}
   {% else %}
     {% assign stickyHeader = false %}

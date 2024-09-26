@@ -92,21 +92,22 @@
           {% when 'banner_button' %}
             <div {{ block.shopify_attributes }} class="flex items-center gap-10 justify-center flex-wrap">
               {% style %}
-                .back-to-collection *{
-                  color: {{ block.settings.color }} !important;
-                }
-                .back-to-collection svg path{
-                  fill: {{ block.settings.color }};
-                }
-                .back-to-collection svg.stroke path{
-                  fill:transparent;
-                  stroke: {{ block.settings.color }};
-                }
-                .hover-link::before{
-                  background: {% if section.settings.theme_value == "style_1" %} var(--body-background) {% else %} #042F2E {% endif %} !important;
-                }
+                {% if section.settings.theme_value == 'style_1' %}
+                    .back-to-collection *{
+                      color: #fff !important;
+                    }
+                    .back-to-collection svg path{
+                      fill: #fff;
+                    }
+                    .back-to-collection svg.stroke path{
+                      fill:transparent;
+                      stroke: #fff;
+                    }
+                  {%  endif  %}
+                  .hover-link::before{
+                    background: {% if section.settings.theme_value == "style_1" %} var(--body-background) {% else %} #042F2E {% endif %} !important;
+                  }
               {% endstyle %}
-
               <a href="{{ routes.root_url }}" rel="nofollow">
                 {% render 'btn-secondary', src: block.settings.banner_button_text %}
               </a>
@@ -145,7 +146,7 @@
           "label": "Style 2"
         }
       ],
-      "default": "style_2"
+      "default": "style_1"
     },
     {
       "type": "range",
