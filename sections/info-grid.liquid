@@ -1,11 +1,11 @@
 {% style %}
-  #info_grid{
+  #{{ section.id }}{
     background-color: {{ section.settings.background_color }};
     height: {{ section.settings.section_gap }}px ;
   }
 {% endstyle %}
 
-<section id="info_grid" class="flex items-center">
+<section id="{{ section.id }}" class="flex items-center">
   <div class=" {% if settings.container == 'boxed' %} container-fluid {% else %} container {% endif %} mx-auto w-full">
     <div class="sm:flex sm:items-center sm:justify-between gap-y-4 lg:gap-7 w-full grid grid-cols-2 ">
       {% for block in section.blocks %}
@@ -80,7 +80,7 @@
       "type": "color",
       "id": "background_color",
       "label": "t:section.info-grid.settings.background_color",
-      "default": "#a3a3a3"
+      "default": "#F6F6F6"
     }
   ],
   "blocks": [

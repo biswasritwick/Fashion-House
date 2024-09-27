@@ -18,7 +18,7 @@
   .form-image {
     {% case section.settings.theme_value %}
     {% when 'style_1' %}
-      border-left: 1px solid var(--form-border-color);
+      border-left: 1px solid var(--global-border-color);
     {% when 'style_2' %}
       border-left: 1px solid transparent;
     {% endcase %}
@@ -104,7 +104,7 @@
               {{ block.shopify_attributes }}
               class="lg:w-1/2 w-full login_form flex justify-center items-center py-10 z-20"
             >
-              <div class="w-full relative overflow-hidden max-w-[760px] mx-auto" id="login_form">
+              <div class="w-full relative overflow-hidden max-w-[760px] mx-auto py-10 px-5" id="login_form">
                 {% if section.settings.theme_value == 'style_2' %}
                   <div class="flex flex-col gap-2 lg:gap-3  text-left">
                     <h4>{{ block.settings.title }}</h4>
@@ -123,7 +123,7 @@
                     </span>
                   {% endif %}
 
-                  <div class="field pb-6">
+                  <div class="field pb-6 px-1">
                     <label for="email" class="">{{ 'main-login.email' | t }}</label>
                     <input
                       type="email"
@@ -141,7 +141,7 @@
                   </div>
 
                   {%- if form.password_needed -%}
-                    <div class="field">
+                    <div class="field px-1">
                       <label for="password" class="">{{ 'main-login.password' | t }}</label>
                       <input
                         type="password"
