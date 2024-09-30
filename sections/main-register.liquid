@@ -64,7 +64,7 @@
                   </div>
                 </div>
               {% endif %}
-              <div class="form-image relative" {{ block.shopify_attributes }}>
+              <div class="form-image relative {% if block.settings.theme_value == 'style_1' %} border-left-1 {% endif %}" {{ block.shopify_attributes }} >
                 {% style %}
                   #{{ section.id }} .overlayBg{
                     opacity: calc({{ block.settings.overlay_opacity }} / 10);
@@ -83,7 +83,7 @@
                         loading: 'lazy',
                         sizes: '100',
                         widths: '165, 360, 535, 750, 1070, 1500',
-                        class: 'object-cover w-full lg:max-h-[800px] max-h-full lg:h-full sm:h-[400px] h-[320px]'
+                        class: 'object-cover w-full lg:max-h-[800px] max-h-full lg:h-full sm:h-[400px] h-[320px] border-img'
                     }}
                   {% else %}
                     {{
