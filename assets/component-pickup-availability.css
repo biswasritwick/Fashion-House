@@ -54,7 +54,17 @@ pickup-availability {
   
   
   
-  pickup-availability-drawer {
+  pickup-availability-drawer[open]{
+    height: 100vh;
+    width: 100%;
+    background-color: #0000003d;
+    position: fixed;
+    display: block;
+    top: 0;
+    z-index: 9999;
+  }
+
+  pickup-availability-drawer .drawer_body{
     background-color: var(--body-background);
     height: 100%;
     opacity: 0;
@@ -65,24 +75,38 @@ pickup-availability {
     right: 0;
     z-index: 999;
     box-shadow: 1px 1px 15px #00000020;
-    transition: opacity 400ms ease,
-      transform 400ms ease;
+    transition: opacity 800ms ease,
+      transform 800ms ease;
     transform: translateX(100%);
     width: 100%;
   }
+
+  /* pickup-availability-drawer.drawer{
+    position: relative;
+  } */
+
+  /* pickup-availability-drawer.drawer::before{
+    position: absolute;
+    content: '';
+    top: 0;
+    left: 0;
+    background-color: #0000003d;
+    width: 100vw;
+    height: 100vh;
+  } */
   
-  pickup-availability-drawer[open] {
+  pickup-availability-drawer[open] .drawer_body{
     transform: translateX(0);
     opacity: 1;
   }
   
   @media screen and (min-width: 750px) {
-    pickup-availability-drawer {
+    pickup-availability-drawer .drawer_body{
       transform: translateX(100%);
       width: 37.5rem;
     }
   
-    pickup-availability-drawer[open] {
+    pickup-availability-drawer[open] .drawer_body{
       opacity: 1;
       transform: translateX(0);
       animation: animateDrawerOpen 400ms ease;
