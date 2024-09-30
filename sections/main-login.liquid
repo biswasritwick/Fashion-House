@@ -50,7 +50,7 @@
   {% if section.settings.theme_value == 'style_2' %}
     {% render 'icon-wave', class: 'absolute bottom-0 left-0 w-full z-10' %}
   {% endif %}
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid {% if section.settings.theme_value == 'style_1' %} px-0 {% else %} px-5 {% endif %} {% endif %} mx-auto relative z-30">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid {% if section.settings.theme_value == 'style_1' %} px-0 {% else %} px-5{% endif %} {% endif %} mx-auto relative z-30">
     <div class="w-full {% if section.settings.theme_value == 'style_1' %} lg:flex-row flex-col-reverse {% else %} lg:flex-row-reverse flex-col {% endif %} flex justify-around items-center">
       {% for block in section.blocks %}
         {% case block.type %}
@@ -69,7 +69,7 @@
                   </div>
                 </div>
               {% endif %}
-              <div class="form-image relative" {{ block.shopify_attributes }}>
+              <div class="form-image relative {% if block.settings.theme_value == 'style_1' %} border-left-1 {% endif %}" {{ block.shopify_attributes }}>
                 {% style %}
                   #{{ section.id }} .overlayBg{
                     opacity: calc({{ block.settings.overlay_opacity }} / 10);
@@ -88,7 +88,7 @@
                         loading: 'lazy',
                         sizes: '100',
                         widths: '165, 360, 535, 750, 1070, 1500',
-                        class: 'object-cover w-full lg:max-h-[800px] max-h-full lg:h-full sm:h-[400px] h-[320px]'
+                        class: 'object-cover w-full lg:max-h-[800px] max-h-full lg:h-full sm:h-[400px] h-[320px] border-img'
                     }}
                   {% else %}
                     {{
@@ -102,7 +102,7 @@
           {% when 'form' %}
             <div
               {{ block.shopify_attributes }}
-              class="lg:w-1/2 w-full login_form flex justify-center items-center py-10 z-20"
+              class="lg:w-1/2 w-full login_form flex justify-center items-center z-20 {% if section.settings.theme_value == 'style_1' %} p-10 {% else %} py-10 {% endif %}"
             >
               <div class="w-full relative overflow-hidden max-w-[760px] mx-auto py-10 px-5" id="login_form">
                 {% if section.settings.theme_value == 'style_2' %}
@@ -116,8 +116,8 @@
                   </div>
                 {% endif %}
 
-                {%- form 'customer_login', novalidate: 'novalidate', class: 'flex flex-col my-[20px] w-full ' -%}
-                  {% if form.errors %}
+                {%- form 'customer_login', novalidate: 'novalidate', class: 'flex flex-col my-[20px] w-full px-[1px]' -%}
+                  {% if form.errors %}flex flex-col my-[20px] w-full 
                     <span class="mb-[20px] error_main">
                       {{ form.errors | default_errors }}
                     </span>
