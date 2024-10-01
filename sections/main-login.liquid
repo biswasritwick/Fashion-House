@@ -69,7 +69,10 @@
                   </div>
                 </div>
               {% endif %}
-              <div class="form-image relative {% if block.settings.theme_value == 'style_1' %} border-left-1 {% endif %}" {{ block.shopify_attributes }}>
+              <div
+                class="form-image relative {% if block.settings.theme_value == 'style_1' %} border-left-1 {% endif %}"
+                {{ block.shopify_attributes }}
+              >
                 {% style %}
                   #{{ section.id }} .overlayBg{
                     opacity: calc({{ block.settings.overlay_opacity }} / 10);
@@ -116,8 +119,12 @@
                   </div>
                 {% endif %}
 
-                {%- form 'customer_login', novalidate: 'novalidate', class: 'flex flex-col my-[20px] w-full px-[1px]' -%}
-                  {% if form.errors %}flex flex-col my-[20px] w-full 
+                {%- form 'customer_login',
+                  novalidate: 'novalidate',
+                  class: 'flex flex-col my-[20px] w-full px-[1px]'
+                -%}
+                  {% if form.errors -%}
+                    flex flex-col my-[20px] w-full
                     <span class="mb-[20px] error_main">
                       {{ form.errors | default_errors }}
                     </span>
@@ -141,7 +148,7 @@
                   </div>
 
                   {%- if form.password_needed -%}
-                    <div class="field px-1">
+                    <div class="field px-1 relative">
                       <label for="password" class="">{{ 'main-login.password' | t }}</label>
                       <input
                         type="password"
@@ -155,6 +162,11 @@
                         placeholder="Password"
                         class="w-full mt-2 py-[11.5px] pl-[12px] border rounded-[6px]"
                       >
+                      
+                      <button type="button" id="btnToggle" class="absolute top-[46px] right-[20px]">
+                        {% render 'icon-eye', class: 'icon-eye' %}
+                        {% render 'icon-eye-close', class: 'icon-eye-close hidden' %}
+                      </button>
                     </div>
                   {%- endif -%}
                   <div class="mt-[40px] md:flex justify-end block">
@@ -349,4 +361,26 @@
     resetContainer.style.display = 'none';
     logInContainer.style.display = 'block';
   });
+
+  let passwordInput = document.getElementById('CustomerPassword'),
+    toggle = document.getElementById('btnToggle'),
+    icon_eye = document.querySelector('.icon-eye');
+    icon_eye_close = document.querySelector('.icon-eye-close');
+
+  function togglePassword() {
+    if (passwordInput.type === 'password') {
+      passwordInput.type = 'text';
+      icon_eye.classList.add('hidden');
+      icon_eye_close.classList.remove('hidden');
+      //toggle.innerHTML = 'hide';
+    } else {
+      passwordInput.type = 'password';
+      icon_eye.classList.remove('hidden');
+      icon_eye_close.classList.add('hidden');
+      //toggle.innerHTML = 'show';
+    }
+  }
+
+  toggle.addEventListener('click', togglePassword, false);
+  passwordInput.addEventListener('keyup', checkInput, false);
 {% endjavascript %}

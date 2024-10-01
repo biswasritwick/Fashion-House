@@ -1756,6 +1756,16 @@ input[type="radio"]:focus {
 	opacity: 0;
 }
 
+#sidebar_inner {
+	max-height: calc(100vh - 160px);
+}
+
+@media screen and (max-width: 1024px) {
+	#sidebar_inner {
+		max-height: 100%;
+	}
+}
+
 .sidebar-active {
 	display: flex;
 	width: 320px;

@@ -89,9 +89,15 @@ function quickColorSwatch(btn){
                           let label = input.closest("li").querySelector(".color_input")
                           label.classList.add("color-active")
                           if(colorArr.length > 0){
-                            label.style.backgroundColor = `${colorArr[index].colorVal}`
+                            let colorVal
+                            if(colorArr[index] && colorArr[index].colorVal){
+                              colorVal = colorArr[index].colorVal
+                            }else{
+                              colorVal = '#c4c4c4'
+                            }
+                            label.style.backgroundColor = `${colorVal}`
                           }
-                         if(!colorArr[index].colorVal){
+                         if(!colorArr[index] || !colorArr[index].colorVal){
                           label.classList.add("default_color")
                          }
                       })
