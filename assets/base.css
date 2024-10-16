@@ -3130,6 +3130,10 @@ textarea.field__input {
 .product-description table tbody tr:nth-child(odd),
 .size-chart-main table tbody tr:nth-child(odd) {
 	background-color: #f4f4f4 !important;
+} */
+
+body.modal-active{
+	overflow: hidden !important;
 }
 
 .product-description table tr td,
@@ -3178,6 +3182,7 @@ textarea.field__input {
 #size_chart.modal-active {
 	opacity: 1;
 	visibility: visible;
+	padding: 1rem;
 }
 
 #size_chart .size-chart-modal {
@@ -3248,4 +3253,16 @@ textarea.field__input {
 	width: 100%;
 	height: 2px;
 	background-color: #D4D4D4;
+}
+
+@media screen and (max-width: 768px) {
+	#size_chart .size-chart-content {
+		overflow: scroll;
+	}
+
+	#size_chart .size-chart-header,
+	#size_chart .size-chart-content {
+		padding: 24px;
+		width: 100%;
+	}
 }

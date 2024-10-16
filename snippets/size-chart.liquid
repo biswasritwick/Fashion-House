@@ -16,16 +16,19 @@
 
 <script>
   let sizeChartBtn = document.querySelector('#size_chart_btn');
+  const docBody = document.querySelector('body');
 
   if (sizeChartBtn) {
     let sizeChart = document.querySelector('#size_chart');
     let sizeChartClose = document.querySelector('#size_chart .close');
     sizeChartBtn.addEventListener('click', (e) => {
       sizeChart.classList.add('modal-active');
+      docBody.classList.add('modal-active');
     });
 
     sizeChartClose.addEventListener('click', (e) => {
       sizeChart.classList.remove('modal-active');
+      docBody.classList.remove('modal-active');
     });
 
     window.addEventListener("keyup",(e)=>{
