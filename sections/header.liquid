@@ -394,7 +394,7 @@
   id="header_main"
 >
   <nav
-    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} nav_main mx-auto h-full flex justify-between items-center"
+    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} nav_main mx-auto h-full gap-1 flex justify-between items-center"
   >
     {% if section.settings.header_logo_style == 'center' %}
       <div class="z-[299] relative nav_main-left nav__menu">
@@ -667,7 +667,7 @@
           {% if section.settings.header_logo_style == "center" %} nav__menu xl:gap-5 gap-2 {% else %} lg:gap-10 gap-5 {% endif %}
         "
       >
-        <ul class="flex justify-center align-middle items-center gap-6 xl:gap-7">
+        <ul class="flex justify-center align-middle items-center gap-4 xs:gap-6 xl:gap-7">
           {% if section.settings.header_logo_style == 'left' %}
             <li>
               <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
