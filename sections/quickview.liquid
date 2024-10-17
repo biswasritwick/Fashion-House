@@ -7,6 +7,12 @@
           color:{{ section.settings.content_color }} !important;
           border-color:{{ section.settings.content_color }} !important;
       }
+
+      #quickView .radio_input:hover label,
+      #quickView .radio_input:focus label{
+          color: #333!important;
+          border-color:{{ section.settings.content_color }} !important;
+      }
       {% else %}
       #quickView *:not(.product-buy,.product-buy *, .product_price span){
           color:{{ section.settings.content_color }} !important;
@@ -112,7 +118,8 @@
         </div>
         <div class="product_options" id="quickview_options">
           <select name="id" class="hidden" id="quickview_variant_select"></select>
-          <div class="product_options_list"></div>
+          <div class="product_options_list">
+          </div>
         </div>
         <div class="flex flex-col gap-4">
           <p class="flex items-center gap-2 font-semibold">{{ 'quickview.quantity' | t }}</p>

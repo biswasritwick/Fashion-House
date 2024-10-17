@@ -52,6 +52,18 @@
     }
   {% endif %}
 
+  {% if settings.theme_style == 'style1' %}
+    @media only screen and (max-width: 1024px){
+      .card-list.col-span-1{
+        height: 100%;
+        max-height: 550px;
+      }
+      .card-list.col-span-1 .article_card_main{
+        height: 100%;
+      }
+    }
+  {% endif %}
+
   {% if section.settings.post_row_limit != 1 %}
     @media only screen and (min-width: 1200px){
       .card-box .card-list:nth-child(even){
@@ -90,7 +102,7 @@
 >
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto sm:py-10 py-8">
     {% if blog != blank %}
-      <div class="relative {% if section.settings.slider_or_grid == 'grid' %} product-grid-view-inner {% endif %}">
+      <div class="relative {% if section.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
         {% if section.settings.slider_or_grid == 'grid' %}
           <div class="flex-container sm:grid flex flex-col {% if settings.theme_style == 'style1' %} flex-col {% else %} flex-col-reverse {% endif %} grid-cols-12 lg:gap-16 gap-10">
@@ -232,7 +244,7 @@
           "value": "right"
         }
       ],
-      "default": "left"
+      "default": "right"
     },
     {
       "type": "radio",
@@ -288,7 +300,7 @@
         "show_date": true,
         "show_author": true,
         "post_row_limit": 2,
-        "content_align": "left",
+        "content_align": "right",
         "slider_or_grid": "grid",
         "product_limit": 9
       }

@@ -371,7 +371,10 @@
 
 {% assign stickyHeader = false %}
 {% if settings.theme_style == 'style1' %}
-  {% if template.name == 'collection' and request.path != routes.all_products_collection_url %}
+  {% if template.name == '404'
+    or template.name == 'collection'
+    and request.path != routes.all_products_collection_url
+  %}
     {% assign stickyHeader = true %}
   {% else %}
     {% assign stickyHeader = false %}
@@ -391,7 +394,7 @@
   id="header_main"
 >
   <nav
-    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} nav_main mx-auto h-full flex justify-between items-center"
+    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} nav_main mx-auto h-full gap-1 flex justify-between items-center"
   >
     {% if section.settings.header_logo_style == 'center' %}
       <div class="z-[299] relative nav_main-left nav__menu">
@@ -464,7 +467,7 @@
                 widths: '100,250,500',
                 sizes: '(min-width:768px) 230px, 33vw',
                 alt: shop.name,
-                class: 'max-md:max-w-[150px] max-sm:max-w-[120px] max-md:mx-auto'
+                class: 'max-md:max-w-[150px] max-sm:max-w-[150px] max-md:mx-auto'
             }}
             {{ shop.name }}
           {% else %}
@@ -658,8 +661,13 @@
           {% endif %}
         </div>
       </div>
-      <div class="xl:justify-end items-center flex xl:p-0 nav-right z-[299] {% if section.settings.header_logo_style == "center" %} nav__menu xl:gap-5 gap-2 {% else %} lg:gap-10 gap-5 {% endif %}">
-        <ul class="flex justify-center align-middle items-center gap-6 xl:gap-7">
+      <div
+        class="
+          xl:justify-end items-center flex xl:p-0 nav-right z-[299]
+          {% if section.settings.header_logo_style == "center" %} nav__menu xl:gap-5 gap-2 {% else %} lg:gap-10 gap-5 {% endif %}
+        "
+      >
+        <ul class="flex justify-center align-middle items-center gap-4 xs:gap-6 xl:gap-7">
           {% if section.settings.header_logo_style == 'left' %}
             <li>
               <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
@@ -683,7 +691,7 @@
                   <a
                     rel="nofollow"
                     aria-label="Account Page"
-                    href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                    href="{%- if customer -%} {{ routes.account_url }} {%- else -%} {{ routes.account_login_url }} {%- endif -%}"
                   >
                     {% render 'accounts-icon',
                       class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'

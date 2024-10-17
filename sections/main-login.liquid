@@ -18,7 +18,7 @@
   .form-image {
     {% case section.settings.theme_value %}
     {% when 'style_1' %}
-      border-left: 1px solid var(--form-border-color);
+      border-left: 1px solid var(--global-border-color);
     {% when 'style_2' %}
       border-left: 1px solid transparent;
     {% endcase %}
@@ -50,12 +50,12 @@
   {% if section.settings.theme_value == 'style_2' %}
     {% render 'icon-wave', class: 'absolute bottom-0 left-0 w-full z-10' %}
   {% endif %}
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid {% if section.settings.theme_value == 'style_1' %} px-0 {% else %} px-5 {% endif %} {% endif %} mx-auto relative z-30">
-    <div class="w-full {% if section.settings.theme_value == 'style_1' %} lg:flex-row flex-col-reverse {% else %} lg:flex-row-reverse flex-col {% endif %} flex justify-around items-center">
+  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid {% if section.settings.theme_value == 'style_1' %} px-0 {% else %} px-5{% endif %} {% endif %} mx-auto relative z-30">
+    <div class="w-full {% if section.settings.theme_value == 'style_1' %} lg:grid lg:grid-cols-2 flex-col-reverse {% else %} lg:flex-row-reverse flex-col {% endif %} flex justify-around items-center">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image' %}
-            <div class="relative w-full lg:w-1/2">
+            <div class="relative w-full h-full">
               {% if section.settings.theme_value == 'style_2' %}
                 <div class="header_details absolute px-5 top-5 left-5 lg:top-20 lg:left-15 xl:left-20 max-w-[650px] z-10">
                   <div class="flex flex-col gap-2 lg:gap-3 text-left">
@@ -69,7 +69,10 @@
                   </div>
                 </div>
               {% endif %}
-              <div class="form-image relative" {{ block.shopify_attributes }}>
+              <div
+                class="form-image relative h-full {% if block.settings.theme_value == 'style_1' %} border-left-1 {% endif %}"
+                {{ block.shopify_attributes }}
+              >
                 {% style %}
                   #{{ section.id }} .overlayBg{
                     opacity: calc({{ block.settings.overlay_opacity }} / 10);
@@ -79,32 +82,30 @@
                 {% if section.settings.theme_value == 'style_2' %}
                   <span class="overlayBg"></span>
                 {% endif %}
-                <div>
-                  {% if block.settings.form_image %}
-                    {{
-                      block.settings.form_image
-                      | image_url: width: 1500
-                      | image_tag:
-                        loading: 'lazy',
-                        sizes: '100',
-                        widths: '165, 360, 535, 750, 1070, 1500',
-                        class: 'object-cover w-full lg:max-h-[800px] max-h-full lg:h-full sm:h-[400px] h-[320px]'
-                    }}
-                  {% else %}
-                    {{
-                      'lifestyle-1'
-                      | placeholder_svg_tag: 'object-contain w-full lg:h-[700px] md:h-[400px] h-[320px] bg-[#ccc]'
-                    }}
-                  {% endif %}
-                </div>
+                {% if block.settings.form_image %}
+                  {{
+                    block.settings.form_image
+                    | image_url: width: 1500
+                    | image_tag:
+                      loading: 'lazy',
+                      sizes: '100',
+                      widths: '165, 360, 535, 750, 1070, 1500',
+                      class: 'object-cover w-full lg:max-h-[800px] max-h-full lg:h-full sm:h-[400px] h-[320px] border-img'
+                  }}
+                {% else %}
+                  {{
+                    'lifestyle-1'
+                    | placeholder_svg_tag: 'object-contain w-full lg:h-[700px] md:h-[400px] h-[320px] bg-[#ccc]'
+                  }}
+                {% endif %}
               </div>
             </div>
           {% when 'form' %}
             <div
               {{ block.shopify_attributes }}
-              class="lg:w-1/2 w-full login_form flex justify-center items-center py-10 z-20"
+              class="w-full login_form flex justify-center items-center z-20 {% if section.settings.theme_value == 'style_1' %} p-10 {% else %} py-10 {% endif %}"
             >
-              <div class="w-full relative overflow-hidden max-w-[760px] mx-auto" id="login_form">
+              <div class="w-full relative overflow-hidden max-w-[760px] mx-auto py-10 px-5" id="login_form">
                 {% if section.settings.theme_value == 'style_2' %}
                   <div class="flex flex-col gap-2 lg:gap-3  text-left">
                     <h4>{{ block.settings.title }}</h4>
@@ -116,14 +117,18 @@
                   </div>
                 {% endif %}
 
-                {%- form 'customer_login', novalidate: 'novalidate', class: 'flex flex-col my-[20px] w-full ' -%}
-                  {% if form.errors %}
+                {%- form 'customer_login',
+                  novalidate: 'novalidate',
+                  class: 'flex flex-col my-[20px] w-full px-[1px]'
+                -%}
+                  {% if form.errors -%}
+                    flex flex-col my-[20px] w-full
                     <span class="mb-[20px] error_main">
                       {{ form.errors | default_errors }}
                     </span>
                   {% endif %}
 
-                  <div class="field pb-6">
+                  <div class="field pb-6 px-1">
                     <label for="email" class="">{{ 'main-login.email' | t }}</label>
                     <input
                       type="email"
@@ -141,7 +146,7 @@
                   </div>
 
                   {%- if form.password_needed -%}
-                    <div class="field">
+                    <div class="field px-1 relative">
                       <label for="password" class="">{{ 'main-login.password' | t }}</label>
                       <input
                         type="password"
@@ -155,6 +160,11 @@
                         placeholder="Password"
                         class="w-full mt-2 py-[11.5px] pl-[12px] border rounded-[6px]"
                       >
+
+                      <button type="button" id="btnToggle" class="absolute top-[46px] right-[20px]">
+                        {% render 'icon-eye', class: 'icon-eye hidden' %}
+                        {% render 'icon-eye-close', class: 'icon-eye-close' %}
+                      </button>
                     </div>
                   {%- endif -%}
                   <div class="mt-[40px] md:flex justify-end block">
@@ -349,4 +359,26 @@
     resetContainer.style.display = 'none';
     logInContainer.style.display = 'block';
   });
+
+  let passwordInput = document.getElementById('CustomerPassword'),
+    toggle = document.getElementById('btnToggle'),
+    icon_eye = document.querySelector('.icon-eye');
+  icon_eye_close = document.querySelector('.icon-eye-close');
+
+  function togglePassword() {
+    if (passwordInput.type === 'password') {
+      passwordInput.type = 'text';
+      icon_eye_close.classList.add('hidden');
+      icon_eye.classList.remove('hidden');
+      //toggle.innerHTML = 'hide';
+    } else {
+      passwordInput.type = 'password';
+      icon_eye_close.classList.remove('hidden');
+      icon_eye.classList.add('hidden');
+      //toggle.innerHTML = 'show';
+    }
+  }
+
+  toggle.addEventListener('click', togglePassword, false);
+  passwordInput.addEventListener('keyup', checkInput, false);
 {% endjavascript %}

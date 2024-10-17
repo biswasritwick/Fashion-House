@@ -7,7 +7,6 @@
   .shopify-section-{{ section.id }} .card{
     background-repeat: no-repeat !important;
     background-size: cover !important;
-    background-position: center top !important;
   }
   .text-alignment{
     justify-content: {{ section.settings.text_alignment }};
@@ -30,7 +29,6 @@
     background-size: cover !important;
     height:100%;
     width:100%;
-    background-position: center top !important;
     transition: 1s ease;
     overflow: hidden;
     position: relative;
@@ -58,7 +56,7 @@
                 {% if block.settings.title != blank %}
                   <div
                     class="card flex h-full flex-col gap-y-5 items-center relative"
-                    style="background: url('{{ block.settings.card_background | image_url }}');"
+                    style="background: url('{{ block.settings.card_background | image_url }}');background-position:{% case block.settings.img_position  %}{% when 'left' %}20%{% when 'center' %}center{% when 'right' %}80%{% endcase %} center;"
                   >
                     <span
                       class="absolute top-0 left-0 w-full h-full pointer-events-none"
@@ -277,6 +275,26 @@
           "type": "image_picker",
           "id": "card_background",
           "label": "t:section.hero-section.blocks.settings.card_background"
+        },
+        {
+          "type": "radio",
+          "label": "t:section.hero-section.blocks.settings.img_position.label",
+          "options": [
+            {
+              "label": "t:section.hero-section.blocks.settings.img_position.options.left",
+              "value": "left"
+            },
+            {
+              "label": "t:section.hero-section.blocks.settings.img_position.options.center",
+              "value": "center"
+            },
+            {
+              "label": "t:section.hero-section.blocks.settings.img_position.options.right",
+              "value": "right"
+            }
+          ],
+          "default":"center",
+          "id": "img_position"
         },
         {
           "type": "image_picker",

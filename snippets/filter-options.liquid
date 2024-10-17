@@ -43,7 +43,6 @@
 
   @media screen and (max-width: 980px) {
     .filter_clear {
-      position: absolute;
       left: 0;
       bottom: 0;
       width: 100%;
@@ -90,7 +89,7 @@
 >
   {% render 'loader' %}
   <form class="flex flex-col" x-ref="filter_form">
-    <div class="mb-5 flex flex-col gap-5 lg:gap-10 pb-10 lg:pb-0">
+    <div class="mb-5 flex flex-col gap-5 lg:gap-10 pb-0 lg:pb-0">
       {%- for filter in collection.filters -%}
         <fieldset>
           <legend class="flex items-center justify-between l">

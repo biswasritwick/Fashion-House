@@ -10,6 +10,10 @@
     }
   }
 
+  .testimonial_main .swiper-slide h3{
+    line-height: 150%;
+  }
+
   @media screen and (max-width:767px){
     .testimonial_main .swiper-slide .text{
     font-size:1.5rem !important;
@@ -60,7 +64,7 @@
 
       <div class="swiper-button-next !top-[35%]">{% render 'btn-swiper' %}</div>
       <div class="swiper-button-prev !top-[35%]">{% render 'btn-swiper', class: 'rotate-180' %}</div>
-      <div class="swiper-pagination !relative m-auto !mt-[60px]"></div>
+      <div class="swiper-pagination !relative m-auto lg:!mt-[60px] !mt-0" ></div>
     </div>
   </div>
 </section>
