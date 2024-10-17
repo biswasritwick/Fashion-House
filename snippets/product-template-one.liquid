@@ -457,7 +457,7 @@
                       {% when 'title' %}
                         <div
                           id="{{ product.id }}"
-                          class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center"
+                          class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center {% if settings.theme_style == 'style2'%} pt-[20px] {% endif %}"
                           {{ block.shopify_attributes }}
                         >
                           <div class="gap-7 relative flex flex-row items-center">
@@ -579,7 +579,7 @@
                       {% when 'info' %}
                         <div {{ block.shopify_attributes }} class="info_div">
                           {% if product.metafields.custom.product_info.value != blank %}
-                            <div class="flex sm:gap-8 2xl:gap-20 xl:gap-12 lg:gap-10 gap-4 md:justify-between justify-start flex-wrap w-full overflow-x-scroll scrollbar-none pb-3">
+                            <div class="flex sm:gap-8 2xl:gap-20 xl:gap-12 lg:gap-10 gap-4 justify-start flex-wrap w-full overflow-x-scroll scrollbar-none pb-3">
                               {% for item in product.metafields.custom.product_info.value limit: 6 %}
                                 <button
                                   type="button"

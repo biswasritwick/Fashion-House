@@ -32,7 +32,7 @@
 	box-sizing: inherit;
 }
 
-.global-style1 .form-image{
+.global-style1 .form-image {
 	border-left: 1px solid var(--global-border-color) !important;
 }
 
@@ -1249,19 +1249,7 @@ button.border {
 }
 
 .btn-outline {
-	border: 1.5px solid var(--button-text-default);
-	border-radius: var(--button-radius);
-	color: var(--theme-primary-color);
-	background-color: transparent;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-weight: 700 !important;
-	font-size: 1rem !important;
-}
-
-.global-style1 .btn-outline {
-	border: 1.5px solid var(--primary-btn-text);
+	border: 1.5px solid var(--primary-btn-text) !important;
 	border-radius: var(--button-radius);
 	color: var(--theme-primary-color);
 	background-color: transparent;
@@ -1293,12 +1281,6 @@ button.border {
 }
 
 .btn-main .text {
-	width: 100%;
-	height: 100%;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	gap: 5px;
 	z-index: 50;
 	transition: 0.3s;
 }
@@ -1810,6 +1792,14 @@ input[type="radio"]:focus {
 	bottom: 20px !important;
 }
 
+.global-style2 .hero_section .swiper-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	bottom: 60px !important;
+}
+
 .swiper-pagination {
 	transition: 0.3s ease !important;
 }
@@ -2058,6 +2048,19 @@ summary::marker {
 	background-color: var(--theme-primary-color);
 	color: var(--body-background);
 	text-wrap: nowrap;
+}
+
+
+.global-style2 #addSaleTag {
+	width: fit-content;
+	padding: 6px 12px;
+	border-radius: var(--variant-pill-radius);
+	background-color: var(--theme-primary-color);
+	color: var(--body-background);
+	text-wrap: nowrap;
+	margin-top: -40px;
+    scale: 0.8;
+    margin-left: -20px;
 }
 
 /* Banner */
@@ -2379,10 +2382,11 @@ svg.prev-arrow {
 	overflow: hidden;
 }
 
+/* 
 .global-style2 .product_item_main .product-variant-option label.value_large {
 	border-radius: var(--variant-pill-radius);
 	width: fit-content !important;
-}
+} */
 
 .global-style2 .product_item_main .product-variant-option input:checked~label {
 	background-color: var(--theme-primary-color) !important;
@@ -3130,9 +3134,9 @@ textarea.field__input {
 .product-description table tbody tr:nth-child(odd),
 .size-chart-main table tbody tr:nth-child(odd) {
 	background-color: #f4f4f4 !important;
-} */
+}
 
-body.modal-active{
+*/ body.modal-active {
 	overflow: hidden !important;
 }
 

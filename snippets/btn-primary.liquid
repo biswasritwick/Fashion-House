@@ -1,7 +1,7 @@
 <button
   {{ attr }}
   type="{% if type == 'submit' %}submit{% else %}button{% endif %}"
-  class="{{ class }} flex btn-main items-center justify-center {% if settings.theme_style == 'style1'%} py-[12px] px-[32px] h-[48px]{% else %} py-[10px] px-[32px] md:py-[12px] md:px-[50px] {% endif %}font-semibold duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary"
+  class="{{ class }} flex btn-main items-center justify-center {% if settings.theme_style == 'style1'%} py-[12px] px-[32px] h-[48px] {% else %} py-[10px] px-[32px] md:py-[12px] md:px-[50px] {% endif %} font-semibold duration-300 ease-in-out overflow-hidden group/btn-primary btn-primary"
 >
   <span class="overlay"></span>
   <span class="text">
@@ -13,10 +13,9 @@
             if forloop.index == 1
               assign imgClass = 'absolute top-0 left-0 opacity-0 group-hover/btn-primary:left-6 group-hover/btn-primary:opacity-100 transiton  w-[24px] h-[24px] duration-300 ease stroke'
             else
-              assign imgClass = 'group-hover/btn-primary:opacity-0 group-hover/btn-primary:translate-x-16 duration-300 ease-in-out  w-[24px] h-[24px] stroke'
+              assign imgClass = 'group-hover/btn-primary:opacity-0 group-hover/btn-primary:translate-x-16 duration-300 ease-in-out w-[24px] h-[24px] stroke'
             endif
           %}
-
           <span>
             <img src="{{ icon | asset_url }}" alt="icon" width="100" height="100" loading="lazy" class="{{ imgClass }}">
           </span>
