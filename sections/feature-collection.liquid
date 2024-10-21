@@ -80,8 +80,8 @@
     <div class="relative">
       {% if section.settings.style_picker == 'style-1' %}
         {% if section.settings.title != blank %}
-          <span class="heading mb-10 block font-medium">
-            {{ section.settings.title | replace: '<h2>', '<h2 class=" text-center !leading-[0.3] ">' }}
+          <span class="heading  block font-medium collection-card-title *">
+            {{ section.settings.title | replace: '<h2>', '<h2 class=" text-center ">' }}
           </span>
         {% endif %}
       {% else %}

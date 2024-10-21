@@ -47,6 +47,11 @@
     height: 170px;
     resize: none;
   }
+  @media screen and (max-width: 639px) {
+    #cartNote{
+    max-width: 100%;
+  }
+}
 {% endstyle %}
 
 <section class="cart_main_sec my-[40px]">
@@ -307,8 +312,8 @@
                   </p>
                 </div>
               </div>
-              <div class="flex gap-5 lg:flex-row flex-col px-5 justify-between">
-                <div class="sm:min-w-[420px]">
+              <div class="flex gap-5 lg:flex-row lg:items-center items-end flex-col px-5 justify-between">
+                <div class="sm:min-w-[420px] min-w-full">
                   <!-- leave a note -->
                   <div class="flex flex-col gap-4 w-full lg:min-w-[400px]">
                     <div class="bg-opacity-20 w-full rounded-t-md accordion">
@@ -328,7 +333,7 @@
                   </div>
                   <!-- leave a note -->
                 </div>
-                <div class="sm:min-w-[420px]">
+                <div class="sm:min-w-[420px] min-w-full flex flex-col sm:items-start items-center">
                   <h5 class="!text-2xl lg:mb-4 mb-2 {% if settings.theme_style == 'style2' %} font-normal h6 {% endif %}">
                     {% if settings.theme_style == 'style1' %}
                       <strong>{{ 'main-cart-body.total' | t }}:</strong>
@@ -382,7 +387,7 @@
                     type: 'submit',
                     class: ' my-5 min-w-[200px]'
                   %}
-                  <div class="flex flex-col gap-3">
+                  <div class="flex flex-col gap-3 sm:items-start items-center">
                     <p class="!text-sm">{{ 'main-cart-body.accepted_payment' | t }}</p>
                     <span class="flex flex-wrap gap-3 cart-payment-bullets">
                       {% for type in shop.enabled_payment_types -%}

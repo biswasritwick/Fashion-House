@@ -341,7 +341,7 @@
               {% render 'icon-zoom', class: 'w-4 h-4 stroke' %} Click your cursor over the image to get a closer look
             </p>
             <div class="swiper productZoomSwiper !pb-7 md:!pb-5">
-              <div class="swiper-wrapper sm:mb-10 mb-5">
+              <div class="swiper-wrapper{% if settings.theme_style == "style2" %}sm:mb-10 mb-5{% endif %} ">
                 {% for media in product.media %}
                   <div class="swiper-slide relative overflow-hidden">
                     {% case media.media_type %}
@@ -451,7 +451,7 @@
                   endif
                   assign offer = current_selling_plan_allocation | default: current_variant
                 %}
-                <div class="flex flex-col gap-5 lg:gap-8" {% assign full_url = request.host | append: request.path %}>
+                <div class="flex flex-col gap-[24px] lg:gap-6" {% assign full_url = request.host | append: request.path %}>
                   {% for block in section.blocks %}
                     {% case block.type %}
                       {% when 'title' %}
@@ -696,7 +696,7 @@
                             value="{{ current_selling_plan_allocation.selling_plan.id | default: '' }}"
                           >
                           {% if product.variants.size > 1 %}
-                            <div class="product_option" id="single_options">
+                            <div class="product_option {% if settings.theme_style == 'style1' %} flex flex-col gap-6{% endif %}" id="single_options">
                               {% for option in product.options_with_values %}
                                 {% if option.name == 'Size'
                                   and product.collections[0].metafields.custom.size_chart.value != blank
@@ -723,7 +723,7 @@
                                         {% endif %}
                                       </div>
                                       <div
-                                        class="options flex flex-wrap gap-x-4 gap-y-2 mt-4 mb-5"
+                                        class="options flex flex-wrap gap-x-4 gap-y-2 mt-4 {% if settings.theme_style == 'style2' %} mb-5{% endif %}"
                                         id="product_options"
                                       >
                                         {% for value in option.values %}
