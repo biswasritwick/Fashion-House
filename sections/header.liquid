@@ -45,8 +45,8 @@
     box-shadow: inset 0 0 20px 10px #00000000;
   }
   {% if header1 == true %}
-    .search_bar_main .search_inner {
-    box-shadow: 1px 15px 20px #cccccc50;
+    .global-style2 .search_bar_main .search_inner {
+      box-shadow: 1px 15px 20px #cccccc50;
     }
   {% endif %}
   .bg-header {
@@ -135,11 +135,18 @@
     width: 0 !important;
   }
 
+  {% if settings.theme_style == 'style2'%}
   header * {
-    color: {{ section.settings.header_content_color }} !important;
-    border-color: {{ section.settings.header_content_color }} !important;
-  }
+      color: {{ section.settings.header_content_color }} !important;
+      border-color: {{ section.settings.header_content_color }} !important;
+    }
 
+    {% else %}
+      header * {
+        color: {{ section.settings.header_content_color }} !important;
+        border-color: transparent !important;
+      }
+  {%  endif %}
   header .article-card{
     border-color: #ffffff4d !important;
     transition: 0.3s ease-in;

@@ -341,7 +341,7 @@
               {% render 'icon-zoom', class: 'w-4 h-4 stroke' %} Click your cursor over the image to get a closer look
             </p>
             <div class="swiper productZoomSwiper !pb-7 md:!pb-5">
-              <div class="swiper-wrapper{% if settings.theme_style == "style2" %}sm:mb-10 mb-5{% endif %} ">
+              <div class="swiper-wrapper sm:mb-10 mb-5">
                 {% for media in product.media %}
                   <div class="swiper-slide relative overflow-hidden">
                     {% case media.media_type %}
@@ -438,7 +438,7 @@
       <div class="col-span-12 lg:col-span-5 2xl:col-span-6 flex justify-start flex-col text-left 2xl:p-10 xl:p-5 relative">
         <div
           id="product_main_right"
-          class="overflow-auto 2xl:h-[800px] lg:h-[767px] h-auto pr-2 sticky top-24 left-0 scrollbar-none"
+          class="overflow-y-auto pr-2 sticky top-24 left-0 scrollbar-none"
         >
           <div class="single_product_div flex flex-col gap-[20px] text-left">
             <!-- form content -->
@@ -451,13 +451,16 @@
                   endif
                   assign offer = current_selling_plan_allocation | default: current_variant
                 %}
-                <div class="flex flex-col gap-[24px] lg:gap-6" {% assign full_url = request.host | append: request.path %}>
+                <div
+                  class="flex flex-col product-single-div"
+                  {% assign full_url = request.host | append: request.path %}
+                >
                   {% for block in section.blocks %}
                     {% case block.type %}
                       {% when 'title' %}
                         <div
                           id="{{ product.id }}"
-                          class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center {% if settings.theme_style == 'style2'%} pt-[20px] {% endif %}"
+                          class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center margin-sm {% if settings.theme_style == 'style2'%} pt-[20px] {% endif %}"
                           {{ block.shopify_attributes }}
                         >
                           <div class="gap-7 relative flex flex-row items-center">
@@ -490,6 +493,7 @@
                                 {{- product.metafields.reviews.rating_count.value | pluralize: 'Review', 'Reviews' }})
                               </div>
                             {% endif %}
+
                             {% if product.selected_or_first_available_variant.available %}
                               {% assign variantSale = product.selected_or_first_available_variant %}
                               {% if variantSale.compare_at_price > variantSale.price -%}
@@ -502,13 +506,15 @@
                             {% endif %}
                           </div>
                         </div>
+
                       {% when 'vendor' %}
-                        <div {{ block.shopify_attributes }}>
-                          <p class="underline" {{ block.shopify_attributes }}>
-                            {{ 'main-product.by' | t }}
-                            {{ product.vendor }}
-                          </p>
+                        <div {{ block.shopify_attributes }} class="flex gap-2 items-center">
+                          <span>Sold By</span>
+                          <a class="hover-link vendor-anchore" {{ block.shopify_attributes }} href="/pages/about-us">
+                            <p>{{ product.vendor }}</p>
+                          </a>
                         </div>
+
                       {% when 'features' %}
                         <div
                           {{ block.shopify_attributes }}
@@ -525,6 +531,7 @@
                             </div>
                           {% endif %}
                         </div>
+
                       {% when 'description' %}
                         {% if product.description != blank %}
                           <div {{ block.shopify_attributes }}>
@@ -534,6 +541,7 @@
                             </span>
                           </div>
                         {% endif %}
+
                       {% when 'complementary' %}
                         <product-recommendations
                           class="product-complementary"
@@ -696,7 +704,7 @@
                             value="{{ current_selling_plan_allocation.selling_plan.id | default: '' }}"
                           >
                           {% if product.variants.size > 1 %}
-                            <div class="product_option {% if settings.theme_style == 'style1' %} flex flex-col gap-6{% endif %}" id="single_options">
+                            <div class="product_option" id="single_options">
                               {% for option in product.options_with_values %}
                                 {% if option.name == 'Size'
                                   and product.collections[0].metafields.custom.size_chart.value != blank
@@ -715,7 +723,9 @@
                                           <span class="option_value font-medium">{{ option.selected_value }}</span>
                                         </legend>
                                         {% assign option_name = option.name | downcase %}
-                                        {% if option.name == 'Size' and product.collections[0].metafields.custom.size_chart.value != blank %}
+                                        {% if option.name == 'Size'
+                                          and product.collections[0].metafields.custom.size_chart.value != blank
+                                        %}
                                           <button type="button" id="size_chart_btn">
                                             {% render 'size-icon', class: 'size-stroke' %}
                                             <p class=" font-semibold hover-link ">Size Chart</p>
@@ -723,7 +733,7 @@
                                         {% endif %}
                                       </div>
                                       <div
-                                        class="options flex flex-wrap gap-x-4 gap-y-2 mt-4 {% if settings.theme_style == 'style2' %} mb-5{% endif %}"
+                                        class="options flex flex-wrap gap-x-4 gap-y-2 mt-4 mb-5"
                                         id="product_options"
                                       >
                                         {% for value in option.values %}
@@ -889,7 +899,7 @@
                           </div>
                         {% endif %}
                       {% when 'price' %}
-                        <div class="price-review" {{ block.shopify_attributes }}>
+                        <div class="price-review margin-sm" {{ block.shopify_attributes }}>
                           <div
                             id="product-price"
                             class="price-wrap flex flex-wrap items-center gap-y-1 gap-x-5"
