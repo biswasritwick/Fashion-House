@@ -70,6 +70,8 @@
 
        let html_dom = html_div.querySelector('#productGridContainer').innerHTML;
        document.querySelector('#productGridContainer').innerHTML = html_dom;
+         let html_filter = html_div.querySelector('#collection_filter_form').innerHTML;
+       document.querySelector('#collection_filter_form').innerHTML = html_filter;
        history.replaceState(null, null, '?' + queryString);
        document.querySelectorAll('#productGridContainer .quick_view_btn').forEach((btn,index)=>{
         btn.addEventListener('click',(e)=>{
@@ -88,7 +90,7 @@
   "
 >
   {% render 'loader' %}
-  <form class="flex flex-col" x-ref="filter_form">
+  <form class="flex flex-col" x-ref="filter_form" id="collection_filter_form">
     <div class="mb-5 flex flex-col gap-5 lg:gap-10 pb-0 lg:pb-0">
       {%- for filter in collection.filters -%}
         <fieldset>

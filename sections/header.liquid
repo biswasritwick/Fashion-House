@@ -48,9 +48,6 @@
     .global-style2 .search_bar_main .search_inner {
       box-shadow: 1px 15px 20px #cccccc50;
     }
-    header.header_full .search_bar_main:not(.el-hidden) .search_inner{
-      background-color: {{ section.settings.header_accent }};
-    }
   {% endif %}
   .bg-header {
   background-color: {{ section.settings.header_accent }};
@@ -1376,7 +1373,7 @@
       if (e.key === 'Escape') {
         searchBar.classList.add('el-hidden');
         header.classList.remove('search-active');
-        if(header.classList.contains("header_full")){
+        if(header.classList.contains("header_full")){        
           header.style.setProperty("--headerBgHeight",`100%`)
         }
       }
@@ -1404,14 +1401,20 @@
       if (predictiveSearchInput.value) {
         timer = setTimeout(fetchPredictiveSearch, 1000);
         document.getElementById('search_results').style.marginTop = '40px';
-        document.getElementById('search_results').style.transform = 'scaleY(1)';
+        document.getElementById('search_results').style.transform = 'scaleY(1)'; 
+        if(header.classList.contains("header_full")){
+          searchBar.querySelector(".search_inner").style.background = `{{ section.settings.header_accent }}`
+        }       
       } else {
         document.getElementById('search_results').style.marginTop = '0px';
         document.getElementById('search_results').style.transform = 'scaleY(0)';
         document.getElementById('search_results').innerHTML = '';
         searchBar.classList.remove('searching');
         searchBar.classList.remove('search--empty');
-      }
+        if(header.classList.contains("header_full")){
+          searchBar.querySelector(".search_inner").style.background = `transparent`
+        }
+      }     
     });
   }
 
@@ -1420,7 +1423,7 @@
       .then((resp) => resp.json())
       .then((data) => {
         var products = data.resources.results.products;
-        document.getElementById('search_results').innerHTML = '';
+        document.getElementById('search_results').innerHTML = '';       
         if (products.length > 0) {
           searchBar.classList.add('searching');
           searchBar.classList.remove('search--empty');
@@ -1447,6 +1450,7 @@
             'search_results'
           ).innerHTML = `<div class="search_empty col-span-full"><span class="icon"></span><h4 class="text">Sorry, No Product Found :(</h4></div>`;
         }
+        
       });
   }
 </script>

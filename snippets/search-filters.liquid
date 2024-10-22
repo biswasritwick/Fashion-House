@@ -37,6 +37,8 @@
        html_div.innerHTML = data;
        let html_dom = html_div.querySelector('.search-grid').innerHTML;
        document.querySelector('.search-grid').innerHTML = html_dom;
+       let html_filters = html_div.querySelector('#search_filters').innerHTML;
+       document.querySelector('#search_filters').innerHTML = html_filters;
         document.querySelectorAll('.search-grid .quick_view_btn').forEach((btn,index)=>{
                btn.addEventListener('click',(e)=>{
                  let quickViewModal = document.querySelector('#quickView')
@@ -74,8 +76,7 @@
             <path d="M13.9991 3.50024C13.9913 3.21027 13.9304 3.00255 13.7813 2.83851C13.4741 2.50024 12.9307 2.50024 11.8438 2.50024H4.15622C3.06936 2.50024 2.52593 2.50024 2.21863 2.83851C1.91134 3.17678 1.97874 3.70078 2.11355 4.74878C2.15292 5.05484 2.2184 5.2286 2.41823 5.46602C3.06376 6.23301 4.24601 7.59731 5.90497 8.83764C6.05657 8.95098 6.15606 9.13618 6.17285 9.34118C6.35974 11.6245 6.53095 13.1843 6.62185 13.9521C6.66953 14.3549 7.11607 14.6646 7.484 14.4044C8.10213 13.9673 9.25687 13.4774 9.4094 12.663C9.46573 12.3625 9.5424 11.8871 9.63 11.1669" stroke="black" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M14 5.16687L10 9.16687M14 9.16687L10 5.16687" stroke="black" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          Clear All Filters</a
-        >
+          Clear All Filters</a>
       </p>
       <div class="filter_remove">
         {%- for filter in search.filters -%}
