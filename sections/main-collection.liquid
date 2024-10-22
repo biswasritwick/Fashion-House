@@ -78,7 +78,7 @@
       class="sidebar sidebar-hidden scrollbar-none z-10 h-auto duration-500 ease-in-out flex-shrink-0"
       style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
     >
-      <div class="w-full h-fit overflow-y-auto sticky left-0 top-[100px] z-10 p-5 xl:p-0" id="sidebar_inner">
+      <div class="w-full h-fit overflow-y-auto sticky left-0 top-[20px] z-10 p-5 xl:p-0" id="sidebar_inner">
         <div class="filter_inner !w-full flex flex-col gap-7 h-full overflow-y-auto overflow-x-hidden xl:overflow-y-visible !items-start scrollbar-none pr-0 lg:pr-5">
           <div class="sidebar-title flex items-center justify-between w-full z-40 -mb-5">
             <p class="flex items-center gap-2 !text-lg font-semibold">
@@ -159,7 +159,7 @@
                               id="{{ collection.title }}"
                               data-handle="{{ collection.handle }}"
                             >
-                            <span>{% render 'icon-check', class: 'w-[20px] h-[20px]' %}</span>
+                            <span>{% render 'icon-check' %}</span>
                           </div>
                           <label for="{{ collection.title }}">{{ collection.title }}</label>
                         </li>

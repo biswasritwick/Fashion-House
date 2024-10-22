@@ -85,7 +85,10 @@
                 <a href="{{ filter.url_to_remove }}">
                   {%- assign min_value = filter.min_value.value | default: 0 -%}
                   {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
-                  <p>{{ min_value | money }} - {{ max_value | money }}</p>
+                  <p>
+                    {{ min_value | money }} - {{ max_value | money }}
+                    <button class="badge-btn">{% render 'icon-close' %}</button>
+                  </p>
                 </a>
               </div>
             {%- endif -%}
@@ -93,7 +96,10 @@
             {%- for filter_value in filter.active_values -%}
               <div class="filter-active">
                 <a href="{{ filter_value.url_to_remove }}">
-                  <p>{{ filter_value.label }}</p>
+                  <p>
+                    {{ filter_value.label }}
+                    <button class="badge-btn">{% render 'icon-close' %}</button>
+                  </p>
                 </a>
               </div>
             {%- endfor -%}
