@@ -15,9 +15,9 @@
     background-color: black;
   }
   .filter-options input[type='range']::-webkit-slider-thumb {
-    background-image:url('{{ 'icon-filter-thumb.png' | asset_url }}');
-    background-size:contain;
-    background-repeat:no-repeat;
+    background-image: url('{{ 'icon-filter-thumb.png' | asset_url }}');
+    background-size: contain;
+    background-repeat: no-repeat;
   }
 {% endstyle %}
 <div
@@ -56,18 +56,55 @@
   class="filter-options"
   style="background-color: {{ section.settings.filter_sidebar_color }};"
 >
-  <button type="button" class="close-sidebar close_light">
-    {% render 'icon-close' %}
-  </button>
-  <p class="search_filter_title font-semibold text-lg flex gap-2 items-center">{% render 'icon-filter' %} Filters:</p>
+  <div class="head">
+    <button type="button" class="close-sidebar close_light">
+      {% render 'icon-close' %}
+    </button>
+    <p class="search_filter_title font-semibold text-lg flex gap-2 items-center">{% render 'icon-filter' %} Filters:</p>
+  </div>
   <form x-ref="search_filters" id="search_filters">
     <input type="hidden" name="q" value="{{ search.terms }}" id="search_hidden">
-
+    <div class="filter-footer mb-[40px]">
+      <p>
+        <a
+          class="filter_clear font-semibold mb-2"
+          href="{{ routes.search_url }}?sort_by={{ search.sort_by }}&q={{ search.terms }}"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+            <path d="M13.9991 3.50024C13.9913 3.21027 13.9304 3.00255 13.7813 2.83851C13.4741 2.50024 12.9307 2.50024 11.8438 2.50024H4.15622C3.06936 2.50024 2.52593 2.50024 2.21863 2.83851C1.91134 3.17678 1.97874 3.70078 2.11355 4.74878C2.15292 5.05484 2.2184 5.2286 2.41823 5.46602C3.06376 6.23301 4.24601 7.59731 5.90497 8.83764C6.05657 8.95098 6.15606 9.13618 6.17285 9.34118C6.35974 11.6245 6.53095 13.1843 6.62185 13.9521C6.66953 14.3549 7.11607 14.6646 7.484 14.4044C8.10213 13.9673 9.25687 13.4774 9.4094 12.663C9.46573 12.3625 9.5424 11.8871 9.63 11.1669" stroke="black" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 5.16687L10 9.16687M14 9.16687L10 5.16687" stroke="black" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Clear All Filters</a
+        >
+      </p>
+      <div class="filter_remove">
+        {%- for filter in search.filters -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+              <div class="filter-active">
+                <a href="{{ filter.url_to_remove }}">
+                  {%- assign min_value = filter.min_value.value | default: 0 -%}
+                  {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
+                  <p>{{ min_value | money }} - {{ max_value | money }}</p>
+                </a>
+              </div>
+            {%- endif -%}
+          {%- else -%}
+            {%- for filter_value in filter.active_values -%}
+              <div class="filter-active">
+                <a href="{{ filter_value.url_to_remove }}">
+                  <p>{{ filter_value.label }}</p>
+                </a>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
     {%- for filter in search.filters -%}
       <div class="font-semibold">{{ filter.label }}</div>
       <div class="filter_group mb-[40px]">
         {%- case filter.type -%}
-
           {%- when 'boolean' -%}
             <ul class="filter-list">
               <li>
@@ -113,13 +150,14 @@
                 </label>
               </li>
             </ul>
-            
-            {% comment %} <div class="filter-group-display__submit text-btn hidden">
-              <a rel="nofollow"> <input type="submit" value="Apply">arrow next</a>
-            </div> {% endcomment %}
+
+            {% comment %}
+              <div class="filter-group-display__submit text-btn hidden">
+                <a rel="nofollow"> <input type="submit" value="Apply">arrow next</a>
+              </div>
+            {% endcomment %}
 
           {%- when 'list' -%}
-
             <ul class="filter-list flex {% if filter.label == 'Color' %} flex-row gap-[10px] {% else %} flex-col gap-[20px] {% endif %} my-5 flex-wrap">
               {%- for filter_value in filter.values -%}
                 <li class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}checkbox-filter{% endif %}">
@@ -151,12 +189,15 @@
                       >
                       {% if filter.label == 'Color' %}
                         {% if 'color_swatch' != blank %}
-                          <span class="color-shape" style="background-image:url('{{ color_swatch | file_img_url }}');"></span>
+                          <span
+                            class="color-shape"
+                            style="background-image:url('{{ color_swatch | file_img_url }}');"
+                          ></span>
                         {% else %}
                           <span class="color-shape" style="background-color: gray"></span>
                         {% endif %}
                       {% else %}
-                        {%- render 'icon-check', class: 'w-3 h-3' -%}
+                        {%- render 'icon-check', class: 'w-3 h-3 search_filter_icon' -%}
                       {% endif %}
                     </span>
                     <span>
@@ -204,131 +245,96 @@
               {% render 'btn-secondary', src: 'Apply', type: 'submit' %}
             </div>
 
-            {%- when 'price_range' -%}
-              <p class="mt-2">Maximum Price is {{ filter.range_max | money }}</p>
-              <div class="flex flex-col gap-[15px]">
-                <span
-                  class="price-slider"
-                  data-max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                >
-                  <div class="py-6">
-                    <div class="slider h-[5px] rounded-full relative bg-[#ccc]">
-                      <div
-                        class="progress h-[5px] rounded-xl absolute z-10 background-font-color left-0 right-0"
-                      ></div>
-                    </div>
-                    <div class="range-input relative z-30">
-                      <input
-                        type="range"
-                        class="range-min absolute top-[-5px] h-[5px] w-full bg-none z-30 border-none"
-                        min="0"
-                        @change="$dispatch('filter-updated')"
-                        max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                        value="0"
-                      >
-                      <input
-                        type="range"
-                        class="range-max absolute top-[-5px] h-[5px] w-full bg-none z-30 border-none"
-                        min="0"
-                        @change="$dispatch('filter-updated')"
-                        max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                        value="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                      >
-                    </div>
+          {%- when 'price_range' -%}
+            <p class="mt-2">Maximum Price is {{ filter.range_max | money }}</p>
+            <div class="flex flex-col gap-[15px]">
+              <span
+                class="price-slider"
+                data-max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+              >
+                <div class="py-6">
+                  <div class="slider h-[5px] rounded-full relative bg-[#ccc]">
+                    <div
+                      class="progress h-[5px] rounded-xl absolute z-10 background-font-color left-0 right-0"
+                    ></div>
                   </div>
+                  <div class="range-input relative z-30">
+                    <input
+                      type="range"
+                      class="range-min absolute top-[-5px] h-[5px] w-full bg-none z-30 border-none"
+                      min="0"
+                      @change="$dispatch('filter-updated')"
+                      max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                      value="0"
+                    >
+                    <input
+                      type="range"
+                      class="range-max absolute top-[-5px] h-[5px] w-full bg-none z-30 border-none"
+                      min="0"
+                      @change="$dispatch('filter-updated')"
+                      max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                      value="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                    >
+                  </div>
+                </div>
 
-                  <div class="flex justify-between items-center flex-wrap price-input gap-x-3">
-                    <span class="price-min w-full">
+                <div class="flex justify-between items-center flex-wrap price-input gap-y-3">
+                  <span class="price-min w-full">
+                    <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
+                      <div class="flex items-center gap-5">
+                        <span>{{ cart.currency.symbol }}</span>
+
+                        <input
+                          class="text-end border-none outline-none !m-0 focus:!outline-none max-w-[80px]"
+                          name="{{ filter.min_value.param_name }}"
+                          id="Filter-{{ filter.min_value.param_name }}"
+                          {% if filter.min_value.value -%}
+                            value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+                          {%- endif -%}
+                          type="number"
+                          @change="$dispatch('filter-updated')"
+                          placeholder="0"
+                          min="0"
+                          max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                        >
+                      </div>
+                    </div>
+                  </span>
+                  <div class="flex w-full items-center px-2">to</div>
+                  <span class="price-max w-full">
+                    <div>
+                      {% comment %} <label for="Filter-{{ filter.max_value.param_name }}">To:</label> {% endcomment %}
                       <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
                         <div class="flex items-center gap-5">
                           <span>{{ cart.currency.symbol }}</span>
 
                           <input
-                            class="text-end border-none outline-none !m-0 focus:!outline-none max-w-[80px]"
-                            name="{{ filter.min_value.param_name }}"
-                            id="Filter-{{ filter.min_value.param_name }}"
-                            {% if filter.min_value.value -%}
-                              value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+                            name="{{ filter.max_value.param_name }}"
+                            id="Filter-{{ filter.max_value.param_name }}"
+                            {% if filter.max_value.value -%}
+                              value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
                             {%- endif -%}
+                            class="border-none outline-none !m-0 focus:!outline-none max-w-[80px]"
                             type="number"
                             @change="$dispatch('filter-updated')"
-                            placeholder="0"
+                            placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                             min="0"
                             max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                           >
                         </div>
                       </div>
-                    </span>
-                    <div class="flex w-full items-center px-2">to</div>
-                    <span class="price-max w-full">
-                      <div>
-                        {% comment %} <label for="Filter-{{ filter.max_value.param_name }}">To:</label> {% endcomment %}
-                        <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
-                          <div class="flex items-center gap-5">
-                            <span>{{ cart.currency.symbol }}</span>
-
-                            <input
-                              name="{{ filter.max_value.param_name }}"
-                              id="Filter-{{ filter.max_value.param_name }}"
-                              {% if filter.max_value.value -%}
-                                value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
-                              {%- endif -%}
-                              class="border-none outline-none !m-0 focus:!outline-none max-w-[80px]"
-                              type="number"
-                              @change="$dispatch('filter-updated')"
-                              placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                              min="0"
-                              max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                            >
-                          </div>
-                        </div>
-                      </div>
-                    </span>
-                  </div>
-                </span>
-              </div>
+                    </div>
+                  </span>
+                </div>
+              </span>
+            </div>
         {%- endcase -%}
       </div>
     {%- endfor -%}
-
-    <div class="filter-footer">
-      <p>
-        <a
-          class="filter_clear font-semibold mb-2"
-          href="{{ routes.search_url }}?sort_by={{ search.sort_by }}&q={{ search.terms }}"
-          >Clear all</a
-        >
-      </p>
-      <div class="filter_remove">
-        {%- for filter in search.filters -%}
-          {%- if filter.type == 'price_range' -%}
-            {%- if filter.min_value.value != null or filter.max_value.value != null -%}
-              <div class="filter-active">
-                <a href="{{ filter.url_to_remove }}">
-                  {%- assign min_value = filter.min_value.value | default: 0 -%}
-                  {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
-                  <p>{{ min_value | money }} - {{ max_value | money }}</p>
-                </a>
-              </div>
-            {%- endif -%}
-          {%- else -%}
-            {%- for filter_value in filter.active_values -%}
-              <div class="filter-active">
-                <a href="{{ filter_value.url_to_remove }}">
-                  <p>{{ filter.label }}: {{ filter_value.label }}</p>
-                </a>
-              </div>
-            {%- endfor -%}
-          {%- endif -%}
-        {%- endfor -%}
-      </div>
-    </div>
   </form>
 </div>
 
-
 <script>
-
   function filterRange() {
     const rangeInput = document.querySelectorAll('.range-input input'),
       priceInput = document.querySelectorAll('.price-input input'),

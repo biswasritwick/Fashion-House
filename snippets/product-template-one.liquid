@@ -1,9 +1,11 @@
 {% style %}
     .price-wrap p {
       font-weight: 700;
+      font-size: 20px;
     }
     .price-wrap p.product-compare-price {
       font-weight: 400;
+      font-size: 20px;
       color: var(--theme-secondary-color);
     }
     /* .single_product_main svg:not(.stroke) path {
@@ -100,27 +102,8 @@
     justify-content: center;
     align-items: center;
     width: 100%;
-    max-height: 0;
+    height: 100%;
     overflow: hidden;
-    transition: max-height 0.3s ease-in-out;
-  }
-
-
-  details ~ div.rec-product-grid div {
-    display: none;
-  }
-
-  details[open] ~ div.rec-product-grid {
-    max-height: fit-content;
-  }
-
-  details[open] ~ div.rec-product-grid div {
-    display: grid;
-  }
-
-  details[open] .arrow-down {
-    transform: rotate(180deg);
-    transition: transform 0.3s ease-in-out;
   }
 {% endstyle %}
 <!-- Single Product -->
@@ -549,17 +532,9 @@
                         >
                           {%- if recommendations.performed? and recommendations.products_count > 0 -%}
                             {% if recommendations.intent == 'complementary' %}
-                              <details
-                                class="detail-box border single-product-border-color rounded-lg"
-                                {{ block.shopify_attributes }}
-                              >
-                                <summary class="cursor-pointer mb-1 py-2 px-5 flex gap-5 justify-between items-center">
-                                  <h4>{{ block.settings.title }}</h4>
-                                  <span class="w-5 h-8 rotate-90">
-                                    {%- render 'icon-arrow', class: 'arrow-down w-5 h-8 ' -%}
-                                  </span>
-                                </summary>
-                              </details>
+                              <div class="cursor-pointer mb-1 py-2 px-5 flex gap-5 justify-between items-center">
+                                <h4>{{ block.settings.title }}</h4>
+                              </div>
                             {% endif %}
                             <div class="rec-product-grid">
                               <div class=" grid 2xl:grid-cols-3 xl:grid-cols-2 md:grid-cols-3 xs:grid-cols-2  single-product-border-color gap-3 md:p-5 p-3">
@@ -902,7 +877,7 @@
                         <div class="price-review margin-sm" {{ block.shopify_attributes }}>
                           <div
                             id="product-price"
-                            class="price-wrap flex flex-wrap items-center gap-y-1 gap-x-5"
+                            class="price-wrap flex flex-wrap items-center gap-x-3"
                           >
                             <meta itemprop="priceCurrency" content="{{ shop.currency }}">
                             {% if product.available %}

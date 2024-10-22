@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="{{ class }}">
-  <!--! Font Awesome Pro 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path d="M470.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L192 338.7 425.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/>
-</svg>
+{% if settings.theme_style == 'style2' %}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="{{ class }}">
+    <path d="M470.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L192 338.7 425.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/>
+  </svg>
+{% else %}
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none" class="{{ class }}">
+    <rect width="16" height="16" transform="translate(0 0.50061)" fill="white"/>
+    <rect x="0.75" y="1.25061" width="14.5" height="14.5" rx="1.25" fill="#27272A" stroke="#27272A" stroke-width="1.5"/>
+    <path d="M5 9.50061L7.05 11.1406C7.10506 11.1859 7.16952 11.2184 7.23872 11.2357C7.30791 11.253 7.38009 11.2547 7.45 11.2406C7.52058 11.2274 7.58749 11.1991 7.64616 11.1577C7.70483 11.1163 7.75389 11.0627 7.79 11.0006L11 5.50061" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+{% endif %}
