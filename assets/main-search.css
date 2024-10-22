@@ -21,7 +21,7 @@
 	border: none;
 }
 
-.search_filter_modal .filter_clear {
+.filter_clear {
 	text-decoration: underline;
 	text-underline-offset: 2px;
 	display: flex;
@@ -94,7 +94,24 @@
 	background: #ededed;
 	border-radius: 20px;
 	font-size: 14px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+
+	button.badge-btn {
+		width: 10px;
+		height: 10px;
+
+		svg {
+			height: 100%;
+			width: 100%;
+			object-fit: cover;
+		}
+	}
 }
+
+
 
 .search_filter_modal .filter-active {
 	width: fit-content;
@@ -224,7 +241,7 @@
 #search_filters ul {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 26px 12px;
+	gap: 16px 12px;
 }
 
 #search_filters input {
