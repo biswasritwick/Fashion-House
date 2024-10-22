@@ -874,7 +874,7 @@ header.hamburger-active #nav_link_list {
 	content: "";
 	left: 0;
 	top: 0;
-	height: 100%;
+	height: var(--headerBgHeight,100%);
 	width: 100%;
 	background-repeat: no-repeat;
 	background-size: cover;
@@ -1470,14 +1470,27 @@ input[type="radio"]:focus {
 	border-radius: 6px !important;
 }
 
-.search_bar_main.el-hidden .search_inner {
-	transform: translateY(-100%);
+header.header_full .search_bar_main.el-hidden .search_inner {
+	transform: scale(.95);
 	opacity: 0;
 }
 
-.search_bar_main .search_inner {
-	transform: translateY(0);
+header.header_full .search_bar_main:not(.el-hidden) .search_inner {
+	transform: scale(1);
 	opacity: 1;
+	transition: .7s ease-in-out;
+	transition-delay: .5s !important;
+}
+
+header.header_container .search_bar_main.el-hidden .search_inner {
+	transform: translateY(-60px);
+	opacity: 0;
+}
+
+header.header_container .search_bar_main .search_inner {
+	transform: translateY(0px);
+	opacity: 1;
+	transition: .5s ease-in-out;
 }
 
 .search-item-single img {

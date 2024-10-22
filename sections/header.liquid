@@ -1356,6 +1356,14 @@
       btn.addEventListener('click', () => {
         // Toggle the hidden class of the search bar
         searchBar.classList.toggle('el-hidden');
+        if(header.classList.contains("header_full")){
+          let searchBarHeight = searchBar.querySelector(".search_inner").offsetHeight
+          if(!searchBar.classList.contains("el-hidden")){
+            header.style.setProperty("--headerBgHeight",`calc(100% + ${searchBarHeight}px)`)
+          }else{
+            header.style.setProperty("--headerBgHeight",`100%`)
+          }
+        }
         header.classList.remove('hamburger-active');
         header.classList.toggle('search-active');
         //  document.body.style.backgroundColor = "rgba(0,0,0,0.4)";
@@ -1365,6 +1373,9 @@
       if (e.key === 'Escape') {
         searchBar.classList.add('el-hidden');
         header.classList.remove('search-active');
+        if(header.classList.contains("header_full")){
+          header.style.setProperty("--headerBgHeight",`100%`)
+        }
       }
     });
   }
@@ -1375,6 +1386,9 @@
       // Toggle the hidden class of the search bar
       searchBar.classList.add('el-hidden');
       header.classList.remove('search-active');
+      if(header.classList.contains("header_full")){
+          header.style.setProperty("--headerBgHeight",`100%`)
+        }
     });
   }
   var predictiveSearchInput = document.getElementById('searchInputField');
