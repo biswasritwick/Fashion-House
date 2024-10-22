@@ -217,6 +217,12 @@ async function quickView(product_handle) {
     field.append(list)
     optionsList.append(field)
 })
+
+document
+.querySelectorAll("#quickview_options .product_options_list fieldset ul li:first-child").forEach(item=>{
+  item.querySelector("input").click();
+})
+
   document
     .querySelectorAll("#quickview_options input[type='radio']")
     .forEach((radio) => {
