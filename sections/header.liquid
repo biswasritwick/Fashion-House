@@ -48,6 +48,9 @@
     .global-style2 .search_bar_main .search_inner {
       box-shadow: 1px 15px 20px #cccccc50;
     }
+    header.header_full .search_bar_main:not(.el-hidden) .search_inner{
+      background-color: {{ section.settings.header_accent }};
+    }
   {% endif %}
   .bg-header {
   background-color: {{ section.settings.header_accent }};
