@@ -455,7 +455,7 @@
       </div>
     {% endif %}
     <div class="nav-logo flex align-middle {% if section.settings.header_logo_style == "center" %} justify-center {% else %} justify-start {% endif %} items-center z-[299] relative h-7">
-      <h1 class="leading-normal w-fit">
+      <h1 class="{%  if settings.theme_style == 'style1' %} leading-normal w-full {% else %} leading-normal w-fit {% endif %}">
         <a
           href="{{ routes.root_url }}"
           rel="nofollow"
