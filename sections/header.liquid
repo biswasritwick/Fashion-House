@@ -509,9 +509,9 @@
                       data-handle="{{ link.handle }}"
                       class="menu-link inline-flex items-center gap-2 w-fit justify-between xl:justify-start xl:w-auto duration-300 ease-in-out aria-hidden overflow-hidden"
                     >
-                      <p class="link_text duration-300 ease-in-out delay-200 h3 flex items-center">
+                      <p class="link_text duration-300 ease-in-out h3 flex items-center">
                         <span
-                          class="w-1/2 {% if link.links != blank -%}mobile-icon flex{% else %}hidden{%- endif %} dropdown-icon rotate-[-90deg] xl:rotate-0 w-fit h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn duration-200 ease-in-out"
+                          class="w-1/2 {% if link.links != blank -%}mobile-icon flex{% else %}hidden{%- endif %} dropdown-icon rotate-[-90deg] xl:rotate-0 w-fit h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn"
                         >
                           {%- render 'icon-arrow',
                             class: 'nav-arrow w-4 xl:w-5 h-auto ml-0 stroke ease-in-out duration-300 xl:translate-x-10 rotate-90
@@ -1348,6 +1348,14 @@
   const searchBar = document.getElementById('search-bar');
   const searchClose = document.getElementById('close-btn');
   const header = document.querySelector('header');
+  
+  function setSearchHeight(searchBarHeight){
+    if(!searchBar.classList.contains("el-hidden")){
+            header.style.setProperty("--headerBgHeight",`calc(100% + ${searchBarHeight}px)`)
+          }else{
+            header.style.setProperty("--headerBgHeight",`100%`)
+          }
+  }
 
   if (searchIcon) {
     // Add a click event listener to the search icon
@@ -1357,11 +1365,7 @@
         searchBar.classList.toggle('el-hidden');
         if(header.classList.contains("header_full")){
           let searchBarHeight = searchBar.querySelector(".search_inner").offsetHeight
-          if(!searchBar.classList.contains("el-hidden")){
-            header.style.setProperty("--headerBgHeight",`calc(100% + ${searchBarHeight}px)`)
-          }else{
-            header.style.setProperty("--headerBgHeight",`100%`)
-          }
+          setSearchHeight(searchBarHeight)
         }
         header.classList.remove('hamburger-active');
         header.classList.toggle('search-active');
@@ -1412,6 +1416,8 @@
         searchBar.classList.remove('search--empty');
         if(header.classList.contains("header_full")){
           searchBar.querySelector(".search_inner").style.background = `transparent`
+          let searchBarHeight = searchBar.querySelector(".search_inner").offsetHeight
+          setSearchHeight(searchBarHeight)
         }
       }     
     });

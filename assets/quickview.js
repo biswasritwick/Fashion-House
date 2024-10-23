@@ -140,7 +140,8 @@ async function quickView(product_handle) {
   } else {
     newTitle = product.title;
   }
-  title.innerText = newTitle;
+  title.setAttribute("href", product.url)
+  title.innerText = newTitle
   quantity.setAttribute("max", 100);
   function removeTags(str) {
     if (str === null || str === "") return false;
@@ -220,14 +221,13 @@ async function quickView(product_handle) {
 
 document
 .querySelectorAll("#quickview_options .product_options_list fieldset ul li:first-child").forEach(item=>{
-  item.querySelector("input").click();
+  let radio = item.querySelector("input[type='radio']");
+  radio.click();
+  variantSelectUpdate(radio)
 })
 
-  document
-    .querySelectorAll("#quickview_options input[type='radio']")
-    .forEach((radio) => {
-      radio.addEventListener("change", () => {
-        let selectedOptions = [];
+function variantSelectUpdate(radio){
+  let selectedOptions = [];
 
         document
           .querySelectorAll("#quickview_options input[type='radio']:checked")
@@ -312,6 +312,13 @@ document
           buy.querySelector(".text").textContent = "Out of Stock";
           buy.disabled = true;
         }
+}
+
+  document
+    .querySelectorAll("#quickview_options input[type='radio']")
+    .forEach((radio) => {
+      radio.addEventListener("change", () => {
+        variantSelectUpdate(radio);
       });
     });
   document

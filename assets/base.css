@@ -1389,13 +1389,30 @@ button.border {
 	border-radius: var(--button-radius);
 }
 
-.menu-link .link_text {
+.menu-link .link_text{
 	transform-origin: bottom;
 	transform: translateY(15rem);
 }
 
+.menu-link .link_text span{
+	transition: .5s ease;
+	transition-delay: .5s !important;
+}
+
+.menu-link ~ img{
+	opacity: 0;
+	transform: translateX(60px);
+	transition: .5s ease !important;
+	transition-delay: .5s !important;
+}
+
 .hamburger-active .menu-link .link_text {
 	transform: translateY(0);
+}
+
+.hamburger-active .menu-link ~ img{
+	opacity: 1;
+	transform: translateX(0);
 }
 
 input[type="checkbox"]:focus,
@@ -1485,12 +1502,10 @@ input[type="radio"]:focus {
 }
 
 header.header_full .search_bar_main.el-hidden .search_inner {
-	transform: scale(.95);
 	opacity: 0;
 }
 
 header.header_full .search_bar_main:not(.el-hidden) .search_inner {
-	transform: scale(1);
 	opacity: 1;
 	transition: .7s ease-in-out;
 	transition-delay: .5s !important;
@@ -1569,6 +1584,8 @@ header.header_container .search_bar_main .search_inner {
 
 #quickView .product_title {
 	font-size: 2rem !important;
+	font-family: var(--header-font-family) !important;
+	line-height: 1.2 !important;
 }
 
 #quickView .quickbar {
@@ -1823,6 +1840,11 @@ header.header_container .search_bar_main .search_inner {
 
 #sidebar_inner {
 	max-height: 100vh;
+}
+
+#sidebar_inner.header_sticky_sidebar{
+	top: 120px !important;
+	max-height: calc(100vh - 120px) !important;
 }
 
 @media screen and (max-width: 1024px) {

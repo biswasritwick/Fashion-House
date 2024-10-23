@@ -324,11 +324,10 @@ addToCartForms.forEach((form) => {
 
     await cartFunctions();
 
-    document.querySelector("#cartDrawer").classList.add("cart_active");
     let html = document.querySelector("html");
-
-    if (form.closest("#quickView")) {
-      form.closest("#quickView").classList.remove("quickview_active");
+    
+    if (!form.closest("#quickView")) {
+      document.querySelector("#cartDrawer").classList.add("cart_active");
     }
   });
 });
