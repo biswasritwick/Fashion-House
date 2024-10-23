@@ -134,8 +134,8 @@ document.querySelectorAll(".trash-item").forEach(remove => {
       id: key,
       quantity: 0
     }).then(res => {
-      console.log(res.data.items,key)
-      if (res.data.items.length === 0) {
+      let newCount = res.data.items.length - 1
+      if (newCount === 0) {
         document.querySelector(".cart-header").remove();
         document.querySelector(".cart-form-main").remove();
         document.querySelector(".cart-empty").style.display = "flex";
@@ -215,7 +215,8 @@ function changeItemQuantity(key, quantity) {
     id: key,
     quantity
   }).then(res => {
-    if (res.data.items.length === 0) {
+    let newCount = res.data.items.length - 1
+    if (newCount === 0) {
       document.querySelector(".cart-header").remove();
       document.querySelector(".cart-form-main").remove();
       document.querySelector(".cart-empty").style.display = "flex";
