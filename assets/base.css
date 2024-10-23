@@ -74,7 +74,9 @@ html:has(header.hamburger-active) body {
 	border: 1px solid var(--body-background) !important;
 }
 
-
+.global-style1 .sticky_div.sticky-active .hamburger-active #nav_mobile_btn {
+	border: 1px solid var(--global-border-color) !important;
+}
 
 * {
 	margin: 0;
@@ -413,6 +415,14 @@ select {
 	padding: 10px 15px !important;
 	border-radius: var(--input-field-border-radius) !important;
 	border-color: var(--form-border-color);
+}
+
+.global-style1 input:not([type="number"],.global-style1 header [type="range"]),
+.global-style1 header select {
+	height: 50px;
+	padding: 10px 15px !important;
+	border-radius: var(--input-field-border-radius) !important;
+	border-color: transparent;
 }
 
 textarea {
@@ -888,7 +898,7 @@ header.hamburger-active #nav_link_list {
 	content: "";
 	left: 0;
 	top: 0;
-	height: var(--headerBgHeight,100%);
+	height: var(--headerBgHeight, 100%);
 	width: 100%;
 	background-repeat: no-repeat;
 	background-size: cover;
@@ -1377,6 +1387,14 @@ button.border {
 	background-color: var(--secondary-btn-hover) !important;
 }
 
+.global-style1 .btn-secondary:hover .overlay {
+	background-color: var(--secondary-btn-bg) !important;
+}
+
+.global-style1 .btn-secondary:hover .text {
+	opacity: 0.8;
+}
+
 .btn-secondary svg.stroke path {
 	stroke: var(--secondary-btn-text) !important;
 }
@@ -1562,6 +1580,7 @@ header.header_container .search_bar_main .search_inner {
 	overflow: visible;
 	padding: 0;
 	font-size: 0 !important;
+	border: 1px solid #adadad69 !important;
 }
 
 #quickView .color_input.default_color {
@@ -1839,7 +1858,8 @@ header.header_container .search_bar_main .search_inner {
 }
 
 #sidebar_inner {
-	max-height: 100vh;
+	max-height: calc(100vh - 20px);
+	padding-bottom: 20px;
 }
 
 #sidebar_inner.header_sticky_sidebar{
@@ -1851,6 +1871,24 @@ header.header_container .search_bar_main .search_inner {
 	#sidebar_inner {
 		max-height: 100%;
 	}
+}
+
+#sidebar_inner::-webkit-scrollbar {
+	width: 6px;
+}
+
+.shop-filter svg path {
+	fill: none !important;
+}
+
+#sidebar_inner::-webkit-scrollbar-thumb {
+	background: #232E33;
+	border-radius: 6px;
+	border: 1.5px solid #fff;
+}
+
+#sidebar_inner:hover::-webkit-scrollbar-thumb {
+	border: 1px solid #fff;
 }
 
 .sidebar-active {
@@ -2039,6 +2077,14 @@ header.header_container .search_bar_main .search_inner {
 	background-color: var(--global-font-color) !important;
 }
 
+.checkbox-filter:has(input:disabled) span,
+.checkbox-filter:has(input:disabled) label,
+.checkbox-filter:has(input:disabled) {
+	opacity: 0.5;
+	text-decoration: line-through;
+	border-color: 1px solid #dddddd8a !important;
+}
+
 .filter-check-box input:checked~span svg {
 	opacity: 1;
 }
@@ -2225,6 +2271,11 @@ svg.prev-arrow {
 .product_item_main .product-title {
 	font-size: var(--product-item-font-size) !important;
 	font-weight: 400 !important;
+}
+
+
+.product-block-wrapper {
+	margin: 5px;
 }
 
 .product_item_main .product_option::-webkit-scrollbar {

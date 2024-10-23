@@ -42,13 +42,18 @@
 }
 
 .search_filter_modal .checkbox-input {
-	width: 26px;
+	width: 30px;
 	display: inline-flex;
-	height: 26px;
+	height: 30px;
 	justify-content: center;
 	align-items: center;
 	border: 1px solid var(--form-border-color);
 	position: relative;
+	border-radius: 3px;
+}
+
+.search_filter_modal .checkbox-input:has(input:checked) {
+	border: 0px solid transparent;
 	border-radius: 3px;
 }
 
@@ -57,6 +62,7 @@
 	display: inline-flex;
 	height: 20px;
 	overflow: hidden;
+	border: 2px solid var(--global-border-color);
 }
 
 #search_filters .color-swatch .checkbox-input span:before {
@@ -66,7 +72,7 @@
 	background-color: var(--global-font-color);
 	position: absolute;
 	left: 24%;
-	bottom: -8px;
+	bottom: -10px;
 	transition: 0.3s ease;
 	display: none;
 }
@@ -112,7 +118,8 @@
 
 
 
-.search_filter_modal .filter-active {
+.search_filter_modal .filter-active,
+.filter_val {
 	width: fit-content;
 
 	a {
@@ -124,7 +131,7 @@
 .search_filter_modal .filter_remove {
 	display: flex;
 	flex-direction: row;
-	gap: 6px;
+	gap: 8px 6px;
 	flex-wrap: wrap;
 }
 
@@ -163,13 +170,8 @@
 	background-color: #c4c4c4;
 }
 
-.search_filter_modal .checkbox-input input:checked~svg {
+.checkbox-input input:checked~svg {
 	opacity: 1;
-}
-
-.search_filter_modal .checkbox-filter:has(input:disabled) span {
-	opacity: 0.5;
-	text-decoration: line-through;
 }
 
 .search_filter_modal .close-sidebar svg {
@@ -241,6 +243,12 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 16px 12px;
+}
+
+#search_filters ul.filter-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 22px 12px;
 }
 
 #search_filters input {

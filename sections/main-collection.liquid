@@ -92,88 +92,90 @@
               {% render 'icon-close-thin', class: 'w-[20px] h-[20px]' %}
             </button>
           </div>
-          <div
-            class="pt-6 w-full"
-            x-data="
-                             {
-                               loading: false,
-                               filterCollection(event){
-                                  let handle = event.target.getAttribute('data-handle')
-                                  fetch('/collections/' + handle)
-                     .then(response => response.text())
-                     .then(data => {
-                      let html_div = document.createElement('div');
-                      html_div.innerHTML = data;
-                      let html_dom = html_div.querySelector('#productGridContainer').innerHTML;
-                      let html_banner = html_div.querySelector('#productBanner').innerHTML;
-                      let html_filter = html_div.querySelector('#collection_filter_main').innerHTML;
-                      let title = html_div.querySelector('#collectionTitle').innerHTML;
-                      document.querySelector('#productGridContainer').innerHTML = html_dom;
-                      document.querySelector('#productBanner').innerHTML = html_banner;
-                      document.querySelector('#collection_filter_main').innerHTML = html_filter;
-                      document.querySelector('#collectionTitle').innerHTML = title;
-                      history.replaceState(null,null, '/collections/' + handle);
-                      filterRange();
-                      document.querySelectorAll('.filter-check-box').forEach(button => {
-                        button.setAttribute('tabindex', 0)
-                      });
-                      filterButtonClick();
-                      document.querySelectorAll('#productGridContainer .quick_view_btn').forEach((btn,index)=>{
-               btn.addEventListener('click',(e)=>{
-                 let quickViewModal = document.querySelector('#quickView')
-               let product = btn.getAttribute('data-handle')
-               if(product){
-                   quickViewModal.classList.add('quickview_active')
-                   quickView(product)
-               }
-               })
-              })
-                     })
-                     .catch(error => console.log('Error:', error))
-                     .finally(() => loading = false)
+          <div class="cont mt-4">
+            {% render 'filter-options' %}
+            <div
+              class="pt-6 w-full"
+              x-data="
+                               {
+                                 loading: false,
+                                 filterCollection(event){
+                                    let handle = event.target.getAttribute('data-handle')
+                                    fetch('/collections/' + handle)
+                       .then(response => response.text())
+                       .then(data => {
+                        let html_div = document.createElement('div');
+                        html_div.innerHTML = data;
+                        let html_dom = html_div.querySelector('#productGridContainer').innerHTML;
+                        let html_banner = html_div.querySelector('#productBanner').innerHTML;
+                        let html_filter = html_div.querySelector('#collection_filter_main').innerHTML;
+                        let title = html_div.querySelector('#collectionTitle').innerHTML;
+                        document.querySelector('#productGridContainer').innerHTML = html_dom;
+                        document.querySelector('#productBanner').innerHTML = html_banner;
+                        document.querySelector('#collection_filter_main').innerHTML = html_filter;
+                        document.querySelector('#collectionTitle').innerHTML = title;
+                        history.replaceState(null,null, '/collections/' + handle);
+                        filterRange();
+                        document.querySelectorAll('.filter-check-box').forEach(button => {
+                          button.setAttribute('tabindex', 0)
+                        });
+                        filterButtonClick();
+                        document.querySelectorAll('#productGridContainer .quick_view_btn').forEach((btn,index)=>{
+                 btn.addEventListener('click',(e)=>{
+                   let quickViewModal = document.querySelector('#quickView')
+                 let product = btn.getAttribute('data-handle')
+                 if(product){
+                     quickViewModal.classList.add('quickview_active')
+                     quickView(product)
+                 }
+                 })
+                })
+                       })
+                       .catch(error => console.log('Error:', error))
+                       .finally(() => loading = false)
+                                 }
                                }
-                             }
-            "
-          >
-            {% render 'loader' %}
-            <form
-              name="filter-collection"
-              id="filter_by_collection"
-              class="relative z-10"
+              "
             >
-              <fieldset>
-                <legend class="flex items-center justify-between">
-                  <div>
-                    <span class="font-semibold">{{ 'main-collection.filter_collection' | t }}</span>
-                  </div>
-                </legend>
+              {% render 'loader' %}
+              <form
+                name="filter-collection"
+                id="filter_by_collection"
+                class="relative z-10"
+              >
+                <fieldset>
+                  <legend class="flex items-center justify-between">
+                    <div>
+                      <span class="font-semibold">{{ 'main-collection.filter_collection' | t }}</span>
+                    </div>
+                  </legend>
 
-                <div>
-                  <ul class="flex flex-col gap-[20px] my-[20px] flex-wrap">
-                    {% for collection in collections %}
-                      {% if collection.products.size > 0 %}
-                        <li class="flex items-center gap-[20px] relative radio-filter">
-                          <div class="filter-check-box">
-                            <input
-                              type="radio"
-                              name="collection_filter"
-                              @change="filterCollection($event)"
-                              value="{{ collection.url }}"
-                              id="{{ collection.title }}"
-                              data-handle="{{ collection.handle }}"
-                            >
-                            <span>{% render 'icon-check' %}</span>
-                          </div>
-                          <label for="{{ collection.title }}">{{ collection.title }}</label>
-                        </li>
-                      {% endif %}
-                    {% endfor %}
-                  </ul>
-                </div>
-              </fieldset>
-            </form>
+                  <div>
+                    <ul class="flex flex-col gap-[20px] my-[20px] flex-wrap">
+                      {% for collection in collections %}
+                        {% if collection.products.size > 0 %}
+                          <li class="flex items-center gap-[20px] relative radio-filter">
+                            <div class="filter-check-box">
+                              <input
+                                type="radio"
+                                name="collection_filter"
+                                @change="filterCollection($event)"
+                                value="{{ collection.url }}"
+                                id="{{ collection.title }}"
+                                data-handle="{{ collection.handle }}"
+                              >
+                              <span>{% render 'icon-check' %}</span>
+                            </div>
+                            <label for="{{ collection.title }}">{{ collection.title }}</label>
+                          </li>
+                        {% endif %}
+                      {% endfor %}
+                    </ul>
+                  </div>
+                </fieldset>
+              </form>
+            </div>
           </div>
-          {% render 'filter-options' %}
         </div>
       </div>
     </aside>
