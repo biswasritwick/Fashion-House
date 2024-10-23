@@ -69,7 +69,7 @@
     <div class="filter-footer mb-[40px]">
       <p>
         <a
-          class="filter_clear font-semibold mb-2"
+          class="filter_clear font-semibold mb-4"
           href="{{ routes.search_url }}?sort_by={{ search.sort_by }}&q={{ search.terms }}"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
@@ -129,6 +129,7 @@
                       {%- endif %}
                       {% if filter.true_value.count == 0 and filter.true_value.active == false -%}
                         disabled
+                        aria-disabled="true"
                       {%- endif -%}
                     >
                     i
@@ -150,6 +151,7 @@
                       {%- endif %}
                       {% if filter.false_value.count == 0 and filter.false_value.active == false -%}
                         disabled
+                        aria-disabled="true"
                       {%- endif %}
                     >
                     i
@@ -193,6 +195,7 @@
                         {%- endif %}
                         {% if filter_value.count == 0 and filter_value.active == false -%}
                           disabled
+                          aria-disabled="true"
                         {%- endif %}
                       >
                       {% if filter.label == 'Color' %}
