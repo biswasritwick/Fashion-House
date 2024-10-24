@@ -103,7 +103,7 @@
           {% when 'form' %}
             <div
               {{ block.shopify_attributes }}
-              class="w-full login_form flex justify-center items-center z-20 {% if section.settings.theme_value == 'style_1' %} p-10 {% else %} py-10 {% endif %}"
+              class="w-full login_form flex justify-center items-center z-20 {% if section.settings.theme_value == 'style_1' %} p-0 lg:p-10 {% else %} py-10 {% endif %}"
             >
               <div class="w-full relative overflow-hidden max-w-[760px] mx-auto py-10 px-5" id="login_form">
                 {% if section.settings.theme_value == 'style_2' %}
