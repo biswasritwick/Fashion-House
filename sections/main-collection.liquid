@@ -42,6 +42,27 @@
     .sidebar.sidebar-active{
     height: 100vh !important;
   }
+
+  .sidebar.sidebar-active:before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #00000029;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px);
+  }
+
+  html:has(.sidebar-active) body{
+    overflow: hidden;
+  }
+
+  .sidebar.sidebar-active #sidebar_inner{
+    width: 450px;
+    height: 100%;
+  }
+
   #sidebar_inner.header_sticky_sidebar{
     max-height:100vh !important;
     top:0 !important;
@@ -81,7 +102,10 @@
       class="sidebar sidebar-hidden scrollbar-none z-10 h-auto duration-500 ease-in-out flex-shrink-0"
       style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
     >
-      <div class="w-full h-fit overflow-y-auto sticky left-0 top-[20px] z-10 p-5 xl:p-0 {% if template.name == 'collection' and request.path != routes.all_products_collection_url %}header_sticky_sidebar{% endif %}" id="sidebar_inner">
+      <div
+        class="w-full lg:h-fit h-full overflow-y-auto sticky left-0 top-[20px] z-10 p-5 xl:p-0 {% if template.name == 'collection' and request.path != routes.all_products_collection_url %}header_sticky_sidebar{% endif %}"
+        id="sidebar_inner"
+      >
         <div class="filter_inner !w-full flex flex-col gap-7 h-full overflow-y-auto overflow-x-hidden xl:overflow-y-visible !items-start scrollbar-none pr-0 lg:pr-5">
           <div class="sidebar-title flex items-center justify-between w-full z-40 -mb-5">
             <p class="flex items-center gap-2 !text-lg font-semibold">

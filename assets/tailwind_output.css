@@ -2029,10 +2029,6 @@ video {
   max-height: 500px;
 }
 
-.max-h-\[55vh\] {
-  max-height: 55vh;
-}
-
 .max-h-\[5rem\] {
   max-height: 5rem;
 }
@@ -3384,6 +3380,10 @@ video {
 
 .overflow-x-clip {
   overflow-x: clip;
+}
+
+.overflow-y-clip {
+  overflow-y: clip;
 }
 
 .overflow-y-visible {
@@ -4792,6 +4792,10 @@ video {
   font-size: 14px;
 }
 
+.text-\[16px\] {
+  font-size: 16px;
+}
+
 .text-\[2\.75rem\] {
   font-size: 2.75rem;
 }
@@ -4963,6 +4967,10 @@ video {
 
 .leading-tight {
   line-height: 1.25;
+}
+
+.\!leading-normal {
+  line-height: 1.5 !important;
 }
 
 .tracking-\[0em\] {
@@ -5941,6 +5949,10 @@ video {
     overflow: auto;
   }
 
+  .sm\:overflow-y-auto {
+    overflow-y: auto;
+  }
+
   .sm\:border-r {
     border-right-width: 1px;
   }
@@ -6094,6 +6106,10 @@ video {
     margin-top: 1.25rem;
   }
 
+  .md\:mt-0 {
+    margin-top: 0px;
+  }
+
   .md\:block {
     display: block;
   }
@@ -6162,16 +6178,20 @@ video {
     max-height: 420px;
   }
 
-  .md\:max-h-\[47vh\] {
-    max-height: 47vh;
-  }
-
   .md\:max-h-\[500px\] {
     max-height: 500px;
   }
 
   .md\:max-h-\[80px\] {
     max-height: 80px;
+  }
+
+  .md\:max-h-\[\] {
+    max-height: ;
+  }
+
+  .md\:max-h-full {
+    max-height: 100%;
   }
 
   .md\:w-24 {
@@ -6323,12 +6343,24 @@ video {
     row-gap: 2.5rem;
   }
 
+  .md\:overflow-auto {
+    overflow: auto;
+  }
+
   .md\:overflow-hidden {
     overflow: hidden;
   }
 
   .md\:overflow-visible {
     overflow: visible;
+  }
+
+  .md\:overflow-y-auto {
+    overflow-y: auto;
+  }
+
+  .md\:overflow-y-hidden {
+    overflow-y: hidden;
   }
 
   .md\:overflow-y-visible {
@@ -6688,16 +6720,17 @@ video {
     height: auto;
   }
 
+  .lg\:h-fit {
+    height: -moz-fit-content;
+    height: fit-content;
+  }
+
   .lg\:h-full {
     height: 100%;
   }
 
   .lg\:max-h-\[50rem\] {
     max-height: 50rem;
-  }
-
-  .lg\:max-h-\[55vh\] {
-    max-height: 55vh;
   }
 
   .lg\:max-h-\[560px\] {
@@ -7538,10 +7571,6 @@ video {
 
   .\32xl\:h-full {
     height: 100%;
-  }
-
-  .\32xl\:max-h-\[65vh\] {
-    max-height: 65vh;
   }
 
   .\32xl\:w-4\/5 {

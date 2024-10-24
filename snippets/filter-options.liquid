@@ -116,7 +116,7 @@
                 <ul class="flex {% if filter.label == 'Color' %}flex-row gap-x-[14px] gap-y-[20px]{% else %} flex-col gap-[20px] {% endif %} my-[20px] flex-wrap ">
                   {%- for filter_value in filter.values -%}
                     <li
-                      class="relative flex items-center {% if filter.label == "Color" %} color-swatch {% else %}checkbox-filter{% endif %}"
+                      class="relative flex items-center gap-3 {% if filter.label == "Color" %} color-swatch {% else %}checkbox-filter{% endif %}"
                     >
                       {% assign color_swatch = filter_value.label | replace: ' ', '_' | append: '.jpg' %}
                       <div class="filter-check-box">
@@ -244,7 +244,7 @@
       {%- endfor -%}
     </div>
 
-    <div class="flex flex-col gap-4 items-center px-5 py-3 mb-5 lg:mb-10 lg:px-0 filter_clear">
+    <div class="flex flex-col gap-4 items-center py-3 mb-5 lg:mb-10 lg:px-0 filter_clear {%  if settings.theme_style == 'style2' %} px-5 {% endif %}">
       <a
         rel="nofollow"
         href="{{ routes.all_products_collection_url }}?sort_by={{ collection.sort_by }}"

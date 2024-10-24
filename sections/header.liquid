@@ -1405,6 +1405,7 @@
         timer = setTimeout(fetchPredictiveSearch, 1000);
         document.getElementById('search_results').style.marginTop = '40px';
         document.getElementById('search_results').style.transform = 'scaleY(1)'; 
+        document.getElementById('search_results').classList.add('open');
         if(header.classList.contains("header_full")){
           searchBar.querySelector(".search_inner").style.background = `{{ section.settings.header_accent }}`
         }       
@@ -1412,6 +1413,7 @@
         document.getElementById('search_results').style.marginTop = '0px';
         document.getElementById('search_results').style.transform = 'scaleY(0)';
         document.getElementById('search_results').innerHTML = '';
+        document.getElementById('search_results').classList.remove('open');
         searchBar.classList.remove('searching');
         searchBar.classList.remove('search--empty');
         if(header.classList.contains("header_full")){

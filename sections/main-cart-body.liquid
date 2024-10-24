@@ -1,57 +1,57 @@
 {% style %}
-    .active{
-     height: auto;
+      .active{
+       height: auto;
+      }
+      .accordian-content{
+        border-bottom-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+      }
+      .rotate{
+        transform :rotate(45deg);
+      }
+      .empty-cart{
+        margin-top:{{ section.settings.section_margin_top }}px;
+        margin-bottom: {{ section.settings.section_margin_bottom }}px;
+      }
+
+      .icon-div svg path{
+        fill:var(--global-font-color);
+      }
+
+      .overflow-y-scroll::-webkit-scrollbar {
+      width: 5px;
+      border-radius: 20px;
     }
-    .accordian-content{
-      border-bottom-left-radius: 6px;
-      border-bottom-right-radius: 6px;
-    }
-    .rotate{
-      transform :rotate(45deg);
-    }
-    .empty-cart{
-      margin-top:{{ section.settings.section_margin_top }}px;
-      margin-bottom: {{ section.settings.section_margin_bottom }}px;
+
+    /* Track */
+    .overflow-y-scroll::-webkit-scrollbar-track {
+      background: #f2f2f2;
     }
 
-    .icon-div svg path{
-      fill:var(--global-font-color);
+    /* Handle */
+    .overflow-y-scroll::-webkit-scrollbar-thumb {
+      background: #666666;
     }
 
-    .overflow-y-scroll::-webkit-scrollbar {
-    width: 5px;
-    border-radius: 20px;
-  }
+    /* Handle on hover */
+    .overflow-y-scroll::-webkit-scrollbar-thumb:hover {
+      background: #777777;
+    }
+    span.cart-payment-bullets svg path{
+      stroke: none !important;
+    }
 
-  /* Track */
-  .overflow-y-scroll::-webkit-scrollbar-track {
-    background: #f2f2f2;
-  }
-
-  /* Handle */
-  .overflow-y-scroll::-webkit-scrollbar-thumb {
-    background: #666666;
-  }
-
-  /* Handle on hover */
-  .overflow-y-scroll::-webkit-scrollbar-thumb:hover {
-    background: #777777;
-  }
-  span.cart-payment-bullets svg path{
-    stroke: none !important;
-  }
-
-  #cartNote{
-    width: 100%;
-    max-width: 435px;
-    height: 170px;
-    resize: none;
-  }
-  @media screen and (max-width: 639px) {
     #cartNote{
-    max-width: 100%;
+      width: 100%;
+      max-width: 435px;
+      height: 170px;
+      resize: none;
+    }
+    @media screen and (max-width: 639px) {
+      #cartNote{
+      max-width: 100%;
+    }
   }
-}
 {% endstyle %}
 
 <section class="cart_main_sec my-[40px]">
@@ -94,7 +94,7 @@
         <div class="flex flex-col gap-5 lg:gap-10 w-full">
           <!-- products -->
           <div class="w-full {% if settings.container == 'boxed' %} container {% else %} container-fluid px-0 {% endif %} mx-auto">
-            <div class="sm:max-h-[500px] overflow-y-auto">
+            <div class="max-h-[500px] md:max-h-full overflow-y-scroll md:overflow-y-hidden h-full">
               <table
                 id="cart_table"
                 class="w-full"
@@ -112,7 +112,7 @@
                   {% for item in cart.items %}
                     <tr
                       class="cart-item-main border-t global_border_color"
-                      data-key="{{ item.variant_id }}"       
+                      data-key="{{ item.variant_id }}"
                     >
                       <td class="flex gap-3 relative p-5">
                         <figure class="relative">
@@ -250,16 +250,16 @@
                           </div>
                         </div>
                       </td>
-                      <td class="p-5">
-                        <div class="line_item_price  text-[1.125rem]">
-                          <span class="xl:hidden">
-                            {{- 'main-cart-body.total' | t -}}
-                            :</span
-                          >
+                      <td class="p-5 mt-4 md:mt-0 gap-2 total-div">
+                        <span class="xl:hidden font-bold text-[16px] !leading-normal">
+                          {{- 'main-cart-body.total' | t -}}
+                          :
+                        </span>
+                        <div class="line_item_price text-[1.125rem] !leading-normal">
                           {{- item.final_price | money }}
                         </div>
                       </td>
-                      <td class="p-5">
+                      <td class="p-5 mt-4 md:mt-0">
                         <div class="flex justify-end trash-item">
                           <a
                             href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
