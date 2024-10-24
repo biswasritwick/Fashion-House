@@ -76,6 +76,8 @@
        document.querySelector('#productGridContainer').innerHTML = html_dom;
          let html_filter = html_div.querySelector('#collection_filter_form').innerHTML;
        document.querySelector('#collection_filter_form').innerHTML = html_filter;
+       let html_filter_collection = html_div.querySelector('#filter_by_collection').innerHTML;
+       document.querySelector('#filter_by_collection').innerHTML = html_filter_collection;
        history.replaceState(null, null, '?' + queryString);
        document.querySelectorAll('#productGridContainer .quick_view_btn').forEach((btn,index)=>{
         btn.addEventListener('click',(e)=>{

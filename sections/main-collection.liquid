@@ -109,10 +109,12 @@
                         let html_dom = html_div.querySelector('#productGridContainer').innerHTML;
                         let html_banner = html_div.querySelector('#productBanner').innerHTML;
                         let html_filter = html_div.querySelector('#collection_filter_main').innerHTML;
+                        let html_filter_collection = html_div.querySelector('#filter_by_collection').innerHTML;
                         let title = html_div.querySelector('#collectionTitle').innerHTML;
                         document.querySelector('#productGridContainer').innerHTML = html_dom;
                         document.querySelector('#productBanner').innerHTML = html_banner;
                         document.querySelector('#collection_filter_main').innerHTML = html_filter;
+                        document.querySelector('#filter_by_collection').innerHTML = html_filter_collection;
                         document.querySelector('#collectionTitle').innerHTML = title;
                         history.replaceState(null,null, '/collections/' + handle);
                         filterRange();
