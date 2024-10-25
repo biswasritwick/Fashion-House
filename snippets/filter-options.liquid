@@ -141,7 +141,7 @@
                           {% endif -%}
                           data-val="{{ color_swatch }}"
                         >
-                          {%- render 'icon-check', class: 'w-3 h-3' -%}
+                          {%- render 'icon-check' -%}
                         </span>
                       </div>
 
@@ -281,7 +281,7 @@
                 href="{{ filter_value.url_to_remove }}"
               >
                 {{ filter_value.label }}
-                {% render 'icon-close', class: 'w-3 h-3' %}
+                {% render 'icon-close' %}
               </a>
             {%- endfor -%}
           {%- endif -%}

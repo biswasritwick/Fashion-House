@@ -119,7 +119,7 @@
               {% render block %}
             {% else %}
 
-          {% endcase %} 
+          {% endcase %}
         {% endfor %}
         <div class="w-full sm:max-w-[320px] xl:mx-0 mx-auto relative">
           <p class="font-bold">Subscribe to our newsletter</p>
@@ -331,7 +331,7 @@
               {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
                 <li class="modal-body">
                   <localization-form class="relative z-[299] w-[250px] inline-block rounded-md">
-                    {% form 'localization', id: 'modal_localization_form' %}
+                    {% form 'localization', id: 'local_countries_footer' %}
                       <div class="disclosure mx-auto lg:mx-0 select relative z-[99]">
                         <button
                           type="button"
@@ -380,7 +380,7 @@
               {% if localization.available_languages.size > 1 %}
                 <li class="modal-body relative z-[299]">
                   <localization-form class="w-[250px] inline-block rounded-md">
-                    {% form 'localization' %}
+                    {% form 'localization', id: 'local_languages_footer' %}
                       <div class="disclosure select relative z-[99]">
                         <button
                           type="button"

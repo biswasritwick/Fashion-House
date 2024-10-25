@@ -122,7 +122,6 @@
                   class: 'flex flex-col my-[20px] w-full px-[1px]'
                 -%}
                   {% if form.errors -%}
-                    flex flex-col my-[20px] w-full
                     <span class="mb-[20px] error_main">
                       {{ form.errors | default_errors }}
                     </span>
@@ -380,5 +379,4 @@
   }
 
   toggle.addEventListener('click', togglePassword, false);
-  passwordInput.addEventListener('keyup', checkInput, false);
 {% endjavascript %}
