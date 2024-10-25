@@ -133,9 +133,8 @@ document.querySelectorAll(".trash-item").forEach(remove => {
     axios.post("/cart/change.js", {
       id: key,
       quantity: 0
-    }).then(res => {
-      let newCount = res.data.items.length - 1
-      if (newCount === 0) {
+    }).then(res => {      
+      if (res.data.items.length === 0) {
         document.querySelector(".cart-header").remove();
         document.querySelector(".cart-form-main").remove();
         document.querySelector(".cart-empty").style.display = "flex";
@@ -215,8 +214,7 @@ function changeItemQuantity(key, quantity) {
     id: key,
     quantity
   }).then(res => {
-    let newCount = res.data.items.length - 1
-    if (newCount === 0) {
+    if (res.data.items.length === 0) {
       document.querySelector(".cart-header").remove();
       document.querySelector(".cart-form-main").remove();
       document.querySelector(".cart-empty").style.display = "flex";

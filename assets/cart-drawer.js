@@ -89,8 +89,7 @@ async function cartFunctions() {
           quantity: 0,
         })
         .then((res) => {
-          let newCount = res.data.items.length - 1
-          if (newCount === 0) {
+          if (res.data.items.length === 0) {
             document.querySelector(".cart-drawer-header").remove();
             document.querySelector(".cart-drawer-form").remove();
             cartCountUpdate(res.data.item_count);
@@ -220,8 +219,7 @@ async function cartFunctions() {
         }
 
         freeDeliveryDrawer(res.data.total_price, format);
-        let newCount = res.data.items.length - 1
-        if (newCount === 0) {
+        if (res.data.items.length === 0) {
           document.querySelector(".cart-drawer-header").remove();
           document.querySelector(".cart-drawer-form").remove();
           cartCountUpdate(res.data.item_count);
