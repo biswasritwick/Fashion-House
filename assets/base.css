@@ -693,7 +693,6 @@ svg path {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-
 	animation: hideSticky 0.7s ease 1 forwards;
 }
 
@@ -2308,21 +2307,13 @@ svg.prev-arrow {
 	object-fit: cover;
 }
 
-.product_images .product_images_col:first-child .product-single__media img {
+.product_images .product_images_col:first-child img {
 	animation: slide-in 0.6s ease-in-out forwards;
-}
-
-
-#product_main_right {
-	animation: fade-in 0.5s ease-in-out forwards;
-	animation-delay: 0.5s;
-	opacity: 0;
-	overflow-x: hidden;
 }
 
 @keyframes fade-in {
 	0% {
-		transform: translateX(-5%);
+		transform: translateX(-40px);
 		opacity: 0;
 	}
 
@@ -2334,7 +2325,7 @@ svg.prev-arrow {
 
 @keyframes slide-in {
 	0% {
-		transform: translateX(-10%);
+		transform: translateX(-40px);
 		opacity: 0;
 	}
 
