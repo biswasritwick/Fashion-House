@@ -62,6 +62,16 @@
         outline: none !important;
       }
 
+      .footer-padding{
+        padding: 0 {{ section.settings.footer_padding }}px;
+      }
+
+      @media screen and (max-width: 980px){
+        .footer-padding{
+          padding: calc({{ section.settings.footer_padding }}px / 2);
+        }
+      }
+
       input.newsletter-input:hover{
         outline: none;
         border-width: 0;

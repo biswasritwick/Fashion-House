@@ -52,6 +52,11 @@
 	border-radius: 3px;
 }
 
+.search_filter_modal .checkbox-input:has(input:checked) {
+	border: 0px solid transparent;
+	border-radius: 3px;
+}
+
 .search_filter_modal .checkbox-input:not(.color-input) {
 	width: 20px;
 	display: inline-flex;
@@ -111,7 +116,30 @@
 	}
 }
 
+.global-style2 .search_filter_modal .filter-active p {
+	width: fit-content;
+	padding: 0 10px;
+	border: 1px solid #95af5f;
+	background: #95af5f73;
+	border-radius: 20px;
+	font-size: 14px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	color: var(--title-text-color);
 
+	button.badge-btn {
+		width: 10px;
+		height: 10px;
+
+		svg {
+			height: 100%;
+			width: 100%;
+			object-fit: cover;
+		}
+	}
+}
 
 .search_filter_modal .filter-active,
 .filter_val {
@@ -242,6 +270,7 @@
 
 #search_filters ul.filter-list {
 	display: flex;
+	flex-direction: column;
 	flex-wrap: wrap;
 	gap: 22px 12px;
 }

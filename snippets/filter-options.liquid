@@ -1,47 +1,95 @@
 {%- style -%}
-  .range-input input {
-    -webkit-appearance: none;
-    background: none;
-    pointer-events: none;
-  }
+      .range-input input {
+        -webkit-appearance: none;
+        background: none;
+        pointer-events: none;
+      }
 
-  .range-input input[type='range']::-webkit-slider-thumb {
-    height: 23px;
-    width: 23px;
-    border-radius: 50%;
-    pointer-events: auto;
-    margin-top: -19px;
-    -webkit-appearance: none;
-    background-color: black;
-  }
+      .range-input input[type='range']::-webkit-slider-thumb {
+        height: 23px;
+        width: 23px;
+        border-radius: 50%;
+        pointer-events: auto;
+        margin-top: -19px;
+        -webkit-appearance: none;
+        background-color: black;
+      }
 
-  .filter_val {
-    width: fit-content;
-    padding: 0 10px;
-    border: 1px solid #858585;
-    background: #ededed;
-    border-radius: 20px;
-    font-size: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
+      .filter_val p button.badge-btn {
+        width: 10px;
+        height: 10px;
+      }
 
-  .filter_val:hover {
-    background-color: transparent;
-    border: 1px solid var(--primary-btn-bg);
-    color: var(--primary-btn-bg);
-  }
-
-  @media screen and (max-width: 980px) {
-    .filter_clear {
-      left: 0;
-      bottom: 0;
+      .filter_val p button.badge-btn  svg {
+      height: 100%;
       width: 100%;
-      z-index: 99;
-    }
-  }
+      object-fit: cover;
+      }
+
+      {%  if settings.theme_style == 'style2' %}
+        .filter_val p{
+        width: fit-content;
+        padding: 0 10px;
+        border: 1px solid #95af5f;
+        background: #95af5f73;
+        border-radius: 20px;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        color: var(--title-text-color);
+      }
+
+      .filter_val:hover p{
+        background-color: var(--theme-primary-color);
+        border: 1px solid var(--theme-primary-color);
+        color: #fff;
+      }
+
+      .filter_val:hover p .badge-btn svg path{
+        stroke: #fff;
+      }
+      {% else %}
+      .filter_val p{
+        width: fit-content;
+        padding: 0 10px;
+        border: 1px solid #858585;
+        background: #ededed;
+        border-radius: 20px;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .filter_val:hover p{
+        background-color: transparent;
+        border: 1px solid var(--primary-btn-bg);
+        color: var(--primary-btn-bg);
+      }
+      {% endif %}
+
+      span.price-min input:focus,
+      span.price-max input:focus {
+        border-width: 0px !important;
+      }
+      span.price-min input:hover,
+      span.price-max input:hover {
+        outline: 0px !important;
+        border: none !important;
+        border-inline: none !important;
+      }
+
+      @media screen and (max-width: 980px) {
+        .filter_clear {
+          left: 0;
+          bottom: 0;
+          width: 100%;
+          z-index: 99;
+        }
+      }
 {%- endstyle -%}
 <div
   id="collection_filter_main"
@@ -177,7 +225,7 @@
                       </div>
                     </div>
 
-                    <div class="flex justify-between items-center flex-wrap price-input gap-x-3">
+                    <div class="flex justify-between items-center flex-wrap price-input gap-3">
                       <span class="price-min">
                         <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px] overflow-hidden relative">
                           <div class="flex items-center justify-start">
@@ -269,8 +317,10 @@
                 rel="nofollow"
                 href="{{ filter_value.url_to_remove }}"
               >
-                {{ filter_value.label }}
-                {% render 'icon-close' %}
+                <p>
+                  {{ filter_value.label }}
+                  <button class="badge-btn">{% render 'icon-close' %}</button>
+                </p>
               </a>
             {%- endfor -%}
           {%- endif -%}

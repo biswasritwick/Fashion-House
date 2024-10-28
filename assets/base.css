@@ -397,6 +397,10 @@ form label {
 	margin-bottom: 16px !important;
 }
 
+.global-style2 .product-single-div>*.margin-sm {
+	margin-bottom: 24px !important;
+}
+
 .contain {
 	max-width: 1170px !important;
 }
@@ -615,7 +619,7 @@ header.header_container:after {
 	box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
 }
 
-header.header_container #search_results{
+header.header_container #search_results {
 	overflow-y: auto;
 	height: 100%;
 	transition: .5s ease;
@@ -1837,6 +1841,23 @@ header.header_container .search_bar_main .search_inner {
 	left: calc(100% + 14px);
 }
 
+
+/* Instagram */
+#insta_badge svg path {
+	stroke: transparent !important;
+}
+
+#insta_badge svg #text {
+	animation: badge_rotation 8s linear infinite;
+	transform-origin: center;
+}
+
+@keyframes badge_rotation {
+	100%{
+		transform: rotate(-360deg);
+	}
+}
+
 /* Zoom Image */
 
 .zoom-image img {
@@ -2681,14 +2702,14 @@ svg.prev-arrow {
 	width: calc(100% + 20px);
 	height: 1px;
 	/* z-index: -1; */
-	background-color: var(--form-border-color);
+	background-color: #828282;
 	transform: rotate(-154deg);
 	pointer-events: none;
 }
 
 .global-style2 .single-product-options .product_option .option_main.product-variant-option:not(.hasStock):has(input:checked):before,
 .global-style2 .single-product-options .product_option .option_main.color_swatch:not(.hasStock):has(input:checked) .label-inner:before {
-	background-color: var(--body-background);
+	background-color: #828282;
 }
 
 .product-variant-option input:hover~label {
