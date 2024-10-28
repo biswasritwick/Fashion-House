@@ -296,7 +296,7 @@
                         <span>{{ cart.currency.symbol }}</span>
 
                         <input
-                          class="text-end border-none outline-none !m-0 focus:!outline-none max-w-[80px]"
+                          class="text-end border-none outline-none !m-0 focus:!outline-none"
                           name="{{ filter.min_value.param_name }}"
                           id="Filter-{{ filter.min_value.param_name }}"
                           {% if filter.min_value.value -%}
@@ -325,7 +325,7 @@
                             {% if filter.max_value.value -%}
                               value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
                             {%- endif -%}
-                            class="border-none outline-none !m-0 focus:!outline-none max-w-[80px]"
+                            class="border-none outline-none !m-0 focus:!outline-none"
                             type="number"
                             @change="$dispatch('filter-updated')"
                             placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"

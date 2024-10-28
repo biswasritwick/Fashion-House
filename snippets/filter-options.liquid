@@ -34,17 +34,6 @@
     color: var(--primary-btn-bg);
   }
 
-  span.price-min input:focus,
-  span.price-max input:focus {
-    border-width: 0px !important;
-  }
-  span.price-min input:hover,
-  span.price-max input:hover {
-    outline: 0px !important;
-    border: none !important;
-    border-inline: none !important;
-  }
-
   @media screen and (max-width: 980px) {
     .filter_clear {
       left: 0;
@@ -190,12 +179,12 @@
 
                     <div class="flex justify-between items-center flex-wrap price-input gap-x-3">
                       <span class="price-min">
-                        <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
-                          <div class="flex items-center justify-between">
+                        <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px] overflow-hidden relative">
+                          <div class="flex items-center justify-start">
                             <span>{{ cart.currency.symbol }}</span>
 
                             <input
-                              class="text-end border-none outline-none !m-0 focus:!outline-none max-w-[80px]"
+                              class="text-end border-none outline-none !m-0 focus:!outline-none"
                               name="{{ filter.min_value.param_name }}"
                               id="Filter-{{ filter.min_value.param_name }}"
                               {% if filter.min_value.value -%}
@@ -214,8 +203,8 @@
                       <span class="price-max">
                         <div>
                           {% comment %} <label for="Filter-{{ filter.max_value.param_name }}">To:</label> {% endcomment %}
-                          <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
-                            <div class="flex items-center justify-between">
+                          <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px] overflow-hidden relative">
+                            <div class="flex items-center justify-start">
                               <span>{{ cart.currency.symbol }}</span>
 
                               <input
@@ -224,7 +213,7 @@
                                 {% if filter.max_value.value -%}
                                   value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
                                 {%- endif -%}
-                                class="border-none outline-none !m-0 focus:!outline-none max-w-[80px]"
+                                class="border-none outline-none !m-0 focus:!outline-none"
                                 type="number"
                                 @change="$dispatch('filter-updated')"
                                 placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
