@@ -176,8 +176,9 @@
             {%- if form.posted_successfully? -%}
               <p
                 id="Newsletter-success--{{ section.id }}"
-                class="w-full lg:text-left text-center"
+                class="w-full lg:text-left text-center inline-flex items-center gap-4"
               >
+              {% render 'icon-form-success' %}
                 {{ 'newsletter.success' | t }}
               </p>
             {%- endif -%}
