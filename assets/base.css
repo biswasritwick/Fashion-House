@@ -2162,7 +2162,7 @@ header.header_container .search_bar_main .search_inner {
 	z-index: 50;
 	align-items: center;
 	transition: 0.3s ease;
-	scale: 1.2;
+	scale: 1;
 }
 
 .filter-check-box span svg {
@@ -2170,7 +2170,6 @@ header.header_container .search_bar_main .search_inner {
 	z-index: 50;
 	transition: 0.3s ease;
 	scale: 1;
-	padding: 3px;
 }
 
 .filter-check-box span svg rect:first-child {
@@ -2199,8 +2198,14 @@ header.header_container .search_bar_main .search_inner {
 	opacity: 1;
 }
 
+.filter-check-box input:checked~span svg rect {
+	fill: transparent !important;
+	stroke: transparent !important;
+}
+
 .filter-check-box input:checked~span svg path {
-	fill: var(--body-background) !important;
+	stroke: var(--body-background) !important;
+	fill: transparent !important;
 }
 
 .filter-check-box input:checked~span svg.stroke path {

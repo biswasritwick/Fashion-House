@@ -125,6 +125,7 @@
             quickView(product)
         }
         })
+        filterRange()
        })
       })
       .catch(error => console.log('Error:', error))
@@ -137,7 +138,7 @@
     <div class="mb-5 flex flex-col gap-5 lg:gap-10 pb-0 lg:pb-0">
       {%- for filter in collection.filters -%}
         <fieldset>
-          <legend class="flex items-center justify-between l">
+          <legend class="flex items-center justify-between">
             <div>
               <span class="font-semibold">{{ filter.label }}</span>
 
@@ -303,10 +304,12 @@
                 rel="nofollow"
                 href="{{ filter.url_to_remove }}"
               >
+              <p>
                 {%- assign min_value = filter.min_value.value | default: 0 -%}
                 {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
                 {{ min_value | money }} - {{ max_value | money }}
                 <button class="badge-btn">{% render 'icon-close' %}</button>
+              </p>
               </a>
             {%- endif -%}
           {%- else -%}
@@ -329,47 +332,3 @@
     </div>
   </form>
 </div>
-
-<script>
-  function filterRange() {
-    const rangeInput = document.querySelectorAll('.range-input input'),
-      priceInput = document.querySelectorAll('.price-input input'),
-      progress = document.querySelector('.slider .progress');
-
-    let priceGap = 1;
-
-    rangeInput.forEach((input) => {
-      input.addEventListener('input', (e) => {
-        let minVal = parseInt(rangeInput[0].value),
-          maxVal = parseInt(rangeInput[1].value);
-
-        if (maxVal - minVal < priceGap) {
-          if (e.target.className === 'range-min') {
-            rangeInput[1].value = minVal + priceGap;
-          } else {
-            rangeInput[0].value = maxVal - priceGap;
-          }
-          minVal = parseInt(rangeInput[0].value);
-          maxVal = parseInt(rangeInput[1].value);
-        }
-
-        if (maxVal - minVal < priceGap) {
-          if (e.target.className === 'range-min') {
-            rangeInput[0].value = maxVal - priceGap;
-          } else {
-            rangeInput[1].value = minVal + priceGap;
-          }
-          minVal = parseInt(rangeInput[0].value);
-          maxVal = parseInt(rangeInput[1].value);
-        }
-
-        priceInput[0].value = minVal;
-        priceInput[1].value = maxVal;
-        progress.style.left = (minVal / rangeInput[1].max) * 100 + '%';
-        progress.style.right = 100 - (maxVal / rangeInput[1].max) * 100 + '%';
-      });
-    });
-  }
-
-  filterRange();
-</script>

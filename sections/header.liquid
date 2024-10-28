@@ -1400,8 +1400,16 @@
   var timer;
 
   function setSearchHeight() {
+    // Create a MediaQueryList object
     let elTop = document.getElementById('search_results').getBoundingClientRect().top;
-    searchHeight = window.innerHeight - elTop - 100;
+    let searchHeight
+    let mediaQuery = window.matchMedia("(max-width: 980px)")
+    if (mediaQuery.matches) { // If media query matches
+    searchHeight = window.innerHeight - elTop - 60;
+    } else {
+      searchHeight = window.innerHeight - elTop - 100;
+    }
+  
     document.getElementById('search_results').style.maxHeight = `${searchHeight}px`;
   }
 
