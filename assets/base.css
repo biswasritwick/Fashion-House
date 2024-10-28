@@ -1366,7 +1366,7 @@ button.border {
 	font-size: 1rem !important;
 }
 
-.btn-outline:hover {
+.btn-outline:not([disabled]):hover {
 	background-color: var(--theme-primary-color);
 	color: var(--body-background);
 }
@@ -2280,9 +2280,7 @@ summary::marker {
 	background-color: var(--theme-primary-color);
 	color: var(--body-background);
 	text-wrap: nowrap;
-	margin-top: -40px;
-	scale: 0.8;
-	margin-left: -20px;
+	scale: 1;
 }
 
 /* Banner */
@@ -2318,13 +2316,6 @@ svg.prev-arrow {
 	animation: slide-in 0.6s ease-in-out forwards;
 }
 
-
-#product_main_right {
-	animation: fade-in 0.5s ease-in-out forwards;
-	animation-delay: 0.5s;
-	opacity: 0;
-	overflow-x: hidden;
-}
 
 @keyframes fade-in {
 	0% {
@@ -3582,7 +3573,7 @@ textarea.field__input {
 }
 
 .disclosure__list .disclosure__item a:hover {
-	background-color: #525255;
+	background-color: rgba(255,255,255,.1);
 }
 
 @media screen and (max-width: 640px) {
