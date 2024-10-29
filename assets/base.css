@@ -822,6 +822,13 @@ svg path {
 	position: relative;
 }
 
+@media screen and (max-height: 980px) {
+	.nav__menu ul>li {
+		height: 38px;
+		width: 38px;
+	}
+}
+
 .nav__menu ul>li:hover svg path,
 .nav__menu ul>li.active svg path {
 	stroke: #fff !important;
@@ -2535,7 +2542,7 @@ svg.prev-arrow {
 
 /* Newsletter */
 
-.existing_subscriber{
+.existing_subscriber {
 	display: none;
 	padding: 10px 0;
 	align-items: center;
@@ -3708,5 +3715,21 @@ textarea.field__input {
 
 	td.total-div {
 		display: flex;
+	}
+}
+
+@media screen and (max-width: 320px) {
+	.btn-groups {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem !important;
+
+		a {
+			width: 100%;
+
+			button {
+				width: 100%;
+			}
+		}
 	}
 }

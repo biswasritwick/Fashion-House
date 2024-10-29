@@ -201,7 +201,7 @@
       {% endfor %}
     </div>
 
-    <div class="flex {% if settings.theme_style == "style1" %}xs:flex-row flex-col {% endif %} items-center gap-10 justify-center my-10">
+    <div class="flex {% if settings.theme_style == "style1" %} xs:flex-row flex-col {% endif %} items-center gap-10 justify-center my-10 btn-groups">
       <a rel="nofollow" href="/account/logout">
         {% render 'btn-primary', src: 'Log Out' %}
       </a>
