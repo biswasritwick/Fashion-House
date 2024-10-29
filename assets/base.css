@@ -1843,6 +1843,36 @@ header.header_container .search_bar_main .search_inner {
 
 
 /* Instagram */
+
+.badge--rotate .instagram-badge{
+    animation: badgeRotate 30s infinite linear;
+   }
+
+   .badge--bounce .instagram-badge{
+    animation: badgeBounce 8s infinite ease-in-out;
+   }
+
+@keyframes badgeRotate {
+	0%{
+		transform: rotate(0deg);
+	}
+	100%{
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes badgeBounce {
+	0%{
+		transform: translateY(-16px);
+	}
+	50%{
+		transform: translateY(16px);
+	}
+	100%{
+		transform: translateY(-16px);
+	}
+}
+
 #insta_badge svg path {
 	stroke: transparent !important;
 }
