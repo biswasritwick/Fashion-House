@@ -129,7 +129,7 @@
   </div>
   {% if section.settings.enable_card == true %}
     <div class="video_card relative w-full h-full mt-[-40px] xl:mt-[-180px] flex justify-center z-50 px-5">
-      <div class="card_inner relative sm:grid flex md:flex-col flex-col-reverse sm:grid-cols-12 gap-10 w-full lg:px-20 px-10 py-16">
+      <div class="card_inner relative  sm:grid flex md:flex-col flex-col-reverse sm:grid-cols-12 gap-10 w-full lg:px-20 px-10 py-16">
         <div class="video_controls w-full py-3 absolute left-0 bottom-full flex items-center justify-between gap-7">
           <input type="range" min="0" class="w-full" value="0" class="cursor-pointer">
           <div class="inline-flex items-center gap-5">
@@ -155,7 +155,7 @@
             </a>
           {% endif %}
         </div>
-        <div class="lg:col-span-3 col-span-12 flex flex-col gap-8 items-start lg:items-center justify-center h-full">
+        <div class="lg:col-span-3 col-span-12 flex sm:flex-col flex-row  gap-8 items-start lg:items-center justify-center h-full sm:w-auto w-fit">
           {% render 'play-btn2' %}
           <span class="play-status uppercase font-bold !text-base" style="font-size: 1.25rem !important;"></span>
         </div>
