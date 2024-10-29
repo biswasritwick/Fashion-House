@@ -216,7 +216,8 @@ input[type="text"],
 input[type="email"],
 select,
 textarea {
-	transition: 0.3s ease !important;
+	transition: all 0.3s ease-in-out !important;
+	outline: 1px solid transparent;
 }
 
 input:focus-visible,
@@ -231,6 +232,17 @@ select:hover,
 textarea:hover {
 	border-width: 1px !important;
 	outline: 1px solid var(--global-font-color);
+}
+
+
+input.footer-input:-webkit-autofill,
+input.footer-input:-webkit-autofill:hover,
+input.footer-input:-webkit-autofill:focus,
+input.footer-input:-webkit-autofill:active {
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: #ffffff;
+	transition: background-color 5000s ease-in-out 0s;
+	box-shadow: inset 0 0 20px 20px transparent;
 }
 
 .global-style1 header input:hover,
@@ -623,6 +635,15 @@ header.header_container #search_results {
 	overflow-y: auto;
 	height: 100%;
 	transition: .5s ease;
+}
+
+@media screen and (max-width: 640px) {
+	.global-style2 header.header_container #search_results {
+		overflow-y: auto;
+		height: 100%;
+		transition: .5s ease;
+		max-height: calc(100vh - 200px) !important;
+	}
 }
 
 .header_group.sticky_div {
@@ -1076,21 +1097,21 @@ header.sticky-active .nav-logo {
 }
 
 .price-slider .price-min,
-.price-slider .price-max{
-  width: 100% !important;
+.price-slider .price-max {
+	width: 100% !important;
 }
 
 .price-slider .price-min input,
-.price-slider .price-max input{
-  width: 100% !important;
-  padding: 0px 15px !important;
-  text-align: left !important;
-  height: 100%;
+.price-slider .price-max input {
+	width: 100% !important;
+	padding: 0px 15px !important;
+	text-align: left !important;
+	height: 100%;
 }
 
 .price-slider input,
 .price-slider input:hover,
-.price-slider input:focus{
+.price-slider input:focus {
 	outline: none !important;
 	border: none !important;
 }
@@ -1505,6 +1526,13 @@ button.border {
 	transition-delay: .5s !important;
 }
 
+@media screen and (max-width: 980px) {
+	.menu-link .link_text span {
+		transition: .5s ease;
+		transition-delay: 0s !important;
+	}
+}
+
 .menu-link~img {
 	opacity: 0;
 	transform: translateX(60px);
@@ -1844,31 +1872,34 @@ header.header_container .search_bar_main .search_inner {
 
 /* Instagram */
 
-.badge--rotate .instagram-badge{
-    animation: badgeRotate 30s infinite linear;
-   }
+.badge--rotate .instagram-badge {
+	animation: badgeRotate 30s infinite linear;
+}
 
-   .badge--bounce .instagram-badge{
-    animation: badgeBounce 8s infinite ease-in-out;
-   }
+.badge--bounce .instagram-badge {
+	animation: badgeBounce 8s infinite ease-in-out;
+}
 
 @keyframes badgeRotate {
-	0%{
+	0% {
 		transform: rotate(0deg);
 	}
-	100%{
+
+	100% {
 		transform: rotate(360deg);
 	}
 }
 
 @keyframes badgeBounce {
-	0%{
+	0% {
 		transform: translateY(-16px);
 	}
-	50%{
+
+	50% {
 		transform: translateY(16px);
 	}
-	100%{
+
+	100% {
 		transform: translateY(-16px);
 	}
 }
@@ -1883,7 +1914,7 @@ header.header_container .search_bar_main .search_inner {
 }
 
 @keyframes badge_rotation {
-	100%{
+	100% {
 		transform: rotate(-360deg);
 	}
 }
@@ -2962,7 +2993,7 @@ svg.prev-arrow {
 	font-weight: 600;
 	font-size: 1rem !important;
 	color: var(--title-text-color);
-	text-transform: none !important;
+	text-decoration: none !important;
 	position: relative;
 }
 
@@ -3649,7 +3680,7 @@ textarea.field__input {
 }
 
 .disclosure__list .disclosure__item a:hover {
-	background-color: rgba(255,255,255,.1);
+	background-color: rgba(255, 255, 255, .1);
 }
 
 @media screen and (max-width: 640px) {

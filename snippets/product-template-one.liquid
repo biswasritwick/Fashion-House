@@ -1691,7 +1691,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	let quantityButtons = document.querySelectorAll("#single_quantity_wrapper button")
 	quantityButtons.forEach(btn => {
 		btn.addEventListener("click", (e) => {
-			maxQuantity.innerText = `Max limit reached: ${selectedVariant().inventory_quantity}`
+			maxQuantity.innerText = `Max limit reached`
 			setTimeout(() => {
 				if (Number(document.querySelector("#single_quantity").value) >= Number(document.querySelector("#single_quantity").getAttribute("max"))) {
 					document.querySelector("#single_quantity_wrapper").append(maxQuantity)

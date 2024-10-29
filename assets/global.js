@@ -259,6 +259,7 @@ function quantityCounter() {
         toggleButtonState(quantity, decreaseButton, increaseButton, max);
 
       });
+      
       decreaseButton.addEventListener('click', (e) => {
         let max = quantityInput.getAttribute("max")
 
