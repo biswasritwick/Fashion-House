@@ -275,7 +275,7 @@
                       type="range"
                       class="range-min absolute top-[-5px] h-[5px] w-full bg-none z-30 border-none"
                       min="0"
-                      @change="$dispatch('filter-updated')"
+                      @change="setTimeout(() => $dispatch('filter-updated'), 3000)"
                       max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                       value="0"
                     >
@@ -283,7 +283,7 @@
                       type="range"
                       class="range-max absolute top-[-5px] h-[5px] w-full bg-none z-30 border-none"
                       min="0"
-                      @change="$dispatch('filter-updated')"
+                       @change="setTimeout(() => $dispatch('filter-updated'), 3000)"
                       max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                       value="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                     >
