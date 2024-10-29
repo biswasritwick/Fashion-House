@@ -1418,7 +1418,6 @@
       clearTimeout(timer);
 
       if (predictiveSearchInput.value) {
-        timer = setTimeout(fetchPredictiveSearch, 1000);
         document.getElementById('search_results').style.marginTop = '40px';
         document.getElementById('search_results').style.transform = 'scaleY(1)';
         document.getElementById('search_results').classList.add('open');
@@ -1428,6 +1427,7 @@
         if (header.classList.contains('header_container')) {
           setSearchHeight();
         }
+        fetchPredictiveSearch()
       } else {
         document.getElementById('search_results').style.marginTop = '0px';
         document.getElementById('search_results').style.transform = 'scaleY(0)';
@@ -1457,22 +1457,24 @@
         if (products.length > 0) {
           searchBar.classList.add('searching');
           searchBar.classList.remove('search--empty');
-          products.forEach(function (product, index) {
-            document.getElementById('search_results').innerHTML += `
-              <div class="search-item-single">
-                <a rel="nofollow" href="${product.url}">                                    
-                <img alt="${product.alt}" src="${product.image}">
-                </a>
-                <div class="search_content">
-                  <div class="search_title">
-                    <h4>${product.title}</h4>
+          setTimeout(()=>{
+            products.forEach(function (product, index) {
+              document.getElementById('search_results').innerHTML += `
+                <div class="search-item-single">
+                  <a rel="nofollow" href="${product.url}">                                    
+                  <img alt="${product.alt}" src="${product.image}">
+                  </a>
+                  <div class="search_content">
+                    <div class="search_title">
+                      <h4>${product.title}</h4>
+                    </div>
+                    <div class="search_price">
+                    <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>
                   </div>
-                  <div class="search_price">
-                  <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>
-                </div>
-                </div>
-              </div>`;
-          });
+                  </div>
+                </div>`;
+            });
+          },500)
         } else {
           searchBar.classList.remove('searching');
           searchBar.classList.add('search--empty');
