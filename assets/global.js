@@ -854,3 +854,20 @@ function filterRange() {
 }
 
 filterRange();
+
+function formExistingSubscriber(){
+  let live_url = window.location.href;
+  let result = live_url.includes('form_type=customer');
+  let forms = document.querySelectorAll('form');
+  forms.forEach(form=>{
+    if(form.hasAttribute('action') && form.getAttribute('action').includes('/contact') && result)
+      {
+        const message = form.querySelector(".existing_subscriber");
+        if(message){
+          message.style.display = 'flex'
+        }
+      }
+    })
+  }
+
+formExistingSubscriber()

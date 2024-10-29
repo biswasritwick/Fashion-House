@@ -167,6 +167,10 @@
                 >
               </span>
             </div>
+            <span class="existing_subscriber">
+              {% render 'icon-form-success' %}
+                {{ 'newsletter.existing' | t }}
+            </span>
             {%- if form.errors -%}
               <small id="Newsletter-error--{{ section.id }}" class="error_main">
                 {{- form.errors.translated_fields.email | capitalize }}
