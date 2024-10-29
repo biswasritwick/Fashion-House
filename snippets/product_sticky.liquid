@@ -140,15 +140,30 @@
   {% endform %}
 </div>
 <script>
+  let product = {{ product | json }}
+  let variants = []
   let variantSelect = document.querySelector('#variant_select_sticky');
   let variantVal = '';
-  variantSelect.addEventListener('change', (e) => {
-    e.preventDefault();
+  {% for variant in product.variants %}
+    variants.push({
+      id:'{{ variant.id }}',
+    quantity:'{{ variant.inventory_quantity }}'
+  })
+    {% endfor %}
+    variantSelect.addEventListener('change', (e) => {
     variantVal = e.target.value;
     let stickyMatchVariant = product.variants.find((variant) => {
       return variant.id == variantVal;
     });
-    console.log(stickyMatchVariant)
+    let newQuantity = variants.find((variant)=>variant.id == stickyMatchVariant.id)
+    let quantityInput = variantSelect.closest("form").querySelector("#quantity_sticky input[name='quantity']")
+    quantityInput.setAttribute("max",newQuantity.quantity)
+    if(newQuantity.quantity > 0){
+      quantityInput.setAttribute("min",1)
+    }else{
+      quantityInput.setAttribute("min",0)
+    }
+   
     if (stickyMatchVariant.available != true) {
       document.querySelector('#sticky_add').setAttribute('disabled', 'disabled');
       document.querySelector('#sticky_add .text').innerText = 'Out of Stock';
