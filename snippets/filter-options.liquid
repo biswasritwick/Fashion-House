@@ -15,19 +15,13 @@
         background-color: black;
       }
 
-      .filter_val p button.badge-btn {
+      .filter_val svg {
         width: 10px;
         height: 10px;
       }
 
-      .filter_val p button.badge-btn  svg {
-      height: 100%;
-      width: 100%;
-      object-fit: cover;
-      }
-
       {%  if settings.theme_style == 'style2' %}
-        .filter_val p{
+        .filter_val{
         width: fit-content;
         padding: 0 10px;
         border: 1px solid #95af5f;
@@ -41,17 +35,17 @@
         color: var(--title-text-color);
       }
 
-      .filter_val:hover p{
+      .filter_val:hover{
         background-color: var(--theme-primary-color);
         border: 1px solid var(--theme-primary-color);
         color: #fff;
       }
 
-      .filter_val:hover p .badge-btn svg path{
+      .filter_val:hover svg path{
         stroke: #fff;
       }
       {% else %}
-      .filter_val p{
+      .filter_val{
         width: fit-content;
         padding: 0 10px;
         border: 1px solid #858585;
@@ -64,7 +58,7 @@
         gap: 12px;
       }
 
-      .filter_val:hover p{
+      .filter_val:hover{
         background-color: transparent;
         border: 1px solid var(--primary-btn-bg);
         color: var(--primary-btn-bg);
@@ -303,13 +297,11 @@
                 class="filter_val"
                 rel="nofollow"
                 href="{{ filter.url_to_remove }}"
-              >
-              <p>
+              >           
                 {%- assign min_value = filter.min_value.value | default: 0 -%}
                 {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
                 {{ min_value | money }} - {{ max_value | money }}
-                <button class="badge-btn">{% render 'icon-close' %}</button>
-              </p>
+                {% render 'icon-close' %}       
               </a>
             {%- endif -%}
           {%- else -%}
@@ -320,10 +312,10 @@
                 rel="nofollow"
                 href="{{ filter_value.url_to_remove }}"
               >
-                <p>
+               
                   {{ filter_value.label }}
-                  <button class="badge-btn">{% render 'icon-close' %}</button>
-                </p>
+                  {% render 'icon-close' %}
+               
               </a>
             {%- endfor -%}
           {%- endif -%}

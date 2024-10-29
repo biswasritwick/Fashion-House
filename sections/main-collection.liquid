@@ -188,6 +188,9 @@
                                 @change="filterCollection($event)"
                                 value="{{ collection.url }}"
                                 id="{{ collection.title }}"
+                        {% if request.path contains collection.handle %}
+                          checked
+                        {% endif %}
                                 data-handle="{{ collection.handle }}"
                               >
                               <span>{% render 'icon-check' %}</span>
