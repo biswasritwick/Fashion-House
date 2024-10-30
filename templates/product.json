@@ -21,6 +21,11 @@
           "settings": {
           }
         },
+        "vendor": {
+          "type": "vendor",
+          "settings": {
+          }
+        },
         "stock": {
           "type": "stock",
           "settings": {
@@ -83,8 +88,8 @@
       "block_order": [
         "title",
         "price",
+        "vendor",
         "stock",
-        "description",
         "pickup",
         "options",
         "quantity",
@@ -105,37 +110,22 @@
         "enable_zoom_feature": true
       }
     },
-    "image-banner": {
-      "type": "image-banner",
-      "blocks": {
-        "title": {
-          "type": "title",
-          "settings": {
-            "title_text": "Sample Text"
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "button_icon": "",
-            "button_text": "Button Text",
-            "button_url": "#"
-          }
-        }
-      },
-      "block_order": [
-        "title",
-        "button"
-      ],
+    "collection-banner": {
+      "type": "collection-banner",
       "settings": {
-        "margin_top": 0,
-        "margin_bottom": 60,
-        "height": 800,
-        "overlay_color": "#000000",
-        "overlay_opacity": 4,
+        "section_margin_top": 100,
+        "section_margin_bottom": 100,
+        "image": "shopify:\/\/shop_images\/hero_section_image_2.jpg",
+        "section_padding": 330,
+        "custom_title": "<h3>Bikini collection Up to 30% Off<\/h3>",
+        "title": false,
+        "description": false,
+        "collection": "bikini",
+        "text_color": "#ffffff",
+        "overlay_color": "#3a3a3a",
+        "overlay_opacity": 2,
         "text_align": "center",
-        "featured_image": "",
-        "content_color": "#ffffff"
+        "button_text": "Shop Now"
       }
     },
     "product-review": {
@@ -163,7 +153,7 @@
   "order": [
     "breadcrumb",
     "main-product",
-    "image-banner",
+    "collection-banner",
     "product-review",
     "related-product"
   ]
