@@ -7,7 +7,8 @@
     .heading{
       font-family: "DM sans",sans-serif;
       display: block;
-      max-width: 40rem;
+      width:fit-content;
+      max-width:40rem;
     }
 
    @media screen and (max-width:980px){
@@ -53,20 +54,22 @@
             alt="{{ section.settings.image.alt }}"
           >
           <span>
-            {% if section.settings.insta_badge != blank %}
-              <figure class="absolute xl:left-[20px] lg:left-4 md:left-[4rem] sm:left-[3rem] left-8   xl:top-[50px] lg:top-[4rem] md:top-8 sm:top-[3rem] top-8 z-[1]">
+            <figure class="absolute left-5 top-5 xl:top-14 z-[1] badge--{{ section.settings.badge_animation }}">
+                {% if section.settings.insta_badge != blank %}
                 <img
                   src="{{ section.settings.insta_badge | image_url: width: 160 }}"
                   width="160"
                   height="160"
                   alt="insta badge"
-                  class="w-full md:max-w-[7rem] xl:max-w-full max-w-[5rem] h-auto"
+                  class="w-full md:max-w-[160px] max-w-[120px] h-fit instagram-badge"
                 >
-              </figure>
-            {% endif %}
+                {% else %}
+                {{ 'product-1' | placeholder_svg_tag: 'instagram-badge w-full md:max-w-[160px] max-w-[120px] h-fit rounded-full bg-gray-200 overflow-hidden object-cover' }}
+              {% endif %}
+              </figure>            
           </span>
         </figure>
-        <div class="content flex flex-col justify-center h-full gap-2">
+        <div class="content flex flex-col justify-center h-full gap-2 w-fit {% if settings.theme_style == 'style2'%} ml-auto mr-auto {% endif %}">
           <h3 class="heading font-bold leading-[1]">
             {{ section.settings.card_heading | capitalize }}
           </h3>
@@ -133,6 +136,26 @@
       "type": "image_picker",
       "id": "insta_badge",
       "label": "Badge Image"
+    },
+    {
+      "type": "select",
+      "id": "badge_animation",
+      "label": "Badge Animation",
+      "default":"rotate",
+      "options": [
+        {
+          "label": "Rotate",
+          "value":"rotate"
+        },
+        {
+          "label": "Bounce",
+          "value":"bounce"
+        },
+        {
+          "label": "None",
+          "value":"none"
+        }
+      ]
     },
     {
       "type": "text",

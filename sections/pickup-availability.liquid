@@ -13,7 +13,7 @@
         <p class="caption-large gap-3 flex-wrap">
           {% liquid
             if closest_location.available
-              render 'icon-pickup', class: 'stroke'
+              render 'icon-pickup', class: 'stroke w-5 h-5'
             endif
           %}
           {{ 'pickup.available_at' | t }}
@@ -68,56 +68,59 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="PickupAvailabilityHeading"
+    class="drawer"
   >
-    <div class="pickup-availability-header">
-      <h4 class=" pickup-availability-drawer-title" id="PickupAvailabilityHeading">
-        {{ product_variant.product.title | escape }}
-      </h4>
-      <button
-        class="pickup-availability-drawer-button"
-        type="button"
-        aria-label="Product"
+    <div class="drawer_body">
+      <div class="pickup-availability-header">
+        <h4 class=" pickup-availability-drawer-title" id="PickupAvailabilityHeading">
+          {{ product_variant.product.title | escape }}
+        </h4>
+        <button
+          class="pickup-availability-drawer-button"
+          type="button"
+          aria-label="Product"
+        >
+          {%- render 'icon-close' -%}
+        </button>
+      </div>
+
+      {%- unless product_variant.product.has_only_default_variant -%}
+        <p class="pickup-availability-variant">
+          {{ product_variant.title }}
+        </p>
+      {%- endunless -%}
+
+      <ul
+        class="pickup-availability-list list-unstyled"
+        role="list"
+        data-store-availability-drawer-content
       >
-        {%- render 'icon-close' -%}
-      </button>
+        {%- for availability in pick_up_availabilities -%}
+          <li class="pickup-availability-list__item">
+            <h5 class="h4">{{ availability.location.name | escape }}</h5>
+            <p class="pickup-availability-preview caption-large">
+              {%- if availability.available -%}
+                {% render 'icon-tick' %}
+
+                {{ availability.pick_up_time | downcase }}
+              {% else %}
+                {% render 'icon-unavailable' %}
+
+                {{ availability.pick_up_time | downcase }}
+              {%- endif -%}
+            </p>
+
+            {%- assign address = availability.location.address -%}
+            <address class="pickup-availability-address">
+              {{ address | format_address }}
+
+              {%- if address.phone.size > 0 -%}
+                <p>{{ address.phone }}</p>
+              {%- endif -%}
+            </address>
+          </li>
+        {%- endfor -%}
+      </ul>
     </div>
-
-    {%- unless product_variant.product.has_only_default_variant -%}
-      <p class="pickup-availability-variant">
-        {{ product_variant.title }}
-      </p>
-    {%- endunless -%}
-
-    <ul
-      class="pickup-availability-list list-unstyled"
-      role="list"
-      data-store-availability-drawer-content
-    >
-      {%- for availability in pick_up_availabilities -%}
-        <li class="pickup-availability-list__item">
-          <h5 class="h4">{{ availability.location.name | escape }}</h5>
-          <p class="pickup-availability-preview caption-large">
-            {%- if availability.available -%}
-              {% render 'icon-tick' %}
-
-              {{ availability.pick_up_time | downcase }}
-            {% else %}
-              {% render 'icon-unavailable' %}
-
-              {{ availability.pick_up_time | downcase }}
-            {%- endif -%}
-          </p>
-
-          {%- assign address = availability.location.address -%}
-          <address class="pickup-availability-address">
-            {{ address | format_address }}
-
-            {%- if address.phone.size > 0 -%}
-              <p>{{ address.phone }}</p>
-            {%- endif -%}
-          </address>
-        </li>
-      {%- endfor -%}
-    </ul>
   </pickup-availability-drawer>
 {%- endif -%}

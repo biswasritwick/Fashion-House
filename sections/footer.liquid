@@ -44,10 +44,12 @@
       .currency-div svg path{
         fill:var(--global-font-color);
       }
-      .global-style2 footer svg:hover path,
-      .global-style2 footer svg:hover rect{
+
+      .global-style2 footer svg:not(.app_payments):hover path,
+      .global-style2 footer svg:not(.app_payments):hover rect{
         stroke:var(--theme-secondary-color) !important;
       }
+
       footer input::placeholder{
         color:{{ section.settings.content_color }};
       }
@@ -60,6 +62,34 @@
 
       input.newsletter-submit:hover {
         outline: none !important;
+      }
+
+      .footer-padding{
+        padding: 0 {{ section.settings.footer_padding }}px;
+      }
+
+      @media screen and (max-width: 980px){
+        .footer-padding{
+          padding: 0 calc({{ section.settings.footer_padding }}px / 2);
+        }
+      }
+
+      @media screen and (max-width: 820px){
+        .footer-padding{
+          padding: 0 calc({{ section.settings.footer_padding }}px / 2);
+        }
+      }
+
+      @media screen and (max-width: 480px){
+        .footer-padding{
+          padding: 0 calc({{ section.settings.footer_padding }}px / 4);
+        }
+      }
+
+      @media screen and (max-width: 350px){
+        .footer-ul-list{
+          padding-left: 1.5rem !important;
+        }
       }
 
       input.newsletter-input:hover{
@@ -157,6 +187,10 @@
                 >
               </span>
             </div>
+            <span class="existing_subscriber">
+              {% render 'icon-form-success' %}
+                {{ 'newsletter.existing' | t }}
+            </span>
             {%- if form.errors -%}
               <small id="Newsletter-error--{{ section.id }}" class="error_main">
                 {{- form.errors.translated_fields.email | capitalize }}
@@ -166,8 +200,9 @@
             {%- if form.posted_successfully? -%}
               <p
                 id="Newsletter-success--{{ section.id }}"
-                class="w-full lg:text-left text-center"
+                class="w-full lg:text-left text-center inline-flex items-center gap-4"
               >
+              {% render 'icon-form-success' %}
                 {{ 'newsletter.success' | t }}
               </p>
             {%- endif -%}
@@ -219,7 +254,7 @@
             {% for block in section.blocks %}
               {% case block.type %}
                 {% when 'page_links' %}
-                  <li class="md:pl-0 pl-10" {{ block.shopify_attributes }}>
+                  <li class="md:pl-0 pl-10 footer-ul-list" {{ block.shopify_attributes }}>
                     <p
                       class="mb-5 sm:mb-6 font-semibold"
                       style="color:{{ section.settings.content_color }}"
@@ -247,7 +282,7 @@
                     </ul>
                   </li>
                 {% when 'collection_links' %}
-                  <li class="md:pl-0 pl-10" {{ block.shopify_attributes }}>
+                  <li class="md:pl-0 pl-10 footer-ul-list" {{ block.shopify_attributes }}>
                     <p
                       class="mb-5 sm:mb-6 font-semibold"
                       style="color:{{ section.settings.content_color }}"
@@ -292,7 +327,7 @@
                     </ul>
                   </li>
                 {% when 'quick_links' %}
-                  <li class="md:pl-0 pl-10">
+                  <li class="md:pl-0 pl-10 footer-ul-list">
                     <p class="mb-5 sm:mb-6 font-semibold">Quick Links</p>
                     <ul>
                       <li class="sm:pb-6 pb-5  hover:translate-x-2 duration-150 ease-in-out">
@@ -312,11 +347,11 @@
       </div>
     </div>
   </div>
-  <div class="relative {% if section.settings.enable_lines == true %} border-t {% endif %} global_border_color lg:mt-0 mt-5 footer-padding">
+  <div class="relative {% if section.settings.enable_lines == true %} border-t {% endif %} global_border_color lg:mt-0 mt-5">
     <div
-      class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto"
+      class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto footer-padding"
     >
-      <div class="py-10 footer_bottom">
+      <div class="py-0 md:py-10 footer_bottom">
         <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-8">
           <div class="flex xl:items-start items-center gap-8 flex-col 2xl:flex-row">
             <div class="copyright-info flex flex-col xl:items-start items-center">
@@ -331,7 +366,7 @@
               {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
                 <li class="modal-body">
                   <localization-form class="relative z-[299] w-[250px] inline-block rounded-md">
-                    {% form 'localization', id: 'modal_localization_form' %}
+                    {% form 'localization', id: 'local_countries_footer' %}
                       <div class="disclosure mx-auto lg:mx-0 select relative z-[99]">
                         <button
                           type="button"
@@ -380,7 +415,7 @@
               {% if localization.available_languages.size > 1 %}
                 <li class="modal-body relative z-[299]">
                   <localization-form class="w-[250px] inline-block rounded-md">
-                    {% form 'localization' %}
+                    {% form 'localization', id: 'local_languages_footer' %}
                       <div class="disclosure select relative z-[99]">
                         <button
                           type="button"
@@ -427,7 +462,7 @@
             </ul>
           </div>
           <div class="flex xl:flex-row flex-col items-center gap-10">
-            <span class="flex flex-wrap gap-7 justify-center lg:justify-start">
+            <span class="flex flex-wrap gap-7 justify-center lg:justify-start payment-svg">
               {% for type in shop.enabled_payment_types -%}
                 {{ type | payment_type_svg_tag: class: 'w-[40px] app_payments' }}
               {% endfor %}

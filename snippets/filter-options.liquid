@@ -1,55 +1,89 @@
 {%- style -%}
-  .range-input input {
-    -webkit-appearance: none;
-    background: none;
-    pointer-events: none;
-  }
+      .range-input input {
+        -webkit-appearance: none;
+        background: none;
+        pointer-events: none;
+      }
 
-  .range-input input[type='range']::-webkit-slider-thumb {
-    height: 23px;
-    width: 23px;
-    border-radius: 50%;
-    pointer-events: auto;
-    margin-top: -19px;
-    -webkit-appearance: none;
-    background-color: black;
-  }
+      .range-input input[type='range']::-webkit-slider-thumb {
+        height: 23px;
+        width: 23px;
+        border-radius: 50%;
+        pointer-events: auto;
+        margin-top: -19px;
+        -webkit-appearance: none;
+        background-color: black;
+      }
 
-  .filter_val {
-    border-radius: var(--button-radius) px;
-    background-color: var(--primary-btn-bg);
-    border: 1px solid var(--primary-btn-text);
-    color: var(--primary-btn-text);
-    transition: 0.3s ease;
-    padding: 10px 15px;
-  }
+      .filter_val svg {
+        width: 10px;
+        height: 10px;
+      }
 
-  .filter_val:hover {
-    background-color: transparent;
-    border: 1px solid var(--primary-btn-bg);
-    color: var(--primary-btn-bg);
-  }
+      {%  if settings.theme_style == 'style2' %}
+        .filter_val{
+        width: fit-content;
+        padding: 0 10px;
+        border: 1px solid #95af5f;
+        background: #95af5f73;
+        border-radius: 20px;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        color: var(--title-text-color);
+      }
 
-  span.price-min input:focus,
-  span.price-max input:focus {
-    border-width: 0px !important;
-  }
-  span.price-min input:hover,
-  span.price-max input:hover {
-    outline: 0px !important;
-    border: none !important;
-    border-inline: none !important;
-  }
+      .filter_val:hover{
+        background-color: var(--theme-primary-color);
+        border: 1px solid var(--theme-primary-color);
+        color: #fff;
+      }
 
-  @media screen and (max-width: 980px) {
-    .filter_clear {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      z-index: 99;
-    }
-  }
+      .filter_val:hover svg path{
+        stroke: #fff;
+      }
+      {% else %}
+      .filter_val{
+        width: fit-content;
+        padding: 0 10px;
+        border: 1px solid #858585;
+        background: #ededed;
+        border-radius: 20px;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .filter_val:hover{
+        background-color: transparent;
+        border: 1px solid var(--primary-btn-bg);
+        color: var(--primary-btn-bg);
+      }
+      {% endif %}
+
+      span.price-min input:focus,
+      span.price-max input:focus {
+        border-width: 0px !important;
+      }
+      span.price-min input:hover,
+      span.price-max input:hover {
+        outline: 0px !important;
+        border: none !important;
+        border-inline: none !important;
+      }
+
+      @media screen and (max-width: 980px) {
+        .filter_clear {
+          left: 0;
+          bottom: 0;
+          width: 100%;
+          z-index: 99;
+        }
+      }
 {%- endstyle -%}
 <div
   id="collection_filter_main"
@@ -71,6 +105,10 @@
 
        let html_dom = html_div.querySelector('#productGridContainer').innerHTML;
        document.querySelector('#productGridContainer').innerHTML = html_dom;
+         let html_filter = html_div.querySelector('#collection_filter_form').innerHTML;
+       document.querySelector('#collection_filter_form').innerHTML = html_filter;
+       let html_filter_collection = html_div.querySelector('#filter_by_collection').innerHTML;
+       document.querySelector('#filter_by_collection').innerHTML = html_filter_collection;
        history.replaceState(null, null, '?' + queryString);
        document.querySelectorAll('#productGridContainer .quick_view_btn').forEach((btn,index)=>{
         btn.addEventListener('click',(e)=>{
@@ -81,6 +119,7 @@
             quickView(product)
         }
         })
+        filterRange()
        })
       })
       .catch(error => console.log('Error:', error))
@@ -89,11 +128,11 @@
   "
 >
   {% render 'loader' %}
-  <form class="flex flex-col" x-ref="filter_form">
-    <div class="mb-5 flex flex-col gap-5 lg:gap-10 pb-10 lg:pb-0">
+  <form class="flex flex-col-reverse" x-ref="filter_form" id="collection_filter_form">
+    <div class="mb-5 flex flex-col gap-5 lg:gap-10 pb-0 lg:pb-0">
       {%- for filter in collection.filters -%}
         <fieldset>
-          <legend class="flex items-center justify-between l">
+          <legend class="flex items-center justify-between">
             <div>
               <span class="font-semibold">{{ filter.label }}</span>
 
@@ -106,12 +145,12 @@
           <div>
             {%- case filter.type -%}
               {%- when 'boolean', 'list' -%}
-                <ul class="flex {% if filter.label == 'Color' %}flex-row gap-[10px]{% else %}flex-col gap-[20px]{% endif %}  my-[20px] flex-wrap">
+                <ul class="flex {% if filter.label == 'Color' %}flex-row gap-x-[14px] gap-y-[20px]{% else %} flex-col gap-[20px] {% endif %} my-[20px] flex-wrap ">
                   {%- for filter_value in filter.values -%}
                     <li
-                      class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}checkbox-filter{% endif %}"
+                      class="relative flex items-center gap-3 {% if filter.label == "Color" %} color-swatch {% else %}checkbox-filter{% endif %}"
                     >
-                      {% assign color_swatch = filter_value.label | replace: " ", "_" | append: '.jpg' %}
+                      {% assign color_swatch = filter_value.label | replace: ' ', '_' | append: '.jpg' %}
                       <div class="filter-check-box">
                         <input
                           type="checkbox"
@@ -124,6 +163,7 @@
                           {%- endif -%}
                           {% if filter_value.count == 0 and filter_value.active == false -%}
                             disabled
+                            aria-disabled="true"
                           {%- endif %}
                         >
                         <span
@@ -133,7 +173,7 @@
                           {% endif -%}
                           data-val="{{ color_swatch }}"
                         >
-                          {%- render 'icon-check', class: 'w-3 h-3' -%}
+                          {%- render 'icon-check' -%}
                         </span>
                       </div>
 
@@ -165,7 +205,7 @@
                           type="range"
                           class="range-min absolute top-[-5px] h-[5px] w-full bg-none z-30 border-none"
                           min="0"
-                          @change="$dispatch('filter-updated')"
+                          @change="setTimeout(() => $dispatch('filter-updated'), 3000)"
                           max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                           value="0"
                         >
@@ -173,21 +213,21 @@
                           type="range"
                           class="range-max absolute top-[-5px] h-[5px] w-full bg-none z-30 border-none"
                           min="0"
-                          @change="$dispatch('filter-updated')"
+                         @change="setTimeout(() => $dispatch('filter-updated'), 3000)"
                           max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                           value="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                         >
                       </div>
                     </div>
 
-                    <div class="flex justify-between items-center flex-wrap price-input gap-x-3">
+                    <div class="flex justify-between items-center flex-wrap price-input gap-3">
                       <span class="price-min">
-                        <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
-                          <div class="flex items-center justify-between">
+                        <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px] overflow-hidden relative">
+                          <div class="flex items-center justify-start">
                             <span>{{ cart.currency.symbol }}</span>
 
                             <input
-                              class="text-end border-none outline-none !m-0 focus:!outline-none max-w-[80px]"
+                              class="text-end border-none outline-none !m-0 focus:!outline-none"
                               name="{{ filter.min_value.param_name }}"
                               id="Filter-{{ filter.min_value.param_name }}"
                               {% if filter.min_value.value -%}
@@ -206,8 +246,8 @@
                       <span class="price-max">
                         <div>
                           {% comment %} <label for="Filter-{{ filter.max_value.param_name }}">To:</label> {% endcomment %}
-                          <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
-                            <div class="flex items-center justify-between">
+                          <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px] overflow-hidden relative">
+                            <div class="flex items-center justify-start">
                               <span>{{ cart.currency.symbol }}</span>
 
                               <input
@@ -216,7 +256,7 @@
                                 {% if filter.max_value.value -%}
                                   value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
                                 {%- endif -%}
-                                class="border-none outline-none !m-0 focus:!outline-none max-w-[80px]"
+                                class="border-none outline-none !m-0 focus:!outline-none"
                                 type="number"
                                 @change="$dispatch('filter-updated')"
                                 placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
@@ -236,86 +276,51 @@
       {%- endfor -%}
     </div>
 
-    <div class="filter_val_div flex flex-col gap-5">
-      {%- for filter in collection.filters -%}
-        {%- if filter.type == 'price_range' -%}
-          {%- if filter.min_value.value != null or filter.max_value.value != null -%}
-            <a
-              class="filter_val"
-              rel="nofollow"
-              href="{{ filter.url_to_remove }}"
-            >
-              {%- assign min_value = filter.min_value.value | default: 0 -%}
-              {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
-              {{ min_value | money }} - {{ max_value | money }} X
-            </a>
-          {%- endif -%}
-        {%- else -%}
-          {%- for filter_value in filter.active_values -%}
-            <a
-              rel="nofollow"
-              class="filter_val"
-              rel="nofollow"
-              href="{{ filter_value.url_to_remove }}"
-            >
-              {{ filter.label }}: {{ filter_value.label }} X
-            </a>
-          {%- endfor -%}
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
-    <div class="flex flex-col gap-4 items-center px-5 py-5 lg:px-0 filter_clear mt-5">
+    <div class="flex flex-col gap-4 items-center py-3 mb-5 lg:mb-10 filter_clear">
       <a
         rel="nofollow"
         href="{{ routes.all_products_collection_url }}?sort_by={{ collection.sort_by }}"
-        class="!m-0 w-full h-[50px]"
+        class="!m-0 w-full flex flex-row items-center gap-3 shop-filter"
       >
-        {%- render 'btn-secondary', src: 'Clear All Filters', class: 'w-full' -%}
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+          <path d="M13.9991 3.50024C13.9913 3.21027 13.9304 3.00255 13.7813 2.83851C13.4741 2.50024 12.9307 2.50024 11.8438 2.50024H4.15622C3.06936 2.50024 2.52593 2.50024 2.21863 2.83851C1.91134 3.17678 1.97874 3.70078 2.11355 4.74878C2.15292 5.05484 2.2184 5.2286 2.41823 5.46602C3.06376 6.23301 4.24601 7.59731 5.90497 8.83764C6.05657 8.95098 6.15606 9.13618 6.17285 9.34118C6.35974 11.6245 6.53095 13.1843 6.62185 13.9521C6.66953 14.3549 7.11607 14.6646 7.484 14.4044C8.10213 13.9673 9.25687 13.4774 9.4094 12.663C9.46573 12.3625 9.5424 11.8871 9.63 11.1669" stroke="black" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 5.16687L10 9.16687M14 9.16687L10 5.16687" stroke="black" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="hover-link">Clear All Filters</span>
       </a>
+
+      <div class="filter_val_div flex flex-row flex-wrap gap-2 w-full">
+        {%- for filter in collection.filters -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+              <a
+                class="filter_val"
+                rel="nofollow"
+                href="{{ filter.url_to_remove }}"
+              >           
+                {%- assign min_value = filter.min_value.value | default: 0 -%}
+                {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
+                {{ min_value | money }} - {{ max_value | money }}
+                {% render 'icon-close' %}       
+              </a>
+            {%- endif -%}
+          {%- else -%}
+            {%- for filter_value in filter.active_values -%}
+              <a
+                rel="nofollow"
+                class="filter_val flex items-center flex-row gap-2"
+                rel="nofollow"
+                href="{{ filter_value.url_to_remove }}"
+              >
+               
+                  {{ filter_value.label }}
+                  {% render 'icon-close' %}
+               
+              </a>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
     </div>
   </form>
 </div>
-
-<script>
-  function filterRange() {
-    const rangeInput = document.querySelectorAll('.range-input input'),
-      priceInput = document.querySelectorAll('.price-input input'),
-      progress = document.querySelector('.slider .progress');
-
-    let priceGap = 1;
-
-    rangeInput.forEach((input) => {
-      input.addEventListener('input', (e) => {
-        let minVal = parseInt(rangeInput[0].value),
-          maxVal = parseInt(rangeInput[1].value);
-
-        if (maxVal - minVal < priceGap) {
-          if (e.target.className === 'range-min') {
-            rangeInput[1].value = minVal + priceGap;
-          } else {
-            rangeInput[0].value = maxVal - priceGap;
-          }
-          minVal = parseInt(rangeInput[0].value);
-          maxVal = parseInt(rangeInput[1].value);
-        }
-
-        if (maxVal - minVal < priceGap) {
-          if (e.target.className === 'range-min') {
-            rangeInput[0].value = maxVal - priceGap;
-          } else {
-            rangeInput[1].value = minVal + priceGap;
-          }
-          minVal = parseInt(rangeInput[0].value);
-          maxVal = parseInt(rangeInput[1].value);
-        }
-
-        priceInput[0].value = minVal;
-        priceInput[1].value = maxVal;
-        progress.style.left = (minVal / rangeInput[1].max) * 100 + '%';
-        progress.style.right = 100 - (maxVal / rangeInput[1].max) * 100 + '%';
-      });
-    });
-  }
-
-  filterRange();
-</script>

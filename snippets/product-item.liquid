@@ -1,7 +1,18 @@
 {% style %}
-  .product-badge p {
-    text-transform: capitalize !important;
-  }
+    .product-badge p {
+      text-transform: capitalize !important;
+    }
+
+    {%  if settings.theme_style == 'style1' %}
+    @media screen and (max-width: 767px){
+      .mobile-product{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  {% endif %}
 {% endstyle %}
 
 <div
@@ -258,7 +269,7 @@
         </a>
       {% endif %}
     </div>
-    <div class="z-10 w-full delay-100 md:grid pt-5 {% if product.variants.size > 1 and settings.enable_swatch == true %} md:grid-cols-2 md:justify-between {% else %} justify-end min-h-[60px] py-2 {% endif %} flex flex-col md:items-center items-start ease-in-out duration-500">
+    <div class="z-10 w-full delay-100 mobile-product md:grid pt-5 {% if product.variants.size > 1 and settings.enable_swatch == true %} md:grid-cols-2 md:justify-between {% else %} justify-end min-h-[60px] py-2 {% endif %} flex flex-col md:items-center items-start ease-in-out duration-500">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
         {% form 'product', product, class: 'relative' %}
           <div class="product_option">
@@ -314,7 +325,9 @@
                       >
                         {% if option.name == 'Color' %}
                           <div
-                            class="label-inner"
+                            class="label-inner item-color_value"
+                            data-color="{{ product.variants[forloop.index0].metafields.color.value }}"
+                            data-val="{{ value }}"
                             style="background-color:{{ product.variants[forloop.index0].metafields.color.value }};"
                           >
                             {{ value }}
@@ -346,7 +359,7 @@
           </div>
         {% endform %}
       {% endif %}
-      <div class="flex flex-col md:items-end gap-1 md:text-right">
+      <div class="flex flex-col items-end gap-1 md:text-right">
         {% if product.price != blank %}
           {% if product.price_varies or product.compare_at_price > product.price %}
             <div
@@ -464,48 +477,6 @@
       });
       }
     });
-
-    // Quickview
-
-    let quickBtn = item.querySelector(".quickview_icon")
-    quickBtn.addEventListener("click",(e)=>{
-
-      let colorArr = [];
-      {% for option in product.options_with_values %}
-        {% for value in option.values %}
-          {% if option.name == "Color" %}
-            colorArr.push({
-              name:"{{ value }}",
-              colorVal: "{{ product.variants[forloop.index0].metafields.color.value }}"
-            }) 
-            {% endif %}
-            {% endfor %}
-            {% endfor %}
-            if(colorArr.length > 0){
-              setTimeout(()=>{
-                let quickview = document.querySelector("#quickView")
-                if(quickview && quickview.getAttribute("data-id") == "{{ product.id }}"){
-              let fields = quickview.querySelectorAll("fieldset")
-              if(fields){
-                fields.forEach(field=>{
-                  if(field.querySelector("legend").textContent.includes("Color")){
-                    field.querySelectorAll("input").forEach((input,index)=>{
-                          let label = input.closest("li").querySelector(".color_input")
-                          label.classList.add("color-active")
-                          if(colorArr.length > 0){
-                            label.style.backgroundColor = `${colorArr[index].colorVal}`
-                          }
-                         if(!colorArr[index].colorVal){
-                          label.classList.add("default_color")
-                         }
-                      })
-                  }
-                })
-              }
-            }                 
-              },500)
-            }
-    })
 
     }
   });

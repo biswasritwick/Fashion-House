@@ -1,0 +1,31 @@
+{% if settings.theme_style == 'style2' %}
+
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="22" viewBox="0 0 20 22" fill="none" class="{{ class }}">
+    <path d="M14.3124 4H5.68756C4.80396 4 4.36216 4 3.97341 3.84796C3.84428 3.79746 3.72076 3.73499 3.60466 3.66148C3.25513 3.44018 3.01007 3.09284 2.51994 2.39815C2.13795 1.85675 1.94696 1.58604 2.0128 1.3647C2.03364 1.29467 2.07039 1.22977 2.1205 1.17455C2.27889 1 2.6232 1 3.31184 1H16.6882C17.3768 1 17.7211 1 17.8795 1.17455C17.9296 1.22977 17.9664 1.29467 17.9872 1.3647C18.053 1.58604 17.862 1.85675 17.4801 2.39815C16.9899 3.09283 16.7449 3.44019 16.3953 3.66148C16.2792 3.73499 16.1557 3.79746 16.0266 3.84796C15.6378 4 15.196 4 14.3124 4Z" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M12 7V4M8 7V4" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M17 14V17.8889C17 20.1138 16.2644 21 13.8889 21H6.11111C3.88617 21 3 20.2644 3 17.8889V14C3 10.134 6.13401 7 10 7C13.866 7 17 10.134 17 14Z" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M15 14C15 11.7909 12.7614 10 10 10C7.23858 10 5 11.7909 5 14" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M10 16L11.25 14" stroke="#042F2E" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+
+{% else %}
+
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="{{ class }} size-icon"
+    width="16"
+    height="17"
+    viewBox="0 0 16 17"
+    fill="none"
+  >
+    <g clip-path="url(#clip0_634_7362)">
+      <path d="M12.0001 2.21436L15.4287 5.64293L13.143 7.92864L12.0001 6.78578V13.6429C12.0001 13.946 11.8797 14.2367 11.6654 14.451C11.451 14.6654 11.1604 14.7858 10.8572 14.7858H5.14296C4.83986 14.7858 4.54917 14.6654 4.33484 14.451C4.12051 14.2367 4.0001 13.946 4.0001 13.6429V6.78578L2.85725 7.92864L0.571533 5.64293L4.0001 2.21436H12.0001Z" stroke="#27272A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <defs>
+      <clipPath id="clip0_634_7362">
+        <rect width="16" height="16" fill="white" transform="translate(0 0.5)"/>
+      </clipPath>
+    </defs>
+  </svg>
+  
+{% endif %}

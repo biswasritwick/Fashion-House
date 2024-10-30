@@ -86,7 +86,7 @@
               </div>
             {% when 'article_content' %}
               <span
-                class=" text-justify article-content"
+                class=" text-justify article-content py-"
               >
                 {{ article.excerpt_or_content }}
               </span>
@@ -129,7 +129,7 @@
             {% endif %}
           {% endif %}
         <div class="mt-10">
-          <h3 class="mb-7 !text-5xl lg:text-left text-center">{{ 'main-article.post_comments' | t }}</h3>
+          <h3 class="mb-7 !text-3xl lg:!text-5xl lg:text-left text-center">{{ 'main-article.post_comments' | t }}</h3>
           {% form 'new_comment', article %}
             <div class="flex justify-center md:flex-row flex-col gap-[15px] items-center">
               <div class="w-full">

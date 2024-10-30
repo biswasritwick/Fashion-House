@@ -18,26 +18,31 @@
 		font-size: var(--h1-font-size) !important;
 		font-weight: 400;
 	}
+
 	h2 {
 		font-family: var(--header-font-family);
 		font-size: var(--h2-font-size) !important;
 		font-weight: 400;
 	}
+
 	h3 {
 		font-family: var(--header-font-family);
 		font-size: var(--h3-font-size) !important;
 		font-weight: 500;
 	}
+
 	h4 {
 		font-family: var(--header-font-family);
 		font-size: var(--h4-font-size) !important;
 		font-weight: 500;
 	}
+
 	h5 {
 		font-family: var(--header-font-family);
 		font-size: var(--h5-font-size) !important;
 		font-weight: 400;
 	}
+
 	h6 {
 		font-family: var(--body-font-family);
 		font-size: var(--h6-font-size) !important;
@@ -49,6 +54,7 @@
 		font-family: var(--body-font-family);
 		font-size: var(--p-font-size) !important;
 	}
+
 	.faq_item .h4,
 	.faq_item .h5,
 	.faq_item .h6 {
@@ -60,6 +66,7 @@
 .swiper-button-prev.swiper-button-disabled {
 	pointer-events: all !important;
 }
+
 .swiper-button-next.swiper-button-disabled .btn-swiper,
 .swiper-button-prev.swiper-button-disabled .btn-swiper {
 	pointer-events: none !important;
@@ -70,12 +77,15 @@
 		height: 500px !important;
 	}
 }
+
 @media screen and (max-width: 1536px) {
 	#search-bar .search-item-single img {
 		height: 482px !important;
 	}
 }
+
 @media screen and (max-width: 1279px) {
+
 	#product_main_right.scroll_active,
 	#product_main_right.scroll_bottom {
 		position: relative;
@@ -122,21 +132,26 @@
 	#cart_table thead {
 		display: none;
 	}
+
 	#cart_table tbody tr {
 		display: flex;
 		flex-wrap: wrap;
 		padding: 20px;
 	}
+
 	#cart_table tbody tr td {
 		padding: 0 !important;
 	}
+
 	#cart_table tbody tr td:nth-child(1) {
 		width: 100%;
 	}
+
 	#cart_table .quantity-counter-main {
 		margin-left: auto;
 		margin-right: 0 !important;
 	}
+
 	#cart_table tbody tr td:nth-child(n + 2) {
 		width: calc(50% - 0.5rem);
 	}
@@ -144,12 +159,15 @@
 	.dropdown-icon:not(.mobile-icon) {
 		display: none !important;
 	}
+
 	.hamburger-active #nav_mobile_btn svg path:nth-child(2) {
 		translate: -15px 20px;
 	}
+
 	.hamburger-active #nav_mobile_btn svg path:nth-child(3) {
 		translate: 32px -23px;
 	}
+
 	.mega_menu_item:hover .menu-link .link_text {
 		padding-left: 0;
 	}
@@ -158,18 +176,21 @@
 	.mega_menu_item:hover .menu-link .dropdown-icon svg {
 		transform: translateX(0) rotate(90deg);
 	}
+
 	.menu-item.dropdown-item .menu-link .link_text {
 		padding-left: 2rem;
 	}
+
 	#cart_table tbody tr {
 		gap: 1rem;
 	}
 }
 
-@media screen and (max-width: 980px) {
+@media screen and (max-width:980px) {
 	header.header_container {
 		margin: 20px auto;
 	}
+
 	.header_group:has(header.header_container.search-active) {
 		padding: 0 !important;
 	}
@@ -181,11 +202,14 @@
 	header.search-active.header_container:after {
 		border-radius: 0px !important;
 	}
+	header.search-active:has(.searching):after{
+		height: 100vh !important;
+	}
 	.product_zoom_main #variant_slide img {
 		height: 300px;
 	}
 
-	.swiper[data-direction="vertical"] .swiper-pagination.swiper-pagi2 {
+	/* .swiper[data-direction="vertical"] .swiper-pagination.swiper-pagi2 {
 		left: auto !important;
 		right: 0 !important;
 		width: fit-content !important;
@@ -195,6 +219,22 @@
 		flex-direction: column;
 		justify-content: center;
 		padding-right: 20px !important;
+	} */
+
+	.hero_section .swiper.swiper-horizontal .swiper-pagination.swiper-pagi2 {
+		right: 0 !important;
+		width: fit-content !important;
+		height: fit-content !important;
+		display: flex;
+		bottom: 10%;
+		justify-content: center;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	.global-style1 .hero_section .swiper.swiper-horizontal .swiper-pagination.swiper-pagi2 .swiper-pagination-bullet {
+		height: 8px !important;
+		width: 40px !important;
 	}
 
 	.swiper .swiper-button-prev,
@@ -213,6 +253,7 @@
 	#search-bar .search-item-single .search_content {
 		opacity: 1;
 	}
+
 	#search-bar .search-item-single {
 		margin-bottom: 50px;
 	}
@@ -220,16 +261,20 @@
 	.swiper-pagination-progressbar {
 		margin-top: 40px !important;
 	}
+
 	.main-article table {
 		overflow-x: scroll;
 	}
+
 	.product_item_main .product-title {
 		font-size: calc(var(--product-item-font-size) / 1.3) !important;
 	}
+
 	.play-btn2 {
 		height: 80px;
 		width: 80px;
 	}
+
 	.play-btn2 svg {
 		width: 18px;
 		height: 18px;
@@ -237,26 +282,22 @@
 }
 
 @media screen and (max-width: 767px) {
+
 	header,
 	header.hamburger-active {
 		height: 65px !important;
 	}
 
-	.nav__menu ul > li {
+	.nav__menu ul>li {
 		height: 32px;
 		width: 32px;
 		padding: 4px;
 	}
-
-	header.search-active.header_container:after,
+	
 	header.search-active.header_container:has(.searching):after {
-		height: calc(100vh - 40px) !important;
+		height: 100vh !important;
 	}
 
-	header.search-active.header_container:after,
-	header.search-active.header_container:has(.searching):after {
-		height: calc(100vh - 40px) !important;
-	}
 	.search_empty .text {
 		font-size: 1.32rem !important;
 	}
@@ -264,28 +305,34 @@
 	#search-bar .search-item-single img {
 		height: 360px !important;
 	}
+
 	#cart_table tbody tr {
 		gap: 1rem;
 	}
+
 	.swiper-pagination-bullet {
 		margin: 0 10px !important;
 		width: 10px !important;
 		height: 10px !important;
 		margin-top: 20px !important;
 	}
+
 	.product_item_main:hover {
 		box-shadow: none !important;
 	}
+
 	/* select{
     width: auto !important;
   }   */
 	#search-bar .search-item-single .search_title {
 		padding: 10px 20px;
 	}
+
 	#quickView .product_title {
 		font-size: 1.5rem !important;
 	}
 }
+
 @media screen and (max-width: 640px) {
 	:root {
 		--h1-font-size: 2.5rem;
@@ -306,26 +353,31 @@
 		font-size: var(--h1-font-size) !important;
 		font-weight: 400;
 	}
+
 	h2 {
 		font-family: var(--header-font-family);
 		font-size: var(--h2-font-size) !important;
 		font-weight: 400;
 	}
+
 	h3 {
 		font-family: var(--header-font-family);
 		font-size: var(--h3-font-size) !important;
 		font-weight: 500;
 	}
+
 	h4 {
 		font-family: var(--header-font-family);
 		font-size: var(--h4-font-size) !important;
 		font-weight: 500;
 	}
+
 	h5 {
 		font-family: var(--header-font-family);
 		font-size: var(--h5-font-size) !important;
 		font-weight: 400;
 	}
+
 	h6 {
 		font-family: var(--body-font-family);
 		font-size: var(--h6-font-size) !important;
@@ -351,11 +403,13 @@
 	:root {
 		--h2-font-size: 3.875rem;
 	}
+
 	h2 {
 		font-family: var(--header-font-family);
 		font-size: var(--h2-font-size) !important;
 		font-weight: 400;
 	}
+
 	.product_item_main .product-title {
 		font-size: calc(var(--product-item-font-size) / 1.5) !important;
 	}
@@ -377,7 +431,7 @@
 		height: 16px;
 	}
 
-	.color_swatch input ~ label:after {
+	.color_swatch input~label:after {
 		left: 32%;
 	}
 }

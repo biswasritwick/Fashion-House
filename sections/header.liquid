@@ -45,8 +45,8 @@
     box-shadow: inset 0 0 20px 10px #00000000;
   }
   {% if header1 == true %}
-    .search_bar_main .search_inner {
-    box-shadow: 1px 15px 20px #cccccc50;
+    .global-style2 .search_bar_main .search_inner {
+      box-shadow: 1px 15px 20px #cccccc50;
     }
   {% endif %}
   .bg-header {
@@ -139,11 +139,17 @@
     width: 0 !important;
   }
 
+  {% if settings.theme_style == 'style2'%}
   header * {
-    color: {{ section.settings.header_content_color }} !important;
-    border-color: {{ section.settings.header_content_color }} !important;
-  }
+      color: {{ section.settings.header_content_color }} !important;
+      border-color: {{ section.settings.header_content_color }} !important;
+    }
 
+    {% else %}
+      header * {
+        color: {{ section.settings.header_content_color }} !important;
+      }
+  {%  endif %}
   header .article-card{
     border-color: #ffffff4d !important;
     transition: 0.3s ease-in;
@@ -375,7 +381,10 @@
 
 {% assign stickyHeader = false %}
 {% if settings.theme_style == 'style1' %}
-  {% if template.name == 'collection' and request.path != routes.all_products_collection_url %}
+  {% if template.name == '404'
+    or template.name == 'collection'
+    and request.path != routes.all_products_collection_url
+  %}
     {% assign stickyHeader = true %}
   {% else %}
     {% assign stickyHeader = false %}
@@ -395,7 +404,7 @@
   id="header_main"
 >
   <nav
-    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} nav_main mx-auto h-full flex justify-between items-center"
+    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} nav_main mx-auto h-full gap-1 flex justify-between items-center"
   >
     {% if section.settings.header_logo_style == 'center' %}
       <div class="z-[299] relative nav_main-left nav__menu">
@@ -450,7 +459,7 @@
       </div>
     {% endif %}
     <div class="nav-logo flex align-middle {% if section.settings.header_logo_style == "center" %} justify-center {% else %} justify-start {% endif %} items-center z-[299] relative h-7">
-      <h1 class="leading-normal w-fit">
+      <h1 class="{%  if settings.theme_style == 'style1' %} leading-normal w-full {% else %} leading-normal w-fit {% endif %}">
         <a
           href="{{ routes.root_url }}"
           rel="nofollow"
@@ -463,12 +472,12 @@
           {%- if settings.logo_header != blank -%}
             {{
               settings.logo_header
-              | image_url: width: 500
+              | image_url: width: 300
               | image_tag:
                 widths: '100,250,500',
                 sizes: '(min-width:768px) 230px, 33vw',
                 alt: shop.name,
-                class: 'max-md:max-w-[150px] max-sm:max-w-[120px] max-md:mx-auto'
+                class: 'max-md:max-w-[150px] max-sm:max-w-[150px] max-md:mx-auto'
             }}
             {{ shop.name }}
           {% else %}
@@ -504,9 +513,9 @@
                       data-handle="{{ link.handle }}"
                       class="menu-link inline-flex items-center gap-2 w-fit justify-between xl:justify-start xl:w-auto duration-300 ease-in-out aria-hidden overflow-hidden"
                     >
-                      <p class="link_text duration-300 ease-in-out delay-200 h3 flex items-center">
+                      <p class="link_text duration-300 ease-in-out h3 flex items-center">
                         <span
-                          class="w-1/2 {% if link.links != blank -%}mobile-icon flex{% else %}hidden{%- endif %} dropdown-icon rotate-[-90deg] xl:rotate-0 w-fit h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn duration-200 ease-in-out"
+                          class="w-1/2 {% if link.links != blank -%}mobile-icon flex{% else %}hidden{%- endif %} dropdown-icon rotate-[-90deg] xl:rotate-0 w-fit h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn"
                         >
                           {%- render 'icon-arrow',
                             class: 'nav-arrow w-4 xl:w-5 h-auto ml-0 stroke ease-in-out duration-300 xl:translate-x-10 rotate-90
@@ -662,8 +671,13 @@
           {% endif %}
         </div>
       </div>
-      <div class="xl:justify-end items-center flex xl:p-0 nav-right z-[299] {% if section.settings.header_logo_style == "center" %} nav__menu xl:gap-5 gap-2 {% else %} lg:gap-10 gap-5 {% endif %}">
-        <ul class="flex justify-center align-middle items-center gap-6 xl:gap-7">
+      <div
+        class="
+          xl:justify-end items-center flex xl:p-0 nav-right z-[299]
+          {% if section.settings.header_logo_style == "center" %} nav__menu xl:gap-5 gap-2 {% else %} lg:gap-10 gap-5 {% endif %}
+        "
+      >
+        <ul class="flex justify-center align-middle items-center gap-4 xs:gap-6 xl:gap-7">
           {% if section.settings.header_logo_style == 'left' %}
             <li>
               <button class="h-fit flex items-center search-icon !text-[0px] dropdown_aria" aria-controls="search-bar">
@@ -687,7 +701,7 @@
                   <a
                     rel="nofollow"
                     aria-label="Account Page"
-                    href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                    href="{%- if customer -%} {{ routes.account_url }} {%- else -%} {{ routes.account_login_url }} {%- endif -%}"
                   >
                     {% render 'accounts-icon',
                       class: 'hover:opacity-70 ease-in-out duration-150 xl:w-6 xl:h-6 w-5 h-5 stroke'
@@ -1333,11 +1347,22 @@
 {% endjavascript %}
 
 <script defer="defer">
+
   // Get the search icon and search bar elements
+
   const searchIcon = document.querySelectorAll('.search-icon');
   const searchBar = document.getElementById('search-bar');
   const searchClose = document.getElementById('close-btn');
   const header = document.querySelector('header');
+
+  function setSearchHeight(searchBarHeight){
+    console.log(searchBarHeight)
+    if (!searchBar.classList.contains('el-hidden')) {
+      header.style.setProperty('--headerBgHeight', `calc(100% + ${searchBarHeight}px)`);
+    } else {
+      header.style.setProperty('--headerBgHeight', `100%`);
+    }
+  }
 
   if (searchIcon) {
     // Add a click event listener to the search icon
@@ -1345,15 +1370,23 @@
       btn.addEventListener('click', () => {
         // Toggle the hidden class of the search bar
         searchBar.classList.toggle('el-hidden');
+        if (header.classList.contains('header_full')) {
+          let searchBarHeight = searchBar.querySelector('.search_inner').offsetHeight;
+          setSearchHeight(searchBarHeight);
+        }
         header.classList.remove('hamburger-active');
         header.classList.toggle('search-active');
         //  document.body.style.backgroundColor = "rgba(0,0,0,0.4)";
       });
     });
+
     document.addEventListener('keyup', (e) => {
       if (e.key === 'Escape') {
         searchBar.classList.add('el-hidden');
         header.classList.remove('search-active');
+        if (header.classList.contains('header_full')) {
+          header.style.setProperty('--headerBgHeight', `100%`);
+        }
       }
     });
   }
@@ -1364,28 +1397,66 @@
       // Toggle the hidden class of the search bar
       searchBar.classList.add('el-hidden');
       header.classList.remove('search-active');
+      if (header.classList.contains('header_full')) {
+        header.style.setProperty('--headerBgHeight', `100%`);
+      }
     });
   }
   var predictiveSearchInput = document.getElementById('searchInputField');
   var timer;
+
+  function setSearchGridHeight() {
+    // Create a MediaQueryList object
+    let el = document.getElementById('search_results')
+    let header = el.closest("header")
+    if(header.classList.contains("header_container")){
+      let elTop = el.getBoundingClientRect().top;
+      let searchHeight
+      let mediaQuery = window.matchMedia("(max-width: 980px)")
+      if (mediaQuery.matches) { // If media query matches
+      searchHeight = window.innerHeight - elTop - 60;
+      } else {
+        searchHeight = window.innerHeight - elTop - 100;
+      }
+    
+      document.getElementById('search_results').style.maxHeight = `${searchHeight}px`;
+    }
+  }
 
   if (predictiveSearchInput != null) {
     predictiveSearchInput.addEventListener('input', function (e) {
       clearTimeout(timer);
 
       if (predictiveSearchInput.value) {
-        timer = setTimeout(fetchPredictiveSearch, 1000);
         document.getElementById('search_results').style.marginTop = '40px';
         document.getElementById('search_results').style.transform = 'scaleY(1)';
+        document.getElementById('search_results').classList.add('open');
+        if (header.classList.contains('header_full')) {
+          searchBar.querySelector('.search_inner').style.background = `{{ section.settings.header_accent }}`;
+        }
+        if (header.classList.contains('header_container')) {
+          setSearchGridHeight();
+        }
+        fetchPredictiveSearch()
       } else {
         document.getElementById('search_results').style.marginTop = '0px';
         document.getElementById('search_results').style.transform = 'scaleY(0)';
         document.getElementById('search_results').innerHTML = '';
+        document.getElementById('search_results').classList.remove('open');
         searchBar.classList.remove('searching');
         searchBar.classList.remove('search--empty');
+        if (header.classList.contains('header_full')) {
+          searchBar.querySelector('.search_inner').style.background = `transparent`;
+          let searchBarHeight = searchBar.querySelector('.search_inner').offsetHeight - 60;
+          setSearchHeight(searchBarHeight);
+        }
       }
     });
   }
+
+  window.addEventListener('resize', (e) => {
+    setSearchGridHeight();
+  });
 
   function fetchPredictiveSearch() {
     fetch(`/search/suggest.json?q=${predictiveSearchInput.value}&resources[type]=product`)
@@ -1396,22 +1467,24 @@
         if (products.length > 0) {
           searchBar.classList.add('searching');
           searchBar.classList.remove('search--empty');
-          products.forEach(function (product, index) {
-            document.getElementById('search_results').innerHTML += `
-              <div class="search-item-single">
-                <a rel="nofollow" href="${product.url}">                                    
-                <img alt="${product.alt}" src="${product.image}">
-                </a>
-                <div class="search_content">
-                  <div class="search_title">
-                    <h4>${product.title}</h4>
+          setTimeout(()=>{
+            products.forEach(function (product, index) {
+              document.getElementById('search_results').innerHTML += `
+                <div class="search-item-single">
+                  <a rel="nofollow" href="${product.url}">                                    
+                  <img alt="${product.alt}" src="${product.image}">
+                  </a>
+                  <div class="search_content">
+                    <div class="search_title">
+                      <h4>${product.title}</h4>
+                    </div>
+                    <div class="search_price">
+                    <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>
                   </div>
-                  <div class="search_price">
-                  <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>
-                </div>
-                </div>
-              </div>`;
-          });
+                  </div>
+                </div>`;
+            });
+          },500)
         } else {
           searchBar.classList.remove('searching');
           searchBar.classList.add('search--empty');

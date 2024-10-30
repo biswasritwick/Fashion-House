@@ -64,7 +64,10 @@
                   </div>
                 </div>
               {% endif %}
-              <div class="form-image relative" {{ block.shopify_attributes }}>
+              <div
+                class="form-image relative h-full {% if block.settings.theme_value == 'style_1' %} border-left-1 {% endif %}"
+                {{ block.shopify_attributes }}
+              >
                 {% style %}
                   #{{ section.id }} .overlayBg{
                     opacity: calc({{ block.settings.overlay_opacity }} / 10);
@@ -74,24 +77,22 @@
                 {% if section.settings.theme_value == 'style_2' %}
                   <span class="overlayBg"></span>
                 {% endif %}
-                <div>
-                  {% if block.settings.form_image %}
-                    {{
-                      block.settings.form_image
-                      | image_url: width: 1500
-                      | image_tag:
-                        loading: 'lazy',
-                        sizes: '100',
-                        widths: '165, 360, 535, 750, 1070, 1500',
-                        class: 'object-cover w-full lg:max-h-[800px] max-h-full lg:h-full sm:h-[400px] h-[320px]'
-                    }}
-                  {% else %}
-                    {{
-                      'lifestyle-1'
-                      | placeholder_svg_tag: 'object-contain w-full lg:h-[700px] md:h-[400px] h-[320px] bg-[#ccc]'
-                    }}
-                  {% endif %}
-                </div>
+                {% if block.settings.form_image %}
+                  {{
+                    block.settings.form_image
+                    | image_url: width: 1500
+                    | image_tag:
+                      loading: 'lazy',
+                      sizes: '100',
+                      widths: '165, 360, 535, 750, 1070, 1500',
+                      class: 'object-cover w-full lg:max-h-[800px] max-h-full lg:h-full sm:h-[400px] h-[320px] border-img'
+                  }}
+                {% else %}
+                  {{
+                    'lifestyle-1'
+                    | placeholder_svg_tag: 'object-contain w-full lg:h-[700px] md:h-[400px] h-[320px] bg-[#ccc]'
+                  }}
+                {% endif %}
               </div>
             </div>
           {% when 'form' %}
@@ -174,7 +175,7 @@
                       {{ form.errors.messages.email }}.
                     </span>
                   {%- endif -%}
-                  <div class="field text-left">
+                  <div class="field text-left relative">
                     <label for="RegisterForm-password" class="">{{ 'main-register.password' | t }}</label>
                     <input
                       type="password"
@@ -187,6 +188,10 @@
                       placeholder="Password"
                       class="px-3 py-[14px] border shadow-sm block w-full rounded-md mt-2"
                     >
+                    <button type="button" id="btnToggle-pass" class="absolute top-[46px] right-[20px]">
+                      {% render 'icon-eye', class: 'icon-eye hidden' %}
+                      {% render 'icon-eye-close', class: 'icon-eye-close' %}
+                    </button>
                   </div>
                   {%- if form.errors contains 'password' -%}
                     <span id="RegisterForm-password-error" class="form__message error_main">
@@ -322,3 +327,26 @@
   ]
 }
 {% endschema %}
+
+{% javascript %}
+  let passwordInput = document.getElementById('RegisterForm-password'),
+    toggle = document.getElementById('btnToggle-pass'),
+    icon_eye = document.querySelector('.icon-eye');
+  icon_eye_close = document.querySelector('.icon-eye-close');
+
+  function togglePassword() {
+    if (passwordInput.type === 'password') {
+      passwordInput.type = 'text';
+      icon_eye_close.classList.add('hidden');
+      icon_eye.classList.remove('hidden');
+      //toggle.innerHTML = 'hide';
+    } else {
+      passwordInput.type = 'password';
+      icon_eye_close.classList.remove('hidden');
+      icon_eye.classList.add('hidden');
+      //toggle.innerHTML = 'show';
+    }
+  }
+
+  toggle.addEventListener('click', togglePassword, false);
+{% endjavascript %}

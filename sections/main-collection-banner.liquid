@@ -42,7 +42,7 @@
     <div class="{% if settings.theme_style == "style1" %}{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} {% endif %} mx-auto collection-banner ">
       <div class="relative {% if settings.theme_style == "style1" %} mt-5 lg:mt-10 {% endif %} h-full overflow-hidden">
         {% if settings.theme_style == 'style1' %}
-          <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center text-center mb-0 z-50">
+          <div class="lg:absolute left-0 top-0 w-full h-full flex items-center justify-center text-center mb-0 z-50">
             {% if no_col != true %}
               <div class="no-col-title">
                 {{ section.settings.title }}
@@ -83,7 +83,7 @@
                   section.settings.image1
                   | image_url: width: 1000
                   | image_tag:
-                    class: 'object-cover w-full h-[400px] lg:h-[800px] object-bottom relative',
+                    class: 'object-cover w-full h-screen object-bottom relative',
                     widths: '165, 360, 535, 750, 1070',
                     sizes: '(max-width:640px) 250px, 100'
                 }}
@@ -100,7 +100,7 @@
                   section.settings.image2
                   | image_url: width: 1000
                   | image_tag:
-                    class: 'object-cover w-full h-[400px] lg:h-[800px] object-bottom relative',
+                    class: 'object-cover w-full h-screen object-bottom relative',
                     widths: '165, 360, 535, 750, 1070',
                     sizes: '(max-width:640px) 250px, 100'
                 }}

@@ -40,7 +40,7 @@
 >
   {% render 'product-template-one', section: section %}
   {% if section.settings.enable_sticky_bar == true %}
-    {% render 'product_sticky' %}
+    {% render 'product_sticky', product: product, section: section %}
   {% endif %}
 </section>
 

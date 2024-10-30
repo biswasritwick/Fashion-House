@@ -7,6 +7,12 @@
           color:{{ section.settings.content_color }} !important;
           border-color:{{ section.settings.content_color }} !important;
       }
+
+      #quickView .radio_input:hover label,
+      #quickView .radio_input:focus label{
+          color: #333!important;
+          border-color:{{ section.settings.content_color }} !important;
+      }
       {% else %}
       #quickView *:not(.product-buy,.product-buy *, .product_price span){
           color:{{ section.settings.content_color }} !important;
@@ -16,6 +22,9 @@
     {% if settings.theme_style=='style2' %}
       #quickView .product_price span{
         color: var(--theme-secondary-color) !important;
+    }
+    .product-add .text{
+      text-transform: uppercase !important;
     }
     {% endif %}
     #quickView svg path{
@@ -34,9 +43,20 @@
       transition: .3s ease;
     }
 
-    #quickView .color_input.color-active:has(input:checked){
-    outline: 1px solid {{ section.settings.content_color }} !important;
-    outline-offset:0.25rem;
+    #quickView .color_input.color-active:before{
+      content: "";
+    height: 4px;
+    width: 12px;
+    background-color:{{ section.settings.content_color }};
+    position: absolute;
+    left: calc(50% - 6px);
+    top:calc(100% + 7px);
+    opacity:0;
+    transition:.3s ease;
+  }
+
+  #quickView .color_input.color-active:has(input:checked):before{
+    opacity:1;
   }
 
     #quickView .radio_input input:hover ~ label .val,#quickView .radio_input input:checked ~ label .val{
@@ -101,7 +121,7 @@
             <img alt="" width="100" height="100" loading="lazy" class="product_image object-cover w-full h-full">
           </figure>
           <div class="flex flex-col gap-2  justify-center ">
-            <h4 class="product_title"></h4>
+            <a class="product_title"></a>
             <p class="flex items-center gap-3 product_price"></p>
             <p class="flex items-center gap-2 ">
               {% render 'emptyStock', class: 'w-5 h-5 stroke' %}
@@ -153,7 +173,7 @@
           <div class="product_description"></div>
         </div>
         {% render 'btn-secondary', src: 'Buy Now', type: 'submit', class: 'product-buy' %}
-        <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold uppercase">
+        <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold capitalize">
           {% render 'icon-cart', class: 'w-5 h-5 stroke' %}
           {% render 'hover-link', class: 'text', src: 'Add to Cart' %}
         </button>
