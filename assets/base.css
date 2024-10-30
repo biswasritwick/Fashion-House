@@ -43,6 +43,18 @@ select:focus {
 	outline-offset: 0px !important;
 }
 
+.global-style2 button.btn-outline,
+.global-style2 button.btn-primary,
+.global-style2 button.btn-secondary{
+	height: 48px !important;
+}
+
+.global-style2 button.btn-outline .text,
+.global-style2 button.btn-primary .text,
+.global-style2 button.btn-secondary .text{
+	line-height: normal !important;
+}
+
 form input#nofocus-input:focus {
 	outline: none !important;
 }
@@ -1416,6 +1428,8 @@ button.border {
 	justify-content: center;
 	font-weight: 700 !important;
 	font-size: 1rem !important;
+	max-height: 57px !important;
+	height: 57px !important;
 }
 
 .btn-outline:not([disabled]):hover {
@@ -2555,8 +2569,8 @@ svg.prev-arrow {
 
 .global-style2 .newsletter-form .footer-input,
 .global-style2 .newsletter-form .footer-input:hover {
-	border: none !important;
-	outline: none !important;
+	border: 1px solid transparent !important;
+	outline: 1px solid transparent !important;
 }
 
 .newsletter-submit {
@@ -3558,7 +3572,9 @@ textarea.field__input {
 	right: 15%;
 }
 
-
+#size_chart_btn p {
+	text-transform: capitalize !important;
+}
 
 #size_chart {
 	width: 100%;

@@ -32,17 +32,34 @@
   .play-button .play-svg path{
     fill:#fff;
   }
+
   @media screen and (max-width:1024px){
       #{{ section.id }}{
       margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
       margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
     }
   }
+
   @media screen and (max-width:980px){
      #{{ section.id }} .video-div{
       height: 400px;
       }
+      #{{ section.id }} .card_inner{
+        flex-direction: row;
+        display: flex;
+      }
    }
+
+  @media screen and (max-width:640px){
+      #{{ section.id }} .card_inner{
+        flex-direction: column-reverse;
+        display: flex;
+      }
+      .play-section{
+        align-items: center;
+      }
+   }
+
 {% endstyle %}
 
 <section class="video_section relative" id="{{ section.id }}">
@@ -155,7 +172,7 @@
             </a>
           {% endif %}
         </div>
-        <div class="lg:col-span-3 col-span-12 flex sm:flex-col flex-row  gap-8 items-start lg:items-center justify-center h-full sm:w-auto w-fit">
+        <div class="lg:col-span-3 col-span-12 flex sm:flex-col flex-row  gap-8 items-center justify-center h-full sm:w-auto w-fit play-section">
           {% render 'play-btn2' %}
           <span class="play-status uppercase font-bold !text-base" style="font-size: 1.25rem !important;"></span>
         </div>
@@ -353,7 +370,7 @@
     function videoCard() {
       let videoCard = document.querySelector('#{{ section.id }} .video_card');
       if (videoCard) {
-        video.controls = false
+        video.controls = false;
         video.pause();
         let videoBtn = videoCard.querySelector('.play-btn2');
         let videoStatus = videoCard.querySelector('.play-status');
@@ -366,9 +383,9 @@
         let progress = controls.querySelector("input[type='range']");
         let volumeBtn = controls.querySelector('.volume-btn');
         let fullscreenBtn = controls.querySelector('.fullscreen-btn');
-        video.addEventListener("load",(e)=>{
-          progress.setAttribute("max",`${video.duration}`);       
-        })
+        video.addEventListener('load', (e) => {
+          progress.setAttribute('max', `${video.duration}`);
+        });
 
         video.addEventListener('timeupdate', () => {
           progress.value = video.currentTime;
