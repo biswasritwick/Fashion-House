@@ -23,6 +23,7 @@
 
   #{{ section.id }} .heading *{
     color: {{ section.settings.heading_color }};
+    line-height:.5 !important;
   }
   
     {% if section.settings.style_picker == 'style-1' %}
@@ -39,7 +40,7 @@
       }
       #{{ section.id }} .heading *{
         text-align: left;
-        font-weight: 400;
+        font-weight: 400;       
       }
     {% endif %}
 
