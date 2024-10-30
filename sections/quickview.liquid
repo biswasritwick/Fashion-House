@@ -23,6 +23,9 @@
       #quickView .product_price span{
         color: var(--theme-secondary-color) !important;
     }
+    .product-add .text{
+      text-transform: uppercase !important;
+    }
     {% endif %}
     #quickView svg path{
         fill:{{ section.settings.content_color }};
@@ -39,11 +42,6 @@
       opacity:0.2;
       transition: .3s ease;
     }
-
-    /* #quickView .color_input.color-active:has(input:checked){
-    outline: 1px solid {{ section.settings.content_color }} !important;
-    outline-offset:0.25rem;
-  } */
 
     #quickView .color_input.color-active:before{
       content: "";
@@ -175,7 +173,7 @@
           <div class="product_description"></div>
         </div>
         {% render 'btn-secondary', src: 'Buy Now', type: 'submit', class: 'product-buy' %}
-        <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold uppercase">
+        <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold capitalize">
           {% render 'icon-cart', class: 'w-5 h-5 stroke' %}
           {% render 'hover-link', class: 'text', src: 'Add to Cart' %}
         </button>

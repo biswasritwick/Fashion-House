@@ -116,7 +116,30 @@
 	}
 }
 
+.global-style2 .search_filter_modal .filter-active p {
+	width: fit-content;
+	padding: 0 10px;
+	border: 1px solid #95af5f;
+	background: #95af5f73;
+	border-radius: 20px;
+	font-size: 14px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	color: var(--title-text-color);
 
+	button.badge-btn {
+		width: 10px;
+		height: 10px;
+
+		svg {
+			height: 100%;
+			width: 100%;
+			object-fit: cover;
+		}
+	}
+}
 
 .search_filter_modal .filter-active,
 .filter_val {
@@ -152,7 +175,7 @@
 	position: absolute;
 	left: 0;
 	top: 0;
-	scale: 1.1;
+	scale: 1;
 }
 
 .search_filter_modal .checkbox-input.color-input svg {
@@ -188,7 +211,7 @@
 	top: 0;
 	left: 0;
 	padding: 20px 30px;
-	background: #fff;
+	background: var(--body-background);
 	z-index: 1000;
 }
 
@@ -247,6 +270,7 @@
 
 #search_filters ul.filter-list {
 	display: flex;
+	flex-direction: column;
 	flex-wrap: wrap;
 	gap: 22px 12px;
 }
@@ -329,6 +353,10 @@
 	width: 100%;
 	height: 100vh;
 	overflow-y: scroll;
+}
+
+.search_filter_modal .filter-options{
+	height: calc(100vh - 40px);
 }
 
 .plain-button {

@@ -124,15 +124,10 @@
           >
             <div class="swiper-wrapper">
               {% for media in product.media %}
-                <div
-                  class="swiper-slide"
-                  {% if product.media.first %}
-                    id="variant_slide"
-                  {% endif %}
-                >
+                <div class="swiper-slide">
                   {% case media.media_type %}
                     {% when 'image' %}
-                      <div class="product-single__media relative h-full overflow-hidden" data-media-id="{{ media.id }}">
+                      <div class="product-single__media relative h-full overflow-hidden {% if forloop.index == 1 %}variant_slide{% endif %}" data-media-id="{{ media.id }}">
                         {{
                           media
                           | image_url: width: 2048, height: 2048
@@ -214,7 +209,7 @@
               {% if product.media.size > 1 %}
                 {% for media in product.media %}
                   <div class="swiper-slide">
-                    <a rel="nofollow" data-thumbnail-id="{{ media.id }}">
+                    <a rel="nofollow" {% if forloop.index == 1 %}class="variant_slide"{% endif %} data-thumbnail-id="{{ media.id }}">
                       {{
                         media.preview_image
                         | image_url: width: 1500
@@ -238,7 +233,7 @@
                 {% case media.media_type %}
                   {% when 'image' %}
                     <div
-                      class="product-single__media product_images_el relative overflow-hidden"
+                      class="product-single__media product_images_el relative overflow-hidden {% if forloop.index == 1 %}variant_slide{% endif %}"                      
                       data-media-id="{{ media.id }}"
                     >
                       {{
@@ -331,8 +326,7 @@
                       {% when 'image' %}
                         {% if forloop.first %}
                           <div class="slide-inner">
-                            <div
-                              id="variant_slide"
+                            <div                              
                               class="product-single__media relative h-full overflow-hidden"
                               data-media-id="{{ media.id }}"
                             >
@@ -1194,8 +1188,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	var product = {{ product | json }}
 
 	// Populate Selections
-	let newImg = document.createElement("img");
-	let newSlide = document.querySelectorAll("#variant_slide");
+	let newSlide = document.querySelectorAll(".variant_slide");
 
 	// Update Variant Statuses
 
@@ -1318,15 +1311,12 @@ document.addEventListener("DOMContentLoaded", function () {
 			// Change Variant Image
 
 			if (matchedVariant && matchedVariant.featured_image) {
-				newImg.setAttribute("src", matchedVariant.featured_image.src)
-				newImg.setAttribute("alt", matchedVariant.featured_image.alt)
-				newImg.setAttribute("loading", "lazy")
-				newImg.setAttribute("height", "100")
-				newImg.setAttribute("width", "100")
 
 				newSlide.forEach(slide => {
-
-					slide.innerHTML = newImg.outerHTML
+          let slideImg = slide.querySelector("img")
+          slideImg.setAttribute("src",matchedVariant.featured_image.src)		
+          slideImg.setAttribute("alt",matchedVariant.featured_image.alt)	
+          slideImg.removeAttribute("srcset")				
 				})
 
 			}
@@ -1701,7 +1691,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	let quantityButtons = document.querySelectorAll("#single_quantity_wrapper button")
 	quantityButtons.forEach(btn => {
 		btn.addEventListener("click", (e) => {
-			maxQuantity.innerText = `Max limit reached: ${selectedVariant().inventory_quantity}`
+			maxQuantity.innerText = `Max limit reached`
 			setTimeout(() => {
 				if (Number(document.querySelector("#single_quantity").value) >= Number(document.querySelector("#single_quantity").getAttribute("max"))) {
 					document.querySelector("#single_quantity_wrapper").append(maxQuantity)

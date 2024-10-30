@@ -1342,19 +1342,21 @@
   }
 {% endjavascript %}
 
-<script defer="defer">
+<script
+  defer="defer"
+>
   // Get the search icon and search bar elements
   const searchIcon = document.querySelectorAll('.search-icon');
   const searchBar = document.getElementById('search-bar');
   const searchClose = document.getElementById('close-btn');
   const header = document.querySelector('header');
-  
-  function setSearchHeight(searchBarHeight){
-    if(!searchBar.classList.contains("el-hidden")){
-            header.style.setProperty("--headerBgHeight",`calc(100% + ${searchBarHeight}px)`)
-          }else{
-            header.style.setProperty("--headerBgHeight",`100%`)
-          }
+
+  function setSearchHeight(searchBarHeight) {
+    if (!searchBar.classList.contains('el-hidden')) {
+      header.style.setProperty('--headerBgHeight', `calc(100% + ${searchBarHeight}px)`);
+    } else {
+      header.style.setProperty('--headerBgHeight', `100%`);
+    }
   }
 
   if (searchIcon) {
@@ -1363,9 +1365,9 @@
       btn.addEventListener('click', () => {
         // Toggle the hidden class of the search bar
         searchBar.classList.toggle('el-hidden');
-        if(header.classList.contains("header_full")){
-          let searchBarHeight = searchBar.querySelector(".search_inner").offsetHeight
-          setSearchHeight(searchBarHeight)
+        if (header.classList.contains('header_full')) {
+          let searchBarHeight = searchBar.querySelector('.search_inner').offsetHeight;
+          setSearchHeight(searchBarHeight);
         }
         header.classList.remove('hamburger-active');
         header.classList.toggle('search-active');
@@ -1376,8 +1378,8 @@
       if (e.key === 'Escape') {
         searchBar.classList.add('el-hidden');
         header.classList.remove('search-active');
-        if(header.classList.contains("header_full")){        
-          header.style.setProperty("--headerBgHeight",`100%`)
+        if (header.classList.contains('header_full')) {
+          header.style.setProperty('--headerBgHeight', `100%`);
         }
       }
     });
@@ -1389,26 +1391,43 @@
       // Toggle the hidden class of the search bar
       searchBar.classList.add('el-hidden');
       header.classList.remove('search-active');
-      if(header.classList.contains("header_full")){
-          header.style.setProperty("--headerBgHeight",`100%`)
-        }
+      if (header.classList.contains('header_full')) {
+        header.style.setProperty('--headerBgHeight', `100%`);
+      }
     });
   }
   var predictiveSearchInput = document.getElementById('searchInputField');
   var timer;
+
+  function setSearchHeight() {
+    // Create a MediaQueryList object
+    let elTop = document.getElementById('search_results').getBoundingClientRect().top;
+    let searchHeight
+    let mediaQuery = window.matchMedia("(max-width: 980px)")
+    if (mediaQuery.matches) { // If media query matches
+    searchHeight = window.innerHeight - elTop - 60;
+    } else {
+      searchHeight = window.innerHeight - elTop - 100;
+    }
+  
+    document.getElementById('search_results').style.maxHeight = `${searchHeight}px`;
+  }
 
   if (predictiveSearchInput != null) {
     predictiveSearchInput.addEventListener('input', function (e) {
       clearTimeout(timer);
 
       if (predictiveSearchInput.value) {
-        timer = setTimeout(fetchPredictiveSearch, 1000);
         document.getElementById('search_results').style.marginTop = '40px';
-        document.getElementById('search_results').style.transform = 'scaleY(1)'; 
+        document.getElementById('search_results').style.transform = 'scaleY(1)';
         document.getElementById('search_results').classList.add('open');
-        if(header.classList.contains("header_full")){
-          searchBar.querySelector(".search_inner").style.background = `{{ section.settings.header_accent }}`
-        }       
+        if (header.classList.contains('header_full')) {
+          searchBar.querySelector('.search_inner').style.background = `{{ section.settings.header_accent }}`;
+        }
+        if (header.classList.contains('header_container')) {
+          setSearchHeight();
+        }
+        fetchPredictiveSearch()
       } else {
         document.getElementById('search_results').style.marginTop = '0px';
         document.getElementById('search_results').style.transform = 'scaleY(0)';
@@ -1416,40 +1435,46 @@
         document.getElementById('search_results').classList.remove('open');
         searchBar.classList.remove('searching');
         searchBar.classList.remove('search--empty');
-        if(header.classList.contains("header_full")){
-          searchBar.querySelector(".search_inner").style.background = `transparent`
-          let searchBarHeight = searchBar.querySelector(".search_inner").offsetHeight
-          setSearchHeight(searchBarHeight)
+        if (header.classList.contains('header_full')) {
+          searchBar.querySelector('.search_inner').style.background = `transparent`;
+          let searchBarHeight = searchBar.querySelector('.search_inner').offsetHeight;
+          setSearchHeight(searchBarHeight);
         }
-      }     
+      }
     });
   }
+
+  window.addEventListener('resize', (e) => {
+    setSearchHeight();
+  });
 
   function fetchPredictiveSearch() {
     fetch(`/search/suggest.json?q=${predictiveSearchInput.value}&resources[type]=product`)
       .then((resp) => resp.json())
       .then((data) => {
         var products = data.resources.results.products;
-        document.getElementById('search_results').innerHTML = '';       
+        document.getElementById('search_results').innerHTML = '';
         if (products.length > 0) {
           searchBar.classList.add('searching');
           searchBar.classList.remove('search--empty');
-          products.forEach(function (product, index) {
-            document.getElementById('search_results').innerHTML += `
-              <div class="search-item-single">
-                <a rel="nofollow" href="${product.url}">                                    
-                <img alt="${product.alt}" src="${product.image}">
-                </a>
-                <div class="search_content">
-                  <div class="search_title">
-                    <h4>${product.title}</h4>
+          setTimeout(()=>{
+            products.forEach(function (product, index) {
+              document.getElementById('search_results').innerHTML += `
+                <div class="search-item-single">
+                  <a rel="nofollow" href="${product.url}">                                    
+                  <img alt="${product.alt}" src="${product.image}">
+                  </a>
+                  <div class="search_content">
+                    <div class="search_title">
+                      <h4>${product.title}</h4>
+                    </div>
+                    <div class="search_price">
+                    <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>
                   </div>
-                  <div class="search_price">
-                  <p>${formatMoney(product.price, '{{ shop.money_format }}')}</p>
-                </div>
-                </div>
-              </div>`;
-          });
+                  </div>
+                </div>`;
+            });
+          },500)
         } else {
           searchBar.classList.remove('searching');
           searchBar.classList.add('search--empty');
@@ -1457,7 +1482,6 @@
             'search_results'
           ).innerHTML = `<div class="search_empty col-span-full"><span class="icon"></span><h4 class="text">Sorry, No Product Found :(</h4></div>`;
         }
-        
       });
   }
 </script>

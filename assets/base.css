@@ -43,6 +43,18 @@ select:focus {
 	outline-offset: 0px !important;
 }
 
+.global-style2 button.btn-outline,
+.global-style2 button.btn-primary,
+.global-style2 button.btn-secondary{
+	height: 48px !important;
+}
+
+.global-style2 button.btn-outline .text,
+.global-style2 button.btn-primary .text,
+.global-style2 button.btn-secondary .text{
+	line-height: normal !important;
+}
+
 form input#nofocus-input:focus {
 	outline: none !important;
 }
@@ -216,7 +228,8 @@ input[type="text"],
 input[type="email"],
 select,
 textarea {
-	transition: 0.3s ease !important;
+	transition: all 0.3s ease-in-out !important;
+	outline: 1px solid transparent;
 }
 
 input:focus-visible,
@@ -231,6 +244,17 @@ select:hover,
 textarea:hover {
 	border-width: 1px !important;
 	outline: 1px solid var(--global-font-color);
+}
+
+
+input.footer-input:-webkit-autofill,
+input.footer-input:-webkit-autofill:hover,
+input.footer-input:-webkit-autofill:focus,
+input.footer-input:-webkit-autofill:active {
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: #ffffff;
+	transition: background-color 5000s ease-in-out 0s;
+	box-shadow: inset 0 0 20px 20px transparent;
 }
 
 .global-style1 header input:hover,
@@ -395,6 +419,10 @@ form label {
 
 .product-single-div>*.margin-sm {
 	margin-bottom: 16px !important;
+}
+
+.global-style2 .product-single-div>*.margin-sm {
+	margin-bottom: 24px !important;
 }
 
 .contain {
@@ -615,6 +643,21 @@ header.header_container:after {
 	box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
 }
 
+header.header_container #search_results {
+	overflow-y: auto;
+	height: 100%;
+	transition: .5s ease;
+}
+
+@media screen and (max-width: 640px) {
+	.global-style2 header.header_container #search_results {
+		overflow-y: auto;
+		height: 100%;
+		transition: .5s ease;
+		max-height: calc(100vh - 200px) !important;
+	}
+}
+
 .header_group.sticky_div {
 	position: absolute;
 	left: 0;
@@ -788,6 +831,13 @@ svg path {
 	justify-content: center;
 	transition: 0.3s ease;
 	position: relative;
+}
+
+@media screen and (max-height: 980px) {
+	.nav__menu ul>li {
+		height: 38px;
+		width: 38px;
+	}
 }
 
 .nav__menu ul>li:hover svg path,
@@ -1062,6 +1112,26 @@ header.sticky-active .nav-logo {
 
 #search-bar .search-item-single .search_title h4 {
 	font-size: 18px !important;
+}
+
+.price-slider .price-min,
+.price-slider .price-max {
+	width: 100% !important;
+}
+
+.price-slider .price-min input,
+.price-slider .price-max input {
+	width: 100% !important;
+	padding: 0px 15px !important;
+	text-align: left !important;
+	height: 100%;
+}
+
+.price-slider input,
+.price-slider input:hover,
+.price-slider input:focus {
+	outline: none !important;
+	border: none !important;
 }
 
 #search-bar .search-item-single .search_price {
@@ -1357,9 +1427,11 @@ button.border {
 	justify-content: center;
 	font-weight: 700 !important;
 	font-size: 1rem !important;
+	max-height: 57px !important;
+	height: 57px !important;
 }
 
-.btn-outline:hover {
+.btn-outline:not([disabled]):hover {
 	background-color: var(--theme-primary-color);
 	color: var(--body-background);
 }
@@ -1472,6 +1544,13 @@ button.border {
 .menu-link .link_text span {
 	transition: .5s ease;
 	transition-delay: .5s !important;
+}
+
+@media screen and (max-width: 980px) {
+	.menu-link .link_text span {
+		transition: .5s ease;
+		transition-delay: 0s !important;
+	}
 }
 
 .menu-link~img {
@@ -1810,6 +1889,56 @@ header.header_container .search_bar_main .search_inner {
 	left: calc(100% + 14px);
 }
 
+
+/* Instagram */
+
+.badge--rotate .instagram-badge {
+	animation: badgeRotate 30s infinite linear;
+}
+
+.badge--bounce .instagram-badge {
+	animation: badgeBounce 8s infinite ease-in-out;
+}
+
+@keyframes badgeRotate {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes badgeBounce {
+	0% {
+		transform: translateY(-16px);
+	}
+
+	50% {
+		transform: translateY(16px);
+	}
+
+	100% {
+		transform: translateY(-16px);
+	}
+}
+
+#insta_badge svg path {
+	stroke: transparent !important;
+}
+
+#insta_badge svg #text {
+	animation: badge_rotation 8s linear infinite;
+	transform-origin: center;
+}
+
+@keyframes badge_rotation {
+	100% {
+		transform: rotate(-360deg);
+	}
+}
+
 /* Zoom Image */
 
 .zoom-image img {
@@ -2114,14 +2243,14 @@ header.header_container .search_bar_main .search_inner {
 	z-index: 50;
 	align-items: center;
 	transition: 0.3s ease;
-	scale: 1.2;
+	scale: 1;
 }
 
 .filter-check-box span svg {
 	opacity: 0;
 	z-index: 50;
 	transition: 0.3s ease;
-	scale: 1.6;
+	scale: 1;
 }
 
 .filter-check-box span svg rect:first-child {
@@ -2150,9 +2279,14 @@ header.header_container .search_bar_main .search_inner {
 	opacity: 1;
 }
 
+.filter-check-box input:checked~span svg rect {
+	fill: transparent !important;
+	stroke: transparent !important;
+}
+
 .filter-check-box input:checked~span svg path {
-	fill: unset !important;
 	stroke: var(--body-background) !important;
+	fill: transparent !important;
 }
 
 .filter-check-box input:checked~span svg.stroke path {
@@ -2273,9 +2407,7 @@ summary::marker {
 	background-color: var(--theme-primary-color);
 	color: var(--body-background);
 	text-wrap: nowrap;
-	margin-top: -40px;
-	scale: 0.8;
-	margin-left: -20px;
+	scale: 1;
 }
 
 /* Banner */
@@ -2421,14 +2553,22 @@ svg.prev-arrow {
 }
 
 /* Newsletter */
+
+.existing_subscriber {
+	display: none;
+	padding: 10px 0;
+	align-items: center;
+	gap: 10px;
+}
+
 .newsletter-form input {
 	background-color: transparent !important;
 }
 
 .global-style2 .newsletter-form .footer-input,
 .global-style2 .newsletter-form .footer-input:hover {
-	border: none !important;
-	outline: none !important;
+	border: 1px solid transparent !important;
+	outline: 1px solid transparent !important;
 }
 
 .newsletter-submit {
@@ -2655,14 +2795,14 @@ svg.prev-arrow {
 	width: calc(100% + 20px);
 	height: 1px;
 	/* z-index: -1; */
-	background-color: var(--form-border-color);
+	background-color: #828282;
 	transform: rotate(-154deg);
 	pointer-events: none;
 }
 
 .global-style2 .single-product-options .product_option .option_main.product-variant-option:not(.hasStock):has(input:checked):before,
 .global-style2 .single-product-options .product_option .option_main.color_swatch:not(.hasStock):has(input:checked) .label-inner:before {
-	background-color: var(--body-background);
+	background-color: #828282;
 }
 
 .product-variant-option input:hover~label {
@@ -2880,7 +3020,7 @@ svg.prev-arrow {
 	font-weight: 600;
 	font-size: 1rem !important;
 	color: var(--title-text-color);
-	text-transform: none !important;
+	text-decoration: none !important;
 	position: relative;
 }
 
@@ -3430,7 +3570,9 @@ textarea.field__input {
 	right: 15%;
 }
 
-
+#size_chart_btn p {
+	text-transform: capitalize !important;
+}
 
 #size_chart {
 	width: 100%;
@@ -3567,7 +3709,7 @@ textarea.field__input {
 }
 
 .disclosure__list .disclosure__item a:hover {
-	background-color: #525255;
+	background-color: rgba(255, 255, 255, .1);
 }
 
 @media screen and (max-width: 640px) {
@@ -3587,5 +3729,21 @@ textarea.field__input {
 
 	td.total-div {
 		display: flex;
+	}
+}
+
+@media screen and (max-width: 320px) {
+	.btn-groups {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem !important;
+
+		a {
+			width: 100%;
+
+			button {
+				width: 100%;
+			}
+		}
 	}
 }

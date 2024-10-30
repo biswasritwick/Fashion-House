@@ -202,7 +202,9 @@
 	header.search-active.header_container:after {
 		border-radius: 0px !important;
 	}
-
+	header.search-active:has(.searching):after{
+		height: 100vh !important;
+	}
 	.product_zoom_main #variant_slide img {
 		height: 300px;
 	}
@@ -226,7 +228,6 @@
 		display: flex;
 		bottom: 10%;
 		justify-content: center;
-		padding-right: 20px !important;
 		left: 50%;
 		transform: translate(-50%, -50%);
 	}
@@ -292,15 +293,9 @@
 		width: 32px;
 		padding: 4px;
 	}
-
-	header.search-active.header_container:after,
+	
 	header.search-active.header_container:has(.searching):after {
-		height: calc(100vh - 40px) !important;
-	}
-
-	header.search-active.header_container:after,
-	header.search-active.header_container:has(.searching):after {
-		height: calc(100vh - 40px) !important;
+		height: 100vh !important;
 	}
 
 	.search_empty .text {

@@ -21,17 +21,17 @@
     }
   }
 
-
   #{{ section.id }} .heading *{
     color: {{ section.settings.heading_color }};
+    line-height:.5 !important;
   }
+  
     {% if section.settings.style_picker == 'style-1' %}
       #{{ section.id }} {
         margin-top:{{ section.settings.section_margin_top }}px;
       }
       #{{ section.id }} .heading *{
         text-align: center;
-        font-size:var(--h2-font-size) ;
         font-weight: 500;
       }
     {% else %}
@@ -39,14 +39,10 @@
         margin-top:{{ section.settings.section_margin_top |  divided_by: 2  }}px;
       }
       #{{ section.id }} .heading *{
-        text-align: left ;
-        font-size:var(--h3-font-size) ;
-        font-weight: 400;
+        text-align: left;
+        font-weight: 400;       
       }
     {% endif %}
-
-
-
 
     @media screen and (max-width:1536px){
       #{{ section.id }}.slider-style2 .heading *{
@@ -78,22 +74,14 @@
 >
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto pb-0 lg:pb-[80px]">
     <div class="relative">
-      {% if section.settings.style_picker == 'style-1' %}
         {% if section.settings.title != blank %}
-          <span class="heading  block font-medium collection-card-title *">
-            {{ section.settings.title | replace: '<h2>', '<h2 class=" text-center ">' }}
-          </span>
-        {% endif %}
-      {% else %}
-        {% if section.settings.title != blank %}
-          <span class="heading mb-10 block font-medium">
+          <span class="heading block font-medium collection-card-title">
             {{ section.settings.title }}
-          </span>
-        {% endif %}
+          </span>          
       {% endif %}
       <div>
         <div
-          class="swiper productSwiper relative !pb-20 md:!pb-14 lg:!pb-10 {% if slider_style == "style2" %}mt-[-70px] !pt-[70px] lg:mt-[-100px] lg:!pt-[100px] {% endif %}"
+          class="swiper productSwiper relative !pb-20 md:!pb-14 lg:!pb-10 {% if slider_style == "style2" %}mt-[-50px] !pt-[70px] lg:!pt-[100px] {% endif %}"
           data-col="{{ section.settings.products_per_row }}"
         >
           <div class="swiper-wrapper relative">

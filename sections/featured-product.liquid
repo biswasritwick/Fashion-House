@@ -1036,12 +1036,12 @@ if(matchedVariant){
 //  Set quantity max
 if(matchedVariant){
   let quantityInput = section.querySelector(".single_quantity")
-                       quantityInput.setAttribute("max",matchedVariant.inventory_quantity);
-                       quantityInput.setAttribute("value",1);
-                       let maxMsg = section.querySelector(".single_quantity_wrapper .max-msg")
-                       if(maxMsg){
-                         maxMsg.remove();
-                       }
+  quantityInput.setAttribute("max",matchedVariant.inventory_quantity);
+  quantityInput.setAttribute("value",1);
+  let maxMsg = section.querySelector(".single_quantity_wrapper .max-msg")
+  if(maxMsg){
+    maxMsg.remove();
+  }
 }
 
 // Change Variant Image
@@ -1054,7 +1054,6 @@ newImg.setAttribute("height","100")
 newImg.setAttribute("width","100")
 
 newSlide.forEach(slide=>{
-
   slide.innerHTML = newImg.outerHTML
 })
 
@@ -1296,23 +1295,23 @@ let selectedVariant = function() {
 
 //  Max quantity message   
 let maxQuantity = document.createElement("span")
-                     maxQuantity.classList.add("max-msg")                       
-                    //  max quantity message on button event
-                     let quantityButtons = section.querySelectorAll(".single_quantity_wrapper button")
-                     quantityButtons.forEach(btn=>{
-                      btn.addEventListener("click",(e)=>{
-                     maxQuantity.innerText = `Max limit reached: ${selectedVariant().inventory_quantity}`
-                       setTimeout(()=>{
-                         if(Number(section.querySelector(".single_quantity").value) >= Number(section.querySelector(".single_quantity").getAttribute("max"))){
-                           section.querySelector(".single_quantity_wrapper").append(maxQuantity)
-                         }else{
-                          if(section.querySelector(".single_quantity_wrapper .max-msg")){
-                            section.querySelector(".single_quantity_wrapper .max-msg").remove();
-                          }
-                         }                        
-                       },150) 
-                      })
-                     })
+  maxQuantity.classList.add("max-msg")                       
+//  max quantity message on button event
+  let quantityButtons = section.querySelectorAll(".single_quantity_wrapper button")
+  quantityButtons.forEach(btn=>{
+  btn.addEventListener("click",(e)=>{
+  maxQuantity.innerText = `Max limit reached: ${selectedVariant().inventory_quantity}`
+    setTimeout(()=>{
+      if(Number(section.querySelector(".single_quantity").value) >= Number(section.querySelector(".single_quantity").getAttribute("max"))){
+        section.querySelector(".single_quantity_wrapper").append(maxQuantity)
+      }else{
+      if(section.querySelector(".single_quantity_wrapper .max-msg")){
+        section.querySelector(".single_quantity_wrapper .max-msg").remove();
+      }
+      }                        
+    },150) 
+  })
+  })
 }
 
 featuredProduct(product{{ section.index }})
