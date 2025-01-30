@@ -691,7 +691,6 @@
                                           {{ option.name }} :
                                           <span class="option_value font-medium">{{ option.selected_value }}</span>
                                         </legend>
-                                        {% assign option_name = option.name | downcase %}
                                         {% if option.name == 'Size'
                                           and product.collections[0].metafields.custom.size_chart.value != blank
                                         %}
