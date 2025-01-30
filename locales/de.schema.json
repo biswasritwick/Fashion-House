@@ -25,44 +25,61 @@
     "margin_bottom": "Unterrand"
   }
 },
-    "hero-section": {
-      "name": "Hero Bereich",
-      "settings": {
-        "section_margin_top": "Abschnittsrand oben",
-        "section_margin_bottom": "Abschnittsrand unten",
-        "background": "Hintergrundbild",
-        "text_alignment": {
-          "label": "Textausrichtung",
+"hero-section": {
+  "name": "Diashow",
+  "settings": {
+    "section_margin_top": "Oben Rand",
+    "section_margin_bottom": "Unten Rand",
+    "background": "Hintergrundbild",
+    "text_alignment": {
+      "label": "Textausrichtung",
+      "left": "Links",
+      "center": "Zentriert",
+      "right": "Rechts"
+    },
+    "slider_direction": {
+      "label": "Richtung des Sliders",
+      "options": {
+        "vertical": "Vertikal",
+        "horizontal": "Horizontal"
+      }
+    },
+    "overlay_color": "Überlagerungsfarbe",
+    "overlay_opacity": "Überlagerungsopazität"
+  },
+  "blocks": {
+    "title": "Diashow",
+    "video": "Video",
+    "settings": {
+      "title": "Überschrift",
+      "description": "Beschreibung",
+      "color": "Textfarbe",
+      "card_featured_image": "Hervorgehobenes Bild",
+      "card_background": "Hintergrundbild",
+      "img_position": {
+        "label": "Horizontale Bildposition",
+        "options": {
           "left": "Links",
           "center": "Zentriert",
           "right": "Rechts"
-        },
-        "overlay_color": "Überlagerungsfarbe",
-        "overlay_opacity": "Überlagerungsopazität"
-      },
-      "blocks": {
-        "title": "Titel",
-        "video": "Video",
-        "settings": {
-          "title": "Titel",
-          "color": "Textfarbe",
-          "card_background": "Hintergrundbild",
-          "button": "Schaltfläche",
-          "button_url": "Schaltflächen-URL",
-          "button_text": "Schaltflächentext",
-          "adr_text": "Anzeigentext",
-          "adr_text_color": "Anzeigentextfarbe",
-          "adr_bg": "Anzeigen-Hintergrundfarbe",
-          "url": "Link hinzufügen",
-          "Advertisement": "Anzeige",
-          "title_color": "Titelfarbe",
-          "show_button": "Geben Sie ein, um eine Schaltfläche in diesem Abschnitt hinzuzufügen"
         }
       },
-      "presets": {
-        "name": "Hero Bereich"
-      }
-    },
+      "button": "Buttonbezeichnung",
+      "button_url": "Button-Link",
+      "button_text": "Buttonbezeichnung",
+      "adr_text": "Ankündigungstext",
+      "adr_text_color": "Ankündigungstextfarbe",
+      "adr_bg": "Ankündigungshintergrundfarbe",
+      "url": "Link hinzufügen",
+      "Advertisement": "Ankündigung",
+      "title_color": "Überschriftfarbe",
+      "show_button": "Tippen Sie, um eine Schaltfläche in diesem Abschnittsblock hinzuzufügen"
+    }
+  },
+  "presets": {
+    "name": "Diashow"
+  }
+},
     "info-grid": {
       "name": "Informationsraster",
       "settings": {
@@ -109,6 +126,7 @@
           "name": "Bild",
           "settings": {
             "image": "Abschnittsbild",
+            "image_style2": "Bildstil 2",
             "png": ".png empfohlen"
           }
         },
@@ -223,6 +241,15 @@
         "enable_author": "Autor anzeigen",
         "enable_button": "Schaltfläche aktivieren",
         "enable_review": "Bewertungsabschnitt aktivieren",
+        "heading_size": {
+    "label": "Überschriftgröße",
+    "options": {
+      "h2": "Überschrift 2",
+      "h3": "Überschrift 3",
+      "h4": "Überschrift 4",
+      "h5": "Überschrift 5"
+    }
+  },
         "submit_button": "Schaltflächentext"
       },
       "blocks": {
@@ -319,6 +346,15 @@
       "settings": {
         "section_margin_top": "Abstand nach oben",
         "section_margin_bottom": "Abstand nach unten",
+        "content_color": "Inhaltsfarbe",
+        "heading_size": {
+          "label": "Überschriftgröße",
+          "options": {
+            "h2": "Überschrift 2",
+            "h3": "Überschrift 3",
+            "h4": "Überschrift 4"
+          }
+        },
         "all_collection_page": "Alle Kollektionen Seite",
         "title": "Abschnittstitel",
         "image1": "Hervorgehobenes Bild 1",
@@ -370,6 +406,13 @@
           "style_1": "Stil 1",
           "style_2": "Stil 2"
         },
+        "heading_size": {
+    "label": "Überschriftgröße",
+    "options": {
+      "h4": "Überschrift 4",
+      "h5": "Überschrift 5"
+    }
+  },
         "section_heading": "Abschnittsüberschrift",
         "border_top": "Obere Grenze aktivieren",
         "cards_height": "Kartenhöhe",
@@ -474,6 +517,8 @@
         },
         "section_margin_top": "Abstand nach oben",
         "section_margin_bottom": "Abstand nach unten",
+        "enable_banner": "Bannerstil aktivieren",
+  "header_style": "Header-Stil wählen",
         "heading": {
           "label": "Abschnittsüberschrift",
           "placeholder": "Überschriftstext"
@@ -523,7 +568,8 @@
       "name": "Modal",
       "settings": {
         "enable_modal": "Modal aktivieren",
-        "image": "Bereichsbild"
+        "image": "Bereichsbild",
+        "modal_bg": "Modal Hintergrund"
       },
       "blocks": {
         "title": {
@@ -626,6 +672,7 @@
         "section_margin_top": "Abschnittsabstand nach oben",
         "section_margin_bottom": "Abschnittsabstand nach unten",
         "products_per_row": "Produkte pro Reihe",
+        "enable_borders": "Rahmen aktivieren",
         "stickey_bar": "Haftleiste",
         "enable_sticky_bar": "Haftleiste aktivieren",
         "bar_bg": "Hintergrundfarbe der Haftleiste",
@@ -859,24 +906,29 @@
       }
     },
     "video": {
-      "name": "Videoabschnitt",
-      "settings": {
-        "background_image": "Hintergrundbild auswählen",
-        "overlay_opacity": "Überlagerungsdeckkraft",
-        "overlay_color": "Überlagerungsfarbe",
-        "demo_video": {
-          "label": "Video hochladen",
-          "info": "Durch Aktivieren dieser Option wird die Option 'Videourl' deaktiviert"
-        },
-        "video_url": "Videourl",
-        "container_height": "Abschnittshöhe",
-        "margin_top": "Abstand oben",
-        "margin_bottom": "Abstand unten"
+    "name": "Video",
+    "settings": {
+      "background_image": "Hintergrundbild auswählen",
+      "overlay_opacity": "Überlagerungsopazität",
+      "overlay_color": "Überlagerungsfarbe",
+      "demo_video": {
+        "label": "Video, das von Shopify gehostet wird",
+        "info": "Wenn diese Option aktiviert ist, wird die 'URL'-Option deaktiviert"
       },
-      "presets": {
-        "name": "Videoabschnitt"
+      "video_url": "URL",
+      "container_height": "Abschnittshöhe",
+      "margin_top": "Oberer Rand",
+      "margin_bottom": "Unterer Rand",
+      "mute_video": "Video stummschalten",
+      "enable_card": {
+        "label": "Video-Karte aktivieren",
+        "info": "Aktiviert eine Karte, die Informationen mit Ihrem Video anzeigt"
       }
     },
+    "presets": {
+      "name": "Video"
+    }
+  },
     "about-us-banner": {
       "name": "Über uns Banner zwei",
       "settings": {
@@ -940,21 +992,25 @@
         }
       }
     },
-    "about-us": {
-      "name": "Über uns Banner eins",
-      "settings": {
-        "margin_top": "Abstand oben",
-        "margin_bottom": "Abstand unten",
-        "image": {
-          "label": "Hintergrundbild auswählen",
-          "info": "Wenn diese Option leer gelassen wird, wird die obige Hintergrundfarbe aktiviert"
-        },
-        "text_content": "Textinhalt hinzufügen"
+   "about-us": {
+    "name": "Über uns Banner",
+    "settings": {
+      "margin_top": "Oberer Rand",
+      "margin_bottom": "Unterer Rand",
+      "image": {
+        "label": "Hintergrundbild auswählen",
+        "info": "Wenn diese Option leer gelassen wird, wird die oben angegebene Hintergrundfarbe aktiviert"
       },
-      "presets": {
-        "name": "Über uns Banner eins"
-      }
+      "content_image": {
+        "label": "Logo-Bild auswählen",
+        "info": "Logo-Bild"
+      },
+      "text_content": "Text"
     },
+    "presets": {
+      "name": "Über uns Banner"
+    }
+  },
     "brand-list": {
       "name": "Markenliste",
       "settings": {
@@ -1070,7 +1126,9 @@
         "cart_content_color": "Farbe des Warenkorbinhalts",
         "cart_bg": "Hintergrundfarbe des Warenkorbs",
         "cart_total_bg": "Hintergrundfarbe des Gesamtwarenkorbs",
-        "cart_total_content": "Farbe des Gesamtwarenkorbinhalts"
+        "cart_total_content": "Farbe des Gesamtwarenkorbinhalts",
+         "cart_scrollbar_bg": "Hintergrundfarbe der Warenkorb-Rollleiste",
+  "enable_border": "Untere Grenze aktivieren"
       }
     },
     "collection-banner": {
@@ -1105,38 +1163,40 @@
       }
     },
     "feature-collection": {
-      "name": "Vorgestellte Kollektion",
-      "settings": {
-        "title": "Titel",
-        "section_margin_top": "Abschnittsabstand nach oben",
-        "section_margin_bottom": "Abschnittsabstand nach unten",
-        "padding": "Abschnittshöhe",
-        "collection": "Kollektion",
-        "background_color": "Hintergrundfarbe",
-        "product_view": {
-          "label": "Produktansicht",
-          "options": {
-            "slider": "Slider",
-            "grid": "Raster"
-          }
-        },
-        "products_to_show": "Anzahl der Produkte",
-        "products_per_row": "Slider-Produkte pro Reihe",
-        "side_banner": "Seitenbanner",
-        "side_banner_enable": "Seitenbanner aktivieren",
-        "image": "Seitenbanner",
-        "side_banner_color": "Überlagerungsfarbe des Seitenbanners",
-        "banner_content_color": "Seitenbannerelement-Farbe",
-        "side_banner_opacity": "Überlagerungsdeckkraft des Seitenbanners",
-        "side_banner_title": "Seitenbannertitel",
-        "banner_button_text": "Schaltflächentext",
-        "url": "Schaltflächen-URL",
-        "enable_collection_button": "Kollektions-Link-Schaltfläche aktivieren"
+    "name": "Ausgewählte Sammlung",
+    "settings": {
+      "title": "Überschrift",
+      "section_margin_top": "Obere Marge",
+      "section_margin_bottom": "Untere Marge",
+      "padding": "Bereichshöhe",
+      "collection": "Sammlung",
+      "background_color": "Hintergrundfarbe",
+      "variant_type": {
+        "label": "Variante anzeigen",
+        "options": {
+          "Size": "Größe",
+          "Color": "Farbe",
+          "Material": "Material"
+        }
       },
-      "presets": {
-        "name": "Vorgestellte Kollektion"
-      }
+      "heading_color": "Überschrift Farbe",
+      "product_view": {
+        "label": "Produktansicht",
+        "options": {
+          "slider": "Diashow",
+          "grid": "Raster"
+        }
+      },
+      "products_to_show": "Anzahl der Produkte",
+      "products_per_row": "Produkte pro Reihe",
+      "banner_button_text": "Schaltflächenbezeichnung",
+      "url": "Schaltflächenlink",
+      "enable_collection_button": "Schaltfläche anzeigen"
     },
+    "presets": {
+      "name": "Ausgewählte Sammlung"
+    }
+  },
     "featured-product": {
       "name": "Hervorgehobenes Produkt",
       "settings": {
@@ -1170,6 +1230,8 @@
         "background_color": "Hintergrundfarbe der Fußzeile",
         "content_color": "Farbe des Fußzeileninhalts",
         "footer_title": "Footer-Titel",
+        "footer_padding": "Fußzeilen-Padding",
+  "enable_lines": "Linientrennlinien im Fußzeilenbereich aktivieren",
         "enable_follow_on_shop": "Schaltfläche 'Folgen im Shop' anzeigen"
       },
       "blocks": {
@@ -1198,7 +1260,8 @@
       "name": "Schnellansicht",
       "settings": {
         "bg_color": "Hintergrundfarbe des Modals",
-        "content_color": "Farbe des Modalinhalts"
+        "content_color": "Farbe des Modalinhalts",
+        "hover_color": "Hintergrundfarbe bei Hover"
       }
     },
     "instagram": {
@@ -1221,162 +1284,198 @@
         "name": "Instagram"
       }
     },
-    "header": {
-      "name": "Header",
-      "settings": {
-        "header_height": "Header-Höhe",
-        "margin_bottom": "Abstand nach unten",
-        "sticky_header": "Sticky-Header aktivieren",
-        "header_accent": "Hintergrundfarbe des Headers",
-        "header_bg_opacity": "Deckkraft des Header-Hintergrunds",
-        "header_bg_blur": "Unschärfe des Header-Hintergrunds",
-        "hamburger_img": "Hamburger-Hintergrundbild",
-        "header_content_color": "Farbe des Headerinhalts",
-        "logo_overlay": {
-          "label": "Logo-Overlay aktivieren",
-          "info": "Wird ein Overlay auf das Logo im Header beim Schweben oder im Sticky-Modus anwenden"
-        },
-        "Responsive_link_icons": "Deal-Tag-Symbol",
-        "link_icon_1": "Link-Symbol 1",
-        "link_icon_2": "Link-Symbol 2",
-        "link_icon_3": "Link-Symbol 3",
-        "link_icon_4": "Link-Symbol 4",
-        "link_icon_5": "Link-Symbol 5",
-        "link_icon_6": "Link-Symbol 6",
-        "link_icon_7": "Link-Symbol 7",
-        "link_icon_info": "Fügt Symbolen entsprechende Menülinks hinzu"
+ "header": {
+    "name": "Kopfzeile",
+    "settings": {
+      "header_style": "Kopfzeilenstil",
+      "header_height": "Höhe",
+      "margin_bottom": "Unterer Rand",
+      "sticky_header": "Klebrige Kopfzeile aktivieren",
+      "header_logo_style": {
+        "label": "Kopfzeilen-Logo-Stil",
+        "options": {
+          "center": "Zentriert",
+          "left": "Links"
+        }
       },
-      "blocks": {
-        "mega-item": {
-          "name": "Mega-Menüpunkt",
-          "settings": {
-            "menu_index": {
-              "label": "Zu Menüpunkt zuweisen",
-              "options": {
-                "first": "Erster Menüpunkt",
-                "second": "Zweiter Menüpunkt",
-                "third": "Dritter Menüpunkt",
-                "fourth": "Vierter Menüpunkt",
-                "fifth": "Fünfter Menüpunkt",
-                "sixth": "Sechster Menüpunkt",
-                "seventh": "Siebter Menüpunkt",
-                "eight": "Achter Menüpunkt"
-              }
-            },
-            "mega_bottom": {
-              "label": "Typ des unteren Panels",
-              "info": "Wählen Sie den Typ des Inhalts aus, den Sie im unteren Bereich dieses Mega-Menüs anzeigen möchten",
-              "options": {
-                "none": "Keiner",
-                "navigation": "Standardnavigation",
-                "menu": "Menüauswahl",
-                "collection": "Sammlungsliste",
-                "contact": "Kontaktinformationen"
-              }
-            },
-            "mega_top": {
-              "label": "Typ des oberen Panels",
-              "info": "Wählen Sie den Typ des Inhalts aus, den Sie im oberen Bereich dieses Mega-Menüs anzeigen möchten",
-              "options": {
-                "slider": "Produkt-Slider",
-                "blog": "Hervorgehobener Blog",
-                "map": "Karte",
-                "banner": "Banner"
-              }
-            },
-            "mega_menu_bottom": {
-              "content": "Inhalt des Mega-Menüs unten"
-            },
-            "bottom_title": {
-              "label": "Titel des unteren Panels",
-              "placeholder": "Unterstützung"
-            },
-            "featured_menu": {
-              "label": "Hervorgehobenes Menü",
-              "info": "Wenn 'Typ des unteren Panels' 'Menüauswahl' ist, verwenden Sie bitte diese Option"
-            },
-            "featured_collections": {
-              "label": "Sammlungen",
-              "info": "Wenn 'Typ des unteren Panels' 'Sammlungsliste' ist, verwenden Sie bitte diese Option"
-            },
-            "mega_menu_top": {
-              "content": "Inhalt des Mega-Menüs oben"
-            },
-            "image": {
-              "label": "Hervorgehobenes Bild",
-              "info": "Wenn 'Typ des oberen Panels' 'Banner' ist, verwenden Sie bitte diese Option"
-            },
-            "products_slider": {
-              "label": "Sammlung auswählen",
-              "info": "Wenn 'Typ des oberen Panels' 'Produkt-Slider' ist, verwenden Sie bitte diese Option"
-            },
-            "map": {
-              "label": "Karten-Einbettung",
-              "info": "Wenn 'Typ des oberen Panels' 'Karte' ist, verwenden Sie bitte diese Option"
-            },
-            "featured_article": {
-              "label": "Artikel auswählen",
-              "info": "Wenn 'Typ des oberen Panels' 'Hervorgehobener Artikel' ist, verwenden Sie bitte diese Option"
-            },
-            "top_title": "Oberer Titel",
-            "banner_title": {
-              "label": "Banner-Titel",
-              "info": "Wenn 'Typ des oberen Panels' 'Banner' ist, verwenden Sie bitte diese Option"
-            },
-            "banner_text_align": {
-              "label": "Ausrichtung des Banner-Textes",
-              "options": {
-                "left": "Links ausrichten",
-                "center": "Zentriert ausrichten",
-                "right": "Rechts ausrichten"
-              }
-            },
-            "banner_button_text": {
-              "label": "Banner-Schaltflächentext",
-              "info": "Wenn 'Typ des oberen Panels' 'Banner' ist, verwenden Sie bitte diese Option"
-            },
-            "banner_button_url": {
-              "label": "URL der Banner-Schaltfläche",
-              "info": "Wenn 'Typ des oberen Panels' 'Banner' ist, verwenden Sie bitte diese Option"
+      "header_accent": "Akzentfarbe",
+      "header_gradient": "Kopfzeilen-Hintergrundverlauf",
+      "header_bg_opacity": "Hamburger-Hintergrund-Deckkraft",
+      "header_bg_blur": "Hintergrundunschärfe",
+      "hamburger_img": "Mobiles Logo",
+      "header_width": {
+        "label": "Kopfzeilenbreite",
+        "options": {
+          "small": "Klein",
+          "medium": "Mittel",
+          "full_width": "Volle Breite"
+        }
+      },
+      "header_logo_align": "Logo-Ausrichtung",
+      "header_radius": "Kopfzeilen-Radius",
+      "header_content_color": "Inhaltsfarbe",
+      "hamburger_content_color": "Hamburger-Inhaltsfarbe",
+      "logo_overlay": {
+        "label": "Logo-Overlay anzeigen",
+        "info": "Wendet beim Hover oder bei einer fixierten Kopfzeile ein Overlay auf das Logo an"
+      },
+      "responsive_link_icons": "Responsive Links - Symbole",
+      "link_icon_1": "Logo für erstes Menüelement",
+      "link_icon_2": "Logo für zweites Menüelement",
+      "link_icon_3": "Logo für drittes Menüelement",
+      "link_icon_4": "Logo für viertes Menüelement",
+      "link_icon_5": "Logo für fünftes Menüelement",
+      "link_icon_6": "Logo für sechstes Menüelement",
+      "link_icon_7": "Logo für siebtes Menüelement",
+      "link_icon_info": "Fügt dem jeweiligen Menülink ein Logo hinzu"
+    },
+    "blocks": {
+      "mega-item": {
+        "name": "Mega-Menüelement",
+        "settings": {
+          "menu_index": {
+            "label": "Menüelement auswählen",
+            "options": {
+              "first": "Erstes Menüelement",
+              "second": "Zweites Menüelement",
+              "third": "Drittes Menüelement",
+              "fourth": "Viertes Menüelement",
+              "fifth": "Fünftes Menüelement",
+              "sixth": "Sechstes Menüelement",
+              "seventh": "Siebtes Menüelement",
+              "eight": "Achtes Menüelement"
             }
+          },
+          "mega_bottom": {
+            "label": "Unterer Bereichstyp",
+            "info": "Wählen Sie den Inhaltstyp für den unteren Bereich dieses Mega-Menüs",
+            "options": {
+              "none": "Keiner",
+              "navigation": "Standard-Navigation",
+              "menu": "Menüauswahl",
+              "collection": "Sammlungsliste",
+              "contact": "Kontaktinformationen"
+            }
+          },
+          "mega_top": {
+            "label": "Oberer Bereichstyp",
+            "info": "Wählen Sie den Inhaltstyp für den oberen Bereich dieses Mega-Menüs",
+            "options": {
+              "slider": "Produkt-Diashow",
+              "blog": "Hervorgehobener Blog",
+              "map": "Karte",
+              "banner": "Banner"
+            }
+          },
+          "mega_menu_bottom": {
+            "content": "Mega-Menü unten"
+          },
+          "bottom_title": {
+            "label": "Überschrift",
+            "placeholder": "Support"
+          },
+          "featured_menu": {
+            "label": "Hervorgehobenes Menü",
+            "info": "Wenn 'Unterer Bereichstyp' 'Menüauswahl' ist, verwenden Sie diese Option"
+          },
+          "featured_collections": {
+            "label": "Sammlungen",
+            "info": "Wenn 'Unterer Bereichstyp' 'Sammlungsliste' ist, verwenden Sie diese Option"
+          },
+          "mega_menu_top": {
+            "content": "Mega-Menü oben"
+          },
+          "image": {
+            "label": "Hervorgehobenes Bild",
+            "info": "Wenn 'Oberer Bereichstyp' 'Banner' ist, verwenden Sie diese Option"
+          },
+          "products_slider": {
+            "label": "Sammlung auswählen",
+            "info": "Wenn 'Oberer Bereichstyp' 'Produkt-Diashow' ist, verwenden Sie diese Option"
+          },
+          "map": {
+            "label": "Karte einbetten",
+            "info": "Wenn 'Oberer Bereichstyp' 'Karte' ist, verwenden Sie diese Option"
+          },
+          "featured_article": {
+            "label": "Artikel auswählen",
+            "info": "Wenn 'Oberer Bereichstyp' 'Hervorgehobener Artikel' ist, verwenden Sie diese Option"
+          },
+          "top_title": "Überschrift",
+          "banner_title": {
+            "label": "Banner-Überschrift",
+            "info": "Wenn 'Oberer Bereichstyp' 'Banner' ist, verwenden Sie diese Option"
+          },
+          "banner_text_align": {
+            "label": "Banner-Textausrichtung",
+            "options": {
+              "left": "Links ausrichten",
+              "center": "Zentriert ausrichten",
+              "right": "Rechts ausrichten"
+            }
+          },
+          "banner_button_text": {
+            "label": "Schaltflächenbeschriftung",
+            "info": "Wenn 'Oberer Bereichstyp' 'Banner' ist, verwenden Sie diese Option"
+          },
+          "banner_button_url": {
+            "label": "Schaltflächenlink",
+            "info": "Wenn 'Oberer Bereichstyp' 'Banner' ist, verwenden Sie diese Option"
           }
         }
       }
+    }
+  },
+ "home-blog": {
+  "name": "Blogbeiträge",
+  "settings": {
+    "header": {
+      "sticky_content": "Fixierter Text"
     },
-    "home-blog": {
-      "name": "Blog-Beitragsabschnitt",
-      "settings": {
-        "header": {
-          "sticky_content": "Sticky-Inhalt"
-        },
-        "section_margin_top": "Abstand nach oben",
-        "section_margin_bottom": "Abstand nach unten",
-        "background_color": "Hintergrundfarbe auswählen",
-        "featured_blog": "Hervorgehobener Blog",
-        "sticky_content": {
-          "label": "Sticky-Inhalt",
-          "info": "Sticky-Inhalt ist nur sichtbar, wenn a. Blog im Rasterreihe = 2 und b. Produkte anzeigen-Einstellungen = Rastereinstellungen"
-        },
-        "content_color": "Inhaltsfarbe",
-        "show_date": "Datum anzeigen",
-        "show_author": "Autor anzeigen",
-        "post_row_limit": "Blog im Rasterreihe",
-        "product_view": {
-          "content": "Produktansicht"
-        },
-        "slider_or_grid": {
-          "options": {
-            "grid": "Raster",
-            "slider": "Schieber"
-          },
-          "label": "Produkte anzeigen-Einstellungen"
-        },
-        "item_limit": "Beiträge pro Seite"
-      },
-      "presets": {
-        "name": "Blog-Beitragsabschnitt"
+    "section_margin_top": "Oberer Rand",
+    "section_margin_bottom": "Unterer Rand",
+    "bg_image": "Hintergrundbild",
+    "background_color": "Hintergrundfarbe auswählen",
+    "featured_blog": "Vorgestellter Blog",
+    "sticky_content": {
+      "label": "Überschrift",
+      "info": "Fixierter Inhalt wird nur angezeigt, wenn mindestens zwei Blogs in einer Reihe sind und die Produkteinstellungen auf Raster gesetzt sind."
+    },
+    "heading_size": {
+      "label": "Überschriftengröße",
+      "options": {
+        "h2": "Überschrift 2",
+        "h3": "Überschrift 3",
+        "h4": "Überschrift 4"
       }
     },
+    "content_color": "Inhaltsfarbe",
+    "show_date": "Datum anzeigen",
+    "content_align": {
+      "label": "Inhaltsausrichtung",
+      "options": {
+        "left": "Links",
+        "right": "Rechts"
+      }
+    },
+    "show_author": "Autor anzeigen",
+    "post_row_limit": "Blogs pro Reihe",
+    "product_view": {
+      "content": "Produktansicht"
+    },
+    "slider_or_grid": {
+      "options": {
+        "grid": "Raster",
+        "slider": "Diashow"
+      },
+      "label": "Produkteinstellungen anzeigen"
+    },
+    "item_limit": "Beiträge pro Seite"
+  },
+  "presets": {
+    "name": "Blogbeiträge"
+  }
+},
     "new-marquee": {
       "name": "Neues Marquee",
       "settings": {
@@ -1391,6 +1490,9 @@
         "reverse_direction": "Umgekehrte Richtung",
         "background_color": "Hintergrundfarbe",
         "content_color": "Inhaltsfarbe",
+        "marquee_style": {
+  "label": "Lauftextstil"
+},
         "marquee_speed": "Marquee-Geschwindigkeit"
       },
       "blocks": {
