@@ -437,7 +437,7 @@
                       {% when 'title' %}
                         <div
                           id="{{ product.id }}"
-                          class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center margin-sm {% if settings.theme_style == 'style2'%} pt-[20px] {% endif %}"
+                          class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center margin-sm"
                           {{ block.shopify_attributes }}
                         >
                           <div class="gap-7 relative flex flex-row items-center">
@@ -448,7 +448,7 @@
                               {{ block.shopify_attributes }}
                             >
                               <h3
-                                class="xl:!text-[2rem] lg:!text-[1.6rem] !text-[2rem]"
+                                class="xl:!text-5xl lg:!text-[2rem] !text-[2rem]"
                                 style="font-size:{{ section.settings.title_font_size }}px"
                               >
                                 {{ product.title }}

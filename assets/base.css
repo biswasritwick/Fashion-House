@@ -983,20 +983,6 @@ header.hamburger-active #nav_link_list {
 	opacity: 0.6;
 }
 
-.menu-item:last-child {
-	cursor: auto;
-}
-
-.menu-item:last-child .menu-link {
-	pointer-events: none !important;
-	cursor: default !important;
-}
-
-#header_main .menu-item:last-child .menu-link {
-	pointer-events: visible !important;
-	cursor: pointer !important;
-}
-
 #header_main:after {
 	position: absolute;
 	content: "";
@@ -1893,11 +1879,16 @@ header.header_container .search_bar_main .search_inner {
 
 /* Instagram */
 
+.badge-div .icon-instagram2 path{
+	fill:var(--theme-primary-color) !important;
+	stroke: var(--theme-primary-color) !important;
+}
+
 .badge--rotate .instagram-badge {
 	animation: badgeRotate 30s infinite linear;
 }
 
-.badge--bounce .instagram-badge {
+.badge--bounce {
 	animation: badgeBounce 8s infinite ease-in-out;
 }
 
@@ -2629,7 +2620,7 @@ svg.prev-arrow {
 .quantity-counter .inner-wrapper {
 	position: relative;
 	height: 40px;
-	width: 200px;
+	width: 100%;
 	display: flex;
 	justify-content: space-between;
 	overflow: hidden;
@@ -3286,7 +3277,8 @@ svg.prev-arrow {
 .quantity-counter {
 	display: flex;
 	justify-content: start;
-	width: 200px;
+	width: 100%;
+	max-width: 230px;
 	margin-left: 1px;
 }
 

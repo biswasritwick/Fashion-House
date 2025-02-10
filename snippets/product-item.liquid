@@ -297,7 +297,7 @@
             {% for option in product.options_with_values %}
               <fieldset class="{% if option.name != variant_type %}hidden{% endif -%}">
                 <div
-                  class="options flex gap-3 sm:my-4 my-3 items-center flex-wrap"
+                  class="options flex gap-3 items-center flex-wrap"
                   style="justify-content:{% case settings.product_text_alignment %}{% when "left" %}flex-start{% when "center" %}center{% when "right" %}flex-end{% else %}{% endcase %} ;"
                 >
                   {% if variant_type != 'Color' %}

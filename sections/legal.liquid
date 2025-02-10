@@ -15,60 +15,28 @@
   }
 {% endstyle %}
 
-<section id="legal" class="">
+<section id="legal">
   <div class="flex flex-col gap-10">
-    {% if page.handle == 'refund-policy' %}
-      <div
-        class=" sm:text-center text-justify {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto refund"
-      >
-        <h3 class=" text-center mb-[20px] ">
-          {{ pages['refund-policy'].title }}
-        </h3>
-        <span class="text-justify">
-          {{ pages['refund-policy'].content }}
-        </span>
-      </div>
-
-    {% elsif page.handle == 'privacy-policy' %}
-      <div class=" sm:text-center text-justify  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto privacy">
-        <h3 class="text-center mb-[20px]">
-          {{ pages['privacy-policy'].title }}
-        </h3>
-
-        <span class="text-justify">
-          {{ pages['privacy-policy'].content }}
-        </span>
-      </div>
-
-    {% elsif page.handle == 'faqs' %}
+    {% if page.handle == 'faqs' %}
       <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto faq">
         <h2 class=" font-medium text-center {{section.settings.heading_size}}">{{ pages.faqs.title }}</h2>
         <span class="text-justify">
           {{ pages.faqs.content }}
         </span>
       </div>
-
-    {% elsif page.handle == 'terms-of-services' %}
-      <div class="sm:text-center text-justify  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto terms-of-services">
-        <h3 class="text-center mb-[20px]">
-          {{ pages['terms-of-services'].title }}
+      {% else %}
+      <div
+        class=" sm:text-center text-justify {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto refund"
+      >
+        <h3 class=" text-center mb-[20px] xl:!text-7xl !text-4xl">
+          {{ page.title }}
         </h3>
-
         <span class="text-justify">
-          {{ pages['terms-of-services'].content }}
-        </span>
-      </div>
-    {% elsif page.handle == 'refund' %}
-      <div class="sm:text-center text-justify  {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto refund-policy">
-        <h3 class="text-center mb-[20px]">
-          {{ pages.refund.title }}
-        </h3>
-
-        <span class="text-justify">
-          {{ pages.refund.content }}
+          {{ page.content }}
         </span>
       </div>
     {% endif %}
+
     {% if page.handle != 'faqs' %}
       <div class="flex flex-col items-center gap-2 border-t global_border_color pt-10">
         {% if section.settings.logo_icon != blank %}
@@ -80,7 +48,7 @@
           &copy; {{ 'now' | date: '%Y' }}
           {{ 'copyright.copyright' | t -}}
         </span>
-      </div>
+      </div>     
     {% endif %}
   </div>
 </section>

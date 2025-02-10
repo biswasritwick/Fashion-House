@@ -7,7 +7,7 @@
       fill: gold !important;
     }
   {% endstyle %}
-  <ul class="w-full relative z-20 mega_menu_div">
+  <ul class="w-full relative z-20 mega_menu_div h-full">
     {% for block in section.blocks limit: 8 %}
       {% case block.type %}
         {% when 'mega-item' %}
@@ -30,7 +30,7 @@
               {% endstyle %}
             {% endif %}
             <div
-              class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto"
+              class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto !px-0"
               id="{{ block.id }}"
             >
               <div class="flex flex-col gap-10 justify-between">

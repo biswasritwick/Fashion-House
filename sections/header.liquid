@@ -105,10 +105,6 @@
       color: #fff !important;
     }
 
-    #nav_link_list *:hover{
-      opacity: 1 !important;
-    }
-
     header .nav-arrow.stroke path{
       fill: transparent !important;
       stroke: {{ section.settings.header_accent }} !important;
@@ -494,7 +490,7 @@
         <div class="container header_list mx-auto w-full h-full overflow-auto pb-10">
           <nav class="w-full grid grid-cols-12">
             <ul
-              class="flex flex-col gap-5 col-span-12 xl:col-span-5 xl:mt-[120px] overflow-auto scrollbar-none"
+              class="flex flex-col gap-5 lg:gap-10 col-span-12 xl:col-span-5 xl:mt-[120px] overflow-auto scrollbar-none"
               id="nav_left"
             >
               {% for link in linklists['main-menu'].links limit: 8 %}
@@ -509,7 +505,7 @@
                       data-handle="{{ link.handle }}"
                       class="menu-link inline-flex items-center gap-2 w-fit justify-between xl:justify-start xl:w-auto duration-300 ease-in-out aria-hidden overflow-hidden"
                     >
-                      <p class="link_text duration-300 ease-in-out h3 flex items-center">
+                      <p class="link_text duration-300 ease-in-out h3 flex items-center !leading-tight">
                         <span
                           class="w-1/2 {% if link.links != blank -%}mobile-icon flex{% else %}hidden{%- endif %} dropdown-icon rotate-[-90deg] xl:rotate-0 w-fit h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn"
                         >
@@ -1340,6 +1336,7 @@
       });
     });
   }
+
 {% endjavascript %}
 
 <script
