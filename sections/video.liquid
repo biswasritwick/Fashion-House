@@ -383,9 +383,10 @@
         let progress = controls.querySelector("input[type='range']");
         let volumeBtn = controls.querySelector('.volume-btn');
         let fullscreenBtn = controls.querySelector('.fullscreen-btn');
-        video.addEventListener('load', (e) => {
+        
+        if(video){
           progress.setAttribute('max', `${video.duration}`);
-        });
+        }         
 
         video.addEventListener('timeupdate', () => {
           progress.value = video.currentTime;
