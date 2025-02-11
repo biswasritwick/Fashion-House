@@ -4,6 +4,11 @@
       margin-bottom:{{ section.settings.margin_bottom }}px;
     }
 
+    #{{ section.id }} .instagram-shape path{
+      fill:{{ section.settings.insta_badge_bg }} !important;
+      stroke:none !important;
+    }
+
     .heading{
       font-family: "DM sans",sans-serif;
       display: block;
@@ -54,23 +59,29 @@
             alt="{{ section.settings.image.alt }}"
           >
           <span>
-            <figure class="absolute left-5 top-5 xl:top-14 z-[1] badge--{{ section.settings.badge_animation }}">
+            <figure class="absolute left-5 top-5 xl:top-14 z-[1]">
+              <div class="relative badge-div badge--{{ section.settings.badge_animation }} md:w-[160px] w-[120px] md:h-[160px] h-[120px] flex items-center justify-center p-[12px]">
                 {% if section.settings.insta_badge != blank %}
-                <img
-                  src="{{ section.settings.insta_badge | image_url: width: 160 }}"
-                  width="160"
-                  height="160"
-                  alt="insta badge"
-                  class="w-full md:max-w-[160px] max-w-[120px] h-fit instagram-badge"
-                >
-                {% else %}
-                {{ 'product-1' | placeholder_svg_tag: 'instagram-badge w-full md:max-w-[160px] max-w-[120px] h-fit rounded-full bg-gray-200 overflow-hidden object-cover' }}
-              {% endif %}
+                  <img
+                    src="{{ section.settings.insta_badge | image_url: width: 160 }}"
+                    width="160"
+                    height="160"
+                    alt="insta badge"
+                    class="w-full h-full instagram-badge object-contains z-10 relative"
+                  >
+                  {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'instagram-badge w-full h-full rounded-full bg-gray-200 overflow-hidden object-contain z-10 relative' }}
+                {% endif %}                
+                {% render 'instagram-shape', class: 'absolute left-0 top-0 w-full h-full' %}
+                <div class="absolute left-0 top-0 h-full w-full flex items-center justify-center">
+                  {% render 'icon-instagram2', class: 'md:w-[70px] w-[40px]' %}
+                </div>
+              </div>               
               </figure>            
           </span>
         </figure>
         <div class="content flex flex-col justify-center h-full gap-2 w-fit {% if settings.theme_style == 'style2'%} ml-auto mr-auto {% endif %}">
-          <h3 class="heading font-bold leading-[1]">
+          <h3 class="heading font-medium leading-[1]">
             {{ section.settings.card_heading | capitalize }}
           </h3>
           <a href="{{ section.settings.social_btn_url}}" rel="nofollow" class="mt-10">
@@ -136,6 +147,12 @@
       "type": "image_picker",
       "id": "insta_badge",
       "label": "Badge Image"
+    },
+    {
+      "type": "color",
+      "id": "insta_badge_bg",
+      "label": "Badge background color",
+      "default":"#ECFCCB"
     },
     {
       "type": "select",

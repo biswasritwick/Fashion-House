@@ -1,11 +1,21 @@
 {% style %}
     .marqueeH3 {
        text-wrap: nowrap;
-       font-size: 3rem !important;
+       font-size: {{ section.settings.maruqee_font_size }}px !important;
      }
 
      #{{ section.id }} .marquee_list {
        animation: marquee {{ block.settings.marquee_speed }}s linear infinite;
+     }
+     @media screen and (max-width:1200px){
+      .marqueeH3 {    
+       font-size: 48px !important;
+     }
+     }
+     @media screen and (max-width:540px){
+      .marqueeH3 {    
+       font-size: 26px !important;
+     }
      }
  {% if block.settings.marquee_direction == "left" %}
      @keyframes marquee {
