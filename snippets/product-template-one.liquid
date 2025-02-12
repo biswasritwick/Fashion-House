@@ -594,7 +594,7 @@
                       {% when 'share' %}
                         <div
                           {{ block.shopify_attributes }}
-                          class="flex items-center justify-center lg:justify-start gap-5 sm:mt-0 mt-4"
+                          class="flex items-center justify-start gap-8 sm:mt-0 mt-4"
                         >
                           <button
                             type="button"
@@ -686,7 +686,7 @@
                                       class="flex flex-col  {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
                                       data-option="{{ forloop.index }}"
                                     >
-                                      <div class="flex max-w-[34.25rem] w-full justify-between items-center ">
+                                      <div class="flex items-center gap-14 flex-wrap">
                                         <legend class="!text-[1rem] font-semibold">
                                           {{ option.name }} :
                                           <span class="option_value font-medium">{{ option.selected_value }}</span>

@@ -269,7 +269,7 @@
         </a>
       {% endif %}
     </div>
-    <div class="z-10 w-full delay-100 mobile-product md:grid pt-5 {% if product.variants.size > 1 and settings.enable_swatch == true %} md:grid-cols-2 md:justify-between {% else %} justify-end min-h-[60px] py-2 {% endif %} flex flex-col gap-3 md:items-center items-start ease-in-out duration-500">
+    <div class="z-10 w-full delay-100 mobile-product md:grid pt-5 {% if product.variants.size > 1 and settings.enable_swatch == true %} md:grid-cols-2 md:justify-between {% else %} justify-end min-h-[60px] py-2 {% endif %} flex flex-col gap-3 items-start ease-in-out duration-500">
       {% if product.variants.size > 1 and settings.enable_swatch == true %}
         {% form 'product', product, class: 'relative' %}
           <div class="product_option">
