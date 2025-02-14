@@ -1581,10 +1581,11 @@ document.addEventListener("DOMContentLoaded", function () {
 	let quantityInput = document.querySelector("#main-product #single_quantity_wrapper input[name='quantity']")
 
 	quantityInput.addEventListener("keyup", (e) => {
-		let val = e.target.value
-		let max = e.target.getAttribute("max")
+		let val = Number(e.target.value)
+		let max = Number(e.target.getAttribute("max"))
+    console.log(val,max)
 		if (val <= max) {
-			document.querySelector("#main-product #total-count").innerHTML = val;
+      document.querySelector("#main-product #total-count").innerHTML = val;
 		} else {
 			document.querySelector("#main-product #total-count").innerHTML = max;
 		}
