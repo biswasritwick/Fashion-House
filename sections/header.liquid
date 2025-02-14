@@ -111,9 +111,10 @@
       stroke: {{ section.settings.header_accent }} !important;
     }
 
-    header .menu-item:hover .nav-arrow.stroke path{
+    header .menu-item:hover .nav-arrow.stroke path,
+    header .menu-item.active-mega .nav-arrow.stroke path{
       fill: transparent !important;
-      stroke: #fff !important;
+      stroke: var(--body-background) !important;
     }
 
     header .sub-menu a{
