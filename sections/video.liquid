@@ -163,7 +163,7 @@
           <span class="title">
             {{ section.settings.video_card_heading }}
           </span>
-          <p>
+          <p class="max-w-xs">
             {{ section.settings.video_card_para }}
           </p>
           {% if section.settings.button_text != blank %}
@@ -172,9 +172,11 @@
             </a>
           {% endif %}
         </div>
-        <div class="lg:col-span-3 col-span-12 flex sm:flex-col flex-row  gap-8 items-center justify-center h-full sm:w-auto w-fit play-section">
+        <div class="lg:col-span-3 col-span-12 lg:min-w-0 min-w-[100px] flex sm:flex-col flex-row  gap-8 items-center justify-center h-full sm:w-auto w-fit play-section">
           {% render 'play-btn2' %}
-          <span class="play-status uppercase font-bold !text-base" style="font-size: 1.25rem !important;"></span>
+          <p class="uppercase font-bold !text-lg">
+            <span class="play-status"></span> {{ 'video.label' | t }}
+          </p>
         </div>
       </div>
     </div>

@@ -170,6 +170,10 @@ h6,
 	font-weight: 400;
 }
 
+a{
+	cursor: pointer;
+}
+
 a,
 p {
 	font-family: var(--body-font-family);
@@ -966,16 +970,19 @@ header.hamburger-active #nav_link_list {
 	pointer-events: all;
 }
 
-.mega_menu_item:hover .menu-link .link_text {
+.mega_menu_item:hover .menu-link .link_text,
+.mega_menu_item.active-mega .menu-link .link_text {
 	padding-left: 3rem;
 }
 
-.mega_menu_item:hover .menu-link .dropdown-icon svg {
+.mega_menu_item:hover .menu-link .dropdown-icon svg,
+.mega_menu_item.active-mega .menu-link .dropdown-icon svg {
 	transform: translateX(0);
 }
 
-.menu-item:hover .menu-link {
-	opacity: 0.6;
+.menu-item:hover .menu-link,
+.menu-item.active-mega .menu-link {
+	opacity: 0.7;
 }
 
 #header_main:after {
@@ -2738,6 +2745,13 @@ svg.prev-arrow {
 	transition: 0.3s ease;
 }
 
+.product-variant-option label.value_large{
+	border-radius: 30px !important;
+	max-width: 100px;
+	width: 100% !important;
+	overflow: hidden;
+}
+
 .global-style2 .product_item_main .product-variant-option label {
 	padding: 8px;
 	border-radius: 100%;
@@ -3555,7 +3569,6 @@ textarea.field__input {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	right: 15%;
 }
 
 #size_chart_btn p {
@@ -3703,10 +3716,6 @@ textarea.field__input {
 @media screen and (max-width: 640px) {
 	.sidebar.sidebar-active #sidebar_inner {
 		width: 100%;
-	}
-
-	.nav-logo img {
-		margin-left: 0px;
 	}
 
 	#quickView .product_options_list {

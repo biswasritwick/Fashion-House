@@ -42,7 +42,7 @@
   style="margin-bottom: {{ section.settings.margin_bottom }}px; margin-top: {{ section.settings.margin_top }}px;"
 >
   <div class="relative  flex xl:flex-row flex-col items-center gap-10 2xl:h-dvh xl:h-[50rem] h-auto ">
-    <div class="text_area relative  z-10 flex flex-col {%  if settings.theme_style == "style1" %} 2xl:!pl-[10rem] {% endif %}    gap-[15px] text-center xl:items-start items-center w-full xl:px-[15px] heading xl:text-left">
+    <div class="text_area relative  z-10 flex flex-col {%  if settings.theme_style == "style1" %} 2xl:!pl-[10rem] {% endif %}    gap-[15px] text-center xl:items-start items-center w-full xl:px-[15px] xl:text-left">
       {% if section.settings.header_content != blank %}
         <h2 class=" xl:max-w-[77.5625rem]  leading-none {{ section.settings.font_size }}">
           {{ section.settings.header_content | upcase }}
@@ -63,7 +63,7 @@
     <div class="flex xl:absolute relative  xl:top-0 xl:left-0 w-full h-full xl:justify-end justify-center">
       <div
         class="
-          about-img-box 2xl:w-[66.0625rem] xl:w-[50rem]  w-full flex items-center justify-center 2xl:h-full xl:h-[50rem] sm:h-[600px] h-[350px] overflow-hidden
+          about-img-box 2xl:w-[66.0625rem] w-full xl:max-w-[50rem] sm:max-w-[500px] max-w-[350px] flex items-center justify-center 2xl:h-full xl:h-[50rem]  sm:h-[600px] h-[350px] overflow-hidden
           {% if section.settings.border_radius == 'rounded'  %} rounded-top-all {% else %} rounded-none {% endif %}
         "
       >
@@ -84,7 +84,7 @@
     </div>
   </div>
   {% if section.settings.content_image != blank and section.settings.text_content_hero != blank %}
-    <div class="flex flex-col justify-center items-center text-center xl:mt-20 2xl:mt-16 mt-10 {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %}  mx-auto">
+    <div class="flex flex-col justify-center items-center text-center xl:mt-20 2xl:mt-16 mt-10">
       <figure class=" {%  if section.settings.toggle_logo == true %} flex {% else %} hidden {% endif %} items-center justify-center max-w-[5rem] w-full max-h-[5rem] h-full lg:mb-8 sm:mb-6  mb-4 rounded-full">
         {% if section.settings.content_image != blank %}
           <img
@@ -96,7 +96,7 @@
           >
         {% endif %}
       </figure>
-      <h4 class="{% if settings.theme_style == 'style2'%} w-[70%] lg:!text-[2.45rem]{%  endif %} {%  if section.settings.text_align == 'left text' %} text-left {% elsif section.settings.text_align == 'center text' %} text-center {% else %} text-right {% endif %} ">
+      <h4 class="{% if settings.theme_style == 'style2'%} max-w-[540px] lg:max-w-5xl w-full lg:!text-[36px]{%  endif %} {%  if section.settings.text_align == 'left text' %} text-left {% elsif section.settings.text_align == 'center text' %} text-center {% else %} text-right {% endif %} ">
         {{ section.settings.text_content_hero }}
       </h4>
     </div>

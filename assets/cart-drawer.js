@@ -335,7 +335,17 @@ addToCartForms.forEach((form) => {
 function cartCountUpdate(count) {
   document.querySelectorAll(".cart_count").forEach((el) => {
     if (count > 0) {
-      el.textContent = count;
+      if(count > 99){
+        el.textContent = `99+`
+        el.style.setProperty("font-size","12px","important")
+        el.style.width = "26px"
+        el.style.height = "26px"
+      }else{
+        el.textContent = count
+        el.style.setProperty("font-size","14px","important")
+        el.style.width = "22px"
+        el.style.height = "22px"
+      }       
       el.classList.remove("hidden");
     } else {
       el.textContent = count;
