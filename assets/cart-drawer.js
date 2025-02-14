@@ -335,7 +335,11 @@ addToCartForms.forEach((form) => {
 function cartCountUpdate(count) {
   document.querySelectorAll(".cart_count").forEach((el) => {
     if (count > 0) {
-      el.textContent = count;
+      if(count > 99){
+        el.textContent = `99+`
+      }else{
+        el.textContent = count
+      }       
       el.classList.remove("hidden");
     } else {
       el.textContent = count;

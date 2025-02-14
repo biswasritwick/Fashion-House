@@ -101,8 +101,9 @@
     #nav_link_list .link_text {
       color: {{ section.settings.header_accent }}!important;
     }
-    #nav_link_list .menu-item:hover .link_text {
-      color: #fff !important;
+    #nav_link_list .menu-item:hover .link_text,
+    #nav_link_list .menu-item.active-mega .link_text{
+      color: var(--body-background) !important;
     }
 
     header .nav-arrow.stroke path{
@@ -451,7 +452,7 @@
       </div>
     {% endif %}
     <div class="nav-logo flex align-middle {% if section.settings.header_logo_style == "center" %} justify-center {% else %} justify-start {% endif %} items-center z-[299] relative h-7">
-      <h1 class="{%  if settings.theme_style == 'style1' %} leading-normal {% else %} leading-normal {% endif %} {% if section.settings.header_logo_style == "center" %}w-full{% else %}w-fit{% endif %} max-sm:max-w-[150px]">
+      <h1 class="{%  if settings.theme_style == 'style1' %} leading-normal {% else %} leading-normal {% endif %} {% if section.settings.header_logo_style == "center" %}w-full flex justify-center{% else %}w-fit{% endif %} max-sm:max-w-[150px]">
         <a
           href="{{ routes.root_url }}"
           rel="nofollow"
@@ -484,7 +485,7 @@
       x-data="{mobileMenuOpen: false, searchBarOpen: false}"
     >
       <div
-        class="w-full h-full fixed left-0 top-0 pointer-events-none invisible pt-[120px] lg:pt-[140px] xl:pt-20 flex flex-col justify-between overflow-auto duration-300 ease-in-out"
+        class="w-full h-full fixed left-0 top-0 pointer-events-none invisible pt-[120px] lg:pt-[140px] xl:pt-20 flex flex-col justify-between overflow-hidden duration-300 ease-in-out"
         id="nav_link_list"
       >
         <div class="container header_list mx-auto w-full h-full pb-10 relative">
@@ -706,10 +707,10 @@
           {% if template.name != 'cart' %}
             <li class="relative {% if request.path contains " cart" %}active{% endif %}">
               <span
-                style="color:white !important;"
+                style="color:white !important;{% if cart.item_count > 99 %}font-size:12px !important;width:26px;height:26px;{% endif %}"
                 class="cart-icon-status cart_count {% if cart.empty? == true %} hidden {% endif %} rounded-full theme-bg text-center !text-[.875rem] absolute right-[-9px] !leading-[0] top-[-9px] z-50 h-[18px] w-[18px] md:h-[22px] md:w-[22px] flex items-center justify-center pointer-events-none"
               >
-                {{- cart.item_count }}
+            {{ cart.item_count | at_most: 99 }}{% if cart.item_count > 99 %}+{% endif %}
               </span>
               {% if settings.cart_type == 'page' %}
                 <a href="{{ routes.cart_url }}" rel="nofollow" class="!text-[0px] flex items-center z-20">
@@ -1326,13 +1327,18 @@
   }
 
   let hoverMegaItems = document.querySelectorAll('.mega-item-main');
+  let hoverMegaLinks = document.querySelectorAll(".mega_menu_item")
   if (hoverMegaItems) {
-    hoverMegaItems.forEach((item) => {
+    hoverMegaItems.forEach((item) => {    
       item.addEventListener('mouseenter', (e) => {
+        let megaIndex = e.target.getAttribute("data-mega")        
         item.classList.add('mega_item_active');
+        hoverMegaLinks[megaIndex].classList.add("active-mega")
       });
       item.addEventListener('mouseleave', (e) => {
+        let megaIndex = e.target.getAttribute("data-mega")
         item.classList.remove('mega_item_active');
+        hoverMegaLinks[megaIndex].classList.remove("active-mega")
       });
     });
   }

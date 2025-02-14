@@ -89,7 +89,7 @@
 
       {% when 'style_2' %}
         <div class="h-screen w-screen flex justify-center items-center">
-          <div class="flex relative justify-center overflow-hidden items-center w-full 2xl:max-w-[670px] lg:!max-w-[575px] md:max-w-[475px] sm:max-w-[420px] max-w-[320px] max-h-[90%] h-[400px] md:h-[500px] sm:h-[450px] mx-auto bg-body z-[99]">
+          <div class="flex relative justify-center overflow-auto md:overflow-hidden !overflow-x-hidden items-center w-full 2xl:max-w-[670px] md:max-w-[575px] max-w-[420px] max-h-[90vh] md:max-h-[600px] mx-auto bg-body z-[99]">
             <span
               class="absolute left-0 bottom-0 z-20 w-full h-[50%]"
               style="background:linear-gradient(to top, {{ section.settings.overlay_color }}, transparent);opacity:calc({{ section.settings.overlay_opacity }} / 10);"

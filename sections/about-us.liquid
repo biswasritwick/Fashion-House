@@ -84,7 +84,7 @@
     </div>
   </div>
   {% if section.settings.content_image != blank and section.settings.text_content_hero != blank %}
-    <div class="flex flex-col justify-center items-center text-center xl:mt-20 2xl:mt-16 mt-10 {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %}  mx-auto">
+    <div class="flex flex-col justify-center items-center text-center xl:mt-20 2xl:mt-16 mt-10">
       <figure class=" {%  if section.settings.toggle_logo == true %} flex {% else %} hidden {% endif %} items-center justify-center max-w-[5rem] w-full max-h-[5rem] h-full lg:mb-8 sm:mb-6  mb-4 rounded-full">
         {% if section.settings.content_image != blank %}
           <img
@@ -96,7 +96,7 @@
           >
         {% endif %}
       </figure>
-      <h4 class="{% if settings.theme_style == 'style2'%} w-[70%] lg:!text-[2.45rem]{%  endif %} {%  if section.settings.text_align == 'left text' %} text-left {% elsif section.settings.text_align == 'center text' %} text-center {% else %} text-right {% endif %} ">
+      <h4 class="{% if settings.theme_style == 'style2'%} max-w-[540px] lg:max-w-5xl w-full lg:!text-[36px]{%  endif %} {%  if section.settings.text_align == 'left text' %} text-left {% elsif section.settings.text_align == 'center text' %} text-center {% else %} text-right {% endif %} ">
         {{ section.settings.text_content_hero }}
       </h4>
     </div>

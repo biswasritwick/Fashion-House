@@ -51,7 +51,7 @@
     {% render 'icon-wave', class: 'absolute bottom-0 left-0 w-full z-10' %}
   {% endif %}
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid {% if section.settings.theme_value == 'style_1' %} px-0 {% else %} px-5{% endif %} {% endif %} mx-auto relative z-30">
-    <div class="w-full {% if section.settings.theme_value == 'style_1' %} lg:grid lg:grid-cols-2 flex-col-reverse {% else %} lg:flex-row-reverse flex-col {% endif %} flex justify-around items-center">
+    <div class="w-full lg:gap-10 {% if section.settings.theme_value == 'style_1' %} lg:grid lg:grid-cols-2 flex-col-reverse {% else %} lg:flex-row-reverse flex-col {% endif %} flex justify-around items-center">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image' %}

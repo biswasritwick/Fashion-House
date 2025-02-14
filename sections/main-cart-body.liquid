@@ -57,7 +57,7 @@
 <section class="cart_main_sec my-[40px]">
   {% if cart.item_count > 0 %}
     <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto cart-header">
-      <h3 class="flex items- justify-center font-medium sm:mb mb-5">
+      <h3 class="flex items-center justify-center max-md:!text-[36px] font-medium sm:mb mb-5">
         {{ 'main-cart-body.title' | t }}
       </h3>
       <div class="cart-goal" data-free="{{ settings.free_shipping | times: 100 }}">

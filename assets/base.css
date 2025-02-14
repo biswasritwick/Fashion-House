@@ -170,6 +170,10 @@ h6,
 	font-weight: 400;
 }
 
+a{
+	cursor: pointer;
+}
+
 a,
 p {
 	font-family: var(--body-font-family);
@@ -971,16 +975,18 @@ header.hamburger-active #nav_link_list {
 	pointer-events: all;
 }
 
-.mega_menu_item:hover .menu-link .link_text {
+.mega_menu_item:hover .menu-link .link_text,
+.mega_menu_item.active-mega .menu-link .link_text {
 	padding-left: 3rem;
 }
 
-.mega_menu_item:hover .menu-link .dropdown-icon svg {
+.mega_menu_item:hover .menu-link .dropdown-icon svg,
+.mega_menu_item.active-mega .menu-link .dropdown-icon svg {
 	transform: translateX(0);
 }
 
 .menu-item:hover .menu-link {
-	opacity: 0.6;
+	opacity: 0.7;
 }
 
 #header_main:after {
