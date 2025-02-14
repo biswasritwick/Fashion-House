@@ -3322,6 +3322,11 @@ video {
   row-gap: 40px;
 }
 
+.gap-x-7 {
+  -moz-column-gap: 1.75rem;
+       column-gap: 1.75rem;
+}
+
 .space-x-1 > :not([hidden]) ~ :not([hidden]) {
   --tw-space-x-reverse: 0;
   margin-right: calc(0.25rem * var(--tw-space-x-reverse));
@@ -4323,6 +4328,11 @@ video {
 .py-\[6px\] {
   padding-top: 6px;
   padding-bottom: 6px;
+}
+
+.py-\[100px\] {
+  padding-top: 100px;
+  padding-bottom: 100px;
 }
 
 .\!pb-0 {
@@ -5736,20 +5746,16 @@ video {
     font-size: 20px !important;
   }
 
+  .max-md\:\!text-\[26px\] {
+    font-size: 26px !important;
+  }
+
   .max-md\:\!text-\[36px\] {
     font-size: 36px !important;
   }
 
   .max-md\:\!text-\[62px\] {
     font-size: 62px !important;
-  }
-
-  .max-md\:\!text-\[26px\] {
-    font-size: 26px !important;
-  }
-
-  .max-md\:\!text-\[\] {
-    color:  !important;
   }
 }
 
@@ -5766,6 +5772,10 @@ video {
 @media (min-width: 320px) {
   .xxs\:grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .xxs\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @media not all and (min-width: 1280px) {
@@ -5798,6 +5808,15 @@ video {
 }
 
 @media (min-width: 425px) {
+  .xs\:mx-0 {
+    margin-left: 0px;
+    margin-right: 0px;
+  }
+
+  .xs\:w-full {
+    width: 100%;
+  }
+
   .xs\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -6950,6 +6969,11 @@ video {
 
   .lg\:gap-y-0 {
     row-gap: 0px;
+  }
+
+  .lg\:gap-x-7 {
+    -moz-column-gap: 1.75rem;
+         column-gap: 1.75rem;
   }
 
   .lg\:overflow-hidden {
