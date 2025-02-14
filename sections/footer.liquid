@@ -258,7 +258,7 @@
             {% for block in section.blocks %}
               {% case block.type %}
                 {% when 'page_links' %}
-                  <li class="md:pl-0 pl-10 footer-ul-list" {{ block.shopify_attributes }}>
+                  <li class="pl-0 footer-ul-list" {{ block.shopify_attributes }}>
                     <p
                       class="mb-5 sm:mb-6 font-semibold"
                       style="color:{{ section.settings.content_color }}"
@@ -286,7 +286,7 @@
                     </ul>
                   </li>
                 {% when 'collection_links' %}
-                  <li class="md:pl-0 pl-10 footer-ul-list" {{ block.shopify_attributes }}>
+                  <li class="pl-0 footer-ul-list" {{ block.shopify_attributes }}>
                     <p
                       class="mb-5 sm:mb-6 font-semibold"
                       style="color:{{ section.settings.content_color }}"
@@ -331,7 +331,7 @@
                     </ul>
                   </li>
                 {% when 'quick_links' %}
-                  <li class="md:pl-0 pl-10 footer-ul-list">
+                  <li class="pl-0 footer-ul-list">
                     <p class="mb-5 sm:mb-6 font-semibold">Quick Links</p>
                     <ul>
                       <li class="sm:pb-6 pb-5  hover:translate-x-2 duration-150 ease-in-out">
@@ -355,7 +355,7 @@
     <div
       class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto footer-padding"
     >
-      <div class="py-0 md:py-10 footer_bottom">
+      <div class="py-10 footer_bottom">
         <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-8">
           <div class="flex xl:items-start items-center gap-8 flex-col 2xl:flex-row">
             <div class="copyright-info flex flex-col xl:items-start items-center">
