@@ -49,6 +49,9 @@
       stroke: var(--theme-primary-color) !important;
     }
     {% endif %}
+    body.dark__mode .btn-swiper{
+      background-color:var(--global-font-color) !important;
+    }
 {% endstyle %}
 <div class="{{ class }} btn-swiper px-2 py-2 lg:px-4 lg:py-4 rounded-full flex items-center justify-center relative group transition duration-300 ease overflow-hidden h-[50px] w-[50px] lg:w-[60px] lg:h-[60px] flex-shrink-0">
   {% render 'icon-swiper',

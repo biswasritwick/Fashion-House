@@ -8,6 +8,34 @@ window.addEventListener("load", (e) => {
   }
 })
 
+// Dark Toggle
+
+let darkToggle = document.querySelector("#dark_toggle");
+
+// Check local storage on page load
+if (localStorage.getItem("darkMode") === "true") {
+  document.body.classList.add("dark__mode");
+  darkToggle.setAttribute("aria-checked", "true");
+} else {
+  document.body.classList.remove("dark__mode");
+  darkToggle.setAttribute("aria-checked", "false");
+}
+
+if (darkToggle) {
+  darkToggle.addEventListener("click", (e) => {
+    let checked = darkToggle.getAttribute("aria-checked") === "true";
+
+    // Toggle aria-checked value
+    darkToggle.setAttribute("aria-checked", !checked);
+    
+    // Toggle dark mode class
+    document.body.classList.toggle("dark__mode");
+
+    // Update local storage
+    localStorage.setItem("darkMode", !checked);
+
+  });
+}
 
 // Format Money
 let formatMoney = function (cents, format) {
