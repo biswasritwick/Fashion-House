@@ -414,6 +414,12 @@
        background-color:var(--header-accent);
     }
 
+    body:not(.dark__mode) #header_main:not(.search-active, .hamburger-active):hover .dark-toggle svg path,
+    body:not(.dark__mode) .header_group.sticky-active header:not(.search-active, .hamburger-active) .dark-toggle svg path,
+    body:not(.dark__mode) header.header_2_active .dark-toggle .toggle{
+       fill:var(--header-content);
+    }
+
     #header_main:not(.search-active, .hamburger-active):hover svg.stroke path,
     .header_group.sticky-active header:not(.search-active, .hamburger-active) svg.stroke path,
     header.header_2_active svg.stroke path {
