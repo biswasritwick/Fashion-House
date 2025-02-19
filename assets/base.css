@@ -2928,6 +2928,19 @@ body.dark__mode .product_item_main .product-variant-option label{
 	overflow: hidden;
 }
 
+body.dark__mode .product-variant-option,
+body.dark__mode #addSaleTag{
+	--body-background:#fff;
+}
+
+body.dark__mode .single-product-purchase .btn-outline{
+	background-color: #fff;
+}
+
+body.dark__mode .single-product-purchase .btn-outline:hover{
+	background-color: var(--theme-primary-color);
+}
+
 .single-product-options .product_option .option_main.product-variant-option:not(.hasStock)::before,
 .single-product-options .product_option .option_main.color_swatch:not(.hasStock) .label-inner::before {
 	content: "";
@@ -2965,6 +2978,8 @@ body.dark__mode .product_item_main .product-variant-option label{
 	background: var(--theme-primary-color);
 	color: var(--body-background);
 }
+
+
 
 .color-swatch li label {
 	opacity: 0;
