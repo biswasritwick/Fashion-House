@@ -8,6 +8,49 @@ window.addEventListener("load", (e) => {
   }
 })
 
+// Dark Toggle
+let darkToggle = document.querySelector("#dark_toggle");
+
+// Check local storage or device preference on page load
+let darkMode = localStorage.getItem("darkMode");
+
+if (darkMode === null) {
+  // If no local storage, use device preference
+  if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    document.body.classList.add("dark__mode");
+    darkToggle?.setAttribute("aria-checked", "true");
+    localStorage.setItem("darkMode", "true");
+  } else {
+    document.body.classList.remove("dark__mode");
+    darkToggle?.setAttribute("aria-checked", "false");
+    localStorage.setItem("darkMode", "false");
+  }
+} else {
+  // Use local storage value
+  if (darkMode === "true") {
+    document.body.classList.add("dark__mode");
+    darkToggle?.setAttribute("aria-checked", "true");
+  } else {
+    document.body.classList.remove("dark__mode");
+    darkToggle?.setAttribute("aria-checked", "false");
+  }
+}
+
+// Add event listener for toggle switch
+if (darkToggle) {
+  darkToggle.addEventListener("click", () => {
+    let checked = darkToggle.getAttribute("aria-checked") === "true";
+
+    // Toggle aria-checked value
+    darkToggle.setAttribute("aria-checked", !checked);
+
+    // Toggle dark mode class
+    document.body.classList.toggle("dark__mode");
+
+    // Update local storage with user preference
+    localStorage.setItem("darkMode", !checked);
+  });
+}
 
 // Format Money
 let formatMoney = function (cents, format) {

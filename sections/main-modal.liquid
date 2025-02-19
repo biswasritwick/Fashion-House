@@ -109,13 +109,11 @@
               }}
             {% endif %}
             <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
-              <div class="absolute bg-[#ECFCCB] p-3 right-5 top-5 sm:z-50 z-50 flex justify-center items-center">
-                <button class="btn-close" type="button" aria-label="close modal">
+                <button class="btn-close absolute p-3 right-5 top-5 sm:z-50 z-50 flex justify-center items-center" type="button" aria-label="close modal">
                   {% render 'icon-close-thin',
                     class: 'w-[16px] h-[16px] md:w-[20px] md:h-[20px] ease-in-out duration-150 hover:scale-90'
                   %}
                 </button>
-              </div>
               <div class="flex gap-10 flex-col items-center justify-center px-[20px] py-[20px] sm:mt-[20px] lg:mt-0 text-center z-40 w-full ">
                 {% for block in section.blocks %}
                   {% case block.type %}

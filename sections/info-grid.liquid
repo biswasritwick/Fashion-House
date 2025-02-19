@@ -5,6 +5,10 @@
     margin-bottom:{{ section.settings.margin_bottom }}px;
   }
 
+  #{{ section.id }} *{
+    color:{{ section.settings.content_color }} !important;
+  }
+
   @media screen and (max-width:980px){
     #{{ section.id }}{
     margin-top:{{ section.settings.margin_top | divided_by: 2 }}px;
@@ -80,6 +84,12 @@
       "id": "background_color",
       "label": "t:section.info-grid.settings.background_color",
       "default": "#F6F6F6"
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "label": "t:section.info-grid.settings.content_color",
+      "default": "#042F2E"
     }
   ],
   "blocks": [
