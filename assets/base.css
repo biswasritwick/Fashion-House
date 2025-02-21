@@ -498,6 +498,10 @@ textarea {
 	transition: 0.3s ease;
 }
 
+body.dark__mode::-webkit-scrollbar-thumb{
+	background-color: var(--theme-primary-color);
+}
+
 *::-webkit-scrollbar-thumb:hover {
 	background-color: var(--theme-primary-color);
 }
@@ -894,6 +898,7 @@ header {
 
 header.search-active.header_container:after {
 	height: 180px !important;
+	border-radius: 20px !important;
 }
 
 #search_bar {
@@ -1110,7 +1115,7 @@ body.dark_mode_toggle header{
 }
 
 body.dark_mode_toggle header .nav__menu{
-	gap: 1rem !important;
+	gap: 20px !important;
 }
 
 .nav-logo img {
@@ -1157,6 +1162,10 @@ body.dark_mode_toggle header .nav__menu{
 
 #search-bar .search-item-single .search_content * {
 	color: var(--global-font-color) !important;
+}
+
+body.dark__mode #search-bar .search-item-single .search_price{
+    --global-font-color:#424242;
 }
 
 .global-style2 #search-bar .search-item-single .search_content {
@@ -2309,6 +2318,10 @@ body.dark__mode .focal-after{
 .pagi-2 .pagi-el.pagi-active {
 	background-color: var(--theme-primary-color) !important;
 	color: var(--body-background) !important;
+}
+
+body.dark__mode .pagi-2 .pagi-el.pagi-active{
+	--body-background:#fff;
 }
 
 .pagi-2 .pagi-el .line {

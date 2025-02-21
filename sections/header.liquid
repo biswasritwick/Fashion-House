@@ -100,6 +100,9 @@
     .header_social *{
       color:var(--body-background) !important;
     }
+    body.dark__mode .header_social{
+      --body-background:#fff;
+    }
     .header_social svg path,
     .header_social svg rect{
       stroke:var(--body-background) !important;
@@ -249,7 +252,7 @@
     }
   }
   @media screen and (max-width: 1520px){
-    header .container{
+    header > .container{
       max-width:100% !important;
     }
   }
@@ -435,7 +438,7 @@
   }
 
   @media screen and (max-width: 1520px) {
-    header .container {
+    header > .container {
       max-width: 100% !important;
     }
   }
@@ -577,7 +580,7 @@
       x-data="{mobileMenuOpen: false, searchBarOpen: false}"
     >
       <div
-        class="w-full h-full fixed left-0 top-0 pointer-events-none invisible pt-[120px] lg:pt-[140px] xl:pt-20 flex flex-col justify-between overflow-hidden duration-300 ease-in-out"
+        class="w-full h-full fixed left-0 top-0 pointer-events-none invisible pt-[120px] sm:pt-[140px] xl:pt-20 flex flex-col justify-between overflow-hidden duration-300 ease-in-out"
         id="nav_link_list"
       >
         <div class="container header_list mx-auto w-full h-full pb-10 relative">
@@ -681,79 +684,81 @@
             </div>
           </nav>
         </div>
-        <div class="flex flex-col xl:hidden gap-5 border-t py-6 px-4 w-full global_border_color">
-          <div class="flex flex-col gap-3 header_social">
-            <p>Follow Us:</p>
-            <ul class="flex items-center gap-4">
-              {% if settings.social_instagram_link != blank %}
-                <li>
-                  <a href="{{ settings.social_instagram_link }}" rel="nofollow">
-                    {%- render 'icon-instagram', class: 'w-6 h-6' -%}
-                  </a>
-                </li>
-              {% endif %}
-              {% if settings.social_facebook_link != blank %}
-                <li>
-                  <a href="{{ settings.social_facebook_link }}" rel="nofollow">
-                    {%- render 'icon-facebook', class: 'w-6 h-6' -%}
-                  </a>
-                </li>
-              {% endif %}
-              {% if settings.social_youtube_link != blank %}
-                <li>
-                  <a href="{{ settings.social_youtube_link }}" rel="nofollow">
-                    {%- render 'icon-youtube', class: 'w-6 h-6' -%}
-                  </a>
-                </li>
-              {% endif %}
-            </ul>
-          </div>
-          {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
-            <div class="modal-body">
-              <localization-form class="relative z-[299] w-full max-w-[240px] inline-block rounded-md">
-                {% form 'localization', id: 'modal_localization_form' %}
-                  <div class="disclosure w- select relative z-[99] rounded-md">
-                    <button
-                      type="button"
-                      class="disclosure__button flex items-center justify-between w-full px-4 py-3 gap-4 overflow-hidden relative form-radius"
-                      aria-expanded="false"
-                      aria-controls="CountryList"
-                    >
-                      <span class="absolute footer_content left-0 top-0 w-full h-full opacity-20"></span>
-                      {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
-                      {{ localization.country.currency.symbol }})
-                      {% render 'icon-arrow-down', class: 'w-4 h-4' %}
-                    </button>
-                    <ul
-                      id="CountryList"
-                      role="list"
-                      class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
-                      hidden
-                    >
-                      {% for country in localization.available_countries %}
-                        <li class="disclosure__item" tabindex="-1">
-                          <a
-                            href="#"
-                            class="text-[14px] flex items-baseline"
-                            {% if country.iso_code == localization.country.iso_code %}
-                              aria-current="true"
-                            {% endif %}
-                            data-value="{{ country.iso_code }}"
-                          >
-                            {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
-                            {{- country.currency.iso_code -}}
-                            {{- country.currency.symbol -}}
-                            )
-                          </a>
-                        </li>
-                      {% endfor %}
-                    </ul>
-                    <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
-                  </div>
-                {% endform %}
-              </localization-form>
+        <div class="mobile_menu_footer flex flex-row items-start gap-4 justify-between w-full">
+          <div class="flex flex-col xl:hidden gap-5 border-t py-6 px-4 w-full global_border_color mobile_menu_footer w-fit">
+            <div class="flex flex-col gap-3 header_social">
+              <p>Follow Us:</p>
+              <ul class="flex items-center gap-4">
+                {% if settings.social_instagram_link != blank %}
+                  <li>
+                    <a href="{{ settings.social_instagram_link }}" rel="nofollow">
+                      {%- render 'icon-instagram', class: 'w-6 h-6' -%}
+                    </a>
+                  </li>
+                {% endif %}
+                {% if settings.social_facebook_link != blank %}
+                  <li>
+                    <a href="{{ settings.social_facebook_link }}" rel="nofollow">
+                      {%- render 'icon-facebook', class: 'w-6 h-6' -%}
+                    </a>
+                  </li>
+                {% endif %}
+                {% if settings.social_youtube_link != blank %}
+                  <li>
+                    <a href="{{ settings.social_youtube_link }}" rel="nofollow">
+                      {%- render 'icon-youtube', class: 'w-6 h-6' -%}
+                    </a>
+                  </li>
+                {% endif %}
+              </ul>
             </div>
-          {% endif %}
+            {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
+              <div class="modal-body">
+                <localization-form class="relative z-[299] w-full max-w-[240px] inline-block rounded-md">
+                  {% form 'localization', id: 'modal_localization_form' %}
+                    <div class="disclosure w- select relative z-[99] rounded-md">
+                      <button
+                        type="button"
+                        class="disclosure__button flex items-center justify-between w-full px-4 py-3 gap-4 overflow-hidden relative form-radius"
+                        aria-expanded="false"
+                        aria-controls="CountryList"
+                      >
+                        <span class="absolute footer_content left-0 top-0 w-full h-full opacity-20"></span>
+                        {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
+                        {{ localization.country.currency.symbol }})
+                        {% render 'icon-arrow-down', class: 'w-4 h-4' %}
+                      </button>
+                      <ul
+                        id="CountryList"
+                        role="list"
+                        class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
+                        hidden
+                      >
+                        {% for country in localization.available_countries %}
+                          <li class="disclosure__item" tabindex="-1">
+                            <a
+                              href="#"
+                              class="text-[14px] flex items-baseline"
+                              {% if country.iso_code == localization.country.iso_code %}
+                                aria-current="true"
+                              {% endif %}
+                              data-value="{{ country.iso_code }}"
+                            >
+                              {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
+                              {{- country.currency.iso_code -}}
+                              {{- country.currency.symbol -}}
+                              )
+                            </a>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                      <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+                    </div>
+                  {% endform %}
+                </localization-form>
+              </div>
+            {% endif %}
+          </div>
         </div>
       </div>
       <div class="xl:justify-end items-center flex xl:p-0 nav-right z-[299] {% if section.settings.header_logo_style == "center" %} nav__menu xl:gap-5 gap-2 {% else %} lg:gap-10 gap-5 {% endif %}">
@@ -1494,7 +1499,7 @@
   var predictiveSearchInput = document.getElementById('searchInputField');
   var timer;
 
-  function setSearchMobile() {
+  function setSearchGridHeight() {
     // Create a MediaQueryList object
     let el = document.getElementById('search_results')
     let header = el.closest("header")
@@ -1544,7 +1549,7 @@
   }
 
   window.addEventListener('resize', (e) => {
-    setSearchMobile();
+    setSearchGridHeight();
   });
 
   function fetchPredictiveSearch() {
