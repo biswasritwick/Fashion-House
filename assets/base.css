@@ -235,6 +235,16 @@ select {
 	border-radius: var(--form-input-radius);
 }
 
+*::selection{
+	background-color: var(--global-font-color);
+	color: var(--body-background);
+}
+
+*::-moz-selection{
+	background-color: var(--global-font-color);
+	color: var(--body-background);
+}
+
 input[type="text"],
 input[type="email"],
 select,

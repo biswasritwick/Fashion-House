@@ -145,6 +145,16 @@
       outline: 1px solid var(--theme-secondary-color) !important;
     }
   {% endif %}
+
+  #{{ section.id }} *::selection{
+    background-color:var(--body-background);
+    color:var(--global-font-color);
+  }
+
+  #{{ section.id }} *::-moz-selection{
+    background-color:var(--body-background);
+    color:var(--global-font-color);
+  }
 {%- endstyle -%}
 <footer
   class="text-center sm:text-left w-full"
