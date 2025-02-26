@@ -492,7 +492,7 @@
   id="header_main"
 >
   <nav
-    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} nav_main mx-auto h-full gap-1 flex justify-between items-center"
+    class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} nav_main !px-0 mx-auto h-full gap-1 flex justify-between items-center"
   >
     {% if section.settings.header_logo_style == 'center' %}
       <div class="z-[299] relative nav_main-left nav__menu">
@@ -713,7 +713,7 @@
               </ul>
             </div>
             {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
-              <div class="modal-body">
+              <div class="modal-body flex items-center justify-between flex-wrap gap-5">
                 <localization-form class="relative z-[299] w-full max-w-[240px] inline-block rounded-md">
                   {% form 'localization', id: 'modal_localization_form' %}
                     <div class="disclosure w- select relative z-[99] rounded-md">
