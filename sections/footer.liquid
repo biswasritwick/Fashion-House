@@ -1,45 +1,56 @@
 {%- style -%}
-      footer {
+ #{{ section.id }} {
+  --footer-background:{{ section.settings.background_color }};
+  --footer-content:{{ section.settings.content_color }};
+ }
+
+ body.dark__mode #{{ section.id }}{
+  --footer-background:linear-gradient(0deg, rgba(66,66,66,1) 0%, rgba(37,37,37,1) 100%);
+ }
+ 
+      #{{ section.id }} {
+        background:var(--footer-background);
         margin-top: {{ section.settings.margin_top }}px;
       }
-      footer svg:not(.stroke,.app_payments) path {
-        fill: {{ section.settings.content_color }};
+
+      #{{ section.id }} svg:not(.stroke,.app_payments) path {
+        fill: var(--footer-content);
       }
-      footer svg.app_payments path {
+      #{{ section.id }} svg.app_payments path {
         stroke: none !important;
       }
-      footer .input_secondary{
-        outline-color: {{ section.settings.content_color }} !important;
+      #{{ section.id }} .input_secondary{
+        outline-color: var(--footer-content) !important;
       }
-      footer svg.stroke path,footer svg.stroke rect {
-        stroke: {{ section.settings.content_color }};
+      #{{ section.id }} svg.stroke path,footer svg.stroke rect {
+        stroke: var(--footer-content);
       }
-      footer .newsletter-form{
-        border-color:{{ section.settings.content_color }} !important;
+      #{{ section.id }} .newsletter-form{
+        border-color:var(--footer-content) !important;
       }
-      footer .modal-body select,footer .modal-body .select{
-        background:{{ section.settings.background_color }} !important;
+      #{{ section.id }} .modal-body select,footer .modal-body .select{
+        background:var(--footer-background) !important;
       }
-      footer .modal-body *{
-        color:{{ section.settings.content_color }} !important;
+      #{{ section.id }} .modal-body *{
+        color:var(--footer-content) !important;
       }
       .currency-div .select{
-        background:{{ section.settings.background_color }};
+        background:var(--footer-background);
       }
       .footer_content{
-        background-color:{{ section.settings.content_color }};
+        background-color:var(--footer-content);
       }
       .currency-div .select > ul{
-        border:1px solid {{ section.settings.content_color }};
+        border:1px solid var(--footer-content);
       }
       .currency-div .select *{
-        color:{{ section.settings.content_color }};
+        color:var(--footer-content);
       }
       .currency-div .select svg path{
-        fill:{{ section.settings.content_color }};
+        fill:var(--footer-content);
       }
-      footer *{
-        color: {{ section.settings.content_color }};
+      #{{ section.id }} *{
+        color: var(--footer-content) !important;
       }
       .currency-div svg path{
         fill:var(--global-font-color);
@@ -50,11 +61,11 @@
         stroke:var(--theme-secondary-color) !important;
       }
 
-      footer input::placeholder{
-        color:{{ section.settings.content_color }};
+      #{{ section.id }} input::placeholder{
+        color:var(--footer-content);
       }
       .newsletter-form .footer-input:focus{
-        outline:1px solid {{ section.settings.content_color }} !important;
+        outline:1px solid var(--footer-content) !important;
       }
       .global-style2 .newsletter-form .footer-input:focus{
         outline:1px solid var(--theme-secondary-color) !important;
@@ -119,11 +130,11 @@
 
   {% if settings.theme_style == "style1" %}
     .disclosure__button:focus{
-      outline: 1px solid {{ section.settings.content_color }};
+      outline: 1px solid var(--footer-content);
     }
     footer .disclosure__list {
       border: 0 !important;
-      outline: 1px solid {{ section.settings.content_color }};
+      outline: 1px solid var(--footer-content);
     }
   {% else %}
     .disclosure__button:focus{
@@ -134,10 +145,20 @@
       outline: 1px solid var(--theme-secondary-color) !important;
     }
   {% endif %}
+
+  #{{ section.id }} *::selection{
+    background-color:var(--body-background);
+    color:var(--global-font-color);
+  }
+
+  #{{ section.id }} *::-moz-selection{
+    background-color:var(--body-background);
+    color:var(--global-font-color);
+  }
 {%- endstyle -%}
 <footer
   class="text-center sm:text-left w-full"
-  style="background: {{ section.settings.background_color }}"
+  id="{{ section.id }}"
 >
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto footer-padding">
     <div class="grid grid-cols-12 relative">
@@ -176,8 +197,7 @@
                 value="{{ form.email }}"
                 aria-required="true"
                 autocorrect="off"
-                autocapitalize="off"
-                style="color:{{ section.settings.content_color }};"
+                autocapitalize="off"                
                 autocomplete="email"
                 required
               >
@@ -261,7 +281,6 @@
                   <li class="pl-0 footer-ul-list" {{ block.shopify_attributes }}>
                     <p
                       class="mb-5 sm:mb-6 font-semibold"
-                      style="color:{{ section.settings.content_color }}"
                     >
                       {{ block.settings.title }}
                     </p>
@@ -289,7 +308,6 @@
                   <li class="pl-0 footer-ul-list" {{ block.shopify_attributes }}>
                     <p
                       class="mb-5 sm:mb-6 font-semibold"
-                      style="color:{{ section.settings.content_color }}"
                     >
                       {{ block.settings.title }}
                     </p>
@@ -359,7 +377,7 @@
         <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-8">
           <div class="flex xl:items-start items-center gap-8 flex-col 2xl:flex-row">
             <div class="copyright-info flex flex-col xl:items-start items-center">
-              <span style="color: {{ section.settings.content_color }}"
+              <span
                 >&copy; {{ 'copyright.copyright' | t }}
                 {{ 'now' | date: '%Y' }}
                 {{ shop.name }}. {{ 'footer.all_rights_reserved' | t }}
@@ -471,7 +489,7 @@
                 {{ type | payment_type_svg_tag: class: 'w-[40px] app_payments' }}
               {% endfor %}
             </span>
-            <span class="flex items-center gap-2 go_to_top cursor-pointer hover:opacity-50 opacity-100">
+            <span class="flex items-center gap-2 go_to_top cursor-pointer hover:opacity-50 opacity-100 !whitespace-nowrap">
               <p>{{ 'footer.back_to_top' | t }}</p>
               <button
                 type="button"

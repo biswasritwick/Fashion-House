@@ -81,11 +81,11 @@
                 {% endif %}
                 {{
                   section.settings.image1
-                  | image_url: width: 1000
+                  | image_url: width: 1400
                   | image_tag:
                     class: 'object-cover w-full h-screen object-bottom relative',
-                    widths: '165, 360, 535, 750, 1070',
-                    sizes: '(max-width:640px) 250px, 100'
+                    widths: '400, 540, 760, 1400',
+                    sizes: '(max-width:640px) 400px, 1400px'
                 }}
               </figure>
             </div>
@@ -98,11 +98,11 @@
                 {% endif %}
                 {{
                   section.settings.image2
-                  | image_url: width: 1000
+                  | image_url: width: 1200
                   | image_tag:
                     class: 'object-cover w-full h-screen object-bottom relative',
-                    widths: '165, 360, 535, 750, 1070',
-                    sizes: '(max-width:640px) 250px, 100'
+                    widths: '400, 540, 760, 1200',
+                    sizes: '(max-width:640px) 400px, 1200px'
                 }}
               </figure>
             </div>
@@ -116,10 +116,11 @@
       <figure class="relative w-full h-screen">
         {{
           collection.featured_image
-          | image_url: width: 1500
+          | image_url: width: 1600
           | image_tag:
             class: 'w-full h-full object-cover object-bottom brightness-90',
-            widths: '165, 360, 535, 750, 1070, 1500'
+            widths: '400, 535, 750, 1070, 1600',
+            sizes: '(max-width:640px) 400px, 1600px'
         }}
         <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center lg:py-20 py-10">
           <h2 class="!text-white !leading-none !text-center {{ section.settings.heading_size }} max-md:!text-[62px] max-sm:!text-[40px]">

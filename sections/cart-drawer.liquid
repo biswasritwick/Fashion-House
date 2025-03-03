@@ -6,10 +6,10 @@
         transform: rotate(45deg);
       }
       .drawer-trash-item .hover-link {
-        color: var(--body-background)!important;
+        color: {{ section.settings.cart_content_color }} !important;
       }
       .drawer-trash-item .hover-link::before{
-        background: var(--body-background)!important;
+        background: {{ section.settings.cart_content_color }} !important;
       }
       .cart_drawer_main svg path {
         fill: var(--global-font-color);

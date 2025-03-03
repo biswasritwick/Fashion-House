@@ -622,7 +622,7 @@
                               viewBox="0 0 17 16"
                               fill="none"
                               xmlns="http://www.w3.org/2000/svg"
-                              class="{{ class }} w-5 h-5 stroke in-stock-icon"
+                              class="{{ class }} w-[16px] h-[16px] stroke in-stock-icon"
                               id="singleProductInStock"
                               {% unless product.available and product.selected_or_first_available_variant.available %}
                                 hidden
@@ -695,7 +695,7 @@
                                           and product.collections[0].metafields.custom.size_chart.value != blank
                                         %}
                                           <button type="button" id="size_chart_btn">
-                                            {% render 'size-icon', class: 'size-stroke' %}
+                                            {% render 'size-icon', class: 'size-stroke w-[16px] h-[16px]' %}
                                             <p class=" font-semibold hover-link ">Size Chart</p>
                                           </button>
                                         {% endif %}

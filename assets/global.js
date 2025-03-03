@@ -8,6 +8,26 @@ window.addEventListener("load", (e) => {
   }
 })
 
+// Dark Toggle
+let darkToggle = document.querySelector("#dark_toggle");
+
+// Add event listener for toggle switch
+if (darkToggle) {
+  darkToggle.addEventListener("click", () => {
+    let checked = darkToggle.getAttribute("aria-checked") === "true";
+
+    // Toggle aria-checked value
+    darkToggle.setAttribute("aria-checked", !checked);
+
+    // Toggle dark mode class
+    document.body.classList.toggle("dark__mode");
+  });
+
+  if(window.matchMedia("(max-width:767px)").matches){
+    document.querySelector("header .mobile_menu_footer .modal-body").append(darkToggle)
+  }
+
+}
 
 // Format Money
 let formatMoney = function (cents, format) {

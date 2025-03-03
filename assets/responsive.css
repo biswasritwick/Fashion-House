@@ -2,8 +2,8 @@
 	:root {
 		--h1-font-size: 4.5rem;
 		--h2-font-size: 7.25rem;
-		--h3-font-size: 2.75rem;
-		--h4-font-size: 1.75rem;
+		--h3-font-size: 3rem;
+		--h4-font-size: 2.5rem;
 		--h5-font-size: 1.75rem;
 		--h6-font-size: 1.125rem;
 		--p-font-size: 1rem;
@@ -184,7 +184,13 @@
 	header.header_container {
 		margin: 20px auto;
 	}
-
+	body.dark_mode_toggle header{
+		padding-left: 10px !important;
+		padding-right: 10px !important;
+	}
+    #nav_link_list .container{
+		max-width: 100% !important;
+	}
 	.header_group:has(header.header_container.search-active) {
 		padding: 0 !important;
 	}
@@ -274,13 +280,18 @@
 	header.hamburger-active {
 		height: 65px !important;
 	}
-
-	.nav__menu ul>li {
-		height: 32px;
-		width: 32px;
+    .nav-right > .dark-toggle{
+       display: none !important;
+	}
+	.nav__menu ul>li,
+	.nav__menu .menu_btn {
+		height: 28px;
+		width: 28px;
 		padding: 4px;
 	}
-	
+	body.dark_mode_toggle header .nav__menu{
+		gap: 10px !important;
+	}
 	.faq_item .h6 {
 		font-size: 20px !important;
 	}
@@ -326,6 +337,15 @@
 
 	#quickView .product_title {
 		font-size: 1.5rem !important;
+	}
+	.dark-toggle{
+		border: 1px solid var(--header-accent) !important;
+	}
+	.dark-toggle .toggle{
+		background-color: var(--header-accent) !important;
+	}
+	.dark-toggle .toggle svg path{
+		fill:var(--header-content) !important;
 	}
 }
 
