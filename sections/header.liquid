@@ -558,13 +558,14 @@
           {% endif %}
         >
           {%- if settings.logo_header != blank -%}
+            {% assign altText = shop.name |  append: '-logo' %}
             {{
               settings.logo_header
               | image_url: width: 500
               | image_tag:
                 widths: '100,250,500',
                 sizes: '(min-width:768px) 300px, 33vw',
-                alt: shop.name,
+                alt: altText,
                 class: 'max-md:max-w-[150px] max-sm:max-w-[150px] max-md:mx-auto'
             }}
             {{ shop.name }}
