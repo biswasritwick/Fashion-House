@@ -560,10 +560,10 @@
           {%- if settings.logo_header != blank -%}
             {{
               settings.logo_header
-              | image_url: width: 300
+              | image_url: width: 500
               | image_tag:
                 widths: '100,250,500',
-                sizes: '(min-width:768px) 230px, 33vw',
+                sizes: '(min-width:768px) 300px, 33vw',
                 alt: shop.name,
                 class: 'max-md:max-w-[150px] max-sm:max-w-[150px] max-md:mx-auto'
             }}
