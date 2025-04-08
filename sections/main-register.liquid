@@ -80,11 +80,9 @@
                 {% if block.settings.form_image %}
                   {{
                     block.settings.form_image
-                    | image_url: width: 1500
+                    | image_url: width: block.settings.form_image.width, height: block.settings.form_image.height
                     | image_tag:
-                      loading: 'lazy',
-                      sizes: '100',
-                      widths: '165, 360, 535, 750, 1070, 1500',
+                      loading: 'lazy',                      
                       class: 'object-cover w-full lg:max-h-[800px] max-h-full lg:h-full sm:h-[400px] h-[320px] border-img'
                   }}
                 {% else %}
