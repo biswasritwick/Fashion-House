@@ -70,11 +70,9 @@
         {% if section.settings.image %}
           {{
             section.settings.image
-            | image_url: width: 1500
+            | image_url: width: section.settings.image.width, height: section.settings.image.height
             | image_tag:
-              loading: 'lazy',
-              sizes: '100',
-              widths: '165, 360, 535, 750, 1070, 1500',
+              loading: 'lazy',                           
               class: 'object-cover w-full h-full'
           }}
         {% else %}

@@ -41,12 +41,7 @@
       {% endfor %}
     </div>
     <figure class="absolute left-0 bottom-0 w-full flex items-end justify-center xl:h-[450px] sm:h-[200px] h-[150px]">
-      {{
-        section.settings.featured_image
-        | image_url: width: 1200
-        | image_tag: class: 'w-full h-full object-bottom object-contain', sizes: '(max-width: 960px) 600px, (max-width: 720px) 400px, 1200px',
-        widths: '165, 360, 535, 750, 1200'
-      }}
+      {{ section.settings.featured_image | image_url: width: section.settings.featured_image.width, height: section.settings.featured_image.height | image_tag: class: 'w-full h-full object-bottom object-contain' }}
     </figure>
   </div>
 </section>

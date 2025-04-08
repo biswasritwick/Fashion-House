@@ -51,14 +51,9 @@
     <ul class="flex flex-col gap-[60px] collection-grid">
       <li class="collection-item lg:grid lg:grid-cols-2 flex flex-col xl:gap-20 md:gap-16 sm:gap-12 gap-8 ">
         <figure>
-          <img
-            src="{{ section.settings.image | image_url }}"
-            height="800"
-            width="750"
-            loading="lazy"
-            class="w-full max-w-[46.875rem] h-full lg:max-h-[50rem] sm:max-h-[37.5rem]  max-h-[400px] rounded-t-[50%] ease-in-out duration-500   object-cover collection_image"
-            alt="{{ section.settings.image.alt }}"
-          >
+          {{ section.settings.image | image_url: width: section.settings.image.width, height: section.settings.image.height
+          | image_tag: class: 'w-full max-w-[46.875rem] h-full lg:max-h-[50rem] sm:max-h-[37.5rem]  max-h-[400px] rounded-t-[50%] ease-in-out duration-500   object-cover collection_image', 
+          loading: 'lazy' }}         
           <span>
             <figure class="absolute left-5 top-5 xl:top-14 z-[1]">
               <div class="relative badge-div badge--{{ section.settings.badge_animation }} md:w-[160px] w-[120px] md:h-[160px] h-[120px] flex items-center justify-center p-[12px]">

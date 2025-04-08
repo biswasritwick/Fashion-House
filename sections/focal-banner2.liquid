@@ -61,14 +61,8 @@
           width="100"
           height="100"
         >
-        <figure class="w-full h-full z-30 absolute left-0 top-0">
-          <img
-            src="{{ section.settings.image | image_url }}"
-            class="w-full h-full object-contain object-bottom"
-            alt="{{ section.settings.image.alt }}"
-            height="100"
-            width="100"
-          >
+        <figure class="w-full h-full z-30 absolute left-0 top-0">         
+          {{ section.settings.image | image_url: width: section.settings.image.width, height: section.settings.image.height | image_tag: class: 'w-full h-full object-contain object-bottom' }}
           <ul class="left-0 top-0 h-full w-full absolute">
             {% for block in section.blocks %}
               {% case block.type %}

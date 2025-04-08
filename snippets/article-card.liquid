@@ -54,28 +54,9 @@
     <figure class="relative">
       {% if article.image != blank %}
         <a rel="nofollow" href="{{ article.url }}" class="overflow-hidden block relative">
-          <img
-            alt="{{ article.image.alt }}"
-            class="object-cover w-full h-auto article_image max-h-[420px]"
-            src="{{ article.image | image_url }}"
-            loading="lazy"
-            sizes="(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw"
-            srcset="
-              {%- if article.image.width >= 100 -%}{{ article.image | image_url: width: 100 }} 100w,{%- endif -%}
-              {%- if article.image.width >= 375 -%}{{ article.image | image_url: width: 375 }} 375w,{%- endif -%}
-              {%- if article.image.width >= 550 -%}{{ article.image | image_url: width: 550 }} 550w,{%- endif -%}
-              {%- if article.image.width >= 750 -%}{{ article.image | image_url: width: 750 }} 750w,{%- endif -%}
-              {%- if article.image.width >= 1100 -%}{{ article.image | image_url: width: 1100 }} 1100w,{%- endif -%}
-              {%- if article.image.width >= 1500 -%}{{ article.image | image_url: width: 1500 }} 1500w,{%- endif -%}
-              {%- if article.image.width >= 1780 -%}{{ article.image | image_url: width: 1780 }} 1780w,{%- endif -%}
-              {%- if article.image.width >= 2000 -%}{{ article.image | image_url: width: 2000 }} 2000w,{%- endif -%}
-              {%- if article.image.width >= 3000 -%}{{ article.image | image_url: width: 3000 }} 3000w,{%- endif -%}
-              {%- if article.image.width >= 3840 -%}{{ article.image | image_url: width: 3840 }} 3840w,{%- endif -%}
-              {{ article.image | image_url }} {{ article.image.width }}w
-            "
-            width="{{ article.image.width }}"
-            height="auto"
-          >
+          {{ article.image | image_url: width: article.image.width, height: article.image.height 
+          | image_tag: class: 'object-cover w-full h-auto article_image max-h-[420px]', 
+          loading: 'lazy', sizes: '(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw' }}    
         </a>
       {% else %}
         <div class="overflow-hidden h-[300px] block relative">
