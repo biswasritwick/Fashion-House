@@ -37,11 +37,17 @@
     {% else %}
       .info_div .info_title {
         color: var(--theme-secondary-color) !important;
-        opacity: 0.8
+        opacity: 0.8;
       }
+     
       .info_div .info_title.active {
         color: var(--primary-btn-text) !important;
         opacity: 1;
+      }
+      body.dark__mode .info_div .info_title.active{
+  
+        color:#c3ff5c !important;
+
       }
       .info_div .info_title p{
         text-transform: capitalize !important;
@@ -120,7 +126,7 @@
       >
         <div class="xl:hidden mobile_images">
           <div
-            class="swiper singleProductSwiper overflow-hidden mb-6 h-[500px] sm:h-[700px] md:h-[1000px]"
+            class="swiper singleProductSwiper overflow-hidden mb-6 h-[430px] sm:h-[700px] md:h-[1000px]"
           >
             <div class="swiper-wrapper">
               {% for media in product.media %}
@@ -440,7 +446,7 @@
                           class="flex sm:flex-row flex-col 2xl:gap-[60px] xl:gap-5 lg:gap-5 gap-8 sm:items-center margin-sm"
                           {{ block.shopify_attributes }}
                         >
-                          <div class="gap-7 relative flex flex-row items-center">
+                          <div class="gap-7 relative flex flex-row items-start">
                             <a
                               rel="nofollow"
                               href="{{ product.url }}"
@@ -501,7 +507,7 @@
                             <div class="sm:flex sm:flex-wrap sm:items-center pb-8 sm:justify-between gap-3 md:gap-10 2xl:gap-7 w-full grid grid-cols-2  mb-[-6px]">
                               {% for item in product.metafields.custom.product_features.value limit: 6 %}
                                 <div class="flex items-center gap-3" data-attri="{{ item.image }}">
-                                  {{ item.image | image_url: width: 100 | image_tag: class: 'w-6 h-6 object-contain' }}
+                                  {{ item.image | image_url: width: 100 | image_tag: class: 'w-6 h-6 object-contain dark-icon-filter' }}
                                   <p class="whitespace-nowrap  tracking-wide">{{ item.title }}</p>
                                 </div>
                               {% endfor %}
@@ -686,7 +692,7 @@
                                       class="flex flex-col  {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
                                       data-option="{{ forloop.index }}"
                                     >
-                                      <div class="flex items-center gap-14 flex-wrap">
+                                      <div class="flex items-center gap-14 flex-wrap justify-between">
                                         <legend class="!text-[1rem] font-semibold">
                                           {{ option.name }} :
                                           <span class="option_value font-medium">{{ option.selected_value }}</span>

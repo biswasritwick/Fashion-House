@@ -9,7 +9,9 @@
   .focal-img-container {
     max-height: calc(100vh - 60px);
   }
-
+  body.dark__mode .dark-back{
+    filter: opacity(0.5);
+  }
   #{{ section.id }}{
     margin-top:{{ section.settings.margin_top }}px;
     margin-bottom:{{ section.settings.margin_bottom }}px;
@@ -57,7 +59,7 @@
           src="{{ section.settings.bg_image | image_url }}"
           loading="lazy"
           alt="{{ section.settings.bg_image.alt }}"
-          class="w-full h-full object-contain object-bottom"
+          class="w-full h-full object-contain object-bottom dark-back"
           width="100"
           height="100"
         >
