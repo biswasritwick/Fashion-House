@@ -37,11 +37,10 @@
         {% if section.settings.background_image != blank %}
           {{
             section.settings.background_image
-            | image_url: width: 1500
+            | image_url: width: section.settings.background_image.width
             | image_tag:
               loading: 'lazy',
-              sizes: '(max-width: 960px) 600px, (max-width: 720px) 400px, 1200px',
-              widths: '165, 360, 535, 750, 1070, 1500',
+              sizes: '(max-width: 960px) 600px, (max-width: 720px) 400px, 1200px',       
               class: 'w-full h-full object-cover'
           }}
         {% else %}
@@ -82,11 +81,9 @@
                         {% if product.images != blank %}
                           {{
                             product.images[0]
-                            | image_url: width: 1500
+                            | image_url: width: product.images[0].width, height: product.images[0].height
                             | image_tag:
-                              loading: 'lazy',
-                              sizes: '100',
-                              widths: '165, 360, 535, 750, 1070, 1500',
+                              loading: 'lazy',                                           
                               class: ' object-contain w-auto max-h-[100px] h-full'
                           }}
                         {% else %}

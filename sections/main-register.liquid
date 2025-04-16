@@ -49,10 +49,10 @@
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'image' %}
-            <div class="relative w-full lg:w-1/2">
+            <div class="relative w-full lg:w-1/2 h-full lg:min-h-[800px] md:min-h-[400px] min-h-[320px] flex lg:px-14 lg:py-20 md:p-10 max-md:px-5 max-md:py-10">
               {% if section.settings.theme_value == 'style_2' %}
-                <div class="header_details absolute top-5 left-5 lg:top-20 xl:left-20 max-w-[650px] z-10">
-                  <div class="flex flex-col gap-2 lg:gap-3 text-left">
+                <div class="header_details px-5 max-w-[650px] z-10">
+                  <div class="flex flex-col text-left">
                     <h3>{{ block.settings.title }}</h3>
                     <div class="side-blocks flex flex-col md:flex-row md:items-center items-start gap-5 mt-10">
                       {% comment %} {% render 'icon-pot', class: 'w-20 h-20' %} {% endcomment %}
@@ -65,7 +65,7 @@
                 </div>
               {% endif %}
               <div
-                class="form-image relative h-full {% if block.settings.theme_value == 'style_1' %} border-left-1 {% endif %}"
+                class="form-image w-full h-full absolute left-0 top-0 {% if block.settings.theme_value == 'style_1' %} border-left-1 {% endif %}"
                 {{ block.shopify_attributes }}
               >
                 {% style %}
@@ -80,17 +80,15 @@
                 {% if block.settings.form_image %}
                   {{
                     block.settings.form_image
-                    | image_url: width: 1500
+                    | image_url: width: block.settings.form_image.width, height: block.settings.form_image.height
                     | image_tag:
-                      loading: 'lazy',
-                      sizes: '100',
-                      widths: '165, 360, 535, 750, 1070, 1500',
-                      class: 'object-cover w-full lg:max-h-[800px] max-h-full lg:h-full sm:h-[400px] h-[320px] border-img'
+                      loading: 'lazy',                      
+                      class: 'object-cover w-full h-full border-img'
                   }}
                 {% else %}
                   {{
                     'lifestyle-1'
-                    | placeholder_svg_tag: 'object-contain w-full lg:h-[700px] md:h-[400px] h-[320px] bg-[#ccc]'
+                    | placeholder_svg_tag: 'object-contain w-full h-full bg-[#ccc]'
                   }}
                 {% endif %}
               </div>
