@@ -41,8 +41,20 @@
      .{{ section.id }} .section-title *{
       color: {{ section.settings.content_color }} !important;
       line-height:1.2 !important;
-      margin-bottom:30px;
+      font-size:{{ section.settings.title_font_size }}px !important;
      }
+
+    @media screen and (max-width: 1536px){
+      .{{ section.id }} .section-title *{
+        font-size:{{ section.settings.title_font_size | divided_by: 1.5 }}px !important;
+      }
+    }
+
+    @media screen and (max-width: 1200px){
+      .{{ section.id }} .section-title *{
+        font-size:{{ section.settings.title_font_size | divided_by: 2 }}px !important;
+      }
+    }
 
   {% if settings.theme_style == 'style2' %}
     @media only screen and (max-width: 1280px){
@@ -108,7 +120,7 @@
           <div class="flex-container sm:grid flex flex-col {% if settings.theme_style == 'style1' %} flex-col {% else %} flex-col-reverse {% endif %} grid-cols-12 lg:gap-16 gap-10">
             {% if section.settings.post_row_limit <= 2 %}
               <div class="content-div 2xl:col-span-6 xl:col-span-5 col-span-12 {% if settings.theme_style =='style1' %} my-10 {% else %} my-0  {% endif %} sm:!mt-10 !mt-0 relative">
-                <div class="mx-auto flex items-center xl:items-start text-center xl:text-left xl:pr-5 gap-5 flex-col home_blog_left scrollbar-none sticky top-[140px] left-0">
+                <div class="mx-auto flex items-center xl:items-start text-center xl:text-left xl:pr-5 gap-10 flex-col home_blog_left scrollbar-none sticky top-[140px] left-0">
                   <span class="section-title">
                     {{ section.settings.sticky_content | truncatewords: 10 }}
                   </span>
@@ -282,6 +294,15 @@
       "label": "t:section.home-blog.settings.sticky_content.label",
       "info": "t:section.home-blog.settings.sticky_content.info",
       "default": "<h3>Read what excites you more, visit our blog</h3>"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "label": "t:section.home-blog.settings.title_font_size",
+      "min": 28,
+      "max": 100,
+      "step": 4,
+      "default":96
     },
     {
       "type": "color",

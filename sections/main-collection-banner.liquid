@@ -116,11 +116,9 @@
       <figure class="relative w-full h-screen">
         {{
           collection.featured_image
-          | image_url: width: 1600
+          | image_url: width: collection.featured_image.width, height: collection.featured_image.height
           | image_tag:
-            class: 'w-full h-full object-cover object-bottom brightness-90',
-            widths: '400, 535, 750, 1070, 1600',
-            sizes: '(max-width:640px) 400px, 1600px'
+            class: 'w-full h-full object-cover object-center brightness-90'
         }}
         <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center lg:py-20 py-10">
           <h2 class="!text-white !leading-none !text-center {{ section.settings.heading_size }} max-md:!text-[62px] max-sm:!text-[40px]">
