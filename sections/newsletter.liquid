@@ -22,8 +22,12 @@
         {% if section.settings.featured_image != blank %}
           {{
             section.settings.featured_image
-            | image_url: width: 1900
-            | image_tag: class: 'w-full max-w-[340px] object-contain h-[80px] md:h-[120px]'
+            | image_url: width: 340
+            | image_tag:
+              class: 'w-full max-w-[340px] object-contain h-[80px] md:h-[120px]',
+              loading: 'lazy',
+              widths: '120, 180, 240, 300, 340',
+              sizes: '(max-width: 768px) 80px, 340px'
           }}
         {% else %}
           {% render 'vector-newsletter', class: 'w-full object-cover h-[80px] md:h-[120px]' %}

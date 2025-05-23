@@ -298,7 +298,7 @@
       header{
         padding-left:20px !important;
         padding-right:20px !important;
-      }      
+      }
 
     }
   {% endif %}
@@ -569,13 +569,14 @@
           rel="nofollow"
           aria-label="{{ shop.name }}"
           class="flex items-center header-font w-full {% if settings.logo_header == blank %} !text-[1.125rem] md:!text-[1.25rem] lg:!text-[2rem] {% else %} !text-[0px]{% endif %}"
-          >
+        >
           {%- if settings.logo_header != blank -%}
-            {% assign altText = shop.name |  append: '-logo' %}
+            {% assign altText = shop.name | append: '-logo' %}
             {{
               settings.logo_header
               | image_url: width: 500
               | image_tag:
+                widths: '120, 180, 240, 300, 400, 500',
                 sizes: '(min-width:768px) 300px, 33vw',
                 alt: altText,
                 class: 'max-md:max-w-[150px] max-sm:max-w-[150px] max-md:mx-auto'
@@ -815,7 +816,8 @@
                 style="color:white !important;{% if cart.item_count > 99 %}font-size:12px !important;width:26px;height:26px;{% endif %}"
                 class="cart-icon-status cart_count {% if cart.empty? == true %} hidden {% endif %} rounded-full theme-bg text-center !text-[.875rem] absolute right-[-9px] !leading-[0] top-[-9px] z-50 h-[18px] w-[18px] md:h-[22px] md:w-[22px] flex items-center justify-center pointer-events-none"
               >
-            {{ cart.item_count | at_most: 99 }}{% if cart.item_count > 99 %}+{% endif %}
+                {{ cart.item_count | at_most: 99 -}}
+                {%- if cart.item_count > 99 %}+{% endif %}
               </span>
               {% if settings.cart_type == 'page' %}
                 <a href="{{ routes.cart_url }}" rel="nofollow" class="!text-[0px] flex items-center z-20">
@@ -1435,34 +1437,33 @@
   }
 
   let hoverMegaItems = document.querySelectorAll('.mega-item-main');
-  let hoverMegaLinks = document.querySelectorAll(".mega_menu_item")
+  let hoverMegaLinks = document.querySelectorAll('.mega_menu_item');
   if (hoverMegaItems) {
-    hoverMegaItems.forEach((item) => {    
+    hoverMegaItems.forEach((item) => {
       item.addEventListener('mouseenter', (e) => {
-        let megaIndex = e.target.getAttribute("data-mega")        
+        let megaIndex = e.target.getAttribute('data-mega');
         item.classList.add('mega_item_active');
-        hoverMegaLinks[megaIndex].classList.add("active-mega")
+        hoverMegaLinks[megaIndex].classList.add('active-mega');
       });
       item.addEventListener('mouseleave', (e) => {
-        let megaIndex = e.target.getAttribute("data-mega")
+        let megaIndex = e.target.getAttribute('data-mega');
         item.classList.remove('mega_item_active');
-        hoverMegaLinks[megaIndex].classList.remove("active-mega")
+        hoverMegaLinks[megaIndex].classList.remove('active-mega');
       });
     });
   }
-
 {% endjavascript %}
 
 <script
   defer="defer"
->  
+>
   const searchIcon = document.querySelectorAll('.search-icon');
   const searchBar = document.getElementById('search-bar');
   const searchClose = document.getElementById('close-btn');
   const header = document.querySelector('header');
 
-  function setSearchHeight(searchBarHeight){
-    console.log(searchBarHeight)
+  function setSearchHeight(searchBarHeight) {
+    console.log(searchBarHeight);
     if (!searchBar.classList.contains('el-hidden')) {
       header.style.setProperty('--headerBgHeight', `calc(100% + ${searchBarHeight}px)`);
     } else {
@@ -1477,8 +1478,8 @@
         // Toggle the hidden class of the search bar
         searchBar.classList.toggle('el-hidden');
         if (header.classList.contains('header_full')) {
-          let searchBarHeight = searchBar.querySelector('.search_inner').offsetHeight;    
-          console.log(setSearchHeight())     
+          let searchBarHeight = searchBar.querySelector('.search_inner').offsetHeight;
+          console.log(setSearchHeight());
           setSearchHeight(searchBarHeight);
         }
         header.classList.remove('hamburger-active');
@@ -1514,18 +1515,19 @@
 
   function setSearchGridHeight() {
     // Create a MediaQueryList object
-    let el = document.getElementById('search_results')
-    let header = el.closest("header")
-    if(header.classList.contains("header_container")){
+    let el = document.getElementById('search_results');
+    let header = el.closest('header');
+    if (header.classList.contains('header_container')) {
       let elTop = el.getBoundingClientRect().top;
-      let searchHeight
-      let mediaQuery = window.matchMedia("(max-width: 980px)")
-      if (mediaQuery.matches) { // If media query matches
-      searchHeight = window.innerHeight - elTop - 60;
+      let searchHeight;
+      let mediaQuery = window.matchMedia('(max-width: 980px)');
+      if (mediaQuery.matches) {
+        // If media query matches
+        searchHeight = window.innerHeight - elTop - 60;
       } else {
         searchHeight = window.innerHeight - elTop - 100;
       }
-    
+
       document.getElementById('search_results').style.maxHeight = `${searchHeight}px`;
     }
   }
@@ -1544,7 +1546,7 @@
         if (header.classList.contains('header_container')) {
           setSearchGridHeight();
         }
-        fetchPredictiveSearch()
+        fetchPredictiveSearch();
       } else {
         document.getElementById('search_results').style.marginTop = '0px';
         document.getElementById('search_results').style.transform = 'scaleY(0)';
@@ -1574,7 +1576,7 @@
         if (products.length > 0) {
           searchBar.classList.add('searching');
           searchBar.classList.remove('search--empty');
-          setTimeout(()=>{
+          setTimeout(() => {
             products.forEach(function (product, index) {
               document.getElementById('search_results').innerHTML += `
                 <div class="search-item-single">
@@ -1591,7 +1593,7 @@
                   </div>
                 </div>`;
             });
-          },500)
+          }, 500);
         } else {
           searchBar.classList.remove('searching');
           searchBar.classList.add('search--empty');

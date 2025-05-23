@@ -340,14 +340,16 @@
                   <div class="flex justify-center items-center flex-col h-full py-24 relative z-40">
                     {% if block.settings.logo != blank %}
                       <div class="max-w-[280px]">
-                        <img
-                          class="w-full object-cover h-full"
-                          src="{{ block.settings.logo | image_url }}"
-                          alt="{{ block.settings.image.alt }}"
-                          loading="lazy"
-                          width="200"
-                          height="100"
-                        >
+                        {{
+                          block.settings.logo
+                          | image_url: width: 200
+                          | image_tag:
+                            class: 'w-full object-cover h-full',
+                            loading: 'lazy',
+                            widths: '80, 120, 160, 200, 300',
+                            sizes: '200px',
+                            alt: block.settings.image.alt
+                        }}
                       </div>
                     {% endif %}
                     {% if block.settings.sale != blank %}

@@ -240,7 +240,12 @@
                           {{
                             filter_value.display.value
                             | image_url: width: 25
-                            | image_tag: alt: filter_value.display.value.alt
+                            | image_tag:
+                              alt: filter_value.display.value.alt,
+                              loading: 'lazy',
+                              widths: '16, 20, 25, 32, 40',
+                              sizes: '25px',
+                              class: 'filter-image w-[25px] h-[25px] object-contain'
                           }}
                         {%- else -%}
                           <span class="visual-display__child"></span>
@@ -283,7 +288,7 @@
                       type="range"
                       class="range-max absolute top-[-5px] h-[5px] w-full bg-none z-30 border-none"
                       min="0"
-                       @change="setTimeout(() => $dispatch('filter-updated'), 3000)"
+                      @change="setTimeout(() => $dispatch('filter-updated'), 3000)"
                       max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                       value="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                     >

@@ -41,7 +41,11 @@
   {{
     section.settings.effect
     | image_url: width: 1000
-    | image_tag: class: 'absolute object-contain left-0 top-0 h-full w-full'
+    | image_tag:
+      class: 'absolute object-contain left-0 top-0 h-full w-full',
+      loading: 'lazy',
+      widths: '400, 600, 800, 1000, 1200, 1600',
+      sizes: '(max-width: 700px) 100vw, 1000px'
   }}
   {% for block in section.blocks %}
     {% case block.type %}
@@ -55,16 +59,26 @@
   <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center xl:pt-0 pt-10">
     <div class="container mx-auto flex justify-center items-end h-full">
       <div class="max-w-[740px] focal-img-container w-full h-full relative d-flex items-end">
-        <img
-          src="{{ section.settings.bg_image | image_url }}"
-          loading="lazy"
-          alt="{{ section.settings.bg_image.alt }}"
-          class="w-full h-full object-contain object-bottom dark-back"
-          width="100"
-          height="100"
-        >
-        <figure class="w-full h-full z-30 absolute left-0 top-0">         
-          {{ section.settings.image | image_url: width: section.settings.image.width, height: section.settings.image.height | image_tag: class: 'w-full h-full object-contain object-bottom' }}
+        {{
+          section.settings.bg_image
+          | image_url: width: 1200
+          | image_tag:
+            loading: 'lazy',
+            alt: section.settings.bg_image.alt,
+            class: 'w-full h-full object-contain object-bottom dark-back',
+            widths: '400, 600, 800, 1000, 1200, 1600',
+            sizes: '(max-width: 700px) 100vw, 1200px'
+        }}
+        <figure class="w-full h-full z-30 absolute left-0 top-0">
+          {{
+            section.settings.image
+            | image_url: width: section.settings.image.width, height: section.settings.image.height
+            | image_tag:
+              class: 'w-full h-full object-contain object-bottom',
+              loading: 'lazy',
+              widths: '400, 600, 800, 1000, 1200, 1600',
+              sizes: '(max-width: 700px) 100vw, 1200px'
+          }}
           <ul class="left-0 top-0 h-full w-full absolute">
             {% for block in section.blocks %}
               {% case block.type %}

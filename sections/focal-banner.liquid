@@ -40,8 +40,9 @@
             | image_url: width: section.settings.background_image.width
             | image_tag:
               loading: 'lazy',
-              sizes: '(max-width: 960px) 600px, (max-width: 720px) 400px, 1200px',       
-              class: 'w-full h-full object-cover'
+              class: 'w-full h-full object-cover',
+              widths: '400, 600, 800, 1000, 1200, 1600, 1920',
+              sizes: '(max-width: 720px) 400px, (max-width: 960px) 600px, 1200px'
           }}
         {% else %}
           {{ 'lifestyle-1' | placeholder_svg_tag: 'object-contain w-full h-full bg-gray-300' }}
@@ -83,8 +84,10 @@
                             product.images[0]
                             | image_url: width: product.images[0].width, height: product.images[0].height
                             | image_tag:
-                              loading: 'lazy',                                           
-                              class: ' object-contain w-auto max-h-[100px] h-full'
+                              loading: 'lazy',
+                              class: 'object-contain w-auto max-h-[100px] h-full',
+                              widths: '80, 100, 150, 200, 300',
+                              sizes: '100px'
                           }}
                         {% else %}
                           {{ 'product-1' | placeholder_svg_tag: 'w-[100px]' }}

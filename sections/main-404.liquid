@@ -25,7 +25,11 @@
       {{
         section.settings.background
         | image_url: width: 1000
-        | image_tag: class: 'w-full h-full object-cover brightness-75'
+        | image_tag:
+          class: 'w-full h-full object-cover brightness-75',
+          loading: 'lazy',
+          widths: '400, 600, 800, 1000, 1400, 1800',
+          sizes: '(max-width: 700px) 100vw, 1000px'
       }}
     {% endif %}
   </span>
@@ -46,8 +50,8 @@
                     | image_url: width: 1500
                     | image_tag:
                       loading: 'lazy',
-                      sizes: '100',
                       widths: '165, 360, 535, 750, 1070, 1500',
+                      sizes: '100px',
                       class: 'lg:h-[200px] h-[80px] object-contain sm:w-full w-auto'
                   }}
                 {% else %}
@@ -64,8 +68,8 @@
                     | image_url: width: 1500
                     | image_tag:
                       loading: 'lazy',
-                      sizes: '100',
                       widths: '165, 360, 535, 750, 1070, 1500',
+                      sizes: '100px',
                       class: 'lg:h-[500px] h-[200px] object-contain sm:w-full w-auto'
                   }}
                 {% else %}

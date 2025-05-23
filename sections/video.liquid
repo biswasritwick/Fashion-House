@@ -60,7 +60,6 @@
         flex-direction: column;
       }
    }
-
 {% endstyle %}
 
 <section class="video_section relative" id="{{ section.id }}">
@@ -134,9 +133,8 @@
             | image_tag:
               alt: section.settings.background_image.alt,
               loading: 'lazy',
-              sizes: 'auto',
-              alt: ' video image ',
               widths: '165, 360, 535, 750, 1070, 1500',
+              sizes: '(max-width: 700px) 100vw, 1500px',
               class: 'feature-img object-cover w-full h-full'
           }}
         {% else %}
@@ -175,9 +173,7 @@
         </div>
         <div class="lg:col-span-3 col-span-12 lg:min-w-0 min-w-[100px] flex sm:flex-col flex-row  gap-8 items-center justify-center h-full sm:w-auto w-fit play-section">
           {% render 'play-btn2' %}
-          <p class="uppercase font-bold !text-lg">
-            <span class="play-status"></span> {{ 'video.label' | t }}
-          </p>
+          <p class="uppercase font-bold !text-lg"><span class="play-status"></span> {{ 'video.label' | t }}</p>
         </div>
       </div>
     </div>
@@ -386,10 +382,10 @@
         let progress = controls.querySelector("input[type='range']");
         let volumeBtn = controls.querySelector('.volume-btn');
         let fullscreenBtn = controls.querySelector('.fullscreen-btn');
-        
-        if(video){
+
+        if (video) {
           progress.setAttribute('max', `${video.duration}`);
-        }         
+        }
 
         video.addEventListener('timeupdate', () => {
           progress.value = video.currentTime;

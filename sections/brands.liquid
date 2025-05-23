@@ -26,7 +26,10 @@
                     block.settings.icon
                     | image_url: width: 500
                     | image_tag:
-                      class: 'object-contain w-full h-full max-h-[60px] md:max-h-[80px] brightness-0 hover:brightness-100 mx-auto duration-300 ease'
+                      class: 'object-contain w-full h-full max-h-[60px] md:max-h-[80px] brightness-0 hover:brightness-100 mx-auto duration-300 ease',
+                      loading: 'lazy',
+                      widths: '80, 120, 180, 240, 360, 500',
+                      sizes: '(max-width: 768px) 60px, 80px'
                   }}
                 {% else %}
                   {{ 'collection-1' | placeholder_svg_tag: 'h-full w-full bg-gray-300' }}

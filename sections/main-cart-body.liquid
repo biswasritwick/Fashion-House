@@ -122,8 +122,10 @@
                                 item.image
                                 | image_url: width: item.image.width
                                 | image_tag:
-                                  loading: 'lazy',                                
-                                  class: 'object-contain w-full max-w-[80px] max-h-[100px]'
+                                  loading: 'lazy',
+                                  class: 'object-contain w-full max-w-[80px] max-h-[100px]',
+                                  widths: '80, 100, 160, 200, 300',
+                                  sizes: '80px'
                               }}
                             {% else %}
                               {{ 'product-1' | placeholder_svg_tag: 'w-20 h-20 object-cover border' }}

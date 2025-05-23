@@ -15,7 +15,6 @@
     margin-bottom:{{ section.settings.margin_bottom | divided_by: 2 }}px;
   }
   }
-
 {% endstyle %}
 
 <section id="{{ section.id }}" class="flex items-center py-10">
@@ -31,8 +30,8 @@
                   | image_url: width: 1500
                   | image_tag:
                     loading: 'lazy',
-                    sizes: '100',
-                    widths: '165, 360, 535, 750, 1070, 1500',
+                    widths: '32, 48, 64, 96, 165, 360, 535, 750, 1070, 1500',
+                    sizes: '32px',
                     class: 'object-contain w-[32px] h-[32px]'
                 }}
               {% else %}

@@ -6,7 +6,7 @@
       list-style:disc !important;
       padding-left:20px;
     }
-    #legal ol{    
+    #legal ol{
       list-style:decimal !important;
       padding-left:20px;
     }
@@ -28,12 +28,14 @@
   <div class="flex flex-col gap-10">
     {% if page.handle == 'faqs' %}
       <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto faq">
-        <h2 class=" font-medium text-center max-md:!text-[62px] {{section.settings.heading_size}}">{{ pages.faqs.title }}</h2>
+        <h2 class=" font-medium text-center max-md:!text-[62px] {{section.settings.heading_size}}">
+          {{ pages.faqs.title }}
+        </h2>
         <span class="text-justify">
           {{ pages.faqs.content }}
         </span>
       </div>
-      {% else %}
+    {% else %}
       <div
         class=" sm:text-center text-justify {% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto refund"
       >
@@ -49,7 +51,15 @@
     {% if page.handle != 'faqs' %}
       <div class="flex flex-col items-center gap-2 border-t global_border_color pt-10">
         {% if section.settings.logo_icon != blank %}
-          {{ section.settings.logo_icon | image_url: width: 100 | image_tag: class: 'min-w-[200px] object-contain' }}
+          {{
+            section.settings.logo_icon
+            | image_url: width: 200
+            | image_tag:
+              class: 'min-w-[200px] object-contain',
+              loading: 'lazy',
+              widths: '80, 120, 160, 200, 300',
+              sizes: '200px'
+          }}
         {% else %}
           <h2 class="!text-[1.54rem]">{{ shop.name }}</h2>
         {% endif %}
@@ -57,7 +67,7 @@
           &copy; {{ 'now' | date: '%Y' }}
           {{ 'copyright.copyright' | t -}}
         </span>
-      </div>     
+      </div>
     {% endif %}
   </div>
 </section>

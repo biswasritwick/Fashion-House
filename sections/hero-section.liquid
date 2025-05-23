@@ -4,7 +4,7 @@
     margin-top: {{ section.settings.section_margin_top }};
     margin-bottom: {{ section.settings.section_margin_bottom }};
   }
- 
+
   .shopify-section-{{ section.id }} .card{
     background-repeat: no-repeat !important;
     background-size: cover !important;
@@ -81,10 +81,10 @@
                             block.settings.card_featured_image
                             | image_url: width: 1200
                             | image_tag:
-                              class: 'absolute hidden md:block left-0 top-0 w-full object-contain h-full origin-bottom xl:scale-110' ,
-                              sizes: '(max-width: 960px) 600px, (max-width: 720px) 400px, 1200px',
+                              class: 'absolute hidden md:block left-0 top-0 w-full object-contain h-full origin-bottom xl:scale-110',
+                              loading: 'lazy',
                               widths: '165, 360, 535, 750, 1200',
-                              loading: 'lazy'
+                              sizes: '(max-width: 720px) 400px, (max-width: 960px) 600px, 1200px'
                           }}
                         {% endif %}
                         <div class="flex flex-col justify-center items-center gap-4 lg:gap-10 z-20 relative">
@@ -131,7 +131,11 @@
                   {% if block.settings.video != blank %}
                     {{
                       block.settings.video
-                      | video_tag: class: 'object-cover h-full w-full absolute left-0 top-0', loop: true, autoplay: true, controls: false
+                      | video_tag:
+                        class: 'object-cover h-full w-full absolute left-0 top-0',
+                        loop: true,
+                        autoplay: true,
+                        controls: false
                     }}
                   {% else %}
                     <video
@@ -308,7 +312,7 @@
               "value": "right"
             }
           ],
-          "default":"center",
+          "default": "center",
           "id": "img_position"
         },
         {

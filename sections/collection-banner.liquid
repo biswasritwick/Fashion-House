@@ -69,13 +69,21 @@
         {{
           section.settings.image
           | image_url: width: 1000
-          | image_tag: class: 'w-full h-full object-cover object-center', loading: 'lazy'
+          | image_tag:
+            class: 'w-full h-full object-cover object-center',
+            loading: 'lazy',
+            widths: '400, 600, 800, 1000, 1400, 1800',
+            sizes: '(max-width: 700px) 100vw, 1000px'
         }}
       {% else %}
         {{
           collection.image
           | image_url: width: 1000
-          | image_tag: class: 'w-full h-full object-cover object-center', loading: 'lazy'
+          | image_tag:
+            class: 'w-full h-full object-cover object-center',
+            loading: 'lazy',
+            widths: '400, 600, 800, 1000, 1400, 1800',
+            sizes: '(max-width: 700px) 100vw, 1000px'
         }}
       {% endif %}
     {% else %}

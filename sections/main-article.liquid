@@ -73,8 +73,8 @@
                       | image_url: width: 1500
                       | image_tag:
                         loading: 'lazy',
-                        sizes: '100',
                         widths: '165, 360, 535, 750, 1070, 1500',
+                        sizes: '(max-width: 700px) 100vw, 750px',
                         class: 'w-full h-full object-cover'
                     }}
                   </figure>
@@ -104,74 +104,74 @@
 
       {% if section.settings.enable_review == true %}
         <div class="border-t pt-8 mt-8">
-        {% if blog.comments_enabled? %}
-          {% if article.comments_count > 0 %}
-            <div class="mb-10">
-              <div>
-                {% paginate article.comments by 5 %}
-                  {% for comments in article.comments %}
-                    <div class="border-b pb-8 mb-5">
-                      <h4 class="!text-2xl !font-semibold">{{ comments.author }}</h4>
-                      <span class="opacity-80 my-3 inline-block">
-                        {{- comments.created_at | date: format: 'date_at_time' -}}
-                      </span>
+          {% if blog.comments_enabled? %}
+            {% if article.comments_count > 0 %}
+              <div class="mb-10">
+                <div>
+                  {% paginate article.comments by 5 %}
+                    {% for comments in article.comments %}
+                      <div class="border-b pb-8 mb-5">
+                        <h4 class="!text-2xl !font-semibold">{{ comments.author }}</h4>
+                        <span class="opacity-80 my-3 inline-block">
+                          {{- comments.created_at | date: format: 'date_at_time' -}}
+                        </span>
                         <p>{{ comments.content }}</p>
-                    </div>
-                  {% endfor %}
-                  {% if paginate.pages > 1 %}
-                    {% render 'pagination', pagination: paginate %}
-                  {% endif %}
-                {% endpaginate %}
-              </div>
+                      </div>
+                    {% endfor %}
+                    {% if paginate.pages > 1 %}
+                      {% render 'pagination', pagination: paginate %}
+                    {% endif %}
+                  {% endpaginate %}
+                </div>
               </div>
             {% else %}
               <p class="text-3xl text-center">{{ 'main-article.no_comment' | t }}</p>
             {% endif %}
           {% endif %}
-        <div class="mt-10">
-          <h3 class="mb-7 !text-3xl lg:!text-5xl lg:text-left text-center">{{ 'main-article.post_comments' | t }}</h3>
-          {% form 'new_comment', article %}
-            <div class="flex justify-center md:flex-row flex-col gap-[15px] items-center">
-              <div class="w-full">
-                <label for="firstname" class="">{{ 'main-contact.first_name' | t }}</label>
-                <input
-                  class="w-full pl-4 py-[12px] rounded-[6px] mt-2 border"
-                  id="comment_author"
-                  name="comment[author]"
-                  type="text"
-                  placeholder="Full Name"
-                  required
-                >
+          <div class="mt-10">
+            <h3 class="mb-7 !text-3xl lg:!text-5xl lg:text-left text-center">{{ 'main-article.post_comments' | t }}</h3>
+            {% form 'new_comment', article %}
+              <div class="flex justify-center md:flex-row flex-col gap-[15px] items-center">
+                <div class="w-full">
+                  <label for="firstname" class="">{{ 'main-contact.first_name' | t }}</label>
+                  <input
+                    class="w-full pl-4 py-[12px] rounded-[6px] mt-2 border"
+                    id="comment_author"
+                    name="comment[author]"
+                    type="text"
+                    placeholder="Full Name"
+                    required
+                  >
+                </div>
+                <div class="w-full ">
+                  <label for="email" class="">{{ 'main-contact.email' | t }}</label>
+                  <input
+                    class="w-full pl-4 py-[12px] rounded-[6px] mt-2 border"
+                    id="comment_email"
+                    name="comment[email]"
+                    type="email"
+                    placeholder="Email"
+                    required
+                  >
+                </div>
               </div>
-              <div class="w-full ">
-                <label for="email" class="">{{ 'main-contact.email' | t }}</label>
-                <input
-                  class="w-full pl-4 py-[12px] rounded-[6px] mt-2 border"
-                  id="comment_email"
-                  name="comment[email]"
-                  type="email"
-                  placeholder="Email"
+              <div class="my-5">
+                <label for="comment" class="">{{ 'main-article.comment' | t }}</label>
+                <textarea
+                  class="w-full border pl-4 pt-4 mt-2"
+                  name="comment[body]"
+                  id="comment_content"
+                  cols="100"
+                  rows="4"
+                  placeholder="Write a review"
                   required
-                >
+                ></textarea>
               </div>
-            </div>
-            <div class="my-5">
-              <label for="comment" class="">{{ 'main-article.comment' | t }}</label>
-              <textarea
-                class="w-full border pl-4 pt-4 mt-2"
-                name="comment[body]"
-                id="comment_content"
-                cols="100"
-                rows="4"
-                placeholder="Write a review"
-                required
-              ></textarea>
-            </div>
-            <div class="flex md:justify-start justify-center">
-              {% render 'btn-primary', type: 'submit', src: 'Post comment', class: '' %}
-            </div>
-          {% endform %}
-        </div>
+              <div class="flex md:justify-start justify-center">
+                {% render 'btn-primary', type: 'submit', src: 'Post comment', class: '' %}
+              </div>
+            {% endform %}
+          </div>
         </div>
       {% endif %}
     </div>

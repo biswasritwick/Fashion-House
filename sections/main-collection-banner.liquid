@@ -84,8 +84,9 @@
                   | image_url: width: 1400
                   | image_tag:
                     class: 'object-cover w-full h-screen object-bottom relative',
-                    widths: '400, 540, 760, 1400',
-                    sizes: '(max-width:640px) 400px, 1400px'
+                    loading: 'lazy',
+                    widths: '400, 540, 760, 1000, 1400',
+                    sizes: '(max-width: 640px) 400px, 100vw'
                 }}
               </figure>
             </div>
@@ -101,8 +102,9 @@
                   | image_url: width: 1200
                   | image_tag:
                     class: 'object-cover w-full h-screen object-bottom relative',
+                    loading: 'lazy',
                     widths: '400, 540, 760, 1200',
-                    sizes: '(max-width:640px) 400px, 1200px'
+                    sizes: '(max-width: 640px) 400px, 1200px'
                 }}
               </figure>
             </div>
@@ -118,7 +120,10 @@
           collection.featured_image
           | image_url: width: collection.featured_image.width, height: collection.featured_image.height
           | image_tag:
-            class: 'w-full h-full object-cover object-center brightness-90'
+            class: 'w-full h-full object-cover object-center brightness-90',
+            loading: 'lazy',
+            widths: '400, 540, 760, 1000, 1400, 1800, 2400',
+            sizes: '(max-width: 640px) 400px, 100vw'
         }}
         <div class="absolute left-0 top-0 w-full h-full flex items-center justify-center lg:py-20 py-10">
           <h2 class="!text-white !leading-none !text-center {{ section.settings.heading_size }} max-md:!text-[62px] max-sm:!text-[40px]">

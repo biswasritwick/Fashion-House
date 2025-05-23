@@ -54,9 +54,15 @@
     <figure class="relative">
       {% if article.image != blank %}
         <a rel="nofollow" href="{{ article.url }}" class="overflow-hidden block relative">
-          {{ article.image | image_url: width: article.image.width, height: article.image.height 
-          | image_tag: class: 'object-cover w-full h-auto article_image max-h-[420px]', 
-          loading: 'lazy', sizes: '(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw' }}    
+          {{
+            article.image
+            | image_url: width: article.image.width, height: article.image.height
+            | image_tag:
+              class: 'object-cover w-full h-auto article_image max-h-[420px]',
+              loading: 'lazy',
+              widths: '360, 535, 720, 960, 1200, 1500',
+              sizes: '(min-width: 960px) 450px, (min-width: 720px) 50vw, 100vw'
+          }}
         </a>
       {% else %}
         <div class="overflow-hidden h-[300px] block relative">
@@ -84,9 +90,7 @@
           </p>
         {%- endif %}
         {% if show_author == true %}
-          <p class="font-normal text-base flex flex-col gap-2">
-            By {{ article.author -}}
-          </p>
+          <p class="font-normal text-base flex flex-col gap-2">By {{ article.author -}}</p>
         {%- endif -%}
       </div>
     </div>

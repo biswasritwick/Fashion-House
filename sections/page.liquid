@@ -27,7 +27,15 @@
     {% endif %}
     {% if section.settings.section_image != blank %}
       <figure class="page-image">
-        {{ section.settings.section_image | image_url: width: 1000 | image_tag }}
+        {{
+          section.settings.section_image
+          | image_url: width: 1000
+          | image_tag:
+            class: 'w-full h-full object-cover',
+            loading: 'lazy',
+            widths: '400, 600, 800, 1000, 1400, 1800',
+            sizes: '(max-width: 980px) 100vw, 1000px'
+        }}
       </figure>
     {% else %}
       <figure class="page-image" style="height:{{ section.settings.image_height }}px;">

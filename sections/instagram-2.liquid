@@ -50,29 +50,43 @@
     <ul class="flex flex-col gap-[60px] collection-grid">
       <li class="collection-item lg:grid lg:grid-cols-2 flex flex-col xl:gap-20 md:gap-16 sm:gap-12 gap-8 ">
         <figure>
-          {{ section.settings.image | image_url: width: section.settings.image.width, height: section.settings.image.height
-          | image_tag: class: 'w-full max-w-[46.875rem] h-full lg:max-h-[50rem] sm:max-h-[37.5rem]  max-h-[400px] rounded-t-[50%] ease-in-out duration-500   object-cover collection_image', 
-          loading: 'lazy' }}         
+          {{
+            section.settings.image
+            | image_url: width: section.settings.image.width, height: section.settings.image.height
+            | image_tag:
+              class: 'w-full max-w-[46.875rem] h-full lg:max-h-[50rem] sm:max-h-[37.5rem] max-h-[400px] rounded-t-[50%] ease-in-out duration-500 object-cover collection_image',
+              loading: 'lazy',
+              widths: '400, 600, 800, 1000, 1200, 1600, 2000',
+              sizes: '(max-width: 700px) 100vw, 800px'
+          }}
           <span>
             <figure class="absolute left-5 top-5 xl:top-14 z-[1]">
               <div class="relative badge-div badge--{{ section.settings.badge_animation }} md:w-[160px] w-[120px] md:h-[160px] h-[120px] flex items-center justify-center p-[12px]">
                 {% if section.settings.insta_badge != blank %}
-                  <img
-                    src="{{ section.settings.insta_badge | image_url: width: 160 }}"
-                    width="160"
-                    height="160"
-                    alt="insta badge"
-                    class="w-full h-full instagram-badge object-contains z-10 relative"
-                  >
-                  {% else %}
-                  {{ 'product-1' | placeholder_svg_tag: 'instagram-badge w-full h-full rounded-full bg-gray-200 overflow-hidden object-contain z-10 relative' }}
-                {% endif %}                
+                  {{
+                    section.settings.insta_badge
+                    | image_url: width: 160
+                    | image_tag:
+                      width: 160,
+                      height: 160,
+                      class: 'w-full h-full instagram-badge object-contains z-10 relative',
+                      loading: 'lazy',
+                      widths: '80, 120, 160, 240, 320',
+                      sizes: '160px',
+                      alt: 'insta badge'
+                  }}
+                {% else %}
+                  {{
+                    'product-1'
+                    | placeholder_svg_tag: 'instagram-badge w-full h-full rounded-full bg-gray-200 overflow-hidden object-contain z-10 relative'
+                  }}
+                {% endif %}
                 {% render 'instagram-shape', class: 'absolute left-0 top-0 w-full h-full' %}
                 <div class="absolute left-0 top-0 h-full w-full flex items-center justify-center">
                   {% render 'icon-instagram2', class: 'md:w-[70px] w-[40px]' %}
                 </div>
-              </div>               
-              </figure>            
+              </div>
+            </figure>
           </span>
         </figure>
         <div class="content flex flex-col justify-center h-full gap-2 w-fit {% if settings.theme_style == 'style2'%} max-lg:items-center ml-auto mr-auto {% endif %}">
@@ -147,25 +161,25 @@
       "type": "color",
       "id": "insta_badge_bg",
       "label": "Badge background color",
-      "default":"#ECFCCB"
+      "default": "#ECFCCB"
     },
     {
       "type": "select",
       "id": "badge_animation",
       "label": "Badge Animation",
-      "default":"rotate",
+      "default": "rotate",
       "options": [
         {
           "label": "Rotate",
-          "value":"rotate"
+          "value": "rotate"
         },
         {
           "label": "Bounce",
-          "value":"bounce"
+          "value": "bounce"
         },
         {
           "label": "None",
-          "value":"none"
+          "value": "none"
         }
       ]
     },

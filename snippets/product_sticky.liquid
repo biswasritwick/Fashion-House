@@ -35,7 +35,7 @@
   id="product_sticky_main"
   class="fixed flex justify-center items-center py-[10px] bottom-0 right-0 w-full z-[899]"
 >
-<span class="absolute left-0 top-0 w-full h-full" style="background-color: {{ section.settings.bar_bg }};"></span>
+  <span class="absolute left-0 top-0 w-full h-full" style="background-color: {{ section.settings.bar_bg }};"></span>
   <div class="absolute right-5 top-0 flex justify-center items-center h-full iconBox">
     <button type="button" class="close_dark close_sticky z-50">
       {% render 'icon-close-thin', class: 'w-4 h-4' %}
@@ -49,7 +49,11 @@
             {{
               product.featured_image
               | image_url: width: 100
-              | image_tag: class: 'w-full h-full object-cover', loading: 'lazy'
+              | image_tag:
+                class: 'w-full h-full object-cover',
+                loading: 'lazy',
+                widths: '80, 100, 160, 200, 300',
+                sizes: '80px'
             }}
           {% else %}
             {{ 'product-1' | placeholder_svg_tag: 'w-full h-full bg-gray-300' }}
@@ -163,7 +167,7 @@
     }else{
       quantityInput.setAttribute("min",0)
     }
-   
+
     if (stickyMatchVariant.available != true) {
       document.querySelector('#sticky_add').setAttribute('disabled', 'disabled');
       document.querySelector('#sticky_add .text').innerText = 'Out of Stock';

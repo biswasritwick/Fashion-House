@@ -80,10 +80,10 @@
                           | image_url: width: 200
                           | image_tag:
                             loading: 'lazy',
-                            sizes: '800',
                             widths: '100, 200, 260, 400',
+                            sizes: '40px',
                             class: 'rounded-[100px] hover:grayscale grayscale-0 object-center ease duration-300 w-[40px] h-[40px]'
-                        -}}
+                        }}
                       {%- else %}
                         {{ 'product-3' | placeholder_svg_tag: 'h-[100px] scale-[1.5]' }}
                       {% endif %}
@@ -122,10 +122,10 @@
                             | image_url: width: 200
                             | image_tag:
                               loading: 'lazy',
-                              sizes: '800',
                               widths: '100, 200, 260, 400',
+                              sizes: '40px',
                               class: 'rounded-[100px] hover:grayscale grayscale-0 object-center ease duration-300 w-[40px] h-[40px] h-auto'
-                          -}}
+                          }}
                         {%- else %}
                           {{ 'product-3' | placeholder_svg_tag: 'h-[100px] scale-[1.5]' }}
                         {% endif %}

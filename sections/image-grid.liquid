@@ -38,8 +38,16 @@
         {% case block.type %}
           {% when 'card' %}
             <li class="collection-item lg:grid lg:grid-cols-2 flex flex-col gap-10 md:gap-20">
-              <figure>                
-                {{ block.settings.image | image_url: width: block.settings.image.width, height: block.settings.image.height | image_tag: class: 'w-full h-full lg:hover:rounded-t-[50%] ease-in-out duration-500 lg:max-h-[800px] max-h-[400px] object-cover collection_image' }}
+              <figure>
+                {{
+                  block.settings.image
+                  | image_url: width: block.settings.image.width, height: block.settings.image.height
+                  | image_tag:
+                    class: 'w-full h-full lg:hover:rounded-t-[50%] ease-in-out duration-500 lg:max-h-[800px] max-h-[400px] object-cover collection_image',
+                    loading: 'lazy',
+                    widths: '400, 600, 800, 1000, 1200, 1400, 1600',
+                    sizes: '(max-width: 700px) 100vw, 800px'
+                }}
               </figure>
               <div class="content flex flex-col justify-center h-full gap-4">
                 <h3 class="heading !leading-none">
