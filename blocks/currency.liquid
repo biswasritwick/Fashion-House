@@ -1,0 +1,37 @@
+{% if settings.enable_currency == true %}
+  <div id="{{ block.id }}">
+    {% form 'localization', class: 'currencyFooter' %}
+      <div class="select-wrap">
+        <select name="country_code" tabindex="0" aria-label="Country Code">
+          {% for country in localization.available_countries %}
+            <option
+              value="{{ country.iso_code }}"
+              {%- if country == localization.country %}
+                selected="selected"
+              {% endif %}
+            >
+              {{ country.name }} ({{ country.iso_code }}) - {{ country.currency.symbol }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endform %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:blocks.currency.name",
+  "settings": []
+}
+{% endschema %}
+
+<script defer>
+  let form = document.querySelector("#{{ block.id }} form")
+  if(form){
+    let select = form.querySelector("select")
+    select.addEventListener("change",(e)=>{
+      form.submit();
+    })
+  }
+</script>

@@ -1,0 +1,125 @@
+{%- liquid
+  assign article = block.settings.article
+-%}
+{%- style -%}
+  #{{ block.id }}{
+    display: flex;
+    align-items: {% case block.settings.text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %};
+    padding:12px 0;
+    flex-direction:{{ block.settings.flex_direction }};
+  }
+  #{{ block.id }}>*{
+    font-size: {{ block.settings.text_size }}px;
+  }
+   #{{ block.id }}> .comment-count{
+    font-size: 16px;
+  }
+  #{{ block.id }} .article-card__info .circle-divider{
+    padding-right:8px;
+    border-right:1px solid var(--primary-font-color);
+
+  }
+   #{{ block.id }} .article-card__info>*:not(.circle-divider){
+    padding:0 8px;
+    border-right:1px solid var(--primary-font-color);
+
+  }
+   #{{ block.id }} .comment-count{
+    padding-left:8px;
+  }
+{%- endstyle -%}
+<div id="{{ block.id }}">
+  <div class="article-card__info">
+    {% if block.settings.show_date == true %}
+      <span class="circle-divider">{{ article.published_at | time_tag: format: 'date' }}</span>
+    {% endif %}
+
+    {% if block.settings.show_author == true %}
+      <span>{{ article.author }}</span>
+    {% endif %}
+  </div>
+  {%- if article.comments_count > 0 and blog.comments_enabled? -%}
+    <span class="comment-count">
+      {{ article.comments_count }}
+      {{ article.comments_count | pluralize: 'comment', 'comments' -}}
+    </span>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks._article-info.name",
+  "class": "article-info",
+  "settings": [
+    {
+      "type": "article",
+      "id": "article",
+      "label": "t:blocks.article.select_article"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "t:sections.main-blog.settings.show_date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main-blog.settings.show_author",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "flex_direction",
+      "label": "t:blocks.container.settings.flex_direction.label",
+      "default": "row",
+      "options": [
+        { "label": "t:blocks.container.settings.flex_direction.options.row", "value": "row" },
+        { "label": "t:blocks.container.settings.flex_direction.options.row-reverse", "value": "row-reverse" },
+        { "label": "t:blocks.container.settings.flex_direction.options.column", "value": "column" },
+        { "label": "t:blocks.container.settings.flex_direction.options.column-reverse", "value": "column-reverse" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "t:blocks._article-info.settings.text_size.label",
+      "default": 16,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "radio",
+      "id": "text_alignment",
+      "label": "t:blocks.article-content.settings.text-alignment.label",
+      "default": "left",
+      "options": [
+        {
+          "label": "t:blocks.article-content.settings.text-alignment.options.left",
+          "value": "left"
+        },
+        {
+          "label": "t:blocks.article-content.settings.text-alignment.options.center",
+          "value": "center"
+        },
+        {
+          "label": "t:blocks.article-content.settings.text-alignment.options.right",
+          "value": "right"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks._article-info.name",
+      "category": "Blog",
+      "settings": {
+        "article": "{{ closest.article }}"
+      }
+    }
+  ]
+}
+{% endschema %}
+

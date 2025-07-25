@@ -1,0 +1,221 @@
+{% style %}
+   #{{ block.id }} .new-marquee-main{
+     display:flex;
+     align-items:center;
+     flex-shrink:0;
+     gap: {{ block.settings.gap }}px;
+         min-width: 100%;
+   }
+      #{{ block.id }} .new-marquee-main .new-marquee{
+     display:flex;
+     align-items:center;
+     flex-wrap:nowrap;
+     flex-shrink:0;
+     gap: {{ block.settings.gap }}px;
+   }
+
+    #{{ block.id }} .new-marquee-main{
+     justify-content:{{ block.settings.justify_content }};
+   }
+
+    @keyframes {{ block.id }}-newMarquee {
+      100% {
+
+          transform: translateX(calc(-100% - {{ block.settings.gap }}px));
+     }
+  }
+
+     {% if block.settings.enable_desktop == true %}
+     #{{ block.id }} .new-marquee {
+       animation: {{ block.id }}-newMarquee {{ block.settings.duration }}s linear infinite;
+     }
+      #{{ block.id }} .extra-marquee{
+      display:flex !important;
+     }
+     {% else %}
+     #{{ block.id }} .extra-marquee{
+      display:none !important;
+     }
+     {% endif %}
+     {% if block.settings.enable_tablet == true %}
+       @media screen and (max-width:1024px){
+  #{{ block.id }} .new-marquee {
+       animation: {{ block.id }}-newMarquee {{ block.settings.duration }}s linear infinite;
+     }
+      #{{ block.id }} .extra-marquee{
+      display:flex !important;
+     }
+       }
+       {% else %}
+          @media screen and (max-width:1024px){
+     #{{ block.id }} .extra-marquee{
+      display:none !important;
+     }
+       }
+     {% endif %}
+     {% if block.settings.enable_mobile == true %}
+       @media screen and (max-width:768px){
+  #{{ block.id }} .new-marquee {
+       animation: {{ block.id }}-newMarquee {{ block.settings.duration }}s linear infinite;
+     }
+      #{{ block.id }} .extra-marquee{
+      display:flex !important;
+     }
+       }
+       {% else %}
+        @media screen and (max-width:768px){
+       #{{ block.id }} .extra-marquee{
+      display:none !important;
+     }
+      }
+     {% endif %}
+     @media screen and (max-width:980px){
+        #{{ block.id }}{
+         margin-top: {{ block.settings.margin_top | divided_by: 2 }}px !important;
+         margin-bottom: {{ block .settings.margin_bottom | divided_by: 2 }}px !important;
+         }
+      }
+{% endstyle %}
+<div
+  id="{{ block.id }}"
+  style="margin-top:{{ block.settings.margin_top }}px; margin-bottom:{{ block.settings.margin_bottom }}px;"
+>
+  <div class="new-marquee-main">
+    {% capture marquee_content %}
+       {% content_for 'blocks' %}
+     {% endcapture %}
+    <div class="new-marquee">
+      {{ marquee_content }}
+    </div>
+    <div class="new-marquee extra-marquee">
+      {{ marquee_content }}
+    </div>
+    <div class="new-marquee extra-marquee">
+      {{ marquee_content }}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.marquee.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "margin_top",
+      "default": 0,
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "label": "t:blocks.margin-enable.settings.margin_top.label",
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "default": 0,
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "label": "t:blocks.margin-enable.settings.margin_bottom.label",
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "duration",
+      "label": "t:blocks.marquee.setting.duration.label",
+      "max": 100,
+      "min": 0,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "justify_content",
+      "label": "t:blocks.marquee.setting.justify_content.label",
+      "default": "center",
+      "options": [
+        {
+          "label": "t:blocks.marquee.setting.justify_content.options.flex-start",
+          "value": "flex-start"
+        },
+        {
+          "label": "t:blocks.marquee.setting.justify_content.options.center",
+          "value": "center"
+        },
+        {
+          "label": "t:blocks.marquee.setting.justify_content.options.flex-end",
+          "value": "flex-end"
+        },
+        {
+          "label": "t:blocks.marquee.setting.justify_content.options.space-between",
+          "value": "space-between"
+        },
+        {
+          "label": "t:blocks.marquee.setting.justify_content.options.space-around",
+          "value": "space-around"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "default": 20,
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "label": "t:blocks.marquee.setting.gap.label",
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.marquee.settings.responsive_settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_desktop",
+      "label": "t:blocks.marquee.setting.enable_desktop.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_tablet",
+      "label": "t:blocks.marquee.setting.enable_tablet.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mobile",
+      "label": "t:blocks.marquee.setting.enable_mobile.label",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_marquee-item"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.marquee.name",
+      "category": "Layout",
+      "settings": {
+        "margin_top": 0,
+        "margin_bottom": 0
+      },
+      "blocks": [
+        {
+          "type": "_marquee-item",
+          "name": "Marquee Item"
+        }     
+      ]
+    }
+  ]
+}
+{% endschema %}

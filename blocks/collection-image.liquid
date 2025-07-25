@@ -1,0 +1,58 @@
+{%- liquid
+  assign collection = block.settings.collection
+-%}
+<figure class="img-box">
+  <a
+    rel="nofollow"
+    class="{% if settings.enable_animation %}scrollmagic-element-fade-in-up-1{% endif %}"
+    href="{{ collection.url }}"
+  >
+    {% if collection.featured_image != blank %}
+      <img
+        srcset="
+          {%- if collection.width >= 375 -%}{{ collection | image_url: width: 375 }} 375w,{%- endif -%}
+          {%- if collection.width >= 550 -%}{{ collection | image_url: width: 550 }} 550w,{%- endif -%}
+          {%- if collection.width >= 750 -%}{{ collection | image_url: width: 750 }} 750w,{%- endif -%}
+          {%- if collection.width >= 1100 -%}{{ collection | image_url: width: 1100 }} 1100w,{%- endif -%}
+          {%- if collection.width >= 1500 -%}{{ collection | image_url: width: 1500 }} 1500w,{%- endif -%}
+          {%- if collection.width >= 1780 -%}{{ collection | image_url: width: 1780 }} 1780w,{%- endif -%}
+          {%- if collection.width >= 2000 -%}{{ collection | image_url: width: 2000 }} 2000w,{%- endif -%}
+          {%- if collection.width >= 3000 -%}{{ collection | image_url: width: 3000 }} 3000w,{%- endif -%}
+          {%- if collection.width >= 3840 -%}{{ collection | image_url: width: 3840 }} 3840w,{%- endif -%}
+          {{ collection | image_url }} {{ collection.width }}
+        "
+        sizes="auto"
+        src="{{ collection | image_url: width: 1500 }}"
+
+        alt="{{ collection.alt | escape }}"
+        width="{{ collection.width }}"
+        height="auto"
+      >
+    {% else %}
+      <div class="placeholder_div">
+        {{ 'collection-1' | placeholder_svg_tag }}
+      </div>
+    {% endif %}
+  </a>
+</figure>
+
+{% schema %}
+{
+  "name": "t:blocks.collection-image.name",
+  "class": "img-box",
+  "settings": [
+    {
+      "type": "collection",
+      "label": "t:blocks.collection-card.settings.collection",
+      "id": "collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.collection-image.name",
+      "category": "Collection",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

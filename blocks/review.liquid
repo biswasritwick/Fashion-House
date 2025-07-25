@@ -1,0 +1,57 @@
+{%- assign reviews_count = product.metafields.spr.reviews
+  | split: '"reviewCount": "'
+  | last
+  | split: '",'
+  | first
+  | plus: 0
+-%}
+
+{% if reviews_count > 0 %}
+  <div class="review-count" {{ block.shopify_attributes }}>
+    {% if block.settings.show_stars %}
+      <div class="star-rating" style="color: {{ block.settings.star_color }};">
+        {% for i in (1..5) %}
+          <span class="star{% if i <= product.metafields.spr.rating %} filled{% endif %}">&#9733;</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if block.settings.show_count %}
+      <span class="count">
+        {{ reviews_count }} {{ reviews_count | pluralize: 'review', 'reviews' }}
+      </span>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+    "name": "t:blocks.product_reviews.name",
+    "settings": [
+        {
+            "type": "checkbox",
+            "id": "show_stars",
+            "label": "t:blocks.product_reviews.settings.show_stars.label",
+            "default": true
+        },
+        {
+            "type": "color",
+            "id": "star_color",
+            "label": "t:blocks.product_reviews.settings.star_color.label",
+            "default": "#ffcc00",
+        },
+        {
+            "type": "checkbox",
+            "id": "show_count",
+            "label": "t:blocks.product_reviews.settings.show_review_count.label",
+            "default": true
+        } 
+        ],
+        "presets": [
+        {
+            "name": "t:blocks.product_reviews.name",
+            "category": "Product"
+        }
+    ],
+}
+{% endschema %}
+

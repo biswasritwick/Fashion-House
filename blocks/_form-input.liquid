@@ -1,0 +1,125 @@
+{%- style -%}
+      #{{ block.id }}.form-input{
+        display: flex;
+            flex-direction: column;
+        gap: {{ block.settings.input_gap }}px;
+    }
+
+{%- endstyle -%}
+<div id="{{ block.id }}" class="form-input" {{ block.shopify_attributes }}>
+  {% if block.settings.input_type == 'textarea' %}
+    <label for="{{ block.id }}-{{block.settings.label | handle }}" class="">{{ block.settings.label }}</label>
+    <textarea
+      name="contact[{{block.settings.label | handle }}]"
+      id="{{block.id}}-{{block.settings.label | handle }}"
+      cols="30"
+      rows="5"
+      placeholder="{{ block.settings.placeholder }}"
+      contact[body]
+      class="pl-[30px] block p-3 rounded-md  border border-spacing-2 w-full mt-[6px]"
+    ></textarea>
+  {% elsif block.settings.input_type == 'select' or block.settings.input_type == 'radio' or block.settings.input_type == 'checkbox' %}
+    <input-group data-type="{{ block.settings.input_type }}" data-name="{{ block.settings.label | handle }}">
+    {%- if block.settings.input_type == 'select' -%}
+      <label for="{{ block.id }}-{{ block.settings.label | handle }}" class="input_label">{{ block.settings.label }}</label>
+        <select
+      name="contact[{{block.settings.label | handle }}]"
+      id="{{block.id}}-{{block.settings.label | handle }}"
+      class="option_list"
+    >
+      <option value="" disabled selected>Select an option</option>
+    {% else %}
+        <p class="input_label">{{ block.settings.label }}</p>
+      <div class="input-group__box option_list">
+    {%- endif -%}
+      {% content_for 'blocks' %}
+        {%- if block.settings.input_type == 'select' -%}
+        </select>
+        {% else %}
+          </div>
+        {%- endif -%}
+    </input-group>
+  {% else %}
+    <label for="{{ block.id }}-{{block.settings.label | handle }}" class="">{{ block.settings.label }}</label>
+    <input
+      type="{{ block.settings.input_type }}"
+      id="{{ block.id }}-{{ block.settings.label | handle }}"
+      {% case block.settings.input_type %}
+        {% when 'email' %}
+          {% assign input_name = 'contact[email]' %}
+        {% when 'tel' %}
+          {% assign input_name = 'contact[phone]' %}
+        {% else %}
+          {% assign input_name = 'contact[' | append: block.settings.label | handle | append: ']' %}
+      {% endcase %}
+      name="{{ input_name }}"
+      placeholder="{{ block.settings.placeholder }}"
+      class="pl-[30px] block p-3  border border-spacing-2 w-full mt-[6px]"
+      required
+    >
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.form-input.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blocks.form-input.settings.label.label",
+      "default": "Label",
+      "info": "t:blocks.form-input.settings.label.info"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "t:blocks.form-input.settings.placeholder.label",
+      "default": " Placeholder",
+      "info": "t:blocks.form-input.settings.placeholder.info"
+    },
+    {
+      "type": "select",
+      "id": "input_type",
+      "label": "t:blocks.form-input.settings.input_type.label",
+      "default": "text",
+      "options": [
+        { "label": "t:blocks.form-input.settings.input_type.options.text", "value": "text" },
+        { "label": "t:blocks.form-input.settings.input_type.options.email", "value": "email" },
+        { "label": "t:blocks.form-input.settings.input_type.options.number", "value": "tel" },
+        { "label": "t:blocks.form-input.settings.input_type.options.textarea", "value": "textarea" },
+        { "label": "t:blocks.form-input.settings.input_type.options.select", "value": "select" },
+        { "label": "t:blocks.form-input.settings.input_type.options.radio", "value": "radio" },
+        { "label": "t:blocks.form-input.settings.input_type.options.checkbox", "value": "checkbox" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "input_gap",
+      "label": "t:blocks.form-input.settings.input_gap.label",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "unit": "px"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_input-option"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.form-input.name",
+      "category": "Form"
+    },
+    
+  ]
+}
+{% endschema %}

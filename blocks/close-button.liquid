@@ -1,0 +1,130 @@
+{% style %}
+ {% if block.settings.enable_absolute == true %}
+    #shopify-block-{{ block.id }} {
+        position: absolute;
+        top: {{ block.settings.top }};
+        right: {{ block.settings.right }};
+        bottom: {{ block.settings.bottom }};
+        left: {{ block.settings.left }};
+        display:flex !important;
+        align-items: center !important;
+        width: fit-content !important;
+        height: fit-content !important;
+    }
+ {% endif %}
+ 
+#close-{{ block.id }} svg{
+    background-color: {{ block.settings.background_color }};
+  }
+
+  #close-{{ block.id }} svg path {
+    transform: scale(1.6);
+    transform-origin: center;
+    stroke: {{ block.settings.icon_color }};
+    stroke-width: {{ block.settings.stroke_width }}px;
+  }
+{% endstyle %}
+
+<close-button id="close-{{ block.id }}" type="button" class="close-button" {% if block.settings.target_item == 'custom' and block.settings.target_id %}aria-controls="{{ block.settings.target_id }}"{% endif %} aria-label="Close">
+  {% render 'icon-close' %}
+</close-button>
+
+{% schema %}
+{
+  "name": "t:blocks.close-button.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "target_item",
+      "label": "t:blocks.close-button.settings.target_item.label",
+      "default": "section",
+      "options": [
+        {
+          "label": "t:blocks.close-button.settings.target_item.options.section",
+          "value": "section"
+        },
+        {
+          "label": "t:blocks.close-button.settings.target_item.options.custom",
+          "value": "custom"
+        }
+      ]
+    },
+    {
+        "type": "text",
+        "id": "target_id",
+        "label": "t:blocks.close-button.settings.target_id.label",
+        "visible_if": "{{ block.settings.target_item == 'custom' }}",
+        "info": "t:blocks.close-button.settings.target_id.info"
+    },
+    {
+        "type": "color",
+        "id": "icon_color",
+        "label": "t:blocks.close-button.settings.icon_color.label",
+        "default": "#fff"
+    },
+    {
+        "type": "color",
+        "id": "background_color",
+        "label": "t:blocks.close-button.settings.background_color.label",
+        "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "stroke_width",
+      "label": "t:blocks.close-button.settings.stroke_width.label",
+      "default": 2,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    {
+        "type": "checkbox",
+        "id": "enable_absolute",
+        "label": "t:blocks.close-button.settings.enable_absolute_position.label",
+        "default": false
+    },
+    {
+        "type": "text",
+        "id": "top",
+        "label": "t:blocks.close-button.settings.Top-Position.label",
+        "default": "auto",
+        "info": "t:blocks.close-button.settings.enable_absolute_position.info",
+        "placeholder": "50%, auto, 0px",
+        "visible_if": "{{ block.settings.enable_absolute == true }}"
+    },
+    {
+        "type": "text",
+        "id": "right",
+        "label": "t:blocks.close-button.settings.Right-Position.label",
+        "default": "auto",
+        "info": "t:blocks.close-button.settings.enable_absolute_position.info",
+        "placeholder": "50%, auto, 0px",
+        "visible_if": "{{ block.settings.enable_absolute == true }}"
+    },
+    {
+        "type": "text",
+        "id": "bottom",
+        "label": "t:blocks.close-button.settings.Bottom-Position.label",
+        "default": "auto",
+        "info": "t:blocks.close-button.settings.enable_absolute_position.info",
+        "placeholder": "50%, auto, 0px",
+        "visible_if": "{{ block.settings.enable_absolute == true }}"
+    },
+    {
+        "type": "text",
+        "id": "left",
+        "label": "t:blocks.close-button.settings.Left-Position.label",
+        "default": "auto",
+        "info": "t:blocks.close-button.settings.enable_absolute_position.info",
+        "placeholder": "50%, auto, 0px",
+        "visible_if": "{{ block.settings.enable_absolute == true }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.close-button.name",
+      "category": "General"
+    }
+  ]
+}
+{% endschema %}

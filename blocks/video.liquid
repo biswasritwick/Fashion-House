@@ -1,0 +1,252 @@
+<link rel="stylesheet" href="{{ 'video-section-2.css' | asset_url }}">
+
+{%- style -%}
+  #shopify-block-{{ block.id }}{
+    width:100% !important;
+  }
+
+  #{{ block.id }} .video-content{
+    padding-top: {{ block.settings.padding_top }}px;
+    padding-bottom: {{ block.settings.padding_bottom }}px;
+    padding-left: {{ block.settings.padding_left }}px;
+    padding-right: {{ block.settings.padding_right }}px;
+  }
+
+  #{{ block.id }} .video-wrapper video{
+    object-fit: {{ block.settings.object_fit }};
+  }
+{%- endstyle -%}
+
+<video-component
+  id="{{  block.id }}"
+  class="video-2 video-div"
+  tabindex="0"
+  style="height:{{ block.settings.banner_height }}px;margin-bottom:{{ block.settings.margin_bottom }}px;"
+>
+  <figure class="video_image">
+    {% if block.settings.video_image != blank %}
+      {{ block.settings.video_image | image_url: width: 1000 | image_tag: loading: 'lazy' }}
+    {% endif %}
+  </figure>
+  {% if block.settings.video_image == blank %}
+    <div class="video-image" tabindex="-1">
+      <div class="placeholder_main">
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      </div>
+    </div>
+  {% endif %}
+
+  <div
+    class="banner-overlay"
+    tabindex="-1"
+    style="background-color: {{ block.settings.overlay_bg_color }};opacity:{{ block.settings.overlay_opacity }};"
+  ></div>
+  <div class="{%- if settings.layout == 'box_layout' -%}container{% endif %}{%- if settings.layout == 'fluid_layout' -%}container-fluid{% endif %} video-content">
+    <div class="video-banner-blocks">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+
+  <div class="video-wrapper" tabindex="-1">
+    {%- if block.settings.video_type == 'video_link' -%}
+      {% if block.settings.video_link.type == 'youtube' %}
+        <iframe
+          class="load-video video"
+          id="video-{{ block.id }}"
+          width="1280"
+          height="720"
+          loading="lazy"
+          title="{{ shop.name }}-video"
+          data-src="https://www.youtube.com/embed/{{ block.settings.video_link.id }}"
+        ></iframe>
+      {% elsif block.settings.video_link.type == 'vimeo' %}
+        <iframe
+          class="load-video video"
+          id="video-{{ block.id }}"
+          width="1280"
+          height="720"
+          title="{{ shop.name }}-video"
+          data-src="https://player.vimeo.com/video/{{ block.settings.video_link.id }}"
+        ></iframe>
+      {% endif %}
+    {% elsif block.settings.video_type == 'video' %}
+      {%- if block.settings.video != blank -%}
+        {{
+          block.settings.video
+          | video_tag:
+            loop: true,
+            autoplay: true,
+            controls: block.settings.enable_controls,
+            muted: block.settings.mute_video
+        }}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</video-component>
+
+{% schema %}
+{
+  "name": "t:blocks.video.name",
+  "class": "video-banner-section",
+  "settings": [
+    {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 0,
+      "label": "t:blocks.video.settings.range.label",
+      "unit": "px",
+      "id": "margin_bottom"
+    },
+    {
+      "type": "image_picker",
+      "label": "t:blocks.video.settings.image_picker.label",
+      "id": "video_image"
+    },
+    {
+      "type": "radio",
+      "id": "video_type",
+      "label": "t:blocks.video.settings.video_type.label",
+      "default": "video",
+      "options": [
+        {
+          "label": "t:blocks.video.settings.video_type.options.video",
+          "value": "video"
+        },
+        {
+          "label": "t:blocks.video.settings.video_type.options.video_link",
+          "value": "video_link"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:blocks.video.settings.video_type.options.video",
+      "visible_if": "{{ block.settings.video_type == 'video' }}"
+    },
+    {
+      "type": "video_url",
+      "id": "video_link",
+      "label": "t:blocks.video.settings.video_link.label",
+      "accept": ["youtube", "vimeo"],
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+      "visible_if": "{{ block.settings.video_type == 'video_link' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_controls",
+      "label": "t:blocks.video.settings.enable_controls.label",
+      "default": true,
+      "visible_if": "{{ block.settings.video_type == 'video' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "mute_video",
+      "label": "t:blocks.video.settings.mute_video.label",
+      "default": true,
+      "visible_if": "{{ block.settings.video_type == 'video' }}"
+    },
+    {
+      "type": "select",
+      "id": "object_fit",
+      "label": "t:blocks.video.settings.object_fit.label",
+      "options": [
+        {
+          "label": "t:blocks.video.settings.object_fit.options.contain",
+          "value": "contain"
+        },
+        {
+          "label": "t:blocks.video.settings.object_fit.options.cover",
+          "value": "cover"
+        }
+      ],
+      "default": "cover",
+      "visible_if": "{{ block.settings.video_type == 'video' }}"
+    },
+    {
+      "type": "range",
+      "min": 200,
+      "max": 900,
+      "default": 550,
+      "step": 10,
+      "unit": "px",
+      "label": "t:blocks.video.settings.banner_height.label",
+      "id": "banner_height"
+    },
+    {
+      "type": "color",
+      "label": "t:blocks.video.settings.overlay_bg_color.label",
+      "default": "#000",
+      "id": "overlay_bg_color"
+    },
+    {
+      "type": "range",
+      "label": "t:blocks.video.settings.overlay_opacity.label",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.2,
+      "id": "overlay_opacity"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:blocks.padding-enable.settings.padding_top.label",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:blocks.padding-enable.settings.padding_bottom.label",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "t:blocks.padding-enable.settings.padding_left.label",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "t:blocks.padding-enable.settings.padding_right.label",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_play-button"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.video.name",
+      "category": "General"
+    }
+  ]
+}
+{% endschema %}

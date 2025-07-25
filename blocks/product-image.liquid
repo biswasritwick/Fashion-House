@@ -1,0 +1,216 @@
+{% liquid
+  assign product = block.settings.product
+-%}
+
+{% capture children %}
+  {% content_for 'blocks', closest.product: product %}
+{% endcapture %}
+
+<div class="product-image loading {% if settings.enable_animation %}scrollmagic-element-fade-in-up-3{% endif %}">
+  {% if block.settings.enable_tags == true %}
+    {% for tag in product.tags %}
+      {% if tag contains 'offer' %}
+        <span class="tags {{ tag }}">{{ tag | remove: 'offer_' }}</span>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {%- assign featured_image = product.featured_image -%}
+  <a href="{{ product.url }}" rel="nofollow">
+    <figure class="img-box 1">
+      {% if featured_image %}
+        {{ featured_image | image_url: width: featured_image.width, height: featured_image.height | image_tag: class: 'product__image', loading:"lazy" }}
+      {% else %}
+        <div class="placeholder-background">
+          {{ 'product-1' | placeholder_svg_tag }}
+        </div>
+      {% endif %}
+    </figure>
+  </a>
+  {% if block.settings.enable_card_buttons == true %}
+    <div class="icon-wrap">
+      <a
+        href="{{ product.url }}"
+        rel="nofollow"
+        aria-label="{{ product.handle }}-view"
+        class="product-link"
+        tabindex="0"
+      ></a>
+      <div class="product-button" tabindex="0">
+        {% if product.options.size > 1 %}
+          <span class="icons" title="View Product">
+            <a
+              rel="nofollow"
+              href="{{ product.url }}"
+              class="theme-btn primary-btn"
+              tabindex="-1"
+              aria-label="{{ product.handle }}-view"
+              ><span class="btn-bg"></span><span class="btn-text">{{ 'product-item.primary-btn' | t }}</span></a
+            >
+          </span>
+        {% else %}
+          <div class="product-add">
+            {% if product.available %}
+              <a
+                rel="nofollow"
+                href="{% if settings.cart_settings == 'page' %}{{- shop.url -}}/cart/add/{{- product.first_available_variant.id -}}{% else %}javascript:void(0){% endif %}"
+                {% if settings.cart_settings != 'page' %}
+                  onclick="productItemAddToCart('{{ product.first_available_variant.id }}', event)"
+                {% endif %}
+                aria-label="Add to cart"
+                class="theme-btn theme-btn2"
+              >
+                <div class="btn-overlay"></div>
+                <div class="btn-text">{{ 'product-item.theme-btn2' | t }}</div>
+                <span style="display:none" class="added-span-product">{{ 'product-item.btn-text' | t }}</span>
+                {% render 'loader' %}
+              </a>
+              <p class="stock-avail" style="display:none;">{{ 'product-item.stock-avail' | t }}</p>
+            {% else %}
+              <a
+                rel="nofollow"
+                href="javascript:void(0)"
+                class="theme-btn theme-btn2 sold-out sold-btn"
+                disabled
+              >
+                {{- 'product-item.sold-btn' | t }}
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+      {% if product.type != blank %}
+        <span class="icons product-type" title="{{ product.type }}">{{ product.type }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if children %}
+    <div class="card-content">
+      {{ children }}
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.Product-Image.name",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:blocks._product-description.settings.product"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_tags",
+      "label": "t:blocks.Product-Image.settings.enable_tags.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_card_buttons",
+      "label": "t:blocks.Product-Image.settings.enable_card_buttons.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "select",
+      "id": "image_size",
+      "label": "t:blocks.Product-Image.settings.image_size.label",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:blocks.Product-Image.settings.image_size.options.small"
+        },
+        {
+          "label": "t:blocks.Product-Image.settings.image_size.options.medium",
+          "value": "medium"
+        },
+        {
+          "value": "large",
+          "label": "t:blocks.Product-Image.settings.image_size.options.large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "t:blocks.Product-Image.settings.image_fit.label",
+      "default": "cover",
+      "options": [
+        {
+          "value": "cover",
+          "label": "t:blocks.Product-Image.settings.image_fit.options.cover"
+        },
+        {
+          "value": "contain",
+          "label": "t:blocks.Product-Image.settings.image_fit.options.contain"
+        },
+        {
+          "label": "t:blocks.Product-Image.settings.image_fit.options.fill",
+          "value": "fill"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:blocks.Product-Image.settings.padding.label",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "label": "t:blocks.Product-Image.settings.enable_border.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "t:blocks.Product-Image.settings.border_width.label",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ block.settings.enable_border == true }}"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "t:blocks.Product-Image.settings.border_radius.label",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "visible_if": "{{ block.settings.enable_border == true }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.Product-Image.name",
+      "category": "Product",
+      "settings": {
+        "product":"{{ closest.product }}"
+      }
+    }
+  ]
+}
+{% endschema %}

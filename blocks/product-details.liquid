@@ -1,0 +1,262 @@
+{% liquid
+  assign product = block.settings.product
+%}
+
+<link rel="stylesheet" href="{{ 'product-information.css' | asset_url }}">
+
+<meta itemprop="url" content="{{ shop.url }}{{ product.url }}">
+<meta itemprop="image" content="{{ product | image_url: 'grande' }}">
+
+{% style %}
+     #{{ block.id }} .product-swiper .swiper-button-prev:after,
+   #{{ block.id }} .product-swiper .swiper-button-next:after{
+     display: block !important;
+     content: "" !important;
+     background-image:url({{ 'icon-arrow-long.svg' | asset_url }});
+     background-repeat: no-repeat;
+     background-size: contain;
+     background-position: center;
+   }
+{% endstyle %}
+
+
+{% capture children %}
+  {% content_for 'blocks', closest.product: product %}
+{% endcapture %}
+
+<div id="{{ block.id }}">
+  {% render 'product-template', product: product, data: block, children: children %}
+
+  {% render 'product-zoom' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.product-information.name",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.product-information.settings.product.label"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.product-information.settings.layout.label",
+      "default": "box",
+      "options": [
+        {
+          "label": "t:sections.product-information.settings.layout.options.box.label",
+          "value": "box"
+        },
+        {
+          "label": "t:sections.product-information.settings.layout.options.full_width.label",
+          "value": "full_width"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "pick_up_enabled",
+      "default": true,
+      "label": "t:sections.product-information.settings.pick_up_enabled.label"
+    },
+    {
+      "type": "range",
+      "id": "element_gap",
+      "label": "t:sections.product-information.settings.elements_gap",
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.product-information.settings.slideshow_settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.slideshow.autoplay.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "t:sections.slideshow.autoplay_delay.label",
+      "max": 6000,
+      "min": 0,
+      "step": 200,
+      "default": 4000,
+      "unit": "ms",
+      "visible_if": "{{ section.settings.autoplay == true }}"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:sections.slideshow.speed.label",
+      "max": 5000,
+      "min": 0,
+      "step": 200,
+      "default": 1600,
+      "unit": "ms"
+    },
+    {
+      "type": "range",
+      "id": "space_between",
+      "label": "t:sections.slideshow.space_between.label",
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav",
+      "label": "t:sections.slideshow.show_nav.label",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "swiper_color",
+      "label": "t:sections.slideshow.swiper_color.label",
+      "default": "#000",
+      "visible_if": "{{ block.settings.show_nav == true }}"
+    },
+    {
+      "type": "color",
+      "id": "swiper_accent",
+      "label": "t:sections.slideshow.swiper_accent.label",
+      "default": "#fff",
+      "visible_if": "{{ block.settings.show_nav == true }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_product-description"
+    },
+    {
+      "type": "_product-sku"
+    },
+    {
+      "type": "_size-chart"
+    },
+    {
+      "type": "_variant-picker"
+    },
+    {
+      "type": "_buy-buttons"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product-information.name",
+      "category": "Product",
+      "settings": {
+        "product": "{{ closest.product }}"
+      },
+      "blocks": [
+        {
+          "type": "product-title",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
+        },
+        {
+          "type": "_product-sku",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
+        },
+        {
+          "type": "_product-description",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
+        },
+        {
+          "type": "share-button"
+        },
+        {
+          "type": "price",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
+        },
+        {
+          "type": "_variant-picker",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
+        },
+        {
+          "type": "quantity"
+        },
+        {
+          "type": "_buy-buttons",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<script type="application/ld+json" defer>
+  {
+    "@context": "http://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ shop.url | append: product.url | json }},
+    {%- if product.featured_media -%}
+      {%- assign media_size = product.featured_media.preview_image.width | append: 'x' -%}
+      "image": [
+        {{ product.featured_media | image_url: media_size | prepend: "https:" | json }}
+      ],
+    {%- endif -%}
+    "description": {{ product.description | strip_html | json }},
+    {%- if product.current_variant.sku != blank -%}
+      "sku": {{ product.current_variant.sku | json }},
+    {%- endif -%}
+    "brand": {
+      "@type": "Thing",
+      "name": {{ product.vendor | json }}
+    },
+    "offers": [
+      {%- for variant in product.variants -%}
+        {
+          "@type" : "Offer",
+          {%- if variant.sku != blank -%}
+            "sku": {{ variant.sku | json }},
+          {%- endif -%}
+          "availability" : "http://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
+          "price" : {{ variant.price | divided_by: 100.00 | json }},
+          "priceCurrency" : {{ cart.currency.iso_code | json }},
+          "url" : {{ shop.url | append: variant.url | json }},
+          "priceValidUntil": "2020-06-20"
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+<script defer>
+  document.addEventListener('keydown', (e) => {
+    let pickupDrawer = document.querySelector('pickup-availability-drawer');
+
+    if (e.key === 'Escape') {
+      if (pickupDrawer) {
+        pickupDrawer.removeAttribute('open');
+      }
+    }
+  });
+</script>

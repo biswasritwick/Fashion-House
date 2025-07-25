@@ -1,0 +1,24 @@
+
+<option class="input-option-main" id="{{ block.id }}" {{ block.shopify_attributes }} value={{ block.settings.label | handle }}>
+  {{ block.settings.label }}
+</option>
+
+{% schema %}
+  {
+    "name": "t:blocks.input_oprion.name",
+    "settings": [
+      {
+      "type": "text",
+      "id": "label",
+      "label": "t:blocks.input_oprion.settings.label",
+      "default": "First Name"
+    }
+    ],
+    "presets": [
+      {
+        "name": "t:blocks.input_oprion.name",
+        "category": "Form"
+      }
+    ]
+  }
+{% endschema %}

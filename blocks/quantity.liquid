@@ -1,0 +1,60 @@
+{% assign product = block.settings.product %}
+
+{% style %}
+  #{{ block.id }} .quantity-view,
+  #{{ block.id }} .quantity-view > *{
+     min-height:{% if block.settings.quantity_size == 'small' %}30px{% elsif block.settings.quantity_size == 'large' %}50px{% endif %};
+  }
+
+    #{{ block.id }} .quantity-view{
+      min-width:{% if block.settings.quantity_size == 'small' %}0px{% elsif block.settings.quantity_size == 'large' %}150px{% endif %};
+    }
+{% endstyle %}
+
+<quantity-picker class="quantity-wrapper" id="{{ block.id }}" {{ block.shopify_attributes }}>
+  <label>{{ 'product-template-one.quantity' | t }}</label>
+  {%
+    render 'quantity-picker',
+    max: product.selected_or_first_available_variant.inventory_quantity,
+    id: block.id | append: '-single_quantity',
+    label: 'product-template-one.prod-quantity' | t
+  %}
+</quantity-picker>
+
+{% schema %}
+{
+  "name": "t:blocks.Quantity.name",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:blocks.Quantity.settings.product.label"
+    },
+    {
+      "type": "select",
+      "id": "quantity_size",
+      "label": "t:blocks.Quantity.settings.quantity_size.label",
+      "default": "small",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:blocks.Quantity.settings.quantity_size.options.small"
+        },
+        {
+          "value": "large",
+          "label": "t:blocks.Quantity.settings.quantity_size.options.large"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.Quantity.name",
+      "category": "Product",
+      "settings": {
+        "product": "{{ closest.product }}"
+      }
+    }
+  ]
+}
+{% endschema %}

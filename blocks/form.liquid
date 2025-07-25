@@ -1,0 +1,295 @@
+<link rel="stylesheet" href="{{ 'contact.css' | asset_url }}">
+
+{%- style -%}
+    #{{ block.id }} .newsletter-input:focus{
+       outline:none !important;
+    }
+    #{{ block.id }} .form-header > *,
+    #{{ block.id }} .form-description > *{
+      color: {{ block.settings.form_header_color }} !important;
+      text-align: {{block.settings.form_header_title_alignment}};
+    }
+    #{{ block.id }}-input-wrapper{
+    }
+    #{{ block.id }}-input-wrapper .input-wrapper-inner{
+      justify-content: {{ block.settings.justify_content }};
+      align-items: {{ block.settings.align_items }};
+    }
+    #{{ block.id }}-input-wrapper .input-wrapper-inner > *{
+  max-width: {{ block.settings.max_width }}% !important;
+  width: 100%;
+    }
+    #{{ block.id }}-input-wrapper .input-wrapper-inner{
+        display: flex;
+            flex-direction: column;
+        gap: {{ block.settings.input_gap }}px;
+    }
+
+     #{{ block.id }} form select{
+      max-width:100% !important;
+     }
+
+    #{{ block.id }} form input,
+    #{{ block.id }} form textarea,
+     #{{ block.id }} form select{
+      border-color:{{ block.settings.input_border_color }} !important;
+      color:{{ block.settings.input_text_color }} !important;
+    }
+
+     #{{ block.id }} form .input-group__btn svg path{
+         fill:{{ block.settings.input_text_color }} !important;
+     }
+
+    #{{ block.id }} form input::placeholder,
+    #{{ block.id }} form textarea::placeholder{
+       opacity:0.8 !important;
+       color:{{ block.settings.input_text_color }} !important;
+    }
+
+{%- endstyle -%}
+
+<div class="contact-wrapper {{ block.settings.form_type }}__form" id="{{ block.id }}">
+  {%- if block.settings.form_header_enabled == true -%}
+    <div class="form-header">
+      {{ block.settings.form_header_title }}
+    </div>
+    <div class="form-description">
+      {{ block.settings.form_header_description }}
+    </div>
+  {%- endif -%}
+
+  {% form block.settings.form_type, class: 'contact-form-page' %}
+    <div id="{{ block.id }}-input-wrapper">
+      <div class="input-wrapper-inner">
+        {% if block.settings.form_type == 'customer' %}
+          <div class="input-group ">
+            <input
+              type="email"
+              name="contact[email]"
+              id="newsletter_email_input"
+              class="newsletter-input input-group__field"
+              value="{{ form.email }}"
+              placeholder="{{ 'contact.form.quote-level' | t }}"
+              aria-label="email"
+              tabindex="0"
+              aria-required="true"
+              autocapitalize="off"
+              required
+            >
+          {% if block.settings.button == 'icon' %}
+              <span class="input-group__btn">
+                <button type="submit" class="btn" name="commit">
+                  {% render 'arrow-next', color: section.settings.section_text_color %}
+                </button>
+              </span>
+            {% else %}
+              <span class="input-group__btn btn-text">
+                <button type="submit" class="theme-btn theme-btn1" name="commit">
+                    <span class="btn-bg"></span>
+                    <span class="btn-text">
+                  {{ block.settings.button_text }}
+                  </span>
+                </button>
+              </span>
+            {% endif %}
+          </div>
+        {% else %}
+          {% content_for 'blocks' %}
+        {% endif %}
+      </div>
+    </div>
+    {% if block.settings.form_type == 'contact' %}
+      <button type="submit" class="submit theme-btn" tabindex="0">
+        <div class="btn-bg"></div>
+        <div class="btn-text">
+          {{ block.settings.submit_text }}
+        </div>
+      </button>
+    {% endif %}
+    {% if block.settings.display_errors == true and form.errors != blank %}
+      <ul>
+        {% for error in form.errors %}
+          <li class="error_main">
+            {% if error == 'form' %}
+              {{ form.errors.messages[error] }}
+            {% else %}
+              {{ form.errors.translated_fields[error] }} - {{ form.errors.messages[error] }}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endform %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.form.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "form_type",
+      "label": "t:blocks.form.settings.form_type.label",
+      "default": "contact",
+      "options": [
+        { "label": "t:blocks.form.settings.form_type.options.contact", "value": "contact" },
+        { "label": "t:blocks.form.settings.form_type.options.subcription", "value": "customer" }
+      ],
+    },
+    {
+      "type": "select",
+      "id": "button",
+      "label": "t:blocks.form.settings.button.label",
+      "default": "icon",
+      "options": [
+        { "label": "t:blocks.form.settings.button.options.icon", "value": "icon" },
+        { "label": "t:blocks.form.settings.button.options.text", "value": "text" }
+      ],
+      "visible_if": "{{ block.settings.form_type == 'customer'}}"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "t:blocks.form.settings.button_text.label",
+      "default": "Subscribe",
+      "visible_if": "{{block.settings.button == 'text' and block.settings.form_type == 'customer'}}"
+    },
+    {
+      "type": "checkbox",
+      "id": "form_header_enabled",
+      "label": "t:blocks.form.settings.form_header_enabled.label",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "form_header_title",
+      "label": "t:blocks.form.settings.form_header_title.label",
+      "default": "<h3>Contact Us</h3>",
+      "visible_if": "{{block.settings.form_header_enabled == true}}"
+    },
+    {
+      "type": "richtext",
+      "id": "form_header_description",
+      "label": "t:blocks.form.settings.form_header_description.label",
+      "default": "<p>Contact description text</p>",
+      "visible_if": "{{block.settings.form_header_enabled == true}}"
+    },
+    {
+      "type": "color",
+      "id": "form_header_color",
+      "label": "t:blocks.form.settings.form_header_title_color.label",
+      "default": "#253237"
+    },
+    {
+      "type": "select",
+      "id": "form_header_title_alignment",
+      "label": "t:blocks.form.settings.form_header_title_alignment.label",
+      "default": "left",
+      "options": [
+        { "label": "t:blocks.form.settings.form_header_title_alignment.options.left", "value": "left" },
+        { "label": "t:blocks.form.settings.form_header_title_alignment.options.center", "value": "center" },
+        { "label": "t:blocks.form.settings.form_header_title_alignment.options.right", "value": "right" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "display_errors",
+      "label": "t:blocks.form.settings.display_errors.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "t:blocks.form.settings.max_width.label",
+      "min": 1,
+      "max": 100,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.form.settings.input_settings"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "t:blocks.form.settings.input_border_color.label",
+      "default": "#253237"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "t:blocks.form.settings.input_text_color.label",
+      "default": "#253237"
+    },
+    {
+      "type": "range",
+      "id": "input_gap",
+      "label": "t:blocks.form.settings.input_gap.label",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "justify_content",
+      "label": "t:blocks.form.settings.justify_content.label",
+      "default": "center",
+      "options": [
+        { "label": "t:blocks.form.settings.justify_content.options.flex-start", "value": "flex-start" },
+        { "label": "t:blocks.form.settings.justify_content.options.center", "value": "center" },
+        { "label": "t:blocks.form.settings.justify_content.options.flex-end", "value": "flex-end" },
+        { "label": "t:blocks.form.settings.justify_content.options.space-between", "value": "space-between" },
+        { "label": "t:blocks.form.settings.justify_content.options.space-around", "value": "space-around" },
+        { "label": "t:blocks.form.settings.justify_content.options.space-evenly", "value": "space-evenly" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "align_items",
+      "label": "t:blocks.form.settings.align_items.label",
+      "default": "flex-start",
+      "options": [
+        { "label": "t:blocks.form.settings.align_items.options.flex-start", "value": "flex-start" },
+        { "label": "t:blocks.form.settings.align_items.options.center", "value": "center" },
+        { "label": "t:blocks.form.settings.align_items.options.flex-end", "value": "flex-end" },
+        { "label": "t:blocks.form.settings.align_items.options.stretch", "value": "stretch" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.form.settings.submit_btn.header"
+    },
+    {
+      "type": "text",
+      "id": "submit_text",
+      "label": "t:blocks.form.settings.submit_btn.text",
+      "default": "Send"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_form-input"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.form.name",
+      "category": "Form",
+      "blocks": [
+        {
+          "type": "_form-input",
+          "name": "Input"
+        }        
+      ]
+    }
+  ]
+}
+{% endschema %}

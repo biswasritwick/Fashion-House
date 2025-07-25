@@ -1,0 +1,174 @@
+{% render 'button', block: block %}
+
+{% schema %}
+{
+  "name": "Button",
+  "settings": [
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "t:blocks.button.settings.btn_text.label",
+      "default": "Click Me"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "t:blocks.button.settings.btn_link.label"
+    },
+    {
+      "type": "select",
+      "id": "btn_type",
+      "label": "t:blocks.button.settings.btn_type.label",
+      "default": "1",
+      "options": [
+        {
+          "label": "t:blocks.button.settings.btn_type.options.filled",
+          "value": "1"
+        },
+        {
+          "label": "t:blocks.button.settings.btn_type.options.outline",
+          "value": "2"
+        },
+        {
+          "label": "t:blocks.button.settings.btn_type.options.text",
+          "value": "3"
+        }
+      ]
+    },   
+    {
+      "type": "checkbox",
+      "id": "btn_new_tab",
+      "label": "t:blocks.button.settings.btn_new_tab.label",
+      "default": false
+    },
+     {
+      "type": "checkbox",
+      "id": "has_btn_icon",
+      "label": "t:blocks.button.settings.has_btn_icon.label",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "btn_icon",
+      "label": "t:blocks.button.settings.btn_icon.label",
+      "visible_if": "{{ block.settings.has_btn_icon == true }}"
+    },
+    {
+      "type": "select",
+      "id": "btn_icon_position",
+      "label": "t:blocks.button.settings.btn_icon_position.label",
+      "default": "left",
+      "options": [
+        {
+          "label": "t:blocks.button.settings.btn_icon_position.options.left",
+          "value": "left"
+        },
+        {
+          "label": "t:blocks.button.settings.btn_icon_position.options.right",
+          "value": "right"
+        }
+      ],
+       "visible_if": "{{ block.settings.has_btn_icon == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_color",
+      "label": "t:blocks.button.settings.enable_custom_color.label",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:blocks.button.settings.text_color.label",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:blocks.button.settings.accent_color.label",
+      "default": "#000"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_parallax",
+      "label": "t:blocks.button.settings.enable_parallax.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "parallax_opacity",
+      "label": "t:blocks.button.settings.parallax_opacity.label",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "visible_if": "{{ block.settings.enable_parallax == true }}"
+    },
+    {
+      "type": "range",
+      "id": "parallax_amount",
+      "label": "t:blocks.button.settings.parallax_amount.label",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "visible_if": "{{ block.settings.enable_parallax == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "t:blocks.text.settings.enable_animation.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "animation_type",
+      "label": "t:blocks.image.settings.animation_type.label",
+      "default":"slide_up",
+      "options": [
+        {
+          "label": "t:blocks.image.settings.animation_type.options.SlideUp",
+          "value": "slide_up"
+        },
+         {
+          "label": "t:blocks.image.settings.animation_type.options.SlideDown",
+          "value": "slide_down"
+        },
+         {
+          "label": "t:blocks.image.settings.animation_type.options.SlideLeft",
+          "value": "slide_left"
+        },
+         {
+          "label": "t:blocks.image.settings.animation_type.options.SlideRight",
+          "value": "slide_right"
+        },
+         {
+          "label": "t:blocks.image.settings.animation_type.options.ZoomIn",
+          "value": "zoom_in"
+        },
+         {
+          "label": "t:blocks.image.settings.animation_type.options.ZoomOut",
+          "value": "zoom_out"
+        },
+      ],
+      "visible_if": "{{ block.settings.enable_animation == true }}"
+    },
+    { 
+      "type": "range",
+      "id": "animation_delay",
+      "label": "t:blocks.image.settings.animation_delay.label",
+      "min": 0,
+      "max": 20,
+      "step": 0.2,
+      "default":0,
+       "visible_if": "{{ block.settings.enable_animation == true }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.button.name",
+      "category": "General"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,46 @@
+<div class="play-btn" id="{{ block.id }}">
+  {% if block.settings.button_text_active == true %}
+    {% if block.settings.circle_text != blank %}
+      <p class="circle-text-wrap" tabindex="-1">
+        {{ block.settings.circle_text | truncatewords: 10 }}
+        {{ block.settings.circle_text | truncatewords: 10 }}
+        {{ block.settings.circle_text | truncatewords: 10 }}
+      </p>
+    {% else %}
+      {% render 'watchVideo', class: 'svg_watchVideo' %}
+    {% endif %}
+  {% endif %}
+  <button class="video-btn" type="button">
+    {% render 'icon-play-bg', color: section.settings.btn_color %}
+  </button>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.play_btn.name",
+  "settings": [
+    {
+      "type": "text",
+      "label": "t:sections.video-section-2.settings.circle_text.label",
+      "id": "circle_text",
+      "default": "Watch Video"
+    },
+    {
+      "type": "checkbox",
+      "label": "t:sections.video-section-2.settings.button_text_active.label",
+      "id": "button_text_active",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.play_btn.name",
+      "category": "Video",
+      "settings": {
+        "circle_text": "Watch video",
+        "button_text_active": true
+      }
+    }
+  ]
+}
+{% endschema %}

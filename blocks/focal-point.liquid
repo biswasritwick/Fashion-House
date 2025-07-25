@@ -1,0 +1,66 @@
+{% assign product = block.settings.focal_product %}
+<div
+  id="{{ block.id }}"
+  {{ block.shopify_attributes }}
+  class="absolute focal__item"
+  style="top :{{ block.settings.image.presentation.focal_point.y }}%; left :{{ block.settings.image.presentation.focal_point.x }}%;"
+>
+  <div class="focal-point">
+    <a href="{{ product.url }}" rel="nofollow" class="focal-button">
+      <button type="button" tabindex="-1">
+        {% render 'focal-icon' %}
+      </button>
+    </a>
+
+    {%- if block.settings.focal_product != blank -%}
+      <div class="focal-card">
+        <div class="focal-image">
+          {% if product.images != blank %}
+            {{
+              product.images[0]
+              | image_url: width: 300
+              | image_tag: loading: 'lazy', sizes: '200', widths: '165, 360, 535, 750, 1070'
+            }}
+          {% else %}
+            {{ 'product-1' | placeholder_svg_tag: 'focal-placeholder' }}
+          {% endif %}
+        </div>
+        <div class="focal-content">
+          <a href="{{ product.url }}" class="product-title">
+              {{ product.title | truncatewords: 3 }}
+          </a>
+          <p>{{ product.price | money_with_currency }}</p>
+          <a rel="nofollow" href="{{ product.url }}">
+            View Product
+            {% render 'icon-focal-arrow' %}
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.focal-point.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blocks.focal-point.settings.image.label",
+      "info": "t:blocks.focal-point.settings.image.info"
+    },
+    {
+      "type": "product",
+      "id": "focal_product",
+      "label": "t:blocks.focal-point.settings.focal_product.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.focal-point.name",
+      "category": "General"
+    }
+  ]
+}
+{% endschema %}

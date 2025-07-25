@@ -1,0 +1,55 @@
+{%- liquid
+  assign collection = block.settings.collection
+-%}
+
+{%- style -%}
+  #{{ block.id }} {
+      color: {{ block.settings.text_color }};
+        font-family: {{ block.settings.font_family }};
+  }
+{%- endstyle -%}
+
+<p id="{{ block.id }}">
+  {{ collection.description | truncatewords: 25 }}
+</p>
+
+{% schema %}
+{
+  "name": "t:blocks._collection-description.name",
+  "settings": [
+    {
+      "type": "collection",
+      "label": "t:blocks.collection-container.settings.collection",
+      "id": "collection"
+    },
+    {
+      "type": "color",
+      "label": "t:blocks._collection-description.settings.text_color.label",
+      "id": "text_color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "t:blocks._collection-description.settings.font_family.label",
+      "default": "var(--body-font-family)",
+      "options": [
+        {
+          "value": "var(--secondary-h3-font-family)",
+          "label": "t:blocks._collection-description.settings.font_family.options.heading"
+        },
+        {
+          "value": "var(--body-font-family)",
+          "label": "t:blocks._collection-description.settings.font_family.options.paragraph"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks._collection-description.name",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

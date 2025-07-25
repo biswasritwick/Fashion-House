@@ -1,0 +1,234 @@
+{% liquid
+  assign product = block.settings.product
+  assign current_variant = product.selected_or_first_available_variant
+  assign current_selling_plan_allocation = current_variant.selected_selling_plan_allocation
+  if current_selling_plan_allocation == null and current_variant.requires_selling_plan
+    assign current_selling_plan_allocation = current_variant.selling_plan_allocations | first
+  endif
+%}
+
+{% assign enable_selected_option = block.settings.enable_selected_option %}
+<variant-picker
+  id="variant-picker-{{ block.id }}"
+  {{ block.shopify_attributes }}
+  class="{% if enable_selected_option == true %}single__option{% endif %}"
+  data-money-format="{{ shop.money_format }}"
+>
+  <pre style="display: none;" class="product-json">
+      {{ product | json }}
+    </pre>
+  <div class="single-product-options">
+    <input
+      id="{{ block.id }}-product_id"
+      type="hidden"
+      name="id"
+      value="{{ product.selected_or_first_available_variant.id }}"
+    >
+    <input
+      type="hidden"
+      name="selling_plan"
+      value="{{ current_selling_plan_allocation.selling_plan.id | default: '' }}"
+    >
+    {% if product.variants.size > 1 %}
+      <div class="product_option single_options">
+        {% for option in product.options_with_values %}          
+          {% assign selected_option = block.settings.selected_option | handleize %}
+          {% assign current_option = option.name | handleize %}
+          {% case block.settings.option_style %}
+            {% when 'pill' %}
+              <fieldset
+                data-option="{{ forloop.index }}"
+                class="option__field {% if selected_option == current_option and enable_selected_option == true %}active_option{% endif %}"
+              >
+                <legend>
+                  <span>
+                    {{ 'product-template-one.product_option' | t }}
+                    {{ option.name }}
+                  </span>
+                  {% if option.name == 'Size' and product.collections[0].metafields.custom.size_chart.value != blank %}
+                    {% assign size_chart_page = product.collections[0].metafields.custom.size_chart.value %}
+                    <button type="button" class="size_chart_btn">{% render 'icon-size-chart' %} Size Chart</button>
+                    <div id="size_chart-{{ block.id }}" class="size-chart">
+                      <div class="size-chart-modal">
+                        <div class="size-chart-header">
+                          <h3>{{ 'products.product.size_chart' | t | downcase }}</h3>
+                          <button type="button" class="size_chart_close">
+                            {% render 'icon-close-2' %}
+                          </button>
+                        </div>
+                        <div class="size-chart-content">
+                          {{ size_chart_page.content }}
+                        </div>
+                      </div>
+                    </div>
+                  {% endif %}
+                </legend>
+                <div class="product_options">
+                  {% for value in option.values %}
+                    <div
+                      class="product-variant-option {% if value.swatch.color != blank %}product-color{% endif %}"
+                      tabindex="0"
+                    >
+                      <input
+                        {% if option.selected_value == value %}
+                          checked
+                        {% endif %}
+                        type="radio"
+                        name="{{ option.name }}"
+                        value="{{ value }}"
+                        id="{{ block.id }}-{{ option.name | handleize }}-{{ value | handleize }}"
+                      >
+                      <label
+                        for="{{ block.id }}-{{ option.name | handleize }}-{{ value | handleize }}"
+                        {% if block.settings.enable_swatch == true and value.swatch.color != blank %}
+                          class="color_label"
+                        {% endif %}
+                      >
+                        {% if block.settings.enable_swatch == true and value.swatch.color != blank %}
+                          <div
+                            class="label-inner"
+                            style="background-color:{{ value.swatch.color }};"
+                          >
+                            {{ value }}
+                          </div>
+                        {% else %}
+                          {{ value }}
+                        {% endif %}
+                      </label>
+                    </div>
+                  {% endfor %}
+                </div>
+              </fieldset>
+
+            {% when 'dropdown' %}
+              <div class="option__field single-prodcut-dropdown {% if selected_option == current_option and enable_selected_option == true %}active_option{% endif %}">
+                <legend>
+                  {{ 'product-template-one.single-prodcut-dropdown' | t -}}
+                  {{- option.name }}
+                </legend>
+                <select class="product-variant-dropdown product_options">
+                  {% for value in option.values %}
+                    <option
+                      class="product-variant-option {% if value.swatch.color != blank %}product-color{% endif %}"
+                      {% if option.selected_value == value %}
+                        selected="true"
+                      {% endif -%}
+                      name="{{ option.name }}"
+                      value="{{ value }}"
+                      id="{{ block.id }}-{{ option.name | handleize }}-{{ value | handleize }}"
+                    >
+                      {{ value }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% else %}
+
+          {% endcase %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if product.requires_selling_plan %}
+      <fieldset class="selling-plan-fieldset" data-product="{{ product | json }}">
+        <legend>{{ 'products.product.selling_plan.legend' | t }}</legend>
+        <div class="product_option">
+          <div class="options">
+            <input type="radio" name="purchase_option">
+            {{ 'products.product.selling_plan.one_time_purchase' | t }}
+            {% for group in product.selling_plan_groups %}
+              <div class="product-variant-option ">
+                <input type="radio" name="purchase_option"> {{ group.name }}
+                {% for option in group.options %}
+                  <label>{{ option.name }}</label>
+                  <select data-position="{{ option.position }}">
+                    {% for value in option.values %}
+                      <option>{{ value }}</option>
+                    {% endfor %}
+                  </select>
+                {% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </fieldset>
+    {% endif %}
+  </div>
+
+  <select
+    name="id"
+    class="hidden product-variant-select"
+    id="{{ block.id }}-variant_select"
+  >
+    {% for variant in product.variants %}
+      <option
+        value="{{ variant.id }}"
+        {% if variant == product.selected_or_first_available_variant %}
+          selected="selected"
+        {% endif %}
+        class="{% if variant.available == true %}available{% endif %}"
+      >
+        {{ variant.title }} - {{ variant.price | money }}
+      </option>
+    {% endfor %}
+  </select>
+</variant-picker>
+
+{% schema %}
+{
+  "name": "t:blocks._variant-picker.name",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:blocks._variant-picker.settings.product"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_swatch",
+      "label": "t:sections.product-information.blocks.options.enable_swatch",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "option_style",
+      "label": "t:sections.product-information.blocks.options.settings.option_style.label",
+      "default": "pill",
+      "options": [
+        {
+          "label": "t:sections.product-information.blocks.options.settings.option_style.options.pill.label",
+          "value": "pill"
+        },
+        {
+          "label": "t:sections.product-information.blocks.options.settings.option_style.options.dropdown.label",
+          "value": "dropdown"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_selected_option",
+      "label": "t:sections.product-information.blocks.enable_selected_option.label",
+      "default": false,
+      "info": "t:sections.product-information.blocks.enable_selected_option.info"
+    },
+    {
+      "type": "text",
+      "id": "selected_option",
+      "label": "t:sections.product-information.blocks.selected_option.label",
+      "placeholder": "Size, Color, Fragrance, etc.",
+      "info": "t:sections.product-information.blocks.selected_option.info",
+      "visible_if": "{{ block.settings.enable_selected_option == true }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks._variant-picker.name",
+      "category": "Product",
+      "settings": {
+        "product": "{{ closest.product }}"
+      }
+    }
+  ]
+}
+{% endschema %}

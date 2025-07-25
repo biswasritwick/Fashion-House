@@ -1,0 +1,37 @@
+<div class="footer-menu-block">
+  {% if block.settings.footer_menu_title != blank %}
+    {{ block.settings.footer_menu_title }}
+  {% endif %}
+  {% assign collection = collections['all'] %}
+  <ul class="site-footer_linklist">
+    {% for tag in collection.tags, limit: block.settings.item_limit %}
+      <li class="site-footer_linklist-item fadeIn">
+        <a href="{{ collection.url }}" rel="nofollow">
+          {{ tag | escape }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+{% schema %}
+{
+  "name": "t:blocks.footer.menu_tags.name",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "footer_menu_title",
+      "label": "t:blocks.footer.collection_menu.settings.menu_title",
+      "default": "<p>Shop</p>"
+    },
+    {
+      "type": "range",
+      "id": "item_limit",
+      "label": "t:blocks.footer.menu_tags.item_limit",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default":3
+    }
+  ]
+}
+{% endschema %}

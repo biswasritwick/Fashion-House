@@ -1,0 +1,134 @@
+<div 
+id="custom-liquid-{{ block.id }}"
+{% if block.settings.enable_animation == true %}
+  data-animation-main="true"
+  data-animation-type="{{ block.settings.animation_type }}"
+  data-animation-delay="{{ block.settings.animation_delay }}"
+{% endif %}
+>
+  {{ block.settings.custom_liquid }}
+</div>
+
+{% style %}
+  #custom-liquid-{{ block.id }} {
+    display: {{ block.settings.element_style }};
+    {% if block.settings.enable_padding %}
+      padding-top: {{ block.settings.padding_top | default: 0 }}px;
+      padding-bottom: {{ block.settings.padding_bottom | default: 0 }}px;
+    {% endif %}
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "t:blocks.liquid.name",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "custom_liquid",
+      "label": "t:blocks.liquid.settings.custom_liquid.label"
+    },
+    {
+      "type": "select",
+      "id": "element_style",
+      "label": "t:blocks.liquid.settings.element_style.label",
+      "default": "block",
+      "options": [
+        {
+          "label": "t:blocks.liquid.settings.element_style.options.block",
+          "value": "block"
+        },
+        {
+          "label": "t:blocks.liquid.settings.element_style.options.inline",
+          "value": "inline-block"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_padding",
+      "label": "t:blocks.padding-enable.name",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:blocks.padding-enable.settings.padding_top.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ block.settings.enable_padding == true }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:blocks.padding-enable.settings.padding_bottom.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ block.settings.enable_padding == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "t:blocks.text.settings.enable_animation.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "animation_type",
+      "label": "t:blocks.image.settings.animation_type.label",
+      "default": "slide_up",
+      "options": [
+        {
+          "label": "t:blocks.image.settings.animation_type.options.SlideUp",
+
+          "value": "slide_up"
+        },
+        {
+          "label": "t:blocks.image.settings.animation_type.options.SlideDown",
+
+          "value": "slide_down"
+        },
+        {
+          "label": "t:blocks.image.settings.animation_type.options.SlideLeft",
+          "value": "slide_left"
+        },
+        {
+          "label": "t:blocks.image.settings.animation_type.options.SlideRight",
+          "value": "slide_right"
+        },
+        {
+          "label": "t:blocks.image.settings.animation_type.options.ZoomIn",
+          "value": "zoom_in"
+        },
+        {
+          "label": "t:blocks.image.settings.animation_type.options.ZoomOut",
+          "value": "zoom_out"
+        }
+      ],
+      "visible_if": "{{ block.settings.enable_animation == true }}"
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "t:blocks.image.settings.animation_delay.label",
+      "min": 0,
+      "max": 20,
+      "step": 0.2,
+      "default": 0,
+       "visible_if": "{{ block.settings.enable_animation == true }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.liquid.name",
+      "category": "General"
+    }
+  ]
+}
+{% endschema %}

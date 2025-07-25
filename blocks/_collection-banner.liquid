@@ -1,0 +1,169 @@
+{% assign collection = block.settings.collection %}
+{% liquid
+  if collection != blank and collection.image != blank
+    assign banner_image = collection.image
+  elsif block.settings.banner_image != blank
+    assign banner_image = block.settings.banner_image
+  else
+    assign banner_image = null
+    endif
+%}
+{% style %}
+  #{{ block.id }}-collection-banner img{
+    object-position: {{ block.settings.collection_banner_position }}; 
+    min-height:{{ block.settings.collection_banner_height }}px;
+  }
+{% endstyle %}
+<div
+  class="collection-banner"
+  id="{{ block.id }}-collection-banner"
+  style="min-height:{{ block.settings.collection_banner_height }}px;"
+  {{ block.shopify_attributes }}
+>
+  {% if banner_image != blank %}
+    {{ banner_image |  image_url: width: banner_image.width, height: banner_image.height | image_tag: class:'collection_banner_img' }}
+  {% else %}
+    <div class="placeholder-background">
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+  {% endif %}
+  <div
+    class="banner-overlay"
+    style="background-color:{{ block.settings.banner_overlay_color }};opacity:calc({{ block.settings.banner_overlay_opacity }}/10);"
+  ></div>
+  <div class="{%- if block.settings.layout == 'box' -%}container{% elsif block.settings.layout == "full_width" %}container-fluid{% else %}{% endif %}">
+    {% if collection != blank and collection.title != blank %}
+    <div class="coll-banner">
+      <div class="banner-inner">
+        <div class="left">
+          <h3 style="color:{{ block.settings.banner_text_color }}; text-transform: lowercase;">
+            {{ collection.title }}
+          </h3>
+        </div>
+        <div class="right">
+          <p style="color:{{ block.settings.banner_text_color }};">
+            {{ collection.description | truncate: 120 }}
+          </p>
+        </div>
+      </div>
+    </div>
+    {% else %}
+     <h3 style="color:{{ block.settings.banner_text_color }};">
+            {{ "products.all_products" | t }}
+          </h3>
+        {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.collection-banner.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:blocks.general.layout.label",
+      "default": "box",
+      "options": [
+        {
+          "value": "box",
+          "label": "t:blocks.general.layout.options.box"
+        },
+        {
+          "value": "full_width",
+          "label": "t:blocks.general.layout.options.full_width"
+        }
+      ]
+    },
+    {
+        "type": "collection",
+        "id": "collection",
+        "label": "t:blocks.collection-banner.settings.collection"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.collection-banner.headers.banner"
+    },
+    {
+      "type": "color",
+      "label": "t:sections.template-collection.blocks.collection_banner.settings.banner_overlay_color.label",
+      "id": "banner_overlay_color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "label": "t:sections.template-collection.blocks.collection_banner.settings.banner_text_color.label",
+      "id": "banner_text_color",
+      "default": "#fff"
+    },
+    {
+      "type": "range",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1,
+      "id": "banner_overlay_opacity",
+      "label": "t:sections.template-collection.blocks.collection_banner.settings.banner_overlay_opacity.label"
+    },
+    {
+      "type": "range",
+      "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_height.label",
+      "id": "collection_banner_height",
+      "default": 300,
+      "max": 700,
+      "min": 0,
+      "step": 50,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "collection_banner_position",
+      "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.label",
+      "default": "center center",
+      "options": [
+        {
+          "value": "left top",
+          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.left_top.label"
+        },
+        {
+          "value": "right top",
+          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.right_top.label"
+        },
+        {
+          "value": "center top",
+          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.center_top.label"
+        },
+        {
+          "value": "left bottom",
+          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.left_bottom.label"
+        },
+        {
+          "value": "right bottom",
+          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.right_bottom.label"
+        },
+        {
+          "value": "center bottom",
+          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.center_bottom.label"
+        },
+        {
+          "value": "left center",
+          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.left_center.label"
+        },
+        {
+          "value": "right center",
+          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.right_center.label"
+        },
+        {
+          "value": "center center",
+          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.center_center.label"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "t:sections.template-collection.blocks.collection_banner.settings.banner_image.label"
+    }
+  ]
+}
+{% endschema %}

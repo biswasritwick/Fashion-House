@@ -1,0 +1,32 @@
+<div class="footer-menu-block">
+  {% if block.settings.footer_menu_title != blank %}
+    {{ block.settings.footer_menu_title }}
+  {% endif %}
+  <ul class="site-footer_linklist" id="{{ block.id }}">
+    {% for collection in block.settings.collection_list %}
+      <li class="site-footer_linklist-item fadeIn">
+        <a href="{{ collection.url }}" rel="nofollow">
+          {{ collection.title | escape }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+{% schema %}
+{
+  "name": "t:blocks.footer.collection_menu.name",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "footer_menu_title",
+      "label": "t:blocks.footer.collection_menu.settings.menu_title",
+      "default": "<p>Collections</p>"
+    },
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "t:blocks.footer.collection_menu.settings.collection_list"
+    }
+  ]
+}
+{% endschema %}

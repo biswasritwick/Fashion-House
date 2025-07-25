@@ -1,0 +1,63 @@
+{%- liquid
+  assign collection = block.settings.collection
+-%}
+{%- style -%}
+  #{{ block.id }} {
+      color: {{ block.settings.text_color }};
+      font-family: {{ block.settings.font_family }};
+          font-weight: 400 !important;
+  }
+    #{{ block.id }} a {
+      color: {{ block.settings.text_color }};
+      font-family: {{ block.settings.font_family }};
+          font-weight: 400 !important;
+  }
+
+{%- endstyle -%}
+
+
+<h3 id="{{ block.id }}">
+  <a rel="nofollow" href="{{ collection.url }}">{{ collection.title }}</a>
+</h3>
+
+{% schema %}
+{
+  "name": "t:blocks.collection-title.name",
+  "settings": [
+    {
+      "type": "collection",
+      "label": "t:blocks.collection-title.settings.collection.label",
+      "id": "collection"
+    },
+    {
+      "type": "color",
+      "label": "t:blocks.collection-title.settings.text_color.label",
+      "id": "text_color",
+      "default": "#7d8f69"
+    },
+      {
+      "type": "select",
+      "id": "font_family",
+      "label": "t:blocks.collection-title.settings.font_family.label",
+      "default": "var(--secondary-h3-font-family)",
+      "options": [
+        {
+          "value": "var(--secondary-h3-font-family)",
+          "label": "t:blocks.collection-title.settings.font_family.options.Heading"
+        },
+        {
+          "value": "var(--body-font-family)",
+          "label": "t:blocks.collection-title.settings.font_family.options.Paragraph"
+        }
+      ]
+    },
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.collection-title.name",
+      "category": "Collection",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

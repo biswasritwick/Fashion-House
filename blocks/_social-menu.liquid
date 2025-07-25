@@ -1,0 +1,54 @@
+<div class="footer-menu-block">
+  {% if block.settings.footer_menu_title != blank %}
+    {{ block.settings.footer_menu_title }}
+  {% endif %}
+  <ul class="site-footer_linklist">
+    {%- if settings.social_instagram_link != blank -%}
+      <li class="site-footer_linklist-item">
+        <a href="{{ settings.social_instagram_link }}" target="_blank" rel="nofollow">
+          {{ 'footer.social_links.ig' | t }}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_facebook_link != blank -%}
+      <li class="site-footer_linklist-item">
+        <a href="{{ settings.social_facebook_link }}" target="_blank" rel="nofollow">
+          {{ 'footer.social_links.fb' | t }}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_twitter_link != blank -%}
+      <li class="site-footer_linklist-item">
+        <a href="{{ settings.social_twitter_link }}" target="_blank" rel="nofollow">
+          {{ 'footer.social_links.tweet' | t }}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_pinterest_link != blank -%}
+      <li class="site-footer_linklist-item">
+        <a href="{{ settings.social_pinterest_link }}" target="_blank" rel="nofollow">
+          {{ 'footer.social_links.pin' | t }}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_tiktok_link != blank -%}
+      <li class="site-footer_linklist-item">
+        <a href="{{ settings.social_tiktok_link }}" target="_blank" rel="nofollow">
+          {{ 'footer.social_links.tiktok' | t }}
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>
+</div>
+{% schema %}
+{
+  "name": "t:blocks.footer.social_menu.name",
+  "settings": [
+    {
+    "type": "richtext",
+    "id": "footer_menu_title",
+    "label": "t:blocks.footer.collection_menu.settings.menu_title"
+    }
+  ]
+}
+{% endschema %}

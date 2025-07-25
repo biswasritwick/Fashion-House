@@ -1,0 +1,95 @@
+<link rel="stylesheet" href="{{ 'main-blog.css' | asset_url }}">
+
+{%- liquid
+  assign article = block.settings.article
+-%}
+
+{% style %}
+  {% if block.settings.show_author == true %}
+    span.circle-divider {
+      border-right: 1px solid var(--secondary-theme-color);
+      padding-right: 6px;
+    }
+  {% endif %}
+{% endstyle %}
+
+<div
+  id="{{ block.id }}"
+  {{ block.shopify_attributes }}
+  class="{% if settings.enable_animation %}scrollmagic-element{% endif %}"
+>
+  <div class="blog-box {% if settings.enable_animation %}scrollmagic-element{% endif %}">
+    <div class="blog-box-content">
+      {% content_for 'blocks', closest.article: article %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.blog-card.name",
+  "settings": [
+    {
+      "type": "article",
+      "label": "t:blocks.blog-card.settings.article",
+      "id": "article"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "t:blocks.blog-card.settings.show_date.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:blocks.blog-card.settings.show_author.label"
+    }
+  ],
+  "blocks": [
+    { "type": "@theme" },
+    { "type": "@app" },
+    { "type": "_article-content" },
+    { "type": "_article-info" },
+    { "type": "_article-link" }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.blog-card.name",
+      "category": "Blog",
+      "blocks": [
+        {
+          "type": "article-image",
+          "settings": {
+            "article": "{{ closest.article }}"
+          }
+        },
+        {
+          "type": "article-title",
+          "settings": {
+            "article": "{{ closest.article }}",
+            "enable_link": true
+          }
+        },
+        {
+          "type": "_article-content",
+          "settings": {
+            "article": "{{ closest.article }}"
+          }
+        },
+        {
+          "type": "_article-link",
+          "settings": {
+            "article": "{{ closest.article }}"
+          }
+        },
+        {
+          "type": "_article-info",
+          "settings": {
+            "article": "{{ closest.article }}"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

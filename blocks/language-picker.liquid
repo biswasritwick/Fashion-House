@@ -1,0 +1,35 @@
+  <div id="{{ block.id }}">
+    {% form 'localization', class: 'currencyFooter' %}
+      <div class="select-wrap">
+        <select name="language_code" aria-label="Language picker">
+          {% for language in localization.available_languages %}
+            <option
+              value="{{ language.iso_code }}"
+              {%- if language == localization.language %}
+                selected="selected"
+              {% endif %}
+            >
+              {{ language.endonym_name }}
+            </option>
+          {% endfor %}
+        </select>   
+      </div>
+    {% endform %}
+  </div>
+
+{% schema %}
+{
+  "name": "t:blocks.language-picker.name",
+  "settings": []
+}
+{% endschema %}
+
+<script defer>
+  let form = document.querySelector('#{{ block.id }} form');
+  if (form) {
+    let select = form.querySelector('select');
+    select.addEventListener('change', (e) => {
+      form.submit();
+    });
+  }
+</script>

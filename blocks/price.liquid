@@ -1,0 +1,271 @@
+{% liquid
+  assign product = block.settings.product
+  assign selected_variant = product.selected_or_first_available_variant
+%}
+
+{% style %}
+      #product-price-{{ block.id }} {
+          {% if block.settings.element_style == 'inline' %}
+              display: inline-block;
+          {% else %}
+              display: block;
+          {% endif %}
+      }
+      #product-price-{{ block.id }} *:not(.unit-price,.unitprice) {
+          color: {{ block.settings.text_color }};
+          text-align: {{ block.settings.text_alignment }};
+          font-size: {{ block.settings.font_size }};
+          font-family: {{ block.settings.font_family }};
+          font-weight: {{ block.settings.font_weight }};
+          letter-spacing: {{ block.settings.letter_spacing | divided_by: 10 }}em;
+          line-height: {{ block.settings.line_height }};
+          white-space: nowrap;
+      }
+       #product-price-{{ block.id }} .product-compare-price > *,
+      #product-price-{{ block.id }} .product-compare-price{
+          font-size: 14px !important;
+          font-weight: 400 !important;
+          opacity: 0.8 !important;
+          text-decoration: line-through !important;
+      }
+
+{% endstyle %}
+
+<div class="price" id="product-price-{{ block.id }}" role="region" aria-label="Product price information">
+  <div class="price-wrap {% if settings.enable_animation %}scrollmagic-element-fade-in-up-4{% endif %}">
+    <p class="product-price" aria-live="polite" aria-atomic="true" aria-label="Current price">
+      {{ product.price | money_with_currency }}
+    </p>
+    {% if product.compare_at_price %}
+      <p class="product-compare-price" aria-label="Original price">
+        <s>{{ product.compare_at_price_max | money_with_currency }}</s>
+      </p>
+    {% endif %}
+  </div>
+  {% if block.settings.show_unit_price == true
+    and product.selected_or_first_available_variant.unit_price_measurement != blank
+  %}
+    <div class="unitprice" aria-label="Unit price">
+      <span class="unit-price">
+        {{ product.selected_or_first_available_variant.unit_price | money -}}
+      </span>
+      &nbsp;/ per
+      {%- if product.selected_or_first_available_variant.unit_price_measurement.reference_value != 1 -%}
+        {{- product.selected_or_first_available_variant.unit_price_measurement.reference_value -}}
+      {%- endif -%}
+      {{ product.selected_or_first_available_variant.unit_price_measurement.reference_unit }}
+    </div>
+  {% endif %}
+
+  {% if block.settings.show_tax_info == true and cart.taxes_included %}
+    <div class="tax-note" aria-label="Tax and shipping information">
+      {%- if cart.duties_included and cart.taxes_included -%}
+        {{ 'content.duties_and_taxes_included' | t }}
+      {%- elsif cart.taxes_included -%}
+        {{ 'content.taxes_included' | t }}
+      {%- elsif cart.duties_included -%}
+        {{ 'content.duties_included' | t }}
+      {%- endif -%}
+
+      {%- if shop.shipping_policy.body != blank -%}
+        {{ 'content.shipping_policy' | t }}
+      {%- endif -%}
+    </div>
+  {% endif %}
+
+  {%- if selected_variant != blank and block.settings.show_installments == true -%}
+    <div class="installments" aria-label="Installment payment options">
+      {%- assign product_form_installment_id = 'product-form-installment-' | append: block.id -%}
+      {%- form 'product', product, id: product_form_installment_id, class: 'payment-terms' -%}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ selected_variant.id }}"
+        >
+        {{ form | payment_terms }}
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product-price.name",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:blocks.product-price.settings.product"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_unit_price",
+      "label": "t:blocks.product-price.settings.show_unit_price",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tax_info",
+      "label": "t:blocks.product-price.settings.show_tax_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_installments",
+      "label": "t:blocks.product-price.settings.show_installments",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:blocks.text.settings.text_color.label",
+      "default": "#253237"
+    },
+    {
+      "type": "radio",
+      "id": "element_style",
+      "label": "t:blocks.text.settings.element_style.label",
+      "default": "block",
+      "options": [
+        {
+          "label": "t:blocks.text.settings.element_style.options.block",
+          "value": "block"
+        },
+        {
+          "label": "t:blocks.text.settings.element_style.options.inline",
+          "value": "inline"
+        }
+      ]
+    },
+    {
+      "type": "radio",
+      "id": "text_alignment",
+      "label": "t:blocks.text.settings.text_alignment.label",
+      "default": "left",
+      "options": [
+        {
+          "label": "t:blocks.text.settings.text_alignment.options.left",
+          "value": "left"
+        },
+        {
+          "label": "t:blocks.text.settings.text_alignment.options.center",
+          "value": "center"
+        },
+        {
+          "label": "t:blocks.text.settings.text_alignment.options.right",
+          "value": "right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "text_case",
+      "label": "t:blocks.text.settings.text_case.label",
+      "default": "none",
+      "options": [
+        { "label": "t:blocks.text.settings.text_case.options.none", "value": "none" },
+        { "label": "t:blocks.text.settings.text_case.options.uppercase", "value": "uppercase" },
+        { "label": "t:blocks.text.settings.text_case.options.lowercase", "value": "lowercase" },
+        { "label": "t:blocks.text.settings.text_case.options.capitalize", "value": "capitalize" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "t:blocks.text.settings.letter_spacing.label",
+      "default": 0,
+      "min": -5,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "line_height",
+      "label": "t:blocks.text.settings.line_height.label",
+      "default": 1.5,
+      "min": 1,
+      "max": 3,
+      "step": 0.1
+    },
+    {
+      "type": "range",
+      "id": "font_weight",
+      "label": "t:blocks.text.settings.font_weight.label",
+      "default": 400,
+      "min": 100,
+      "max": 900,
+      "step": 100
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "t:blocks.text.settings.font_size.label",
+      "default": "var(--secondary-h5-font-size)",
+      "options": [
+        {
+          "value": "var(--secondary-h1-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h1"
+        },
+        {
+          "value": "var(--secondary-h2-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h2"
+        },
+        {
+          "value": "var(--secondary-h3-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h3"
+        },
+        {
+          "value": "var(--secondary-h4-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h4"
+        },
+        {
+          "value": "var(--secondary-h5-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h5"
+        },
+        {
+          "value": "var(--primary-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.paragraph"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "t:blocks.text.settings.font_family.label",
+      "default": "var(--primary-font-family)",
+      "options": [
+        {
+          "value": "var(--secondary-h1-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.h1"
+        },
+        {
+          "value": "var(--secondary-h2-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.h2"
+        },
+        {
+          "value": "var(--secondary-h3-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.h3"
+        },
+        {
+          "value": "var(--secondary-h4-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.h4"
+        },
+        {
+          "value": "var(--secondary-h5-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.h5"
+        },
+        {
+          "value": "var(--primary-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.paragraph"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.product-price.name",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

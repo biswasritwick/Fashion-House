@@ -1,0 +1,73 @@
+{%- liquid
+  assign collection = block.settings.collection
+-%}
+{%- style -%}
+  #{{ block.id }} .text-btn {
+    {% if block.settings.enable_url ==true %}
+      display: inline-block;
+      cursor: pointer;
+    {% else %}
+      display: none;
+      {% endif %}
+    }
+{%- endstyle -%}
+
+<div class="col-list-innerwrap" id="{{ block.id }}">
+  <div class="collection-block collection-block-{{ block.id }} ">
+    {% content_for 'blocks', closest.collection: collection %}
+    <div class="collections-wrapper">
+      <div class="text-btn {% if settings.enable_animation %}scrollmagic-element-fade-in-up-4{% endif %}">
+        <a rel="nofollow" href="{{ collection.url }}" class="animate-btn">
+          {{- 'collections.general.button' | t }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.collection-card.name",
+  "class": "col-list-wrap",
+  "settings": [
+    {
+      "type": "collection",
+      "label": "t:blocks.collection-card.settings.collection",
+      "id": "collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_url",
+      "label": "t:blocks.collection-card.settings.enable_url",
+      "default": true
+    }
+  ],
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }, { "type": "_collection-description" }],
+  "presets": [
+    {
+      "name": "t:blocks.collection-card.name",
+      "category": "Collection",
+      "blocks": [
+        {
+          "type": "collection-image",
+          "settings": {
+            "collection": "{{ closest.collection }}"
+          }
+        },
+        {
+          "type": "collection-title",
+          "settings": {
+            "collection": "{{ closest.collection }}"
+          }
+        },
+        {
+          "type": "_collection-description",
+          "settings": {
+            "collection": "{{ closest.collection }}"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

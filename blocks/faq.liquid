@@ -1,0 +1,122 @@
+<link rel="stylesheet" href="{{ 'faq-home.css' | asset_url }}">
+{%- style -%}
+  {% if block.settings.enable_padding %}
+    #{{ block.id }} button{
+      padding: {{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;
+    }
+    #{{ block.id }} .accordion-content {
+      padding-right: {{ block.settings.padding_right }}px;
+      padding-left: {{ block.settings.padding_left }}px;
+    }
+    #{{ block.id }} .accordion-content.active {
+      padding-top: {{ block.settings.padding_top }}px;
+      padding-bottom: {{ block.settings.padding_bottom }}px;
+    }
+    {% endif %}
+{%- endstyle -%}
+
+<faq-item class="faq-item accordion-section" id="{{ block.id }}">
+    <div class="faq-div">
+      <div class="faq-inner">
+        <div class="faq-title">
+          {% render 'icon-arrow-long', class: 'svg-left' %}
+          <h3 style="font-size:{{ block.settings.faq_title_size }}px;">
+            {{ block.settings.faq_title }}
+          </h3>
+          {% render 'icon-arrow-long', class: 'svg-right' %}
+        </div>
+        <div class="faq-content ">
+          {% content_for 'blocks' %}
+        </div>
+      </div>
+    </div>
+
+</faq-item>
+
+{% schema %}
+{
+  "name": "t:blocks.faq.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "faq_title",
+      "label": "t:sections.main-faq.blocks.accordion.settings.faq_title",
+      "default": "Where can I view my orders ?"
+    },
+    {
+        "type": "range",
+        "id": "faq_title_size",
+        "label": "t:sections.main-faq.blocks.accordion.settings.faq_title_size",
+        "min": 20,
+        "max": 140,
+        "step": 2,
+        "unit": "px",
+        "default": 56
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_padding",
+      "label": "t:blocks.padding-enable.name",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:blocks.padding-enable.settings.padding_top.label",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "visible_if": "{{ section.settings.enable_padding == true }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:blocks.padding-enable.settings.padding_bottom.label",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "visible_if": "{{ section.settings.enable_padding == true }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "t:blocks.padding-enable.settings.padding_left.label",
+      "default": 80,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "visible_if": "{{ section.settings.enable_padding == true }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "t:blocks.padding-enable.settings.padding_right.label",
+      "default": 80,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "visible_if": "{{ section.settings.enable_padding == true }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.faq.name",
+      "category": "General"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+{%- liquid
+ assign article = block.settings.article
+-%}
+
+<div class="text-btn {% if settings.enable_animation %}scrollmagic-element-fade-in-up-5{% endif %}">
+  <a href="{{ article.url }}" rel="nofollow" class="animate-btn" style="color: {{ block.settings.text_color }};">
+    {{- 'main_blog.article_link' | t }}
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.article-link.name",
+  "settings": [
+    {
+      "type": "article",
+      "id": "article",
+      "label": "t:blocks.article-link.settings.article"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:blocks.article-content.settings.color.label",
+      "default": "#5A9DE5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.article-link.name",
+      "category": "Blog",
+      "settings": {
+        "article": "{{ closest.article }}"
+      }
+    }
+  ]
+}
+{% endschema %}

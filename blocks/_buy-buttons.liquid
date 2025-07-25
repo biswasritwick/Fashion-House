@@ -1,0 +1,102 @@
+{% liquid
+  assign product = block.settings.product
+  assign section = section.id
+  assign variant = product.selected_or_first_available_variant
+%}
+
+<buy-buttons class="buy-buttons single-product-purchase" id="{{ block.id }}" {{ block.shopify_attributes }}>
+  {%- liquid
+    assign gift_card_recipient_feature_active = false
+    if block.settings.gift_card_recipient and product.gift_card?
+      assign gift_card_recipient_feature_active = true
+    endif
+
+    assign show_dynamic_checkout = false
+    if gift_card_recipient_feature_active == false
+      assign show_dynamic_checkout = true
+    endif
+  %}
+  {%- if gift_card_recipient_feature_active -%}
+    {%- render 'gift-card-recipient-form', product: product, section: section -%}
+  {%- endif -%}
+  <div
+    class="button-wrap {% if settings.enable_animation %}scrollmagic-element-fade-in-up-5{% endif %}"
+    {% if settings.cart_settings == 'page' %}
+      data-cart="page"
+    {% endif %}
+  >
+    <button
+      class="product-add theme-btn theme-btn2"
+      type="submit"
+      {% if variant.available != true %}
+        disabled
+      {% endif %}
+      tabindex="0"
+    >
+      <div class="btn-overlay"></div>
+      <div class="btn-text">
+        {% if variant.available == true %}
+          {{ 'featured_product.button_label.addtocart' | t }}
+        {% else %}
+          {{ 'product-template-one.btn-text' | t }}
+        {% endif %}
+      </div>
+      {% render 'loader' %}
+    </button>
+    {%- if show_dynamic_checkout -%}
+      <button
+        class="product-buy theme-btn primary-btn"
+        type="submit"
+        id="{{ block.id }}-buy_now"
+        {% if variant.available != true %}
+          disabled
+        {% endif %}
+      >
+        <span class="btn-bg"></span>
+        <span class="btn-text">
+          {% if variant.available == true %}
+            {{- 'featured_product.button_label.buynow' | t -}}
+          {% else %}
+            {{ 'product-template-one.btn-text' | t }}
+          {% endif -%}
+        </span>
+        {% render 'loader' %}
+      </button>
+    {% endif %}
+
+    {% if additional_checkout_buttons %}
+      <div class="additional-checkout-buttons {% if variant.available != true %} disabled {% endif %}">
+        {{ content_for_additional_checkout_buttons }}
+      </div>
+    {% endif %}
+  </div>
+</buy-buttons>
+
+{% schema %}
+{
+  "name": "t:blocks.buy-buttons.name",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:blocks.buy-buttons.settings.product"
+    },
+    {
+      "type": "checkbox",
+      "id": "gift_card_recipient",
+      "label": "t:sections.product-information.blocks.payment.settings.gift_card_recipient.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.buy-buttons.name",
+      "category": "Product",
+      "settings": {
+        "product": "{{ closest.product }}",
+        "gift_card_recipient": true
+      }
+    }
+  ]
+}
+{% endschema %}
