@@ -1,0 +1,10 @@
+<div class="product_item_main relative group/product-item h-fit"
+  data-id="{{ product.id }}"
+  {% if product.selected_or_first_available_variant.featured_image.src != blank %}
+    data-slider="true"
+  {% endif %}
+>
+  {% form 'product', product %}
+    {{ children }}
+  {%- endform -%}
+</div>

@@ -81,27 +81,27 @@
     <div
       class="flex-content"
       style="
-            display:{{ section.settings.display_condition }};
-            {% if section.settings.display_condition == 'grid' %}
-            grid-template-columns: repeat({{ section.settings.columns_number }}, minmax(0, 1fr));
-            gap:{{ section.settings.gapY }}px {{ section.settings.gapX }}px;
-             align-content:{{ section.settings.align_content }};
-            {% else %}
-            flex-direction:{{ section.settings.flex_direction }};
-            flex-wrap:{{ section.settings.flex_wrap }};
-            justify-content:{{ section.settings.justify_content }};
-            align-items:{{ section.settings.align_items }};
-            gap:{{ section.settings.gap }}px;
-            {% endif %}
+        display:{{ section.settings.display_condition }};
+        {% if section.settings.display_condition == 'grid' %}
+        grid-template-columns: repeat({{ section.settings.columns_number }}, minmax(0, 1fr));
+        gap:{{ section.settings.gapY }}px {{ section.settings.gapX }}px;
+         align-content:{{ section.settings.align_content }};
+        {% else %}
+        flex-direction:{{ section.settings.flex_direction }};
+        flex-wrap:{{ section.settings.flex_wrap }};
+        justify-content:{{ section.settings.justify_content }};
+        align-items:{{ section.settings.align_items }};
+        gap:{{ section.settings.gap }}px;
+        {% endif %}
         {% if section.settings.enable_padding == true %}
          padding:{{ section.settings.padding_top }}px {{ section.settings.padding_right }}px {{ section.settings.padding_bottom }}px {{ section.settings.padding_left }}px;
         {% endif %}
         {% if section.settings.enable_margin == true %}
-            margin:{{ section.settings.margin_top }}px {{ section.settings.margin_right }}px {{ section.settings.margin_bottom }}px {{ section.settings.margin_left }}px;
+        margin:{{ section.settings.margin_top }}px {{ section.settings.margin_right }}px {{ section.settings.margin_bottom }}px {{ section.settings.margin_left }}px;
         {% endif %}
-            border:{{ section.settings.border_width }}px {{ section.settings.border_style }} {{ section.settings.border_color }};
-            border-radius:{{ section.settings.border_radius }}px;
-             z-index:20;
+        border:{{ section.settings.border_width }}px {{ section.settings.border_style }} {{ section.settings.border_color }};
+        border-radius:{{ section.settings.border_radius }}px;
+        z-index:20;
       "
     >
       {% content_for 'blocks' %}
@@ -370,7 +370,7 @@
         },
         {
           "label": "t:blocks.container.settings.min_height.options.section_xl",
-          "value": "700px"
+          "value": "750px"
         },
         {
           "label": "t:blocks.container.settings.min_height.options.full",

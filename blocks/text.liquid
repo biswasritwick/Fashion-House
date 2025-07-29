@@ -47,6 +47,11 @@
    color: {{ block.settings.text_color }};
    text-align: {{ block.settings.text_alignment }};
    }
+   #{{ block.id }}.text_el > * i{
+    display:block;
+      font-style: italic;
+       font-family: var(--header-font-family) !important;
+   }
 {% endstyle %}
 
 {% schema %}
@@ -63,7 +68,7 @@
       "type": "color",
       "id": "text_color",
       "label": "t:blocks.text.settings.text_color.label",
-      "default": "#253237"
+      "default": "#042f2e"
     },
     {
       "type": "range",
@@ -181,35 +186,31 @@
       "type": "select",
       "id": "font_size",
       "label": "t:blocks.text.settings.font_size.label",
-      "default": "var(--primary-font-size)",
+      "default": "var(--p-font-size)",
       "options": [
         {
-          "value": "var(--secondary-h1-font-size)",
+          "value": "var(--h1-font-size)",
           "label": "t:blocks.text.settings.font_size.options.h1"
         },
         {
-          "value": "var(--h1-font-size)",
+          "value": "var(--h2-font-size)",
           "label": "t:blocks.text.settings.font_size.options.h2"
         },
         {
-          "value": "var(--h2-font-size)",
+          "value": "var(--h3-font-size)",
           "label": "t:blocks.text.settings.font_size.options.h3"
         },
         {
-          "value": "var(--h3-font-size)",
+          "value": "var(--h4-font-size)",
           "label": "t:blocks.text.settings.font_size.options.h4"
         },
         {
-          "value": "var(--h4-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h5"
-        },
-         {
           "value": "var(--h5-font-size)",
           "label": "t:blocks.text.settings.font_size.options.h5"
         },
-         {
+        {
           "value": "var(--h6-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h5"
+          "label": "t:blocks.text.settings.font_size.options.h6"
         },
         {
           "value": "var(--p-font-size)",
@@ -240,7 +241,7 @@
           "label": "t:blocks.text.settings.font_family.options.h4"
         },
         {
-          "value": "var(--secondary-h5-font-family)",
+          "value": "var(--header-font-family)",
           "label": "t:blocks.text.settings.font_family.options.h5"
         },
         {

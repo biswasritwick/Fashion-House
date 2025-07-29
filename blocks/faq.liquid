@@ -1,36 +1,71 @@
-<link rel="stylesheet" href="{{ 'faq-home.css' | asset_url }}">
 {%- style -%}
   {% if block.settings.enable_padding %}
-    #{{ block.id }} button{
+    #{{ block.id }} .wraper{
       padding: {{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;
-    }
-    #{{ block.id }} .accordion-content {
-      padding-right: {{ block.settings.padding_right }}px;
-      padding-left: {{ block.settings.padding_left }}px;
+      {%- if block.settings.enable_border_top == true -%}
+        border-top: 1px solid {{ block.settings.border_color }} !important;
+      {%- elsif block.settings.enable_border_bottom == true -%}
+        border-bottom: 1px solid {{ block.settings.border_color }} !important;
+        {%- elsif block.settings.enable_border_top == true and block.settings.enable_border_bottom == true -%}
+        border-top: 1px solid {{ block.settings.border_color }} !important;
+        border-bottom: 1px solid {{ block.settings.border_color }} !important;
+      {%- else -%}
+        border: none !important;          
+      {%- endif -%}
     }
     #{{ block.id }} .accordion-content.active {
       padding-top: {{ block.settings.padding_top }}px;
       padding-bottom: {{ block.settings.padding_bottom }}px;
     }
     {% endif %}
+  /* Add this CSS to your stylesheet */
+  /* Adjust the color as needed */
+  .faq_item,
+  .faq_item * {
+    border-color: var(--form-border-color);
+    text-transform: none !important;
+  }
+  .faq_item.active .accordion-icon {
+    background-color: var(--theme-primary-color);
+    color: var(--button-text-default);
+  }
+
+  .faq_item .accordion-icon:hover {
+    background-color: var(--theme-primary-color);
+    color: var(--button-text-default);
+  }
+  #{{ block.id }} .accordion-button .heading {
+    font-family: {{ block.settings.font_family }} !important;
+    color: {{ block.settings.faq_title_color }} !important;
+    font-size: {{ block.settings.faq_title_size }} !important;
+  }
 {%- endstyle -%}
 
-<faq-item class="faq-item accordion-section" id="{{ block.id }}">
-    <div class="faq-div">
-      <div class="faq-inner">
-        <div class="faq-title">
-          {% render 'icon-arrow-long', class: 'svg-left' %}
-          <h3 style="font-size:{{ block.settings.faq_title_size }}px;">
-            {{ block.settings.faq_title }}
-          </h3>
-          {% render 'icon-arrow-long', class: 'svg-right' %}
-        </div>
-        <div class="faq-content ">
-          {% content_for 'blocks' %}
-        </div>
+<faq-item class="faq_item  relative overflow-hidden" id="{{ block.id }}">
+  <div class="wraper">
+    <button
+      class="accordion-button info_item w-full overflow-visible"
+      onclick="toggleAccordion(this)"
+      aria-controls="{{ block.id }}"
+    >
+      <div class="flex justify-between items-center gap-3">
+        <h4 class="heading leading-none text-left ">
+          {{ block.settings.faq_title }}
+        </h4>
+        <span class="accordion-icon flex items-center justify-center flex-shrink-0 leading-none rounded-full w-[36px] h-[36px] !text-[24px] md:!ext-[32px] border"
+          >+</span
+        >
       </div>
+    </button>
+    <div
+      id="{{ block.id }}"
+      class="accordion-content w-full overflow-hidden ease-in-out duration-300"
+    >
+      <p>
+        {% content_for 'blocks' %}
+      </p>
     </div>
-
+  </div>
 </faq-item>
 
 {% schema %}
@@ -43,16 +78,101 @@
       "label": "t:sections.main-faq.blocks.accordion.settings.faq_title",
       "default": "Where can I view my orders ?"
     },
+
     {
-        "type": "range",
-        "id": "faq_title_size",
-        "label": "t:sections.main-faq.blocks.accordion.settings.faq_title_size",
-        "min": 20,
-        "max": 140,
-        "step": 2,
-        "unit": "px",
-        "default": 56
+      "type": "select",
+      "id": "faq_title_size",
+      "label": "t:blocks.text.settings.font_size.label",
+      "default": "var(--h6-font-size)",
+      "options": [
+        {
+          "value": "var(--h1-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h1"
+        },
+        {
+          "value": "var(--h2-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h2"
+        },
+        {
+          "value": "var(--h3-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h3"
+        },
+        {
+          "value": "var(--h4-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h4"
+        },
+        {
+          "value": "var(--h5-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h5"
+        },
+        {
+          "value": "var(--h6-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h6"
+        },
+        {
+          "value": "var(--p-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.paragraph"
+        }
+      ]
     },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "t:blocks.text.settings.font_family.label",
+      "default": "var(--body-font-family)",
+      "options": [
+        {
+          "value": "var(--secondary-h1-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.h1"
+        },
+        {
+          "value": "var(--secondary-h2-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.h2"
+        },
+        {
+          "value": "var(--secondary-h3-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.h3"
+        },
+        {
+          "value": "var(--secondary-h4-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.h4"
+        },
+        {
+          "value": "var(--secondary-h5-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.h5"
+        },
+        {
+          "value": "var(--body-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.paragraph"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "faq_title_color",
+      "label": "t:sections.main-faq.blocks.accordion.settings.faq_title_color",
+      "default": "#042F2E"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border_top",
+      "label": "Enable border top",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border_bottom",
+      "label": "Enable border bottom",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#b6c1b6",
+      "visible_if": "{{ block.settings.enable_border_top == true or block.settings.enable_border_bottom == true }}"
+    },
+
     {
       "type": "checkbox",
       "id": "enable_padding",
@@ -63,7 +183,7 @@
       "type": "range",
       "id": "padding_top",
       "label": "t:blocks.padding-enable.settings.padding_top.label",
-      "default": 30,
+      "default": 40,
       "min": 0,
       "max": 100,
       "step": 5,
@@ -74,7 +194,7 @@
       "type": "range",
       "id": "padding_bottom",
       "label": "t:blocks.padding-enable.settings.padding_bottom.label",
-      "default": 30,
+      "default": 40,
       "min": 0,
       "max": 100,
       "step": 5,
@@ -85,7 +205,7 @@
       "type": "range",
       "id": "padding_left",
       "label": "t:blocks.padding-enable.settings.padding_left.label",
-      "default": 80,
+      "default": 50,
       "min": 0,
       "max": 100,
       "step": 5,
@@ -96,7 +216,7 @@
       "type": "range",
       "id": "padding_right",
       "label": "t:blocks.padding-enable.settings.padding_right.label",
-      "default": 80,
+      "default": 50,
       "min": 0,
       "max": 100,
       "step": 5,
@@ -120,3 +240,23 @@
   ]
 }
 {% endschema %}
+
+<script>
+  function toggleAccordion(button) {
+    const accordionContent = button.closest('.faq_item');
+    const accordionIcon = button.querySelector('.accordion-icon');
+    accordionContent.classList.toggle('active');
+
+    // Close all other accordions
+    const allAccordions = document.querySelectorAll('.accordion-content');
+    const allAccordionIcons = document.querySelectorAll('.accordion-icon');
+    const allAccordionButtons = document.querySelectorAll('.accordion-button');
+
+    // Toggle the clicked accordion
+    if (accordionContent.classList.contains('active')) {
+      accordionIcon.textContent = '-';
+    } else {
+      accordionIcon.textContent = '+';
+    }
+  }
+</script>

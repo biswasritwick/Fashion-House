@@ -1,0 +1,127 @@
+{% comment %}
+  Universal Button Snippet
+  - Supports both `{% render 'button', block: block %}` and direct variable calls
+  - Includes optional icon (via image_picker) and open in new tab option
+{% endcomment %}
+
+{% if block %}
+  {% assign btn = block.settings %}
+
+  {% assign text = btn.btn_text %}
+  {% assign link = btn.btn_link %}
+  {% assign text_color = btn.text_color | default: '#042f2e' %}
+  {% assign accent_color = btn.accent_color | default: '#c3ff5c' %}
+  {% assign new_tab = btn.btn_new_tab | default: false %}
+  {% assign hover_color = btn.hover_color | default: '#a0d448' %}
+  {% assign latter_case = btn.latter_case | default: 'uppercase' %}
+  {% assign font_weight = btn.font_weight | default: 600 %}
+  {% assign has_btn_icon = btn.has_btn_icon | default: false %}
+  {% assign btn_icon = btn.btn_icon %}
+  {% assign btn_icon_position = btn.btn_icon_position | default: 'left' %}
+
+  {%- assign btn_type = btn.btn_type | default: '1' -%} 
+  {%- assign border_color = btn.border_color | default: '#c3ff5c' -%} 
+
+  {% assign has_parallax = btn.enable_parallax | default: false %}
+  {% assign parallax_opacity = btn.parallax_opacity | default: 0 %}
+  {% assign parallax_amount = btn.parallax_amount | default: 0 %}
+{% else %}
+  {% assign text = btn_text %}
+  {% assign link = btn_link %}
+  {% assign text_color = text_color | default: '#042f2e' %}
+  {% assign new_tab = btn_new_tab | default: false %}
+  {% assign accent_color = accent_color | default: '#c3ff5c' %}
+  {% assign hover_color = hover_color | default: '#a0d448' %}
+  {% assign new_tab = new_tab | default: false %}
+  {% assign latter_case = latter_case | default: 'uppercase' %}
+  {% assign font_weight = font_weight | default: 600 %}
+  {% assign has_btn_icon = has_btn_icon | default: false %}
+  {% assign btn_icon = btn_icon %}
+  {% assign btn_icon_position = btn_icon_position | default: 'left' %}
+
+  {%- assign btn_type = btn_type | default: '1' -%} 
+  {%- assign border_color = border_color | default: '#c3ff5c' -%} 
+
+  {% assign has_parallax = enable_parallax | default: false %}
+  {% assign parallax_opacity = parallax_opacity | default: 0 %}
+  {% assign parallax_amount = parallax_amount | default: 0 %}
+{% endif %}
+
+{% style %}
+  #{{ block.id }} button{
+    max-height: 48px;
+    padding: 12px 32px;
+    text-transform: {{ latter_case }};
+    font-weight: {{ font_weight }};
+    border-radius: 40px;
+    background-color: {{ accent_color }};
+  }
+   #{{ block.id }} button,
+   #{{ block.id }} button .text{
+      color: {{ text_color }};
+   }
+  {%- if block.settings.hover_effect == true -%}
+    #{{ block.id }} button:hover{
+      background-color: {{ hover_color }};
+    }
+  {%- endif -%}
+  {%- if block.settings.btn_type == '2' -%}
+    #{{ block.id }} button{
+      border: 1px solid {{ border_color }};
+      background-color: transparent;
+    }
+  {%- endif -%}
+   {%- if block.settings.btn_type == '3' -%}
+    #{{ block.id }} button{
+      border:none;
+      background-color: transparent;
+      padding: 0;
+      margin: 0;
+
+      
+    }
+  {%- endif -%}
+{% endstyle %}
+
+{% if link and text %}
+  {% if new_tab == true %}
+    {% assign target_attr = 'target="_blank" rel="noopener noreferrer"' %}
+  {% else %}
+    {% assign target_attr = '' %}
+  {% endif %}
+
+  <a
+    href="{{ link }}"
+    {{ target_attr }}
+    {% if has_parallax == true %}
+      data-swiper-parallax="-{{ parallax_amount }}%"
+      data-swiper-parallax-opacity="{{ parallax_opacity }}"
+    {% endif %}
+    id="{{ block.id }}"
+  >
+    <button
+      
+      type="{% if type == 'submit' %}submit{% else %}button{% endif %}"
+      class="{{ class }} flex btn-main items-center justify-center"
+    >
+      {% if has_btn_icon and btn_icon %}
+        {% if btn_icon_position == 'left' %}
+          <span class="btn-icon btn-icon-left">
+            {{ btn_icon | image_url: width: 20 | image_tag }}
+          </span>
+        {% endif %}
+      {% endif %}
+      <span class="text">
+        {{ text }}
+      </span>
+
+      {% if has_btn_icon and btn_icon %}
+        {% if btn_icon_position == 'right' %}
+          <span class="btn-icon btn-icon-right">
+            {{ btn_icon | image_url: width: 20 | image_tag }}
+          </span>
+        {% endif %}
+      {% endif %}
+    </button>
+  </a>
+{% endif %}

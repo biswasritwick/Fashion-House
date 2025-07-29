@@ -15,37 +15,18 @@
       "id": "btn_link",
       "label": "t:blocks.button.settings.btn_link.label"
     },
-    {
-      "type": "select",
-      "id": "btn_type",
-      "label": "t:blocks.button.settings.btn_type.label",
-      "default": "1",
-      "options": [
-        {
-          "label": "t:blocks.button.settings.btn_type.options.filled",
-          "value": "1"
-        },
-        {
-          "label": "t:blocks.button.settings.btn_type.options.outline",
-          "value": "2"
-        },
-        {
-          "label": "t:blocks.button.settings.btn_type.options.text",
-          "value": "3"
-        }
-      ]
-    },   
+
     {
       "type": "checkbox",
       "id": "btn_new_tab",
       "label": "t:blocks.button.settings.btn_new_tab.label",
-      "default": false
+      "default": true
     },
-     {
+    {
       "type": "checkbox",
       "id": "has_btn_icon",
       "label": "t:blocks.button.settings.has_btn_icon.label",
-      "default": false
+      "default": true
     },
     {
       "type": "image_picker",
@@ -68,25 +49,94 @@
           "value": "right"
         }
       ],
-       "visible_if": "{{ block.settings.has_btn_icon == true }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_custom_color",
-      "label": "t:blocks.button.settings.enable_custom_color.label",
-      "default": false
+      "visible_if": "{{ block.settings.has_btn_icon == true }}"
     },
     {
       "type": "color",
       "id": "text_color",
       "label": "t:blocks.button.settings.text_color.label",
-      "default": "#000"
+      "default": "#042f2e"
+    },
+    {
+      "type": "select",
+      "id": "latter_case",
+      "label": "Latter Case",
+      "default": "uppercase",
+      "options": [
+        {
+          "label": "uppercase",
+          "value": "uppercase"
+        },
+        {
+          "label": "lowercase",
+          "value": "lowercase"
+        },
+        {
+          "label": "capitalize",
+          "value": "capitalize"
+        }
+      ]
+    },
+
+    {
+      "type": "range",
+      "id": "font_weight",
+      "label": "Button Font Weight",
+      "default": 600,
+      "min": 100,
+      "max": 900,
+      "step": 100
+    },
+    {
+      "type": "select",
+      "id": "btn_type",
+      "label": "t:blocks.button.settings.btn_type.label",
+      "default": "1",
+      "options": [
+        {
+          "label": "t:blocks.button.settings.btn_type.options.filled",
+          "value": "1"
+        },
+        {
+          "label": "t:blocks.button.settings.btn_type.options.outline",
+          "value": "2"
+        },
+        {
+          "label": "t:blocks.button.settings.btn_type.options.text",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "t:blocks.button.settings.border_color.label",
+      "default": "#c3ff5c",
+      "visible_if": "{{ block.settings.btn_type == '2' }}"
+
     },
     {
       "type": "color",
       "id": "accent_color",
       "label": "t:blocks.button.settings.accent_color.label",
-      "default": "#000"
+      "default": "#c3ff5c",
+      "visible_if": "{{ block.settings.btn_type == '1' }}"
+
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_effect",
+      "label": "Hover Effect",
+      "default": true,
+
+
+    },
+    {
+      "type": "color",
+      "id": "hover_color",
+      "label": "Hover Button Color",
+      "default": "#a0d448",
+      "visible_if": "{{ block.settings.hover_effect == true}}"
     },
     {
       "type": "checkbox",
@@ -113,55 +163,6 @@
       "max": 100,
       "step": 10,
       "visible_if": "{{ block.settings.enable_parallax == true }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_animation",
-      "label": "t:blocks.text.settings.enable_animation.label",
-      "default": false
-    },
-    {
-      "type": "select",
-      "id": "animation_type",
-      "label": "t:blocks.image.settings.animation_type.label",
-      "default":"slide_up",
-      "options": [
-        {
-          "label": "t:blocks.image.settings.animation_type.options.SlideUp",
-          "value": "slide_up"
-        },
-         {
-          "label": "t:blocks.image.settings.animation_type.options.SlideDown",
-          "value": "slide_down"
-        },
-         {
-          "label": "t:blocks.image.settings.animation_type.options.SlideLeft",
-          "value": "slide_left"
-        },
-         {
-          "label": "t:blocks.image.settings.animation_type.options.SlideRight",
-          "value": "slide_right"
-        },
-         {
-          "label": "t:blocks.image.settings.animation_type.options.ZoomIn",
-          "value": "zoom_in"
-        },
-         {
-          "label": "t:blocks.image.settings.animation_type.options.ZoomOut",
-          "value": "zoom_out"
-        },
-      ],
-      "visible_if": "{{ block.settings.enable_animation == true }}"
-    },
-    { 
-      "type": "range",
-      "id": "animation_delay",
-      "label": "t:blocks.image.settings.animation_delay.label",
-      "min": 0,
-      "max": 20,
-      "step": 0.2,
-      "default":0,
-       "visible_if": "{{ block.settings.enable_animation == true }}"
     }
   ],
   "presets": [

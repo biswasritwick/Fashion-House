@@ -7,27 +7,21 @@
 <meta itemprop="url" content="{{ shop.url }}{{ product.url }}">
 <meta itemprop="image" content="{{ product | image_url: 'grande' }}">
 
-{% style %}
-     #{{ block.id }} .product-swiper .swiper-button-prev:after,
-   #{{ block.id }} .product-swiper .swiper-button-next:after{
-     display: block !important;
-     content: "" !important;
-     background-image:url({{ 'icon-arrow-long.svg' | asset_url }});
-     background-repeat: no-repeat;
-     background-size: contain;
-     background-position: center;
-   }
-{% endstyle %}
-
 
 {% capture children %}
   {% content_for 'blocks', closest.product: product %}
 {% endcapture %}
 
-<div id="{{ block.id }}">
-  {% render 'product-template', product: product, data: block, children: children %}
-
-  {% render 'product-zoom' %}
+<div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute left-0 w-full bottom-full">
+  {% if product.title != blank %}
+    <a rel="nofollow" href="{{ product.url }}">
+      <h4 class="font-medium body-bg-text product-title">{{ product.title | truncatewords: 8 }}</h4>
+    </a>
+  {% else %}
+    <a rel="nofollow" href="#">
+      <h4 class="font-medium body-bg-text product-title">Sample Product</h4>
+    </a>
+  {% endif %}
 </div>
 
 {% schema %}

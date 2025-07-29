@@ -6,94 +6,152 @@
   {% content_for 'blocks', closest.product: product %}
 {% endcapture %}
 
-<div class="product-image loading {% if settings.enable_animation %}scrollmagic-element-fade-in-up-3{% endif %}">
-  {% if block.settings.enable_tags == true %}
-    {% for tag in product.tags %}
-      {% if tag contains 'offer' %}
-        <span class="tags {{ tag }}">{{ tag | remove: 'offer_' }}</span>
-      {% endif %}
-    {% endfor %}
-  {% endif %}
-  {%- assign featured_image = product.featured_image -%}
-  <a href="{{ product.url }}" rel="nofollow">
-    <figure class="img-box 1">
-      {% if featured_image %}
-        {{ featured_image | image_url: width: featured_image.width, height: featured_image.height | image_tag: class: 'product__image', loading:"lazy" }}
-      {% else %}
-        <div class="placeholder-background">
-          {{ 'product-1' | placeholder_svg_tag }}
-        </div>
-      {% endif %}
-    </figure>
-  </a>
-  {% if block.settings.enable_card_buttons == true %}
-    <div class="icon-wrap">
-      <a
-        href="{{ product.url }}"
-        rel="nofollow"
-        aria-label="{{ product.handle }}-view"
-        class="product-link"
-        tabindex="0"
-      ></a>
-      <div class="product-button" tabindex="0">
-        {% if product.options.size > 1 %}
-          <span class="icons" title="View Product">
-            <a
-              rel="nofollow"
-              href="{{ product.url }}"
-              class="theme-btn primary-btn"
-              tabindex="-1"
-              aria-label="{{ product.handle }}-view"
-              ><span class="btn-bg"></span><span class="btn-text">{{ 'product-item.primary-btn' | t }}</span></a
-            >
+<div>
+  {% if block.settings.product_card_style == 'hover' %}
+    <figure class="product-image product_outer relative overflow-hidden h-[500px]  w-full group/item duration-150 ease-in-out z-40">
+      <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">
+        {% if product.available == true and product.type != blank %}
+          <span
+            class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out uppercase"
+            style="{{ settings.badge_position }}:10px;"
+          >
+            <p>{{- product.type -}}</p>
           </span>
+        {% elsif product.available != true %}
+          <span
+            class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+            style="{{ settings.badge_position }}:10px;"
+          >
+            Sold Out
+          </span>
+        {% endif %}
+        {% if product.images.size > 0 %}
+          {{
+            product.images[0]
+            | image_url: width: product.images[0].width, height: product.images[0].height
+            | image_tag:
+              class: 'relative w-full h-full object-cover duration-500 ease-in-out group-hover/item:opacity-0',
+              sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px',
+              loading: 'lazy'
+          }}
+          {{
+            product.images[1]
+            | image_url: width: product.images[1].width, height: product.images[1].height
+            | image_tag:
+              class: 'w-full h-full object-cover duration-500 absolute left-0 top-0 z-[20] ease-in-out opacity-0 group-hover/item:opacity-100',
+              sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px',
+              loading: 'lazy'
+          }}
         {% else %}
-          <div class="product-add">
-            {% if product.available %}
-              <a
-                rel="nofollow"
-                href="{% if settings.cart_settings == 'page' %}{{- shop.url -}}/cart/add/{{- product.first_available_variant.id -}}{% else %}javascript:void(0){% endif %}"
-                {% if settings.cart_settings != 'page' %}
-                  onclick="productItemAddToCart('{{ product.first_available_variant.id }}', event)"
-                {% endif %}
-                aria-label="Add to cart"
-                class="theme-btn theme-btn2"
-              >
-                <div class="btn-overlay"></div>
-                <div class="btn-text">{{ 'product-item.theme-btn2' | t }}</div>
-                <span style="display:none" class="added-span-product">{{ 'product-item.btn-text' | t }}</span>
-                {% render 'loader' %}
-              </a>
-              <p class="stock-avail" style="display:none;">{{ 'product-item.stock-avail' | t }}</p>
-            {% else %}
-              <a
-                rel="nofollow"
-                href="javascript:void(0)"
-                class="theme-btn theme-btn2 sold-out sold-btn"
-                disabled
-              >
-                {{- 'product-item.sold-btn' | t }}
-              </a>
-            {% endif %}
+          <div class="placeholder-div">
+            {{ 'product-1' | placeholder_svg_tag }}
+          </div>
+        {% endif %}
+        <div class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"></div>
+      </a>
+    </figure>
+  {% elsif block.settings.product_card_style == 'slider' %}
+    <div class="swiper productItemSlider product_outer h-[500px]  z-40 relative">
+      {% if product.available == true and product.type != blank %}
+        <span
+          class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out uppercase"
+          style="{{ settings.badge_position }}:10px;"
+        >
+          <p>{{- product.type -}}</p>
+        </span>
+      {% elsif product.available != true %}
+        <span
+          class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+          style="{{ settings.badge_position }}:10px;"
+        >
+          Sold Out
+        </span>
+      {% endif %}
+      <!-- Additional required wrapper -->
+      <div class="swiper-wrapper">
+        {% if product.images.size > 0 %}
+          {% for image in product.images %}
+            <!-- Slides -->
+            <div class="swiper-slide">
+              <figure class="product-image product_outer relative overflow-hidden h-[500px] group/item duration-150 ease-in-out w-full">
+                <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
+                  {{
+                    image
+                    | image_url: width: image.width, height: image.height
+                    | image_tag:
+                      class: 'relative w-full h-full object-cover bg-[#ECECEC]',
+                      sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px',
+                      loading: lazy
+                  }}
+                  {% if forloop.first %}
+                    <div
+                      class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"
+                    ></div>
+                  {% endif %}
+                </a>
+              </figure>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="swiper-slide">
+            <div class="placeholder-div">
+              {{ 'product-1' | placeholder_svg_tag }}
+            </div>
           </div>
         {% endif %}
       </div>
-      {% if product.type != blank %}
-        <span class="icons product-type" title="{{ product.type }}">{{ product.type }}</span>
-      {% endif %}
+      <div class="swiper-button-prev" tabindex="-1"></div>
+      <div class="swiper-button-next" tabindex="-1"></div>
+      <div class="swiper-pagination"></div>
     </div>
+  {% elsif block.settings.product_card_style == 'default' %}
+    <figure class="product-image product_outer relative overflow-hidden h-[500px] group/item duration-150 ease-in-out w-full z-40">
+      <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
+        {% if product.available == true and product.type != blank %}
+          <span
+            class="product-badge px-4 py-[2px] absolute duration-150 ease-in-out uppercase"
+            style="{{ settings.badge_position }}:10px;"
+          >
+            <p>{{- product.type -}}</p>
+          </span>
+        {% elsif product.available != true %}
+          <span
+            class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+            style="{{ settings.badge_position }}:10px;"
+          >
+            Sold Out
+          </span>
+        {% endif %}
+        {% if product.featured_image != blank %}
+          {{
+            product.featured_image
+            | image_url: width: product.featured_image.width, height: product.featured_image.height
+            | image_tag:
+              class: 'relative w-full h-full object-cover',
+              sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px',
+              loading: 'lazy'
+          }}
+        {% else %}
+          <div class="placeholder-div">
+            {{ 'product-1' | placeholder_svg_tag }}
+          </div>
+        {% endif %}
+        <div class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"></div>
+      </a>
+    </figure>
   {% endif %}
-
-  {% if children %}
-    <div class="card-content">
-      {{ children }}
-    </div>
-  {% endif %}
+  <button
+    type="button"
+    data-handle="{{ product.handle }}"
+    aria-controls="quickView"
+    class="absolute right-3 top-3 z-[99] quick_view_btn drop-shadow-md hover:drop-shadow-md"
+  >
+    {% render 'icon-quickview', class: 'w-12 h-12' %}
+  </button>
 </div>
-
 {% schema %}
 {
-  "name": "t:blocks.Product-Image.name",
+  "name": "Product Image",
   "settings": [
     {
       "type": "product",
@@ -106,11 +164,26 @@
       "label": "t:blocks.Product-Image.settings.enable_tags.label",
       "default": true
     },
-    {
-      "type": "checkbox",
-      "id": "enable_card_buttons",
-      "label": "t:blocks.Product-Image.settings.enable_card_buttons.label",
-      "default": true
+
+     {
+      "type": "select",
+      "id": "product_card_style",
+      "label": "Product Card Style",
+      "default": "slider",
+      "options": [
+        {
+          "value": "slider",
+          "label": "Slider"
+        },
+        {
+          "value": "hover",
+          "label": "Hover Effect"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ]
     },
     {
       "type": "header",
@@ -205,10 +278,10 @@
   ],
   "presets": [
     {
-      "name": "t:blocks.Product-Image.name",
+      "name": "Product Image",
       "category": "Product",
       "settings": {
-        "product":"{{ closest.product }}"
+        "product": "{{ closest.product }}"
       }
     }
   ]

@@ -32,6 +32,11 @@
 	box-sizing: inherit;
 }
 
+.container-fluid{
+	max-width: 100%;
+	width: 100%;
+}
+
 body.dark__mode svg path {
 	stroke: var(--global-font-color);
 }
@@ -2693,7 +2698,7 @@ svg.prev-arrow {
 }
 
 .product-swiper {
-	height: 348px !important;
+	/* height: 348px !important; */
 }
 
 .circle-md {
@@ -3979,4 +3984,93 @@ textarea.field__input {
 			}
 		}
 	}
+}
+
+
+
+
+
+/* blocks css code----------------------------- */
+.flex-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.flex-container .flex-media-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flex-container .flex-bg-image,
+.flex-container .flex-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.flex-container .flex-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+
+/* product swiper */
+
+.product-swiper:has(.base-slider-controls-left) {
+  padding-bottom: 40px !important;
+  margin-bottom: 40px !important;
+}
+
+.product-swiper:has(.base-slider-controls-right) {
+  padding-top: 80px !important;
+  margin-top: -40px !important;
+}
+
+.product-swiper .base-slider-controls {
+  pointer-events: none !important;
+  height: 100%;
+  padding: 0 !important;
+}
+
+.product-swiper .base-slider-controls .base-slider-controls-left {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  pointer-events: all !important;
+}
+
+.product-swiper .base-slider-controls .base-slider-controls-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: fit-content;
+  pointer-events: all !important;
+}
+
+.product-swiper .base-slider-controls .base-slider-controls-left .swiper-pagination-el {
+  width: fit-content !important;
+}
+
+.product-swiper .base-slider-controls .line_el {
+  display: none !important;
+}
+
+.product_item_main .product-title {
+  display: flex !important;
+  justify-content: center;
 }

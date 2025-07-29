@@ -1,66 +1,126 @@
-{% assign product = block.settings.focal_product %}
-<div
-  id="{{ block.id }}"
-  {{ block.shopify_attributes }}
-  class="absolute focal__item"
-  style="top :{{ block.settings.image.presentation.focal_point.y }}%; left :{{ block.settings.image.presentation.focal_point.x }}%;"
->
-  <div class="focal-point">
-    <a href="{{ product.url }}" rel="nofollow" class="focal-button">
-      <button type="button" tabindex="-1">
-        {% render 'focal-icon' %}
-      </button>
-    </a>
+{% style %}
+  .card-mini {
+    display: none;
+  }
+  .card-mini.active {
+    display: flex;
+  }
 
-    {%- if block.settings.focal_product != blank -%}
-      <div class="focal-card">
-        <div class="focal-image">
-          {% if product.images != blank %}
-            {{
-              product.images[0]
-              | image_url: width: 300
-              | image_tag: loading: 'lazy', sizes: '200', widths: '165, 360, 535, 750, 1070'
-            }}
+  .focal-img-container {
+    max-height: calc(100vh - 60px);
+  }
+  body.dark__mode .dark-back {
+    filter: opacity(0.5);
+  }
+
+  @media screen and (max-width: 980px) {
+  }
+
+  @media screen and (max-width: 640px) {
+    .focal-img-container {
+      max-height: calc(70vh - 40px);
+    }
+    .card-mini {
+      display: none !important;
+    }
+  }
+    #{{ block.id }} .focal-btn{
+    background-color: {{ block.settings.accent }};
+  }
+  #{{ block.id }} .card-mini{
+    background-color: {{ block.settings.accent | color_modify: 'alpha', 0.8 }};
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(149, 175, 95, 0.50);
+  }
+{% endstyle %}
+
+<div class="max-w-[740px] focal-img-container w-full h-full relative d-flex items-end">
+  <ul class="left-0 top-0 h-full w-full absolute">
+
+    <li
+      id="{{ block.id }}"
+      class="absolute focal-div"
+      style="left:{{ block.settings.focal_image.presentation.focal_point.x }}%;top:{{ block.settings.focal_image.presentation.focal_point.y }}%;"
+    >
+      <div class="relative flex items-start gap-7">
+        <span class="focal-after z-10"></span>
+        <button
+          type="button"
+          class="z-20 focal-btn hover:scale-90 ease-in-out duration-200 p-3 pointer-events-auto rounded-full"
+        >
+          <a href="{{ block.settings.featured_product.url }}" rel="nofollow" class="sm:hidden flex">
+            {% render 'icon-bag' %}
+          </a>
+          {% render 'icon-bag', class: 'sm:flex hidden' %}
+        </button>
+        {% assign product = block.settings.featured_product %}
+        <div class="card-mini h-fit w-max flex-col py-3 px-6 gap-2 absolute top-0 rounded-[8px] shadow-md md:min-w-[220px] min-w-[180px] overflow-hidden">
+          <h4 class="!text-base !leading-[1.8] !font-bold body-font text-nowrap">
+            {{ product.title }}
+          </h4>
+          {% if product.price > product.compare_at_price %}
+            <p class="gap-4 flex">
+              <span class="line-through color decoration-1 !text-[#525252]">
+                {{- product.compare_at_price | money_with_currency -}}
+              </span>
+              <span class="!font-bold text-[#042F2E]">{{ product.price | money_with_currency }}</span>
+            </p>
           {% else %}
-            {{ 'product-1' | placeholder_svg_tag: 'focal-placeholder' }}
+            <p class="!font-bold">{{ product.price | money_with_currency }}</p>
           {% endif %}
-        </div>
-        <div class="focal-content">
-          <a href="{{ product.url }}" class="product-title">
-              {{ product.title | truncatewords: 3 }}
-          </a>
-          <p>{{ product.price | money_with_currency }}</p>
-          <a rel="nofollow" href="{{ product.url }}">
-            View Product
-            {% render 'icon-focal-arrow' %}
-          </a>
+          <a
+            href="{{ block.settings.featured_product.url }}"
+            class="hover-link link_btn underline-animation w-max !font-bold !leading-[1.5]"
+            >View Details</a
+          >
         </div>
       </div>
-    {% endif %}
-  </div>
+    </li>
+  </ul>
 </div>
 
 {% schema %}
 {
-  "name": "t:blocks.focal-point.name",
+  "name": "Focal Point",
   "settings": [
     {
+      "type": "color",
+      "id": "accent",
+      "label": "t:section.focal-banner2.blocks.focal_point.settings.accent",
+      "default": "#fff"
+    },
+    {
       "type": "image_picker",
-      "id": "image",
-      "label": "t:blocks.focal-point.settings.image.label",
-      "info": "t:blocks.focal-point.settings.image.info"
+      "id": "focal_image",
+      "label": "t:section.focal-banner2.blocks.focal_point.settings.focal_image.label",
+      "info": "t:section.focal-banner2.blocks.focal_point.settings.focal_image.info"
     },
     {
       "type": "product",
-      "id": "focal_product",
-      "label": "t:blocks.focal-point.settings.focal_product.label"
+      "id": "featured_product",
+      "label": "t:section.focal-banner2.blocks.focal_point.settings.featured_product"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "t:section.focal-banner2.settings.bg_image"
     }
   ],
   "presets": [
     {
-      "name": "t:blocks.focal-point.name",
-      "category": "General"
+      "name": "Focal Point"
     }
   ]
 }
 {% endschema %}
+
+{% javascript %}
+  let focalDiv = document.querySelectorAll('.focal-div');
+  focalDiv.forEach((el) => {
+    let btn = el.querySelector('.focal-btn');
+    let card = el.querySelector('.card-mini');
+    btn.addEventListener('click', (e) => {
+      card.classList.toggle('active');
+    });
+  });
+{% endjavascript %}

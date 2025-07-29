@@ -1,35 +1,62 @@
 {%- style -%}
   .marquee-item-image img {
     border-radius: 100px;
-    min-width: 160px;
-    width: 160px;
+    min-width: 80px;
+    width: 80px;
+    min-height: 80px;
     object-fit: cover;
   }
 {%- endstyle -%}
 
 <div class=" flex items-center justify-center gap-7 flex-shrink-0" {{ block.shopify_attributes }}>
-  <div class="flex-shrink-0 marquee-item-image">
-    {% if block.settings.image != blank %}
-      {{
-        block.settings.image
-        | image_url: width: 200
-        | image_tag:
-          loading: 'lazy',
-          sizes: '800',
-          widths: '100, 200, 260, 400',
-          class: 'rounded-[100px] hover:grayscale grayscale-0 object-center ease duration-300 sm:w-full w-[160px] sm:h-[60px] h-[50px]'
-      -}}
-    {%- else %}
-      {{ 'product-3' | placeholder_svg_tag: 'h-[100px] scale-[1.5]' }}
-    {% endif %}
+  <div class="marquee_list flex items-center gap-10">
+    <h3 class="flex-shrink-0 mr-5 marqueeH3">
+      {% if block.settings.title != blank %}
+        {{ block.settings.title }}
+      {% else %}
+        {{ 'new-marquee.title' | t }}
+      {% endif %}
+    </h3>
+    <div class="flex-shrink-0 marquee-item-image">
+      {% if block.settings.image != blank %}
+        {{
+          block.settings.image
+          | image_url: width: 200
+          | image_tag:
+            loading: 'lazy',
+            sizes: '800',
+            widths: '100, 200, 260, 400',
+            class: 'rounded-[100px] hover:grayscale grayscale-0 object-center ease duration-300 sm:w-full w-[80px] sm:h-[60px] h-[50px]'
+        -}}
+      {%- else %}
+        {{ 'product-3' | placeholder_svg_tag: 'h-[100px] scale-[1.5]' }}
+      {% endif %}
+    </div>
   </div>
-  <h2 class="flex-shrink-0 md:!text-[4.5rem] sm:!text-[2.5rem] !text-[1.25rem]">
-    {% if block.settings.title != blank %}
-      {{ block.settings.title }}
-    {% else %}
-      {{ 'new-marquee.title' | t }}
-    {% endif %}
-  </h2>
+    <div class="marquee_list flex items-center gap-10">
+    <h3 class="flex-shrink-0 mr-5 marqueeH3">
+      {% if block.settings.title != blank %}
+        {{ block.settings.title }}
+      {% else %}
+        {{ 'new-marquee.title' | t }}
+      {% endif %}
+    </h3>
+    <div class="flex-shrink-0 marquee-item-image">
+      {% if block.settings.image != blank %}
+        {{
+          block.settings.image
+          | image_url: width: 200
+          | image_tag:
+            loading: 'lazy',
+            sizes: '800',
+            widths: '100, 200, 260, 400',
+            class: 'rounded-[100px] hover:grayscale grayscale-0 object-center ease duration-300 sm:w-full w-[80px] sm:h-[60px] h-[50px]'
+        -}}
+      {%- else %}
+        {{ 'product-3' | placeholder_svg_tag: 'h-[100px] scale-[1.5]' }}
+      {% endif %}
+    </div>
+  </div>
 </div>
 
 {% schema %}
@@ -39,12 +66,13 @@
     {
       "type": "image_picker",
       "id": "image",
-      "label": "t:blocks._marquee-item.settings.image_picker.label",
+      "label": "t:blocks._marquee-item.settings.image_picker.label"
     },
     {
       "type": "text",
       "id": "title",
-      "label": "t:blocks._marquee-item.settings.text.label"
+      "label": "t:blocks._marquee-item.settings.text.label",
+      "default": "Collections you’ll fall in love with"
     }
   ],
   "presets": [

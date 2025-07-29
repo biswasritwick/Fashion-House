@@ -97,12 +97,14 @@
       padding:{{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;
       {% if block.settings.enable_margin == true %}
       margin:{{ block.settings.margin_top }}px {{ block.settings.margin_right }}px {{ block.settings.margin_bottom }}px {{ block.settings.margin_left }}px;
+      {%- else -%}
+      margin:0 auto;
+
       {% endif %}
       border:{{ block.settings.border_width }}px {{ block.settings.border_style }} {{ block.settings.border_color }};
       border-radius:{{ block.settings.border_radius }}px;
       width:{% if block.settings.width == 'inline-flex' %}fit-content{% else %}100%{% endif %};
       position:relative;
-      margin:0 auto;
     "
   >
     {% content_for 'blocks' %}

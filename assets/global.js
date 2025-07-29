@@ -353,16 +353,7 @@ const productItemSlider = new Swiper('.productItemSlider', {
       let productSwiper = item.querySelector(".productItemSlider")
       if(productSwiper){
         let cardContent = item.querySelector(".product-item-content")
-        let pagi = productSwiper.querySelector(".swiper-pagination")
-        item.addEventListener("mouseenter",(e)=>{
-          pagi.setAttribute('style',`bottom:${cardContent.offsetHeight + 20}px !important;`);
-        })
-        item.addEventListener("mouseleave",(e)=>{
-          pagi.setAttribute('style',`bottom:20px !important;`);
-        })
-        if(window.matchMedia("(max-width:980px)").matches){
-          pagi.setAttribute('style',`bottom:${cardContent.offsetHeight + 20}px !important;`);
-        }
+        let pagi = productSwiper.querySelector(".swiper-pagination")            
       }
     })
 

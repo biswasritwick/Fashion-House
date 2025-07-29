@@ -82,94 +82,345 @@
         "overlay_opacity": 2
       }
     },
-    "focal-banner2": {
-      "type": "focal-banner2",
-      "blocks": {
-        "focal1": {
-          "type": "focal_point",
-          "settings": {
-            "accent": "#fff",
-            "focal_image": "shopify:\/\/shop_images\/plant1.png",
-            "featured_product": "small-plant-1"
-          }
-        },
-        "focal2": {
-          "type": "focal_point",
-          "settings": {
-            "accent": "#fff",
-            "focal_image": "shopify:\/\/shop_images\/plant2.png",
-            "featured_product": "small-plant-1"
-          }
-        },
-        "marquee-block-1": {
-          "type": "marquee_block",
-          "settings": {
-            "marquee_speed": 40,
-            "marquee_direction": "right",
-            "marquee_text1": "Collections you’ll fall in love with",
-            "marquee_icon1": "shopify:\/\/shop_images\/pot.png",
-            "marquee_text2": "Collections you’ll fall in love with",
-            "marquee_icon2": "shopify:\/\/shop_images\/pot.png"
-          }
-        }
-      },
-      "block_order": [
-        "marquee-block-1",
-        "focal1"
-      ],
+    "new-focal-banner2": {
+      "type": "section",
+      "name": "New Focal Banner",
       "settings": {
-        "margin_top": 0,
-        "margin_bottom": 0,
-        "effect": "shopify:\/\/shop_images\/focal-bg-effect.png",
-        "bg_image": "shopify:\/\/shop_images\/focalBg.png",
-        "image": "shopify:\/\/shop_images\/plant.png",
-        "marquee_font_size": 96
-      }
-    },
-    "image-grid": {
-      "type": "image-grid",
-      "blocks": {
-        "card1": {
-          "type": "card",
-          "settings": {
-            "card_heading": "Plants For Interior",
-            "card_para": "Interior plants bring life and vitality into indoor spaces, transforming them into vibrant sanctuaries of tranquility. Beyond their aesthetic appeal, these green companions purify the air, enhancing overall well-being. From lush foliage to delicate blooms, interior plants offer endless possibilities for personal expression and creativity in interior design. They evoke a sense of connection to nature, fostering a peaceful and harmonious environment within our homes and workplaces.",
-            "image": "shopify:\/\/shop_images\/interior_img_1.jpg",
-            "url": "shopify:\/\/collections\/new-accessories",
-            "button_text": "EXPLORE COLLECTION"
-          }
-        },
-        "card2": {
-          "type": "card",
-          "settings": {
-            "card_heading": "Plants For Workplace",
-            "card_para": "Interior plants bring life and vitality into indoor spaces, transforming them into vibrant sanctuaries of tranquility. Beyond their aesthetic appeal, these green companions purify the air, enhancing overall well-being. From lush foliage to delicate blooms, interior plants offer endless possibilities for personal expression and creativity in interior design. They evoke a sense of connection to nature, fostering a peaceful and harmonious environment within our homes and workplaces.",
-            "image": "shopify:\/\/shop_images\/interior_img_2.jpg",
-            "url": "shopify:\/\/collections\/work-place-plants",
-            "button_text": "EXPLORE COLLECTION"
-          }
-        },
-        "card3": {
-          "type": "card",
-          "settings": {
-            "card_heading": "SAPLING Accessories",
-            "card_para": "Interior plants bring life and vitality into indoor spaces, transforming them into vibrant sanctuaries of tranquility. Beyond their aesthetic appeal, these green companions purify the air, enhancing overall well-being. From lush foliage to delicate blooms, interior plants offer endless possibilities for personal expression and creativity in interior design. They evoke a sense of connection to nature, fostering a peaceful and harmonious environment within our homes and workplaces.",
-            "image": "shopify:\/\/shop_images\/interior_img_3.jpg",
-            "url": "shopify:\/\/collections\/house-plants",
-            "button_text": "EXPLORE COLLECTION"
-          }
-        }
-      },
-      "block_order": [
-        "card1",
-        "card2",
-        "card3"
-      ],
-      "settings": {
+        "background_type": "image",
+        "background_image": "shopify:\/\/shop_images\/focal-bg-effect.png",
+        "enable_overlay": true,
+        "overlay_color": "#000000",
+        "content_width": "inline-block",
+        "custom_css": ".marquee{position: absolute;}",
+        "enable_margin": true,
         "margin_top": 80,
-        "margin_bottom": 80,
-        "container": "md"
-      }
+      },
+      "blocks": {
+        "container-wraper1": {
+          "type": "container",
+          "name": "Container Wrapper1",
+          "settings": {
+            "background_type": "image",
+            "background_image": "shopify:\/\/shop_images\/focalBg.png",
+            "background_fit": "contain",
+            "custom_css": "position: absolute;top: 0;left: 0;   .flex-content.container{max-width: 740px; min-width: 740px; min-height: 820px !important;} @media only screen and (max-width: 1660px){ .flex-content.container{min-width: calc(800px / 2);min-height: calc(820px / 2) !important;} }",
+          },
+          "blocks": {
+            "marquee": {
+              "type": "marquee",
+              "name": "Marquee",
+              "settings": {
+                "enable_desktop": true,
+                "enable_mobile": true,
+                "enable_tablet": true,
+                "duration": 40
+              },
+              "blocks": {
+                "marquee-text1": {
+                  "type": "_marquee-item",
+                  "name": "Marquee item",
+                  "settings": {
+                    "image": "shopify:\/\/shop_images\/pot.png"
+                  }
+                },
+                "marquee-text2": {
+                  "type": "_marquee-item",
+                  "name": "Marquee item",
+                  "settings": {
+                    "image": "shopify:\/\/shop_images\/pot.png"
+                  }
+                }
+              },
+              "block_order": [
+                "marquee-text1",
+                "marquee-text2"
+              ]
+            },
+          },
+          "block_order": [
+            "marquee"
+          ]
+        },
+        "container-wraper2": {
+          "type": "container",
+          "name": "Container Wrapper2",
+          "settings": {
+            "background_type": "image",
+            "background_image": "shopify:\/\/shop_images\/plant.png",
+            "background_fit": "contain",
+            "custom_css": "z-index: 500;.flex-content.container{max-width: 740px; min-width: 740px; min-height: 820px !important;} @media only screen and (max-width: 1660px){ .flex-content.container{min-width: calc(800px / 2);min-height: calc(820px / 2) !important;} }",
+          },
+          "blocks": {
+            "focal1": {
+              "type": "focal-point",
+              "name": "Focal Point ",
+              "settings": {
+                "accent": "#fff",
+                "bg_image": "shopify:\/\/shop_images\/focalBg.png",
+                "focal_image": "shopify:\/\/shop_images\/plant1.png",
+                "featured_product": "small-plant-1",
+                "image": "shopify:\/\/shop_images\/plant.png"
+              }
+            },
+          },
+          "block_order": [
+            "focal1",
+          ]
+        },
+      },
+      "block_order": [
+        "container-wraper1",
+        "container-wraper2",
+      ]
+    },
+    "new-image-grid": {
+      "type": "section",
+      "name": "New Image Grid",
+      "settings": {
+        "background_type": "image",
+        "background_image": "shopify:\/\/shop_images\/right-to-left-line.svg",
+        "flex_direction": "column",
+        "enable_margin": true,
+        "margin_top": 80,
+        "custom_css": ">.flex-media-wrapper{max-height: 500px;margin: 0 auto;top: 50%;}"
+      },
+      "blocks": {
+        "grid1": {
+          "type": "container",
+          "name": "card",
+          "settings": {
+            "display_condition": "grid",
+            "columns_number": 12
+          },
+          "blocks": {
+            "card_details": {
+              "type": "container",
+              "name": "card details",
+              "settings": {
+                "flex_direction": "column",
+                "padding": 20,
+                "align_items": "flex-start",
+                "enable_columns": true,
+                "block_columns": 6,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 12,
+              },
+              "blocks": {
+                "heading": {
+                  "type": "text",
+                  "name": "card heading",
+                  "settings": {
+                    "text": "<h3>Plants For <i>Interior<\/i><\/h3>",
+                    "color": "#042F2E",
+                    "font_weight": 500,
+                    "line_height": 1,
+                    "font_size": "var(--h3-font-size)"
+                  }
+                },
+                "description": {
+                  "type": "text",
+                  "name": "card description",
+                  "settings": {
+                    "text": "<p>Interior plants bring life and vitality into indoor spaces, transforming them into vibrant sanctuaries of tranquility. Beyond their aesthetic appeal, these green companions purify the air, enhancing overall well-being. From lush foliage to delicate blooms, interior plants offer endless possibilities for personal expression and creativity in interior design. They evoke a sense of connection to nature, fostering a peaceful and harmonious environment within our homes and workplaces.<\/h3>",
+                    "color": "#042F2E"
+                  }
+                },
+                "card_button": {
+                  "type": "button",
+                  "name": "card button",
+                  "settings": {
+                    "btn_text": "EXPLORE COLLECTION",
+                    "btn_link": "shopify:\/\/collections\/interior-plants",
+                    "color": "#042F2E",
+                    "btn_type": "1",
+                    "accent_color": "#c3ff5c"
+                  }
+                }
+              },
+              "block_order": [
+                "heading",
+                "description",
+                "card_button"
+              ]
+            },
+            "card_image": {
+              "type": "image",
+              "name": "card image",
+              "settings": {
+                "enable_columns": true,
+                "block_columns": 6,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 12,
+                "image": "shopify:\/\/shop_images\/interior_img_1.jpg"
+              }
+            }
+          },
+          "block_order": [
+            "card_details",
+            "card_image"
+          ]
+        },
+        "grid2": {
+          "type": "container",
+          "name": "card",
+          "settings": {
+            "flex_direction": "row-reverse",
+            "enable_margin": true,
+            "display_condition": "grid",
+            "columns_number": 12,
+            "margin_top": 80,
+          },
+          "blocks": {
+            "card_details": {
+              "type": "container",
+              "name": "card details",
+              "settings": {
+                "flex_direction": "column",
+                "padding": 20,
+                "enable_columns": true,
+                "block_columns": 6,
+                "align_items": "flex-start",
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 12,
+              },
+              "blocks": {
+                "heading": {
+                  "type": "text",
+                  "name": "card heading",
+                  "settings": {
+                    "text": "<h3>Plants For <i>workplace<\/i><\/h3>",
+                    "color": "#042F2E",
+                    "font_weight": 500,
+                    "line_height": 1,
+                    "font_size": "var(--h3-font-size)"
+                  }
+                },
+                "description": {
+                  "type": "text",
+                  "name": "card description",
+                  "settings": {
+                    "text": "<p>Interior plants bring life and vitality into indoor spaces, transforming them into vibrant sanctuaries of tranquility. Beyond their aesthetic appeal, these green companions purify the air, enhancing overall well-being. From lush foliage to delicate blooms, interior plants offer endless possibilities for personal expression and creativity in interior design. They evoke a sense of connection to nature, fostering a peaceful and harmonious environment within our homes and workplaces.<\/h3>",
+                    "color": "#042F2E"
+                  }
+                },
+                "card_button": {
+                  "type": "button",
+                  "name": "card button",
+                  "settings": {
+                    "btn_text": "EXPLORE COLLECTION",
+                    "btn_link": "shopify:\/\/collections\/interior-plants",
+                    "color": "#042F2E",
+                    "btn_type": "1",
+                    "accent_color": "#c3ff5c"
+                  }
+                }
+              },
+              "block_order": [
+                "heading",
+                "description",
+                "card_button"
+              ]
+            },
+            "card_image": {
+              "type": "image",
+              "name": "card image",
+              "settings": {
+                "enable_columns": true,
+                "block_columns": 6,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 12,
+                "image": "shopify:\/\/shop_images\/interior_img_2.jpg"
+              }
+            },
+          },
+          "block_order": [
+            "card_image",
+            "card_details",
+          ]
+        },
+        "grid3": {
+          "type": "container",
+          "name": "card",
+          "settings": {
+            "enable_margin": true,
+            "margin_top": 80,
+            "display_condition": "grid",
+            "columns_number": 12,
+          },
+          "blocks": {
+            "card_details": {
+              "type": "container",
+              "name": "card details",
+              "settings": {
+                "flex_direction": "column",
+                "padding": 20,
+                "enable_columns": true,
+                "block_columns": 6,
+                "align_items": "flex-start",
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 12,
+              },
+              "blocks": {
+                "heading": {
+                  "type": "text",
+                  "name": "card heading",
+                  "settings": {
+                    "text": "<h3>SAPLING <i>accessories<\/i><\/h3>",
+                    "color": "#042F2E",
+                    "font_weight": 500,
+                    "line_height": 1,
+                    "font_size": "var(--h3-font-size)"
+                  }
+                },
+                "description": {
+                  "type": "text",
+                  "name": "card description",
+                  "settings": {
+                    "text": "<p>Interior plants bring life and vitality into indoor spaces, transforming them into vibrant sanctuaries of tranquility. Beyond their aesthetic appeal, these green companions purify the air, enhancing overall well-being. From lush foliage to delicate blooms, interior plants offer endless possibilities for personal expression and creativity in interior design. They evoke a sense of connection to nature, fostering a peaceful and harmonious environment within our homes and workplaces.<\/h3>",
+                    "color": "#042F2E"
+                  }
+                },
+                "card_button": {
+                  "type": "button",
+                  "name": "card button",
+                  "settings": {
+                    "btn_text": "EXPLORE COLLECTION",
+                    "btn_link": "shopify:\/\/collections\/interior-plants",
+                    "color": "#042F2E",
+                    "btn_type": "1",
+                    "accent_color": "#c3ff5c"
+                  }
+                }
+              },
+              "block_order": [
+                "heading",
+                "description",
+                "card_button"
+              ]
+            },
+            "card_image": {
+              "type": "image",
+              "name": "card image",
+              "settings": {
+                "enable_columns": true,
+                "block_columns": 6,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 12,
+                "image": "shopify:\/\/shop_images\/interior_img_3.jpg"
+              }
+            }
+          },
+          "block_order": [
+            "card_details",
+            "card_image"
+          ]
+        }
+      },
+      "block_order": [
+        "grid1",
+        "grid2",
+        "grid3"
+      ],
     },
     "new-arrivals": {
       "type": "feature-collection",
@@ -273,7 +524,7 @@
         "slider_or_grid": "grid",
         "product_limit": 9,
         "sticky_content": "<h3>Read what excites you more, visit our blog<\/h3>",
-        "title_font_size":96,
+        "title_font_size": 96,
         "content_color": "#fff",
         "content_align": "left",
       }
@@ -323,8 +574,8 @@
         "margin_bottom": 100,
         "image": "shopify:\/\/shop_images\/insta-banner.jpg",
         "insta_badge": "shopify:\/\/shop_images\/instagram-image2.svg",
-        "insta_badge_bg":"#ECFCCB",
-        "badge_animation":"rotate",
+        "insta_badge_bg": "#ECFCCB",
+        "badge_animation": "rotate",
         "social_btn_text": "Visit our instagram",
         "social_btn_url": "https:\/\/www.instagram.com\/"
       }
@@ -364,12 +615,46 @@
         "bg_image": "shopify:\/\/shop_images\/focal-bg-effect.png",
         "featured_image": "shopify:\/\/shop_images\/cta-image.png"
       }
+    },
+    "arrivals": {
+      "type": "product-listing",
+      "settings": {
+        "section_title": "<h3>new-arrivals</h3>",
+        "collection": "work-place-plants",
+        "layout_style": "slider",
+        "row_limit": 3,
+        "width":"container-fluid",
+        "space_between": 20,
+        "product_limit": 6
+      },
+      "blocks": {
+        "product-card": {
+          "type": "product-card",
+          "name": "Product Card",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}"
+          },
+          "blocks": {
+            "product-image": {
+              "type": "product-image",
+              "name": "Product Image",
+              "settings": {
+                "product": "{{ closest.product }}"
+              }
+            },
+          },
+          "block_order": [
+            "product-image"
+          ]
+        }
+      }
     }
   },
   "order": [
     "hero-section",
-    "focal-banner2",
-    "image-grid",
+    "new-focal-banner2",
+    "new-image-grid",
     "new-arrivals",
     "video",
     "focal-banner",
@@ -377,6 +662,7 @@
     "home-blog",
     "testimonial",
     "instagram-2",
-    "cta-banner"
+    "cta-banner",
+    "arrivals"
   ]
 }

@@ -8,60 +8,138 @@
         "text_color": "#3a3a3a"
       }
     },
-    "legal": {
-      "type": "legal",
+    "new-main-faq": {
+      "type": "section",
       "settings": {
-        "margin_bottom": 40
-      }
-    },
-    "main-faq": {
-      "type": "main-faq",
+        "width": "container-fluid",
+        "content_width": "block",
+        "flex_direction": "column",
+      },
       "blocks": {
-        "accordian": {
-          "type": "accordion",
+        "faq_heading": {
+          "type": "text",
+          "name": "Heading",
           "settings": {
-            "faq_title": "What types of plants do we offer?",
-            "faq_text": "At Botanica, we offer a wide variety of plants, including indoor, outdoor, succulents, herbs, and flowering plants. Each plant is carefully selected to ensure it thrives in your space."
+            "text": "<h2>FAQs</h2>",
+            "margin_bottom": 24,
+            "text_alignment": "center",
+            "font_family": "var(--header-font-family)",
+            "font_size":"var(--h2-font-size)"
           }
         },
-        "accordiantwo": {
-          "type": "accordion",
+        "wraper": {
+          "type": "group",
+          "name": "Wraper",
           "settings": {
-            "faq_title": "How do I care for my new plant?",
-            "faq_text": "Every plant comes with a detailed care guide tailored to its specific needs, including watering, light, and temperature requirements."
-          }
-        },
-        "accordianthree": {
-          "type": "accordion",
-          "settings": {
-            "faq_title": " Do you offer gardening accessories?",
-            "faq_text": " Yes! Botanica offers a range of gardening accessories, including pots, soil, fertilizers, and tools to help you create the perfect environment for your plants."
-          }
-        },
-        "accordianfour": {
-          "type": "accordion",
-          "settings": {
-            "faq_title": "Are your plants sustainably sourced?",
-            "faq_text": "Absolutely. We prioritize sustainability in our sourcing, ensuring that all our plants are ethically and responsibly obtained."
-          }
+            "flex_direction": "column",
+            "width":"block",
+            "gap":0,
+            "enable_margin": true,
+            "margin_top": 0,
+            "margin_left": 0,
+            "margin_right": 0,
+            "margin_bottom": 100,
+          },
+          "blocks": {
+            "faq1": {
+              "type": "faq",
+              "name": "FAQ Item",
+              "settings": {
+                "faq_title": "What types of plants do we offer?",
+              },
+              "blocks": {
+                "faq_description": {
+                  "type": "text",
+                  "name": "FAQ Description",
+                  "settings": {
+                    "text": "<p>At Botanica, we offer a wide variety of plants, including indoor, outdoor, succulents, herbs, and flowering plants. Each plant is carefully selected to ensure it thrives in your space.</p>",
+                    "font_size": "var(--primary-font-size)"
+                  }
+                }
+              },
+              "block_order": [
+                "faq_description"
+              ]
+            },
+            "faq2": {
+              "type": "faq",
+              "name": "FAQ Item",
+              "settings": {
+                "faq_title": "How do I care for my new plant?",
+              },
+              "blocks": {
+                "faq_description": {
+                  "type": "text",
+                  "name": "FAQ Description",
+                  "settings": {
+                    "text": "<p>Every plant comes with a detailed care guide tailored to its specific needs, including watering, light, and temperature requirements.</p>",
+                    "font_size": "var(--primary-font-size)"
+                  }
+                }
+              },
+              "block_order": [
+                "faq_description"
+              ]
+            },
+            "faq3": {
+              "type": "faq",
+              "name": "FAQ Item",
+              "settings": {
+                "faq_title": " Do you offer gardening accessories?",
+              },
+              "blocks": {
+                "faq_description": {
+                  "type": "text",
+                  "name": "FAQ Description",
+                  "settings": {
+                    "text": "<p>Yes! Botanica offers a range of gardening accessories, including pots, soil, fertilizers, and tools to help you create the perfect environment for your plants.</p>",
+                    "font_size": "var(--primary-font-size)"
+                  }
+                }
+              },
+              "block_order": [
+                "faq_description"
+              ]
+            },
+            "faq4": {
+              "type": "faq",
+              "name": "FAQ Item",
+              "settings": {
+                "faq_title": "Are your plants sustainably sourced??",
+                "enable_border_bottom" : true,
+                "enable_border_top" : true,
+              },
+              "blocks": {
+                "faq_description": {
+                  "type": "text",
+                  "name": "FAQ Description",
+                  "settings": {
+                    "text": "<p>Absolutely. We prioritize sustainability in our sourcing, ensuring that all our plants are ethically and responsibly obtained.</p>",
+                    "font_size": "var(--primary-font-size)"
+                  }
+                }
+              },
+              "block_order": [
+                "faq_description"
+              ]
+            },
+          },
+          "block_order": [
+            "faq1",
+            "faq2",
+            "faq3",
+            "faq4",
+          ]
         }
       },
       "block_order": [
-        "accordian",
-        "accordiantwo",
-        "accordianthree",
-        "accordianfour"
-      ],
-      "settings": {
-        "margin_top": 0,
-        "margin_bottom": 100,
-        "title_size": "h6"
-      }
+        "faq_heading",
+        "wraper"
+      ]
     }
   },
   "order": [
     "breadcrumb",
-    "legal",
-    "main-faq"
+    "new-main-faq"
   ]
 }
