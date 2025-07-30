@@ -422,23 +422,93 @@
         "grid3"
       ],
     },
-    "new-arrivals": {
-      "type": "feature-collection",
+    "arrivals": {
+      "type": "product-listing",
       "settings": {
-        "section_margin_top": 80,
-        "section_margin_bottom": 80,
-        "padding": 0,
-        "slider_style": "style2",
-        "title": "<h3>New Arrivals<\/h3>",
-        "heading_color": "#042F2E",
+        "section_title": "<h3>new arrivals</h3>",
         "collection": "work-place-plants",
-        "background_color": "",
-        "products_to_show": 6,
-        "products_per_row": 3,
-        "variant_type": "Size",
-        "enable_collection_button": false,
-        "button_text": "",
-        "url": ""
+        "layout_style": "slider",
+        "row_limit": 3,
+        "width": "container-fluid",
+        "space_between": 20,
+        "product_limit": 12
+      },
+      "blocks": {
+        "product-card": {
+          "type": "product-card",
+          "name": "Product Card",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}"
+          },
+          "blocks": {
+            "group1": {
+              "type": "container",
+              "name": "Product Group 1",
+              "settings": {
+                "content_width": "block",
+                "flex_direction": "column",
+                "gap": 0
+              },
+              "blocks": {
+                "product-image": {
+                  "type": "product-image",
+                  "name": "Product Image",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+                "product-title": {
+                  "type": "product-title",
+                  "name": "Product Title",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+              },
+              "block_order": [
+                "product-image",
+                "product-title"
+              ]
+            },
+            "group2": {
+              "type": "group",
+              "name": "Product Group 2",
+              "settings": {
+                "justify_content": "space-between",
+                "width": "block",
+                "enable_margin": true,
+                "margin_top": 20,
+              },
+              "blocks": {
+                "variant-picker": {
+                  "type": "_variant-picker",
+                  "name": "Variant Picker",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "enable_selected_option": true,
+                    "selected_option": "Size",
+                  }
+                },
+                "product-price": {
+                  "type": "price",
+                  "name": "Product Price",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+              },
+              "block_order": [
+                "variant-picker",
+                "product-price"
+              ]
+            }
+          },
+          "block_order": [
+            "group1",
+            "group2"
+          ]
+        }
       }
     },
     "video": {
@@ -580,89 +650,102 @@
         "social_btn_url": "https:\/\/www.instagram.com\/"
       }
     },
-    "cta-banner": {
-      "type": "cta-banner",
-      "blocks": {
-        "icon": {
-          "type": "icon",
-          "settings": {
-            "icon": "shopify:\/\/shop_images\/pot_image.png"
-          }
-        },
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "<h4>Offering solace, beauty, and a touch of nature's serenity within our homes<\/h4>"
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "button_text": "SHOP OUR COLLECTION",
-            "button_url": "shopify:\/\/collections\/all"
-          }
-        }
-      },
-      "block_order": [
-        "icon",
-        "heading",
-        "button"
-      ],
+    "new-cta-banner": {
+      "type": "section",
+      "name": "New CTA Banner",
       "settings": {
-        "margin_top": 0,
-        "margin_bottom": 0,
-        "bg_color": "#ECFCCB",
-        "bg_image": "shopify:\/\/shop_images\/focal-bg-effect.png",
-        "featured_image": "shopify:\/\/shop_images\/cta-image.png"
-      }
-    },
-    "arrivals": {
-      "type": "product-listing",
-      "settings": {
-        "section_title": "<h3>new-arrivals</h3>",
-        "collection": "work-place-plants",
-        "layout_style": "slider",
-        "row_limit": 3,
-        "width":"container-fluid",
-        "space_between": 20,
-        "product_limit": 6
+        "width": "container-fluid",
+        "background_type": "color",
+        "background_color": "#ECFCCB",
+        "flex_direction": "column",
+        "enable_padding": true,
+        "padding_top": 80,
+
       },
       "blocks": {
-        "product-card": {
-          "type": "product-card",
-          "name": "Product Card",
-          "static": true,
+        "wraper": {
+          "type": "container",
+          "name": "Container Wrapper",
           "settings": {
-            "product": "{{ closest.product }}"
+            "width": "container-fluid",
+            "background_type": "image",
+            "background_image": "shopify:\/\/shop_images\/focal-bg-effect.png",
+            "flex_direction": "column",
+            "custom_css":">*.flex-media-wrapper{display: flex;align-items: center;} .flex-media-wrapper>img{max-height:500px;} @media screen and (max-width: 1024px) {.flex-media-wrapper>img{max-height:300px;} @media screen and (max-width: 375px) {.flex-media-wrapper>img{max-height:250px;} }"
           },
           "blocks": {
-            "product-image": {
-              "type": "product-image",
-              "name": "Product Image",
+            "logo-img": {
+              "type": "image",
+              "name": "Logo Image",
               "settings": {
-                "product": "{{ closest.product }}"
+                "enable_custom_height": true,
+                "max_height": 100,
+                "image": "shopify:\/\/shop_images\/pot_image.png",
               }
             },
+            "heading": {
+              "type": "text",
+              "name": "Heading",
+              "settings": {
+                "text": "<h4>Offering solace, beauty, and a touch of nature's serenity within our homes<\/h4>",
+                "color": "#042F2E",
+                "font_weight": 500,
+                "line_height": 1.5,
+                "text_alignment": "center",
+                "max_width": 70,
+                "font_family": "var(--header-font-family)",
+                "font_size": "var(--h4-font-size)"
+              }
+            },
+            "card_button": {
+              "type": "button",
+              "name": "card button",
+              "settings": {
+                "btn_text": "SHOP OUR COLLECTION",
+                "btn_link": "shopify:\/\/collections\/interior-plants",
+                "color": "#042F2E",
+                "btn_type": "2",
+                "border_color": "#042F2E",
+                "hover_color": "#042F2E",
+                "text_hover_color": "#f7fee7"
+              }
+            },
+            "main_img":{
+              "type": "image",
+              "name": "Main Image",
+              "settings": {
+                "enable_custom_height": true,
+                "max_height": 500,
+                "image": "shopify:\/\/shop_images\/cta-image.png",
+                "enable_custom_width": true,
+                "max_width": 100
+              }
+            }
           },
           "block_order": [
-            "product-image"
+            "logo-img",
+            "heading",
+            "card_button",
+            "main_img"
           ]
-        }
-      }
+        },
+      },
+      "block_order": [
+        "wraper",
+      ]
     }
   },
   "order": [
     "hero-section",
     "new-focal-banner2",
     "new-image-grid",
-    "new-arrivals",
+    "arrivals",
     "video",
     "focal-banner",
     "accessories",
     "home-blog",
     "testimonial",
     "instagram-2",
-    "cta-banner",
-    "arrivals"
+    "new-cta-banner"
   ]
 }

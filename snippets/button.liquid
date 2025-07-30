@@ -13,14 +13,16 @@
   {% assign accent_color = btn.accent_color | default: '#c3ff5c' %}
   {% assign new_tab = btn.btn_new_tab | default: false %}
   {% assign hover_color = btn.hover_color | default: '#a0d448' %}
+  {% assign text_hover_color = btn.text_hover_color | default: '#a0d448' %}
+
   {% assign latter_case = btn.latter_case | default: 'uppercase' %}
   {% assign font_weight = btn.font_weight | default: 600 %}
   {% assign has_btn_icon = btn.has_btn_icon | default: false %}
   {% assign btn_icon = btn.btn_icon %}
   {% assign btn_icon_position = btn.btn_icon_position | default: 'left' %}
 
-  {%- assign btn_type = btn.btn_type | default: '1' -%} 
-  {%- assign border_color = btn.border_color | default: '#c3ff5c' -%} 
+  {%- assign btn_type = btn.btn_type | default: '1' -%}
+  {%- assign border_color = btn.border_color | default: '#c3ff5c' -%}
 
   {% assign has_parallax = btn.enable_parallax | default: false %}
   {% assign parallax_opacity = btn.parallax_opacity | default: 0 %}
@@ -32,6 +34,7 @@
   {% assign new_tab = btn_new_tab | default: false %}
   {% assign accent_color = accent_color | default: '#c3ff5c' %}
   {% assign hover_color = hover_color | default: '#a0d448' %}
+  {% assign text_hover_color = text_hover_color | default: '#a0d448' %}
   {% assign new_tab = new_tab | default: false %}
   {% assign latter_case = latter_case | default: 'uppercase' %}
   {% assign font_weight = font_weight | default: 600 %}
@@ -39,8 +42,8 @@
   {% assign btn_icon = btn_icon %}
   {% assign btn_icon_position = btn_icon_position | default: 'left' %}
 
-  {%- assign btn_type = btn_type | default: '1' -%} 
-  {%- assign border_color = border_color | default: '#c3ff5c' -%} 
+  {%- assign btn_type = btn_type | default: '1' -%}
+  {%- assign border_color = border_color | default: '#c3ff5c' -%}
 
   {% assign has_parallax = enable_parallax | default: false %}
   {% assign parallax_opacity = parallax_opacity | default: 0 %}
@@ -63,6 +66,11 @@
   {%- if block.settings.hover_effect == true -%}
     #{{ block.id }} button:hover{
       background-color: {{ hover_color }};
+      color: {{ text_hover_color }} !important;
+    }
+     #{{ block.id }} button:hover>*{
+
+      color: {{ text_hover_color }} !important;
     }
   {%- endif -%}
   {%- if block.settings.btn_type == '2' -%}
@@ -70,6 +78,7 @@
       border: 1px solid {{ border_color }};
       background-color: transparent;
     }
+
   {%- endif -%}
    {%- if block.settings.btn_type == '3' -%}
     #{{ block.id }} button{
@@ -78,7 +87,7 @@
       padding: 0;
       margin: 0;
 
-      
+
     }
   {%- endif -%}
 {% endstyle %}
@@ -100,7 +109,6 @@
     id="{{ block.id }}"
   >
     <button
-      
       type="{% if type == 'submit' %}submit{% else %}button{% endif %}"
       class="{{ class }} flex btn-main items-center justify-center"
     >

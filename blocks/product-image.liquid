@@ -6,7 +6,7 @@
   {% content_for 'blocks', closest.product: product %}
 {% endcapture %}
 
-<div>
+<div class="product-image">
   {% if block.settings.product_card_style == 'hover' %}
     <figure class="product-image product_outer relative overflow-hidden h-[500px]  w-full group/item duration-150 ease-in-out z-40">
       <a href="{{ product.url }}" class="block h-full relative" tabindex="-1">

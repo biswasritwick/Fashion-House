@@ -113,7 +113,6 @@
       "label": "t:blocks.button.settings.border_color.label",
       "default": "#c3ff5c",
       "visible_if": "{{ block.settings.btn_type == '2' }}"
-
     },
     {
       "type": "color",
@@ -121,15 +120,19 @@
       "label": "t:blocks.button.settings.accent_color.label",
       "default": "#c3ff5c",
       "visible_if": "{{ block.settings.btn_type == '1' }}"
-
     },
     {
       "type": "checkbox",
       "id": "hover_effect",
       "label": "Hover Effect",
-      "default": true,
-
-
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "text_hover_color",
+      "label": "t:blocks.button.settings.text_hover_color.label",
+      "default": "#042f2e",
+      "visible_if": "{{ block.settings.hover_effect == true}}"
     },
     {
       "type": "color",

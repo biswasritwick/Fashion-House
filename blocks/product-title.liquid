@@ -2,36 +2,21 @@
   assign product = block.settings.product
 -%}
 
-<div
-  class="text_el product-title {% if settings.enable_animation %}scrollmagic-element-fade-in-up-3{% endif %}"
-  id="{{ block.id }}"
-  data-block-type="{{ block.type }}"
-  {% if block.settings.enable_parallax == true %}
-    data-swiper-parallax="-{{ block.settings.parallax_amount }}%"
-    data-swiper-parallax-opacity="{{ block.settings.parallax_opacity }}"
-  {% endif %}
-  {{ block.shopify_attributes }}
->
-  {% if block.settings.enable_link == true %}
-    <a href="{{ product.url }}" rel="nofollow">
-  {% endif %}
-  {{ product.title | escape }}
-  {% if block.settings.enable_link == true %}
+<div class="product-item-content {% if block.settings.hover_effect == true %}product-details-hover-effect{% endif %} xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute bottom-0 left-0 w-full" id="{{ block.id }}">
+  {% if product.title != blank %}
+    <a rel="nofollow" href="{{ product.url }}">
+      <h4 class="font-medium body-bg-text product-title">{{ product.title | truncatewords: 8 }}</h4>
     </a>
-  {% endif %}
-  {% if block.settings.enable_badge == true and product.available %}
-    {% assign variant_sale = product.selected_or_first_available_variant %}
-    {% if variant_sale.compare_at_price > variant_sale.price and variant_sale.inventory_quantity > 0 -%}
-      <span class="addSaleTag">Sale</span>
-    {% elsif variant_sale.inventory_quantity == 0 %}
-      <span class="addSaleTag">{{ 'product-template-one.sold-out' | t }}</span>
-    {% endif %}
+  {% else %}
+    <a rel="nofollow" href="#">
+      <h4 class="font-medium body-bg-text product-title">Sample Product</h4>
+    </a>
   {% endif %}
 </div>
 
 {% style %}
-   #{{ block.id }}.product-title,
-    #{{ block.id }}.product-title > *{
+   #{{ block.id }} .product-title,
+    #{{ block.id }} .product-title > *{
      display: {{ block.settings.element_style }};
   text-transform: {{ block.settings.text_case }};
    letter-spacing: {{ block.settings.letter_spacing }}px;
@@ -64,6 +49,12 @@
       "id": "enable_badge",
       "label": "t:blocks.text.settings.enable_badge.label",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_effect",
+      "label": "Hover Effect",
+      "default": true
     },
     {
       "type": "color",
@@ -237,6 +228,8 @@
       "visible_if": "{{ block.settings.enable_parallax == true }}"
     }
   ],
-  "presets": [{ "name": "t:blocks.product-title.name", "category": "Product", "settings": { "product": "{{ closest.product }}" } }]
+  "presets": [
+    { "name": "t:blocks.product-title.name", "category": "Product", "settings": { "product": "{{ closest.product }}" } }
+  ]
 }
 {% endschema %}

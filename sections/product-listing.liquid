@@ -11,6 +11,9 @@
       padding-top:{{ section.settings.padding_top }}px;
       padding-bottom:{{ section.settings.padding_bottom }}px;
     }
+    #{{ section.id }} .section-header{
+      text-transform: capitalize;     
+    }
 
 {% endstyle %}
 {% liquid
@@ -141,7 +144,7 @@
       "type": "checkbox",
       "id": "autoplay",
       "label": "t:sections.slideshow.autoplay.label",
-      "default": true,
+      "default": false,
       "visible_if": "{{ section.settings.layout_style == 'slider' }}"
     },
     {

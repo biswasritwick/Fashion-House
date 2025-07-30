@@ -1,69 +1,77 @@
- {% liquid
+{% liquid
   if data != blank
-  assign section = data
-  assign slider_loop = data.settings.slider_loop
-  assign autoplay = data.settings.autoplay
-  assign autoplay_delay = data.settings.autoplay_delay
-  assign speed = data.settings.speed
-  assign slides_per_view = data.settings.slides_per_view | default: 1
-  assign slider_pagination_type = data.settings.slider_pagination_type
-  assign space_between = data.settings.space_between
-  assign scroll_animation = data.settings.scroll_animation
-  assign customize_breakpoints = data.settings.customize_breakpoints
-  assign slides_per_view_mobile = data.settings.slides_per_view_mobile
-  assign slides_per_view_tablet = data.settings.slides_per_view_tablet
-  assign show_slider_loader = data.settings.show_slider_loader | default: false
-  assign show_pagi = data.settings.show_pagi
-  assign show_nav = data.settings.show_nav
+    assign section = data
+    assign slider_loop = data.settings.slider_loop
+    assign autoplay = data.settings.autoplay
+    assign autoplay_delay = data.settings.autoplay_delay
+    assign speed = data.settings.speed
+    assign slides_per_view = data.settings.slides_per_view | default: 1
+    assign slider_pagination_type = data.settings.slider_pagination_type
+    assign space_between = data.settings.space_between
+    assign scroll_animation = data.settings.scroll_animation
+    assign customize_breakpoints = data.settings.customize_breakpoints
+    assign slides_per_view_mobile = data.settings.slides_per_view_mobile
+    assign slides_per_view_tablet = data.settings.slides_per_view_tablet
+    assign show_slider_loader = data.settings.show_slider_loader | default: false
+    assign show_pagi = data.settings.show_pagi
+    assign show_nav = data.settings.show_nav
   endif
- %}
- 
- <slide-show
-    data-loop="{{ slider_loop }}"
-    data-autoplay="{{ autoplay }}"
-    data-autoplay-delay="{{ autoplay_delay }}"
-    data-speed="{{ speed }}"
-    data-slides-per-view="{{ slides_per_view }}"
-    data-pagination-type="{{ slider_pagination_type }}"
-    data-space-between="{{ space_between }}"
-    data-zoom-enabled="{{ scroll_animation }}"
-    data-customize-breakpoints="{{ customize_breakpoints }}"
-    data-slides-per-view-mobile="{{ slides_per_view_mobile }}"
-    data-slides-per-view-tablet="{{ slides_per_view_tablet }}"
-    data-slides-per-view-desktop="{{ slides_per_view }}"
-    data-disable-on-mobile="false"
-    data-disable-on-desktop="false"
-  >
-    <div class="swiper {{ class }}">
-      <div class="swiper-wrapper">
-        {{ children }}
-      </div>
+%}
 
-      <div class="base-slider-controls">
-        <div class="container">
-          <div class="base-slider-controls-left">
-            {% if show_slider_loader %}
-              <div class="autoplay">
-                {% render 'icon-swiper-circle' %}
-              </div>
-            {% endif %}
-            <!-- Add Pagination -->
-            {% if show_pagi %}
-              <div class="swiper-pagination-el"></div>
-            {% endif %}
-          </div>
+<slide-show
+  data-loop="{{ slider_loop }}"
+  data-autoplay="{{ autoplay }}"
+  data-autoplay-delay="{{ autoplay_delay }}"
+  data-speed="{{ speed }}"
+  data-slides-per-view="{{ slides_per_view }}"
+  data-pagination-type="{{ slider_pagination_type }}"
+  data-space-between="{{ space_between }}"
+  data-zoom-enabled="{{ scroll_animation }}"
+  data-customize-breakpoints="{{ customize_breakpoints }}"
+  data-slides-per-view-mobile="{{ slides_per_view_mobile }}"
+  data-slides-per-view-tablet="{{ slides_per_view_tablet }}"
+  data-slides-per-view-desktop="{{ slides_per_view }}"
+  data-disable-on-mobile="false"
+  data-disable-on-desktop="false"
+>
+  <div class="swiper {{ class }}">
+    <div class="swiper-wrapper">
+      {{ children }}
+    </div>
 
-          {% if show_nav %}
-            <div class="base-slider-controls-right">
-              <!-- Add Arrows -->
-              <div class="swiper-button-prev {% if settings.enable_animation %}scrollmagic-element-fade-in-up-1{% endif %}"></div>
-              <div class="swiper-button-next {% if settings.enable_animation %}scrollmagic-element-fade-in-up-1{% endif %}"></div>
+    <div class="base-slider-controls">
+      <div class="container">
+        <div class="base-slider-controls-left">
+          {% if show_slider_loader %}
+            <div class="autoplay">
+              {% render 'icon-swiper-circle' %}
             </div>
           {% endif %}
+          <!-- Add Pagination -->
+          {% if show_pagi %}
+            <div class="swiper-pagination-el"></div>
+          {% endif %}
         </div>
+
+        {% if show_nav %}
+          <div class="base-slider-controls-right">
+            <!-- Add Arrows -->
+            <div class="swiper-button-prev {% if settings.enable_animation %}scrollmagic-element-fade-in-up-1{% endif %}">
+              {%- render 'icon-swiper',
+
+              -%}
+            </div>
+            <div class="swiper-button-next {% if settings.enable_animation %}scrollmagic-element-fade-in-up-1{% endif %}">
+              {% render 'icon-swiper',
+
+              %}
+            </div>
+          </div>
+        {% endif %}
       </div>
     </div>
-    <div class="loader__swiper-div">
-      {% render 'loader-swiper' %}
-    </div>
-  </slide-show>
+  </div>
+  <div class="loader__swiper-div">
+    {% render 'loader-swiper' %}
+  </div>
+</slide-show>

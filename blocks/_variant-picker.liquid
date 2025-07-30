@@ -7,11 +7,27 @@
   endif
 %}
 
+{%- style -%}
+  {% if block.settings.enable_selected_option == true %}
+   #variant-picker-{{ block.id }} .option__field{
+    display:none !important;
+   }
+
+   #variant-picker-{{ block.id }} .option__field.active_option{
+    display:block !important;
+   }
+
+  {% endif %}
+{%- endstyle -%}
+
 {% assign enable_selected_option = block.settings.enable_selected_option %}
 <variant-picker
   id="variant-picker-{{ block.id }}"
   {{ block.shopify_attributes }}
-  class="{% if enable_selected_option == true %}single__option{% endif %}"
+  class="
+    variant-picker {% if enable_selected_option == true %}single__option{% endif %}
+    {% if block.settings.hover_effect == true %}product-details-hover-effect{% endif %}
+  "
   data-money-format="{{ shop.money_format }}"
 >
   <pre style="display: none;" class="product-json">
@@ -31,7 +47,7 @@
     >
     {% if product.variants.size > 1 %}
       <div class="product_option single_options">
-        {% for option in product.options_with_values %}          
+        {% for option in product.options_with_values %}
           {% assign selected_option = block.settings.selected_option | handleize %}
           {% assign current_option = option.name | handleize %}
           {% case block.settings.option_style %}
@@ -190,6 +206,12 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "hover_effect",
+      "label": "Hover Effect",
+      "default": true
+    },
+    {
       "type": "select",
       "id": "option_style",
       "label": "t:sections.product-information.blocks.options.settings.option_style.label",
@@ -217,6 +239,7 @@
       "id": "selected_option",
       "label": "t:sections.product-information.blocks.selected_option.label",
       "placeholder": "Size, Color, Fragrance, etc.",
+      "default": "Size",
       "info": "t:sections.product-information.blocks.selected_option.info",
       "visible_if": "{{ block.settings.enable_selected_option == true }}"
     }

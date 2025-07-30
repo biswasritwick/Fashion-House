@@ -29,28 +29,32 @@
 
 {% style %}
 #{{ block.id }}.text_el{
-  margin-top:{{ block.settings.margin_top }}px;
-   margin-bottom:{{ block.settings.margin_bottom }}px;
+    margin-top:{{ block.settings.margin_top }}px;
+    margin-bottom:{{ block.settings.margin_bottom }}px;
+    display: flex;
+    flex-direction: column;
+    align-items: {% case block.settings.text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %};
 }
    #{{ block.id }}.text_el > *{
-     display: {{ block.settings.element_style }};
-  text-transform: {{ block.settings.text_case }};
+   display: {{ block.settings.element_style }};
+   max-width: {{ block.settings.max_width }}%;
+   text-transform: {{ block.settings.text_case }};
    letter-spacing: {{ block.settings.letter_spacing }}px;
    line-height: {{ block.settings.line_height }};
    font-weight: {{ block.settings.font_weight }};
    font-family: {{ block.settings.font_family }} !important;
    {% if block.settings.jumbo_text == true %}
-        font-size: {{ block.settings.jumbo_text_size }}px !important;
-    {% else %}
-    font-size: {{ block.settings.font_size }} !important;
-    {% endif %}
+      font-size: {{ block.settings.jumbo_text_size }}px !important;
+   {% else %}
+   font-size: {{ block.settings.font_size }} !important;
+   {% endif %}
    color: {{ block.settings.text_color }};
    text-align: {{ block.settings.text_alignment }};
    }
    #{{ block.id }}.text_el > * i{
     display:block;
-      font-style: italic;
-       font-family: var(--header-font-family) !important;
+    font-style: italic;
+    font-family: var(--header-font-family) !important;
    }
 {% endstyle %}
 
@@ -142,6 +146,16 @@
           "value": "right"
         }
       ]
+    },
+        {
+      "type": "range",
+      "id": "max_width",
+      "label": "Custom Width (%)",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
     },
     {
       "type": "select",

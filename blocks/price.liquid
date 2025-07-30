@@ -4,88 +4,77 @@
 %}
 
 {% style %}
-      #product-price-{{ block.id }} {
-          {% if block.settings.element_style == 'inline' %}
-              display: inline-block;
-          {% else %}
-              display: block;
-          {% endif %}
-      }
-      #product-price-{{ block.id }} *:not(.unit-price,.unitprice) {
-          color: {{ block.settings.text_color }};
-          text-align: {{ block.settings.text_alignment }};
-          font-size: {{ block.settings.font_size }};
-          font-family: {{ block.settings.font_family }};
-          font-weight: {{ block.settings.font_weight }};
-          letter-spacing: {{ block.settings.letter_spacing | divided_by: 10 }}em;
-          line-height: {{ block.settings.line_height }};
-          white-space: nowrap;
-      }
-       #product-price-{{ block.id }} .product-compare-price > *,
-      #product-price-{{ block.id }} .product-compare-price{
-          font-size: 14px !important;
-          font-weight: 400 !important;
-          opacity: 0.8 !important;
-          text-decoration: line-through !important;
-      }
-
+  #product-price-{{ block.id }} {
+      {% if block.settings.element_style == 'inline' %}
+          display: inline-block;
+      {% else %}
+          display: block;
+      {% endif %}
+  }
+  #product-price-{{ block.id }} *:not(.unit-price,.unitprice) {
+      color: {{ block.settings.text_color }};
+      text-align: {{ block.settings.text_alignment }};
+      font-size: {{ block.settings.font_size }};
+      font-family: {{ block.settings.font_family }};
+      font-weight: {{ block.settings.font_weight }};
+      letter-spacing: {{ block.settings.letter_spacing | divided_by: 10 }}em;
+      line-height: {{ block.settings.line_height }};
+      white-space: nowrap;
+  }
+   #product-price-{{ block.id }} .product-compare-price > *,
+  #product-price-{{ block.id }} .product-compare-price{
+      font-size: 14px !important;
+      font-weight: 400 !important;
+      opacity: 0.8 !important;
+      text-decoration: line-through !important;
+  }
 {% endstyle %}
 
-<div class="price" id="product-price-{{ block.id }}" role="region" aria-label="Product price information">
-  <div class="price-wrap {% if settings.enable_animation %}scrollmagic-element-fade-in-up-4{% endif %}">
-    <p class="product-price" aria-live="polite" aria-atomic="true" aria-label="Current price">
-      {{ product.price | money_with_currency }}
-    </p>
-    {% if product.compare_at_price %}
-      <p class="product-compare-price" aria-label="Original price">
-        <s>{{ product.compare_at_price_max | money_with_currency }}</s>
+<div class="flex flex-col items-end gap-1 md:text-right {% if block.settings.hover_effect == true %}product-details-hover-effect{% endif %} ">
+  {% if product.price != blank %}
+    {% if product.price_varies or product.compare_at_price > product.price %}
+      <div
+        class="flex flex-wrap items-center pl-2 flex-row md:flex-col lg:flex-row md:justify-end gap-2 md:gap-0 lg:gap-4"
+        style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-end {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+      >
+        {% if settings.theme_style == 'style2' %}
+        {% endif %}
+        <p class="line-through compared_price">{{ product.compare_at_price_max | money_with_currency }}</p>
+        <p class="font-semibold">
+          {{- product.price | money_with_currency }}
+        </p>
+      </div>
+      {% if settings.enable_product_range == true %}
+        <p class="md:text-right">
+          {{ product.price_min | money_with_currency }} - {{ product.price_max | money_with_currency }}
+        </p>
+      {% endif %}
+      {% assign variant = product.selected_or_first_available_variant %}
+      {% if variant.unit_price_measurement %}
+        <div class="flex justify-center items-center gap-3 opacity-50 xs:text-sm text-xs">
+          {{ variant.unit_price | money }}
+          {% if variant.unit_price_measurement.reference_value != 1 %}
+            <div>
+              {{ variant.unit_price_measurement.reference_value -}}
+              {{- variant.unit_price_measurement.reference_unit }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% else %}
+      <p class="font-semibold md:text-right">
+        {{ product.price | money_with_currency }}
       </p>
     {% endif %}
-  </div>
-  {% if block.settings.show_unit_price == true
-    and product.selected_or_first_available_variant.unit_price_measurement != blank
-  %}
-    <div class="unitprice" aria-label="Unit price">
-      <span class="unit-price">
-        {{ product.selected_or_first_available_variant.unit_price | money -}}
-      </span>
-      &nbsp;/ per
-      {%- if product.selected_or_first_available_variant.unit_price_measurement.reference_value != 1 -%}
-        {{- product.selected_or_first_available_variant.unit_price_measurement.reference_value -}}
-      {%- endif -%}
-      {{ product.selected_or_first_available_variant.unit_price_measurement.reference_unit }}
+  {% else %}
+    <div
+      class="flex gap-5"
+      style="pl-2 justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+    >
+      <p class="line-through compared_price">{{ 100 | money_with_currency }}</p>
+      <p class="text-lg  font-medium ">{{- 80 | money_with_currency }}</p>
     </div>
   {% endif %}
-
-  {% if block.settings.show_tax_info == true and cart.taxes_included %}
-    <div class="tax-note" aria-label="Tax and shipping information">
-      {%- if cart.duties_included and cart.taxes_included -%}
-        {{ 'content.duties_and_taxes_included' | t }}
-      {%- elsif cart.taxes_included -%}
-        {{ 'content.taxes_included' | t }}
-      {%- elsif cart.duties_included -%}
-        {{ 'content.duties_included' | t }}
-      {%- endif -%}
-
-      {%- if shop.shipping_policy.body != blank -%}
-        {{ 'content.shipping_policy' | t }}
-      {%- endif -%}
-    </div>
-  {% endif %}
-
-  {%- if selected_variant != blank and block.settings.show_installments == true -%}
-    <div class="installments" aria-label="Installment payment options">
-      {%- assign product_form_installment_id = 'product-form-installment-' | append: block.id -%}
-      {%- form 'product', product, id: product_form_installment_id, class: 'payment-terms' -%}
-        <input
-          type="hidden"
-          name="id"
-          value="{{ selected_variant.id }}"
-        >
-        {{ form | payment_terms }}
-      {%- endform -%}
-    </div>
-  {%- endif -%}
 </div>
 
 {% schema %}
@@ -114,6 +103,12 @@
       "id": "show_installments",
       "label": "t:blocks.product-price.settings.show_installments",
       "default": false
+    },
+        {
+      "type": "checkbox",
+      "id": "hover_effect",
+      "label": "Hover Effect",
+      "default": true
     },
     {
       "type": "color",

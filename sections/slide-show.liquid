@@ -1,0 +1,319 @@
+{{ 'slide-show.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+        :root{
+            --arrow-color: {{ section.settings.arrow_color }};
+        }
+
+        #{{ section.id }} .swiper-slide > *{
+          min-height: {% case section.settings.slider_height %}{% when 'none' %}0px{% when 'small' %}320px{% when 'medium' %}500px{% when 'large' %}650px{% when 'xl' %}720px{% when 'full' %}100vh{% else %}500px{% endcase %} !important;
+        }
+
+        {% if section.settings.show_slider_loader == true %}
+      #{{ section.id }} .autoplay .circle-svg__circle-1{
+          stroke: {{ section.settings.swiper_color }};
+        }
+        #{{ section.id }} .autoplay .circle-svg__circle-2{
+          stroke: {{ section.settings.swiper_accent }};
+        }
+        {% endif %}
+
+         {% if section.settings.slider_pagination_type == "fraction" %}
+        #{{ section.id }} .swiper-pagination-el,
+        #{{ section.id }} .swiper-pagination-el *{
+          color: {{ section.settings.swiper_accent }};
+        }
+    {% endif %}
+
+    {% if section.settings.slider_pagination_type == "bullets" %}
+    #{{ section.id }} .swiper-pagination-bullet{
+      background: {{ section.settings.swiper_accent }} !important;
+    }
+    {% endif %}
+
+    {% if section.settings.slider_pagination_type == "progressbar" %}
+    #{{ section.id }} .swiper-pagination-progressbar-fill{
+      background: {{ section.settings.swiper_accent }} !important;
+    }
+    {% endif %}
+
+    {% if section.settings.slider_pagination_type == "progressbar" %}
+    #{{ section.id }} .swiper-pagination-progressbar{
+      background: {{ section.settings.swiper_accent | color_modify: 'alpha', 0.5 }} !important;
+    }
+    {% endif %}
+
+  {% if section.settings.show_nav == true %}
+    #{{ section.id }} .swiper-button-next:hover:after,
+    #{{ section.id }} .swiper-button-prev:hover:after {
+         color: {{ section.settings.swiper_color }};
+    }
+        #{{ section.id }} .swiper-button-prev, #{{ section.id }} .swiper-button-next{
+          border:1px solid {{ section.settings.swiper_accent }};
+        }
+         #{{ section.id }} .swiper-button-prev:after, #{{ section.id }} .swiper-button-next:after{
+          color:{{ section.settings.swiper_accent }};
+        }
+        #{{ section.id }} .swiper-button-next:hover, #{{ section.id }} .swiper-button-prev:hover{
+       background: {{ section.settings.swiper_accent }};
+        }
+          {% endif %}
+{% endstyle %}
+
+<section id="{{ section.id }}" class="slider-section" style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;background-color:{{ section.settings.bg_color }};">
+  
+  {% capture children %}
+    {% content_for 'blocks' %}
+  {% endcapture %}
+  {% if section.settings.enable_container == true %}
+    <div class="container">
+  {% endif %}
+  {% render 'slide-show', children: children, data: section %}
+   {% if section.settings.enable_container == true %}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.slideshow.name",
+  "settings": [
+    {
+     "type": "checkbox",
+     "id": "enable_container",
+     "label": "t:sections.slideshow.enable_container",
+     "default":false
+    },
+    {
+      "type": "select",
+      "id": "slider_height",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.slideshow.slider_height.options_1"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.slideshow.slider_height.options_1"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.slideshow.slider_height.options_2"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.slideshow.slider_height.options_3"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.slideshow.slider_height.options_4"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.slideshow.slider_height.options_5"
+        }
+      ],
+      "label": "t:sections.slideshow.slider_height.label",
+      "default": "large"
+    },
+    {
+      "type":"color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#fff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "default": 0,
+      "label": "t:blocks.padding-enable.settings.padding_top.label",
+      "max": 120,
+      "min": 0,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "default": 0,
+      "label": "t:blocks.padding-enable.settings.padding_bottom.label",
+      "max": 120,
+      "min": 0,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.slideshow.autoplay.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "t:sections.slideshow.autoplay_delay.label",
+      "max": 6000,
+      "min": 0,
+      "step": 200,
+      "default": 4000,
+      "unit": "ms",
+      "visible_if": "{{ section.settings.autoplay == true }}"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:sections.slideshow.autoplay_delay.label",
+      "max": 5000,
+      "min": 0,
+      "step": 200,
+      "default": 1600,
+      "unit": "ms"
+    },
+    {
+      "type": "range",
+      "id": "space_between",
+      "label": "t:sections.slideshow.space_between.label",
+      "max": 100,
+      "min": 0,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "slides_per_view",
+      "label": "t:sections.slideshow.slides_per_view.label",
+      "max": 6,
+      "min": 1,
+      "step": 0.5,
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "customize_breakpoints",
+      "label": "t:sections.slideshow.customize_breakpoints.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "slides_per_view_mobile",
+      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1",
+      "visible_if": "{{ section.settings.customize_breakpoints == true }}"
+    },
+    {
+      "type": "select",
+      "id": "slides_per_view_tablet",
+      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label2",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ],
+      "default": "2",
+      "visible_if": "{{ section.settings.customize_breakpoints == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_loop",
+      "label": "t:sections.slideshow.slider_loop.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav",
+      "label": "t:sections.slideshow.show_nav.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_slider_loader",
+      "label": "t:sections.slideshow.show_slider_loader.label",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "swiper_color",
+      "label": "t:sections.slideshow.swiper_color.label",
+      "default": "#000",
+      "visible_if": "{{ section.settings.show_slider_loader == true or section.settings.show_nav == true }}"
+    },
+    {
+      "type": "color",
+      "id": "swiper_accent",
+      "label": "t:sections.slideshow.swiper_accent.label",
+      "default": "#fff",
+      "visible_if": "{{ section.settings.show_slider_loader == true or section.settings.show_pagi == true or section.settings.show_nav == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagi",
+      "label": "t:sections.slideshow.show_pagi.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "slider_pagination_type",
+      "label": "t:sections.slideshow.slider_pagination_type.label",
+      "default": "bullets",
+      "options": [
+        {
+          "value": "bullets",
+          "label": "t:sections.slideshow.slider_pagination_type.options.option_1"
+        },
+        {
+          "value": "fraction",
+          "label": "t:sections.slideshow.slider_pagination_type.options.option_2"
+        },
+        {
+          "value": "progressbar",
+          "label": "t:sections.slideshow.slider_pagination_type.options.option_3"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.slideshow.slider_pagination_type.options.option_4"
+        }
+      ],
+      "visible_if": "{{ section.settings.show_pagi == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "scroll_animation",
+      "label": "t:sections.slideshow.scroll_animation.label",
+      "default": false
+    }
+  ],
+  "max_blocks": 10,
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "presets": [
+    {
+      "name": "t:sections.slideshow.presets.name",
+      "category": "General",
+      "settings": {
+        "slider_height": "medium",
+        "show_nav": false,
+        "show_pagi": true
+      }
+    }
+  ]
+}
+{% endschema %}
