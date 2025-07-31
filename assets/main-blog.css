@@ -1,0 +1,214 @@
+.journal-block {
+  background-image: url('../assets/blog-bg_1.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: 40px 0;
+  margin-bottom: 0;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0px, 1fr));
+  gap: 20px;
+}
+
+.blog-box-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.blog-box-content > * {
+  width: 100% !important;
+  display: flex;
+  justify-content: center;
+  
+}
+
+.blog-box .blog-box-content .article-card__info {
+  margin-block: 8px;
+  color: var(--secondary-theme-color);
+}
+
+.comment-count {
+  color: var(--secondary-theme-color);
+}
+
+.blog-grid > div:nth-child(4n + 1) .article-image-figure,
+.blog-grid > div:nth-child(4n) .article-image-figure {
+  max-width: 370px !important;
+  max-height: 320px !important;
+}
+
+section.main_blog {
+  background-image: url('../assets/blog-main-bg.svg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: top;
+  margin-bottom: 0;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.blog-box.blog-box-board figure {
+  height: 200px;
+}
+
+.blog-title {
+  margin-bottom: 40px !important;
+}
+
+.blog-title h2 {
+  color: var(--secondary-theme-color);
+  font-weight: 400 !important;
+}
+
+.blog-box figure {
+  position: relative;
+}
+
+.blog-box figure a {
+  height: 320px;
+  width: 370px;
+  margin: auto;
+}
+
+.blog-box-2 figure a,
+.blog-box-3 figure a {
+  height: 530px;
+  width: 500px;
+}
+
+.blog-box .placeholder-background a {
+  display: block;
+}
+
+.blog-box img {
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.blog-box-content .text-btn {
+  width: 150px;
+  margin: 25px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.blog-box-content .text-btn a {
+  color: var(--tertiary-theme-color) !important;
+}
+
+.blog-box-content .text-btn a:after {
+  background-color: var(--tertiary-theme-color) !important;
+}
+
+.blog-box-content .text-btn a svg path {
+  fill: var(--tertiary-theme-color) !important;
+}
+
+.blog-box-content .text-btn a svg {
+  display: none;
+}
+
+.blog-box .blog-box-content:hover {
+  transition: 0.3s all ease-in-out;
+}
+
+.blog-box .blog-box-content h6 {
+  line-height: 30px;
+  margin: 0;
+  font-family: var(--primary-font-family);
+  font-weight: 500;
+  font-size: var(--small-font-size);
+}
+
+.blog-box .blog-box-content h3 {
+  margin: 0 0 10px 0;
+  max-width: 70%;
+  margin: auto;
+  letter-spacing: 0.3px;
+  font-family: var(--secondary-h3-font-family);
+  font-size: var(--secondary-h3-font-size);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.blog-box .blog-box-content h3 a {
+  font-family: var(--secondary-h3-font-family);
+  font-size: var(--secondary-h3-font-size);
+  color: var(--secondary-theme-color);
+}
+
+.blog-box .blog-box-content span.blog-meta {
+  font-family: 'Open Sans', sans-serif;
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  margin-bottom: 0px;
+  color: #979797;
+}
+
+.blog-box .blog-box-content p {
+  font-size: var(--primary-font-size);
+  line-height: 1.9;
+  font-family: var(--primary-font-family);
+  letter-spacing: 1px;
+  color: var(--primary-font-color);
+}
+
+@media screen and (max-width: 1024px) {
+  .blog-box .blog-box-content {
+    max-width: 100%;
+    width: 100%;
+    background: transparent;
+  }
+
+  .blog-box figure a {
+    width: 100%;
+  }
+
+  .blog-box-2 figure a,
+  .blog-box-3 figure a {
+    width: 100%;
+    height: 320px;
+  }
+}
+
+@media screen and (max-width:768px) {
+  .blog-grid{
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .blog-box-content > *{
+     width: 100% !important;
+  }
+  .blog-grid>div:nth-child(4n+1) .article-image-figure, .blog-grid>div:nth-child(4n) .article-image-figure,
+  .blog-grid .article-image-figure{
+    max-width: 100% !important;
+    max-height: 400px !important;
+  }
+  .article-card__info{
+    text-align: center;
+    line-height: 1.5 !important;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .journal-block .blog-box {
+    margin-bottom: 20px;
+  }
+
+  .journal-block .blog-box .blog-box-content {
+    position: relative;
+    bottom: auto;
+    width: 100%;
+  }
+
+  .blog-box .blog-box-content p {
+    font-size: 14px;
+  }
+}

@@ -5,6 +5,13 @@
      {%- elsif section.settings.background_type == 'gradient' -%}
        background: {{ section.settings.gradient }};
      {%- endif -%}
+         {%- if section.settings.enable_fixed_background == true and section.settings.background_type != 'gradient' -%}
+            background-image: url('{{ section.settings.background_image | image_url: width:  section.settings.background_image.width }}');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: right 100px;
+            background-repeat: no-repeat;
+          {% endif %}
    }
 
    #{{ section.id }} .section__inner{
@@ -46,17 +53,19 @@
   style="min-height:{{ section.settings.min_height }};"
 >
   {%- if section.settings.background_type == 'image' -%}
-    <div class="flex-media-wrapper">
-      {% if section.settings.background_image != blank %}
-        {{
-          section.settings.background_image
-          | image_url: width: section.settings.background_image.width
-          | image_tag: class: 'flex-bg-image'
-        }}
-      {% else %}
-        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-main' }}
-      {% endif %}
-    </div>
+    {%- if section.settings.enable_fixed_background == false -%}
+      <div class="flex-media-wrapper">
+        {% if section.settings.background_image != blank %}
+          {{
+            section.settings.background_image
+            | image_url: width: section.settings.background_image.width
+            | image_tag: class: 'flex-bg-image'
+          }}
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-main' }}
+        {% endif %}
+      </div>
+    {%- endif -%}
   {%- elsif section.settings.background_type == 'video' and section.settings.background_video != blank -%}
     <div class="flex-media-wrapper">
       {{
@@ -423,6 +432,12 @@
       "content": "t:blocks.general.headers.background"
     },
     {
+      "type": "checkbox",
+      "id": "enable_fixed_background",
+      "label": "Enable fixed background",
+      "default": false
+    },
+    {
       "type": "radio",
       "id": "background_type",
       "label": "t:blocks.container.settings.background_type.label",
@@ -439,7 +454,7 @@
       "type": "image_picker",
       "id": "background_image",
       "label": "t:blocks.container.settings.background_image.label",
-      "visible_if": "{{ section.settings.background_type == 'image' }}"
+      "visible_if": "{{ section.settings.background_type == 'image' or section.settings.enable_fixed_background == true }}"
     },
     {
       "type": "select",

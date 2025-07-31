@@ -247,6 +247,7 @@
               "type": "image",
               "name": "card image",
               "settings": {
+                "hover_effect": "arch",
                 "enable_columns": true,
                 "block_columns": 6,
                 "enable_tablet_settings": true,
@@ -327,6 +328,7 @@
               "settings": {
                 "enable_columns": true,
                 "block_columns": 6,
+                "hover_effect": "arch",
                 "enable_tablet_settings": true,
                 "tablet_block_columns": 12,
                 "image": "shopify:\/\/shop_images\/interior_img_2.jpg"
@@ -404,6 +406,7 @@
               "settings": {
                 "enable_columns": true,
                 "block_columns": 6,
+                "hover_effect": "arch",
                 "enable_tablet_settings": true,
                 "tablet_block_columns": 12,
                 "image": "shopify:\/\/shop_images\/interior_img_3.jpg"
@@ -580,24 +583,116 @@
         "url": ""
       }
     },
-    "home-blog": {
-      "type": "home-blog",
+    "new-home-blog": {
+      "type": "section",
+      "name": "New Home Blog",
       "settings": {
-        "section_margin_top": 0,
-        "section_margin_bottom": 0,
+        "width": "container-fluid",
+        "display_condition": "grid",
+        "columns_number": 12,
+        "background_type": "color",
+        "enable_fixed_background": true,
         "background_color": "#042F2E",
-        "bg_image": "shopify:\/\/shop_images\/waves.png",
-        "featured_blog": "tree-details",
-        "show_date": true,
-        "show_author": true,
-        "post_row_limit": 2,
-        "slider_or_grid": "grid",
-        "product_limit": 9,
-        "sticky_content": "<h3>Read what excites you more, visit our blog<\/h3>",
-        "title_font_size": 96,
-        "content_color": "#fff",
-        "content_align": "left",
-      }
+        "background_image": "shopify:\/\/shop_images\/waves.png"
+      },
+      "blocks": {
+        "home_blog": {
+          "type": "home-blog-new",
+          "name": "Home Blog",
+          "settings": {
+            "featured_blog": "tree-details",
+            "slider_or_grid": "grid",
+            "post_row_limit": 2,
+            "product_limit": 6,
+            "enable_columns": true,
+            "block_columns": 6,
+          },
+          "blocks": {
+            "blog-card": {
+              "type": "blog-card",
+              "name": "Blog card",
+              "static": true,
+              "settings": {
+                "article": "{{ closest.article }}"
+              },
+              "blocks": {
+                "article-image": {
+                  "type": "article-image",
+                  "name": "Aritcle image",
+                  "settings": {
+                    "article": "{{ closest.article }}"
+                  }
+                },
+                "article-title": {
+                  "type": "article-title",
+                  "name": "Aritcle title",
+                  "settings": {
+                    "article": "{{ closest.article }}",
+                    "font_weight": 600,
+                    "font_size": "var(--p-font-size)",
+                  }
+                },
+                "article-info": {
+                  "type": "_article-info",
+                  "name": "Aritcle info",
+                  "settings": {
+                    "article": "{{ closest.article }}"
+                  }
+                },
+              },
+              "block_order": [
+                "article-image",
+                "article-title",
+                "article-info"
+              ]
+            }
+          },
+        },
+        "heading_wraper": {
+          "type": "container",
+          "name": "Heading",
+          "settings": {
+            "enable_columns": true,
+            "block_columns": 6,
+            "align_items": "flex-start",
+            "flex_direction": "column",
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "name": "card heading",
+              "settings": {
+                "text": "<h3>Read what excites you more, visit our blog<\/h3>",
+                "text_color": "#fff",
+                "font_weight": 500,
+                "line_height": 1,
+                "jumbo_text": true,
+                "jumbo_text_size": 96,
+                "font_family": "var(--header-font-family)"
+              }
+            },
+            "card_button": {
+              "type": "button",
+              "name": "card button",
+              "settings": {
+                "btn_text": "View all our Blogs",
+                "btn_link": "shopify:\/\/collections\/interior-plants",
+                "color": "#042F2E",
+                "btn_type": "1",
+                "accent_color": "#c3ff5c"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "card_button"
+          ]
+        }
+      },
+      "block_order": [
+        "home_blog",
+        "heading_wraper"
+      ]
     },
     "testimonial": {
       "type": "testimonial",
@@ -637,18 +732,94 @@
         "section_margin_bottom": 100
       }
     },
-    "instagram-2": {
-      "type": "instagram-2",
+    "new-instagram-2": {
+      "type": "section",
+      "name": "instagram section",
       "settings": {
-        "margin_top": 60,
-        "margin_bottom": 100,
-        "image": "shopify:\/\/shop_images\/insta-banner.jpg",
-        "insta_badge": "shopify:\/\/shop_images\/instagram-image2.svg",
-        "insta_badge_bg": "#ECFCCB",
-        "badge_animation": "rotate",
-        "social_btn_text": "Visit our instagram",
-        "social_btn_url": "https:\/\/www.instagram.com\/"
-      }
+        "display_condition": "grid",
+        "columns_number": 12
+      },
+      "blocks": {
+        "image_Wraper": {
+          "type": "container",
+          "name": "image wraper",
+          "settings": {
+            "enable_columns": true,
+            "block_columns": 6,
+            "enable_tablet_settings": true,
+            "tablet_block_columns": 12
+          },
+          "blocks": {
+            "insta_img": {
+              "type": "image",
+              "settings": {
+                "image": "shopify:\/\/shop_images\/insta-banner.jpg",
+                "rounded_corner": true,
+                "top_left": 50,
+                "top_right": 50
+              },
+            },
+            "badge": {
+              "type": "badge",
+              "settings": {
+                "position": "absolute",
+                "top": "0px",
+                "left": "0px",
+                "back_image": "shopify:\/\/shop_images\/insta-back.svg",
+                "middle_image": "shopify:\/\/shop_images\/insta-logo.png"
+              }
+            }
+          },
+          "block_order": [
+            "insta_img",
+            "badge"
+          ]
+        },
+        "content_Wraper": {
+          "type": "container",
+          "name": "content wraper",
+          "settings": {
+            "block_columns": 6,
+            "enable_columns": true,
+            "enable_tablet_settings": true,
+            "tablet_block_columns": 12,
+            "flex_direction": "column",
+            "width": "block"
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "name": "card heading",
+              "settings": {
+                "text": "<h3>FOLLOW US<i>on Instagram<\/i><\/h3>",
+                "color": "#042F2E",
+                "font_weight": 500,
+                "line_height": 1,
+                "font_size": "var(--h3-font-size)"
+              }
+            },
+            "card_button": {
+              "type": "button",
+              "name": "card button",
+              "settings": {
+                "btn_text": "EXPLORE COLLECTION",
+                "btn_link": "shopify:\/\/collections\/interior-plants",
+                "color": "#042F2E",
+                "btn_type": "1",
+                "accent_color": "#c3ff5c"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "card_button"
+          ]
+        }
+      },
+      "block_order": [
+        "image_Wraper",
+        "content_Wraper"
+      ]
     },
     "new-cta-banner": {
       "type": "section",
@@ -660,7 +831,6 @@
         "flex_direction": "column",
         "enable_padding": true,
         "padding_top": 80,
-
       },
       "blocks": {
         "wraper": {
@@ -671,7 +841,7 @@
             "background_type": "image",
             "background_image": "shopify:\/\/shop_images\/focal-bg-effect.png",
             "flex_direction": "column",
-            "custom_css":">*.flex-media-wrapper{display: flex;align-items: center;} .flex-media-wrapper>img{max-height:500px;} @media screen and (max-width: 1024px) {.flex-media-wrapper>img{max-height:300px;} @media screen and (max-width: 375px) {.flex-media-wrapper>img{max-height:250px;} }"
+            "custom_css": ">*.flex-media-wrapper{display: flex;align-items: center;} .flex-media-wrapper>img{max-height:500px;} @media screen and (max-width: 1024px) {.flex-media-wrapper>img{max-height:300px;} @media screen and (max-width: 375px) {.flex-media-wrapper>img{max-height:250px;} }"
           },
           "blocks": {
             "logo-img": {
@@ -710,7 +880,7 @@
                 "text_hover_color": "#f7fee7"
               }
             },
-            "main_img":{
+            "main_img": {
               "type": "image",
               "name": "Main Image",
               "settings": {
@@ -743,9 +913,9 @@
     "video",
     "focal-banner",
     "accessories",
-    "home-blog",
+    "new-home-blog",
     "testimonial",
-    "instagram-2",
+    "new-instagram-2",
     "new-cta-banner"
   ]
 }

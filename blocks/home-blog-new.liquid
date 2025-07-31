@@ -1,0 +1,274 @@
+{% style %}
+    .blog.swiper-button-next {
+      left: 80px;
+    }
+
+    .{{ block.id}} .article_card_main{
+      border-color:{{ block.settings.content_color | color_modify: 'alpha', 0.5 }};
+    }
+     {% if block.settings.enable_columns == true %}
+         #shopify-block-{{ block.id }} {
+         grid-column: span {{ block.settings.block_columns }} / span {{ block.settings.block_columns }};
+         width:100% !important;
+        }
+     {% endif %}
+    {% if block.settings.content_align == "left" %}
+      .{{ block.id}} .content-div{
+        order:2;
+      }
+      @media screen and (max-width: 1280px){
+        .{{ block.id}} .content-div{
+        order: 0;
+        }
+      }
+    {%  elsif block.settings.content_align == "right"  %}
+      @media screen and (min-width: 1536px){
+        .{{ block.id}} .content-div{
+          padding-left: 10rem;
+        }
+      }
+      @media screen and (max-width: 1535px){
+        .{{ block.id}} .content-div{
+          padding-left: 5rem;
+        }
+      }
+      @media screen and (max-width: 1280px){
+        .{{ block.id}} .content-div{
+          padding-left: 0;
+        }
+      }
+
+    {% endif %}
+
+    .card-list .article_card_main:hover .article_card_image img{
+      filter: grayscale(1);
+    }
+     .{{ block.id}} .section-title *{
+      color: {{ block.settings.content_color }} !important;
+      line-height:1.2 !important;
+      font-size:{{ block.settings.title_font_size }}px !important;
+     }
+
+    @media screen and (max-width: 1536px){
+      .{{ block.id}} .section-title *{
+        font-size:{{ block.settings.title_font_size | divided_by: 1.5 }}px !important;
+      }
+    }
+
+    @media screen and (max-width: 1200px){
+      .{{ block.id}} .section-title *{
+        font-size:{{ block.settings.title_font_size | divided_by: 2 }}px !important;
+      }
+    }
+
+  {% if block.theme_style == 'style2' %}
+    @media only screen and (max-width: 1280px){
+      .{{ block.id}} .section-title h3{
+      margin-bottom: 0px !important;
+      }
+    }
+  {% endif %}
+
+  {% if block.theme_style == 'style1' %}
+    @media only screen and (max-width: 1024px){
+      .card-list.col-span-1{
+        height: 100%;
+        max-height: 550px;
+      }
+      .card-list.col-span-1 .article_card_main{
+        height: 100%;
+      }
+    }
+  {% endif %}
+
+  {% if block.settings.post_row_limit != 1 %}
+    @media only screen and (min-width: 1200px){
+      .card-box .card-list:nth-child(even){
+        margin-top: 40px;
+      }
+    }
+  {% endif %}
+  .article_card_main{
+    transition: .3s ease;
+  }
+  .article_card_main:hover{
+    box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
+    outline: 1px solid var(--gradient-background);
+  }
+  @media only screen and (max-width: 980px){
+    .{{ block.id }}{
+      margin-top: {{ block.settings.section_margin_top | divided_by: 2 }}px !important;
+      margin-bottom: {{ block.settings.section_margin_bottom | divided_by: 2 }}px !important;
+    }
+  }
+{% endstyle %}
+
+{% assign blog = block.settings.featured_blog %}
+{%- capture blog_list -%}
+   {% for article in blog.articles %}
+           {% content_for 'block', type: 'blog-card', id: 'blog-card', closest.article: article %}
+   {% endfor %}
+{%- endcapture -%}
+
+<section
+  class="{{ block.id}} {% if block.settings.slider_or_grid == 'grid' %} h-full {% endif %} home-blog"
+  style="margin-top:{{ block.settings.section_margin_top }}px; margin-bottom:{{ block.settings.section_margin_bottom }}px;"
+>
+  <div class="{% if block.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto sm:py-10 py-8">
+    {% if blog != blank %}
+      <div class="relative {% if block.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
+        {% assign item_number = block.settings.post_row_limit | plus: 0 %}
+        {% if block.settings.slider_or_grid == 'grid' %}
+          <div class="card-box pl-14 pr-14 {% if block.settings.post_row_limit <= 2 %} w-full 2xl:col-span-6 xl:col-span-7 col-span-12 {% else %} col-span-12 {% endif %} sm:grid flex flex-col gap-5 {% if item_number == 1 %}grid-cols-1 {% elsif item_number == 2 %}md:grid-cols-2 grid-cols-1 mx-0 {%elsif item_number == 3 %} lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mx-0 {% endif %}">
+            {% paginate blog.articles by block.settings.product_limit %}
+              {{ blog_list }}
+            {% endpaginate %}
+          </div>
+        {% elsif block.settings.slider_or_grid == 'slider' %}
+          {% render 'slide-show', children: blog_list, data: section, class: 'product-swiper' %}
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="{% if block.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
+        <h3 class="text-center" style="color:{{ block.settings.content_color }}">{{ 'home-blog.no_blogs' | t }}</h3>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:section.home-blog.name",
+
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "default": 0,
+      "label": "t:section.home-blog.settings.section_margin_top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "default": 60,
+      "label": "t:section.home-blog.settings.section_margin_bottom"
+    },
+
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "t:section.home-blog.settings.bg_image"
+    },
+    {
+      "type": "blog",
+      "id": "featured_blog",
+      "label": "t:section.home-blog.settings.featured_blog"
+    },
+    {
+      "type": "range",
+      "id": "post_row_limit",
+      "label": "t:section.home-blog.settings.post_row_limit",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "t:section.home-blog.settings.product_view.content"
+    },
+    {
+      "type": "select",
+      "id": "content_align",
+      "label": "t:section.home-blog.settings.content_align.label",
+      "options": [
+        {
+          "label": "t:section.home-blog.settings.content_align.options.left",
+          "value": "left"
+        },
+        {
+          "label": "t:section.home-blog.settings.content_align.options.right",
+          "value": "right"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "radio",
+      "id": "slider_or_grid",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:section.home-blog.settings.slider_or_grid.options.grid"
+        },
+        {
+          "value": "slider",
+          "label": "t:section.home-blog.settings.slider_or_grid.options.slider"
+        }
+      ],
+      "label": "t:section.home-blog.settings.slider_or_grid.label"
+    },
+      {
+      "type": "checkbox",
+      "id": "enable_columns",
+      "label": "t:blocks.container.settings.enable_columns.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "block_columns",
+      "label": "t:blocks.container.settings.block_columns.label",
+      "max": 12,
+      "min": 1,
+      "default": 12,
+      "step": 1,
+      "visible_if": "{{ block.settings.enable_columns == true }}"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 9,
+      "label": "t:section.home-blog.settings.item_limit"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "label": "t:section.home-blog.settings.title_font_size",
+      "min": 28,
+      "max": 100,
+      "step": 4,
+      "default": 96
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "default": "#fff",
+      "label": "t:section.home-blog.settings.content_color"
+    }
+  ],
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "presets": [
+    {
+      "name": "t:section.home-blog.presets.name",
+      "settings": {
+        "section_margin_top": 0,
+        "section_margin_bottom": 80,
+        "featured_blog": "",
+        "post_row_limit": 2,
+        "content_align": "right",
+        "slider_or_grid": "grid",
+        "product_limit": 9
+      }
+    }
+  ]
+}
+{% endschema %}

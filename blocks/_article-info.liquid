@@ -3,6 +3,7 @@
 -%}
 {%- style -%}
   #{{ block.id }}{
+    width:100%;
     display: flex;
     align-items: {% case block.settings.text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %};
     padding:12px 0;
@@ -14,6 +15,15 @@
    #{{ block.id }}> .comment-count{
     font-size: 16px;
   }
+    #{{ block.id }} .article-card__info>*{
+      color: var(--button-text-default);
+    }
+    #{{ block.id }} .article-card__info {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
   #{{ block.id }} .article-card__info .circle-divider{
     padding-right:8px;
     border-right:1px solid var(--primary-font-color);

@@ -6,19 +6,23 @@
         border-top: 1px solid {{ block.settings.border_color }} !important;
       {%- elsif block.settings.enable_border_bottom == true -%}
         border-bottom: 1px solid {{ block.settings.border_color }} !important;
-        {%- elsif block.settings.enable_border_top == true and block.settings.enable_border_bottom == true -%}
-        border-top: 1px solid {{ block.settings.border_color }} !important;
-        border-bottom: 1px solid {{ block.settings.border_color }} !important;
       {%- else -%}
         border: none !important;          
       {%- endif -%}
+      border-bottom: 1px solid var(--form-border-color);
     }
+    #{{ block.id }} {
+    }
+
     #{{ block.id }} .accordion-content.active {
       padding-top: {{ block.settings.padding_top }}px;
       padding-bottom: {{ block.settings.padding_bottom }}px;
     }
     {% endif %}
   /* Add this CSS to your stylesheet */
+  .accordion-button:last-child {
+    border-bottom: 1px solid var(--form-border-color);
+  }
   /* Adjust the color as needed */
   .faq_item,
   .faq_item * {
@@ -156,13 +160,13 @@
     {
       "type": "checkbox",
       "id": "enable_border_top",
-      "label": "Enable border top",
+      "label": "Enable border",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "enable_border_bottom",
-      "label": "Enable border bottom",
+      "label": "Enable border",
       "default": false
     },
     {
@@ -170,7 +174,7 @@
       "id": "border_color",
       "label": "Border Color",
       "default": "#b6c1b6",
-      "visible_if": "{{ block.settings.enable_border_top == true or block.settings.enable_border_bottom == true }}"
+      "visible_if": "{{ block.settings.enable_border_top == true }}"
     },
 
     {

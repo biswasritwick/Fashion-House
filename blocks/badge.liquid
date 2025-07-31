@@ -1,0 +1,241 @@
+{%- style -%}
+         #{{ block.id }}{
+         position: {{ block.settings.position }} !important;
+        {% if block.settings.position == 'absolute' %}
+          top: {{ block.settings.top }};
+          bottom: {{ block.settings.bottom }};
+          left: {{ block.settings.left }};
+          right: {{ block.settings.right }};
+        {% endif %}
+         display:flex;
+         justify-content: center;
+         align-items: center;
+        {%- if block.settings.enable_custom_width == true -%}
+         max-width:{{block.settings.custom_width}}px;
+         width:{{block.settings.custom_width}}px;
+        {%- else -%}
+         max-width:180px;
+         width:180px;
+        {%- endif -%}
+        {%- if block.settings.enable_custom_height == true -%}
+         max-height:{{block.settings.max_height}}px;
+         height:{{block.settings.max_height}}px;
+        {%- else -%}
+         max-height:180px;
+         height:180px;
+        {%- endif -%}
+       }
+       #{{ block.id }} img{
+            width:100%;
+            height:100%;
+       }
+       #{{ block.id }} .back_image{
+            width:100%;
+            height:100%;
+
+       }
+        #{{ block.id }} .middle_image{
+       position: absolute;
+       max-width:60px;
+       max-height:60px;
+       z-index: 500;
+       top: 50%;
+       left: 50%;
+       transform: translate(-50%, -50%);
+       }
+        #{{ block.id }} .circle-text-wrap{
+       width: inherit;
+       height: inherit;
+       margin: auto;
+       position: absolute;
+       left: 0;
+       top: 0;
+       text-align: center;
+       {%- if block.settings.animation_text == true -%}
+        animation: circle-text 30s linear infinite;
+        {%- else -%}
+         animation: stop;
+       {%- endif -%}
+       }
+        @keyframes circle-text {
+      from {
+        transform: rotate(0);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+   }
+
+  #{{ block.id }}  .circle-text-wrap span {
+     position: absolute;
+     transform-origin: 0 85px;
+   }
+   @media screen and (max-width:768px){
+     #{{ block.id }}{
+       max-width:120px;
+       width:120px;
+      max-height:120px;
+      height:120px;
+     }
+    #{{ block.id }}  .circle-text-wrap span {
+    position: absolute;
+    transform-origin: 0 60px;
+    font-size: 12px;
+     }
+   }
+{%- endstyle -%}
+
+<div id="{{ block.id }}">
+  <figure class="back_image">
+    {{ block.settings.back_image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy' }}
+  </figure>
+  <p class="circle-text-wrap">{{ block.settings.rotate_text }}</p>
+  <figure class="middle_image">
+    {{ block.settings.middle_image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy' }}
+  </figure>
+</div>
+{% schema %}
+{
+  "name": "badge",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "back_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "middle_image",
+      "label": "Middle Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "enabe_href",
+      "label": "t:blocks.icon.settings.enable_href.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "link_href",
+      "label": "t:blocks.icon.settings.link_href.label",
+      "visible_if": "{{ block.settings.enabe_href == true }}"
+    },
+    {
+      "type": "text",
+      "id": "rotate_text",
+      "label": " Text",
+      "default": "beauty and touch of nature * solace,"
+    },
+    {
+      "type": "checkbox",
+      "id": "animation_text",
+      "label": "Animation Text",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_width",
+      "label": "t:blocks.icon.settings.enable_custom_height.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "custom_width",
+      "label": "t:blocks.icon.settings.custom_width.label",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ block.settings.enable_custom_width == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_height",
+      "label": "t:blocks.icon.settings.enable_custom_height.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_height",
+      "label": "t:blocks.icon.settings.max_height.label",
+      "default": 1000,
+      "min": 0,
+      "max": 2000,
+      "step": 20,
+      "visible_if": "{{ block.settings.enable_custom_height == true }}"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "t:blocks.icon.settings.position.label",
+      "default": "relative",
+      "options": [
+        { "value": "relative", "label": "t:blocks.icon.settings.position.options.relative" },
+        { "value": "absolute", "label": "t:blocks.icon.settings.position.options.absolute" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "center_align",
+      "label": "t:blocks.icon.settings.center_align.label",
+      "default": false,
+      "visible_if": "{{ block.settings.position == 'absolute' }}"
+    },
+    {
+      "type": "text",
+      "id": "top",
+      "label": "t:blocks.icon.settings.top.label",
+      "default": "auto",
+      "visible_if": "{{ block.settings.position == 'absolute' }}"
+    },
+    {
+      "type": "text",
+      "id": "bottom",
+      "label": "t:blocks.icon.settings.bottom.label",
+      "default": "auto",
+      "visible_if": "{{ block.settings.position == 'absolute' }}"
+    },
+    {
+      "type": "text",
+      "id": "left",
+      "label": "t:blocks.icon.settings.left.label",
+      "default": "auto",
+      "visible_if": "{{ block.settings.position == 'absolute' }}"
+    },
+    {
+      "type": "text",
+      "id": "right",
+      "label": "t:blocks.icon.settings.right.label",
+      "default": "auto",
+      "visible_if": "{{ block.settings.position == 'absolute' }}"
+    },
+
+  ],
+  "presets": [
+    {
+      "name": "badge",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}
+<script>
+  function circleText() {
+    let text = document.querySelectorAll('.circle-text-wrap');
+
+    for (let i = 0; i < text.length; i++) {
+      text[i].innerHTML = text[i].textContent.replace(/\S/g, '<span>$&</span>');
+      const el = text[i].querySelectorAll('span');
+      for (let j = 0; j < el.length; j++) {
+        el[j].style.transform = 'rotate(' + j * 16.5 + 'deg)';
+        if (j > 21) {
+          el[j].remove();
+        }
+      }
+    }
+  }
+
+  circleText();
+</script>

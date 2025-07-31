@@ -11,6 +11,15 @@
       padding-right: 6px;
     }
   {% endif %}
+  #{{ block.id }} .blog-box-content {
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    padding: 24px;
+  }
+    #{{ block.id }} .blog-box-content:hover {
+    border: 1px solid #ffffff;
+
+  }
 {% endstyle %}
 
 <div
@@ -19,7 +28,7 @@
   class="{% if settings.enable_animation %}scrollmagic-element{% endif %}"
 >
   <div class="blog-box {% if settings.enable_animation %}scrollmagic-element{% endif %}">
-    <div class="blog-box-content">
+    <div class="blog-box-content ">
       {% content_for 'blocks', closest.article: article %}
     </div>
   </div>
