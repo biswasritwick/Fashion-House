@@ -15,6 +15,7 @@
     border: 1px solid #ffffff;
     border-radius: 10px;
     padding: 24px;
+    gap: {{ block.settings.gap | divided_by: 2 }}px;
   }
     #{{ block.id }} .blog-box-content:hover {
     border: 1px solid #ffffff;
@@ -47,6 +48,16 @@
       "type": "checkbox",
       "id": "show_date",
       "label": "t:blocks.blog-card.settings.show_date.label"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
     },
     {
       "type": "checkbox",

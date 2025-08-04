@@ -1,0 +1,152 @@
+<div class="relative {% if block.settings.enable_lines == true %} border-t {% endif %} global_border_color lg:mt-0 mt-5">
+  <div class="py-10 footer_bottom">
+    <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-8">
+      <div class="flex xl:items-start items-center gap-8 flex-col 2xl:flex-row">
+        <div class="copyright-info flex flex-col xl:items-start items-center">
+          <span
+            >&copy; {{ 'copyright.copyright' | t }}
+            {{ 'now' | date: '%Y' }}
+            {{ shop.name }}. {{ 'footer.all_rights_reserved' | t }}
+          </span>
+          {{ powered_by_link }}
+        </div>
+        <ul class="flex flex-col md:flex-row items-center gap-3">
+          {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
+            <li class="modal-body">
+              <localization-form class="relative z-[299] w-[250px] inline-block rounded-md">
+                {% form 'localization', id: 'local_countries_footer' %}
+                  <div class="disclosure mx-auto lg:mx-0 select relative z-[99]">
+                    <button
+                      type="button"
+                      class="disclosure__button flex items-center justify-between w-full px-3 py-2 overflow-hidden relative form-radius"
+                      aria-expanded="false"
+                      aria-controls="FooterCountryList"
+                    >
+                      <span class="absolute footer_content left-0 top-0 w-full h-full opacity-20"></span>
+                      {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
+                      {{ localization.country.currency.symbol }})
+
+                      {% render 'icon-arrow-down', class: 'w-4 h-4' %}
+                    </button>
+
+                    <ul
+                      id="FooterCountryList"
+                      role="list"
+                      class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
+                      hidden
+                    >
+                      {% for country in localization.available_countries %}
+                        <li class="disclosure__item" tabindex="-1">
+                          <a
+                            href="#"
+                            class="text-[14px] flex items-baseline"
+                            {% if country.iso_code == localization.country.iso_code %}
+                              aria-current="true"
+                            {% endif %}
+                            data-value="{{ country.iso_code }}"
+                          >
+                            {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
+                            {{- country.currency.iso_code -}}
+                            {{- country.currency.symbol -}}
+                            )
+                          </a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+
+                    <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+                  </div>
+                {% endform %}
+              </localization-form>
+            </li>
+          {% endif %}
+          {% if localization.available_languages.size > 1 %}
+            <li class="modal-body relative z-[299]">
+              <localization-form class="w-[250px] inline-block rounded-md">
+                {% form 'localization', id: 'local_languages_footer' %}
+                  <div class="disclosure select relative z-[99]">
+                    <button
+                      type="button"
+                      class="disclosure__button flex items-center justify-between w-full px-3 py-2 overflow-hidden form-radius relative"
+                      aria-expanded="false"
+                      aria-controls="LanguageList"
+                    >
+                      <span class="absolute footer_content left-0 top-0 w-full h-full opacity-20"></span>
+                      {{ localization.language.endonym_name | capitalize }}
+
+                      {% render 'icon-arrow-down', class: 'w-4 h-4' %}
+                    </button>
+
+                    <ul
+                      id="LanguageList"
+                      role="list"
+                      class="text-left disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
+                      hidden
+                    >
+                      {% for language in localization.available_languages %}
+                        <li class="disclosure__item" tabindex="-1">
+                          <a
+                            href="#"
+                            class="text-[14px]"
+                            {% if language.iso_code == localization.language.iso_code %}
+                              aria-current="true"
+                            {% endif %}
+                            hreflang="{{ language.iso_code }}"
+                            lang="{{ language.iso_code }}"
+                            data-value="{{ language.iso_code }}"
+                          >
+                            {{ language.endonym_name | capitalize }}
+                          </a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+
+                    <input type="hidden" name="language_code" value="{{ localization.language.iso_code }}">
+                  </div>
+                {% endform %}
+              </localization-form>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="flex xl:flex-row flex-col items-center gap-10">
+        <span class="flex flex-wrap gap-7 justify-center lg:justify-start payment-svg">
+          {% for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag: class: 'w-[40px] app_payments' }}
+          {% endfor %}
+        </span>
+        <span class="flex items-center gap-2 go_to_top cursor-pointer hover:opacity-50 opacity-100 !whitespace-nowrap">
+          <p>{{ 'footer.back_to_top' | t }}</p>
+          <button
+            type="button"
+            aria-label="Go to Top"
+            class="w-5 h-5 overflow-hidden flex justify-center items-center relative group/btn"
+          >
+            {% render 'icon-chevron-right', class: 'z-20 -rotate-90 ease-in-out duration-200 stroke' %}
+          </button>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Footer Bottom Menu",
+
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_lines",
+      "label": "t:section.footer.settings.footer_menu",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer Bottom Menu",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

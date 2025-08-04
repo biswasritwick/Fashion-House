@@ -1,0 +1,33 @@
+<li class="pl-0 footer-ul-list">
+  <p class="mb-5 sm:mb-6 font-semibold">{{block.settings.footer_menu_title}}</p>
+  <ul>
+    <li class="sm:pb-6 pb-5  hover:translate-x-2 duration-150 ease-in-out">
+      <a href="{{ routes.cart_url }}" rel="nofollow">Cart</a>
+    </li>
+    <li class="hover:translate-x-2 duration-150 ease-in-out pb-3 ">
+      <a href="{{ routes.account_url }}" rel="nofollow">Account</a>
+    </li>
+  </ul>
+</li>
+{% schema %}
+{
+  "name": "Footer Quick Links",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "footer_menu_title",
+      "label": "t:blocks.footer.collection_menu.settings.menu_title",
+      "default": "<p>Types</p>"
+    },
+    {
+      "type": "range",
+      "id": "item_limit",
+      "label": "t:blocks.footer.menu_tags.item_limit",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 3
+    }
+  ]
+}
+{% endschema %}

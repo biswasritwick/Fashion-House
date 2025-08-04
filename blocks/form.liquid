@@ -8,6 +8,7 @@
     #{{ block.id }} .form-description > *{
       color: {{ block.settings.form_header_color }} !important;
       text-align: {{block.settings.form_header_title_alignment}};
+      font-weight: {{ block.settings.font_weight }};
     }
     #{{ block.id }}-input-wrapper{
     }
@@ -45,7 +46,6 @@
        opacity:0.8 !important;
        color:{{ block.settings.input_text_color }} !important;
     }
-
 {%- endstyle -%}
 
 <div class="contact-wrapper {{ block.settings.form_type }}__form" id="{{ block.id }}">
@@ -53,11 +53,12 @@
     <div class="form-header">
       {{ block.settings.form_header_title }}
     </div>
+  {%- endif -%}
+  {%- if block.settings.form_headerdescription_enabled == true -%}
     <div class="form-description">
       {{ block.settings.form_header_description }}
     </div>
   {%- endif -%}
-
   {% form block.settings.form_type, class: 'contact-form-page' %}
     <div id="{{ block.id }}-input-wrapper">
       <div class="input-wrapper-inner">
@@ -76,18 +77,18 @@
               autocapitalize="off"
               required
             >
-          {% if block.settings.button == 'icon' %}
+            {% if block.settings.button == 'icon' %}
               <span class="input-group__btn">
                 <button type="submit" class="btn" name="commit">
-                  {% render 'arrow-next', color: section.settings.section_text_color %}
+                  {% render 'right-arrow-white', class: 'w-full h-full left-0 top-0 absolute p-2 stroke' %}
                 </button>
               </span>
             {% else %}
               <span class="input-group__btn btn-text">
                 <button type="submit" class="theme-btn theme-btn1" name="commit">
-                    <span class="btn-bg"></span>
-                    <span class="btn-text">
-                  {{ block.settings.button_text }}
+                  <span class="btn-bg"></span>
+                  <span class="btn-text">
+                    {{ block.settings.button_text }}
                   </span>
                 </button>
               </span>
@@ -134,7 +135,7 @@
       "options": [
         { "label": "t:blocks.form.settings.form_type.options.contact", "value": "contact" },
         { "label": "t:blocks.form.settings.form_type.options.subcription", "value": "customer" }
-      ],
+      ]
     },
     {
       "type": "select",
@@ -168,17 +169,32 @@
       "visible_if": "{{block.settings.form_header_enabled == true}}"
     },
     {
+      "type": "checkbox",
+      "id": "form_headerdescription_enabled",
+      "label": "t:blocks.form.settings.form_header_enabled.label",
+      "default": false
+    },
+    {
       "type": "richtext",
       "id": "form_header_description",
       "label": "t:blocks.form.settings.form_header_description.label",
       "default": "<p>Contact description text</p>",
-      "visible_if": "{{block.settings.form_header_enabled == true}}"
+      "visible_if": "{{block.settings.form_headerdescription_enabled == true}}"
     },
     {
       "type": "color",
       "id": "form_header_color",
       "label": "t:blocks.form.settings.form_header_title_color.label",
       "default": "#253237"
+    },
+        {
+      "type": "range",
+      "id": "font_weight",
+      "label": "Font Weight",
+      "min": 400,
+      "max": 800,
+      "step": 100,
+      "default": 400,
     },
     {
       "type": "select",
@@ -287,7 +303,7 @@
         {
           "type": "_form-input",
           "name": "Input"
-        }        
+        }
       ]
     }
   ]

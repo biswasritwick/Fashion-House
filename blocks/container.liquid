@@ -46,26 +46,47 @@
       {% endif %}
 
 
-      #{{ block.id }} > .flex-media-wrapper .flex-bg-image{
-        object-fit:{{ block.settings.background_fit }};
-        object-position:{{ block.settings.background_position }};
-      }
+        #{{ block.id }} > .flex-media-wrapper .flex-bg-image{
+          object-fit:{{ block.settings.background_fit }};
+          object-position:{{ block.settings.background_position }};
+        }
 
-      #{{ block.id }}{
-        {{ block.settings.custom_css }}
-      }
+        #{{ block.id }}{
+      {{ block.settings.custom_css }}
+        min-height:{{ block.settings.min_height }};
+        height:{{ block.settings.height }}%;
+      {% if block.settings.enable_margin == true %}
+        margin:{{ block.settings.margin_top }}px {{ block.settings.margin_right }}px {{ block.settings.margin_bottom }}px {{ block.settings.margin_left }}px;
+      {% endif %}
+      {% if block.settings.sticky_children == true %}
+         position: sticky;
+         height:fit-content !important;
+         top: {{block.settings.sticky_top_margin}}px;
+      {% endif %}
+
+    }
+
+        @media screen and (max-width: 1024px) {
+       #{{ block.id }}{
+        {%- if block.settings.sticky_children == true -%}
+           position: relative;
+           height:100% !important;
+           top: unset;
+        {%- endif -%}
+          }
+          #{{ block.id }} .flex-content{
+              {% if block.settings.display_condition == 'grid' %}
+                  gap:{{ block.settings.gapX }}px 0px !important;
+                  {% else %}
+                  gap:{{ block.settings.gap }}px;
+             {% endif %}
+          }
+     }
 {%- endstyle -%}
 
 <div
   id="{{ block.id }}"
   class="flex-container {{ class }}"
-  style="
-    min-height:{{ block.settings.min_height }};
-    height:{{ block.settings.height }}%;
-    {% if block.settings.enable_margin == true %}
-           margin:{{ block.settings.margin_top }}px {{ block.settings.margin_right }}px {{ block.settings.margin_bottom }}px {{ block.settings.margin_left }}px;
-       {% endif %}
-  "
 >
   {%- if block.settings.background_type == 'image' -%}
     <div class="flex-media-wrapper">
@@ -74,11 +95,11 @@
         {{
           block.settings.background_image
           | image_url: width: image_width
-          | image_tag: 
-          class: 'flex-bg-image',
-          widths: '200, 320, 480, 768, 1024, 1440,2048',
-          sizes: '(max-width: 768px) 300px, (max-width: 1024px) 100vw, 100vw'
-        }}    
+          | image_tag:
+            class: 'flex-bg-image',
+            widths: '200, 320, 480, 768, 1024, 1440,2048',
+            sizes: '(max-width: 768px) 300px, (max-width: 1024px) 100vw, 100vw'
+        }}
       {% else %}
         {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-main' }}
       {% endif %}
@@ -147,7 +168,7 @@
            gap:{{ block.settings.gapX }}px {{ block.settings.gapY }}px;
            {% else %}
            gap:{{ block.settings.gap }}px;
-            {% endif %}
+          {% endif %}
     "
   >
     {% content_for 'blocks' %}
@@ -296,8 +317,8 @@
       "label": "t:blocks.container.settings.gapX.label",
       "min": 0,
       "max": 200,
-      "step": 4,
-      "default": 20,
+      "step": 2,
+      "default": 10,
       "visible_if": "{{ block.settings.display_condition == 'grid' }}"
     },
     {
@@ -306,8 +327,8 @@
       "label": "t:blocks.container.settings.gapY.label",
       "min": 0,
       "max": 200,
-      "step": 4,
-      "default": 20,
+      "step": 2,
+      "default": 10,
       "visible_if": "{{ block.settings.display_condition == 'grid' }}"
     },
     {
@@ -439,6 +460,24 @@
           "value": "100vh"
         }
       ]
+    },
+
+    {
+      "type": "checkbox",
+      "id": "sticky_children",
+      "label": "Sticky Content",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "sticky_top_margin",
+      "label": " Top Margin Content",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ block.settings.sticky_children == true }}"
     },
     {
       "type": "header",
@@ -604,6 +643,13 @@
       "visible_if": "{{ block.settings.enable_overlay == true }}"
     },
     {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:blocks.container.settings.background_color.label",
+      "default": "#000000",
+      "visible_if": "{{ block.settings.background_type == 'color' }}"
+    },
+    {
       "type": "color_background",
       "id": "overlay_gradient",
       "label": "t:blocks.container.settings.overlay_gradient.label",
@@ -636,7 +682,10 @@
         { "label": "t:blocks.container.settings.tablet_flex_direction.options.row", "value": "row" },
         { "label": "t:blocks.container.settings.tablet_flex_direction.options.row-reverse", "value": "row-reverse" },
         { "label": "t:blocks.container.settings.tablet_flex_direction.options.column", "value": "column" },
-        { "label": "t:blocks.container.settings.tablet_flex_direction.options.column-reverse", "value": "column-reverse" }
+        {
+          "label": "t:blocks.container.settings.tablet_flex_direction.options.column-reverse",
+          "value": "column-reverse"
+        }
       ],
       "visible_if": "{{ block.settings.display_condition == 'flex' and block.settings.enable_tablet_settings == true }}"
     },
@@ -666,7 +715,10 @@
         { "label": "t:blocks.container.settings.tablet_flex_direction.options.row", "value": "row" },
         { "label": "t:blocks.container.settings.tablet_flex_direction.options.row-reverse", "value": "row-reverse" },
         { "label": "t:blocks.container.settings.tablet_flex_direction.options.column", "value": "column" },
-        { "label": "t:blocks.container.settings.tablet_flex_direction.options.column-reverse", "value": "column-reverse" }
+        {
+          "label": "t:blocks.container.settings.tablet_flex_direction.options.column-reverse",
+          "value": "column-reverse"
+        }
       ],
       "visible_if": "{{ block.settings.display_condition == 'flex' and block.settings.enable_mobile_settings == true }}"
     },
@@ -681,13 +733,13 @@
   "blocks": [
     { "type": "@theme" },
     { "type": "@app" },
-    { "type": "_footer-menu-tag" },
-    { "type": "_footer-collection-list" },
+    { "type": "_footer-collection-links" },
+    { "type": "_footer-page-list" },
     { "type": "_follow-shop" },
     { "type": "_payment-methods" },
     { "type": "_power-by-link" },
     { "type": "_social-menu" },
-    { "type": "_footer-menu-types" }
+    { "type": "_footer-quick-links" }
   ],
   "presets": [{ "name": "t:blocks.container.name", "category": "Layout" }]
 }

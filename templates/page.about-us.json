@@ -17,184 +17,663 @@
         "text_color": "#3a3a3a"
       }
     },
-    "about-us": {
-      "type": "about-us",
+    "new-about-us": {
+      "type": "section",
+      "name": "About Us",
       "settings": {
-        "margin_top": 80,
-        "margin_bottom": 80,
-        "padding_left": 0,
-        "font_size": "h2",
-        "border_radius": "rounded",
-        "image": "shopify:\/\/shop_images\/about-hero.jpg",
-        "toggle_logo": true,
-        "content_image": "shopify:\/\/shop_images\/pot.png",
-        "text_content": "Lacinia at quis risus sed vulputate. Lacus viverra vitae congue eu. Praesent tristique magna sit amet purus gravida quis. Ut pharetra sit amet aliquam id diam maecenas ultricies mi. Non consectetur a erat nam at lectus.",
-        "text_content_hero": "Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa.",
-        "text_align": "center text",
-        "header_content": "our mission"
-      }
-    },
-    "about-grid": {
-      "type": "about-grid",
+        "background_type": "image",
+        "width": "container-fluid",
+        "content_width": "block",
+        "justify_content": "flex-start",
+        "flex_direction": "column",
+        "enable_padding": true,
+        "padding_left": 20,
+        "padding_top": 100,
+        "padding_bottom": 200,
+        "background_image": "shopify:\/\/shop_images\/about-hero.jpg",
+        "custom_css": ">.flex-media-wrapper{ display: flex;justify-content: flex-end;} .flex-media-wrapper img{ max-width: 55%;border-radius: 50% 50% 0 0;} @media screen and (max-width: 640px) {flex-direction: column-reverse;padding: 0px 20px 50px 20px !important; >.flex-media-wrapper{ position: relative;} .flex-content{ padding: 0px 0px 40px 0px !important;} .flex-media-wrapper>img{max-width:100%;} }"
+      },
       "blocks": {
-        "section-block-1": {
-          "type": "section_block",
+        "heading": {
+          "type": "text",
+          "name": "card heading",
           "settings": {
-            "image": "shopify:\/\/shop_images\/about-authenticity.jpg",
-            "block_header_text": "Authenticity",
-            "block_para_text": "Botanic is your sanctuary for authentic plants, curated to thrive in your space. Our botanical experts ensure each plant is sourced sustainably, bringing nature's serenity into your home. Discover your green oasis with Botanic today.",
-            "layout_direction": "image_left",
-            "button_color": "#c3ff5c"
+            "text": "<h2>our mission<\/h2>",
+            "line_height": 1,
+            "text_case": "uppercase",
+            "max_width": 55,
+            "jumbo_text": true,
+            "text_alignment": "left",
+            "jumbo_text_size": 290,
+            "font_family": "var(--header-font-family)"
           }
         },
-        "section-block-2": {
-          "type": "section_block",
+        "description": {
+          "type": "text",
+          "name": "card heading",
           "settings": {
-            "image": "shopify:\/\/shop_images\/about-quality.jpg",
-            "block_header_text": "Quality",
-            "block_para_text": "Botanic cultivates excellence, offering a premium selection of quality plants. From lush foliage to vibrant blooms, our botanical treasures are nurtured for optimal health and beauty. Elevate your space with Botanic's exquisite plants, where quality meets botanical elegance.",
-            "layout_direction": "image_right",
-            "button_color": "#c3ff5c"
+            "text": "<h2>Lacinia at quis risus sed vulputate. Lacus viverra vitae congue eu. Praesent tristique magna sit amet purus gravida quis. Ut pharetra sit amet aliquam id diam maecenas ultricies mi. Non consectetur a erat nam at lectus.<\/h2>",
+            "line_height": 1.4,
+            "max_width": 30,
+            "enable_tablet_settings": true,
+            "tablet_max_width": 80,
+            "font_family": "var(--header-font-family)"
           }
         },
-        "section-block-3": {
-          "type": "section_block",
+      },
+      "block_order": [
+        "heading",
+        "description"
+      ],
+    },
+    "new-title": {
+      "type": "section",
+      "name": "About Us",
+      "settings": {
+        "width": "container",
+        "content_width": "block",
+        "flex_direction": "column",
+        "enable_padding": true,
+        "padding_top": 40,
+        "padding_bottom": 80,
+      },
+      "blocks": {
+        "logo": {
+          "type": "icon",
+          "name": "logo",
           "settings": {
-            "image": "shopify:\/\/shop_images\/about-integrity.jpg",
-            "block_header_text": "Integrity",
-            "block_para_text": "Botanic upholds integrity in every gardening product we offer. From organic fertilizers to sustainable tools, our commitment to quality and ethics ensures your garden thrives naturally. Cultivate with confidence, knowing Botanic's products embody integrity at every root.",
-            "layout_direction": "image_left",
-            "button_color": "#c3ff5c"
+            "image": "shopify:\/\/shop_images\/pot.png",
+            "content_type": "image",
+            "custom_width": 80,
+            "enable_custom_height": true,
+            "custom_height": 80,
+            "icon_color": "#042F2E",
+            "enable_icon": true,
+            "enable_text": false
           }
+        },
+        "description": {
+          "type": "text",
+          "name": "card heading",
+          "settings": {
+            "text": "<h5>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa.<\/h5>",
+            "line_height": 1.4,
+            "max_width": 70,
+            "font_size": "var(--h5-font-size)",
+            "text_alignment": "center",
+            "font_family": "var(--header-font-family)"
+          }
+        },
+      },
+      "block_order": [
+        "logo",
+        "description"
+      ]
+    },
+    "new-about-grid": {
+      "type": "section",
+      "name": "About Us",
+      "settings": {
+        "width": "container",
+        "content_width": "block",
+        "flex_direction": "column",
+        "justify_content": "space-between",
+        "enable_padding": true,
+        "gap": 80,
+        "padding_bottom": 80,
+
+      },
+      "blocks": {
+        "card_wraper_1": {
+          "type": "container",
+          "name": "card wraper",
+          "settings": {
+            "width": "container",
+            "content_width": "block",
+            "display_condition": "grid",
+            "columns_number": 12,
+            "justify_content": "space-between",
+            "enable_padding": true,
+            "gapX": 50,
+            "gapY": 100,
+            "padding_top": 80,
+
+            "custom_css": "border-top: 1px dashed #b6c1b6;"
+          },
+          "blocks": {
+            "image_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 5,
+                "enable_columns": true,
+                "enable_tablet_settings": true,
+              },
+              "blocks": {
+                "image": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify:\/\/shop_images\/about-authenticity.jpg",
+                  }
+                },
+              },
+              "block_order": [
+                "image"
+              ]
+            },
+            "content_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 7,
+                "enable_columns": true,
+                "flex_direction": "column",
+                "align_items": "flex-start",
+                "enable_tablet_settings": true,
+              },
+              "blocks": {
+                "heading": {
+                  "type": "text",
+                  "name": "card heading",
+                  "settings": {
+                    "text": "<h5>Authenticity<\/h5>",
+                    "line_height": 1.4,
+                    "font_size": "var(--h4-font-size)",
+                    "text_alignment": "center",
+                    "font_family": "var(--header-font-family)"
+                  }
+                },
+                "details_wraper": {
+                  "type": "container",
+                  "name": "details wraper",
+                  "settings": {
+                    "gap": 20,
+                  },
+                  "blocks": {
+                    "group": {
+                      "type": "group",
+                      "name": "card group",
+                      "settings": {
+                        "border_radius": 50,
+                        "background_type": "color",
+                        "background_color": "#c3ff5c",
+                        "enable_padding": true,
+                        "padding_top": 12,
+                        "padding_bottom": 12,
+                        "padding_left": 20,
+                        "padding_right": 20,
+                        "custom_css": " >.flex-content{max-width: 60px;border-radius: 50%;max-height: 60px;min-width: 60px;min-height: 60px;}"
+                      },
+                      "blocks": {
+                        "number": {
+                          "type": "text",
+                          "name": "card number",
+                          "settings": {
+                            "text": "<h5 >01<\/h5>",
+                            "line_height": 1.4,
+                            "font_size": "var(--p-font-size)",
+                            "text_alignment": "center",
+                            "font_family": "var(--header-font-family)"
+                          }
+                        },
+                      },
+                      "block_order": [
+                        "number"
+                      ]
+                    },
+                    "description": {
+                      "type": "text",
+                      "name": "card description",
+                      "settings": {
+                        "text": "<p>Botanic is your sanctuary for authentic plants, curated to thrive in your space. Our botanical experts ensure each plant is sourced sustainably, bringing nature's serenity into your home. Discover your green oasis with Botanic today.",
+                        "layout_direction": "image_left<\/p>",
+                        "line_height": 1.4,
+                        "font_size": "var(--p-font-size)",
+                        "text_alignment": "left",
+                        "font_family": "var(--header-font-family)"
+                      }
+                    },
+                  },
+                  "block_order": [
+                    "group",
+                    "description"
+                  ]
+                }
+              },
+              "block_order": [
+                "heading",
+                "details_wraper"
+              ]
+            }
+          },
+          "block_order": [
+            "image_Wraper",
+            "content_Wraper"
+          ]
+        },
+        "card_wraper_2": {
+          "type": "container",
+          "name": "card wraper",
+          "settings": {
+            "width": "container",
+            "content_width": "block",
+            "display_condition": "grid",
+            "columns_number": 12,
+            "justify_content": "space-between",
+            "enable_padding": true,
+            "gapX": 50,
+            "gapY": 100,
+            "padding_top": 80,
+
+            "custom_css": "border-top: 1px dashed #b6c1b6;"
+          },
+          "blocks": {
+            "image_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 5,
+                "enable_columns": true,
+                "enable_tablet_settings": true,
+              },
+              "blocks": {
+                "image": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify:\/\/shop_images\/about-quality.jpg",
+                  }
+                },
+              },
+              "block_order": [
+                "image"
+              ]
+            },
+            "content_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 7,
+                "enable_columns": true,
+                "flex_direction": "column",
+                "align_items": "flex-start",
+                "enable_tablet_settings": true,
+              },
+              "blocks": {
+                "heading": {
+                  "type": "text",
+                  "name": "card heading",
+                  "settings": {
+                    "text": "<h5>Quality<\/h5>",
+                    "line_height": 1.4,
+                    "font_size": "var(--h4-font-size)",
+                    "text_alignment": "center",
+                    "font_family": "var(--header-font-family)"
+                  }
+                },
+                "details_wraper": {
+                  "type": "container",
+                  "name": "details wraper",
+                  "settings": {
+                    "gap": 20,
+                  },
+                  "blocks": {
+                    "group": {
+                      "type": "group",
+                      "name": "card group",
+                      "settings": {
+                        "border_radius": 50,
+                        "background_type": "color",
+                        "background_color": "#c3ff5c",
+                        "enable_padding": true,
+                        "padding_top": 12,
+                        "padding_bottom": 12,
+                        "padding_left": 20,
+                        "padding_right": 20,
+                        "custom_css": " >.flex-content{max-width: 60px;border-radius: 50%;max-height: 60px;min-width: 60px;min-height: 60px;}"
+                      },
+                      "blocks": {
+                        "number": {
+                          "type": "text",
+                          "name": "card number",
+                          "settings": {
+                            "text": "<h5 >02<\/h5>",
+                            "line_height": 1.4,
+                            "font_size": "var(--p-font-size)",
+                            "text_alignment": "center",
+                            "font_family": "var(--header-font-family)"
+                          }
+                        },
+                      },
+                      "block_order": [
+                        "number"
+                      ]
+                    },
+                    "description": {
+                      "type": "text",
+                      "name": "card description",
+                      "settings": {
+                        "text": "<p>Botanic cultivates excellence, offering a premium selection of quality plants. From lush foliage to vibrant blooms, our botanical treasures are nurtured for optimal health and beauty. Elevate your space with Botanic's exquisite plants, where quality meets botanical elegance.<\/p>",
+                        "layout_direction": "image_left",
+                        "line_height": 1.4,
+                        "font_size": "var(--p-font-size)",
+                        "text_alignment": "left",
+                        "font_family": "var(--header-font-family)"
+                      }
+                    },
+                  },
+                  "block_order": [
+                    "group",
+                    "description"
+                  ]
+                }
+              },
+              "block_order": [
+                "heading",
+                "details_wraper"
+              ]
+            }
+          },
+          "block_order": [
+            "content_Wraper",
+            "image_Wraper"
+          ]
+        },
+        "card_wraper_3": {
+          "type": "container",
+          "name": "card wraper",
+          "settings": {
+            "width": "container",
+            "content_width": "block",
+            "display_condition": "grid",
+            "columns_number": 12,
+            "justify_content": "space-between",
+            "enable_padding": true,
+            "gapX": 50,
+            "gapY": 100,
+            "padding_top": 80,
+
+            "custom_css": "border-top: 1px dashed #b6c1b6;"
+          },
+          "blocks": {
+            "image_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 5,
+                "enable_columns": true,
+                "enable_tablet_settings": true,
+              },
+              "blocks": {
+                "image": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify:\/\/shop_images\/about-integrity.jpg",
+                  }
+                },
+              },
+              "block_order": [
+                "image"
+              ]
+            },
+            "content_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 7,
+                "enable_columns": true,
+                "flex_direction": "column",
+                "align_items": "flex-start",
+                "enable_tablet_settings": true,
+              },
+              "blocks": {
+                "heading": {
+                  "type": "text",
+                  "name": "card heading",
+                  "settings": {
+                    "text": "<h5>Integrity<\/h5>",
+                    "line_height": 1.4,
+                    "font_size": "var(--h4-font-size)",
+                    "text_alignment": "center",
+                    "font_family": "var(--header-font-family)"
+                  }
+                },
+                "details_wraper": {
+                  "type": "container",
+                  "name": "details wraper",
+                  "settings": {
+                    "gap": 20,
+                  },
+                  "blocks": {
+                    "group": {
+                      "type": "group",
+                      "name": "card group",
+                      "settings": {
+                        "border_radius": 50,
+                        "background_type": "color",
+                        "background_color": "#c3ff5c",
+                        "enable_padding": true,
+                        "padding_top": 12,
+                        "padding_bottom": 12,
+                        "padding_left": 20,
+                        "padding_right": 20,
+                        "custom_css": " >.flex-content{max-width: 60px;border-radius: 50%;max-height: 60px;min-width: 60px;min-height: 60px;}"
+                      },
+                      "blocks": {
+                        "number": {
+                          "type": "text",
+                          "name": "card number",
+                          "settings": {
+                            "text": "<h5 >03<\/h5>",
+                            "line_height": 1.4,
+                            "font_size": "var(--p-font-size)",
+                            "text_alignment": "center",
+                            "font_family": "var(--header-font-family)"
+                          }
+                        },
+                      },
+                      "block_order": [
+                        "number"
+                      ]
+                    },
+                    "description": {
+                      "type": "text",
+                      "name": "card description",
+                      "settings": {
+                        "text": "<p>Botanic upholds integrity in every gardening product we offer. From organic fertilizers to sustainable tools, our commitment to quality and ethics ensures your garden thrives naturally. Cultivate with confidence, knowing Botanic's products embody integrity at every root.<\/p>",
+                        "line_height": 1.4,
+                        "font_size": "var(--p-font-size)",
+                        "text_alignment": "left",
+                        "font_family": "var(--header-font-family)"
+                      }
+                    },
+                  },
+                  "block_order": [
+                    "group",
+                    "description"
+                  ]
+                }
+              },
+              "block_order": [
+                "heading",
+                "details_wraper"
+              ]
+            }
+          },
+          "block_order": [
+            "image_Wraper",
+            "content_Wraper"
+          ]
+        },
+      },
+      "block_order": [
+        "card_wraper_1",
+        "card_wraper_2",
+        "card_wraper_3"
+      ],
+    },
+    "new_video": {
+      "type": "section",
+      "name": "Video Section",
+      "settings": {
+        "width": "container-fluid",
+        "content_width": "block"
+      },
+      "blocks": {
+        "video": {
+          "type": "video",
+          "settings": {
+            "video_image": "shopify:\/\/shop_images\/about-banner.jpg",
+            "banner_height": 800,
+            "padding_top": 80,
+            "video_type": "video",
+            "video": "shopify:\/\/files\/videos\/about-banner-video.mp4"
+          },
         }
       },
       "block_order": [
-        "section-block-1",
-        "section-block-2",
-        "section-block-3"
-      ],
-      "settings": {
-        "margin_top": 0,
-        "margin_bottom": 100
-      }
-    },
-    "video": {
-      "type": "video",
-      "settings": {
-        "container_height": 800,
-        "margin_top": 0,
-        "margin_bottom": 80,
-        "overlay_opacity": 4,
-        "overlay_color": "#000000",
-        "background_image": "shopify:\/\/shop_images\/about-banner.jpg",
-        "demo_video": "shopify:\/\/files\/videos\/about-banner-video.mp4",
-        "video_url": "",
-        "mute_video": true,
-        "video_nav": true,
-        "enable_card": false,
-        "card_width": "md",
-        "card_bg": "#ecfccb",
-        "card_bg_image": "shopify:\/\/shop_images\/video-card.png",
-        "card_content_color": "#042f2e",
-        "video_card_heading": "<h4>Decorative plants breathe life and personality<\/h4>",
-        "video_card_para": "into any space, transforming mere surroundings into vibrant sanctuaries of natural beauty",
-        "button_text": "ABOUT US",
-        "button_url": "shopify:\/\/pages\/about-us"
-      }
+        "video"
+      ]
     },
     "new-marquee": {
-      "type": "new-marquee",
+      "type": "section",
+      "name": "Container Wrapper1",
+      "settings": {},
       "blocks": {
-        "marquee-two": {
-          "type": "marquee_block",
+        "marquee": {
+          "type": "marquee",
+          "name": "Marquee",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pot.png",
-            "title": "Collections you’ll fall in love with"
-          }
+            "enable_desktop": true,
+            "enable_mobile": true,
+            "enable_tablet": true,
+            "duration": 40
+          },
+          "blocks": {
+            "marquee-text1": {
+              "type": "_marquee-item",
+              "name": "Marquee item",
+              "settings": {
+                "image": "shopify:\/\/shop_images\/pot.png"
+              }
+            },
+            "marquee-text2": {
+              "type": "_marquee-item",
+              "name": "Marquee item",
+              "settings": {
+                "image": "shopify:\/\/shop_images\/pot.png"
+              }
+            }
+          },
+          "block_order": [
+            "marquee-text1",
+            "marquee-text2"
+          ]
         },
-        "marquee-one": {
-          "type": "marquee_block",
+      },
+      "block_order": [
+        "marquee"
+      ]
+    },
+    "new-instagram-2": {
+      "type": "section",
+      "name": "instagram section",
+      "settings": {
+        "display_condition": "grid",
+        "columns_number": 12,
+        "enable_margin": true,
+        "margin_top": 60,
+        "margin_bottom": 100,
+      },
+      "blocks": {
+        "image_Wraper": {
+          "type": "container",
+          "name": "image wraper",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pot.png",
-            "title": "Collections you’ll fall in love with"
-          }
+            "enable_columns": true,
+            "block_columns": 6,
+            "enable_tablet_settings": true,
+            "tablet_block_columns": 12
+          },
+          "blocks": {
+            "insta_img": {
+              "type": "image",
+              "settings": {
+                "image": "shopify:\/\/shop_images\/insta-banner.jpg",
+                "rounded_corner": true,
+                "top_left": 50,
+                "top_right": 50
+              },
+            },
+            "badge": {
+              "type": "badge",
+              "settings": {
+                "position": "absolute",
+                "top": "0px",
+                "left": "0px",
+                "back_image": "shopify:\/\/shop_images\/insta-back.svg",
+                "middle_image": "shopify:\/\/shop_images\/insta-logo.png"
+              }
+            }
+          },
+          "block_order": [
+            "insta_img",
+            "badge"
+          ]
         },
-        "marquee-four": {
-          "type": "marquee_block",
+        "content_Wraper": {
+          "type": "container",
+          "name": "content wraper",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pot.png",
-            "title": "Collections you’ll fall in love with"
-          }
-        },
-        "marquee-three": {
-          "type": "marquee_block",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/pot.png",
-            "title": "Collections you’ll fall in love with"
-          }
-        },
-        "marquee-six": {
-          "type": "marquee_block",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/pot.png",
-            "title": "Collections you’ll fall in love with"
-          }
-        },
-        "marquee-seven": {
-          "type": "marquee_block",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/pot.png",
-            "title": "Collections you’ll fall in love with"
-          }
-        },
-        "marquee-five": {
-          "type": "marquee_block",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/pot.png",
-            "title": "Collections you’ll fall in love with"
-          }
+            "block_columns": 6,
+            "enable_columns": true,
+            "enable_tablet_settings": true,
+            "tablet_block_columns": 12,
+            "flex_direction": "column",
+            "width": "block"
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "name": "card heading",
+              "settings": {
+                "text": "<h3>FOLLOW US<i>on Instagram<\/i><\/h3>",
+                "color": "#042F2E",
+                "font_weight": 500,
+                "line_height": 1,
+                "font_size": "var(--h3-font-size)"
+              }
+            },
+            "card_button": {
+              "type": "button",
+              "name": "card button",
+              "settings": {
+                "btn_text": "EXPLORE COLLECTION",
+                "btn_link": "shopify:\/\/collections\/interior-plants",
+                "color": "#042F2E",
+                "btn_type": "1",
+                "accent_color": "#c3ff5c"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "card_button"
+          ]
         }
       },
       "block_order": [
-        "marquee-two",
-        "marquee-one",
-        "marquee-four",
-        "marquee-three",
-        "marquee-six",
-        "marquee-seven",
-        "marquee-five"
-      ],
-      "settings": {
-        "section_margin_top": 40,
-        "section_margin_bottom": 40,
-        "block_background": "even",
-        "link": "",
-        "marquee_speed": 90,
-        "reverse_direction": false,
-        "background_color": "#27272a",
-        "content_color": "#ffffff",
-        "marquee_style": "style-2"
-      }
+        "image_Wraper",
+        "content_Wraper"
+      ]
     },
-    "instagram-2": {
-      "type": "instagram-2",
-      "settings": {
-        "margin_top": 60,
-        "margin_bottom": 100,
-        "card_heading": "FOLLOW US on Instagram",
-        "image": "shopify:\/\/shop_images\/insta-banner.jpg",
-        "insta_badge": "shopify:\/\/shop_images\/instagram-image2.svg",
-        "social_btn_text": "Visit our instagram",
-        "social_btn_url": "https:\/\/www.instagram.com\/"
-      }
-    }
   },
   "order": [
     "breadcrumb",
-    "about-us",
-    "about-grid",
-    "video",
+    "new-about-us",
+    "new-title",
+    "new-about-grid",
+    "new_video",
     "new-marquee",
-    "instagram-2"
+    "new-instagram-2"
   ]
 }

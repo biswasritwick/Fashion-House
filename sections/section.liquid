@@ -94,6 +94,7 @@
         {% if section.settings.display_condition == 'grid' %}
         grid-template-columns: repeat({{ section.settings.columns_number }}, minmax(0, 1fr));
         gap:{{ section.settings.gapY }}px {{ section.settings.gapX }}px;
+         justify-content:{{ section.settings.justify_content }};
          align-content:{{ section.settings.align_content }};
         {% else %}
         flex-direction:{{ section.settings.flex_direction }};

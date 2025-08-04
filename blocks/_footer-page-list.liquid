@@ -1,0 +1,58 @@
+<li class="pl-0 footer-ul-list" {{ block.shopify_attributes }}>
+  <p
+    class="mb-5 sm:mb-6 font-semibold"
+  >
+    {{ block.settings.footer_menu_title }}
+  </p>
+
+  <ul class="list-none mb-0 footer_menu">
+    {% assign menu_list = block.settings.menu_links %}
+    {% for link in linklists[menu_list].links limit: block.settings.link_limit %}
+      <li
+        class="sm:pb-6 pb-5 hover:translate-x-2 duration-150 ease-in-out"
+      >
+        <a
+          href="{{ link.url }}"
+          rel="nofollow"
+          {% if link.current %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{ link.title | escape }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</li>
+{% schema %}
+{
+  "name": "Footer Page Links",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "footer_menu_title",
+      "label": "t:blocks.footer.collection_menu.settings.menu_title",
+      "default": "<p>Collections</p>"
+    },
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "t:blocks.footer.collection_menu.settings.collection_list"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_links",
+      "label": "t:section.footer.blocks.page_links.settings.menu_links"
+    },
+    {
+      "type": "range",
+      "id": "link_limit",
+      "default": 3,
+      "label": "t:section.footer.blocks.page_links.settings.link_limit",
+      "min": 2,
+      "max": 5,
+      "step": 1
+    }
+  ]
+}
+{% endschema %}

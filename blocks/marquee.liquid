@@ -4,7 +4,7 @@
      align-items:center;
      flex-shrink:0;
      gap: {{ block.settings.gap }}px;
-         min-width: 100%;
+     min-width: 100%;
      }
       #{{ block.id }} .new-marquee-main .new-marquee{
      display:flex;
@@ -79,7 +79,7 @@
 
 <div
   id="{{ block.id }}"
-  style="margin-top:{{ block.settings.margin_top }}px; margin-bottom:{{ block.settings.margin_bottom }}px;" class="marquee">
+  style="margin-top:{{ block.settings.margin_top }}px; margin-bottom:{{ block.settings.margin_bottom }}px;" class="marquee marquee_main">
   <div class="new-marquee-main">
     {% capture marquee_content %}
        {% content_for 'blocks' %}

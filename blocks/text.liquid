@@ -1,5 +1,5 @@
 <div
-  class="text_el {% if settings.enable_animation %}scrollmagic-element-fade-in-up-3{% endif %}"
+  class="text_el number-span {% if settings.enable_animation %}scrollmagic-element-fade-in-up-3{% endif %}"
   {% if block.settings.enable_animation == true %}
     data-animation-main="true"
     data-animation-type="{{ block.settings.animation_type }}"
@@ -13,49 +13,76 @@
   {% endif %}
   {{ block.shopify_attributes }}
 >
-{% if block.settings.url != blank %}
-  <a href="{{ block.settings.url }}" rel="nofollow">
-{% endif %}
+  {% if block.settings.url != blank %}
+    <a href="{{ block.settings.url }}" rel="nofollow">
+  {% endif %}
   {% if block.settings.enable_truncate %}
     {% assign truncated_text = block.settings.text | truncatewords: block.settings.truncate_words %}
     {{ truncated_text }}
   {% else %}
     {{ block.settings.text }}
   {% endif %}
-{% if block.settings.url != blank %}
-  </a>
-{% endif %}
+  {% if block.settings.url != blank %}
+    </a>
+  {% endif %}
 </div>
 
 {% style %}
-#{{ block.id }}.text_el{
-    margin-top:{{ block.settings.margin_top }}px;
-    margin-bottom:{{ block.settings.margin_bottom }}px;
-    display: flex;
-    flex-direction: column;
-    align-items: {% case block.settings.text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %};
-}
-   #{{ block.id }}.text_el > *{
-   display: {{ block.settings.element_style }};
-   max-width: {{ block.settings.max_width }}%;
-   text-transform: {{ block.settings.text_case }};
-   letter-spacing: {{ block.settings.letter_spacing }}px;
-   line-height: {{ block.settings.line_height }};
-   font-weight: {{ block.settings.font_weight }};
-   font-family: {{ block.settings.font_family }} !important;
-   {% if block.settings.jumbo_text == true %}
-      font-size: {{ block.settings.jumbo_text_size }}px !important;
-   {% else %}
-   font-size: {{ block.settings.font_size }} !important;
-   {% endif %}
-   color: {{ block.settings.text_color }};
-   text-align: {{ block.settings.text_alignment }};
-   }
-   #{{ block.id }}.text_el > * i{
-    display:block;
-    font-style: italic;
-    font-family: var(--header-font-family) !important;
-   }
+  #{{ block.id }}.text_el{
+      margin-top:{{ block.settings.margin_top }}px;
+      margin-bottom:{{ block.settings.margin_bottom }}px;
+      display: flex;
+      flex-direction: column;
+      align-items: {% case block.settings.text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %};
+  }
+  
+     #{{ block.id }}.text_el > *{
+     display: {{ block.settings.element_style }};
+     max-width: {{ block.settings.max_width }}%;
+     text-transform: {{ block.settings.text_case }};
+     letter-spacing: {{ block.settings.letter_spacing }}px;
+     line-height: {{ block.settings.line_height }};
+     font-weight: {{ block.settings.font_weight }};
+     font-family: {{ block.settings.font_family }} !important;
+     {% if block.settings.jumbo_text == true %}
+        font-size: {{ block.settings.jumbo_text_size }}px !important;
+     {% else %}
+     font-size: {{ block.settings.font_size }} !important;
+     {% endif %}
+     color: {{ block.settings.text_color }};
+     text-align: {{ block.settings.text_alignment }};
+     }
+     #{{ block.id }}.text_el > * i{
+      display:block;
+      font-style: italic;
+      font-family: var(--header-font-family) !important;
+     }
+
+       @media screen and (max-width: 1024px) {
+          #{{ block.id }}.text_el > *{
+             {% if block.settings.jumbo_text == true %}
+                font-size: 50px !important;
+             {% else %}
+             font-size: {{ block.settings.font_size }} !important;
+             {% endif %} 
+
+             {%- if block.settings.enable_tablet_settings == true  -%}
+             max-width: {{block.settings.tablet_max_width}}% !important;
+             {% else %}
+             max-width: 100% !important;
+             {%- endif -%}
+
+           }
+    }
+      @media screen and (max-width: 640px) {
+            #{{ block.id }}.text_el > *{
+              {%- if block.settings.enable_mobile_settings == false  -%}
+                max-width: 100% !important;
+                {% else %}
+               max-width: {{block.settings.tablet_mobile_width}}%!important;
+             {%- endif -%}
+            }
+      }
 {% endstyle %}
 
 {% schema %}
@@ -82,9 +109,9 @@
       "max": 160,
       "step": 2,
       "unit": "px",
-      "default":0
+      "default": 0
     },
-      {
+    {
       "type": "range",
       "id": "margin_bottom",
       "label": "t:blocks.margin-enable.settings.margin_bottom.label",
@@ -92,7 +119,7 @@
       "max": 160,
       "step": 2,
       "unit": "px",
-      "default":0
+      "default": 0
     },
     {
       "type": "radio",
@@ -147,7 +174,7 @@
         }
       ]
     },
-        {
+    {
       "type": "range",
       "id": "max_width",
       "label": "Custom Width (%)",
@@ -275,8 +302,8 @@
       "id": "jumbo_text_size",
       "label": "t:blocks.text.settings.jumbo_font_size.label",
       "min": 60,
-      "max": 160,
-      "step": 2,
+      "max": 300,
+      "step": 10,
       "unit": "px",
       "visible_if": "{{ block.settings.jumbo_text == true }}",
       "default": 100
@@ -355,6 +382,42 @@
       "max": 100,
       "step": 10,
       "visible_if": "{{ block.settings.enable_parallax == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_tablet_settings",
+      "label": "t:blocks.container.settings.enable_tablet_settings.label",
+      "default": false,
+      "visible_if": "{{ section.settings.jumbo_text == true }}"
+    },
+    {
+      "type": "range",
+      "id": "tablet_max_width",
+      "label": "Custom Width (%)",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "visible_if": "{{ section.settings.enable_tablet_settings == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mobile_settings",
+      "label": "t:blocks.container.settings.enable_mobile_settings.label",
+      "default": false,
+      "visible_if": "{{ section.settings.jumbo_text == true }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_max_width",
+      "label": "Custom Width (%)",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "visible_if": "{{ section.settings.enable_mobile_settings == true }}"
     }
   ],
   "presets": [{ "name": "t:blocks.text.name", "category": "General" }]

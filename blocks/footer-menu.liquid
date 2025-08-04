@@ -1,0 +1,53 @@
+<div class="col-span-12 2xl:col-span-6 xl:col-span-7 footer_menu_div flex 2xl:justify-start justify-center   items-center overflow-hidden">
+  <ul class="text-left w-full grid md:grid-cols-4 sm:grid-cols-2 grid-cols-1 2xl:gap-10 gap-6 ">
+    {% if block.blocks == blank %}
+      <li><a href="{{ routes.all_products_collection_url }}" rel="nofollow">Shop All</a></li>
+    {% else %}
+      {% content_for 'blocks' %}
+    {% endif %}
+  </ul>
+</div>
+{% schema %}
+{
+  "name": "Footer Menu",
+
+  "settings": [],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_footer-collection-links"
+    },
+    {
+      "type": "_footer-page-list"
+    },
+    {
+      "type": "_footer-quick-links"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer Menu",
+      "settings": {},
+      "blocks": [
+        {
+          "type": "_footer-collection-links",
+          "name": "Collection Links"
+        },
+         {
+          "type": "_footer-page-list",
+          "name": "Collection Links"
+        },
+         {
+          "type": "_footer-quick-links",
+          "name": "Collection Links"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

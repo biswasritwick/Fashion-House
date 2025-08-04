@@ -91,7 +91,6 @@
         "enable_overlay": true,
         "overlay_color": "#000000",
         "content_width": "inline-block",
-        "custom_css": ".marquee{position: absolute;}",
         "enable_margin": true,
         "margin_top": 80,
       },
@@ -565,22 +564,94 @@
         "background_image": "shopify:\/\/shop_images\/focal-img1.jpg"
       }
     },
-    "accessories": {
-      "type": "feature-collection",
+
+    "new-accessories": {
+      "type": "product-listing",
       "settings": {
-        "section_margin_top": 80,
-        "section_margin_bottom": 80,
-        "padding": 0,
-        "slider_style": "style2",
-        "title": "<h3>Accessories<\/h3>",
-        "heading_color": "#042F2E",
+        "section_title": "<h3>Accessories</h3>",
         "collection": "new-accessories",
-        "background_color": "",
-        "products_to_show": 6,
-        "products_per_row": 3,
-        "enable_collection_button": false,
-        "button_text": "",
-        "url": ""
+        "layout_style": "slider",
+        "row_limit": 3,
+        "width": "container-fluid",
+        "space_between": 20,
+        "product_limit": 3
+      },
+      "blocks": {
+        "product-card": {
+          "type": "product-card",
+          "name": "Product Card",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}"
+          },
+          "blocks": {
+            "group1": {
+              "type": "container",
+              "name": "Product Group 1",
+              "settings": {
+                "content_width": "block",
+                "flex_direction": "column",
+                "gap": 0
+              },
+              "blocks": {
+                "product-image": {
+                  "type": "product-image",
+                  "name": "Product Image",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+                "product-title": {
+                  "type": "product-title",
+                  "name": "Product Title",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+              },
+              "block_order": [
+                "product-image",
+                "product-title"
+              ]
+            },
+            "group2": {
+              "type": "group",
+              "name": "Product Group 2",
+              "settings": {
+                "justify_content": "space-between",
+                "width": "block",
+                "enable_margin": true,
+                "margin_top": 20,
+              },
+              "blocks": {
+                "variant-picker": {
+                  "type": "_variant-picker",
+                  "name": "Variant Picker",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "enable_selected_option": true,
+                    "selected_option": "Color",
+                  }
+                },
+                "product-price": {
+                  "type": "price",
+                  "name": "Product Price",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+              },
+              "block_order": [
+                "variant-picker",
+                "product-price"
+              ]
+            }
+          },
+          "block_order": [
+            "group1",
+            "group2"
+          ]
+        }
       }
     },
     "new-home-blog": {
@@ -593,7 +664,10 @@
         "background_type": "color",
         "enable_fixed_background": true,
         "background_color": "#042F2E",
-        "background_image": "shopify:\/\/shop_images\/waves.png"
+        "background_image": "shopify:\/\/shop_images\/waves.png",
+        "enable_padding": true,
+        "padding_top": 52,
+        "padding_bottom": 52
       },
       "blocks": {
         "home_blog": {
@@ -606,6 +680,10 @@
             "product_limit": 6,
             "enable_columns": true,
             "block_columns": 6,
+            "slides_per_view": 4,
+            "slides_per_view_tablet": "3",
+            "enable_tablet_settings": true,
+            "tablet_block_columns": 12,
           },
           "blocks": {
             "blog-card": {
@@ -656,6 +734,10 @@
             "block_columns": 6,
             "align_items": "flex-start",
             "flex_direction": "column",
+            "sticky_children": true,
+            "enable_tablet_settings": true,
+            "tablet_block_columns": 12,
+            "sticky_top_margin": 200
           },
           "blocks": {
             "heading": {
@@ -665,9 +747,9 @@
                 "text": "<h3>Read what excites you more, visit our blog<\/h3>",
                 "text_color": "#fff",
                 "font_weight": 500,
-                "line_height": 1,
+                "line_height": 1.4,
                 "jumbo_text": true,
-                "jumbo_text_size": 96,
+                "jumbo_text_size": 100,
                 "font_family": "var(--header-font-family)"
               }
             },
@@ -737,7 +819,10 @@
       "name": "instagram section",
       "settings": {
         "display_condition": "grid",
-        "columns_number": 12
+        "columns_number": 12,
+                    "enable_margin": true,
+            "margin_top": 60,
+            "margin_bottom": 100,
       },
       "blocks": {
         "image_Wraper": {
@@ -912,7 +997,7 @@
     "arrivals",
     "video",
     "focal-banner",
-    "accessories",
+    "new-accessories",
     "new-home-blog",
     "testimonial",
     "new-instagram-2",
