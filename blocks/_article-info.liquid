@@ -14,9 +14,7 @@
    #{{ block.id }}> .comment-count{
     font-size: 16px;
   }
-    #{{ block.id }} .article-card__info>*{
-      color: var(--button-text-default);
-    }
+
     #{{ block.id }} .article-card__info {
     width: 100%;
     display: flex;
@@ -28,6 +26,11 @@
     border-right:1px solid var(--primary-font-color);
 
   }
+    #{{ block.id }} .article-card__info .circle-divider>*,
+     #{{ block.id }} .article-card__info>*{
+      color:{{ block.settings.text_color }};
+    }
+
    #{{ block.id }} .article-card__info>*:not(.circle-divider){
     padding:0 8px;
     border-right:1px solid var(--primary-font-color);
@@ -47,10 +50,11 @@
       <span>{{ article.author }}</span>
     {% endif %}
   </div>
-  {%- if article.comments_count > 0 and blog.comments_enabled? -%}
+  {% if block.settings.show_comments == true %}
     <span class="comment-count">
-      {{ article.comments_count }}
-      {{ article.comments_count | pluralize: 'comment', 'comments' -}}
+      {%- if article.comments_count > 0 and blog.comments_enabled? -%}
+        <span class="whitespace-nowrap">Reviews: {{ article.comments_count }}</span>
+      {%- endif -%}
     </span>
   {%- endif -%}
 </div>
@@ -78,6 +82,12 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "show_comments",
+      "label": "t:sections.main-blog.settings.show_comments",
+      "default": true
+    },
+    {
       "type": "select",
       "id": "flex_direction",
       "label": "t:blocks.container.settings.flex_direction.label",
@@ -98,6 +108,12 @@
       "max": 100,
       "step": 1,
       "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
     },
     {
       "type": "radio",
@@ -131,4 +147,3 @@
   ]
 }
 {% endschema %}
-

@@ -1,98 +1,106 @@
 {%- style -%}
-  #{{ block.id }}{
-  display: flex;
-  align-items:{%- case text_alignment -%}{%- when 'left' -%}flex-start{%- when 'center' -%}center{%- when 'right' -%}flex-end{%- endcase -%};
-  padding:12px 0;
+   #{{ block.id }}{
+   display: flex;
+   align-items:{%- case text_alignment -%}{%- when 'left' -%}flex-start{%- when 'center' -%}center{%- when 'right' -%}flex-end{%- endcase -%};
+   padding:12px 0;
 
-  }
+   }
 
-  #{{ block.id }} .section_3>*{
-    max-width: 100%;
-    color: {{ block.settings.Heading_color }};
-  }
+   #{{ block.id }} .section_3>*{
+     max-width: 100%;
+     color: {{ block.settings.Heading_color }};
+   }
+  #comment-{{ block.id }} .author{
+     font-size: 24px;
+     font-weight: 600;
+
+   }
+   #comment-{{ block.id }} ul>li{
+     display: flex;
+     flex-direction: column;
+     gap:12px;
+     border-bottom:1px solid #e5e7eb;
+        padding:0 0 32px  0;
+     margin:0 0 32px  0;
+   }
+   #comment-{{ block.id }}{
+     border-top:1px solid #e5e7eb;
+     padding:32px 0 0;
+     margin:32px 0 0;
+   }
 {%- endstyle -%}
 
-<div class="comments" id="comment {{ block.id }}">
-  <div class="section_3">
-    {%- if block.settings.comment_count_enabled == true -%}
-      <h3>
-        {{ article.comments_count }}
-        {{ 'main_article.comments' | t }}
-      </h3>
-    {%- else -%}
-      <h3>Comments</h3>
-    {%- endif -%}
-  </div>
+<div class="comments" id="comment-{{ block.id }}">
   {% paginate article.comments by 5 %}
     {%- if blog.comments_enabled? and article.comments_count > 0 -%}
       <ul>
         {% for singleComment in article.comments %}
           <li id="{{ singleComment.id }}">
+            <p class="author">{{ singleComment.author }}</p>
+            <p class="date">{{ singleComment.created_at | date: format: 'date_at_time' }}</p>
             {{ singleComment.content }}
-            <h4>{{ singleComment.author }} on {{ singleComment.created_at | date: '%B %d, %Y' }}</h4>
           </li>
         {%- endfor -%}
       </ul>
     {% endif %}
+    <div class="section_3">
+      {%- if block.settings.comment_count_enabled == true -%}
+        <h3>
+          {{ article.comments_count }}
+          {{ 'main_article.comments' | t }}
+        </h3>
+      {%- endif -%}
+    </div>
   {% endpaginate %}
-  {% form 'new_comment', article %}
-  <div class="commentForm">
-    <fieldset>
-      <h3>{{ 'main_article.commentform' | t }}</h3>
-      {{ form.errors | default_errors }}
-      <div class="grids">
-        <div class="grid__item large--one-half">
-          <label for="CommentAuthor">{{ 'article.form.label.name' | t }}</label>
+  <div class="mt-10">
+    <h3 class="mb-7 !text-3xl lg:!text-5xl lg:text-left text-center">{{ 'main-article.post_comments' | t }}</h3>
+    {% form 'new_comment', article %}
+      <div class="flex justify-center md:flex-row flex-col gap-[15px] items-center">
+        <div class="w-full">
+          <label for="firstname" class="">{{ 'main-contact.first_name' | t }}</label>
           <input
-            type="text"
+            class="w-full pl-4 py-[12px] rounded-[6px] mt-2 border"
+            id="comment_author"
             name="comment[author]"
-            id="CommentAuthor"
-            required="required"
-            placeholder="{{ 'blocks.article-comment.your_name' | t }}"
-            class="input-full{% if form.errors contains 'author' %} error{% endif %}"
-            value="{{ form.author }}"
-            autocapitalize="words"
+            type="text"
+            placeholder="Full Name"
+            required
           >
         </div>
-        <div class="grid__item large--one-half">
-          <label for="CommentEmail">{{ 'article.form.label.email' | t }}</label>
+        <div class="w-full ">
+          <label for="email" class="">{{ 'main-contact.email' | t }}</label>
           <input
-            type="email"
+            class="w-full pl-4 py-[12px] rounded-[6px] mt-2 border"
+            id="comment_email"
             name="comment[email]"
-            id="CommentEmail"
-            required="required"
-            placeholder="your@email.com"
-            class="input-full{% if form.errors contains 'email' %} error{% endif %}"
-            value="{{ form.email }}"
-            autocorrect="off"
-            autocapitalize="off"
+            type="email"
+            placeholder="Email"
+            required
           >
-        </div>
-        <div class="grid__item large--one-half">
-          <label for="CommentBody">{{ 'article.form.label.message' | t }}</label>
-          <textarea
-            name="comment[body]"
-            id="CommentBody"
-            class="input-full{% if form.errors contains 'body' %} error{% endif %}"
-            required="required"
-            placeholder="{{ 'blocks.article-comment.write_message' | t }}"
-          >{{ form.body }}</textarea>
         </div>
       </div>
-      {% if blog.moderated? %}
-        <p>{{ 'blogs.comments.moderated' | t }}</p>
-      {% endif %}
-      <button class="theme-btn" type="submit">
-        <span class="btn-bg"></span><span class="btn-text">{{ 'main_article.btn-text' | t }}</span>
-      </button>
-    </fieldset>
+      <div class="my-5">
+        <label for="comment" class="">{{ 'main-article.comment' | t }}</label>
+        <textarea
+          class="w-full border pl-4 pt-4 mt-2"
+          name="comment[body]"
+          id="comment_content"
+          cols="100"
+          rows="4"
+          placeholder="Write a review"
+          required
+        ></textarea>
+      </div>
+      <div class="flex md:justify-start justify-center">
+        {% render 'btn-primary', type: 'submit', src: 'Post comment', class: '' %}
+      </div>
+    {% endform %}
   </div>
-{% endform %}
 </div>
 
 {% schema %}
 {
-   "name": "t:blocks._article-comment.name",
+  "name": "t:blocks._article-comment.name",
   "tag": "div",
   "settings": [
     {
@@ -113,7 +121,7 @@
       "default": true
     },
 
-  {
+    {
       "type": "radio",
       "id": "text_alignment",
       "label": "t:blocks.article-content.settings.text-alignment.label",
@@ -180,7 +188,7 @@
       "visible_if": "{{ block.settings.enable_margin == true }}"
     }
   ],
- "presets": [
+  "presets": [
     {
       "name": "t:blocks._article-comment.name"
     }

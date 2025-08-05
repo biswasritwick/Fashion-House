@@ -1,9 +1,17 @@
-<li class="pl-0 footer-ul-list" {{ block.shopify_attributes }}>
-  <p
-    class="mb-5 sm:mb-6 font-semibold"
-  >
+
+{%- style -%}
+ #{{block.id }} .footer_menu_title>* {
+    font-weight: {{ block.settings.font_weight }};
+  }
+ #{{block.id }} .footer_menu_title {
+    padding-bottom: 24px;
+    text-align: left;
+  }
+{%- endstyle -%}
+<div class="pl-0 footer-ul-list" {{ block.shopify_attributes }} id="{{ block.id }}">
+  <div class="footer_menu_title">
     {{ block.settings.footer_menu_title }}
-  </p>
+  </div>
 
   <ul class="list-none mb-0 footer_menu">
     {% assign menu_list = block.settings.menu_links %}
@@ -23,7 +31,7 @@
       </li>
     {% endfor %}
   </ul>
-</li>
+</div>
 {% schema %}
 {
   "name": "Footer Page Links",
@@ -33,6 +41,15 @@
       "id": "footer_menu_title",
       "label": "t:blocks.footer.collection_menu.settings.menu_title",
       "default": "<p>Collections</p>"
+    },
+      {
+      "type": "range",
+      "id": "font_weight",
+      "label": "Header Font Bold",
+      "default": 700,
+      "min": 100,
+      "max": 900,
+      "step": 100
     },
     {
       "type": "collection_list",

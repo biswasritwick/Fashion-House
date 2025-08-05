@@ -16,9 +16,14 @@
       justify-content: {{ block.settings.justify_content }};
       align-items: {{ block.settings.align_items }};
     }
+    #{{ block.id }}-input-wrapper .input-wrapper-inner > *,
     #{{ block.id }}-input-wrapper .input-wrapper-inner > *{
-  max-width: {{ block.settings.max_width }}% !important;
-  width: 100%;
+       max-width: {{ block.settings.max_width }}% !important;
+       width: 100%;
+    }
+    #{{ block.id }}-input-wrapper .input-wrapper-inner>.input-group>input{
+       max-width: {{ block.settings.max_width }}% !important;
+       width: 100%;
     }
     #{{ block.id }}-input-wrapper .input-wrapper-inner{
         display: flex;
@@ -63,7 +68,7 @@
     <div id="{{ block.id }}-input-wrapper">
       <div class="input-wrapper-inner">
         {% if block.settings.form_type == 'customer' %}
-          <div class="input-group ">
+          <div class="input-group newsLetter ">
             <input
               type="email"
               name="contact[email]"
@@ -292,7 +297,7 @@
       "type": "@app"
     },
     {
-      "type": "_form-input"
+      "type": "form-input"
     }
   ],
   "presets": [
@@ -301,7 +306,7 @@
       "category": "Form",
       "blocks": [
         {
-          "type": "_form-input",
+          "type": "form-input",
           "name": "Input"
         }
       ]

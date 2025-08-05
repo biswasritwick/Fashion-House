@@ -27,7 +27,7 @@
           }
             #{{ block.id }} .flex-content{
                   display:flex !important;
-                  flex-direction: {{ block.settings.tablet_flex_direction }};
+                  flex-direction: {{ block.settings.tablet_flex_direction }} !important;
             }
       }
       {% endif %}
@@ -38,10 +38,10 @@
            width:100% !important;
             grid-column: span {{ block.settings.mobile_block_columns }} / span {{ block.settings.mobile_block_columns }};
           }
-            #{{ block.id }} .flex-content{
-              display:flex !important;
-                  flex-direction: {{ block.settings.mobile_flex_direction }};
-            }
+          #{{ block.id }} .flex-content{
+            display:flex !important;
+            flex-direction: {{ block.settings.mobile_flex_direction }} !important;
+          }
       }
       {% endif %}
 
@@ -74,13 +74,13 @@
            top: unset;
         {%- endif -%}
           }
-          #{{ block.id }} .flex-content{
-              {% if block.settings.display_condition == 'grid' %}
-                  gap:{{ block.settings.gapX }}px 0px !important;
-                  {% else %}
-                  gap:{{ block.settings.gap }}px;
-             {% endif %}
-          }
+        #{{ block.id }} .flex-content{
+            {% if block.settings.display_condition == 'grid' %}
+                gap:{{ block.settings.gapX }}px 0px !important;
+                {% else %}
+                gap:{{ block.settings.gap }}px;
+           {% endif %}
+        }
      }
 {%- endstyle -%}
 
@@ -733,13 +733,13 @@
   "blocks": [
     { "type": "@theme" },
     { "type": "@app" },
-    { "type": "_footer-collection-links" },
-    { "type": "_footer-page-list" },
+    { "type": "footer-collection-links" },
+    { "type": "footer-page-list" },
     { "type": "_follow-shop" },
     { "type": "_payment-methods" },
     { "type": "_power-by-link" },
     { "type": "_social-menu" },
-    { "type": "_footer-quick-links" }
+    { "type": "footer-quick-links" }
   ],
   "presets": [{ "name": "t:blocks.container.name", "category": "Layout" }]
 }

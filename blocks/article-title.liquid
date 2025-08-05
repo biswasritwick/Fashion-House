@@ -13,7 +13,7 @@
      max-width: {{ block.settings.max_width }}%;
   text-transform: {{ block.settings.text_case }};
    letter-spacing: {{ block.settings.letter_spacing }}px;
-   line-height: {{ block.settings.line_height }};
+   line-height: {{ block.settings.line_height }} !important;
    font-weight: {{ block.settings.font_weight }};
    font-family: {{ block.settings.font_family }};
      font-size: {{ block.settings.font_size }};
@@ -197,7 +197,7 @@
           "label": "t:blocks.text.settings.font_family.options.h4"
         },
         {
-          "value": "var(--secondary-h5-font-family)",
+          "value": "var(--header-font-family)",
           "label": "t:blocks.text.settings.font_family.options.h5"
         },
         {

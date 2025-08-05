@@ -12,14 +12,13 @@
     }
   {% endif %}
   #{{ block.id }} .blog-box-content {
-    border: 1px solid #ffffff;
+    border: 1px solid {{block.settings.border_color}};
     border-radius: 10px;
     padding: 24px;
     gap: {{ block.settings.gap | divided_by: 2 }}px;
   }
     #{{ block.id }} .blog-box-content:hover {
-    border: 1px solid #ffffff;
-
+    border: 1px solid {{block.settings.hover_border_color}};
   }
 {% endstyle %}
 
@@ -58,6 +57,18 @@
       "step": 1,
       "default": 24,
       "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#fff"
+    },
+     {
+      "type": "color",
+      "id": "hover_border_color",
+      "label": "Border Color",
+      "default": "#fff"
     },
     {
       "type": "checkbox",

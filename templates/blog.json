@@ -8,24 +8,122 @@
         "text_color": "#042F2E"
       }
     },
-    "main_blog": {
-      "type": "main-blog",
+    "new-home-blog": {
+      "type": "section",
+      "name": "New Home Blog",
       "settings": {
-        "section_margin_top": 0,
-        "section_margin_bottom": 60,
-        "background_color": "#ffffff",
-        "featured_blog": "tree-details",
-        "show_date": true,
-        "show_author": true,
-        "post_row_limit": 2,
-        "item_limit": 12,
-        "section_title": "Read what excites you more, visit our blog",
-        "content_color": "#042F2E"
-      }
-    }
+        "width": "container-fluid",
+        "display_condition": "grid",
+        "columns_number": 12,
+        "enable_padding": true,
+        "padding_top": 52,
+        "padding_bottom": 52
+      },
+      "blocks": {
+        "home_blog": {
+          "type": "home-blog-new",
+          "name": "Home Blog",
+          "settings": {
+            "featured_blog": "tree-details",
+            "slider_or_grid": "grid",
+            "post_row_limit": 2,
+            "product_limit": 6,
+            "enable_columns": true,
+            "block_columns": 6,
+            "slides_per_view": 4,
+            "slides_per_view_tablet": "3",
+            "enable_tablet_settings": true,
+            "tablet_block_columns": 12,
+          },
+          "blocks": {
+            "blog-card": {
+              "type": "blog-card",
+              "name": "Blog card",
+              "static": true,
+              "settings": {
+                "border_color":"#7d978a",
+                "article": "{{ closest.article }}",
+                "hover_border_color": "#7d978a",
+
+              },
+              "blocks": {
+                "article-image": {
+                  "type": "article-image",
+                  "name": "Aritcle image",
+                  "settings": {
+                    "article": "{{ closest.article }}"
+                  }
+                },
+                "article-title": {
+                  "type": "article-title",
+                  "name": "Aritcle title",
+                  "settings": {
+                    "article": "{{ closest.article }}",
+                    "font_weight": 600,
+                    "text_color": "#042F2E",
+                    "font_size": "var(--p-font-size)",
+                  }
+                },
+                "article-info": {
+                  "type": "_article-info",
+                  "name": "Aritcle info",
+                  "settings": {
+                     "text_color":"#042F2E",
+                     "show_comments": false,
+                    "article": "{{ closest.article }}"
+                  }
+                },
+              },
+              "block_order": [
+                "article-image",
+                "article-title",
+                "article-info"
+              ]
+            }
+          },
+        },
+        "heading_wraper": {
+          "type": "container",
+          "name": "Heading",
+          "settings": {
+            "enable_columns": true,
+            "block_columns": 6,
+            "align_items": "flex-start",
+            "flex_direction": "column",
+            "sticky_children": true,
+            "enable_tablet_settings": true,
+            "tablet_block_columns": 12,
+            "sticky_top_margin": 200
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "name": "card heading",
+              "settings": {
+                "text": "<h3>Read what excites you more, visit our blog<\/h3>",
+                "text_color": "#042F2E",
+                "font_weight": 500,
+                "line_height": 1.4,
+                "font_size": "var(--h3-font-size)",
+                "font_family": "var(--header-font-family)",
+                "max_width":85
+              }
+            },
+
+          },
+          "block_order": [
+            "heading",
+          ]
+        }
+      },
+      "block_order": [
+        "home_blog",
+        "heading_wraper"
+      ]
+    },
   },
   "order": [
     "breadcrumb",
-    "main_blog"
+    "new-home-blog"
   ]
 }

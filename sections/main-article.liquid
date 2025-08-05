@@ -24,156 +24,15 @@
     {% assign full_url = request.host | append: request.path %}
     <div class="container mx-auto">
       <article class="flex flex-col gap-10">
-        {% for block in section.blocks %}
-          {% case block.type %}
-            {% when 'article_header' %}
-              <div class="flex lg:grid lg:grid-cols-12 flex-col gap-10">
-                <div class="lg:col-span-6 col-span-12 flex flex-col justify-center lg:items-start items-center lg:text-left text-center">
-                  <h3
-                    class="mb-5 md:mb-10 {{ section.settings.heading_size }}"
-                  >
-                    {{ article.title | escape }}
-                  </h3>
+        {% content_for 'blocks' %}
 
-                  {% if section.settings.enable_date == true and section.settings.enable_author == true %}
-                    <span
-                      class="flex items-center md:justify-start justify-center gap-3"
-                      {{ block.shopify_attributes }}
-                    >
-                      {% if section.settings.enable_date == true %}
-                        <time
-                          class="lg:text-left text-center font-normal tracking-[1px] "
-                          style="color:{{ block.settings.date_color }};"
-                          datetime="{{ article.published_at | date: '%d %b %Y' }}"
-                        >
-                          {{- article.published_at | date: '%d %b %Y' }},
-                        </time>
-                      {% endif %}
-                      {% if section.settings.enable_author == true %}
-                        <span
-                          class="lg:text-left text-center font-normal tracking-[1px] "
-                          style="color:{{ block.settings.author_color }};"
-                        >
-                          {{- article.author -}}
-                        </span>
-                        <span>
-                          {%- if article.comments_count > 0 and blog.comments_enabled? -%}
-                            <span>Reviews: {{ article.comments_count }}</span>
-                          {%- endif -%}
-                        </span>
-                      {% endif %}
-                    </span>
-                  {% endif %}
-                </div>
-
-                {% if article.image != blank %}
-                  <figure class="lg:col-span-6 col-span-12 md:max-h-[500px] max-h-[300px] h-full overflow-hidden hover:rounded-lg hover:lg:rounded-[100px] ease-in-out duration-500 hover:grayscale">
-                    {{
-                      article.image
-                      | image_url: width: 1500
-                      | image_tag:
-                        loading: 'lazy',
-                        sizes: '100',
-                        widths: '165, 360, 535, 750, 1070, 1500',
-                        class: 'w-full h-full object-cover'
-                    }}
-                  </figure>
-                {% else %}
-                  <span class="lg:col-span-6 col-span-12 bg-gray-300 hover:rounded-[100px] ease-in-out duration-500 hover:grayscale">
-                    {{ 'lifestyle-1' | placeholder_svg_tag: 'w-full md:max-h-[500px] max-h-[300px]' }}
-                  </span>
-                {% endif %}
-              </div>
-            {% when 'article_content' %}
-              <span
-                class=" text-justify article-content py-"
-              >
-                {{ article.excerpt_or_content }}
-              </span>
-            {% when 'article_share' %}
-              <button type="button" class="flex items-center gap-2 share_main cursor-pointer w-fit">
-                {% render 'icon-share-btn' %}
-                {% assign text = 'main-article.share' | t %}
-                {% render 'hover-link', src: text %}
-              </button>
-            {% else %}
-
-          {% endcase %}
-        {% endfor %}
+        <button type="button" class="flex items-center gap-2 share_main cursor-pointer w-fit">
+          {% render 'icon-share-btn' %}
+          {% assign text = 'main-article.share' | t %}
+          {% render 'hover-link', src: text %}
+        </button>
       </article>
 
-      {% if section.settings.enable_review == true %}
-        <div class="border-t pt-8 mt-8">
-        {% if blog.comments_enabled? %}
-          {% if article.comments_count > 0 %}
-            <div class="mb-10">
-              <div>
-                {% paginate article.comments by 5 %}
-                  {% for comments in article.comments %}
-                    <div class="border-b pb-8 mb-5">
-                      <h4 class="!text-2xl !font-semibold">{{ comments.author }}</h4>
-                      <span class="opacity-80 my-3 inline-block">
-                        {{- comments.created_at | date: format: 'date_at_time' -}}
-                      </span>
-                        <p>{{ comments.content }}</p>
-                    </div>
-                  {% endfor %}
-                  {% if paginate.pages > 1 %}
-                    {% render 'pagination', pagination: paginate %}
-                  {% endif %}
-                {% endpaginate %}
-              </div>
-              </div>
-            {% else %}
-              <p class="text-3xl text-center">{{ 'main-article.no_comment' | t }}</p>
-            {% endif %}
-          {% endif %}
-        <div class="mt-10">
-          <h3 class="mb-7 !text-3xl lg:!text-5xl lg:text-left text-center">{{ 'main-article.post_comments' | t }}</h3>
-          {% form 'new_comment', article %}
-            <div class="flex justify-center md:flex-row flex-col gap-[15px] items-center">
-              <div class="w-full">
-                <label for="firstname" class="">{{ 'main-contact.first_name' | t }}</label>
-                <input
-                  class="w-full pl-4 py-[12px] rounded-[6px] mt-2 border"
-                  id="comment_author"
-                  name="comment[author]"
-                  type="text"
-                  placeholder="Full Name"
-                  required
-                >
-              </div>
-              <div class="w-full ">
-                <label for="email" class="">{{ 'main-contact.email' | t }}</label>
-                <input
-                  class="w-full pl-4 py-[12px] rounded-[6px] mt-2 border"
-                  id="comment_email"
-                  name="comment[email]"
-                  type="email"
-                  placeholder="Email"
-                  required
-                >
-              </div>
-            </div>
-            <div class="my-5">
-              <label for="comment" class="">{{ 'main-article.comment' | t }}</label>
-              <textarea
-                class="w-full border pl-4 pt-4 mt-2"
-                name="comment[body]"
-                id="comment_content"
-                cols="100"
-                rows="4"
-                placeholder="Write a review"
-                required
-              ></textarea>
-            </div>
-            <div class="flex md:justify-start justify-center">
-              {% render 'btn-primary', type: 'submit', src: 'Post comment', class: '' %}
-            </div>
-          {% endform %}
-        </div>
-        </div>
-      {% endif %}
     </div>
   </div>
 </section>
@@ -290,20 +149,15 @@
   ],
   "blocks": [
     {
-      "type": "article_header",
-      "name": "t:section.main-article.blocks.article_header.name",
-      "limit": 1
+      "type": "@theme"
     },
     {
-      "type": "article_content",
-      "name": "t:section.main-article.blocks.article_content.name",
-      "limit": 1
+      "type": "@app"
     },
-    {
-      "type": "article_share",
-      "name": "t:section.main-article.blocks.article_share.name",
-      "limit": 1
-    }
+    { "type": "_article-content" },
+    { "type": "_article-info" },
+    { "type": "_article-link" },
+    { "type": "_article-comment" }
   ]
 }
 {% endschema %}
