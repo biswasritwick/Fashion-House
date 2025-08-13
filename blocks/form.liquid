@@ -1,56 +1,59 @@
 <link rel="stylesheet" href="{{ 'contact.css' | asset_url }}">
 
 {%- style -%}
-    #{{ block.id }} .newsletter-input:focus{
-       outline:none !important;
-    }
-    #{{ block.id }} .form-header > *,
-    #{{ block.id }} .form-description > *{
-      color: {{ block.settings.form_header_color }} !important;
-      text-align: {{block.settings.form_header_title_alignment}};
-      font-weight: {{ block.settings.font_weight }};
-    }
-    #{{ block.id }}-input-wrapper{
-    }
-    #{{ block.id }}-input-wrapper .input-wrapper-inner{
-      justify-content: {{ block.settings.justify_content }};
-      align-items: {{ block.settings.align_items }};
-    }
-    #{{ block.id }}-input-wrapper .input-wrapper-inner > *,
-    #{{ block.id }}-input-wrapper .input-wrapper-inner > *{
-       max-width: {{ block.settings.max_width }}% !important;
-       width: 100%;
-    }
-    #{{ block.id }}-input-wrapper .input-wrapper-inner>.input-group>input{
-       max-width: {{ block.settings.max_width }}% !important;
-       width: 100%;
-    }
-    #{{ block.id }}-input-wrapper .input-wrapper-inner{
-        display: flex;
-            flex-direction: column;
-        gap: {{ block.settings.input_gap }}px;
-    }
+  #{{ block.id }} .newsletter-input:focus{
+     outline:none !important;
+  }
+  #{{ block.id }}__modal_form{
+    width:100%;
+  }
+  #{{ block.id }} .form-header > *,
+  #{{ block.id }} .form-description > *{
+    color: {{ block.settings.form_header_color }} !important;
+    text-align: {{block.settings.form_header_title_alignment}};
+    font-weight: {{ block.settings.font_weight }};
+  }
+  #{{ block.id }}-input-wrapper{
+  }
+  #{{ block.id }}-input-wrapper .input-wrapper-inner{
+    justify-content: {{ block.settings.justify_content }};
+    align-items: {{ block.settings.align_items }};
+  }
+  #{{ block.id }}-input-wrapper .input-wrapper-inner > *,
+  #{{ block.id }}-input-wrapper .input-wrapper-inner > *{
+     max-width: {{ block.settings.max_width }}% !important;
+     width: 100%;
+  }
+  #{{ block.id }}-input-wrapper .input-wrapper-inner>.input-group>input{
+     max-width: {{ block.settings.max_width }}% !important;
+     width: 100%;
+  }
+  #{{ block.id }}-input-wrapper .input-wrapper-inner{
+      display: flex;
+          flex-direction: column;
+      gap: {{ block.settings.input_gap }}px;
+  }
 
-     #{{ block.id }} form select{
-      max-width:100% !important;
-     }
+   #{{ block.id }} form select{
+    max-width:100% !important;
+   }
 
-    #{{ block.id }} form input,
-    #{{ block.id }} form textarea,
-     #{{ block.id }} form select{
-      border-color:{{ block.settings.input_border_color }} !important;
-      color:{{ block.settings.input_text_color }} !important;
-    }
+  #{{ block.id }} form input,
+  #{{ block.id }} form textarea,
+   #{{ block.id }} form select{
+    border-color:{{ block.settings.input_border_color }} !important;
+    color:{{ block.settings.input_text_color }} !important;
+  }
 
-     #{{ block.id }} form .input-group__btn svg path{
-         fill:{{ block.settings.input_text_color }} !important;
-     }
+   #{{ block.id }} form .input-group__btn svg path{
+       fill:{{ block.settings.input_text_color }} !important;
+   }
 
-    #{{ block.id }} form input::placeholder,
-    #{{ block.id }} form textarea::placeholder{
-       opacity:0.8 !important;
-       color:{{ block.settings.input_text_color }} !important;
-    }
+  #{{ block.id }} form input::placeholder,
+  #{{ block.id }} form textarea::placeholder{
+     opacity:0.8 !important;
+     color:{{ block.settings.input_text_color }} !important;
+  }
 {%- endstyle -%}
 
 <div class="contact-wrapper {{ block.settings.form_type }}__form" id="{{ block.id }}">
@@ -89,7 +92,7 @@
                 </button>
               </span>
             {% else %}
-              <span class="input-group__btn btn-text">
+              <span class="input-group__btn {% if block.settings.separet_btn == true %} detach-btn {% endif %} btn-text">
                 <button type="submit" class="theme-btn theme-btn1" name="commit">
                   <span class="btn-bg"></span>
                   <span class="btn-text">
@@ -149,9 +152,16 @@
       "default": "icon",
       "options": [
         { "label": "t:blocks.form.settings.button.options.icon", "value": "icon" },
-        { "label": "t:blocks.form.settings.button.options.text", "value": "text" }
+        { "label": "t:blocks.form.settings.button.options.text", "value": "button" }
       ],
       "visible_if": "{{ block.settings.form_type == 'customer'}}"
+    },
+    {
+      "type": "checkbox",
+      "id": "separet_btn",
+      "label": "Separet Button",
+      "default": false,
+      "visible_if": "{{ block.settings.button == 'button'}}"
     },
     {
       "type": "text",
@@ -192,14 +202,14 @@
       "label": "t:blocks.form.settings.form_header_title_color.label",
       "default": "#253237"
     },
-        {
+    {
       "type": "range",
       "id": "font_weight",
       "label": "Font Weight",
       "min": 400,
       "max": 800,
       "step": 100,
-      "default": 400,
+      "default": 400
     },
     {
       "type": "select",

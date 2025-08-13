@@ -71,6 +71,7 @@ class QuantityPicker extends HTMLElement {
   addMaxMsgHandler () {
     ;[this.incBtn, this.decBtn].forEach(btn => {
       btn.addEventListener('click', () => this.checkMaxMsg())
+      console.log('click')
     })
   }
 
@@ -411,7 +412,7 @@ class BuyButtons extends HTMLElement {
   onQuantityChange (e) {
     this.quantity = e.detail.quantity
   }
-
+// update Button text
   updateButtons () {
     if (!this.variant) return
     if (this.variant.available) {
@@ -434,6 +435,8 @@ class BuyButtons extends HTMLElement {
     e.preventDefault()
     if (!this.variant) return
     this.addBtn.querySelector('.spinner').style.display = 'inline-block'
+    console.log(this.addBtn);
+    
     this.addBtn.querySelector('.btn-text').textContent = ''
     await fetch('/cart/add', {
       method: 'post',

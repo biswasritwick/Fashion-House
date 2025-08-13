@@ -42,39 +42,91 @@
       "main-modal": {
         "type": "main-modal",
         "blocks": {
-          "title": {
-            "type": "title",
+          "modal_wraper": {
+            "type": "container",
+            "name": "social menu",
             "settings": {
-              "title_text": "Sign Up and save 10% on your first order"
-            }
+              "flex_direction": "column",
+              "gap": 40,
+              "content_width": "block",
+              "background_type": "image",
+              "background_image": "shopify://shop_images/modal_image.png",
+              "enable_padding": true,
+              "padding_right": 20,
+              "padding_left": 20,
+              "padding_top": 20,
+              "padding_bottom": 20,
+              "enable_overlay": true,
+              "overlay_opacity": 0.5,
+              "overlay_gradient":"linear-gradient(to top, #000000, transparent)",
+              "custom_css": ">.flex-media-wrapper>img{bottom:-50%; position:absolute;} .flex-overlay{ height: 50%;top: 50%; }"
+            },
+            "blocks": {
+              "heading": {
+                "type": "text",
+                "name": "Modal Heading",
+                "settings": {
+                  "text": "Sign Up and save 10% on your first order",
+                  "font_size": "var(--h5-font-size)",
+                  "text_alignment": "center",
+                  "max_width": 70
+                }
+              },
+              "modal_form": {
+                "type": "form",
+                "settings": {
+                  "form_type": "customer",
+                  "button": "text",
+                  "button_text": "Subscribe",
+                  "form_header_enabled": false,
+                  "separet_btn": true,
+                  "input_border_color": "#b6c1b6"
+                }
+              },
+              "wraper": {
+                "type": "group",
+                "name": "social menu",
+                "settings": {
+                  "flex_direction": "column",
+                  "gap": 16,
+
+                },
+                "blocks": {
+                  "social-title": {
+                    "type": "text",
+                    "name": "Modal Heading",
+                    "settings": {
+                      "text": "Follow Us Now",
+                      "text_alignment": "center",
+                      "text_color": "#FFFFFF",
+                      "font_weight": 700
+                    }
+                  },
+                  "social": {
+                    "type": "social-menu",
+                    "name": "social menu",
+                    "settings": {
+                      "gap": 40
+                    }
+                  }
+                },
+                "block_order": [
+                  "social-title",
+                  "social"
+                ]
+              }
+            },
+            "block_order": [
+              "heading",
+              "modal_form",
+              "wraper"
+            ]
           },
-          "text": {
-            "type": "description",
-            "settings": {
-              "description_text": "<p>Entice customers to sign up for your mailing list with discounts or exclusive offers.</p>"
-            }
-          },
-          "form": {
-            "type": "form",
-            "settings": {
-              "button_text": "Subscribe"
-            }
-          },
-          "social-icons": {
-            "type": "social_icons",
-            "settings": {
-              "social_text": "Follow Us on"
-            }
-          }
         },
         "block_order": [
-          "title",
-          "text",
-          "form",
-          "social-icons"
+          "modal_wraper"
         ],
         "settings": {
-          "theme_value": "style_2",
           "enable_modal": true,
           "image": "shopify://shop_images/modal_image.png",
           "wave_image": "shopify://shop_images/hero-wave.png",

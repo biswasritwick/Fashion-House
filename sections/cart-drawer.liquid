@@ -176,132 +176,10 @@
                   </div>
                 {% endif %}
               </div>
-              <div class="overflow-y-auto scroll-cart cart_scroll_div pr-1">
+              <div class="overflow-y-auto scroll-cart cart_scroll_div pr-1 gap-5 flex flex-col">
                 {% for item in cart.items %}
-                  <div class="cart-item-drawer" data-key="{{ item.variant_id }}">
-                    <div class="{% unless forloop.last %} border-b {% endunless %} pb-5 mb-5 {%  if settings.theme_style == 'style1' %} global_border_color {% else %} top-border {% endif %}">
-                      <div class="flex flex-col gap-5 px-5">
-                        <div class="flex gap-6">
-                          <figure class="relative w-[80px] h-[100px] shrink-0 overflow-hidden">
-                            <a href="{{ item.url }}" rel="nofollow">
-                              {% if item.image %}
-                                {{
-                                  item.image
-                                  | image_url: width: 1500
-                                  | image_tag:
-                                    loading: 'lazy',
-                                    sizes: '100',
-                                    widths: '165, 360, 535, 750, 1070, 1500',
-                                    class: 'object-cover w-full h-full'
-                                }}
-                              {% else %}
-                                {{ 'product-1' | placeholder_svg_tag: 'w-20 h-20 object-cover border' }}
-                              {% endif %}
-                            </a>
-                          </figure>
-                          <div class="flex gap-2 flex-col w-full justify-center">
-                            <p>
-                              <a href="{{ item.url }}" rel="nofollow">
-                                {{- item.product.title | truncatewords: 6 -}}
-                              </a>
-                            </p>
-                            <div class="variant-title">
-                              <p>
-                                <span class="font-semibold">{{ item.product.options | join: ' / ' }}</span> :
-                                {{ item.variant.title }}
-                              </p>
-                              {% if item.unit_price_measurement %}
-                                <div class="flex w-full gap-3 opacity-50 items-center">
-                                  <p class="productUnitPrice text-xs xs:text-sm">{{ item.unit_price | money }}</p>
-                                  {% if item.unit_price_measurement.reference_value != 1 %}
-                                    <div class="flex justify-center items-center">
-                                      <p class="productUnitPriceMeasurement text-xs xs:text-sm">
-                                        Per-{{ item.unit_price_measurement.reference_value }}
-                                      </p>
-                                      <span class="productReferenceUnit text-xs xs:text-sm">
-                                        {{- item.unit_price_measurement.reference_unit -}}
-                                      </span>
-                                    </div>
-                                  {% endif %}
-                                </div>
-                              {% endif %}
-                            </div>
-                            <p class="drawer_line_item_price">
-                              {{ item.final_line_price | money }}
-                            </p>
-                            {%- if item.product.has_only_default_variant == false
-                              or item.properties.size != 0
-                              or item.selling_plan_allocation != null
-                            -%}
-                              <dl>
-                                {%- for property in item.properties -%}
-                                  {%- assign property_first_char = property.first | slice: 0 -%}
-                                  {%- if property.last != blank and property_first_char != '_' -%}
-                                    <div class="product-option">
-                                      <dt>{{ property.first }}:</dt>
-                                      <dd>
-                                        {%- if property.last contains '/uploads/' -%}
-                                          <a href="{{ property.last }}" class="link" target="_blank">
-                                            {{ property.last | split: '/' | last }}
-                                          </a>
-                                        {%- else -%}
-                                          {{ property.last }}
-                                        {%- endif -%}
-                                      </dd>
-                                    </div>
-                                  {%- endif -%}
-                                {%- endfor -%}
-                              </dl>
 
-                              <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
-                            {%- endif -%}
-                          </div>
-                        </div>
-                        <div class="sm:col-span-2">
-                          <div class="flex items-center justify-between gap-3">
-                            <div class="quantity-counter-drawer quantity-counter-bg">
-                              <div class="inner-wrapper !border-none !h-[40px]">
-                                <button type="button" class="decrease bg-transparent outline-none inline-flex z-20">
-                                  <span class="aria-label !text-[0px] !leading-[0px]">
-                                    {{- 'cart-drawer.decrease_quantity' | t -}}
-                                  </span>
-                                  {% render 'icon-minus', class: 'stroke' %}
-                                </button>
-                                <label for="quantity-{{ item.id }}" class="flex ">
-                                  <input
-                                    id="quantity-{{ item.id }}"
-                                    class="quantity max-w-[40px] !border-none !bg-transparent z-20 relative"
-                                    type="number"
-                                    name="updates[]"
-                                    value="{{ item.quantity }}"
-                                    min="0"
-                                    max="{{ item.variant.inventory_quantity }}"
-                                  >
-                                </label>
-                                <button type="button" class="increase bg-transparent outline-none inline-flex z-20">
-                                  <span class="aria-label !text-[0px] !leading-[0px]">
-                                    {{- 'cart-drawer.increase_quantity' | t -}}
-                                  </span>
-                                  {% render 'icon-plus', class: 'stroke' %}
-                                </button>
-                              </div>
-                            </div>
-                            <div class="drawer-trash-item sm:w-auto w-full flex justify-end gap-2 py-2 sm:py-0">
-                              <a
-                                class="flex justify-center items-center gap-2"
-                                href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
-                                rel="nofollow"
-                                aria-label="Delete {{ item.product.title }}"
-                              >
-                                {%- render 'icon-trash', class: 'stroke w-5 h-5' -%}
-                                {% render 'hover-link', src: 'Remove', class: 'remove-icon sm:block hidden' %}
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                   {% render 'cart-item', item: item %}
                 {% endfor %}
               </div>
               <!-- product -->
@@ -309,7 +187,7 @@
               <!-- billing section -->
               <div class="mb-0 col-span-12 absolute bottom-0 left-0 w-full z-[99]">
                 <div
-                  class="cart-billing py-[20px] px-[30px] {% if section.settings.enable_border == true %} top-border {% endif %} "
+                  class="cart-billing py-[20px] px-[30px] top-border "
                 >
                   <div class="flex flex-col gap-[10px]">
                     <p>
@@ -480,7 +358,7 @@
     {
       "type": "color",
       "id": "cart_content_color",
-      "default": "#042F2E",
+      "default": "#FFFFFF",
       "label": "t:section.cart-drawer.settings.cart_content_color"
     },
     {
@@ -501,12 +379,7 @@
       "default": "#525252",
       "label": "t:section.cart-drawer.settings.cart_scrollbar_bg"
     },
-    {
-      "type": "checkbox",
-      "id": "enable_border",
-      "default": true,
-      "label": "t:section.cart-drawer.settings.enable_border"
-    }
+
   ]
 }
 {% endschema %}

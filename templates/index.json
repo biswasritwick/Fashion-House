@@ -189,7 +189,9 @@
           "name": "card",
           "settings": {
             "display_condition": "grid",
-            "columns_number": 12
+            "columns_number": 12,
+            "gapX": 50,
+            "gapY": 70
           },
           "blocks": {
             "card_details": {
@@ -269,6 +271,8 @@
             "display_condition": "grid",
             "columns_number": 12,
             "margin_top": 80,
+            "gapX": 50,
+            "gapY": 70
           },
           "blocks": {
             "card_details": {
@@ -347,6 +351,8 @@
             "margin_top": 80,
             "display_condition": "grid",
             "columns_number": 12,
+            "gapX": 50,
+            "gapY": 70
           },
           "blocks": {
             "card_details": {
@@ -433,7 +439,7 @@
         "row_limit": 3,
         "width": "container-fluid",
         "space_between": 20,
-        "product_limit": 12
+        "product_limit": 12,
       },
       "blocks": {
         "product-card": {
@@ -536,6 +542,80 @@
         "button_url": "shopify:\/\/pages\/about-us"
       }
     },
+    "new-video": {
+      "type": "section",
+      "name": "Video",
+      "settings": {
+        "width": "container-fluid"
+      },
+      "blocks": {
+        "video": {
+          "type": "video",
+          "settings": {
+            "video_image": "shopify:\/\/shop_images\/about-banner.jpg",
+            "video_type": "video",
+            "video": "shopify:\/\/files\/videos\/about-banner-video.mp4"
+          },
+          "blocks": {
+            "video_wraper": {
+              "type": "container",
+              "name": "Video Heading",
+              "settings": {
+                "flex_direction":"column",
+                "align_items":"flex-start",
+                "gap":4
+              },
+              "blocks": {
+                "heading": {
+                  "type": "text",
+                  "name": "Heading",
+                  "settings": {
+                    "text": "<h4>Decorative Plants Breathe Life and Personality<\/h4>",
+                    "font_size":"var(--h4-font-size)",
+                    "font_family":"var(--header-font-family)"
+                  },
+                },
+                "description": {
+                  "type": "text",
+                  "name": "Description",
+                  "settings": {
+                    "text": "<p>into any space, transforming mere surroundings into vibrant sanctuaries of natural beauty<\/p>",
+                    "max_width":75
+                  },
+                },
+                "card_button": {
+                  "type": "button",
+                  "name": "card button",
+                  "settings": {
+                    "btn_text": "ABOUT US",
+                    "btn_link": "shopify:\/\/collections\/interior-plants",
+                    "color": "#042F2E",
+                    "btn_type": "1",
+                    "accent_color": "#c3ff5c"
+                  }
+                }
+              },
+              "block_order": [
+                "heading",
+                "description",
+                "card_button"
+              ]
+            },
+            "play_btn": {
+              "type": "_play-button",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "video_wraper",
+            "play_btn"
+          ]
+        }
+      },
+      "block_order": [
+        "video"
+      ],
+    },
     "focal-banner": {
       "type": "focal-banner",
       "blocks": {
@@ -564,7 +644,6 @@
         "background_image": "shopify:\/\/shop_images\/focal-img1.jpg"
       }
     },
-
     "new-accessories": {
       "type": "product-listing",
       "settings": {
@@ -820,9 +899,9 @@
       "settings": {
         "display_condition": "grid",
         "columns_number": 12,
-                    "enable_margin": true,
-            "margin_top": 60,
-            "margin_bottom": 100,
+        "enable_margin": true,
+        "margin_top": 60,
+        "margin_bottom": 100,
       },
       "blocks": {
         "image_Wraper": {
@@ -996,6 +1075,7 @@
     "new-image-grid",
     "arrivals",
     "video",
+    "new-video",
     "focal-banner",
     "new-accessories",
     "new-home-blog",

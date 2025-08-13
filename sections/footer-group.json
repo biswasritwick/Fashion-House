@@ -49,7 +49,8 @@
                 "align_items": "flex-start",
                 "content_width": "block",
                 "enable_tablet_settings": true,
-                "tablet_block_columns":12
+                "tablet_block_columns":12,
+                "custom_css":" @media screen and (max-width: 1024px){ .flex-content>*{ display: flex;justify-content: center;align-items: center; } }"
               },
               "blocks": {
                 "title": {
@@ -77,11 +78,20 @@
                     "form_header_color": "#ffffff"
                   }
                 },
+                "social":{
+                  "type":"social-menu",
+                  "name":"social menu",
+                  "settings":{
+                    "gap": 40
+                  }
+
+                }
 
               },
               "block_order": [
                 "title",
-                "newsletterForm"
+                "newsletterForm",
+                "social"
               ]
             },
             "footer_menu2": {
@@ -90,9 +100,11 @@
               "settings": {
                 "block_columns": 6,
                 "enable_columns": true,
+                "display_condition":"grid",
+                "columns_number":4,
                 "content_width": "block",
                 "enable_tablet_settings": true,
-                "tablet_block_columns":12,
+                "tablet_flex_direction":"row",
                 "align_items":"flex-start",
                 "enable_mobile_settings": true,
                 "mobile_flex_direction": "column",

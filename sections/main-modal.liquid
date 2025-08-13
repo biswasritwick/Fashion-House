@@ -9,7 +9,7 @@
       fill: {{section.settings.modal_icon_color}} !important;
     }
       .{{ section.id }} *:not(input){
-          color: {{section.settings.modal_content_color}} !important;
+
         }
   {% endstyle %}
 
@@ -18,182 +18,44 @@
     class="{{ section.id }} hidden z-[9999] w-full h-full fixed bottom-0 right-0 sm:justify-end justify-center sm:items-end items-center p-5"
   >
     <!-- modal section -->
-    {% case section.settings.theme_value %}
-      {% when 'style_1' %}
-        <div class="absolute flex h-auto w-full 2xl:max-w-[480px] sm:max-w-[375px] max-w-[320px] max-h-[90%]  mx-auto bg-body z-[99] overflow-auto">
-          <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
-            <div class="absolute right-5 top-5 sm:z-50 z-50">
-              <button class="btn-close" type="button" aria-label="close modal">
-                {% render 'icon-close-thin', class: 'w-[14px] h-[14px] ease-in-out duration-150 hover:scale-90' %}
-              </button>
-            </div>
-            <figure class="flex relative group w-full h-full max-h-[300px] z-20">
-              {% if section.settings.image != blank %}
-                {{
-                  section.settings.image
-                  | image_url: width: 500
-                  | image_tag:
-                    loading: 'lazy',
-                    sizes: '(min-width: 768px) 300px, 50vw',
-                    widths: '165, 360, 535, 750, 1070',
-                    class: 'w-full bottom-0 left-0 object-contain h-fit'
-                }}
-              {% else %}
-                {{ 'collection-1' | placeholder_svg_tag: 'w-full h-full absolute bottom-0 left-0' }}
-              {% endif %}
-            </figure>
-            <div class="flex flex-col justify-center px-[20px] py-[20px] sm:mt-[20px] lg:mt-0 text-center z-40 w-full ">
-              {% for block in section.blocks %}
-                {% case block.type %}
-                  {% when 'title' %}
-                    <h4 class="h6" {{ block.shopify_attributes }}>
-                      {{ block.settings.title_text }}
-                    </h4>
-                  {% when 'description' %}
-                    <span class="mb-[20px]" {{ block.shopify_attributes }}>
-                      {{ block.settings.description_text }}
-                    </span>
 
-                  {% when 'form' %}
-                    <div {{ block.shopify_attributes }}>
-                      {% form 'customer', class: 'newsletter-form w-full flex flex-col' %}
-                        <span
-                          class="modal-form border rounded-[6px] w-full"
-                        >
-                          <input
-                            type="hidden"
-                            name="contact[tags]"
-                            value="newsletter"
-                          >
-                          <input
-                            class="w-full !border-none px-4 py-3 h-[50px] newsletter-input"
-                            type="email"
-                            id="email"
-                            autocomplete="off"
-                            placeholder="Email"
-                          >
-                        </span>
-
-                        <div class="submit form-input">
-                          {% render 'btn-primary', src: 'Submit', class: 'w-full mt-[20px]', type: 'submit' %}
-                        </div>
-                      {% endform %}
-                    </div>
-                  {% else %}
-
-                {% endcase %}
-              {% endfor %}
-            </div>
+    <div class="h-screen w-screen flex justify-center items-center">
+      <div class="flex relative justify-center overflow-hidden items-center w-full 2xl:max-w-[670px] md:max-w-[575px] max-w-[420px] max-h-[90vh] md:max-h-[600px] mx-auto bg-body z-[99]">
+        <span
+          class="absolute left-0 bottom-0 z-20 w-full h-[50%]"
+          style="background:linear-gradient(to top, {{ section.settings.overlay_color }}, transparent);opacity:calc({{ section.settings.overlay_opacity }} / 10);"
+        ></span>
+        {% comment %} {% if section.settings.wave_image != blank %}
+          {{
+            section.settings.wave_image
+            | image_url: width: 500
+            | image_tag: class: 'rotate-[-25deg] absolute top-[50%] left-0 w-full'
+          }}
+        {% endif %}
+        {% if section.settings.image != blank %}
+          {{
+            section.settings.image
+            | image_url: width: 500
+            | image_tag: class: 'w-full h-full absolute bottom-[-50%] left-0 object-cover'
+          }}
+        {% endif %} {% endcomment %}
+        <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
+          <button
+            class="btn-close absolute right-5 top-5 sm:z-50 z-50 flex justify-center items-center"
+            type="button"
+            aria-label="close modal"
+          >
+            {% render 'icon-close-thin',
+              class: 'w-[16px] h-[16px] md:w-[20px] md:h-[20px] ease-in-out duration-150 hover:scale-90'
+            %}
+          </button>
+          <div class="flex gap-10 flex-col items-center justify-center  sm:mt-[20px] lg:mt-0 text-center z-40 w-full ">
+            {% content_for 'blocks' %}
           </div>
         </div>
+      </div>
+    </div>
 
-      {% when 'style_2' %}
-        <div class="h-screen w-screen flex justify-center items-center">
-          <div class="flex relative justify-center overflow-hidden items-center w-full 2xl:max-w-[670px] md:max-w-[575px] max-w-[420px] max-h-[90vh] md:max-h-[600px] mx-auto bg-body z-[99]">
-            <span
-              class="absolute left-0 bottom-0 z-20 w-full h-[50%]"
-              style="background:linear-gradient(to top, {{ section.settings.overlay_color }}, transparent);opacity:calc({{ section.settings.overlay_opacity }} / 10);"
-            ></span>
-            {% if section.settings.wave_image != blank %}
-              {{
-                section.settings.wave_image
-                | image_url: width: 500
-                | image_tag: class: 'rotate-[-25deg] absolute top-[50%] left-0 w-full'
-              }}
-            {% endif %}
-            {% if section.settings.image != blank %}
-              {{
-                section.settings.image
-                | image_url: width: 500
-                | image_tag: class: 'w-full h-full absolute bottom-[-50%] left-0 object-cover'
-              }}
-            {% endif %}
-            <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
-                <button class="btn-close absolute right-5 top-5 sm:z-50 z-50 flex justify-center items-center" type="button" aria-label="close modal">
-                  {% render 'icon-close-thin',
-                    class: 'w-[16px] h-[16px] md:w-[20px] md:h-[20px] ease-in-out duration-150 hover:scale-90'
-                  %}
-                </button>
-              <div class="flex gap-10 flex-col items-center justify-center px-[20px] py-[20px] sm:mt-[20px] lg:mt-0 text-center z-40 w-full ">
-                {% for block in section.blocks %}
-                  {% case block.type %}
-                    {% when 'title' %}
-                      <div class="flex justify-center items-center">
-                        <h5 class="w-[70%] mt-0 md:mt-5" {{ block.shopify_attributes }}>
-                          {{ block.settings.title_text }}
-                        </h5>
-                      </div>
-                    {% when 'form' %}
-                      <div class="w-[100%] md:w-[70%]" {{ block.shopify_attributes }}>
-                        {% form 'customer', id: 'modal_form', class: 'newsletter-form w-full flex flex-col' %}
-                          <div class="mb-5">
-                            <span class="existing_subscriber justify-center">
-                              {% render 'icon-form-success' %}
-                                {{ 'newsletter.existing' | t }}
-                            </span>
-                            {%- if form.errors -%}
-                              <small class="error_main">
-                                {{- form.errors.translated_fields.email | capitalize }}
-                                {{ form.errors.messages.email -}}
-                              </small>
-                            {%- endif -%}
-                            {%- if form.posted_successfully? -%}
-                              <p                            
-                                class="w-full lg:text-left text-center inline-flex items-center gap-4 form_success"
-                              >
-                              {% render 'icon-form-success' %}
-                                {{ 'newsletter.success' | t }}
-                              </p>
-                            {%- endif -%}
-                          </div>
-                          <span
-                            class="modal-form border rounded-[6px] w-full"
-                          >
-                            <input
-                              type="hidden"
-                              name="contact[tags]"
-                              value="newsletter"
-                            >
-                            <input
-                              class="w-full !border-none px-4 py-3 h-[50px] newsletter-input"
-                              type="email"
-                              id="email"
-                              autocomplete="on"
-                              placeholder="Your Email here"
-                            >
-                          </span>
-
-                          <div class="submit form-input mt-[24px]">
-                            {% render 'btn-primary', src: block.settings.button_text, class: 'w-full', type: 'submit' %}
-                          </div>                         
-                        {% endform %}
-                      </div>
-                    {% when 'social_icons' %}
-                      <div class="socialIcons mt-5">
-                        <p class="font-bold" style="color: {{ section.settings.modal_icon_color }} !important;">
-                          {{ block.settings.social_text }}
-                        </p>
-                        <div class="flex gap-10 mt-4">
-                          <a href="#" aria-label="facebook-link">
-                            {% render 'icon-facebook', class: 'w-[24px] h-[24px] social_icons' %}
-                          </a>
-                          <a href="#" aria-label="instagram-link">
-                            {% render 'icon-insta-fill', class: 'w-[24px] h-[24px] social_icons' %}
-                          </a>
-                          <a href="#" aria-label="youtube-link">
-                            {% render 'icon-youtube-fill', class: 'w-[24px] h-[24px] social_icons' %}
-                          </a>
-                        </div>
-                      </div>
-                    {% else %}
-
-                  {% endcase %}
-                {% endfor %}
-              </div>
-            </div>
-          </div>
-        </div>
-    {% endcase %}
     <div
       class="fixed modal-bg top-0 bottom-0 left-0 right-0 w-full h-full"
       style="background-color:{{ section.settings.modal_bg |  color_modify: 'alpha', 0.3 }};"
@@ -278,79 +140,18 @@
   ],
   "blocks": [
     {
-      "name": "t:section.main-modal.blocks.title.name",
-      "type": "title",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "text",
-          "id": "title_text",
-          "label": "t:section.main-modal.blocks.title.settings.title_text",
-          "default": "Join Us"
-        }
-      ]
+      "type": "@theme"
     },
     {
-      "name": "t:section.main-modal.blocks.description.name",
-      "type": "description",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "richtext",
-          "id": "description_text",
-          "label": "t:section.main-modal.blocks.description.settings.description_text",
-          "default": "<p>Subscribe to score 10% off your first order, get notified about product launches, special offersand news.</p>"
-        }
-      ]
-    },
-    {
-      "name": "t:section.main-modal.blocks.form.name",
-      "type": "form",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "text",
-          "id": "button_text",
-          "label": "t:section.main-modal.blocks.form.settings.button_text",
-          "default": "Subscribe"
-        }
-      ]
-    },
-    {
-      "name": "Social Icons Head",
-      "type": "social_icons",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "text",
-          "id": "social_text",
-          "label": "Socials heading",
-          "default": "Follow Us on"
-        }
-      ]
+      "type": "@app"
     }
   ],
   "presets": [
     {
       "name": "t:section.main-modal.presets.name",
       "settings": {
-        "enable_modal": true,
-        "image": ""
-      },
-      "blocks": [
-        {
-          "type": "title"
-        },
-        {
-          "type": "description"
-        },
-        {
-          "type": "form"
-        },
-        {
-          "type": "social_icons"
-        }
-      ]
+        "enable_modal": true
+      }
     }
   ]
 }

@@ -59,20 +59,18 @@
      }
 
        @media screen and (max-width: 1024px) {
-          #{{ block.id }}.text_el > *{
-             {% if block.settings.jumbo_text == true %}
-                font-size: 50px !important;
-             {% else %}
-             font-size: {{ block.settings.font_size }} !important;
-             {% endif %} 
-
-             {%- if block.settings.enable_tablet_settings == true  -%}
-             max-width: {{block.settings.tablet_max_width}}% !important;
-             {% else %}
-             max-width: 100% !important;
-             {%- endif -%}
-
-           }
+         #{{ block.id }}.text_el > *{
+            {% if block.settings.jumbo_text == true %}
+               font-size: 50px !important;
+            {% else %}
+            font-size: {{ block.settings.font_size }} !important;
+            {% endif %} 
+            {%- if block.settings.enable_tablet_settings == true  -%}
+            max-width: {{block.settings.tablet_max_width}}% !important;
+            {% else %}
+            max-width: 100% !important;
+            {%- endif -%}
+          }
     }
       @media screen and (max-width: 640px) {
             #{{ block.id }}.text_el > *{

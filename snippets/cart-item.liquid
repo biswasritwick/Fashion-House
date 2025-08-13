@@ -1,0 +1,114 @@
+<div class="cart-row-block cart-item__main" data-key="{{ item.id }}">
+  <div class="cart-block-inner">
+    <figure class="product-img">
+      <a href="{{ item.url }}" rel="nofollow">
+        <img
+          src="{{ item | image_url }}"
+          alt="{{ item.title | escape }}"
+          width="auto"
+          height="auto"
+        >
+      </a>
+    </figure>
+
+    <div class="product-details">
+      <div class="main-info">
+        {% capture dashvariant %} - {{ item.variant.title }}{% endcapture %}
+        <a href="{{ item.url }}" rel="nofollow">
+          <h4>{{ item.title | remove: dashvariant }}</h4>
+        </a>
+        <div class="main-info-bottom">
+          {% unless item.product.has_only_default_variant %}
+            {% for option in item.options_with_values %}
+              {% if option.name contains 'Color' or option.name contains 'color' and settings.enable_swatch == true %}
+                <p class="st-product-varients">
+                  {{ option.name }}:
+                  {{ option.value }}
+                </p>
+              {% else %}
+                <p class="st-product-varients">{{ option.name }}: {{ option.value }}</p>
+              {% endif %}
+            {% endfor %}
+          {% endunless %}
+          {%- if item.product.has_only_default_variant == false
+            or item.properties.size != 0
+            or item.selling_plan_allocation != null
+          -%}
+            <dl>
+              {%- for property in item.properties -%}
+                {%- assign property_first_char = property.first | slice: 0 -%}
+                {%- if property.last != blank and property_first_char != '_' -%}
+                  <div class="product-option">
+                    <dt>{{ property.first }}:</dt>
+                    <dd>
+                      {%- if property.last contains '/uploads/' -%}
+                        <a href="{{ property.last }}" class="link" target="_blank">
+                          {{ property.last | split: '/' | last }}
+                        </a>
+                      {%- else -%}
+                        {{ property.last }}
+                      {%- endif -%}
+                    </dd>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </dl>
+            {% if item.selling_plan_allocation != null %}
+              <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+            {% endif %}
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="qp-info">
+        <div>
+          <p>
+            {% if item.original_line_price != item.final_line_price %}
+              <span class="strikethrough original_item_price">
+                {{- item.original_line_price | money -}}
+              </span>
+              <span class="final_item_price line_item_price">
+                {{ item.final_line_price | money }}
+              </span>
+            {% else %}
+              <span class="final_item_price line_item_price">
+                {{ item.final_line_price | money }}
+              </span>
+            {% endif %}
+
+            {%- if item.variant.available and item.unit_price_measurement -%}
+              <div class="unit-price caption">
+                {{ item.variant.unit_price | money }}
+                <span aria-hidden="true">/</span>
+                <span class="visually-hidden">&nbsp;per&nbsp;</span>
+                {%- if item.variant.unit_price_measurement.reference_value != 1 -%}
+                  {{- item.variant.unit_price_measurement.reference_value -}}
+                {%- endif -%}
+                {{ item.variant.unit_price_measurement.reference_unit }}
+              </div>
+            {%- endif -%}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cart-block-inner2">
+    <div class="main-qnt">
+      <div class="quantity-block">
+        {% assign quantityId = 'updates_' | append: item.id %}
+        {%
+          render 'quantity-picker',
+          max: item.variant.inventory_quantity,
+          min: 0,
+          id: quantityId,
+          label: 'product-template-one.prod-quantity' | t,
+          value: item.quantity,
+          itemId: item.id,
+          class: 'quantity_main'
+        %}
+      </div>
+    </div>
+    <a rel="nofollow" href="javascript:void(0)" class="remove-product" data-id="{{ item.id }}">
+      {%- render 'icon-trash' -%} Remove
+    </a>
+  </div>
+</div>

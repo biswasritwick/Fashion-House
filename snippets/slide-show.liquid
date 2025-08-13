@@ -75,3 +75,13 @@
     {% render 'loader-swiper' %}
   </div>
 </slide-show>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var nextBtn = document.querySelector('.swiper-button-next');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function() {
+      console.log('Next button clicked');
+    });
+  }
+});
+</script>

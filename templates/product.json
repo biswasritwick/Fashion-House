@@ -17,93 +17,9 @@
         "text_color": "#3a3a3a"
       }
     },
-    "main-product": {
-      "type": "main-product",
-      "blocks": {
-        "title": {
-          "type": "title",
-          "settings": {
-          }
-        },
-        "price": {
-          "type": "price",
-          "settings": {
-          }
-        },
-        "stock": {
-          "type": "stock",
-          "settings": {
-          }
-        },
-        "description": {
-          "type": "description",
-          "settings": {
-          }
-        },
-        "pickup": {
-          "type": "pickup",
-          "settings": {
-          }
-        },
-        "options": {
-          "type": "options",
-          "settings": {
-            "option_style": "pill"
-          }
-        },
-        "quantity": {
-          "type": "quantity",
-          "settings": {
-          }
-        },
-        "sizing": {
-          "type": "sizing",
-          "settings": {
-          }
-        },
-        "payment_buttons": {
-          "type": "payment",
-          "settings": {
-          }
-        },
-        "features": {
-          "type": "features",
-          "settings": {
-          }
-        },
-        "info": {
-          "type": "info",
-          "settings": {
-          }
-        },
-        "share": {
-          "type": "share",
-          "settings": {
-          }
-        },
-        "90af440c-7f34-4613-be76-776c56ab8b43": {
-          "type": "complementary",
-          "settings": {
-            "title": "Pairs well with",
-            "complementary_product_show": 3
-          }
-        }
-      },
-      "block_order": [
-        "title",
-        "price",
-        "stock",
-        "pickup",
-        "options",
-        "quantity",
-        "description",
-        "sizing",
-        "payment_buttons",
-        "features",
-        "info",
-        "share",
-        "90af440c-7f34-4613-be76-776c56ab8b43"
-      ],
+    "new-main-product": {
+      "type": "new-main-product",
+      "name": "new main product",
       "settings": {
         "section_margin_top": 0,
         "section_margin_bottom": 60,
@@ -113,25 +29,108 @@
         "bar_bg": "#042F2E",
         "bar_content": "#ffffff",
         "enable_zoom_feature": true
-      }
+      },
+      "blocks": {
+        "product-title": {
+          "type": "product-title",
+          "name": "Product Title",
+          "settings": {
+            "product": "{{ closest.product }}",
+            "font_size": "var(--h6-font-size)",
+            "font_family": "var(--secondary-h3-font-family)",
+            "postion": "relative",
+            "backGround_color": false,
+            "text_color": "#042f2e",
+            "enable_padding": true
+          }
+        },
+        "price": {
+          "type": "price",
+          "name": "Price",
+          "settings": {
+            "product": "{{ closest.product }}",
+            "font_size": "var(--secondary-h5-font-size)",
+            "text_alignment": "right"
+          }
+        },
+        "variant-picker": {
+          "type": "_variant-picker",
+          "name": "Variant Picker",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
+        },
+        "quantity": {
+          "type": "quantity",
+          "name": "Quantity",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
+        },
+        "product-description": {
+          "type": "_product-description",
+          "name": "Product Description",
+          "settings": {
+            "product": "{{ closest.product }}",
+            "enable_read_more": true,
+            "truncate_words": 50,
+            "heding_enable": true
+          }
+        },
+        "buy-buttons": {
+          "type": "_buy-buttons",
+          "name": "Buy Buttons",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
+        }
+      },
+      "block_order": [
+        "product-title",
+        "price",
+        "variant-picker",
+        "quantity",
+        "product-description",
+        "buy-buttons"
+      ]
     },
-    "collection-banner": {
-      "type": "collection-banner",
+
+    "new-collection-banner": {
+      "type": "section",
+      "name": "collection banner",
       "settings": {
-        "section_margin_top": 100,
-        "section_margin_bottom": 100,
-        "image": "shopify:\/\/shop_images\/garden-banner.jpg",
-        "section_padding": 330,
-        "custom_title": "<h3>Work place plants - Up to 30% Off <\/h3>",
-        "title": false,
-        "description": false,
-        "collection": "work-place-plants",
-        "text_color": "#ffffff",
-        "overlay_color": "#3a3a3a",
-        "overlay_opacity": 2,
-        "text_align": "center",
-        "button_text": "Shop Now"
-      }
+        "background_type": "image",
+        "background_image": "shopify:\/\/shop_images\/garden-banner.jpg",
+        "min_height": "750px",
+        "display_condition":"flex",
+        "flex_direction":"column"
+      },
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "heading",
+          "settings": {
+            "text": "<h3>Work place plants - Up to 30% Off <\/h3>",
+            "font_size":"var(--h4-font-size)",
+            "text_color":"#ffffff"
+          }
+        },
+        "card_button": {
+          "type": "button",
+          "name": "card button",
+          "settings": {
+            "btn_text": "Shop Now",
+            "btn_link": "shopify:\/\/collections\/work-place-plants",
+            "color": "#042F2E",
+            "btn_type": "1",
+            "accent_color": "#c3ff5c"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "card_button"
+      ]
     },
     "product-review": {
       "type": "product-review",
@@ -159,8 +158,8 @@
   },
   "order": [
     "breadcrumb",
-    "main-product",
-    "collection-banner",
+    "new-main-product",
+    "new-collection-banner",
     "product-review",
     "related-product"
   ]

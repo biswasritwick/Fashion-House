@@ -7,11 +7,11 @@
         {{ block.settings.circle_text | truncatewords: 10 }}
       </p>
     {% else %}
-      {% render 'watchVideo', class: 'svg_watchVideo' %}
+      {% render 'play-button', class: 'svg_watchVideo' %}
     {% endif %}
   {% endif %}
   <button class="video-btn" type="button">
-    {% render 'icon-play-bg', color: section.settings.btn_color %}
+    {% render 'play-button', color: section.settings.btn_color %}
   </button>
 </div>
 

@@ -13,17 +13,34 @@
    color: {{ block.settings.text_color }};
    text-align: {{ block.settings.text_alignment }};
    }
+   {%- if block.settings.heding_enable == true -%}
+   #description-{{ block.id }} .heading{
+   font-weight:600;
+   margin-bottom:8px;
+   }
+   {%- endif -%}
 {% endstyle %}
 
-<div id="description-{{ block.id }}" class="product-description" {% if block.settings.enable_read_more == true %}data-words="{{ block.settings.truncate_words }}"{% endif %} {{ block.shopify_attributes }}>
-    {% if block.settings.enable_truncate == true %}
+{%- if product.description != blank -%}
+<div
+  id="description-{{ block.id }}"
+  class="product-description"
+  {% if block.settings.enable_read_more == true %}
+    data-words="{{ block.settings.truncate_words }}"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.heding_enable == true and product.description != blank -%}
+    <p class="heading">{{ block.settings.heading_text }}</p>
+  {%- endif -%}
+  {% if block.settings.enable_truncate == true %}
     {% assign truncated_text = product.description | truncatewords: block.settings.truncate_words %}
     {{ truncated_text }}
   {% else %}
     {{ product.description }}
   {% endif %}
 </div>
-
+  {%- endif -%}
 {% schema %}
 {
   "name": "t:blocks._product-description.name",
@@ -33,20 +50,32 @@
       "id": "product",
       "label": "t:blocks._product-description.settings.product"
     },
-     {
+    {
       "type": "checkbox",
       "id": "enable_truncate",
       "label": "t:blocks._product-description.settings.enable_truncate.label",
       "default": false,
       "info": "t:blocks._product-description.settings.enable_truncate.info"
     },
-      {
+    {
       "type": "checkbox",
       "id": "enable_read_more",
       "label": "t:blocks._product-description.settings.enable_read_more",
-      "default": false,
+      "default": false
     },
-     {
+    {
+      "type": "checkbox",
+      "id": "heding_enable",
+      "label": "t:blocks._product-description.settings.enable_read_more",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading_text",
+      "label": "heading",
+      "default": "Product Description:"
+    },
+    {
       "type": "range",
       "id": "truncate_words",
       "label": "t:blocks.text.settings.truncate_words.label",

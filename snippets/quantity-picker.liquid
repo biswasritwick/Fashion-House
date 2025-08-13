@@ -1,0 +1,35 @@
+<div class="quantity-view">
+  <button
+    type="button"
+    class="input-number-decrement button {% if itemId != blank %}cart-minus{% endif %}"
+    {% if itemId != blank %}
+      data-id="{{ itemId }}"
+    {% endif %}
+  >
+    {% render 'icon-minus' %}
+  </button>
+  <label for="{{ id }}" class="hidden_main">
+    {{- label | default: 'Quantity' -}}
+  </label>
+  <input
+    class="input-number {% if itemId != blank %}drawer_item_quantity{% endif %} {{ class }}"
+    type="number"
+    name="{% if itemId != blank %}updates[]{% else %}quantity{% endif %}"
+    value="{{ value | default: 1 }}"
+    min="{{ min |  default: 1 }}"
+    id="{{ id }}"
+    max="{{ max | default: 10 }}"
+    {% if itemId != blank %}
+      data-id="{{ itemId }}"
+    {% endif %}
+  >
+  <button
+    type="button"
+    class="input-number-increment button {% if itemId != blank %}cart-plus{% endif %}"
+    {% if itemId != blank %}
+      data-id="{{ itemId }}"
+    {% endif %}
+  >
+    {% render 'icon-plus' %}
+  </button>
+</div>

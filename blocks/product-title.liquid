@@ -1,8 +1,10 @@
 {% liquid
   assign product = block.settings.product
 -%}
-
-<div class="product-item-content {% if block.settings.hover_effect == true %}product-details-hover-effect{% endif %} xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute bottom-0 left-0 w-full" id="{{ block.id }}">
+<div
+  class="product-item-content {% if block.settings.hover_effect == true %}product-details-hover-effect{% endif %} {% if block.settings.enable_padding == false %} xl:px-12 px-10 xl:py-6 py-4 {% endif %}z-30 {% if block.settings.postion == 'absolute' %} absolute {% endif %} bottom-0 left-0 w-full"
+  id="{{ block.id }}"
+>
   {% if product.title != blank %}
     <a rel="nofollow" href="{{ product.url }}">
       <h4 class="font-medium body-bg-text product-title">{{ product.title | truncatewords: 8 }}</h4>
@@ -23,10 +25,18 @@
    line-height: {{ block.settings.line_height }};
    font-weight: {{ block.settings.font_weight }};
    font-family: {{ block.settings.font_family }};
-   font-size: {{ block.settings.font_size }};
-   color: {{ block.settings.text_color }};
+   font-size: {{ block.settings.font_size }} !important;
+   color: {{ block.settings.text_color }} !important; 
    text-align: {{ block.settings.text_alignment }};
    }
+    #{{ block.id }}.product-item-content{
+   {%- if block.settings.backGround_color == true -%}
+     background-color: var(--global-font-color);
+   {%- endif -%} 
+   {% if block.settings.enable_padding == true %}
+       padding:{{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;
+   {% endif %}
+  }
 {% endstyle %}
 
 {% schema %}
@@ -57,10 +67,32 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "backGround_color",
+      "label": "Hover Effect",
+      "default": true
+    },
+    {
       "type": "color",
       "id": "text_color",
       "label": "t:blocks.text.settings.text_color.label",
-      "default": "#253237"
+      "default": "#FFF"
+    },
+    {
+      "type": "select",
+      "id": "postion",
+      "label": "title postion",
+      "default": "absolute",
+      "options": [
+        {
+          "label": "Absolute",
+          "value": "absolute"
+        },
+        {
+          "label": "Relative",
+          "value": "relative"
+        }
+      ]
     },
     {
       "type": "radio",
@@ -141,26 +173,26 @@
       "type": "select",
       "id": "font_size",
       "label": "t:blocks.text.settings.font_size.label",
-      "default": "var(--primary-font-size)",
+      "default": "var(--product-item-font-size)",
       "options": [
         {
-          "value": "var(--secondary-h1-font-size)",
+          "value": "var(--h1-font-size)",
           "label": "t:blocks.text.settings.font_size.options.h1"
         },
         {
-          "value": "var(--secondary-h2-font-size)",
+          "value": "var(--h2-font-size)",
           "label": "t:blocks.text.settings.font_size.options.h2"
         },
         {
-          "value": "var(--secondary-h3-font-size)",
+          "value": "var(--h3-font-size)",
           "label": "t:blocks.text.settings.font_size.options.h3"
         },
         {
-          "value": "var(--secondary-h4-font-size)",
+          "value": "var(--product-item-font-size)",
           "label": "t:blocks.text.settings.font_size.options.h4"
         },
         {
-          "value": "var(--secondary-h5-font-size)",
+          "value": "var(--h6-font-size)",
           "label": "t:blocks.text.settings.font_size.options.h5"
         },
         {
@@ -206,6 +238,52 @@
       "id": "enable_parallax",
       "label": "t:blocks.text.settings.enable_parallax.label",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_padding",
+      "label": "t:blocks.padding-enable.name",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:blocks.padding-enable.settings.padding_top.label",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "visible_if": "{{ block.settings.enable_padding == true }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:blocks.padding-enable.settings.padding_bottom.label",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "visible_if": "{{ block.settings.enable_padding == true }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "t:blocks.padding-enable.settings.padding_right.label",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "visible_if": "{{ block.settings.enable_padding == true }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "t:blocks.padding-enable.settings.padding_left.label",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "visible_if": "{{ block.settings.enable_padding == true }}"
     },
     {
       "type": "range",

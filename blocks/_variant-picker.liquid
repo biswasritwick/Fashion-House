@@ -255,3 +255,24 @@
   ]
 }
 {% endschema %}
+<script>
+  // Size Chart
+
+  let sizeChartBtns = document.querySelectorAll('.size_chart_btn');
+
+  if (sizeChartBtns) {
+    sizeChartBtns.forEach((sizeChartBtn) => {
+      let wrapper = sizeChartBtn.closest('.option__field');
+      let sizeChart = wrapper.querySelector('.size-chart');
+      let sizeChartClose = wrapper.querySelector('.size_chart_close');
+
+      sizeChartBtn.addEventListener('click', () => {
+        sizeChart.classList.add('modal-active');
+      });
+
+      sizeChartClose.addEventListener('click', () => {
+        sizeChart.classList.remove('modal-active');
+      });
+    });
+  }
+</script>

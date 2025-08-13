@@ -1,0 +1,132 @@
+{%- style -%}
+  #{{ block.id }} li,
+  #{{ block.id }} svg{
+    width:{{  block.settings.icon_size }}px;
+    height:{{  block.settings.icon_size }}px;
+  }
+   #{{ block.id }} svg path{
+    fill: transparent !important;
+   stroke: {{  block.settings.icon_color }} !important;
+  }
+{%- endstyle -%}
+
+<div id="{{ block.id }}" class="social-info social_menu">
+  {%- if block.settings.footer_menu_title != blank -%}
+    <div class="footer_menu_title">
+      {{ block.settings.footer_menu_title }}
+    </div>
+  {%- endif -%}
+  <ul
+    class="flex footer_menu"
+    style="flex-direction:{{ block.settings.flex_direction }};gap:{{ block.settings.gap }}px;"
+  >
+    {%- if settings.social_facebook_link.size > 10 -%}
+      <li>
+        <a aria-label="Facebook" href="{{ settings.social_facebook_link }}" target="_blank" rel="nofollow">
+          {% if block.settings.enable_icons == true %}
+            {% render 'icon-facebook',
+              class: 'w-7 h-7 duration-150 ease-in-out opacity-80 hover:opacity-100 social-icon'
+            %}
+          {% else %}
+            <p>Facebook</p>
+          {% endif %}
+        </a>
+      </li>
+    {%- endif -%}
+
+    {% if settings.social_youtube_link != blank %}
+      <li>
+        <a href="{{ settings.social_youtube_link }}" rel="nofollow" class="inline-flex">
+          {% render 'icon-youtube',
+            class: 'w-7 h-7 duration-150 ease-in-out opacity-80 hover:opacity-100 social-icon'
+          -%}
+        </a>
+      </li>
+    {% endif %}
+    {% if settings.social_instagram_link != blank %}
+      <li>
+        <a href="{{ settings.social_instagram_link }}" rel="nofollow" class="inline-flex">
+          {% render 'icon-instagram',
+            class: 'w-7 h-7 duration-150 ease-in-out opacity-80 hover:opacity-100 social-icon'
+          %}
+        </a>
+      </li>
+    {% endif %}
+  </ul>
+</div>
+{% schema %}
+{
+  "name": "social icon",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "footer_menu_title",
+      "label": "t:blocks.footer.collection_menu.settings.menu_title"
+    },
+    {
+      "type": "select",
+      "id": "flex_direction",
+      "label": "Flex direction",
+      "default": "row",
+      "options": [
+        {
+          "label": "Column",
+          "value": "column"
+        },
+        {
+          "label": "Column reverse",
+          "value": "column-reverse"
+        },
+        {
+          "label": "Row",
+          "value": "row"
+        },
+        {
+          "label": "Row reverse",
+          "value": "row-reverse"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap",
+      "max": 120,
+      "min": 0,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Icon settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_icons",
+      "label": "Enable icons",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "max": 60,
+      "min": 16,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Image color",
+      "default":"#FFFFFF"
+    }
+  ],
+  "presets": [
+    {
+      "name": "social icon",
+      "category": "General"
+    }
+  ]
+}
+{% endschema %}

@@ -20,7 +20,7 @@
     {%- render 'gift-card-recipient-form', product: product, section: section -%}
   {%- endif -%}
   <div
-    class="button-wrap {% if settings.enable_animation %}scrollmagic-element-fade-in-up-5{% endif %}"
+    class="button-wrap flex flex-col gap-5 {% if settings.enable_animation %}scrollmagic-element-fade-in-up-5{% endif %}"
     {% if settings.cart_settings == 'page' %}
       data-cart="page"
     {% endif %}
