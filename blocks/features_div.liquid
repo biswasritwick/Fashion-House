@@ -1,0 +1,35 @@
+<div
+  {{ block.shopify_attributes }}
+  class="features_div flex items-center border-b border-b-[#B6C1B6]  "
+>
+  {% if product.metafields.custom.product_features.value != blank %}
+    <div class="sm:flex sm:flex-wrap sm:items-center pb-8 2xl:justify-between gap-x-12 gap-y-5 md:gap-x-7 w-full grid grid-cols-2 mb-[-6px]">
+      {% for item in product.metafields.custom.product_features.value limit: 6 %}
+        <div class="flex items-center gap-3" data-attri="{{ item.image }}">
+          {{
+            item.image
+            | image_url: width: 100
+            | image_tag:
+              class: 'w-6 h-6 object-contain dark-icon-filter',
+              loading: 'lazy',
+              widths: '32, 48, 64, 96, 100',
+              sizes: '24px'
+          }}
+          <p class="whitespace-nowrap  tracking-wide">{{ item.title }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "features",
+  "settings": [],
+  "presets": [
+    {
+      "name": "features",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

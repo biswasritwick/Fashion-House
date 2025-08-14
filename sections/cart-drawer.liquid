@@ -176,10 +176,9 @@
                   </div>
                 {% endif %}
               </div>
-              <div class="overflow-y-auto scroll-cart cart_scroll_div pr-1 gap-5 flex flex-col">
+              <div class="overflow-y-auto scroll-cart cart_scroll_div pr-1">
                 {% for item in cart.items %}
-
-                   {% render 'cart-item', item: item %}
+                  {% render 'cart-item', item: item %}
                 {% endfor %}
               </div>
               <!-- product -->
@@ -187,7 +186,7 @@
               <!-- billing section -->
               <div class="mb-0 col-span-12 absolute bottom-0 left-0 w-full z-[99]">
                 <div
-                  class="cart-billing py-[20px] px-[30px] top-border "
+                  class="cart-billing py-[20px] px-[30px] {% if section.settings.enable_border == true %} top-border {% endif %} "
                 >
                   <div class="flex flex-col gap-[10px]">
                     <p>
@@ -358,7 +357,7 @@
     {
       "type": "color",
       "id": "cart_content_color",
-      "default": "#FFFFFF",
+      "default": "#042F2E",
       "label": "t:section.cart-drawer.settings.cart_content_color"
     },
     {
@@ -379,7 +378,12 @@
       "default": "#525252",
       "label": "t:section.cart-drawer.settings.cart_scrollbar_bg"
     },
-
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": true,
+      "label": "t:section.cart-drawer.settings.enable_border"
+    }
   ]
 }
 {% endschema %}

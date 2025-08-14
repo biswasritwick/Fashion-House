@@ -1,0 +1,77 @@
+<div {{ block.shopify_attributes }} class="info_div ">
+  {% if product.metafields.custom.product_info.value != blank %}
+    <div class="flex sm:gap-8 2xl:gap-20 xl:gap-12 lg:gap-10 gap-4 justify-start flex-wrap w-full overflow-x-scroll scrollbar-none pb-3 ">
+      {% for item in product.metafields.custom.product_info.value limit: 6 %}
+        <button
+          type="button"
+          class="info_title {% if forloop.first %}active{% endif %}"
+          aria-controls="info_desc_{{ forloop.index }}"
+        >
+          <p class=" text-left whitespace-nowrap relative font-semibold !text-base cursor-pointer body-font h5">
+            {{ item.info_title }}
+          </p>
+        </button>
+      {% endfor %}
+    </div>
+    <div class="w-full h-full overflow-auto">
+      {% for item in product.metafields.custom.product_info.value %}
+        <p
+          class="info_desc {% if forloop.first %}active{% endif %}"
+          id="info_desc_{{ forloop.index }}"
+          data-attri="{{ item.image }}"
+        >
+          {{ item.info_desc | metafield_tag }}
+          {% if item.image != blank %}
+            {{
+              item.image
+              | image_url: width: 600
+              | image_tag:
+                class: 'w-full h-full max-h-[500px] object-contain my-5 object-center',
+                loading: 'lazy',
+                widths: '150, 300, 400, 535, 600, 800, 1000',
+                sizes: '(max-width: 700px) 100vw, 600px'
+            }}
+          {% endif %}
+        </p>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "product_info",
+  "settings": [],
+  "presets": [
+    {
+      "name": "product_info",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}
+
+<script defer>
+  document.addEventListener('DOMContentLoaded', function () {
+    const infoDivs = document.querySelectorAll('.info_title');
+    let sva = document.querySelector('#quickView .product-buy');
+
+    if (infoDivs) {
+      infoDivs.forEach((div, index) => {
+        div.addEventListener('click', () => {
+          infoDivs.forEach((el) => {
+            if (el.classList.contains('active')) {
+              el.classList.remove('active');
+            }
+          });
+          div.classList.add('active');
+          document.querySelectorAll(`.info_desc`).forEach((el) => {
+            if (el.classList.contains('active')) {
+              el.classList.remove('active');
+            }
+          });
+          document.querySelector(`.info_desc:nth-child(${index + 1})`).classList.add('active');
+        });
+      });
+    }
+  });
+</script>

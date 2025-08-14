@@ -312,11 +312,13 @@ addToCartForms.forEach((form) => {
 
     const res = await fetch("/cart.json");
     const cart = await res.json();
-    console.log(cart);
-    
 
     cartCountUpdate(cart.item_count);
 
+    form.querySelector(".product-add .text").innerText = "Added to Cart!";
+    setTimeout(() => {
+      form.querySelector(".product-add .text").innerText = "Add to Cart";
+    }, 10000);
 
     await updateCartDrawer();
 

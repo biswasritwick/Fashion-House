@@ -10,9 +10,13 @@
       {% render 'play-button', class: 'svg_watchVideo' %}
     {% endif %}
   {% endif %}
-  <button class="video-btn" type="button">
+  {% comment %} <button class="video-btn" type="button">
     {% render 'play-button', color: section.settings.btn_color %}
-  </button>
+  </button> {% endcomment %}
+  <button class="video-btn play-btn2" type="button">
+    {% render 'icon-play' %}
+    {% render 'icon-pause' %}
+ </button>
 </div>
 
 {% schema %}
@@ -29,7 +33,7 @@
       "type": "checkbox",
       "label": "t:sections.video-section-2.settings.button_text_active.label",
       "id": "button_text_active",
-      "default": true
+      "default": false
     }
   ],
   "presets": [
@@ -38,7 +42,7 @@
       "category": "Video",
       "settings": {
         "circle_text": "Watch video",
-        "button_text_active": true
+        "button_text_active": false
       }
     }
   ]

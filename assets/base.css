@@ -2247,6 +2247,13 @@ body.dark__mode .focal-after {
 	}
 }
 
+@media screen and (max-width: 1023px) {
+	.product-block-wrapper {
+		padding: 0 20px;
+		margin: 0;
+	}
+}
+
 #sidebar_inner::-webkit-scrollbar {
 	width: 6px;
 }
@@ -3984,6 +3991,7 @@ textarea.field__input {
 	.container {
 		overflow: hidden;
 	}
+
 }
 
 @media screen and (max-width: 320px) {
@@ -4419,6 +4427,7 @@ input:hover {
 .size-chart .size-chart-content {
 	padding: 24px 35px;
 	width: 100%;
+	overflow: auto;
 }
 
 .size-chart .size-chart-header h3 {
@@ -4489,6 +4498,20 @@ input:hover {
 
 .quantity-view button {
 	padding: 0 10px;
+}
+
+@media screen and (max-width: 640px) {
+
+	.size-chart .size-chart-header,
+	.size-chart .size-chart-content {
+		padding: 20px;
+
+	}
+
+	.size-chart .size-chart-header::before {
+		width: calc(100% - 40px);
+
+	}
 }
 
 quantity-picker.quantity-wrapper {
@@ -4653,10 +4676,69 @@ quantity-picker.quantity-wrapper {
 .video-banner-blocks {
 	display: flex;
 	max-width: 1220px;
-	padding: 64px 80px;
 	background-color: #ECFCCB;
 	background-image: url(//qt-botanica.myshopify.com/cdn/shop/files/video-card.png?v=1721108230&width=1000);
 	background-repeat: no-repeat;
 	background-size: contain;
 	background-position: center;
+}
+
+.quantity-counter-drawer .quantity-view input {
+	background: transparent;
+}
+
+.quantity-counter-drawer .quantity-view .input-number-decrement svg,
+.quantity-counter-drawer .quantity-view .input-number-increment svg {
+	filter: brightness(0) saturate(100%) invert(84%) sepia(90%) saturate(22%) hue-rotate(204deg) brightness(108%) contrast(100%);
+}
+
+.quantity-counter-drawer .quantity-view {
+	max-width: 150px;
+	width: 150px;
+}
+
+.zoom_modal .swiper.product-swiper .base-slider-controls .container .base-slider-controls-right {
+	height: 60px;
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 100%;
+	pointer-events: none !important;
+	z-index: 999;
+}
+
+.zoom_modal .swiper.product-swiper .base-slider-controls .container .base-slider-controls-right .swiper-button-prev,
+.zoom_modal .swiper.product-swiper .base-slider-controls .container .base-slider-controls-right .swiper-button-next {
+	rotate: 180deg;
+}
+
+.zoom_modal .swiper .swiper-slide img {
+	width: 100%;
+	object-fit: contain;
+}
+
+.video-content {
+	max-width: 1220px;
+	width: 100%;
+	z-index: 100 !important;
+	position: absolute !important;
+	left: 50%;
+	transform: translateX(-50%);
+	/* top: calc(100% - 300px); */
+}
+
+.video-2 {
+	overflow: visible !important;
+}
+
+video-component .video_controls {
+	opacity: 1;
+	visibility: visible;
+	z-index: 100;
+	display: flex;
+	width: 100%;
+	max-width: 1220px;
+	position: absolute;
+	/* bottom: 257px; */
 }
