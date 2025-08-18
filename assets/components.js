@@ -5,6 +5,7 @@ export class Video extends HTMLElement {
     this.video = this.querySelector('video');
     this.progress = this.querySelector('.video_controls input[type="range"]');
     this.volumeBtn = this.querySelector('.volume-btn');
+    this.videoBanner = this.querySelector('.video-content .video-banner-blocks');
     this.fullscreenBtn = this.querySelector('.fullscreen-btn');
     this.controlsWrapper = this.querySelector('.video_controls');
 
@@ -39,6 +40,12 @@ export class Video extends HTMLElement {
     if (this.fullscreenBtn) {
       this.fullscreenBtn.addEventListener('click', this.toggleFullscreen);
     }
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        this.videoBanner?.classList.remove('fullScreenActive');
+        this.controlsWrapper?.classList.remove('fullScreenActive');
+      }
+    });
   }
 
   disconnectedCallback() {
@@ -69,7 +76,7 @@ export class Video extends HTMLElement {
     } else {
       // Pause video
       this.video.pause();
-       this.classList.remove('video-active');
+      this.classList.remove('video-active');
       this.button?.classList.remove('is-playing'); // optional styling
     }
   }
@@ -91,11 +98,18 @@ export class Video extends HTMLElement {
 
   toggleFullscreen() {
     if (!document.fullscreenElement) {
-      this.requestFullscreen();
+      // enter fullscreen on video only
+      this.video.requestFullscreen?.();
+      this.videoBanner?.classList.add('fullScreenActive');
+      this.controlsWrapper?.classList.add('fullScreenActive');
     } else {
-      document.exitFullscreen();
+      // exit fullscreen
+      document.exitFullscreen?.();
+      this.videoBanner?.classList.remove('fullScreenActive');
+      this.controlsWrapper?.classList.remove('fullScreenActive');
     }
   }
+
 }
 
 if (!customElements.get('video-component')) {
@@ -118,6 +132,6 @@ function adjustVideoLayout() {
     const value = height / 2;
     video_banner.style.top = `calc(100% - ${value}px)`;
     video.style.marginBottom = `${value + 80}px`; // extra space for controls
-    video_control.style.bottom  = `${value + 25}px`
+    video_control.style.bottom = `${value + 25}px`
   }
 }
