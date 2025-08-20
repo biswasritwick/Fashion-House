@@ -9,78 +9,244 @@
 */
 {
   "sections": {
-    "hero-section": {
-      "type": "hero-section",
+ "new-hero-section": {
+      "type": "slide-show",
+      "settings": {
+        "show_nav": false,
+        "show_pagi": true,
+        "slider_height": "full",
+        "autoplay": false,
+        "slider_direction": "vertical",
+        "slider_class": "herobanner"
+      },
       "blocks": {
-        "title-one": {
-          "type": "title",
+        "slide1": {
+          "type": "container",
           "settings": {
-            "title": "BOTANICA",
-            "description": "Growing beautiful plants at home has never been easier",
-            "color": "#F7FEE7",
-            "overlay_color": "#000000",
-            "overlay_opacity": 2,
-            "card_background": "shopify:\/\/shop_images\/new_slide_1.jpg",
-            "card_featured_image": "shopify:\/\/shop_images\/slider_element.png",
-            "button": "EXPLORE COLLECTION",
-            "button_url": "shopify:\/\/collections\/all",
-            "adr_text": "",
-            "link_text": "Shop Now",
-            "adr_text_color": "#ffffff",
-            "adr_bg": "#27272a",
-            "url": ""
-          }
+            "flex_direction": "column",
+            "justify_content": "center",
+            "align_items": "center",
+            "gap": 20,
+            "background_type": "image",
+            "background_image": "shopify:\/\/shop_images\/new_slide_1.jpg",
+            "enable_overlay": true,
+            "overlay_opacity": 0.1
+          },
+          "blocks": {
+            "slider_wraper": {
+              "type": "group",
+              "settings": {
+                "flex_direction": "column",
+                "justify_content": "center",
+                "align_items": "center",
+                "gap": 40,
+                "background_type": "image",
+                "background_image": "shopify:\/\/shop_images\/slider_element.png",
+                "enable_padding": true,
+                "padding_top": 52,
+                "padding_bottom": 52,
+                "padding_right": 52,
+                "padding_left": 52
+              },
+              "blocks": {
+                "title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>BOTANICA</h2>",
+                    "font_size": "var(--h2-font-size)",
+                    "text_color": "#F7FEE7",
+                    "font_family": "var(--header-font-family)",
+                    "line_height": 1
+                  }
+                },
+                "description": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Growing beautiful plants at home has never been easier</p>",
+                    "jumbo_text": true,
+                    "jumbo_text_size": 24,
+                    "text_color": "#FFFFFF",
+                    "font_family": "var(--body-font-family)",
+                    "line_height": 1.7
+                  }
+                },
+                "card_button": {
+                  "type": "button",
+                  "name": "card button",
+                  "settings": {
+                    "btn_text": "EXPLORE COLLECTION",
+                    "btn_link": "shopify:\/\/collections\/interior-plants",
+                    "color": "#042F2E",
+                    "btn_type": "1",
+                    "accent_color": "#c3ff5c",
+                    "enable_margin": true,
+                    "margin_top": 24
+                  }
+                }
+              },
+              "block_order": [
+                "title",
+                "description",
+                "card_button"
+              ]
+            }
+          },
+          "block_order": [
+            "slider_wraper"
+          ]
         },
-        "title-two": {
-          "type": "title",
+        "slide2": {
+          "type": "container",
           "settings": {
-            "title": "GREENERY",
-            "description": "Growing beautiful plants at home has never been easier",
-            "color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 2,
-            "card_background": "shopify:\/\/shop_images\/new_slide_2.jpg",
-            "card_featured_image": "shopify:\/\/shop_images\/slider_element.png",
-            "button": "EXPLORE COLLECTION",
-            "button_url": "shopify:\/\/collections\/all",
-            "adr_text": "",
-            "link_text": "Shop Now",
-            "adr_text_color": "#ffffff",
-            "adr_bg": "#27272a",
-            "url": "shopify:\/\/collections\/bikini"
-          }
+            "flex_direction": "column",
+            "justify_content": "center",
+            "align_items": "center",
+            "gap": 20,
+            "background_type": "image",
+            "background_image": "shopify:\/\/shop_images\/new_slide_2.jpg",
+            "enable_overlay": true,
+            "overlay_opacity": 0.1
+          },
+          "blocks": {
+            "slider_wraper": {
+              "type": "group",
+              "settings": {
+                "flex_direction": "column",
+                "justify_content": "center",
+                "align_items": "center",
+                "gap": 40,
+                "background_type": "image",
+                "background_image": "shopify:\/\/shop_images\/slider_element.png",
+                "enable_padding": true,
+                "padding_top": 52,
+                "padding_bottom": 52,
+                "padding_right": 52,
+                "padding_left": 52
+              },
+              "blocks": {
+                "title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>GREENERY</h2>",
+                    "font_size": "var(--h2-font-size)",
+                    "text_color": "#F7FEE7",
+                    "font_family": "var(--header-font-family)",
+                    "line_height": 1
+                  }
+                },
+                "description": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Growing beautiful plants at home has never been easier</p>",
+                    "jumbo_text": true,
+                    "jumbo_text_size": 24,
+                    "text_color": "#FFFFFF",
+                    "font_family": "var(--body-font-family)",
+                    "line_height": 1.7
+                  }
+                },
+                "card_button": {
+                  "type": "button",
+                  "name": "card button",
+                  "settings": {
+                    "btn_text": "EXPLORE COLLECTION",
+                    "btn_link": "shopify:\/\/collections\/interior-plants",
+                    "color": "#042F2E",
+                    "btn_type": "1",
+                    "accent_color": "#c3ff5c",
+                    "enable_margin": true,
+                    "margin_top": 24
+                  }
+                }
+              },
+              "block_order": [
+                "title",
+                "description",
+                "card_button"
+              ]
+            }
+          },
+          "block_order": [
+            "slider_wraper"
+          ]
         },
-        "video-one": {
-          "type": "video",
+        "slide3": {
+          "type": "container",
           "settings": {
-            "video": "shopify:\/\/files\/videos\/videoBanner.mp4",
-            "title": "LIFELINE",
-            "title_color": "#ffffff",
-            "overlay_color": "#042F2E",
-            "overlay_opacity": 5,
-            "button_text": "EXPLORE COLLECTION",
-            "button_url": "shopify:\/\/collections\/all",
-            "adr_text": "",
-            "link_text": "Shop Now",
-            "adr_text_color": "#ffffff",
-            "adr_bg": "#27272a",
-            "url": "shopify:\/\/collections\/swimwear"
-          }
+            "flex_direction": "column",
+            "justify_content": "center",
+            "align_items": "center",
+            "gap": 20,
+            "background_type": "video",
+            "background_video": "shopify:\/\/files\/videos\/videoBanner.mp4",
+            "enable_overlay": true,
+            "overlay_opacity": 0.1
+          },
+          "blocks": {
+            "slider_wraper": {
+              "type": "group",
+              "settings": {
+                "flex_direction": "column",
+                "justify_content": "center",
+                "align_items": "center",
+                "gap": 40,
+                "enable_padding": true,
+                "padding_top": 52,
+                "padding_bottom": 52,
+                "padding_right": 52,
+                "padding_left": 52
+              },
+              "blocks": {
+                "title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>LIFELINE</h2>",
+                    "font_size": "var(--h2-font-size)",
+                    "text_color": "#F7FEE7",
+                    "font_family": "var(--header-font-family)",
+                    "line_height": 1
+                  }
+                },
+                "description": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Growing beautiful plants at home has never been easier</p>",
+                    "jumbo_text": true,
+                    "jumbo_text_size": 24,
+                    "text_color": "#FFFFFF",
+                    "font_family": "var(--body-font-family)",
+                    "line_height": 1.7
+                  }
+                },
+                "card_button": {
+                  "type": "button",
+                  "name": "card button",
+                  "settings": {
+                    "btn_text": "EXPLORE COLLECTION",
+                    "btn_link": "shopify:\/\/collections\/interior-plants",
+                    "color": "#042F2E",
+                    "btn_type": "1",
+                    "accent_color": "#c3ff5c"
+                  }
+                }
+              },
+              "block_order": [
+                "title",
+                "description",
+                "card_button"
+              ]
+            }
+          },
+          "block_order": [
+            "slider_wraper"
+          ]
         }
       },
       "block_order": [
-        "title-one",
-        "title-two",
-        "video-one"
-      ],
-      "settings": {
-        "section_margin_top": 0,
-        "section_margin_bottom": 0,
-        "slider_direction": "horizontal",
-        "text_alignment": "center",
-        "overlay_color": "#000000",
-        "overlay_opacity": 2
-      }
+        "slide1",
+        "slide2",
+        "slide3",
+      ]
     },
     "new-focal-banner2": {
       "type": "section",
@@ -853,43 +1019,127 @@
         "heading_wraper"
       ]
     },
-    "testimonial": {
-      "type": "testimonial",
+"testimonial_slider": {
+      "type": "section",
+      "name": "Testimonial Slider",
+      "settings": {
+        "content_width": "block",
+        "flex_direction": "column",
+        "enable_padding": true,
+        "padding_top": 0,
+        "width": "container-fluid",
+        "padding_bottom": 0,
+      },
       "blocks": {
-        "slide1": {
-          "type": "slide",
+        "slide-show": {
+          "type": "slide-show",
           "settings": {
-            "text_content": "<h4>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa<\/h4>",
-            "rating": 4,
-            "name": "Duis aute irure dolor "
-          }
+            "slides_per_view": 1,
+            "autoplay": false,
+            "show_slider_loader": false,
+            "autoplay_delay": 3000,
+            "margin_bottom": 0,
+            "show_pagi": true,
+            "swiper_accent": "#000",
+            "slider_height": "medium",
+            "slider_pagination_type": "bullets",
+            "defult_btn_style": "style2"
+          },
+          "blocks": {
+            "slide_container1": {
+              "type": "container",
+              "name": "Slide Container",
+              "settings": {
+                "display_condition": "flex",
+                "flex_direction": "column",
+                "gap": 16,
+                "enable_padding": true,
+                "padding_left": 0,
+                "padding_right": 0
+              },
+              "blocks": {
+                "text-1": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Duis aute irure dolor </p>",
+                    "font_size": "var(--p-font-size)"
+                  }
+                },
+                "rating": {
+                  "type": "rating",
+                  "name": "Rating",
+                  "settings": {
+                    "rating": 4
+                  },
+                },
+                "text-2": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa</h2>",
+                    "max_width": 80,
+                    "font_size": "var(--h4-font-size)",
+                    "text_alignment": "center"
+                  }
+                },
+              },
+              "block_order": [
+                "rating",
+                "text-1",
+                "text-2"
+              ]
+            },
+            "slide_container2": {
+              "type": "container",
+              "name": "Slide Container",
+              "settings": {
+                "display_condition": "flex",
+                "flex_direction": "column",
+                "gap": 16,
+                "enable_padding": true,
+                "padding_left": 0,
+                "padding_right": 0
+              },
+              "blocks": {
+                "text-1": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Duis aute irure dolor </p>",
+                    "font_size": "var(--p-font-size)"
+                  }
+                },
+                "rating": {
+                  "type": "rating",
+                  "name": "Rating",
+                  "settings": {
+                    "rating": 4
+                  },
+                },
+                "text-2": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa</h2>",
+                    "max_width": 80,
+                    "font_size": "var(--h4-font-size)",
+                    "text_alignment": "center"
+                  }
+                },
+              },
+              "block_order": [
+                "rating",
+                "text-1",
+                "text-2"
+              ]
+            },
+          },
+          "block_order": [
+            "slide_container1",
+            "slide_container2"
+          ]
         },
-        "slide2": {
-          "type": "slide",
-          "settings": {
-            "text_content": "<h4>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa<\/h4>",
-            "rating": 3,
-            "name": "Duis aute irure dolor 2"
-          }
-        },
-        "slide3": {
-          "type": "slide",
-          "settings": {
-            "text_content": "<h4>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa<\/h4>",
-            "rating": 5,
-            "name": "Duis aute irure dolor 3"
-          }
-        }
       },
       "block_order": [
-        "slide1",
-        "slide2",
-        "slide3"
-      ],
-      "settings": {
-        "section_margin_top": 100,
-        "section_margin_bottom": 100
-      }
+        "slide-show"
+      ]
     },
     "new-instagram-2": {
       "type": "section",
@@ -1068,7 +1318,7 @@
     }
   },
   "order": [
-    "hero-section",
+    "new-hero-section",
     "new-focal-banner2",
     "new-image-grid",
     "arrivals",
@@ -1076,7 +1326,7 @@
     "focal-banner",
     "new-accessories",
     "new-home-blog",
-    "testimonial",
+    "testimonial_slider",
     "new-instagram-2",
     "new-cta-banner"
   ]

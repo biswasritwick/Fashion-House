@@ -15,6 +15,7 @@
     assign show_slider_loader = data.settings.show_slider_loader | default: false
     assign show_pagi = data.settings.show_pagi
     assign show_nav = data.settings.show_nav
+        assign defult_btn_style = data.settings.defult_btn_style | default: 'style1'
     else
     assign slider_loop = slider_loop
     assign autoplay = autoplay
@@ -30,6 +31,7 @@
     assign show_slider_loader = show_slider_loader | default: false
     assign show_pagi = show_pagi
     assign show_nav = show_nav
+        assign defult_btn_style = defult_btn_style | default: 'style1'
   endif
 %}
 
@@ -54,7 +56,7 @@
       {{ children }}
     </div>
 
-    <div class="base-slider-controls">
+    <div class="base-slider-controls {{ defult_btn_style }}">
       <div class="container">
         <div class="base-slider-controls-left">
           {% if show_slider_loader %}
@@ -72,14 +74,12 @@
           <div class="base-slider-controls-right">
             <!-- Add Arrows -->
             <div class="swiper-button-prev {% if settings.enable_animation %}scrollmagic-element-fade-in-up-1{% endif %}">
-              {%- render 'icon-swiper',
-
-              -%}
+              {% comment %} {%- render 'icon-swiper',-%} {% endcomment %}
+              {% render 'btn-swiper' %}
             </div>
             <div class="swiper-button-next {% if settings.enable_animation %}scrollmagic-element-fade-in-up-1{% endif %}">
-              {% render 'icon-swiper',
-
-              %}
+              {% comment %} {% render 'icon-swiper',%} {% endcomment %}
+              {% render 'btn-swiper' %}
             </div>
           </div>
         {% endif %}

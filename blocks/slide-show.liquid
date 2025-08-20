@@ -4,7 +4,7 @@
     :root{
         --arrow-color: {{ block.settings.arrow_color }};
     }
-    
+
     #shopify-block-{{ block.id }}{
       width:100% !important;
     }
@@ -46,8 +46,8 @@
   {% if block.settings.enable_container == true %}
     <div class="container">
   {% endif %}
-  {% render 'slide-show', children: children, data:block, class: block.settings.slider_class %}
-   {% if block.settings.enable_container == true %}
+  {% render 'slide-show', children: children, data: block, class: block.settings.slider_class %}
+  {% if block.settings.enable_container == true %}
     </div>
   {% endif %}
 </div>
@@ -56,11 +56,11 @@
 {
   "name": "t:sections.slideshow.name",
   "settings": [
-      {
-     "type": "checkbox",
-     "id": "enable_container",
-     "label": "t:sections.slideshow.enable_container",
-     "default":false
+    {
+      "type": "checkbox",
+      "id": "enable_container",
+      "label": "t:sections.slideshow.enable_container",
+      "default": false
     },
     {
       "type": "select",
@@ -100,6 +100,22 @@
       "min": 0,
       "step": 10,
       "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "defult_btn_style",
+      "label": "t:section.blocks.slide-show.settings.defult_btn_style.label",
+      "default": "style1",
+      "options": [
+        {
+          "value": "style1",
+          "label": "t:section.blocks.slide-show.settings.defult_btn_style.options.style1"
+        },
+        {
+          "value": "style2",
+          "label": "t:section.blocks.slide-show.settings.defult_btn_style.options.style2"
+        }
+      ]
     },
     {
       "type": "checkbox",

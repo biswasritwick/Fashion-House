@@ -38,28 +38,68 @@
 .home-slider .swiper-slide .theme-btn{
   max-width: 20rem !important;
 } 
-.base-slider-controls {
+
+.base-slider-controls .style1 {
   position: absolute;
   width: 100%;
   padding: 40px 0;
   bottom: 0;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   pointer-events: none !important;
+  z-index: 999;
 }
 
 .base-slider-controls .swiper-pagination,
 .base-slider-controls .swiper-button-prev,
-.base-slider-controls .swiper-button-next{
+.base-slider-controls .swiper-button-next {
   pointer-events: all !important;
 }
 
-.base-slider-controls > *{
+.base-slider-controls.style1>* {
   display: flex !important;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 20px;
   flex-wrap: wrap !important;
+}
+
+.base-slider-controls.style2 {
+  width: 100%;
+  height: 100%;
+
+}
+
+.base-slider-controls.style2 .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+}
+
+.base-slider-controls.style2 .container .base-slider-controls-right {
+  width: 100%;
+}
+
+.base-slider-controls.style2 .container .base-slider-controls-left {
+  position: absolute;
+  bottom: 20px;
+}
+
+.base-slider-controls.style2 .container .base-slider-controls-right .swiper-button-prev,
+.base-slider-controls.style2 .container .base-slider-controls-right .swiper-button-next {
+  position: absolute !important;
+  right: 40px !important;
+  left: unset;
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 50%;
+
+}
+
+.base-slider-controls.style2 .container .base-slider-controls-right .swiper-button-next {
+  right: unset !important;
+  left: 40px !important;
 }
 
 .title > *{
@@ -68,21 +108,25 @@
 .text > *{
   color: inherit;
 }
-.base-slider-controls .base-slider-controls-left, .base-slider-controls .base-slider-controls-right {
+.base-slider-controls .base-slider-controls-left,
+.base-slider-controls .base-slider-controls-right {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 20px;
 }
+
 .base-slider-controls .base-slider-controls-left {
   justify-content: flex-start;
   gap: 16px;
 }
+
 .base-slider-controls .base-slider-controls-right {
   width: fit-content;
   margin-left: auto;
 }
+
 .base-slider-controls .swiper-pagination {
   position: relative;
   bottom: 0;
@@ -90,19 +134,19 @@
 }
 
 .base-slider-controls .swiper-pagination-bullet {
- width: 10px !important;
- height: 10px !important;
- margin: 0 8px !important;
- transition: 0.4s ease-in-out !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 8px !important;
+  transition: 0.4s ease-in-out !important;
 }
 
-.base-slider-controls .swiper-pagination-progressbar{
+.base-slider-controls .swiper-pagination-progressbar {
   position: relative !important;
   width: 200px !important;
   height: 2px !important;
 }
 
-.base-slider-controls .swiper-pagination-bullet-active{
+.base-slider-controls .swiper-pagination-bullet-active {
   border-radius: 4px !important;
   width: 20px !important;
 }
@@ -112,7 +156,9 @@
   font-display: swap;
   font-size: .75rem !important;
 }
-.base-slider-controls .swiper-button-prev, .base-slider-controls .swiper-button-next {
+
+.base-slider-controls .swiper-button-prev,
+.base-slider-controls .swiper-button-next {
   bottom: auto;
   border: 1px solid var(--primary-font-color);
   position: relative !important;
@@ -122,6 +168,7 @@
   right: auto !important;
   margin: 0 !important;
 }
+
 .base-slider-controls .swiper-button-next {
   margin-left: 10px;
 }
