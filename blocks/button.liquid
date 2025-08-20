@@ -1,4 +1,4 @@
-{% render 'button', block: block %}
+{% comment %} {% render 'button', block: block %}
 
 {% schema %}
 {
@@ -174,5 +174,189 @@
       "category": "General"
     }
   ]
+}
+{% endschema %} {% endcomment %}
+
+{%- comment -%}
+  Button snippet
+  Usage: {% render 'button', block: block %}
+
+  Supported settings on the block:
+  - btn_text (text)
+  - btn_link (url)
+  - btn_new_tab (checkbox)
+  - has_btn_icon (checkbox)
+  - btn_icon (image_picker)
+  - btn_icon_position (select: left/right)
+  - btn_type (select: '1' filled, '2' outline, '3' text)
+  - text_color (color)
+  - accent_color (color) – for filled
+  - border_color (color) – for outline
+  - hover_effect (checkbox)
+  - text_hover_color (color)
+  - hover_color (color)
+  - latter_case (select: uppercase/lowercase/capitalize)
+  - font_weight (range)
+  - enable_parallax (checkbox)
+  - parallax_opacity (range 0–1)
+  - parallax_amount (range 0–100)
+{%- endcomment -%}
+
+{%- assign id = 'btn-' | append: block.id -%}
+{%- assign link = block.settings.btn_link | default: '#' -%}
+{%- assign open_new = block.settings.btn_new_tab -%}
+{%- assign has_icon = block.settings.has_btn_icon -%}
+{%- assign icon_pos = block.settings.btn_icon_position | default: 'left' -%}
+{%- assign btn_type = block.settings.btn_type | default: '1' -%}
+
+{%- capture icon_markup -%}
+  {%- if has_icon and block.settings.btn_icon != blank -%}
+    <img
+      class="btn__icon"
+      src="{{ block.settings.btn_icon | image_url: width: 28 }}"
+      alt=""
+      width="28"
+      height="28"
+      loading="lazy"
+    >
+  {%- endif -%}
+{%- endcapture -%}
+
+<a
+  id="{{ id }}"
+  class="btn btn--type-{{ btn_type }}"
+  href="{{ link }}"
+  {% if open_new %}target="_blank" rel="noopener"{% endif %}
+  {% if block.settings.enable_parallax %}
+    data-parallax="true"
+    style="--btn-parallax-opacity: {{ block.settings.parallax_opacity | default: 0 }};
+           --btn-parallax-amount: {{ block.settings.parallax_amount | default: 0 }}px;"
+  {% endif %}
+>
+  {%- if icon_pos == 'left' -%}{{ icon_markup }}{%- endif -%}
+  <span class="btn__label">{{ block.settings.btn_text | default: 'Click Me' }}</span>
+  {%- if icon_pos == 'right' -%}{{ icon_markup }}{%- endif -%}
+</a>
+
+<style>
+  /* Scoped to this block instance */
+  #{{ id }}{
+    --btn-text: {{ block.settings.text_color | default: '#042f2e' }};
+    --btn-text-hover: {{ block.settings.text_hover_color | default: '#042f2e' }};
+    --btn-bg: {{ block.settings.accent_color | default: '#c3ff5c' }};
+    --btn-bg-hover: {{ block.settings.hover_color | default: '#a0d448' }};
+    --btn-border: {{ block.settings.border_color | default: '#c3ff5c' }};
+    text-transform: {{ block.settings.latter_case | default: 'uppercase' }};
+    font-weight: {{ block.settings.font_weight | default: 600 }};
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease, text-decoration-color .2s ease;
+  }
+
+  /* Filled */
+  #{{ id }}.btn--type-1{
+    padding: 12px 22px;
+    color: var(--btn-text);
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-bg);
+  }
+
+  /* Outline */
+  #{{ id }}.btn--type-2{
+    padding: 12px 22px;
+    color: var(--btn-text);
+    background: transparent;
+    border: 1px solid var(--btn-border);
+  }
+
+  /* Text link */
+  #{{ id }}.btn--type-3{
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--btn-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  #{{ id }} .btn__icon{ display: inline-block; }
+
+  /* Hover effects (only if enabled) */
+  {% if block.settings.hover_effect %}
+    #{{ id }}.btn--type-1:hover{
+      background: var(--btn-bg-hover);
+      border-color: var(--btn-bg-hover);
+      color: var(--btn-text-hover);
+    }
+    #{{ id }}.btn--type-2:hover{
+      background: var(--btn-bg-hover);
+      border-color: var(--btn-bg-hover);
+      color: var(--btn-text-hover);
+    }
+    #{{ id }}.btn--type-3:hover{
+      color: var(--btn-text-hover);
+      text-decoration-color: var(--btn-text-hover);
+    }
+    #{{ id }}[data-parallax="true"]:hover{
+      transform: translateY(calc(var(--btn-parallax-amount) * -1));
+      box-shadow: 0 10px 30px rgb(0 0 0 / var(--btn-parallax-opacity));
+    }
+  {% endif %}
+</style>
+
+{% schema %}
+{
+  "name": "Button",
+  "settings": [
+    { "type": "text", "id": "btn_text", "label": "Text", "default": "Click Me" },
+    { "type": "url", "id": "btn_link", "label": "Link" },
+    { "type": "checkbox", "id": "btn_new_tab", "label": "Open in new tab", "default": true },
+
+    { "type": "checkbox", "id": "has_btn_icon", "label": "Show icon", "default": false },
+    { "type": "image_picker", "id": "btn_icon", "label": "Icon image" },
+    {
+      "type": "select", "id": "btn_icon_position", "label": "Icon position", "default": "left",
+      "options": [
+        { "label": "Left", "value": "left" },
+        { "label": "Right", "value": "right" }
+      ]
+    },
+
+    {
+      "type": "select", "id": "btn_type", "label": "Style", "default": "1",
+      "options": [
+        { "label": "Filled",  "value": "1" },
+        { "label": "Outline", "value": "2" },
+        { "label": "Text link", "value": "3" }
+      ]
+    },
+
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#042f2e" },
+    { "type": "color", "id": "accent_color", "label": "Filled background", "default": "#c3ff5c" },
+    { "type": "color", "id": "border_color", "label": "Outline border", "default": "#c3ff5c" },
+
+    { "type": "checkbox", "id": "hover_effect", "label": "Enable hover effect", "default": true },
+    { "type": "color", "id": "text_hover_color", "label": "Hover text color", "default": "#042f2e" },
+    { "type": "color", "id": "hover_color", "label": "Hover background (filled/outline)", "default": "#a0d448" },
+
+    {
+      "type": "select", "id": "latter_case", "label": "Letter case", "default": "uppercase",
+      "options": [
+        { "label": "Uppercase", "value": "uppercase" },
+        { "label": "Lowercase", "value": "lowercase" },
+        { "label": "Capitalize", "value": "capitalize" }
+      ]
+    },
+    { "type": "range", "id": "font_weight", "label": "Font weight", "default": 600, "min": 100, "max": 900, "step": 100 },
+
+    { "type": "checkbox", "id": "enable_parallax", "label": "Lift on hover (parallax-ish)", "default": false },
+    { "type": "range", "id": "parallax_opacity", "label": "Lift shadow opacity", "default": 0.0, "min": 0, "max": 1, "step": 0.1 },
+    { "type": "range", "id": "parallax_amount", "label": "Lift distance (px)", "default": 0, "min": 0, "max": 100, "step": 5 }
+  ],
+  "presets": [{ "name": "Button" }]
 }
 {% endschema %}

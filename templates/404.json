@@ -1,46 +1,116 @@
 {
   "sections": {
     "404_page": {
-      "type": "main-404",
+      "type": "section",
       "blocks": {
         "image": {
-          "type": "featured_image",
+          "type": "group",
+          "name": "Image Group",
           "settings": {
-            "image": "shopify:\/\/shop_images\/404_image.svg",
-            "image_style2": "shopify:\/\/shop_images\/404_img.png"
+            "max_width": "1000px"
+          },
+          "blocks": {
+            "bg_image": {
+              "type": "image",
+              "name": "Background Image",
+              "settings": {
+                "image": "shopify://shop_images/404_img.png"
+              }
+            }
+          },
+          "block_order": [
+            "bg_image"
+          ]
+        },
+        "subheading_block1": {
+          "type": "text",
+          "name": "Subheading",
+          "settings": {
+            "text": "<p>Lacinia at quis risus sed vulputate. Lacus viverra vitae congue eu. Praesent tristique magna sit amet purus gravida quis.</p>",
+            "text_alignment": "center"
           }
         },
-        "title": {
-          "type": "404_title",
+        "subheading_block2": {
+          "type": "text",
+          "name": "Subheading",
           "settings": {
-            "error_heading": "404",
-            "error_heading_color": "#95AF5F"
+            "text": "<p>Ut pharetra sit amet aliquam id diam maecenas ultricies mi. Non consectetur a erat nam at lectus.</p>",
+            "text_alignment": "center"
           }
         },
-        "subtext": {
-          "type": "subtext_title",
+        "button_group": {
+          "type": "group",
+          "name": "Button group",
           "settings": {
-            "error_paragraph": "Lacinia at quis risus sed vulputate. Lacus viverra vitae congue eu. Praesent tristique magna sit amet purus gravida quis. Ut pharetra sit amet aliquam id diam maecenas ultricies mi. Non consectetur a erat nam at lectus.",
-            "error_paragraph_color": "#525252"
-          }
-        },
-        "button": {
-          "type": "banner_button",
-          "settings": {
-            "banner_button_text": "Back to Home"
-          }
+            "flex_wrap": "wrap",
+            "gap": 16,
+            "justify_content": "center"
+          },
+          "blocks": {
+            "button_block1": {
+              "type": "button",
+              "settings": {
+                "btn_text": "Back To Home",
+                "btn_link": "/",
+                "btn_new_tab": false,
+                "has_btn_icon": false,
+                "btn_icon_position": "left",
+                "btn_type": "1",
+                "text_color": "#042f2e",
+                "accent_color": "#c3ff5c",
+                "border_color": "#c3ff5c",
+                "hover_effect": true,
+                "text_hover_color": "#042f2e",
+                "hover_color": "#a0d448",
+                "latter_case": "uppercase",
+                "font_weight": 600
+              }
+            },
+            "button_block2": {
+              "type": "button",
+              "settings": {
+                "btn_text": "Back To Shopping",
+                "btn_link": "/collections/all",
+                "btn_new_tab": false,
+                "has_btn_icon": false,
+                "btn_icon_position": "left",
+                "btn_type": "3",
+                "text_color": "#042f2e",
+                "accent_color": "#c3ff5c",
+                "border_color": "#c3ff5c",
+                "hover_effect": true,
+                "text_hover_color": "#000000",
+                "hover_color": "#a0d448",
+                "latter_case": "capitalize",
+                "font_weight": 600
+              }
+            }
+          },
+          "block_order": [
+            "button_block1",
+            "button_block2"
+          ]
         }
       },
       "block_order": [
         "image",
-        "title",
-        "subtext",
-        "button"
+        "subheading_block1",
+        "subheading_block2",
+        "button_group"
       ],
       "settings": {
-        "theme_value": "style_2",
-        "margin_top": 0,
-        "margin_bottom": 0,
+        "width": "container",
+        "content_width": "inline-block",
+        "flex_direction": "column",
+        "align_items": "center",
+        "justify_content": "center",
+        "min_height": "700px",
+        "flex_wrap": "wrap",
+        "enable_padding": true,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "background_type": "color",
+        "background_color": "#f0f0f0"
       }
     }
   },

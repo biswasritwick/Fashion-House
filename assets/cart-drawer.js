@@ -1,355 +1,486 @@
-function cartDrawerMoneyFormat(cents, format) {
-  if (typeof cents == "string") {
-    cents = cents.replace(".", "");
+class ShopifyCartDrawer extends HTMLElement {
+  constructor() {
+    super();
+    this.onGlobalClick = this.onGlobalClick.bind(this);
+    this.onGlobalKeyup = this.onGlobalKeyup.bind(this);
+    this.onGlobalSubmit = this.onGlobalSubmit.bind(this);
+    this.debouncedNoteHandler = null;
+    this._globalsWired = false;
+
+    this._delegatedBound = false;
   }
-  let value = "";
-  let placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
-  let formatString = format || this.money_format;
 
-  function defaultOption(opt, def) {
-    return typeof opt == "undefined" ? def : opt;
-  }
+  connectedCallback() {
+    this.initDrawerBindings();
 
-  function formatWithDelimiters(number, precision, thousands, decimal) {
-    precision = defaultOption(precision, 2);
-    thousands = defaultOption(thousands, ",");
-    decimal = defaultOption(decimal, ".");
-
-    if (isNaN(number) || number == null) {
-      return 0;
+    if (!window.__shopifyCartDrawerGlobalsWired__) {
+      document.addEventListener("click", this.onGlobalClick, true);
+      document.addEventListener("keyup", this.onGlobalKeyup);
+      document.addEventListener("submit", this.onGlobalSubmit, true);
+      window.__shopifyCartDrawerGlobalsWired__ = true;
+      this._globalsWired = true;
     }
 
-    number = (number / 100.0).toFixed(precision);
-
-    let parts = number.split("."),
-      dollars = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1" + thousands),
-      cents = parts[1] ? decimal + parts[1] : "";
-
-    return dollars + cents;
-  }
-
-  switch (formatString.match(placeholderRegex)[1]) {
-    case "amount":
-      value = formatWithDelimiters(cents, 2);
-      break;
-    case "amount_no_decimals":
-      value = formatWithDelimiters(cents, 0);
-      break;
-    case "amount_with_comma_separator":
-      value = formatWithDelimiters(cents, 2, ".", ",");
-      break;
-    case "amount_no_decimals_with_comma_separator":
-      value = formatWithDelimiters(cents, 0, ".", ",");
-      break;
-  }
-
-  return formatString.replace(placeholderRegex, value);
-}
-
-async function cartFunctions() {
-  // Quantity Update
-
-  const cartDrawerBtns = document.querySelectorAll(
-    ".quantity-counter-drawer button"
-  );
-  let drawerForm = document.querySelector(".cart-drawer-form");
-
-  cartDrawerBtns.forEach((btn) => {
-    const isPlus = btn.classList.contains("increase");
-    const input = btn.parentElement.querySelector("input");
-    const max = input.getAttribute("max");
-    const key = btn.closest(".cart-item-drawer").getAttribute("data-key");
-    input.addEventListener("keyup", (e) => {
-      changeItemQuantity(key, input.value);
-    });
-    btn.addEventListener("click", (e) => {
-      const value = Number(input.value);
-      if (isPlus) {
-        const addValue = value + 1;
-        const newValue = Math.min(max, addValue);
-        input.value = newValue;
-        changeItemQuantity(key, newValue);
-      } else if (value > 0) {
-        const newValue = value - 1;
-        input.value = newValue;
-        changeItemQuantity(key, newValue);
-      }
-    });
-  });
-
-  document.querySelectorAll(".drawer-trash-item").forEach((remove) => {
-    remove.addEventListener("click", (e) => {
-      e.preventDefault();
-      const item = remove.closest(".cart-item-drawer");
-      const key = item.getAttribute("data-key");
-
-      axios
-        .post("/cart/change.js", {
-          id: key,
-          quantity: 0,
-        })
-        .then((res) => {
-          if (res.data.items.length === 0) {
-            document.querySelector(".cart-drawer-header").remove();
-            document.querySelector(".cart-drawer-form").remove();
-            cartCountUpdate(res.data.item_count);
-            document.querySelector(".cart-drawer-empty").style.display = "flex";
-            document
-              .querySelector(".cart-drawer-empty")
-              .classList.add("drawer_empty_main");
-            document.querySelectorAll(".cart-icon-status").forEach((icon) => {
-              icon.classList.add("hidden");
-            });
-          } else {
-            const format = document
-              .querySelector(".cart_drawer_main [data-money-format]")
-              .getAttribute("data-money-format");
-            const itemsQuantity = res.data.item_count;
-            cartCountUpdate(res.data.item_count);
-            const itemsSubtotalPrice = cartDrawerMoneyFormat(
-              res.data.items_subtotal_price,
-              format
-            );
-            const totalDiscount = cartDrawerMoneyFormat(
-              res.data.total_discount,
-              format
-            );
-            const totalPrice = cartDrawerMoneyFormat(
-              res.data.total_price,
-              format
-            );
-            document
-              .querySelector(".cart-drawer-empty")
-              .classList.remove("drawer_empty_main");
-            freeDeliveryDrawer(res.data.total_price, format);
-            document.querySelector("#drawer-total-price").textContent =
-              totalPrice;
-            document.querySelector("#drawer-total-discount").textContent =
-              totalDiscount;
-            item.remove();
-          }
-        })
-        .catch((error) => {
-          console.error("Error updating quantity:", error);
-        });
-    });
-  });
-
-  function freeDeliveryDrawer(totalPrice, format) {
-    let cartDrawerGoal = document.querySelector(".cart-drawer-goal");
-    let goalDrawerMsg = "";
-    let goalDrawerProgress = "";
-    let drawerFreeDel = "";
-    if (cartDrawerGoal) {
-      drawerFreeDel = cartDrawerGoal.getAttribute("data-free");
-      goalDrawerMsg = cartDrawerGoal.querySelector(".drawer-goal-msg");
-      goalDrawerProgress = cartDrawerGoal.querySelector("progress");
-      drawerFreeDel = Number(drawerFreeDel);
-      if (totalPrice >= drawerFreeDel) {
-        goalDrawerMsg.innerHTML = "You've got free shipping";
-        goalDrawerProgress.value = Math.min(totalPrice, drawerFreeDel);
-      } else {
-        let goalDiff = drawerFreeDel - totalPrice;
-        goalDrawerMsg.innerHTML = `You're only ${cartDrawerMoneyFormat(
-          goalDiff,
-          format
-        )} away from free shipping.`;
-        goalDrawerProgress.value = totalPrice;
-      }
-    }
-  }
-
-  function debounce(func, wait, immediate) {
-    let timeout;
-    return function () {
-      let context = this,
-        args = arguments;
-      let later = function () {
-        timeout = null;
-        if (!immediate) func.apply(context, args);
+    if (!window.cartCountUpdate) {
+      window.cartCountUpdate = (count) => {
+        const el = document.querySelector("shopify-cart-drawer");
+        if (el) el.cartCountUpdate(count);
       };
-      let callNow = immediate && !timeout;
-      clearTimeout(timeout);
-      timeout = setTimeout(later, wait);
-      if (callNow) func.apply(context, args);
+    }
+    if (!window.updateCartDrawer) {
+      window.updateCartDrawer = async () => {
+        const el = document.querySelector("shopify-cart-drawer");
+        if (el) return el.updateCartDrawer();
+      };
+    }
+    if (!window.cartDrawerMoneyFormat) {
+      window.cartDrawerMoneyFormat = (cents, format) => {
+        const el = document.querySelector("shopify-cart-drawer");
+        return el ? el.moneyFormat(cents, format) : String(cents);
+      };
+    }
+
+    this.initialLineItemPrice();
+  }
+
+  disconnectedCallback() {
+    if (this._globalsWired) {
+      document.removeEventListener("click", this.onGlobalClick, true);
+      document.removeEventListener("keyup", this.onGlobalKeyup);
+      document.removeEventListener("submit", this.onGlobalSubmit, true);
+      window.__shopifyCartDrawerGlobalsWired__ = false;
+      this._globalsWired = false;
+    }
+  }
+
+  moneyFormat(cents, format) {
+    if (typeof cents === "string") cents = cents.replace(".", "");
+    let value = "";
+    const placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
+    const formatString =
+      format ||
+      this.money_format ||
+      this.querySelector("[data-money-format]")?.getAttribute(
+        "data-money-format"
+      ) ||
+      "{{ amount }}";
+
+    const def = (opt, d) => (typeof opt === "undefined" ? d : opt);
+    function withDelims(number, precision, thousands, decimal) {
+      precision = def(precision, 2);
+      thousands = def(thousands, ",");
+      decimal = def(decimal, ".");
+      if (isNaN(number) || number == null) return 0;
+      number = (number / 100.0).toFixed(precision);
+      const parts = number.split(".");
+      const dollars = parts[0].replace(
+        /(\d)(?=(\d\d\d)+(?!\d))/g,
+        "$1" + thousands
+      );
+      const cents = parts[1] ? decimal + parts[1] : "";
+      return dollars + cents;
+    }
+
+    const token = (formatString.match(placeholderRegex) || [, "amount"])[1];
+    switch (token) {
+      case "amount":
+        value = withDelims(cents, 2);
+        break;
+      case "amount_no_decimals":
+        value = withDelims(cents, 0);
+        break;
+      case "amount_with_comma_separator":
+        value = withDelims(cents, 2, ".", ",");
+        break;
+      case "amount_no_decimals_with_comma_separator":
+        value = withDelims(cents, 0, ".", ",");
+        break;
+      default:
+        value = withDelims(cents, 2);
+    }
+    return formatString.replace(placeholderRegex, value);
+  }
+
+  postJSON(url, data) {
+    if (!window.axios)
+      throw new Error("Axios not found. Load axios before this file.");
+    return window.axios.post(url, data);
+  }
+
+  debounce(func, wait, immediate) {
+    let t;
+    return (...args) => {
+      const later = () => {
+        t = null;
+        if (!immediate) func.apply(this, args);
+      };
+      const callNow = immediate && !t;
+      clearTimeout(t);
+      t = setTimeout(later, wait);
+      if (callNow) func.apply(this, args);
     };
   }
 
-  let noteDrawer = document.querySelector(".cart_drawer_main [name='note']");
-  if (noteDrawer) {
-    noteDrawer.addEventListener(
-      "keyup",
-      debounce((e) => {
-        axios.post("/cart/update.js", {
-          note: e.target.value,
-        });
-      }, 500)
+  getFormatString() {
+    return (
+      this.querySelector(".cart_drawer_main [data-money-format]")?.getAttribute(
+        "data-money-format"
+      ) ||
+      this.querySelector("[data-money-format]")?.getAttribute(
+        "data-money-format"
+      ) ||
+      "{{ amount }}"
     );
   }
 
-  function changeItemQuantity(key, quantity) {
-    axios
-      .post("/cart/change.js", {
-        id: key,
-        quantity,
-      })
-      .then((res) => {
-        const format = document
-          .querySelector(".cart_drawer_main [data-money-format]")
-          .getAttribute("data-money-format");
-        cartCountUpdate(res.data.item_count);
-        const totalDiscount = cartDrawerMoneyFormat(
-          res.data.total_discount,
-          format
-        );
-        const totalPrice = cartDrawerMoneyFormat(res.data.total_price, format);
-        const item = res.data.items.find((item) => item.id === Number(key));
-        document.querySelector("#drawer-total-price").textContent = totalPrice;
-        document.querySelector("#drawer-total-discount").textContent =
-          totalDiscount;
-        let itemPrice;
-
-        if (item && item.quantity > 0) {
-          itemPrice = cartDrawerMoneyFormat(item.final_line_price, format);
-          document.querySelector(
-            `[data-key="${key}"] .drawer_line_item_price`
-          ).textContent = itemPrice;
-        } else {
-          document.querySelector(`[data-key="${key}"]`).remove();
-        }
-
-        freeDeliveryDrawer(res.data.total_price, format);
-        if (res.data.items.length === 0) {
-          document.querySelector(".cart-drawer-header").remove();
-          document.querySelector(".cart-drawer-form").remove();
-          cartCountUpdate(res.data.item_count);
-          document.querySelector(".cart-drawer-empty").style.display = "flex";
-          document
-            .querySelector(".cart-drawer-empty")
-            .classList.add("drawer_empty_main");
-          document.querySelectorAll(".cart-icon-status").forEach((icon) => {
-            icon.classList.add("hidden");
-          });
-        }
-      })
-      .catch((error) => {
-        console.error("Error updating quantity:", error);
-      });
-  }
-
-  function lineItemPrice() {
-    let cartItems = document.querySelectorAll(".cart-item-drawer");
-
-    cartItems.forEach((item) => {
-      let key = item.getAttribute("data-key");
-      let quantity = item.querySelector(".quantity-counter-drawer input").value;
-
-      changeItemQuantity(key, quantity);
-    });
-  }
-
-  lineItemPrice();
-
-  if (document.querySelector("#cartDrawer")) {
-    let cartClose = document.querySelector("#cartClose");
-    let cartBtn = document.querySelectorAll(".cart_drawer_btn");
-    let cartDrawer = document.querySelector("#cartDrawer");
-    let html = document.querySelector("html");
-    if (cartBtn) {
-      cartClose.addEventListener("click", (e) => {
-        cartDrawer.classList.remove("cart_active");
-        html.style.overflow = "auto";
-      });
-      document.addEventListener("keyup", (e) => {
-        if (e.key === "Escape") {
-          cartDrawer.classList.remove("cart_active");
-          html.style.overflow = "auto";
-        }
-      });
+  readMinMax(input) {
+    let min = 0;
+    if (input.hasAttribute("min")) {
+      const m = Number(input.getAttribute("min"));
+      if (!isNaN(m)) min = m;
     }
+    let max = Infinity;
+    if (input.hasAttribute("max")) {
+      const raw = input.getAttribute("max");
+      if (raw !== null && raw !== "") {
+        const mx = Number(raw);
+        if (!isNaN(mx) && mx >= 0) max = mx;
+      }
+    }
+    if (max < min) max = min;
+    return { min, max };
   }
-}
 
-if (document.querySelector("#cartDrawer")) {
-  let cartBtn = document.querySelectorAll(".cart_drawer_btn");
-  let cartDrawer = document.querySelector("#cartDrawer");
-  let html = document.querySelector("html");
-  if (cartBtn) {
-    cartBtn.forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        cartDrawer.classList.toggle("cart_active");
-        html.style.overflow = "hidden";
-      });
+  parseIntSafe(v, fallback = 0) {
+    const n = Number(v);
+    return isNaN(n) ? fallback : Math.trunc(n);
+  }
+
+  clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
+  }
+
+  initDrawerBindings() {
+    this.bindDelegatedListenersOnce();
+    this.bindDirectDomListeners();
+  }
+
+  bindDelegatedListenersOnce() {
+    if (this._delegatedBound) return;
+
+    this.addEventListener("click", (e) => {
+      const btn = e.target.closest(".quantity-counter-drawer button");
+      if (!btn || !this.contains(btn)) return;
+
+      const input = btn.parentElement?.querySelector("input");
+      if (!input) return;
+
+      const { min, max } = this.readMinMax(input);
+      const isPlus = btn.classList.contains("input-number-increment");
+      const row = btn.closest(".cart-item-drawer");
+      const key = row?.getAttribute("data-key");
+      if (!key) return;
+
+      const current = this.parseIntSafe(input.value, min);
+      const next = this.clamp(current + (isPlus ? 1 : -1), min, max);
+
+      if (next === current) return;
+
+      input.value = String(next);
+      this.changeItemQuantity(key, next);
+    });
+
+    this.addEventListener("input", (e) => {
+      const input = e.target.closest(".quantity-counter-drawer input");
+      if (!input || !this.contains(input)) return;
+
+      const row = input.closest(".cart-item-drawer");
+      const key = row?.getAttribute("data-key");
+      if (!key) return;
+
+      const { min, max } = this.readMinMax(input);
+
+      if (input.value === "") return;
+
+      const val = this.clamp(this.parseIntSafe(input.value, min), min, max);
+      if (String(val) !== input.value) input.value = String(val);
+      this.changeItemQuantity(key, val);
+    });
+
+    this.addEventListener("click", (e) => {
+      const remove = e.target.closest(".drawer-trash-item");
+      if (!remove || !this.contains(remove)) return;
+      e.preventDefault();
+
+      const item = remove.closest(".cart-item-drawer");
+      const key = item?.getAttribute("data-key");
+      if (!key) return;
+
+      this.postJSON("/cart/change.js", { id: key, quantity: 0 })
+        .then((res) => {
+          this.onCartResponse(res);
+          if (res.data.items.length > 0 && item && item.isConnected)
+            item.remove();
+        })
+        .catch((err) => console.error("Error updating quantity:", err));
+    });
+
+    this._delegatedBound = true;
+  }
+
+  bindDirectDomListeners() {
+    const note = this.querySelector(
+      ".cart_drawer_main [name='note'], [name='note']"
+    );
+    if (note) {
+      if (!this.debouncedNoteHandler) {
+        this.debouncedNoteHandler = this.debounce((val) => {
+          this.postJSON("/cart/update.js", { note: val }).catch(console.error);
+        }, 500);
+      }
+      note.onkeyup = (e) => this.debouncedNoteHandler(e.target.value);
+    }
+
+    const closeBtn = this.querySelector("#cartClose");
+    if (closeBtn) closeBtn.onclick = () => this.close();
+  }
+
+  initialLineItemPrice() {
+    const items = this.querySelectorAll(".cart-item-drawer");
+    if (!items.length) return;
+    items.forEach((item) => {
+      const key = item.getAttribute("data-key");
+      const input = item.querySelector(".quantity-counter-drawer input");
+      if (!key || !input) return;
+      const { min, max } = this.readMinMax(input);
+      const qty = this.clamp(this.parseIntSafe(input.value, min), min, max);
+      if (String(qty) !== input.value) input.value = String(qty);
+      this.changeItemQuantity(key, qty);
     });
   }
-}
 
-cartFunctions();
-// Update Cart Drawer
+  onGlobalClick(e) {
+    const toggleBtn = e.target.closest(".cart_drawer_btn");
+    if (toggleBtn) this.toggle();
+  }
 
-async function updateCartDrawer() {
-  const res = await fetch("/?section_id=cart-drawer");
-  const text = await res.text();
+  onGlobalKeyup(e) {
+    if (e.key === "Escape") this.close();
+  }
 
-  const html = document.createElement("div");
-  html.innerHTML = text;
+  async onGlobalSubmit(e) {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    if (!form.matches("form[action='/cart/add']")) return;
 
-  let newBox = html.querySelector("#cartDrawer").innerHTML;
-  document.querySelector("#cartDrawer").innerHTML = newBox;
-}
-
-// Ajax Add to Cart
-
-const addToCartForms = document.querySelectorAll("form[action='/cart/add']");
-
-addToCartForms.forEach((form) => {
-  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    await fetch("/cart/add", {
-      method: "post",
-      body: new FormData(form),
-    });
 
-    const res = await fetch("/cart.json");
-    const cart = await res.json();
+    const submitBtn =
+      e.submitter ||
+      form.querySelector(
+        'button[type="submit"], .product-add, [data-add-to-cart]'
+      );
+    const labelEl = submitBtn
+      ? submitBtn.querySelector(".text") || submitBtn
+      : null;
 
-    cartCountUpdate(cart.item_count);
-
-    form.querySelector(".product-add .text").innerText = "Added to Cart!";
-    setTimeout(() => {
-      form.querySelector(".product-add .text").innerText = "Add to Cart";
-    }, 10000);
-
-    await updateCartDrawer();
-
-    await cartFunctions();
-
-    let html = document.querySelector("html");
-    
-    if (!form.closest("#quickView")) {
-      document.querySelector("#cartDrawer").classList.add("cart_active");
+    if (submitBtn) {
+      submitBtn.setAttribute("aria-busy", "true");
+      submitBtn.setAttribute("disabled", "disabled");
     }
-  });
-});
+    if (labelEl) labelEl.textContent = "Adding...";
 
-function cartCountUpdate(count) {
-  document.querySelectorAll(".cart_count").forEach((el) => {
-    if (count > 0) {
-      if(count > 99){
-        el.textContent = `99+`
-        el.style.setProperty("font-size","12px","important")
-        el.style.width = "26px"
-        el.style.height = "26px"
-      }else{
-        el.textContent = count
-        el.style.setProperty("font-size","14px","important")
-        el.style.width = "22px"
-        el.style.height = "22px"
-      }       
-      el.classList.remove("hidden");
+    try {
+      const fd = new FormData(form);
+      await window.axios.post("/cart/add", fd);
+
+      const { data: cart } = await window.axios.get("/cart.json");
+      this.cartCountUpdate(cart.item_count);
+
+      if (labelEl) labelEl.textContent = "Added to Cart!";
+      setTimeout(() => {
+        if (!submitBtn || !submitBtn.isConnected) return;
+        if (labelEl) labelEl.textContent = "Add to Cart";
+        submitBtn.removeAttribute("aria-busy");
+        submitBtn.removeAttribute("disabled");
+      }, 1500);
+
+      await this.updateCartDrawer();
+      this.bindDirectDomListeners();
+
+      if (!form.closest("#quickView")) this.open();
+    } catch (err) {
+      console.error(err);
+      if (labelEl) labelEl.textContent = "Try again";
+      if (submitBtn) {
+        submitBtn.removeAttribute("aria-busy");
+        submitBtn.removeAttribute("disabled");
+      }
+    }
+  }
+
+  async updateCartDrawer() {
+    let htmlStr = "";
+    try {
+      const r = await window.axios.get("/?section_id=cart-drawer");
+      htmlStr = r.data;
+    } catch {
+      const r2 = await window.axios.get("/?sections=cart-drawer");
+      htmlStr =
+        typeof r2.data === "string" ? r2.data : r2.data?.["cart-drawer"] || "";
+    }
+
+    const temp = document.createElement("div");
+    temp.innerHTML = htmlStr;
+
+    const incoming = temp.querySelector("#cartDrawer");
+    this.innerHTML = incoming ? incoming.innerHTML : temp.innerHTML;
+
+    this.bindDirectDomListeners();
+    this.refreshTotalsFromDOM();
+  }
+
+  changeItemQuantity(key, quantity) {
+    return this.postJSON("/cart/change.js", { id: key, quantity })
+      .then((res) => {
+        const format = this.getFormatString();
+        this.cartCountUpdate(res.data.item_count);
+
+        const totalDiscount = this.moneyFormat(res.data.total_discount, format);
+        const totalPrice = this.moneyFormat(res.data.total_price, format);
+        const totalPriceEl = this.querySelector("#drawer-total-price");
+        if (totalPriceEl) totalPriceEl.textContent = totalPrice;
+        const totalDiscountEl = this.querySelector("#drawer-total-discount");
+        if (totalDiscountEl) totalDiscountEl.textContent = totalDiscount;
+
+        const item = res.data.items.find((i) => i.id === Number(key));
+        if (item && item.quantity > 0) {
+          const itemPrice = this.moneyFormat(item.final_line_price, format);
+          const priceEl = this.querySelector(
+            `[data-key="${key}"] .drawer_line_item_price`
+          );
+          if (priceEl) priceEl.textContent = itemPrice;
+        } else {
+          this.querySelector(`[data-key="${key}"]`)?.remove();
+        }
+
+        this.freeDeliveryDrawer(res.data.total_price, format);
+        if (res.data.items.length === 0)
+          this.showEmptyState(res.data.item_count);
+      })
+      .catch((err) => console.error("Error updating quantity:", err));
+  }
+
+  onCartResponse(res) {
+    const data = res.data;
+    const format = this.getFormatString();
+
+    this.cartCountUpdate(data.item_count);
+
+    if (data.items.length === 0) {
+      this.showEmptyState(data.item_count);
+      return;
+    }
+
+    const totalDiscount = this.moneyFormat(data.total_discount, format);
+    const totalPrice = this.moneyFormat(data.total_price, format);
+    const totalPriceEl = this.querySelector("#drawer-total-price");
+    if (totalPriceEl) totalPriceEl.textContent = totalPrice;
+    const totalDiscountEl = this.querySelector("#drawer-total-discount");
+    if (totalDiscountEl) totalDiscountEl.textContent = totalDiscount;
+
+    this.querySelector(".cart-drawer-empty")?.classList.remove(
+      "drawer_empty_main"
+    );
+    this.freeDeliveryDrawer(data.total_price, format);
+  }
+
+  freeDeliveryDrawer(totalPrice, format) {
+    const goal = this.querySelector(".cart-drawer-goal");
+    if (!goal) return;
+
+    const drawerFreeDel = Number(goal.getAttribute("data-free") || 0);
+    const msg = goal.querySelector(".drawer-goal-msg");
+    const progress = goal.querySelector("progress");
+    if (!drawerFreeDel || !msg || !progress) return;
+
+    if (totalPrice >= drawerFreeDel) {
+      msg.innerHTML = "You've got free shipping";
+      progress.value = Math.min(totalPrice, drawerFreeDel);
     } else {
-      el.textContent = count;
-      el.classList.add("hidden");
+      const diff = drawerFreeDel - totalPrice;
+      msg.innerHTML = `You're only ${this.moneyFormat(
+        diff,
+        format
+      )} away from free shipping.`;
+      progress.value = totalPrice;
     }
-  });
+  }
+
+  refreshTotalsFromDOM() {}
+
+  showEmptyState(count = 0) {
+    this.querySelector(".cart-drawer-header")?.remove();
+    this.querySelector(".cart-drawer-form")?.remove();
+
+    this.cartCountUpdate(count);
+
+    const empty = this.querySelector(".cart-drawer-empty");
+    if (empty) {
+      empty.style.display = "flex";
+      empty.classList.add("drawer_empty_main");
+    }
+    document
+      .querySelectorAll(".cart-icon-status")
+      .forEach((i) => i.classList.add("hidden"));
+  }
+  open() {
+    this.classList.add("cart_active");
+    document.documentElement.style.overflow = "hidden";
+  }
+  close() {
+    this.classList.remove("cart_active");
+    document.documentElement.style.overflow = "auto";
+  }
+  toggle() {
+    this.classList.contains("cart_active") ? this.close() : this.open();
+  }
+
+  cartCountUpdate(count) {
+    document.querySelectorAll(".cart_count").forEach((el) => {
+      if (count > 0) {
+        if (count > 99) {
+          el.textContent = "99+";
+          el.style.setProperty("font-size", "12px", "important");
+          el.style.width = "26px";
+          el.style.height = "26px";
+        } else {
+          el.textContent = count;
+          el.style.setProperty("font-size", "14px", "important");
+          el.style.width = "22px";
+          el.style.height = "22px";
+        }
+        el.classList.remove("hidden");
+      } else {
+        el.textContent = count;
+        el.classList.add("hidden");
+      }
+    });
+  }
 }
+
+if (!customElements.get("shopify-cart-drawer")) {
+  customElements.define("shopify-cart-drawer", ShopifyCartDrawer);
+}
+
+(function upgradeCartDrawerRoot() {
+  const root = document.getElementById("cartDrawer");
+  if (!root) return;
+  if (root.tagName.toLowerCase() === "shopify-cart-drawer") return;
+  const wrapper = document.createElement("shopify-cart-drawer");
+  for (const attr of Array.from(root.attributes)) {
+    wrapper.setAttribute(attr.name, attr.value);
+  }
+  wrapper.innerHTML = root.innerHTML;
+  root.replaceWith(wrapper);
+})();
