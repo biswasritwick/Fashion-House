@@ -5,6 +5,7 @@ class SlideShow extends HTMLElement {
   #circleMax = 115
   #circleInterval = null
   #resizeObserver = null
+  sliderDirection = null
 
   static #zoomImgStyle = `
     .swiper-slide img {
@@ -23,12 +24,18 @@ class SlideShow extends HTMLElement {
   #slides
   #loader
 
+  // wheel control (instance-scoped)
+  _wheelListener = null
+  _wheelLock = false
+  _edgeScrollLock = false
+
   connectedCallback () {
     const { signal } = this.#controller
     this.#zoomEnabled = this.dataset.zoomEnabled === 'true'
     this.#loader = this.querySelector(".loader__swiper-div")
     this.#slides = this.querySelectorAll('.swiper-wrapper > *')
     this.#hasAllClass(this.#slides)
+    this.sliderDirection = this.dataset.direction
     this.#initSwiper()
     window.addEventListener('resize', this.#handleResize, { signal })
 
@@ -41,9 +48,7 @@ class SlideShow extends HTMLElement {
 
     // Circle SVG Animation
     this.#circle = this.querySelector('.circle-svg__circle-1')
-    if (this.#circle) {
-      this.#startCircleAnimation()
-    }
+    if (this.#circle) this.#startCircleAnimation()
 
     // Inject transition style for smooth zoom (only once)
     if (!document.getElementById('slide-show-zoom-style')) {
@@ -53,17 +58,20 @@ class SlideShow extends HTMLElement {
       document.head.appendChild(style)
     }
 
-    if (this.#zoomEnabled) {
-      this.#addScrollZoomListener()
-    }
+    if (this.#zoomEnabled) this.#addScrollZoomListener()
+
+    // Bind wheel scroll → slide change if vertical
+    this.handleScroll(this.sliderDirection)
   }
 
   disconnectedCallback () {
     this.#controller.abort()
     this.#destroySwiper()
     this.#stopCircleAnimation()
-    if (this.#zoomEnabled) {
-      this.#removeScrollZoomListener()
+    if (this.#zoomEnabled) this.#removeScrollZoomListener()
+    if (this._wheelListener) {
+      this.removeEventListener('wheel', this._wheelListener)
+      this._wheelListener = null
     }
   }
 
@@ -72,9 +80,7 @@ class SlideShow extends HTMLElement {
   }
 
   #hideLoader () {
-    if(this.#loader){
-      this.#loader.classList.add("hide_loader")
-    }
+    if (this.#loader) this.#loader.classList.add("hide_loader")
   }
 
   #initSwiper () {
@@ -91,10 +97,12 @@ class SlideShow extends HTMLElement {
     const paginationType = this.dataset.paginationType || 'bullets'
 
     const swiperOptions = {
-      loop: this.dataset.loop === 'true',
+      // vertical hero must not loop so that edges can release page scroll
+      loop: this.sliderDirection === "vertical" ? false : (this.dataset.loop === 'true'),
       speed: parseInt(this.dataset.speed || '1200'),
       spaceBetween: parseInt(this.dataset.spaceBetween || '0'),
       slidesPerView: this.dataset.slidesPerView || 1,
+      direction: `${this.sliderDirection}`,
       autoplay:
         this.dataset.autoplay === 'true'
           ? {
@@ -130,22 +138,70 @@ class SlideShow extends HTMLElement {
       this.swiperInstance = new Swiper(this.swiperContainer, swiperOptions)
     },600)
   }
+  
+  // === Vertical wheel logic + release to page at edges ===
+  handleScroll(direction) {
+    if (direction === "vertical") {
+      if (this._wheelListener) return
+
+      this._wheelListener = (e) => {
+        const swiper = this.swiperInstance
+        if (!swiper) return
+
+        const rect = this.getBoundingClientRect()
+        const inView = rect.top < window.innerHeight && rect.bottom > 0
+        if (!inView) return
+
+        if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return
+
+        const goingDown = e.deltaY > 0
+
+        if (swiper.animating) {
+          e.preventDefault()
+          return
+        }
+
+        const atBeginning = swiper.isBeginning
+        const atEnd = swiper.isEnd
+        const canSlideNext = !atEnd
+        const canSlidePrev = !atBeginning
+
+        if ((goingDown && canSlideNext) || (!goingDown && canSlidePrev)) {
+          e.preventDefault()
+          e.stopPropagation()
+          if (this._wheelLock) return
+          this._wheelLock = true
+
+          goingDown ? swiper.slideNext() : swiper.slidePrev()
+
+          const cooldown = (swiper.params?.speed ?? 1200) + 150
+          setTimeout(() => { this._wheelLock = false }, cooldown)
+        } else {
+          if (this._edgeScrollLock) return
+          this._edgeScrollLock = true
+
+          const target =
+            goingDown
+              ? (this.nextElementSibling || null)
+              : (this.previousElementSibling || null)
+
+          if (target && typeof target.scrollIntoView === 'function') {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: goingDown ? 'start' : 'end'
+            })
+          }
+          setTimeout(() => { this._edgeScrollLock = false }, 350)
+        }
+      }
+      this.addEventListener('wheel', this._wheelListener, { passive: false })
+    }
+  }
 
   #hasAllClass (slides) {
-    slides.forEach(slide => {
-      slide.classList.add('swiper-slide')
-    })
-
-    let allSlides = Array.from(slides)
-    let allHaveClass = allSlides.every(el => {
-      return el.classList.contains('swiper-slide')
-    })
-
-    if (allHaveClass) {
-      this.#isLoaded = true
-    } else {
-      return
-    }
+    slides.forEach(slide => slide.classList.add('swiper-slide'))
+    const allHaveClass = Array.from(slides).every(el => el.classList.contains('swiper-slide'))
+    if (allHaveClass) this.#isLoaded = true
   }
 
   #destroySwiper () {
@@ -158,6 +214,8 @@ class SlideShow extends HTMLElement {
   #handleResize = () => {
     this.#destroySwiper()
     this.#initSwiper()
+    // rebind wheel if still vertical
+    this.handleScroll(this.sliderDirection)
   }
 
   // ===== Custom Breakpoints Logic =====
@@ -186,17 +244,13 @@ class SlideShow extends HTMLElement {
     const slides = this.querySelectorAll('.swiper-slide')
     slides.forEach(slide => {
       const video = slide.querySelector('video')
-      if (video) {
-        video.pause()
-      }
+      if (video) video.pause()
     })
 
     const activeSlide = this.querySelector('.swiper-slide-active')
     if (activeSlide) {
       const video = activeSlide.querySelector('video')
-      if (video) {
-        video.play().catch(() => {})
-      }
+      if (video) video.play().catch(() => {})
     }
   }
 
@@ -213,7 +267,6 @@ class SlideShow extends HTMLElement {
       const img = activeSlide.querySelector('img')
       if (!img) return
 
-      // Apply zoom (with gentle increment and capped at max/min)
       if (direction === 'down') {
         this.#zoomValue = Math.min(this.#zoomValue + 0.03, this.#zoomMax)
       } else {
@@ -229,7 +282,6 @@ class SlideShow extends HTMLElement {
   }
 
   #resetZoom () {
-    // Reset zoom value and image scale on slide change
     this.#zoomValue = 1
     const activeSlide = this.querySelector('.swiper-slide-active')
     if (activeSlide) {
@@ -239,7 +291,6 @@ class SlideShow extends HTMLElement {
   }
 
   #isInViewport () {
-    // Checks if this slider section is visible in viewport (partial visibility OK)
     const rect = this.getBoundingClientRect()
     return rect.top < window.innerHeight && rect.bottom > 0
   }
