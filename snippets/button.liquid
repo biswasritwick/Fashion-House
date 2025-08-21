@@ -72,7 +72,33 @@
 
       color: {{ text_hover_color }} !important;
     }
+    {%- else -%}
+    #{{ block.id }} button::before{
+        content: "";
+        display: block;
+        position: absolute;
+        left: 24px;
+        width: calc(100% - 16px);
+        height: 1px;
+        transition: 0.3s ease;
+        bottom: 0px;
+        background: var(--title-text-color);
+    }
+     #{{ block.id }} button:hover::before{
+    animation: hoverLink 0.5s ease-in-out;
+    }
+    #{{ block.id }} button>.text{
+         white-space: nowrap;
+    }
   {%- endif -%}
+  @keyframes hoverLink{
+    0% {
+        width: 0;
+    }
+    100% {
+        width: 100%;
+    }
+  }
   {%- if block.settings.btn_type == '2' -%}
     #{{ block.id }} button{
       border: 1px solid {{ border_color }};
@@ -90,7 +116,26 @@
 
     }
   {%- endif -%}
-{% endstyle %}
+  
+  {%- if block.settings.has_btn_icon == true -%}
+    #{{ block.id }} button{
+      display:flex;
+      gap:8px;
+      flex-wrap:nowrap;
+    }
+     #{{ block.id }} button .btn-icon{
+       max-width: 16px;
+       max-height: 16px;
+       width: 16px;
+       height: 16px;
+     }
+     #{{ block.id }} button .btn-icon>img{
+       width: 100%;
+       height: 100%;
+     }
+   {%- endif -%}
+
+  {% endstyle %}
 
 {% if link and text %}
   {% if new_tab == true %}

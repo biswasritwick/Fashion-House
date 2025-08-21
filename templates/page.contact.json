@@ -17,37 +17,220 @@
         "text_color": "#3a3a3a"
       }
     },
-    "contact": {
-      "type": "main-contact",
+
+    "new_contact": {
+      "type": "section",
+      "name": "Contact Wraper",
+      "settings": {
+        "width": "container-fluid",
+        "display_condition": "grid",
+        "columns_number": 2,
+        "enable_margin":true,
+        "margin_bottom":80
+      },
       "blocks": {
-        "3d659102-0e0b-4662-a5a0-26b2508e19da": {
-          "type": "card",
+        "form_wraper": {
+          "type": "container",
+          "name": "Form Wraper",
           "settings": {
-            "card_title": "Visit Our Store",
-            "shop_address": "915 Heath Dr, Montgomery, AL 36108",
-            "contact": "+91-876-543",
-            "timing_one": "Monday - Friday : 10AM to 9PM",
-            "timing_two": "Saturday - Sunday : 10AM to 6PM"
-          }
+            "enable_columns": true,
+            "block_columns": 1,
+            "enable_tablet_settings": true,
+            "tablet_block_columns": 2,
+            "content_width": "block",
+            "width": "block",
+            "enable_padding": true,
+            "padding_left": 20,
+            "custom_css": "@media screen and (max-width: 1024px) { padding:0 20px; >.flex-content{ padding:0 !important; }"
+          },
+          "blocks": {
+            "content": {
+              "type": "form",
+              "settings": {
+                "form_header_title": "<h3>Feel free to Contact Us or Write us</h3>",
+                "form_type": "contact",
+                "form_headerdescription_enabled": true,
+                "form_header_description": "<p>We're here to assist you! Whether you have a question about our products, need help with an order, or just want to say hello, we value your communication.</P>"
+              },
+              "blocks": {
+                "input_1": {
+                  "type": "_form-input",
+                  "settings": {
+                    "label": "Your Name",
+                    "input_type": "text",
+                    "placeholder": "Enter your name"
+                  }
+                },
+                "input_2": {
+                  "type": "_form-input",
+                  "settings": {
+                    "label": "Your Email",
+                    "input_type": "email",
+                    "placeholder": "Enter your email"
+                  }
+                },
+                "input_3": {
+                  "type": "_form-input",
+                  "settings": {
+                    "label": "Your Phone",
+                    "input_type": "tel",
+                    "placeholder": "Phone number"
+                  }
+                },
+                "input_4": {
+                  "type": "_form-input",
+                  "settings": {
+                    "label": "Your Message",
+                    "input_type": "textarea",
+                    "placeholder": "Write a message"
+                  }
+                }
+              },
+              "block_order": [
+                "input_1",
+                "input_2",
+                "input_3",
+                "input_4"
+              ]
+            }
+          },
+          "block_order": [
+            "content"
+          ]
+        },
+        "map_wraper": {
+          "type": "container",
+          "settings": {
+            "enable_columns": true,
+            "block_columns": 1,
+            "enable_tablet_settings": true,
+            "tablet_block_columns": 2,
+            "content_width": "block",
+            "width": "block",
+            "flex_direction": "column",
+            "custom_css": "@media screen and (max-width: 1024px) { padding:0 20px; }"
+          },
+          "blocks": {
+            "map": {
+              "type": "map",
+              "settings": {
+                "min_height": "700px"
+              }
+            },
+            "details": {
+              "type": "group",
+              "name": "Details",
+              "settings": {
+                "flex_direction": "column"
+              },
+              "blocks": {
+                "title": {
+                  "type": "text",
+                  "name": "Title",
+                  "settings": {
+                    "font_size": "var(--h4-font-size)",
+                    "font_family": "var(--header-font-family)",
+                    "text": "<h4>Visit Our Store</h4>"
+                  }
+                },
+                "deta_wraper": {
+                  "type": "group",
+                  "name": "Details",
+                  "settings": {
+                    "flex_direction": "row"
+                  },
+                  "blocks": {
+                    "details1": {
+                      "type": "group",
+                      "name": "Details",
+                      "settings": {
+                        "flex_direction": "column"
+                      },
+                      "blocks": {
+                        "location_button": {
+                          "type": "button",
+                          "name": "location",
+                          "settings": {
+                            "btn_text": "915 Heath Dr, Montgomery, AL 36108",
+                            "btn_type": "3",
+                            "btn_link": "http://maps.google.com/?q=915 Heath Dr, Montgomery, AL 36108",
+                            "hover_effect": false,
+                            "has_btn_icon": true,
+                            "btn_icon": "shopify:\/\/shop_images\/location.svg"
+                          }
+                        },
+                        "location_button2": {
+                          "type": "button",
+                          "name": "contact",
+                          "settings": {
+                            "btn_text": "+91-876-543",
+                            "btn_type": "3",
+                            "btn_link": "tel:+91-876-543",
+                            "hover_effect": false,
+                            "has_btn_icon": true,
+                            "btn_icon": "shopify:\/\/shop_images\/Call.svg"
+                          }
+                        },
+                      },
+                      "block_order": [
+                        "location_button",
+                        "location_button2",
+                      ]
+                    },
+                    "details2": {
+                      "type": "group",
+                      "name": "Details",
+                      "settings": {
+                        "flex_direction": "column"
+                      },
+                      "blocks": {
+                        "timing": {
+                          "type": "text",
+                          "name": "Title",
+                          "settings": {
+                            "text": "<p>Monday - Friday : 10AM to 9PM</p>"
+                          }
+                        },
+                        "timing2": {
+                          "type": "text",
+                          "name": "Title",
+                          "settings": {
+                            "text": "<p>Saturday - Sunday : 10AM to 9PM</p>"
+                          }
+                        },
+                      },
+                      "block_order": [
+                        "timing",
+                        "timing2"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "details1",
+                    "details2"
+                  ]
+                },
+              },
+              "block_order": [
+                "title",
+                "deta_wraper",
+              ]
+            }
+          },
+          "block_order": [
+            "map",
+            "details"
+          ]
         }
       },
       "block_order": [
-        "3d659102-0e0b-4662-a5a0-26b2508e19da"
-      ],
-      "settings": {
-        "margin_top": 40,
-        "margin_bottom": 60,
-        "toggle_border": false,
-        "border_color": "#737373",
-        "contact_title": "Feel free to Contact Us or Write us",
-        "contact_subtext": "We're here to assist you! Whether you have a question about our products, need help with an order, or just want to say hello, we value your communication.",
-        "button_text": "Submit",
-        "contact_map": "https:\/\/www.google.com\/maps\/embed?pb=!1m18!1m12!1m3!1d3069.001037008358!2d-105.04277368436631!3d39.71715940581052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876b80a45e5b0fcf%3A0x6356045b1cb8a5df!2s28%20S%20Quitman%20St%2C%20Denver%2C%20CO%2080219%2C%20USA!5e0!3m2!1sen!2sin!4v1676972522769!5m2!1sen!2sin"
-      }
+        "form_wraper",
+        "map_wraper"
+      ]
     }
   },
   "order": [
     "breadcrumb",
-    "contact"
+    "new_contact"
   ]
 }

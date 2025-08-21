@@ -124,7 +124,7 @@ function adjustVideoLayout() {
   const video_banner = document.querySelector('video-component .video-content');
   const video = document.querySelector('video-component');
   const video_control = document.querySelector('.video_controls.video_controls_active');
-  console.log(video_control);
+
 
 
   if (video_banner) {

@@ -54,6 +54,28 @@
      opacity:0.8 !important;
      color:{{ block.settings.input_text_color }} !important;
   }
+   #{{ block.id }} form .submit.theme-btn{
+    max-width: 100% !important;
+    width: 100%;
+    height: 48px;
+    max-height: 48px;
+    border-radius: 40px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+   }
+   #{{ block.id }} form .submit.theme-btn .btn-bg{
+        width: 100%;
+    background-color: var(--primary-btn-bg) !important;
+    height: 100%;
+    position: absolute;
+
+   }
+   #{{ block.id }} form .submit.theme-btn .btn-text{
+     z-index:999;
+   }
 {%- endstyle -%}
 
 <div class="contact-wrapper {{ block.settings.form_type }}__form" id="{{ block.id }}">
@@ -296,7 +318,7 @@
       "type": "text",
       "id": "submit_text",
       "label": "t:blocks.form.settings.submit_btn.text",
-      "default": "Send"
+      "default": "SUBMIT"
     }
   ],
   "blocks": [
@@ -307,7 +329,7 @@
       "type": "@app"
     },
     {
-      "type": "form-input"
+      "type": "_form-input"
     }
   ],
   "presets": [
@@ -316,7 +338,7 @@
       "category": "Form",
       "blocks": [
         {
-          "type": "form-input",
+          "type": "_form-input",
           "name": "Input"
         }
       ]
