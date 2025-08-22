@@ -119,12 +119,12 @@
           </div>
 
           <div class="flex result-filter-box">
-              {% style %}
-                .result-filter-box {
-                  border-top: 1px solid var(--global-border-color);
-                  border-bottom: 1px solid var(--global-border-color);
-                }
-              {% endstyle %}          
+            {% style %}
+              .result-filter-box {
+                border-top: 1px solid var(--global-border-color);
+                border-bottom: 1px solid var(--global-border-color);
+              }
+            {% endstyle %}
             {% if section.settings.search_filter == true %}
               <div class="search_filter_modal shrink-0" id="search-filter-modal">
                 <aside class="md:max-w-[420px] w-full h-full">
@@ -142,52 +142,50 @@
                 {% render 'icon-filter' %}
                 <span class="font-semibold text-lg !capitalize">{{ 'main-collection.filter' | t }}:</span>
               </button>
+
+              <div class="flex w-full">
+                {% assign hasProducts = false %}
+                {% assign hasArticles = false %}
+
+                {% for item in search.results %}
+                  {% if item.object_type == 'article' %}
+                    {% assign hasArticles = true %}
+                  {% elsif item.object_type == 'product' %}
+                    {% assign hasProducts = true %}
+                  {% endif %}
+                {% endfor %}
+                {% capture product_list %}
+                 {% for item in search.results %}
+                      {% if item.object_type == 'product' %}
+                           {% content_for 'block', type: 'product-card', id: 'product-card', closest.product: item %}                          
+                      {% endif %}
+                 {% endfor %}
+                {% endcapture %}
+                {% capture article_list %}
+                 {% for item in search.results %}
+                      {% if item.object_type == 'article' %}
+                             {% content_for 'block', type: 'blog-card', id: 'blog-card', closest.article: item %}                        
+                      {% endif %}
+                 {% endfor %}
+                {% endcapture %}
+              </div>
               {% case settings.search_only %}
                 {% when 'product' %}
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
-                    {% for item in search.results %}
-                      {% if item.object_type == 'product' %}
-                        {% render 'product-item' with product: item %}
-                      {% endif %}
-                    {% endfor %}
+                    {{ product_list }}
                   </div>
                 {% when 'product_article' %}
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
-                    {% for item in search.results %}
-                      {% if item.object_type == 'product' %}
-                        {% render 'product-item' with product: item %}
-                      {% endif %}
-                    {% endfor %}
+                    {{ product_list }}
                   </div>
-                  {% assign hasArticles = false %}
-
-                  {% for item in search.results %}
-                    {% if item.object_type == 'article' %}
-                      {% assign hasArticles = true %}
-                      {% break %}
-                    {% endif %}
-                  {% endfor %}
 
                   {% if hasArticles %}
                     <h3 class="sm:text-left text-center uppercase font-semibold search_heading">Blog</h3>
+                    
+                    <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
+                      {{ article_list }}
+                    </ul>
                   {% endif %}
-
-                  <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
-                    {%- for item in search.results -%}
-                      {% assign articleClass = 'article-card' %}
-
-                      {% if item.object_type == 'article' %}
-                        <li class="col-span-12 md:col-span-6 lg:col-span-4">
-                          {%- render 'article-card',
-                            article: item,
-                            show_date: true,
-                            show_author: true,
-                            class: articleClass
-                          %}
-                        </li>
-                      {% endif %}
-                    {%- endfor -%}
-                  </ul>
 
                 {% when 'product_page' %}
                   <div>
@@ -214,42 +212,16 @@
                   </div>
                 {% when 'product_page_article' %}
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]">
-                    {% for item in search.results %}
-                      {% if item.object_type == 'product' %}
-                        {% render 'product-item' with product: item %}
-                      {% endif %}
-                    {% endfor %}
+                    {{ product_list }}
                   </div>
                   <div>
-                    {% assign hasArticles = false %}
-
-                    {% for item in search.results %}
-                      {% if item.object_type == 'article' %}
-                        {% assign hasArticles = true %}
-                        {% break %}
-                      {% endif %}
-                    {% endfor %}
-
                     {% if hasArticles %}
                       <h3 class="sm:text-left text-center uppercase font-semibold search_heading">Blog</h3>
+
+                      <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
+                        {{ article_list }}
+                      </ul>
                     {% endif %}
-
-                    <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
-                      {%- for item in search.results -%}
-                        {% assign articleClass = 'article-card' %}
-
-                        {% if item.object_type == 'article' %}
-                          <li class="col-span-12 md:col-span-6 lg:col-span-4">
-                            {%- render 'article-card',
-                              article: item,
-                              show_date: true,
-                              show_author: true,
-                              class: articleClass
-                            %}
-                          </li>
-                        {% endif %}
-                      {%- endfor -%}
-                    </ul>
                   </div>
                   <div class="search_pages">
                     {% assign hasPages = false %}
@@ -332,30 +304,30 @@
 }
 {% endschema %}
 <script defer>
-function searchPage(){
-  let searchFilterButton = document.querySelector('#search_filter_btn');
-  if (searchFilterButton) {
-    let searchGrid = document.querySelector('.search-grid');
-    let searchSection = document.querySelector('#search-listing');
-    let searchSidebar = document.querySelector('.search_filter_modal');
-    searchFilterButton.addEventListener('click', (e) => {
-      searchSidebar.classList.add('modal-active');
-      searchFilterButton.classList.add('hide');
-      searchGrid.classList.add('borderActive');
-    });
-    let closeBtn = searchSidebar.querySelector('.close-sidebar');
-    closeBtn.addEventListener('click', (e) => {
-      searchSidebar.classList.remove('modal-active');
-      searchFilterButton.classList.remove('hide');
-      searchGrid.classList.remove('borderActive');
-    });
-    window.addEventListener('keyup', (e) => {
-      if (e.key == 'Escape') {
+  function searchPage() {
+    let searchFilterButton = document.querySelector('#search_filter_btn');
+    if (searchFilterButton) {
+      let searchGrid = document.querySelector('.search-grid');
+      let searchSection = document.querySelector('#search-listing');
+      let searchSidebar = document.querySelector('.search_filter_modal');
+      searchFilterButton.addEventListener('click', (e) => {
+        searchSidebar.classList.add('modal-active');
+        searchFilterButton.classList.add('hide');
+        searchGrid.classList.add('borderActive');
+      });
+      let closeBtn = searchSidebar.querySelector('.close-sidebar');
+      closeBtn.addEventListener('click', (e) => {
         searchSidebar.classList.remove('modal-active');
-      }
-    });
-    let filterSummary = document.querySelectorAll('#search_filters summary');  
-  }
+        searchFilterButton.classList.remove('hide');
+        searchGrid.classList.remove('borderActive');
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key == 'Escape') {
+          searchSidebar.classList.remove('modal-active');
+        }
+      });
+      let filterSummary = document.querySelectorAll('#search_filters summary');
+    }
   }
   searchPage();
 </script>
