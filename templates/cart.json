@@ -1,66 +1,3 @@
-// {
-//   "sections": {
-//     "cart_body": {
-//       "type": "main-cart-body",
-//       "settings": {
-//         "section_margin_top": 40,
-//         "section_margin_bottom": 0,
-//         "empty_cart_title": "Your cart is empty",
-//         "banner_button_text": "Add Item"
-//       }
-//     },
-//     "info-grid": {
-//       "type": "info-grid",
-//       "blocks": {
-//         "card-one": {
-//           "type": "card",
-//           "settings": {
-//             "logo_img": "shopify:\/\/shop_images\/exchange.svg",
-//             "title": "Easy Exchange"
-//           }
-//         },
-//         "card-two": {
-//           "type": "card",
-//           "settings": {
-//             "logo_img": "shopify:\/\/shop_images\/return.svg",
-//             "title": "Easy Returns"
-//           }
-//         },
-//         "card-three": {
-//           "type": "card",
-//           "settings": {
-//             "logo_img": "shopify:\/\/shop_images\/ship-ping.svg",
-//             "title": "Fast Shipping"
-//           }
-//         },
-//         "card-four": {
-//           "type": "card",
-//           "settings": {
-//             "logo_img": "shopify:\/\/shop_images\/genuine.svg",
-//             "title": "Genuine Products"
-//           }
-//         }
-//       },
-//       "block_order": [
-//         "card-one",
-//         "card-two",
-//         "card-three",
-//         "card-four"
-//       ],
-//       "settings": {
-//         "margin_top": 0,
-//         "margin_bottom": 0,
-//         "section_gap": 100,
-//         "background_color": "#ECFCCB"
-//       }
-//     }
-//   },
-//   "order": [
-//     "cart_body",
-//     "info-grid"
-//   ]
-// }
-
 {
   "sections": {
     "cart_body": {
@@ -72,147 +9,178 @@
         "banner_button_text": "Add Item"
       }
     },
+
     "info-grid": {
       "type": "section",
+      "settings": {
+        "width": "container-fluid"
+      },
       "blocks": {
-        "easy-exchange": {
+        "benefits-strip": {
           "type": "group",
-          "name": "Easy Exchange",
+          "name": "Cart Benefits Strip",
           "settings": {
-            "width": "container-fluid",
+            "flex_direction": "row",
+            "flex_wrap": "nowrap",
             "justify_content": "space-between",
-            "gap": 60
+            "align_items": "center",
+            "gap": 40,
+            "background_type": "color",
+            "background_color": "#EAF5D1"
           },
           "blocks": {
-            "icon": {
-              "type": "image",
+            "item-1": {
+              "type": "group",
+              "name": "Easy Exchange",
               "settings": {
-                "image": "shopify://shop_images/marquee_icon_5c2d7e52-f70d-4298-a734-39964c3f832e.svg",
-                "width": "fit-content",
-                "custom_width": 24
-              }
+                "width": "inline-block",
+                "max_width": "fit-content",
+                "flex_direction": "row",
+                "flex_wrap": "nowrap",
+                "justify_content": "flex-start",
+                "align_items": "center"
+              },
+              "blocks": {
+                "icon": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/exchange.svg",
+                    "width": "fit-content",
+                    "custom_width": 24,
+                    "height": "fit-content",
+                    "position": "relative",
+                    "object_fit": "scale-down"
+                  }
+                },
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Easy Exchange</h2>",
+                    "text_color": "#000000",
+                    "font_size": "var(--secondary-h2-font-size)",
+                    "font_family": "var(--secondary-h2-font-family)"
+                  }
+                }
+              },
+              "block_order": ["icon", "text"]
             },
-            "text": {
-              "type": "text",
+
+            "item-2": {
+              "type": "group",
+              "name": "Easy Returns",
               "settings": {
-                "text": "<h2>Easy Exchange</h2>",
-                "text_color": "#A9AF7E",
-                "font_size": "var(--secondary-h2-font-size)",
-                "font_family": "var(--secondary-h2-font-family)"
-              }
+                "width": "inline-block",
+                "max_width": "fit-content",
+                "flex_direction": "row",
+                "flex_wrap": "nowrap",
+                "justify_content": "flex-start",
+                "align_items": "center"
+              },
+              "blocks": {
+                "icon": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/return.svg",
+                    "width": "fit-content",
+                    "custom_width": 24,
+                    "height": "fit-content",
+                    "position": "relative",
+                    "object_fit": "scale-down",
+                    "object_postion": "center center"
+                  }
+                },
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Easy Returns</h2>",
+                    "text_color": "#000000",
+                    "font_size": "var(--secondary-h2-font-size)",
+                    "font_family": "var(--secondary-h2-font-family)"
+                  }
+                }
+              },
+              "block_order": ["icon", "text"]
+            },
+
+            "item-3": {
+              "type": "group",
+              "name": "Fast Shipping",
+              "settings": {
+                "width": "inline-block",
+                "max_width": "fit-content",
+                "flex_direction": "row",
+                "flex_wrap": "nowrap",
+                "justify_content": "flex-start",
+                "align_items": "center"
+              },
+              "blocks": {
+                "icon": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/ship-ping.svg",
+                    "width": "fit-content",
+                    "custom_width": 24,
+                    "height": "fit-content",
+                    "position": "relative",
+                    "object_fit": "scale-down"
+                  }
+                },
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Fast Shipping</h2>",
+                    "text_color": "#000000",
+                    "font_size": "var(--secondary-h2-font-size)",
+                    "font_family": "var(--secondary-h2-font-family)"
+                  }
+                }
+              },
+              "block_order": ["icon", "text"]
+            },
+
+            "item-4": {
+              "type": "group",
+              "name": "Genuine Products",
+              "settings": {
+                "width": "inline-block",
+                "max_width": "fit-content",
+                "flex_direction": "row",
+                "flex_wrap": "nowrap",
+                "justify_content": "flex-start",
+                "align_items": "center"
+              },
+              "blocks": {
+                "icon": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/genuine.svg",
+                    "width": "fit-content",
+                    "custom_width": 24,
+                    "height": "fit-content",
+                    "position": "relative",
+                    "object_postion": "center center",
+                    "object_fit": "scale-down"
+                  }
+                },
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Genuine Products</h2>",
+                    "text_color": "#000000",
+                    "font_size": "var(--secondary-h2-font-size)",
+                    "font_family": "var(--secondary-h2-font-family)"
+                  }
+                }
+              },
+              "block_order": ["icon", "text"]
             }
           },
-          "block_order": [
-            "icon",
-            "text"
-          ]
-        },
-        "easy-returns": {
-          "type": "group",
-          "settings": {
-            "width": "container-fluid",
-            "justify_content": "space-between",
-            "gap": 60
-          },
-          "blocks": {
-            "icon": {
-              "type": "image",
-              "settings": {
-                "image": "shopify:\/\/shop_images\/exchange.svg",
-                "width": "fit-content",
-                "custom_width": 24
-              }
-            },
-            "text": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Easy Returns</h2>",
-                "text_color": "#A9AF7E",
-                "font_size": "var(--secondary-h2-font-size)",
-                "font_family": "var(--secondary-h2-font-family)"
-              }
-            }
-          },
-          "block_order": [
-            "icon",
-            "text"
-          ]
-        },
-        "fast-shipping": {
-          "type": "group",
-          "settings": {
-            "width": "container-fluid",
-            "justify_content": "space-between",
-            "gap": 60
-          },
-          "blocks": {
-            "icon": {
-              "type": "icon",
-              "settings": {
-                "content_type": "image",
-                "image": "shopify://shop_images/marquee_icon_5c2d7e52-f70d-4298-a734-39964c3f832e.svg",
-                "width": "fit-content",
-                "custom_width": 24
-              }
-            },
-            "text": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Fast Shipping</h2>",
-                "text_color": "#A9AF7E",
-                "font_size": "var(--secondary-h2-font-size)",
-                "font_family": "var(--secondary-h2-font-family)"
-              }
-            }
-          },
-          "block_order": [
-            "icon",
-            "text"
-          ]
-        },
-        "genuine-products": {
-          "type": "group",
-          "settings": {
-            "width": "container-fluid",
-            "justify_content": "space-between",
-            "gap": 60
-          },
-          "blocks": {
-            "icon": {
-              "type": "icon",
-              "settings": {
-                "content_type": "image",
-                "image": "shopify://shop_images/marquee_icon_5c2d7e52-f70d-4298-a734-39964c3f832e.svg",
-                "width": "fit-content",
-                "custom_width": 24
-              }
-            },
-            "text": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Genuine Products</h2>",
-                "text_color": "#A9AF7E",
-                "font_size": "var(--secondary-h2-font-size)",
-                "font_family": "var(--secondary-h2-font-family)"
-              }
-            }
-          },
-          "block_order": [
-            "icon",
-            "text"
-          ]
+          "block_order": ["item-1", "item-2", "item-3", "item-4"]
         }
       },
-      "block_order": [
-        "easy-exchange",
-        "easy-returns",
-        "fast-shipping",
-        "genuine-products"
-      ]
+      "block_order": ["benefits-strip"]
     }
   },
-  "order": [
-    "cart_body",
-    "info-grid"
-  ]
+
+  "order": ["cart_body", "info-grid"]
 }

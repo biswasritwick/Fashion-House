@@ -40,33 +40,33 @@
     }
 
     .sidebar.sidebar-active{
-    height: 100vh !important;
-  }
+      height: 100vh !important;
+    }
 
-  .sidebar.sidebar-active:before{
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: #00000029;
-    width: 100%;
-    height: 100%;
-    backdrop-filter: blur(5px);
-  }
+    .sidebar.sidebar-active:before{
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: #00000029;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(5px);
+    }
 
-  html:has(.sidebar-active) body{
-    overflow: hidden;
-  }
+    html:has(.sidebar-active) body{
+      overflow: hidden;
+    }
 
-  .sidebar.sidebar-active #sidebar_inner{
-    max-width: 520px;
-    height: 100%;
-  }
+    .sidebar.sidebar-active #sidebar_inner{
+      max-width: 520px;
+      height: 100%;
+    }
 
-  #sidebar_inner.header_sticky_sidebar{
-    max-height:100vh !important;
-    top:0 !important;
-  }
+    #sidebar_inner.header_sticky_sidebar{
+      max-height:100vh !important;
+      top:0 !important;
+    }
     #sidebar_inner,
     #sidebar_inner .filter_clear{
       background-color:{{ section.settings.sidebar_bg }};
@@ -103,7 +103,7 @@
       style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
     >
       <div
-        class="w-full lg:h-fit h-full overflow-y-auto sticky left-0 top-[60px] z-10 p-5 xl:p-0 {% if template.name == 'collection' and request.path != routes.all_products_collection_url %}header_sticky_sidebar{% endif %}"
+        class="w-full lg:h-fit h-full overflow-y-auto sticky left-0 top=[60px] z-10 p-5 xl:p-0 {% if template.name == 'collection' and request.path != routes.all_products_collection_url %}header_sticky_sidebar{% endif %}"
         id="sidebar_inner"
       >
         <div class="filter_inner !w-full flex flex-col gap-7 h-full overflow-y-auto overflow-x-hidden xl:overflow-y-visible !items-start scrollbar-none pr-0 lg:pr-5">
@@ -116,53 +116,11 @@
               {% render 'icon-close-thin', class: 'w-[20px] h-[20px]' %}
             </button>
           </div>
+
           <div class="cont mt-4">
             {% render 'filter-options' %}
-            <div
-              class="pt-6 w-full"
-              x-data="
-                               {
-                                 loading: false,
-                                 filterCollection(event){
-                                    let handle = event.target.getAttribute('data-handle')
-                                    fetch('/collections/' + handle)
-                       .then(response => response.text())
-                       .then(data => {
-                        let html_div = document.createElement('div');
-                        html_div.innerHTML = data;
-                        let html_dom = html_div.querySelector('#productGridContainer').innerHTML;
-                        let html_banner = html_div.querySelector('#productBanner').innerHTML;
-                        let html_filter = html_div.querySelector('#collection_filter_main').innerHTML;
-                        let html_filter_collection = html_div.querySelector('#filter_by_collection').innerHTML;
-                        let title = html_div.querySelector('#collectionTitle').innerHTML;
-                        document.querySelector('#productGridContainer').innerHTML = html_dom;
-                        document.querySelector('#productBanner').innerHTML = html_banner;
-                        document.querySelector('#collection_filter_main').innerHTML = html_filter;
-                        document.querySelector('#filter_by_collection').innerHTML = html_filter_collection;
-                        document.querySelector('#collectionTitle').innerHTML = title;
-                        history.replaceState(null,null, '/collections/' + handle);
-                        filterRange();
-                        document.querySelectorAll('.filter-check-box').forEach(button => {
-                          button.setAttribute('tabindex', 0)
-                        });
-                        filterButtonClick();
-                        document.querySelectorAll('#productGridContainer .quick_view_btn').forEach((btn,index)=>{
-                 btn.addEventListener('click',(e)=>{
-                   let quickViewModal = document.querySelector('#quickView')
-                 let product = btn.getAttribute('data-handle')
-                 if(product){
-                     quickViewModal.classList.add('quickview_active')
-                     quickView(product)
-                 }
-                 })
-                })
-                       })
-                       .catch(error => console.log('Error:', error))
-                       .finally(() => loading = false)
-                                 }
-                               }
-              "
-            >
+
+            <collection-filter>
               {% render 'loader' %}
               <form
                 name="filter-collection"
@@ -185,12 +143,8 @@
                               <input
                                 type="radio"
                                 name="collection_filter"
-                                @change="filterCollection($event)"
                                 value="{{ collection.url }}"
                                 id="{{ collection.title }}"
-                        {% if request.path contains collection.handle %}
-                          checked
-                        {% endif %}
                                 data-handle="{{ collection.handle }}"
                                 {% if request.path contains collection.handle %}
                                   checked
@@ -206,11 +160,13 @@
                   </div>
                 </fieldset>
               </form>
-            </div>
+            </collection-filter>
+            <!-- /web component wrapper -->
           </div>
         </div>
       </div>
     </aside>
+
     <div
       class="flex flex-col gap-10 w-full lg:mb-5 left-bar"
       style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
@@ -239,6 +195,7 @@
 
         {% endif %}
       </div>
+
       <div id="productGridContainer">
         {% if collection.products.size > 0 %}
           {% paginate collection.products by section.settings.items_page %}
