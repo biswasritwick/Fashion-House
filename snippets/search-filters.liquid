@@ -20,42 +20,9 @@
     background-repeat: no-repeat;
   }
 {% endstyle %}
-<div
-  x-data="
-    {
-      loading: false
-    }
-  "
-  @filter-updated.window="
-    $nextTick(()=>{
-      const queryString = new URLSearchParams(new FormData($refs.search_filters)).toString()
-      loading = true;
-      fetch(`${window.location.origin}/search/?${queryString}`)
-      .then(response => response.text())
-      .then(data => {
-        let html_div = document.createElement('div');
-       html_div.innerHTML = data;
-       let html_dom = html_div.querySelector('.search-grid').innerHTML;
-       document.querySelector('.search-grid').innerHTML = html_dom;
-       let html_filters = html_div.querySelector('#search_filters').innerHTML;
-       document.querySelector('#search_filters').innerHTML = html_filters;
-        document.querySelectorAll('.search-grid .quick_view_btn').forEach((btn,index)=>{
-               btn.addEventListener('click',(e)=>{
-                 let quickViewModal = document.querySelector('#quickView')
-               let product = btn.getAttribute('data-handle')
-               if(product){
-                   quickViewModal.classList.add('quickview_active')
-                   quickView(product)
-               }
-               })
-              })
-               filterRange()
-       history.replaceState(null, null, '?' + queryString);
-      })
-      .catch(error => console.log('Error:', error))
-      .finally(() => loading = false)
-    })
-  "
+
+
+<search-filters
   class="filter-options"
   style="background-color: {{ section.settings.filter_sidebar_color }};"
 >
@@ -65,8 +32,10 @@
     </button>
     <p class="search_filter_title font-semibold text-lg flex gap-2 items-center">{% render 'icon-filter' %} Filters:</p>
   </div>
-  <form x-ref="search_filters" id="search_filters">
+
+  <form id="search_filters">
     <input type="hidden" name="q" value="{{ search.terms }}" id="search_hidden">
+
     <div class="filter-footer mb-[40px]">
       <p>
         <a
@@ -80,6 +49,7 @@
           <span class="hover-link">Clear All Filters</span>
         </a>
       </p>
+
       <div class="filter_remove">
         {%- for filter in search.filters -%}
           {%- if filter.type == 'price_range' -%}
@@ -110,10 +80,12 @@
         {%- endfor -%}
       </div>
     </div>
+
     {%- for filter in search.filters -%}
       <div class="font-semibold">{{ filter.label }}</div>
       <div class="filter_group mb-[40px]">
         {%- case filter.type -%}
+
           {%- when 'boolean' -%}
             <ul class="filter-list">
               <li>
@@ -121,17 +93,11 @@
                   <span class="checkbox-input block">
                     <input
                       type="checkbox"
-                      @change="$dispatch('filter-updated')"
                       name="{{ filter.param_name }}"
                       value="{{ filter.true_value.value }}"
                       id="Filter-{{ filter.param_name }}"
-                      {% if filter.true_value.active -%}
-                        checked
-                      {%- endif %}
-                      {% if filter.true_value.count == 0 and filter.true_value.active == false -%}
-                        disabled
-                        aria-disabled="true"
-                      {%- endif -%}
+                      {% if filter.true_value.active -%}checked{%- endif %}
+                      {% if filter.true_value.count == 0 and filter.true_value.active == false -%}disabled aria-disabled="true"{%- endif %}
                     >
                     i
                   </span>
@@ -144,16 +110,10 @@
                     <input
                       type="checkbox"
                       name="{{ filter.param_name }}"
-                      @change="$dispatch('filter-updated')"
                       value="{{ filter.false_value.value }}"
                       id="Filter-{{ filter.param_name }}"
-                      {% if filter.false_value.active -%}
-                        checked
-                      {%- endif %}
-                      {% if filter.false_value.count == 0 and filter.false_value.active == false -%}
-                        disabled
-                        aria-disabled="true"
-                      {%- endif %}
+                      {% if filter.false_value.active -%}checked{%- endif %}
+                      {% if filter.false_value.count == 0 and filter.false_value.active == false -%}disabled aria-disabled="true"{%- endif %}
                     >
                     i
                   </span>
@@ -161,12 +121,6 @@
                 </label>
               </li>
             </ul>
-
-            {% comment %}
-              <div class="filter-group-display__submit text-btn hidden">
-                <a rel="nofollow"> <input type="submit" value="Apply">arrow next</a>
-              </div>
-            {% endcomment %}
 
           {%- when 'list' -%}
             <ul class="filter-list flex {% if filter.label == 'Color' %} flex-row gap-[10px] {% else %} flex-col gap-[20px] {% endif %} my-5 flex-wrap">
@@ -187,17 +141,11 @@
                     >
                       <input
                         type="checkbox"
-                        @change="$dispatch('filter-updated')"
                         name="{{ filter_value.param_name }}"
                         value="{{ filter_value.value }}"
                         id="Filter-{{ filter.param_name }}-{{ forloop.index }}"
-                        {% if filter_value.active -%}
-                          checked
-                        {%- endif %}
-                        {% if filter_value.count == 0 and filter_value.active == false -%}
-                          disabled
-                          aria-disabled="true"
-                        {%- endif %}
+                        {% if filter_value.active -%}checked{%- endif %}
+                        {% if filter_value.active == false and filter_value.count == 0 -%}disabled aria-disabled="true"{%- endif %}
                       >
                       {% if filter.label == 'Color' %}
                         {% if 'color_swatch' != blank %}
@@ -221,15 +169,14 @@
                             if size_limit == 2
                               assign rotation = '45deg'
                             endif
-
                             assign angle_increment = 360 | divided_by: size_limit
                             assign angle = 0
                           %}
                           {%- capture conic_gradient -%}
-                              {%- for color in filter_value.display.value limit: size_limit -%}
-                                {{ color }} {{ angle }}deg{%- assign angle = angle | plus: angle_increment %} {{ angle }}deg{%- unless forloop.last %}, {%- endunless -%}
-                              {%- endfor -%}
-                            {%- endcapture -%}
+                            {%- for color in filter_value.display.value limit: size_limit -%}
+                              {{ color }} {{ angle }}deg{%- assign angle = angle | plus: angle_increment %} {{ angle }}deg{%- unless forloop.last %}, {%- endunless -%}
+                            {%- endfor -%}
+                          {%- endcapture -%}
                           <span
                             style="
                               width: 25px; height: 25px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
@@ -275,7 +222,6 @@
                       type="range"
                       class="range-min absolute top-[-5px] h-[5px] w-full bg-none z-30 border-none"
                       min="0"
-                      @change="setTimeout(() => $dispatch('filter-updated'), 3000)"
                       max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                       value="0"
                     >
@@ -283,7 +229,6 @@
                       type="range"
                       class="range-max absolute top-[-5px] h-[5px] w-full bg-none z-30 border-none"
                       min="0"
-                       @change="setTimeout(() => $dispatch('filter-updated'), 3000)"
                       max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                       value="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                     >
@@ -295,7 +240,6 @@
                     <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
                       <div class="flex items-center gap-5">
                         <span>{{ cart.currency.symbol }}</span>
-
                         <input
                           class="text-end border-none outline-none !m-0 focus:!outline-none"
                           name="{{ filter.min_value.param_name }}"
@@ -304,7 +248,6 @@
                             value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
                           {%- endif -%}
                           type="number"
-                          @change="$dispatch('filter-updated')"
                           placeholder="0"
                           min="0"
                           max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
@@ -315,11 +258,9 @@
                   <div class="flex w-full items-center px-2">to</div>
                   <span class="price-max w-full">
                     <div>
-                      {% comment %} <label for="Filter-{{ filter.max_value.param_name }}">To:</label> {% endcomment %}
                       <div class="rounded-[5px] border border-spacing-1 py-2 px-4 w-full h-[40px]">
                         <div class="flex items-center gap-5">
                           <span>{{ cart.currency.symbol }}</span>
-
                           <input
                             name="{{ filter.max_value.param_name }}"
                             id="Filter-{{ filter.max_value.param_name }}"
@@ -328,7 +269,6 @@
                             {%- endif -%}
                             class="border-none outline-none !m-0 focus:!outline-none"
                             type="number"
-                            @change="$dispatch('filter-updated')"
                             placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                             min="0"
                             max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
@@ -340,8 +280,9 @@
                 </div>
               </span>
             </div>
+
         {%- endcase -%}
       </div>
     {%- endfor -%}
   </form>
-</div>
+</search-filters>
