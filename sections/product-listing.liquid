@@ -26,7 +26,7 @@
             {% endfor %}
 {% endcapture %}
 
-<section class="product-listing" id="{{ section.id }}">
+<section class="product-listing pr-5 pl-5" id="{{ section.id }}">
   <div class="{{ section.settings.width }} {% if settings.enable_animation %}scrollmagic-element{% endif %}">
     <div class="product-listing-fade-in-up {% if settings.enable_animation %}scrollmagic-element{% endif %}">
       <div class="section-header {% if settings.enable_animation %}scrollmagic-element-fade-in-up-1{% endif %}">
@@ -169,6 +169,7 @@
       "unit": "ms",
       "visible_if": "{{ section.settings.layout_style == 'slider' }}"
     },
+    
     {
       "type": "range",
       "id": "space_between",
@@ -343,7 +344,8 @@
       "step": 1,
       "default": 6,
       "label": "t:sections.product-listing.product_limit.label"
-    }
+    },
+
   ],
   "blocks": [
     {

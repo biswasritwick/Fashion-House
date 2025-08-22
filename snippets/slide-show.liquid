@@ -15,8 +15,8 @@
     assign show_slider_loader = data.settings.show_slider_loader | default: false
     assign show_pagi = data.settings.show_pagi
     assign show_nav = data.settings.show_nav
-        assign defult_btn_style = data.settings.defult_btn_style | default: 'style1'
-    assign slider_direction = data.settings.slider_direction
+    assign defult_btn_style = data.settings.defult_btn_style | default: 'style1'
+    assign slider_direction = data.settings.slider_direction | default: 'horizontal'
     else
     assign slider_loop = slider_loop
     assign autoplay = autoplay
@@ -32,8 +32,8 @@
     assign show_slider_loader = show_slider_loader | default: false
     assign show_pagi = show_pagi
     assign show_nav = show_nav
-        assign defult_btn_style = defult_btn_style | default: 'style1'
-        assign slider_direction = slider_direction
+    assign defult_btn_style = defult_btn_style | default: 'style1'
+    assign slider_direction = slider_direction| default: 'horizontal'
   endif
 %}
 

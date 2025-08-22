@@ -17,26 +17,33 @@
 </div>
 
 {% style %}
-   #{{ block.id }} .product-title,
-    #{{ block.id }} .product-title > *{
-     display: {{ block.settings.element_style }};
-  text-transform: {{ block.settings.text_case }};
-   letter-spacing: {{ block.settings.letter_spacing }}px;
-   line-height: {{ block.settings.line_height }};
-   font-weight: {{ block.settings.font_weight }};
-   font-family: {{ block.settings.font_family }};
-   font-size: {{ block.settings.font_size }} !important;
-   color: {{ block.settings.text_color }} !important; 
-   text-align: {{ block.settings.text_alignment }};
-   }
-    #{{ block.id }}.product-item-content{
-   {%- if block.settings.backGround_color == true -%}
-     background-color: var(--global-font-color);
-   {%- endif -%} 
-   {% if block.settings.enable_padding == true %}
-       padding:{{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;
-   {% endif %}
-  }
+     #{{ block.id }} .product-title,
+      #{{ block.id }} .product-title > *{
+       display: {{ block.settings.element_style }};
+    text-transform: {{ block.settings.text_case }};
+     letter-spacing: {{ block.settings.letter_spacing }}px;
+     line-height: {{ block.settings.line_height }};
+     font-weight: {{ block.settings.font_weight }};
+     font-family: {{ block.settings.font_family }};
+     font-size: {{ block.settings.font_size }} !important;
+     color: {{ block.settings.text_color }} !important;
+     text-align: {{ block.settings.text_alignment }};
+     }
+      #{{ block.id }}.product-item-content{
+     {%- if block.settings.backGround_color == true -%}
+          max-height: 155px;
+      min-height: 155px;
+      display: flex;
+      align-items: center;
+       background-color: var(--global-font-color);
+     {%- endif -%}
+     {% if block.settings.enable_padding == true %}
+         padding:{{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;
+     {% endif %}
+    }
+     #{{ block.id }}.product-item-content a{
+      display: flex;
+     }
 {% endstyle %}
 
 {% schema %}

@@ -60,8 +60,11 @@
           {% endif %}
 {% endstyle %}
 
-<section id="{{ section.id }}" class="slider-section" style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;background-color:{{ section.settings.bg_color }};">
-  
+<section
+  id="{{ section.id }}"
+  class="slider-section"
+  style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;background-color:{{ section.settings.bg_color }};"
+>
   {% capture children %}
     {% content_for 'blocks' %}
   {% endcapture %}
@@ -69,7 +72,7 @@
     <div class="container">
   {% endif %}
   {% render 'slide-show', children: children, data: section %}
-   {% if section.settings.enable_container == true %}
+  {% if section.settings.enable_container == true %}
     </div>
   {% endif %}
 </section>
@@ -79,10 +82,10 @@
   "name": "t:sections.slideshow.name",
   "settings": [
     {
-     "type": "checkbox",
-     "id": "enable_container",
-     "label": "t:sections.slideshow.enable_container",
-     "default":false
+      "type": "checkbox",
+      "id": "enable_container",
+      "label": "t:sections.slideshow.enable_container",
+      "default": false
     },
     {
       "type": "select",
@@ -117,7 +120,7 @@
       "default": "large"
     },
     {
-      "type":"color",
+      "type": "color",
       "id": "bg_color",
       "label": "Background color",
       "default": "#fff"
@@ -301,7 +304,23 @@
       "label": "t:sections.slideshow.scroll_animation.label",
       "default": false
     },
-      {
+    {
+      "type": "select",
+      "id": "defult_btn_style",
+      "label": "t:section.blocks.slide-show.settings.defult_btn_style.label",
+      "default": "style1",
+      "options": [
+        {
+          "value": "style1",
+          "label": "t:section.blocks.slide-show.settings.defult_btn_style.options.style1"
+        },
+        {
+          "value": "style2",
+          "label": "t:section.blocks.slide-show.settings.defult_btn_style.options.style2"
+        }
+      ]
+    },
+    {
       "type": "select",
       "id": "slider_direction",
       "label": "t:section.hero-section.settings.slider_direction.label",

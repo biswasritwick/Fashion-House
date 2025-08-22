@@ -2,7 +2,7 @@
 
 // Quantity Picker Web Component (no shadow DOM)
 class QuantityPicker extends HTMLElement {
-  constructor () {
+  constructor() {
     super()
     this.input = null
     this.incBtn = null
@@ -11,7 +11,7 @@ class QuantityPicker extends HTMLElement {
     this.maxMsg = null
   }
 
-  connectedCallback () {
+  connectedCallback() {
     this.input = this.querySelector('.input-number')
     this.incBtn = this.querySelector('.input-number-increment')
     this.decBtn = this.querySelector('.input-number-decrement')
@@ -23,7 +23,7 @@ class QuantityPicker extends HTMLElement {
     this.addMaxMsgHandler()
   }
 
-  setMax (val) {
+  setMax(val) {
     this.max = val
     this.input.setAttribute('max', val)
     if (parseInt(this.input.value) > val) {
@@ -32,7 +32,7 @@ class QuantityPicker extends HTMLElement {
     }
   }
 
-  changeQuantity (delta) {
+  changeQuantity(delta) {
     let val = parseInt(this.input.value) || 1
     val += delta
     if (val < 1) val = 1
@@ -42,7 +42,7 @@ class QuantityPicker extends HTMLElement {
     this.checkMaxMsg()
   }
 
-  onInputChange () {
+  onInputChange() {
     let val = parseInt(this.input.value) || 1
     if (this.max && val > this.max) val = this.max
     if (val < 1) val = 1
@@ -51,7 +51,7 @@ class QuantityPicker extends HTMLElement {
     this.checkMaxMsg()
   }
 
-  dispatchChange () {
+  dispatchChange() {
     this.dispatchEvent(
       new CustomEvent('quantity-change', {
         detail: { quantity: parseInt(this.input.value) },
@@ -60,7 +60,7 @@ class QuantityPicker extends HTMLElement {
     )
   }
 
-  createMaxMsg () {
+  createMaxMsg() {
     const msg = document.createElement('span')
     msg.classList.add('max-msg')
     msg.style.display = 'none'
@@ -68,14 +68,14 @@ class QuantityPicker extends HTMLElement {
     return msg
   }
 
-  addMaxMsgHandler () {
+  addMaxMsgHandler() {
     ;[this.incBtn, this.decBtn].forEach(btn => {
       btn.addEventListener('click', () => this.checkMaxMsg())
-      console.log('click')
+
     })
   }
 
-  checkMaxMsg () {
+  checkMaxMsg() {
     if (this.max && parseInt(this.input.value) >= this.max) {
       this.maxMsg.innerText = `Max limit reached: ${this.max}`
       this.maxMsg.style.display = 'inline-block'
@@ -92,7 +92,7 @@ if (!customElements.get('quantity-picker')) {
 
 // Variant Picker Web Component (no shadow DOM)
 class VariantPicker extends HTMLElement {
-  constructor () {
+  constructor() {
     super()
     this.product = null
     this.moneyFormat = null
@@ -101,7 +101,7 @@ class VariantPicker extends HTMLElement {
     this.hiddenInput = null
   }
 
-  async connectedCallback () {
+  async connectedCallback() {
     // Only activate if inside product-details or product-card
     this.wrapper =
       this.closest('product-details') || this.closest('product-card')
@@ -164,7 +164,7 @@ class VariantPicker extends HTMLElement {
     this.addKeyboardAccessibility()
   }
 
-  handleVariantChange (variant) {
+  handleVariantChange(variant) {
     const selectedOptions = this.getSelectedOptions()
     if (!this.product) return
     let matchedVariant
@@ -193,7 +193,7 @@ class VariantPicker extends HTMLElement {
     }
   }
 
-  getSelectedOptions () {
+  getSelectedOptions() {
     const options = []
     this.querySelectorAll(
       'input[type=radio]:checked, select.product-variant-dropdown'
@@ -203,7 +203,7 @@ class VariantPicker extends HTMLElement {
     return options
   }
 
-  updateUI (variant) {
+  updateUI(variant) {
     // Update price, compare price, unit price, SKU, etc.
     this.form.querySelectorAll('.product-price').forEach(price => {
       price.textContent = formatMoney(variant.price, this.moneyFormat)
@@ -211,9 +211,9 @@ class VariantPicker extends HTMLElement {
     this.form.querySelectorAll('.product-compare-price').forEach(price => {
       variant.compare_at_price !== null
         ? (price.textContent = formatMoney(
-            variant.compare_at_price,
-            this.moneyFormat
-          ))
+          variant.compare_at_price,
+          this.moneyFormat
+        ))
         : (price.textContent = '')
     })
     this.form.querySelectorAll('.unit-price').forEach(price => {
@@ -264,10 +264,10 @@ class VariantPicker extends HTMLElement {
             img.removeAttribute('srcset')
           }
         }
-      }else{
+      } else {
         let cardImg = this.wrapper.querySelector(".product__image")
-        if(cardImg){
-          cardImg.setAttribute("src",variant.featured_image.src)
+        if (cardImg) {
+          cardImg.setAttribute("src", variant.featured_image.src)
           cardImg.setAttribute('alt', variant.featured_image.alt)
           cardImg.removeAttribute("srcset")
         }
@@ -283,7 +283,7 @@ class VariantPicker extends HTMLElement {
     this.hideUnavailableVariants()
   }
 
-  hideUnavailableVariants () {
+  hideUnavailableVariants() {
     // This logic is adapted from the old VariantAvailability web component
     let availableVariants = this.form.querySelectorAll(
       '.product-variant-select option.available'
@@ -341,7 +341,7 @@ class VariantPicker extends HTMLElement {
     }
   }
 
-  addKeyboardAccessibility () {
+  addKeyboardAccessibility() {
     this.querySelectorAll('.product-variant-option').forEach(option => {
       option.addEventListener('keyup', e => {
         if (e.key == 'Enter' || e.key == ' ') {
@@ -358,14 +358,14 @@ if (!customElements.get('variant-picker')) {
 
 // Buy Buttons Web Component (no shadow DOM)
 class BuyButtons extends HTMLElement {
-  constructor () {
+  constructor() {
     super()
     this.variant = null
     this.quantity = 1
     this.form = null
   }
 
-  connectedCallback () {
+  connectedCallback() {
     // Only activate if inside product-details or product-card
     this.form = this.closest('form')
     const wrapper =
@@ -399,7 +399,7 @@ class BuyButtons extends HTMLElement {
     }
   }
 
-  onVariantChange (e) {
+  onVariantChange(e) {
     this.variant = e.detail.variant
     this.updateButtons()
     // Set max for quantity picker
@@ -409,11 +409,11 @@ class BuyButtons extends HTMLElement {
     }
   }
 
-  onQuantityChange (e) {
+  onQuantityChange(e) {
     this.quantity = e.detail.quantity
   }
-// update Button text
-  updateButtons () {
+  // update Button text
+  updateButtons() {
     if (!this.variant) return
     if (this.variant.available) {
       this.addBtn.querySelector('.btn-text').textContent = 'Add to Cart'
@@ -431,12 +431,14 @@ class BuyButtons extends HTMLElement {
     }
   }
 
-  async addToCart (e) {
+  async addToCart(e) {
+    console.log("addcart");
+     console.log(e);
     e.preventDefault()
     if (!this.variant) return
     this.addBtn.querySelector('.spinner').style.display = 'inline-block'
     console.log(this.addBtn);
-    
+
     this.addBtn.querySelector('.btn-text').textContent = ''
     await fetch('/cart/add', {
       method: 'post',
@@ -452,12 +454,19 @@ class BuyButtons extends HTMLElement {
     }, 5000)
     const res = await fetch('/cart.json')
     const cart = await res.json()
+    console.log(cart);
+    
     document.querySelectorAll('.cart-count').forEach(el => {
       el.textContent = cart.item_count
+      console.log(el,"el");
+      
     })
+
+
+
   }
 
-  buyNow (e) {
+  buyNow(e) {
     e.preventDefault()
     if (!this.variant) return
     const form = document.createElement('form')
@@ -485,12 +494,12 @@ if (!customElements.get('buy-buttons')) {
 
 // Product Details Web Component
 class ProductDetails extends HTMLElement {
-  constructor () {
+  constructor() {
     super()
     this.product = null
   }
 
-  connectedCallback () {
+  connectedCallback() {
     try {
       this.product = JSON.parse(this.querySelector('.product-json').textContent)
     } catch (e) {
@@ -507,12 +516,12 @@ if (!customElements.get('product-details')) {
 
 // Product Card Web Component
 class ProductCard extends HTMLElement {
-  constructor () {
+  constructor() {
     super()
     this.product = null
   }
 
-  connectedCallback () {
+  connectedCallback() {
     try {
       this.product = JSON.parse(this.querySelector('.product-json').textContent)
     } catch (e) {

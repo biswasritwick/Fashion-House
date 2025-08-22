@@ -28,15 +28,15 @@
 </div>
 
 {% style %}
-  #{{ block.id }}.text_el{
-      margin-top:{{ block.settings.margin_top }}px;
-      margin-bottom:{{ block.settings.margin_bottom }}px;
-      display: flex;
-      flex-direction: column;
-      align-items: {% case block.settings.text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %};
-  }
-  
-     #{{ block.id }}.text_el > *{
+    #{{ block.id }}.text_el{
+        margin-top:{{ block.settings.margin_top }}px;
+        margin-bottom:{{ block.settings.margin_bottom }}px;
+        display: flex;
+        flex-direction: column;
+        align-items: {% case block.settings.text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %};
+    }
+    
+    #{{ block.id }}.text_el > *{
      display: {{ block.settings.element_style }};
      max-width: {{ block.settings.max_width }}%;
      text-transform: {{ block.settings.text_case }};
@@ -60,27 +60,27 @@
 
        @media screen and (max-width: 1024px) {
          #{{ block.id }}.text_el > *{
-            {% if block.settings.jumbo_text == true %}
-               font-size: 50px !important;
-            {% else %}
-            font-size: {{ block.settings.font_size }} !important;
-            {% endif %} 
-            {%- if block.settings.enable_tablet_settings == true  -%}
-            max-width: {{block.settings.tablet_max_width}}% !important;
-            {% else %}
-            max-width: 100% !important;
-            {%- endif -%}
-          }
+          {% if block.settings.jumbo_text == true %}
+             font-size: 50px !important;
+          {% else %}
+          font-size: {{ block.settings.font_size }} !important;
+          {% endif %} 
+          {%- if block.settings.enable_tablet_settings == true  -%}
+          max-width: {{block.settings.tablet_max_width}}% !important;
+          {% else %}
+          max-width: 100% !important;
+          {%- endif -%}
+        }
     }
-      @media screen and (max-width: 640px) {
-            #{{ block.id }}.text_el > *{
-              {%- if block.settings.enable_mobile_settings == false  -%}
-                max-width: 100% !important;
-                {% else %}
-               max-width: {{block.settings.tablet_mobile_width}}%!important;
-             {%- endif -%}
-            }
+    @media screen and (max-width: 640px) {
+      #{{ block.id }}.text_el > *{
+        {%- if block.settings.enable_mobile_settings == false  -%}
+          max-width: 100% !important;
+          {% else %}
+         max-width: {{block.settings.tablet_mobile_width}}%!important;
+       {%- endif -%}
       }
+    }
 {% endstyle %}
 
 {% schema %}
