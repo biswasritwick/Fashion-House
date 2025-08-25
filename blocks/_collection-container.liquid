@@ -8,7 +8,15 @@
   endif
 -%}
 
-{%- assign collection = block.settings.collection -%}
+{%- liquid
+  if block.settings.collection != blank
+  assign collection = block.settings.collection
+  elsif collection != blank
+  assign collection = collection
+  else
+  assign collection = null
+  endif
+-%}
 
 {% style %}
     {% if block.settings.enable_tablet_settings == true %}
@@ -278,7 +286,7 @@
       "type": "radio",
       "id": "background_type",
       "label": "t:blocks.container.settings.background_type.label",
-      "default": "color",
+      "default": "none",
       "options": [
         { "label": "t:blocks.container.settings.background_type.options.none", "value": "none" },
         { "label": "t:blocks.container.settings.background_type.options.image", "value": "image" },

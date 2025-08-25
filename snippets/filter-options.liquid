@@ -85,8 +85,16 @@
                 {%- when 'boolean', 'list' -%}
                   <ul class="flex {% if filter.label == 'Color' %}flex-row gap-x-[14px] gap-y-[20px]{% else %} flex-col gap-[20px] {% endif %} my-[20px] flex-wrap ">
                     {%- for filter_value in filter.values -%}
-                      <li class="relative flex items-center gap-3 {% if filter.label == "Color" %} color-swatch {% else %}checkbox-filter{% endif %}">
-                        {% assign color_swatch = filter_value.label | replace: ' ', '_' | append: '.jpg' %}
+                      {%- liquid
+                          if filter_value.swatch.image != blank
+                          assign color_swatch = filter_value.swatch.image
+                          elsif filter_value.swatch.color != blank
+                          assign color_swatch = filter_value.swatch.color
+                          else 
+                          assign color_swatch = null
+                          endif
+                        -%}
+                      <li class="relative flex items-center gap-3 {% if color_swatch != blank %} color-swatch {% else %}checkbox-filter{% endif %}">                        
                         <div class="filter-check-box">
                           <input
                             type="checkbox"
@@ -98,8 +106,8 @@
                           >
                           <span
                             data-lazy
-                            {% if filter.label == 'Color' %}
-                              style="background:url('{{ color_swatch | file_img_url }}');"
+                            {% if color_swatch != blank %}
+                              style="background:{{ color_swatch }};"
                             {% endif -%}
                             data-val="{{ color_swatch }}"
                           >
