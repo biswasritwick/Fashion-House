@@ -3,27 +3,26 @@
 -%}
 
 {% style %}
- {% if block.settings.enable_columns == true %}
-  #shopify-block-{{ block.id }}{
-    grid-column: span {{ block.settings.block_columns }} / span {{ block.settings.block_columns }};
-  }
+  {% if block.settings.enable_columns == true %}
+   #shopify-block-{{ block.id }}{
+     grid-column: span {{ block.settings.block_columns }} / span {{ block.settings.block_columns }};
+   }
 
-  @media screen and (max-width: 1024px) {
-    #shopify-block-{{ block.id }}{
-      grid-column: span {{ block.settings.tablet_block_columns }} / span {{ block.settings.tablet_block_columns }};
-    }
-  }
+   @media screen and (max-width: 1024px) {
+     #shopify-block-{{ block.id }}{
+       grid-column: span {{ block.settings.tablet_block_columns }} / span {{ block.settings.tablet_block_columns }};
+     }
+   }
 
-  @media screen and (max-width: 767px) {
-    #shopify-block-{{ block.id }}{
-      grid-column: span {{ block.settings.mobile_block_columns }} / span {{ block.settings.mobile_block_columns }};
-    }
-  }
-
+   @media screen and (max-width: 767px) {
+     #shopify-block-{{ block.id }}{
+       grid-column: span {{ block.settings.mobile_block_columns }} / span {{ block.settings.mobile_block_columns }};
+     }
+   }
   {% endif %}
 {% endstyle %}
 
-<div class="collection-card" id="{{ block.id }}">
+<div class="collection-card" id="shopify-block-{{ block.id }}">
   <div class="collection-block-{{ block.id }}">
     {% content_for 'blocks', closest.collection: collection %}
   </div>
@@ -83,21 +82,15 @@
       "blocks": [
         {
           "type": "collection-image",
-          "settings": {
-            "collection": "{{ closest.collection }}"
-          }
+          "settings": { "collection": "{{ closest.collection }}" }
         },
         {
           "type": "collection-title",
-          "settings": {
-            "collection": "{{ closest.collection }}"
-          }
+          "settings": { "collection": "{{ closest.collection }}" }
         },
         {
           "type": "_collection-description",
-          "settings": {
-            "collection": "{{ closest.collection }}"
-          }
+          "settings": { "collection": "{{ closest.collection }}" }
         }
       ]
     }

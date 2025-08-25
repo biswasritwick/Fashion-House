@@ -5,6 +5,7 @@
 {% style %}
   #{{ block.id }} {
     height: {{ block.settings.height }};
+    position: relative;
   }
 
   @media only screen and (max-width: 980px) {
@@ -12,7 +13,8 @@
       height: 400px;
     }
   }
-    #{{ block.id }} img {
+
+  #{{ block.id }} img {
     {% if block.settings.hover_effect == "arch" %}
       filter: grayscale(0%);
       transition: filter 0.3s;
@@ -36,6 +38,19 @@
       filter: blur(5px);
     {% endif %}
   }
+
+  #{{ block.id }} .collection_image_link {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease-in-out;
+  }
+
+  #{{ block.id }}:hover .collection_image_link {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
 {% endstyle %}
 
 {% liquid
@@ -58,7 +73,7 @@
       {{
         image
         | image_url: width: image.width, height: image.height
-        | image_tag: class: 'w-full h-full  object-center z-10 brightness-75'
+        | image_tag: class: 'w-full h-full object-center z-10 brightness-75'
       }}
     {% else %}
       {{ 'collection-1' | placeholder_svg_tag: 'w-full h-full z-10 bg-[#ccc]' }}
@@ -66,11 +81,12 @@
     {% if block.settings.enable_url == true %}
       </a>
     {% endif %}
+
     {% if block.settings.enable_image_content == true %}
       <div class="collection_card_content absolute w-full h-full left-0 bottom-0 pointer-events-none z-50">
         <div class="collection_card_inner flex items-start h-full w-full">
           <div
-            class="flex flex-col items-center justify-between py-[60px] px-5 h-full w-full"
+            class="flex flex-col items-center justify-center py-[60px] px-5 h-full w-full"
             style="{% case settings.collection_card_text_alignment %}{% when 'left' %}align-items: flex-start;text-align:left;{% when 'center' %}align-items: center;text-align:center;{% when 'right' %}align-items: flex-end;text-align:right;{% else %}{% endcase %}"
           >
             <span
@@ -95,6 +111,7 @@
                 {%- endif -%}
               </span>
             </span>
+            <br>
             <a href="{{ collection.url }}" rel="nofollow" class="collection_image_link pointer-events-auto">
               {% render 'btn-primary', src: 'Shop Collection' %}
             </a>
@@ -102,6 +119,7 @@
         </div>
       </div>
     {% endif %}
+
     <div class="card__content absolute left-0 top-0 w-full h-full z-20">
       {% content_for 'blocks', closest.collection: collection %}
     </div>
@@ -123,11 +141,11 @@
       "id": "height",
       "label": "t:section.blocks.collection-image.settings.height.label",
       "options": [
-        { "label": "t:section.blocks.collection-image.settings.height.options.300px", "value": "400px" },
+        { "label": "t:section.blocks.collection-image.settings.height.options.300px", "value": "250px" },
         { "label": "t:section.blocks.collection-image.settings.height.options.550px", "value": "550px" },
         { "label": "t:section.blocks.collection-image.settings.height.options.680px", "value": "680px" }
       ],
-      "default": "400px"
+      "default": "250px"
     },
     {
       "type": "checkbox",
