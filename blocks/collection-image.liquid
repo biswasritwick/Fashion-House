@@ -1,55 +1,199 @@
 {%- liquid
   assign collection = block.settings.collection
 -%}
-<figure class="img-box">
-  <a
-    rel="nofollow"
-    class="{% if settings.enable_animation %}scrollmagic-element-fade-in-up-1{% endif %}"
-    href="{{ collection.url }}"
-  >
-    {% if collection.featured_image != blank %}
-      <img
-        srcset="
-          {%- if collection.width >= 375 -%}{{ collection | image_url: width: 375 }} 375w,{%- endif -%}
-          {%- if collection.width >= 550 -%}{{ collection | image_url: width: 550 }} 550w,{%- endif -%}
-          {%- if collection.width >= 750 -%}{{ collection | image_url: width: 750 }} 750w,{%- endif -%}
-          {%- if collection.width >= 1100 -%}{{ collection | image_url: width: 1100 }} 1100w,{%- endif -%}
-          {%- if collection.width >= 1500 -%}{{ collection | image_url: width: 1500 }} 1500w,{%- endif -%}
-          {%- if collection.width >= 1780 -%}{{ collection | image_url: width: 1780 }} 1780w,{%- endif -%}
-          {%- if collection.width >= 2000 -%}{{ collection | image_url: width: 2000 }} 2000w,{%- endif -%}
-          {%- if collection.width >= 3000 -%}{{ collection | image_url: width: 3000 }} 3000w,{%- endif -%}
-          {%- if collection.width >= 3840 -%}{{ collection | image_url: width: 3840 }} 3840w,{%- endif -%}
-          {{ collection | image_url }} {{ collection.width }}
-        "
-        sizes="auto"
-        src="{{ collection | image_url: width: 1500 }}"
 
-        alt="{{ collection.alt | escape }}"
-        width="{{ collection.width }}"
-        height="auto"
-      >
+{% style %}
+  #{{ block.id }} {
+    height: {{ block.settings.height }};
+    position: relative;
+  }
+
+  @media only screen and (max-width: 980px) {
+    #{{ block.id }} {
+      height: 400px;
+    }
+  }
+
+  #{{ block.id }} img {
+    {% if block.settings.hover_effect == "arch" %}
+      filter: grayscale(0%);
+      transition: filter 0.3s;
+    {% elsif block.settings.hover_effect == "zoom" %}
+      transition: transform 0.3s;
+    {% endif %}
+  }
+
+  #{{ block.id }}:hover img {
+    {% if block.settings.hover_effect == "arch" %}
+      filter: grayscale(100%);
+    {% elsif block.settings.hover_effect == "zoom" %}
+      transform: scale(1.1);
+    {% elsif block.settings.hover_effect == "carcul" %}
+      border-radius: 240px;
+    {% elsif block.settings.hover_effect == "carcul_color" %}
+      border-radius: 240px;
+      filter: grayscale(100%);
+    {% elsif block.settings.hover_effect == "carcul_blur" %}
+      border-radius: 240px;
+      filter: blur(5px);
+    {% endif %}
+  }
+
+  #{{ block.id }} .collection_image_link {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease-in-out;
+  }
+
+  #{{ block.id }}:hover .collection_image_link {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+{% endstyle %}
+
+{% liquid
+  if block.settings.enable_custom_image == true and block.settings.featured_image != blank
+    assign image = block.settings.featured_image
+  else
+    assign image = collection.featured_image
+  endif
+%}
+
+<div
+  id="{{ block.id }}"
+  class="collection_card_main {% if block.settings.enable_hover_content == true %}card__hover{% endif %} block overflow-hidden"
+>
+  <figure class="overflow-hidden relative h-full flex flex-col justify-center items-center">
+    {% if block.settings.enable_url == true %}
+      <a href="{{ collection.url }}" class="block h-full w-full z-10">
+    {% endif %}
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: image.width, height: image.height
+        | image_tag: class: 'w-full h-full object-center z-10 brightness-75'
+      }}
     {% else %}
-      <div class="placeholder_div">
-        {{ 'collection-1' | placeholder_svg_tag }}
+      {{ 'collection-1' | placeholder_svg_tag: 'w-full h-full z-10 bg-[#ccc]' }}
+    {% endif %}
+    {% if block.settings.enable_url == true %}
+      </a>
+    {% endif %}
+
+    {% if block.settings.enable_image_content == true %}
+      <div class="collection_card_content absolute w-full h-full left-0 bottom-0 pointer-events-none z-50">
+        <div class="collection_card_inner flex items-start h-full w-full">
+          <div
+            class="flex flex-col items-center justify-center py-[60px] px-5 h-full w-full"
+            style="{% case settings.collection_card_text_alignment %}{% when 'left' %}align-items: flex-start;text-align:left;{% when 'center' %}align-items: center;text-align:center;{% when 'right' %}align-items: flex-end;text-align:right;{% else %}{% endcase %}"
+          >
+            <span
+              class="w-full flex items-center collection_image_title mt-[60px]"
+              style="justify-content:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
+            >
+              <span class="inline-block">
+                {%- if collection.title != blank -%}
+                  <h6
+                    class="duration-200 ease-in-out card-title tracking-[1.8px] text-white text-sm md:text-base"
+                  >
+                    {{- collection.title | escape -}}
+                  </h6>
+                {%- else -%}
+                  <h5
+                    {% if settings.enable_hover_collection == true %}
+                      class="group-hover/collection:!text-2xl duration-200 ease-in-out !text-xl card-title uppercase"
+                    {% endif %}
+                  >
+                    {{ 'card-collection.no_title' | t }}
+                  </h5>
+                {%- endif -%}
+              </span>
+            </span>
+            <br>
+            <a href="{{ collection.url }}" rel="nofollow" class="collection_image_link pointer-events-auto">
+              {% render 'btn-primary', src: 'Shop Collection' %}
+            </a>
+          </div>
+        </div>
       </div>
     {% endif %}
-  </a>
-</figure>
+
+    <div class="card__content absolute left-0 top-0 w-full h-full z-20">
+      {% content_for 'blocks', closest.collection: collection %}
+    </div>
+  </figure>
+</div>
 
 {% schema %}
 {
-  "name": "t:blocks.collection-image.name",
+  "name": "t:section.blocks.collection-image.name",
   "class": "img-box",
   "settings": [
     {
       "type": "collection",
-      "label": "t:blocks.collection-card.settings.collection",
+      "label": "t:section.blocks.collection-image.settings.collection.label",
       "id": "collection"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:section.blocks.collection-image.settings.height.label",
+      "options": [
+        { "label": "t:section.blocks.collection-image.settings.height.options.300px", "value": "250px" },
+        { "label": "t:section.blocks.collection-image.settings.height.options.550px", "value": "550px" },
+        { "label": "t:section.blocks.collection-image.settings.height.options.680px", "value": "680px" }
+      ],
+      "default": "250px"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_image_content",
+      "label": "t:section.blocks.collection-image.settings.enable_image_content.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_content",
+      "label": "t:section.blocks.collection-image.settings.enable_hover_content.label",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_image_content == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_url",
+      "label": "t:section.blocks.collection-image.settings.enable_url.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_image",
+      "label": "t:section.blocks.collection-image.settings.enable_custom_image.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "hover_effect",
+      "label": "Hover Effect",
+      "options": [
+        { "value": "arch", "label": "Grey on Hover" },
+        { "value": "zoom", "label": "Zoom" },
+        { "value": "carcul", "label": "Circle Radius" },
+        { "value": "carcul_color", "label": "Circle Grey" },
+        { "value": "carcul_blur", "label": "Circle Blur" }
+      ],
+      "default": "arch"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "t:section.blocks.collection-image.settings.featured_image.label"
     }
   ],
   "presets": [
     {
-      "name": "t:blocks.collection-image.name",
+      "name": "t:section.blocks.collection-image.name",
       "category": "Collection",
       "settings": {}
     }

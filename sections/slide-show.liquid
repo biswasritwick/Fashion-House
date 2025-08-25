@@ -60,11 +60,8 @@
           {% endif %}
 {% endstyle %}
 
-<section
-  id="{{ section.id }}"
-  class="slider-section"
-  style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;background-color:{{ section.settings.bg_color }};"
->
+<section id="{{ section.id }}" class="slider-section" style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;background-color:{{ section.settings.bg_color }};padding-left:{{ section.settings.padding_left }}px;padding-right:{{ section.settings.padding_right }}px;">
+  
   {% capture children %}
     {% content_for 'blocks' %}
   {% endcapture %}
@@ -140,6 +137,26 @@
       "id": "padding_bottom",
       "default": 0,
       "label": "t:blocks.padding-enable.settings.padding_bottom.label",
+      "max": 120,
+      "min": 0,
+      "step": 10,
+      "unit": "px"
+    },
+        {
+      "type": "range",
+      "id": "padding_left",
+      "default": 0,
+      "label": "t:blocks.padding-enable.settings.padding_left.label",
+      "max": 120,
+      "min": 0,
+      "step": 10,
+      "unit": "px"
+    },
+        {
+      "type": "range",
+      "id": "padding_right",
+      "default": 0,
+      "label": "t:blocks.padding-enable.settings.padding_right.label",
       "max": 120,
       "min": 0,
       "step": 10,

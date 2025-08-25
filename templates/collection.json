@@ -16,7 +16,7 @@
         "container": {
           "type": "_collection-container",
           "settings": {
-            "min_height": "500px",
+            "min_height": "100vh",
             "flex_direction": "column",
             "align_items": "flex-start",
             "gap": 12,
@@ -28,13 +28,13 @@
             "group": {
               "type": "group",
               "settings": {
-                "max_width": "700px",
                 "flex_direction": "column",
                 "align_items": "flex-start",
                 "gap": 12,
                 "enable_padding": true,
                 "padding_left": 20,
-                "padding_right": 20
+                "padding_right": 20,
+                "width": "block"
               },
               "blocks": {
                 "title": {
@@ -62,15 +62,15 @@
         "container"
       ],
       "settings": {
-        "min_height": "0px",
-        "content_width": "block",
+        "min_height": "100vh",
         "width": "container-fluid",
         "background_type": "image",
-        "background_image": "shopify://shop_images/home-banner.jpg"
+        "background_image": "shopify://shop_images/home-banner.jpg",
+        "content_width": "block"
       }
     },
     "collection-card": {
-      "type": "section",
+      "type": "slide-show",
       "blocks": {
         "card-1": {
           "type": "collection-card",
@@ -85,7 +85,8 @@
               "name": "Collection image",
               "settings": {
                 "collection": "{{ closest.collection }}",
-                "enable_url": true
+                "enable_url": true,
+                "hover_effect": "arch"
               }
             }
           },
@@ -106,7 +107,8 @@
               "name": "Collection image",
               "settings": {
                 "collection": "{{ closest.collection }}",
-                "enable_url": true
+                "enable_url": true,
+                "hover_effect": "arch"
               }
             }
           },
@@ -127,7 +129,8 @@
               "name": "Collection image",
               "settings": {
                 "collection": "{{ closest.collection }}",
-                "enable_url": true
+                "enable_url": true,
+                "hover_effect": "arch"
               }
             }
           },
@@ -144,10 +147,24 @@
       "settings": {
         "display_condition": "grid",
         "columns_number": 3,
-        "gapX": 20,
-        "enable_padding": true,
+        "width": "container-fluid",
+        "content_width": "block",
+        "slides_per_view": 3,
+        "slider_loop": false,
+        "show_pagi": false,
+        "show_nav": false,
+        "autoplay": false,
+        "customize_breakpoints": true,
+        "slides_per_view_tablet": "2",
+        "slides_per_view_mobile": "1",
+        "space_between": 20,
+        "defult_btn_style": "style2",
+        "swiper_color": "#FFFFFF",
+        "slider_height": "small",
+        "bg_color": "#f7fee7",
         "padding_top": 60,
-        "padding_bottom": 0
+        "padding_left": 20,
+        "padding_right": 20
       }
     },
     "template-collection": {
