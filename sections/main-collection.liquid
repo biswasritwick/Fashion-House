@@ -95,7 +95,7 @@
   }
 {%- endstyle -%}
 
-<section class="collection-main {% if section.settings.border_top == true %} border-t border-b {% endif %}  global_border_color">
+<section class="collection-main pl-5 pr-5 {% if section.settings.border_top == true %} border-t border-b {% endif %}  global_border_color">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto flex">
     <aside
       id="collection_sidebar"
@@ -204,7 +204,7 @@
               id="collection_grid"
             >
               {% for product in collection.products %}
-                {% render 'product-item', product: product, variant_type: section.settings.variant_type %}
+                {% content_for 'block', type: 'product-card', id: 'product-card', closest.product: product %}
               {% endfor %}
             </div>
             <div class="lg:max-w-6xl mx-auto">

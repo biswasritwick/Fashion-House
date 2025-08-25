@@ -21,7 +21,7 @@
       this.formSelector = this.getAttribute('data-form-selector') || '#searchForm';
       this.gridSelector = this.getAttribute('data-grid-selector') || '#searchProductGrid';
       this.modalSelector = this.getAttribute('data-filter-modal-selector') || '.search_filter_modal';
-      this.filterBtnSelector = this.getAttribute('data-filter-button-selector') || '#search_filter_btn';
+      // this.filterBtnSelector = this.getAttribute('data-filter-button-selector') || '#search_filter_btn';
       this.endpoint = this.getAttribute('data-endpoint') || '/search/';
 
       this._cacheRefs();
@@ -49,7 +49,7 @@
       this.form = this.querySelector(this.formSelector) || document.querySelector(this.formSelector);
       this.grid = document.querySelector(this.gridSelector) || this.querySelector(this.gridSelector);
       this.modal = this.querySelector(this.modalSelector) || document.querySelector(this.modalSelector);
-      this.filterBtn = this.querySelector(this.filterBtnSelector) || document.querySelector(this.filterBtnSelector);
+      // this.filterBtn = this.querySelector(this.filterBtnSelector) || document.querySelector(this.filterBtnSelector);
 
       if (!this.form) console.warn('[main-search] Form not found at', this.formSelector);
       if (!this.grid) console.warn('[main-search] Grid not found at', this.gridSelector);

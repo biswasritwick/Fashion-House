@@ -1,0 +1,27 @@
+{% if settings.enable_cart_button == true %}
+  <div>
+    <quantity-picker class="quantity-wrapper hidden" id="{{ block.id }}-quantity">
+      {% assign id = block.id | append: '-single-quantity' %}
+      <label for="{{ id }}" class="quantity__label">{{ 'product-template-one.quantity' | t }}</label>
+      {%
+        render 'quantity-picker',
+        max: product.selected_or_first_available_variant.inventory_quantity,
+        id: id,
+        label: 'product-template-one.prod-quantity' | t
+      %}
+    </quantity-picker>
+    <buy-buttons class="buy-buttons single-product-purchase" id="{{ block.id }}-buy-buttons" data-variant-id="{{ product.selected_or_first_available_variant.id }}">
+      <div
+        class="button-wrap flex flex-col gap-3"
+        {% if settings.cart_settings == 'page' %}
+          data-cart="page"
+        {% endif %}
+      >
+        <button type="submit" class="product-add add_cart_icon">
+          {% render 'icon-cart' %}
+          {% render 'icon-loader' %}
+        </button>
+      </div>
+    </buy-buttons>
+  </div>
+{% endif %}

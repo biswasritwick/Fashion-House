@@ -78,50 +78,49 @@
                         "group2"
                     ]
                 },
-                 "blog-card": {
-              "type": "blog-card",
-              "name": "Blog card",
-              "static": true,
-              "settings": {
-                "border_color":"#7d978a",
-                "article": "{{ closest.article }}",
-                "hover_border_color": "#7d978a",
-
-              },
-              "blocks": {
-                "article-image": {
-                  "type": "article-image",
-                  "name": "Aritcle image",
-                  "settings": {
-                    "article": "{{ closest.article }}"
-                  }
-                },
-                "article-title": {
-                  "type": "article-title",
-                  "name": "Aritcle title",
-                  "settings": {
-                    "article": "{{ closest.article }}",
-                    "font_weight": 600,
-                    "text_color": "#042F2E",
-                    "font_size": "var(--p-font-size)",
-                  }
-                },
-                "article-info": {
-                  "type": "_article-info",
-                  "name": "Aritcle info",
-                  "settings": {
-                     "text_color":"#042F2E",
-                     "show_comments": false,
-                    "article": "{{ closest.article }}"
-                  }
-                },
-              },
-              "block_order": [
-                "article-image",
-                "article-title",
-                "article-info"
-              ]
-            }
+                "blog-card": {
+                    "type": "blog-card",
+                    "name": "Blog card",
+                    "static": true,
+                    "settings": {
+                        "border_color": "#7d978a",
+                        "article": "{{ closest.article }}",
+                        "hover_border_color": "#7d978a",
+                    },
+                    "blocks": {
+                        "article-image": {
+                            "type": "article-image",
+                            "name": "Aritcle image",
+                            "settings": {
+                                "article": "{{ closest.article }}"
+                            }
+                        },
+                        "article-title": {
+                            "type": "article-title",
+                            "name": "Aritcle title",
+                            "settings": {
+                                "article": "{{ closest.article }}",
+                                "font_weight": 600,
+                                "text_color": "#042F2E",
+                                "font_size": "var(--p-font-size)",
+                            }
+                        },
+                        "article-info": {
+                            "type": "_article-info",
+                            "name": "Aritcle info",
+                            "settings": {
+                                "text_color": "#042F2E",
+                                "show_comments": false,
+                                "article": "{{ closest.article }}"
+                            }
+                        },
+                    },
+                    "block_order": [
+                        "article-image",
+                        "article-title",
+                        "article-info"
+                    ]
+                }
             }
         }
     },

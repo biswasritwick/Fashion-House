@@ -6,6 +6,7 @@
   {% content_for 'blocks', closest.product: product %}
 {% endcapture %}
 
+
 <div class="product-image">
   {% if block.settings.product_card_style == 'hover' %}
     <figure class="product-image product_outer relative overflow-hidden h-[500px] 2xl:h-[700px]  w-full group/item duration-150 ease-in-out z-40">
@@ -68,11 +69,8 @@
         </span>
       {% endif %}
       <!-- Additional required wrapper -->
-      <div class="swiper-wrapper">
-        {% if product.images.size > 0 %}
-          {% for image in product.images %}
-            <!-- Slides -->
-            <div class="swiper-slide">
+      {%- capture slide_show_imge -%}  
+       {% for image in product.images %}
               <figure class="product-image product_outer relative overflow-hidden h-[500px] 2xl:h-[700px] group/item duration-150 ease-in-out w-full">
                 <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
                   {{
@@ -90,19 +88,9 @@
                   {% endif %}
                 </a>
               </figure>
-            </div>
-          {% endfor %}
-        {% else %}
-          <div class="swiper-slide">
-            <div class="placeholder-div">
-              {{ 'product-1' | placeholder_svg_tag }}
-            </div>
-          </div>
-        {% endif %}
-      </div>
-      <div class="swiper-button-prev" tabindex="-1"></div>
-      <div class="swiper-button-next" tabindex="-1"></div>
-      <div class="swiper-pagination"></div>
+       {% endfor %}
+     {%- endcapture -%}
+      {% render 'slide-show', children: slide_show_imge, data: block, class: 'product-swiper' %}
     </div>
   {% elsif block.settings.product_card_style == 'default' %}
     <figure class="product-image product_outer relative overflow-hidden h-[500px] 2xl:h-[700px] group/item duration-150 ease-in-out w-full z-40">
@@ -165,7 +153,7 @@
       "default": true
     },
 
-     {
+    {
       "type": "select",
       "id": "product_card_style",
       "label": "Product Card Style",
@@ -266,6 +254,202 @@
       "step": 2,
       "unit": "px",
       "visible_if": "{{ block.settings.enable_border == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.slideshow.autoplay.label",
+      "default": false,
+      "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "t:sections.slideshow.autoplay_delay.label",
+      "max": 6000,
+      "min": 0,
+      "step": 200,
+      "default": 4000,
+      "unit": "ms",
+      "visible_if": "{{ block.settings.product_card_style == 'slider' and block.settings.autoplay == true }}"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:sections.slideshow.speed.label",
+      "max": 5000,
+      "min": 0,
+      "step": 200,
+      "default": 1000,
+      "unit": "ms",
+      "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
+    },
+
+    {
+      "type": "range",
+      "id": "space_between",
+      "label": "t:sections.slideshow.space_between.label",
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
+    },
+    {
+      "type": "range",
+      "id": "slides_per_view",
+      "label": "t:sections.slideshow.slides_per_view.label",
+      "max": 6,
+      "min": 1,
+      "step": 1,
+      "default": 1,
+      "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "customize_breakpoints",
+      "label": "t:sections.slideshow.customize_breakpoints.label",
+      "default": false,
+      "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
+    },
+    {
+      "type": "select",
+      "id": "slides_per_view_mobile",
+      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1",
+      "visible_if": "{{ block.settings.product_card_style == 'slider' and block.settings.customize_breakpoints == true }}"
+    },
+    {
+      "type": "select",
+      "id": "slides_per_view_tablet",
+      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label2",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ],
+      "default": "1",
+      "visible_if": "{{ block.settings.product_card_style == 'slider' and block.settings.customize_breakpoints == true }}"
+    },
+    {
+      "type": "select",
+      "id": "slides_per_view_desktop",
+      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label3",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "1"
+        },
+        {
+          "value": "5",
+          "label": "2"
+        },
+        {
+          "value": "6",
+          "label": "3"
+        }
+      ],
+      "default": "1",
+      "visible_if": "{{ block.settings.product_card_style == 'slider' and block.settings.customize_breakpoints == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_loop",
+      "label": "t:sections.slideshow.slider_loop.label",
+      "default": false,
+      "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav",
+      "label": "t:sections.slideshow.show_nav.label",
+      "default": false,
+      "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
+    },
+    {
+      "type": "color",
+      "id": "swiper_color",
+      "label": "t:sections.slideshow.swiper_color.label",
+      "default": "#000",
+      "visible_if": "{{ block.settings.product_card_style == 'slider' and block.settings.show_nav == true }}"
+    },
+    {
+      "type": "color",
+      "id": "swiper_accent",
+      "label": "t:sections.slideshow.swiper_accent.label",
+      "default": "#fff",
+      "visible_if": "{{ block.settings.product_card_style == 'slider' and block.settings.show_pagi == true or block.settings.show_nav == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagi",
+      "label": "t:sections.slideshow.show_pagi.label",
+      "default": true,
+      "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
+    },
+    {
+      "type": "select",
+      "id": "slider_pagination_type",
+      "label": "t:sections.slideshow.slider_pagination_type.label",
+      "default": "bullets",
+      "options": [
+        {
+          "value": "bullets",
+          "label": "t:sections.slideshow.slider_pagination_type.option_1"
+        },
+        {
+          "value": "fraction",
+          "label": "t:sections.slideshow.slider_pagination_type.option_2"
+        },
+        {
+          "value": "progressbar",
+          "label": "t:sections.slideshow.slider_pagination_type.option_3"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.slideshow.slider_pagination_type.option_4"
+        }
+      ],
+      "visible_if": "{{ block.settings.product_card_style == 'slider' and block.settings.show_pagi == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "scroll_animation",
+      "label": "t:sections.slideshow.scroll_animation.label",
+      "default": false,
+      "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
     }
   ],
   "blocks": [

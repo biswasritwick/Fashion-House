@@ -4147,12 +4147,21 @@ product-card .product_item_main>form .variant-picker .single-product-options fie
 	display: none;
 }
 
-product-card .product-image .swiper-pagination {
+product-card .product-image .base-slider-controls-left {
 	transition: all 0.5s ease-in-out;
 
 }
 
-product-card:hover .product-image .swiper-pagination {
+product-card .product-image .base-slider-controls-right {
+	display: none;
+}
+
+product-card .swiper.product-swiper {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+product-card:hover .product-image .base-slider-controls-left {
 	bottom: 172px !important;
 }
 
