@@ -38,41 +38,7 @@
 
       <div
         class="w-full container mx-auto"
-        x-data="
-          {
-            loading: false
-          }
-        "
-        @search-updated.window="
-          $nextTick(()=>{
-            const queryString = new URLSearchParams(new FormData($refs.search_form)).toString()
-            loading = true;
-            fetch('/search/?' + queryString)
-            .then(response => response.text())
-            .then(data => {
-             let html_div = document.createElement('div');
-             html_div.innerHTML = data;
 
-             let html_dom = html_div.querySelector('#searchProductGrid').innerHTML;
-             document.querySelector('#searchProductGrid').innerHTML = html_dom;
-                document.querySelectorAll('#searchProductGrid .quick_view_btn').forEach((btn,index)=>{
-               btn.addEventListener('click',(e)=>{
-                 let quickViewModal = document.querySelector('#quickView')
-               let product = btn.getAttribute('data-handle')
-               if(product){
-                   quickViewModal.classList.add('quickview_active')
-                   quickView(product)
-               }
-               })
-              })
-               filterButtonClick();
-               searchPage();
-             history.replaceState(null, null, '/search/?' + queryString);
-            })
-            .catch(error => console.log('Error:', error))
-            .finally(() => loading = false)
-          })
-        "
       >
         {% render 'loader' %}
         <form
@@ -146,12 +112,14 @@
               <div class="flex w-full">
                 {% assign hasProducts = false %}
                 {% assign hasArticles = false %}
-
+                {% assign hasPages = false %}
                 {% for item in search.results %}
                   {% if item.object_type == 'article' %}
                     {% assign hasArticles = true %}
                   {% elsif item.object_type == 'product' %}
                     {% assign hasProducts = true %}
+                  {% elsif item.object_type == 'page' %}
+                    {% assign hasPages = true %}
                   {% endif %}
                 {% endfor %}
                 {% capture product_list %}
@@ -181,8 +149,8 @@
 
                   {% if hasArticles %}
                     <h3 class="sm:text-left text-center uppercase font-semibold search_heading">Blog</h3>
-                    
-                    <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
+
+                    <ul class="grid grid-cols-4 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
                       {{ article_list }}
                     </ul>
                   {% endif %}
@@ -218,19 +186,12 @@
                     {% if hasArticles %}
                       <h3 class="sm:text-left text-center uppercase font-semibold search_heading">Blog</h3>
 
-                      <ul class="grid grid-cols-12 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
+                      <ul class="grid grid-cols-4 lg:gap-[30px] sm:gap-12 gap-y-[40px]">
                         {{ article_list }}
                       </ul>
                     {% endif %}
                   </div>
                   <div class="search_pages">
-                    {% assign hasPages = false %}
-                    {% for item in search.results %}
-                      {% if item.object_type == 'page' %}
-                        {% assign hasPages = true %}
-                        {% break %}
-                      {% endif %}
-                    {% endfor %}
                     {% if hasPages %}
                       <h3 class="sm:text-left text-center uppercase font-semibold search_heading">Pages</h3>
                     {% endif %}
@@ -303,6 +264,8 @@
   ]
 }
 {% endschema %}
+<script src="{{ 'main-search-filter.js' | asset_url }}" defer ></script>
+
 <script defer>
   function searchPage() {
     let searchFilterButton = document.querySelector('#search_filter_btn');
