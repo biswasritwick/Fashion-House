@@ -1,51 +1,84 @@
 {%- liquid
   assign collection = block.settings.collection
 -%}
-{%- style -%}
-  #{{ block.id }} .text-btn {
-    {% if block.settings.enable_url ==true %}
-      display: inline-block;
-      cursor: pointer;
-    {% else %}
-      display: none;
-      {% endif %}
-    }
-{%- endstyle -%}
 
-<div class="col-list-innerwrap" id="{{ block.id }}">
-  <div class="collection-block collection-block-{{ block.id }} ">
+{% style %}
+ {% if block.settings.enable_columns == true %}
+  #shopify-block-{{ block.id }}{
+    grid-column: span {{ block.settings.block_columns }} / span {{ block.settings.block_columns }};
+  }
+
+  @media screen and (max-width: 1024px) {
+    #shopify-block-{{ block.id }}{
+      grid-column: span {{ block.settings.tablet_block_columns }} / span {{ block.settings.tablet_block_columns }};
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    #shopify-block-{{ block.id }}{
+      grid-column: span {{ block.settings.mobile_block_columns }} / span {{ block.settings.mobile_block_columns }};
+    }
+  }
+
+  {% endif %}
+{% endstyle %}
+
+<div class="collection-card" id="{{ block.id }}">
+  <div class="collection-block-{{ block.id }}">
     {% content_for 'blocks', closest.collection: collection %}
-    <div class="collections-wrapper">
-      <div class="text-btn {% if settings.enable_animation %}scrollmagic-element-fade-in-up-4{% endif %}">
-        <a rel="nofollow" href="{{ collection.url }}" class="animate-btn">
-          {{ 'cart.collections.general.button' | t }}
-        </a>
-      </div>
-    </div>
   </div>
 </div>
 
 {% schema %}
 {
   "name": "t:section.main-collection-card.name",
-  "class": "col-list-wrap",
   "settings": [
     {
       "type": "collection",
-      "label": "t:blocks.collection-card.settings.collection",
+      "label": "t:section.blocks.collection-card.settings.collection.label",
       "id": "collection"
     },
     {
       "type": "checkbox",
-      "id": "enable_url",
-      "label": "t:blocks.collection-card.settings.enable_url",
-      "default": true
+      "id": "enable_columns",
+      "label": "t:section.blocks.collection-card.settings.enable_columns.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "block_columns",
+      "label": "t:section.blocks.collection-card.settings.block_columns.label",
+      "max": 12,
+      "min": 1,
+      "default": 1,
+      "step": 1,
+      "visible_if": "{{ block.settings.enable_columns == true }}"
+    },
+    {
+      "type": "range",
+      "id": "tablet_block_columns",
+      "label": "t:section.blocks.collection-card.settings.tablet_block_columns.label",
+      "max": 12,
+      "min": 1,
+      "default": 6,
+      "step": 1,
+      "visible_if": "{{ block.settings.enable_columns == true }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_block_columns",
+      "label": "t:section.blocks.collection-card.settings.mobile_block_columns.label",
+      "max": 12,
+      "min": 1,
+      "default": 12,
+      "step": 1,
+      "visible_if": "{{ block.settings.enable_columns == true }}"
     }
   ],
   "blocks": [{ "type": "@theme" }, { "type": "@app" }, { "type": "_collection-description" }],
   "presets": [
     {
-      "name": "t:blocks.collection-card.name",
+      "name": "t:section.blocks.collection-card.name",
       "category": "Collection",
       "blocks": [
         {
