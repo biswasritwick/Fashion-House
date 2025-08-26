@@ -357,6 +357,9 @@
         "flex_direction": "column",
         "enable_margin": true,
         "margin_top": 80,
+        "enable_padding": true,
+        "padding_left": 20,
+        "padding_right": 20,
         "custom_css": ">.flex-media-wrapper{max-height: 500px;margin: 0 auto;top: 50%;}"
       },
       "blocks": {
@@ -382,6 +385,7 @@
                 "block_columns": 6,
                 "enable_tablet_settings": true,
                 "tablet_block_columns": 12,
+                "custom_css": " @media screen and (max-width: 640px) { >.flex-content.container{ gap:20px !important;} }"
               },
               "blocks": {
                 "heading": {
@@ -465,6 +469,7 @@
                 "align_items": "flex-start",
                 "enable_tablet_settings": true,
                 "tablet_block_columns": 12,
+                "custom_css": " @media screen and (max-width: 640px) { >.flex-content.container{ gap:20px !important;} }"
               },
               "blocks": {
                 "heading": {
@@ -533,7 +538,7 @@
             "columns_number": 12,
             "gapX": 50,
             "gapY": 70,
-            "custom_css": "@media screen and (max-width: 1024px) {  margin: 30px 0px 0px 0px !important;  >.flex-content.container>*:nth-child(1){ order:2 } >.flex-content.container>*:nth-child(1){ order:1 } } @media screen and (max-width: 640px) {}"
+            "custom_css": "@media screen and (max-width: 1024px) {  margin: 30px 0px 0px 0px !important;  >.flex-content.container>*:nth-child(1){ order:2 } >.flex-content.container>*:nth-child(1){ order:1 } } @media screen and (max-width: 640px) { >.flex-content.container{ gap:20px !important;} }"
           },
           "blocks": {
             "card_details": {
@@ -547,6 +552,7 @@
                 "align_items": "flex-start",
                 "enable_tablet_settings": true,
                 "tablet_block_columns": 12,
+                "custom_css": " @media screen and (max-width: 640px) { >.flex-content.container{ gap:20px !important;} }"
               },
               "blocks": {
                 "heading": {
@@ -996,7 +1002,10 @@
             "enable_tablet_settings": true,
             "tablet_block_columns": 12,
             "sticky_top_margin": 200,
-            "gap": 40
+            "gap": 40,
+            "enable_padding": true,
+            "padding_left": 20,
+            "padding_right": 20
           },
           "blocks": {
             "heading": {
@@ -1047,6 +1056,7 @@
         "padding_top": 0,
         "width": "container-fluid",
         "padding_bottom": 0,
+        "custom_css": " @media screen and (max-width: 640px) { slide-show .swiper-wrapper .swiper-slide>*{ min-height:400px !important; } }"
       },
       "blocks": {
         "slide-show": {
@@ -1098,7 +1108,9 @@
                     "font_size": "var(--h4-font-size)",
                     "text_alignment": "center",
                     "enable_tablet_settings": true,
-                    "tablet_max_width": 70
+                    "tablet_max_width": 70,
+                    "enable_mobile_settings": true,
+                    "tablet_mobile_width": 65
                   }
                 },
               },
@@ -1142,7 +1154,9 @@
                     "font_size": "var(--h4-font-size)",
                     "text_alignment": "center",
                     "enable_tablet_settings": true,
-                    "tablet_max_width": 70
+                    "tablet_max_width": 70,
+                    "enable_mobile_settings": true,
+                    "tablet_mobile_width": 65
                   }
                 },
               },
@@ -1172,6 +1186,9 @@
         "enable_margin": true,
         "margin_top": 60,
         "margin_bottom": 100,
+        "enable_padding": true,
+        "padding_left": 20,
+        "padding_right": 20
       },
       "blocks": {
         "image_Wraper": {
