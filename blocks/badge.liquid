@@ -97,52 +97,52 @@
 </div>
 {% schema %}
 {
-  "name": "badge",
+  "name": "t:blocks.badge.label",
   "settings": [
     {
       "type": "image_picker",
       "id": "back_image",
-      "label": "Background Image"
+      "label": "t:blocks.badge.settings.back_image.label"
     },
     {
       "type": "image_picker",
       "id": "middle_image",
-      "label": "Middle Image"
+      "label": "t:blocks.badge.settings.middle_image.label"
     },
     {
       "type": "checkbox",
       "id": "enabe_href",
-      "label": "t:blocks.icon.settings.enable_href.label",
+      "label": "t:blocks.badge.settings.enabe_href.label",
       "default": false
     },
     {
       "type": "text",
       "id": "link_href",
-      "label": "t:blocks.icon.settings.link_href.label",
+      "label": "t:blocks.badge.settings.link_href.label",
       "visible_if": "{{ block.settings.enabe_href == true }}"
     },
     {
       "type": "text",
       "id": "rotate_text",
-      "label": " Text",
+      "label": "t:blocks.badge.settings.rotate_text.label",
       "default": "beauty and touch of nature * solace,"
     },
     {
       "type": "checkbox",
       "id": "animation_text",
-      "label": "Animation Text",
+      "label": "t:blocks.badge.settings.animation_text.label",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "enable_custom_width",
-      "label": "t:blocks.icon.settings.enable_custom_height.label",
+      "label": "t:blocks.badge.settings.enable_custom_width.label",
       "default": false
     },
     {
       "type": "range",
       "id": "custom_width",
-      "label": "t:blocks.icon.settings.custom_width.label",
+      "label": "t:blocks.badge.settings.custom_width.label",
       "default": 100,
       "min": 0,
       "max": 100,
@@ -153,13 +153,13 @@
     {
       "type": "checkbox",
       "id": "enable_custom_height",
-      "label": "t:blocks.icon.settings.enable_custom_height.label",
+      "label": "t:blocks.badge.settings.enable_custom_height.label",
       "default": false
     },
     {
       "type": "range",
       "id": "max_height",
-      "label": "t:blocks.icon.settings.max_height.label",
+      "label": "t:blocks.badge.settings.max_height.label",
       "default": 1000,
       "min": 0,
       "max": 2000,
@@ -169,45 +169,45 @@
     {
       "type": "select",
       "id": "position",
-      "label": "t:blocks.icon.settings.position.label",
+      "label": "t:blocks.badge.settings.position.label",
       "default": "relative",
       "options": [
-        { "value": "relative", "label": "t:blocks.icon.settings.position.options.relative" },
-        { "value": "absolute", "label": "t:blocks.icon.settings.position.options.absolute" }
+        { "value": "relative", "label": "t:blocks.badge.settings.position.options.relative" },
+        { "value": "absolute", "label": "t:blocks.badge.settings.position.options.absolute" }
       ]
     },
     {
       "type": "checkbox",
       "id": "center_align",
-      "label": "t:blocks.icon.settings.center_align.label",
+      "label": "t:blocks.badge.settings.center_align.label",
       "default": false,
       "visible_if": "{{ block.settings.position == 'absolute' }}"
     },
     {
       "type": "text",
       "id": "top",
-      "label": "t:blocks.icon.settings.top.label",
+      "label": "t:blocks.badge.settings.top.label",
       "default": "auto",
       "visible_if": "{{ block.settings.position == 'absolute' }}"
     },
     {
       "type": "text",
       "id": "bottom",
-      "label": "t:blocks.icon.settings.bottom.label",
+      "label": "t:blocks.badge.settings.bottom.label",
       "default": "auto",
       "visible_if": "{{ block.settings.position == 'absolute' }}"
     },
     {
       "type": "text",
       "id": "left",
-      "label": "t:blocks.icon.settings.left.label",
+      "label": "t:blocks.badge.settings.left.label",
       "default": "auto",
       "visible_if": "{{ block.settings.position == 'absolute' }}"
     },
     {
       "type": "text",
       "id": "right",
-      "label": "t:blocks.icon.settings.right.label",
+      "label": "t:blocks.badge.settings.right.label",
       "default": "auto",
       "visible_if": "{{ block.settings.position == 'absolute' }}"
     },
@@ -215,7 +215,7 @@
   ],
   "presets": [
     {
-      "name": "badge",
+      "name": "t:blocks.badge.label",
       "settings": {}
     }
   ]

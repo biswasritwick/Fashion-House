@@ -140,7 +140,7 @@
 
 {% schema %}
 {
-  "name": "t:section.home-blog.name",
+  "name": "t:blocks.home-blog-new.name",
 
   "settings": [
     {
@@ -150,7 +150,7 @@
       "min": 0,
       "step": 10,
       "default": 0,
-      "label": "t:section.home-blog.settings.section_margin_top"
+      "label": "t:blocks.home-blog-new.settings.section_margin_top.label"
     },
     {
       "type": "range",
@@ -159,23 +159,23 @@
       "min": 0,
       "step": 10,
       "default": 0,
-      "label": "t:section.home-blog.settings.section_margin_bottom"
+      "label": "t:blocks.home-blog-new.settings.section_margin_bottom.label"
     },
 
     {
       "type": "image_picker",
       "id": "bg_image",
-      "label": "t:section.home-blog.settings.bg_image"
+      "label": "t:blocks.home-blog-new.settings.bg_image.label"
     },
     {
       "type": "blog",
       "id": "featured_blog",
-      "label": "t:section.home-blog.settings.featured_blog"
+      "label": "t:blocks.home-blog-new.settings.featured_blog.label"
     },
     {
       "type": "range",
       "id": "post_row_limit",
-      "label": "t:section.home-blog.settings.post_row_limit",
+      "label": "t:blocks.home-blog-new.settings.post_row_limit.label",
       "min": 0,
       "max": 2,
       "step": 1,
@@ -185,14 +185,14 @@
     {
       "type": "select",
       "id": "content_align",
-      "label": "t:section.home-blog.settings.content_align.label",
+      "label": "t:blocks.home-blog-new.settings.content_align.label",
       "options": [
         {
-          "label": "t:section.home-blog.settings.content_align.options.left",
+          "label": "t:blocks.home-blog-new.settings.content_align.options.left",
           "value": "left"
         },
         {
-          "label": "t:section.home-blog.settings.content_align.options.right",
+          "label": "t:blocks.home-blog-new.settings.content_align.options.right",
           "value": "right"
         }
       ],
@@ -204,25 +204,25 @@
       "options": [
         {
           "value": "grid",
-          "label": "t:section.home-blog.settings.slider_or_grid.options.grid"
+          "label": "t:blocks.home-blog-new.settings.slider_or_grid.options.grid"
         },
         {
           "value": "slider",
-          "label": "t:section.home-blog.settings.slider_or_grid.options.slider"
+          "label": "t:blocks.home-blog-new.settings.slider_or_grid.options.slider"
         }
       ],
-      "label": "t:section.home-blog.settings.slider_or_grid.label"
+      "label": "t:blocks.home-blog-new.settings.slider_or_grid.label"
     },
       {
       "type": "checkbox",
       "id": "enable_columns",
-      "label": "t:blocks.container.settings.enable_columns.label",
+      "label": "t:blocks.home-blog-new.settings.enable_columns.label",
       "default": false
     },
     {
       "type": "range",
       "id": "block_columns",
-      "label": "t:blocks.container.settings.block_columns.label",
+      "label": "t:blocks.home-blog-new.settings.block_columns.label",
       "max": 12,
       "min": 1,
       "default": 12,
@@ -236,7 +236,7 @@
       "max": 20,
       "step": 1,
       "default": 9,
-      "label": "t:section.home-blog.settings.item_limit",
+      "label": "t:blocks.home-blog-new.settings.product_limit.label",
       "visible_if": "{{ block.settings.slider_or_grid == 'grid' }}"
     },
 
@@ -244,19 +244,19 @@
       "type": "color",
       "id": "content_color",
       "default": "#fff",
-      "label": "t:section.home-blog.settings.content_color"
+      "label": "t:blocks.home-blog-new.settings.content_color.label"
     },
         {
       "type": "checkbox",
       "id": "autoplay",
-      "label": "t:sections.slideshow.autoplay.label",
+      "label": "t:blocks.home-blog-new.settings.autoplay.label",
       "default": false,
       "visible_if": "{{ block.settings.slider_or_grid == 'slider' }}"
     },
     {
       "type": "range",
       "id": "autoplay_delay",
-      "label": "t:sections.slideshow.autoplay_delay.label",
+      "label": "t:blocks.home-blog-new.settings.autoplay_delay.label",
       "max": 6000,
       "min": 0,
       "step": 200,
@@ -267,7 +267,7 @@
     {
       "type": "range",
       "id": "speed",
-      "label": "t:sections.slideshow.speed.label",
+      "label": "t:blocks.home-blog-new.settings.speed.label",
       "max": 5000,
       "min": 0,
       "step": 200,
@@ -278,7 +278,7 @@
     {
       "type": "range",
       "id": "space_between",
-      "label": "t:sections.slideshow.space_between.label",
+      "label": "t:blocks.home-blog-new.settings.space_between.label",
       "max": 100,
       "min": 0,
       "step": 10,
@@ -289,7 +289,7 @@
     {
       "type": "range",
       "id": "slides_per_view",
-      "label": "t:sections.slideshow.slides_per_view.label",
+      "label": "t:blocks.home-blog-new.settings.slides_per_view.label",
       "max": 6,
       "min": 1,
       "step": 1,
@@ -299,22 +299,22 @@
     {
       "type": "checkbox",
       "id": "customize_breakpoints",
-      "label": "t:sections.slideshow.customize_breakpoints.label",
+      "label": "t:blocks.home-blog-new.settings.customize_breakpoints.label",
       "default": false,
       "visible_if": "{{ block.settings.slider_or_grid == 'slider' }}"
     },
     {
       "type": "select",
       "id": "slides_per_view_mobile",
-      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label",
+      "label": "t:blocks.home-blog-new.settings.slides_per_view_mobile.label",
       "options": [
         {
           "value": "1",
-          "label": "1"
+          "label": "t:blocks.home-blog-new.settings.slides_per_view_mobile.options.1"
         },
         {
           "value": "2",
-          "label": "2"
+          "label": "t:blocks.home-blog-new.settings.slides_per_view_mobile.options.2"
         }
       ],
       "default": "1",
@@ -323,19 +323,19 @@
     {
       "type": "select",
       "id": "slides_per_view_tablet",
-      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label2",
+      "label": "t:blocks.home-blog-new.settings.slides_per_view_tablet.name",
       "options": [
         {
           "value": "1",
-          "label": "1"
+          "label": "t:blocks.home-blog-new.settings.slides_per_view_tablet.settings.1"
         },
         {
           "value": "2",
-          "label": "2"
+          "label": "t:blocks.home-blog-new.settings.slides_per_view_tablet.settings.2"
         },
         {
           "value": "3",
-          "label": "3"
+          "label": "t:blocks.home-blog-new.settings.slides_per_view_tablet.settings.3"
         }
       ],
       "default": "2",
@@ -344,31 +344,31 @@
     {
       "type": "select",
       "id": "slides_per_view_desktop",
-      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label3",
+      "label": "t:blocks.home-blog-new.settings.slides_per_view_desktop.name",
       "options": [
         {
           "value": "1",
-          "label": "1"
+          "label": "t:blocks.home-blog-new.settings.slides_per_view_desktop.settings.1"
         },
         {
           "value": "2",
-          "label": "2"
+          "label": "t:blocks.home-blog-new.settings.slides_per_view_desktop.settings.2"
         },
         {
           "value": "3",
-          "label": "3"
+          "label": "t:blocks.home-blog-new.settings.slides_per_view_desktop.settings.3"
         },
         {
           "value": "4",
-          "label": "4"
+          "label": "t:blocks.home-blog-new.settings.slides_per_view_desktop.settings.4"
         },
         {
           "value": "5",
-          "label": "5"
+          "label": "t:blocks.home-blog-new.settings.slides_per_view_desktop.settings.5"
         },
         {
           "value": "6",
-          "label": "6"
+          "label": "t:blocks.home-blog-new.settings.slides_per_view_desktop.settings.6"
         }
       ],
       "default": "3",
@@ -377,59 +377,59 @@
     {
       "type": "checkbox",
       "id": "slider_loop",
-      "label": "t:sections.slideshow.slider_loop.label",
+      "label": "t:blocks.home-blog-new.settings.slider_loop.name",
       "default": false,
       "visible_if": "{{ block.settings.slider_or_grid == 'slider' }}"
     },
     {
       "type": "checkbox",
       "id": "show_nav",
-      "label": "t:sections.slideshow.show_nav.label",
+      "label": "t:blocks.home-blog-new.settings.show_nav.name",
       "default": true,
       "visible_if": "{{ block.settings.slider_or_grid == 'slider' }}"
     },
     {
       "type": "color",
       "id": "swiper_color",
-      "label": "t:sections.slideshow.swiper_color.label",
+      "label": "t:blocks.home-blog-new.settings.swiper_color.name",
       "default": "#000",
       "visible_if": "{{ block.settings.slider_or_grid == 'slider' and section.settings.show_nav == true }}"
     },
     {
       "type": "color",
       "id": "swiper_accent",
-      "label": "t:sections.slideshow.swiper_accent.label",
+      "label": "t:blocks.home-blog-new.settings.swiper_accent.name",
       "default": "#fff",
       "visible_if": "{{ block.settings.slider_or_grid == 'slider' and section.settings.show_pagi == true or section.settings.show_nav == true }}"
     },
     {
       "type": "checkbox",
       "id": "show_pagi",
-      "label": "t:sections.slideshow.show_pagi.label",
+      "label": "t:blocks.home-blog-new.settings.show_pagi.name",
       "default": true,
       "visible_if": "{{ block.settings.slider_or_grid == 'slider' }}"
     },
     {
       "type": "select",
       "id": "slider_pagination_type",
-      "label": "t:sections.slideshow.slider_pagination_type.label",
+      "label": "t:blocks.home-blog-new.settings.slider_pagination_type.name",
       "default": "bullets",
       "options": [
         {
           "value": "bullets",
-          "label": "t:sections.slideshow.slider_pagination_type.option_1"
+          "label": "t:blocks.home-blog-new.settings.slider_pagination_type.options.bullets"
         },
         {
           "value": "fraction",
-          "label": "t:sections.slideshow.slider_pagination_type.option_2"
+          "label": "t:blocks.home-blog-new.settings.slider_pagination_type.options.fraction"
         },
         {
           "value": "progressbar",
-          "label": "t:sections.slideshow.slider_pagination_type.option_3"
+          "label": "t:blocks.home-blog-new.settings.slider_pagination_type.options.progressbar"
         },
         {
           "value": "none",
-          "label": "t:sections.slideshow.slider_pagination_type.option_4"
+          "label": "t:blocks.home-blog-new.settings.slider_pagination_type.options.none"
         }
       ],
       "visible_if": "{{ block.settings.slider_or_grid == 'slider' and section.settings.show_pagi == true }}"
@@ -437,21 +437,21 @@
     {
       "type": "checkbox",
       "id": "scroll_animation",
-      "label": "t:sections.slideshow.scroll_animation.label",
+      "label": "t:blocks.home-blog-new.settings.scroll_animation.name",
       "default": false,
       "visible_if": "{{ block.settings.slider_or_grid == 'slider' }}"
     },
       {
       "type": "checkbox",
       "id": "enable_tablet_settings",
-      "label": "t:blocks.container.settings.enable_tablet_settings.label",
+      "label": "t:blocks.home-blog-new.settings.enable_tablet_settings.name",
       "default": false,
       "visible_if": "{{ block.settings.enable_columns == true  }}"
     },
     {
       "type": "range",
       "id": "tablet_block_columns",
-      "label": "t:blocks.container.settings.tablet_block_columns.label",
+      "label": "t:blocks.home-blog-new.settings.tablet_block_columns.name",
       "max": 12,
       "min": 1,
       "default": 12,
@@ -462,14 +462,14 @@
     {
       "type": "checkbox",
       "id": "enable_mobile_settings",
-      "label": "t:blocks.container.settings.enable_mobile_settings.label",
+      "label": "t:blocks.home-blog-new.settings.enable_mobile_settings.name",
       "default": false,
       "visible_if": "{{ block.settings.enable_columns == true  }}"
     },
     {
       "type": "range",
       "id": "mobile_block_columns",
-      "label": "t:blocks.container.settings.tablet_block_columns.label2",
+      "label": "t:blocks.home-blog-new.settings.mobile_block_columns.name",
       "max": 12,
       "min": 1,
       "default": 12,
@@ -481,7 +481,7 @@
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
   "presets": [
     {
-      "name": "t:section.home-blog.presets.name",
+      "name": "t:blocks.home-blog-new.name",
     }
   ]
 }

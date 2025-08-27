@@ -56,33 +56,33 @@
 </div>
 {% schema %}
 {
-  "name": "social icon",
+  "name": "t:blocks.social-menu.name",
   "settings": [
     {
       "type": "richtext",
       "id": "footer_menu_title",
-      "label": "t:blocks.footer.collection_menu.settings.menu_title"
+      "label": "t:blocks.social-menu.settings.footer_menu_title.label"
     },
     {
       "type": "select",
       "id": "flex_direction",
-      "label": "Flex direction",
+      "label": "t:blocks.social-menu.settings.flex_direction.label",
       "default": "row",
       "options": [
         {
-          "label": "Column",
+          "label": "t:blocks.social-menu.settings.flex_direction.options.column",
           "value": "column"
         },
         {
-          "label": "Column reverse",
+          "label": "t:blocks.social-menu.settings.flex_direction.options.column-reverse",
           "value": "column-reverse"
         },
         {
-          "label": "Row",
+          "label": "t:blocks.social-menu.settings.flex_direction.options.row",
           "value": "row"
         },
         {
-          "label": "Row reverse",
+          "label": "t:blocks.social-menu.settings.flex_direction.options.row-reverse",
           "value": "row-reverse"
         }
       ]
@@ -90,7 +90,7 @@
     {
       "type": "range",
       "id": "gap",
-      "label": "Gap",
+      "label": "t:blocks.social-menu.settings.gap.label",
       "max": 120,
       "min": 0,
       "step": 2,
@@ -98,18 +98,18 @@
     },
     {
       "type": "header",
-      "content": "Icon settings"
+      "content": "t:blocks.header.icon"
     },
     {
       "type": "checkbox",
       "id": "enable_icons",
-      "label": "Enable icons",
+      "label": "t:blocks.social-menu.settings.enable_icons.label",
       "default": true
     },
     {
       "type": "range",
       "id": "icon_size",
-      "label": "Icon size",
+      "label": "t:blocks.social-menu.settings.icon_size.label",
       "max": 60,
       "min": 16,
       "step": 2,
@@ -118,13 +118,13 @@
     {
       "type": "color",
       "id": "icon_color",
-      "label": "Image color",
+      "label": "t:blocks.social-menu.settings.icon_color.label",
       "default":"#FFFFFF"
     }
   ],
   "presets": [
     {
-      "name": "social icon",
+      "name": "t:blocks.social-menu.name",
       "category": "General"
     }
   ]

@@ -265,32 +265,10 @@
 }
 {% endschema %}
 <script src="{{ 'main-search-filter.js' | asset_url }}" defer ></script>
-
-<script defer>
-  function searchPage() {
-    let searchFilterButton = document.querySelector('#search_filter_btn');
-    if (searchFilterButton) {
-      let searchGrid = document.querySelector('.search-grid');
-      let searchSection = document.querySelector('#search-listing');
-      let searchSidebar = document.querySelector('.search_filter_modal');
-      searchFilterButton.addEventListener('click', (e) => {
-        searchSidebar.classList.add('modal-active');
-        searchFilterButton.classList.add('hide');
-        searchGrid.classList.add('borderActive');
-      });
-      let closeBtn = searchSidebar.querySelector('.close-sidebar');
-      closeBtn.addEventListener('click', (e) => {
-        searchSidebar.classList.remove('modal-active');
-        searchFilterButton.classList.remove('hide');
-        searchGrid.classList.remove('borderActive');
-      });
-      window.addEventListener('keyup', (e) => {
-        if (e.key == 'Escape') {
-          searchSidebar.classList.remove('modal-active');
-        }
-      });
-      let filterSummary = document.querySelectorAll('#search_filters summary');
-    }
-  }
-  searchPage();
-</script>
+<search-filter-toggle
+  data-button="#search_filter_btn"
+  data-sidebar=".search_filter_modal"
+  data-close=".close-sidebar"
+  data-grid=".search-grid">
+</search-filter-toggle>
+<script src="{{ 'main-search-modal.js' | asset_url }}" defer ></script>

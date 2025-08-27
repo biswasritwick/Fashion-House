@@ -1,102 +1,102 @@
 {% style %}
-    #{{ block.id }}{
-        display:flex;
-        flex-direction:row;
-        flex-wrap:wrap;
-        gap:{{ block.settings.gap }}px;,
-        justify-content:{{ block.settings.align_items }};
-    }
+  #{{ block.id }}{
+      display:flex;
+      flex-direction:row;
+      flex-wrap:wrap;
+      gap:{{ block.settings.gap }}px;,
+      justify-content:{{ block.settings.align_items }};
+  }
 
-    #{{ block.id }} .rating > *{
-        width:{{ block.settings.icon_size }}px;
-         height:{{ block.settings.icon_size }}px;
-    }
-    #{{ block.id }} .rating svg path{
-        fill:transparent !important; 
-        stroke:{{ block.settings.icon_color }};        
-       }
-       #{{ block.id }} .rating.rating_active svg path{
-        fill:{{ block.settings.icon_color }} !important;       
-       }
+  #{{ block.id }} .rating > *{
+      width:{{ block.settings.icon_size }}px;
+       height:{{ block.settings.icon_size }}px;
+  }
+  #{{ block.id }} .rating svg path{
+      fill:transparent !important;
+      stroke:{{ block.settings.icon_color }};
+     }
+     #{{ block.id }} .rating.rating_active svg path{
+      fill:{{ block.settings.icon_color }} !important;
+     }
 {% endstyle %}
 
 <div class="rating_main" id="{{ block.id }}">
   {% for i in (1..5) %}
     <span class="rating {% if i <= block.settings.rating %}rating_active{% endif %}">
-        {{ block.settings.rating_icon }}
+      {{ block.settings.rating_icon }}
     </span>
   {% endfor %}
 </div>
 {% schema %}
 {
-    "name": "Rating",
-    "settings": [
+  "name": "t:blocks.rating.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "rating",
+      "label": "t:blocks.rating.settings.rating.label",
+      "default": 5,
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "type": "html",
+      "id": "rating_icon",
+      "label": "t:blocks.rating.settings.rating_icon.label",
+      "info": "Provide svg code for your custom icon",
+      "default": "<svg width='25' height='24' viewBox='0 0 25 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M11.701 3.52654C12.0548 2.74035 13.1711 2.74035 13.5249 3.52653L15.4245 7.74809C15.5682 8.06731 15.8683 8.28818 16.2158 8.33042L20.7605 8.88291C21.6005 8.98502 21.9419 10.0192 21.3278 10.6013L17.9347 13.8181C17.6867 14.0532 17.5759 14.3987 17.641 14.7342L18.5368 19.3549C18.6998 20.1953 17.8 20.8386 17.0574 20.4126L13.1106 18.1481C12.8024 17.9712 12.4235 17.9712 12.1153 18.1481L8.16847 20.4126C7.42589 20.8386 6.52614 20.1953 6.68909 19.3549L7.58493 14.7342C7.64998 14.3987 7.53919 14.0532 7.29115 13.8181L3.89745 10.6014C3.28331 10.0193 3.62472 8.98501 4.46472 8.88291L9.01011 8.33041C9.35761 8.28817 9.65772 8.0673 9.80137 7.74808L11.701 3.52654Z' stroke='#FCCB00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:blocks.rating.settings.gap.label",
+      "max": 100,
+      "min": 0,
+      "step": 2,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "align_items",
+      "label": "t:blocks.rating.settings.align_items.label",
+      "options": [
         {
-            "type": "range",
-            "id": "rating",
-            "label": "Rating",
-            "default": 5,
-            "min": 1,
-            "max": 5,
-            "step": 1                    
+          "label": "t:blocks.rating.settings.align_items.options.flex-start",
+          "value": "flex-start"
         },
         {
-            "type": "html",
-            "id":"rating_icon",
-            "label": "Rating Icon",
-            "info": "Provide svg code for your custom icon",
-            "default":"<svg width='25' height='24' viewBox='0 0 25 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M11.701 3.52654C12.0548 2.74035 13.1711 2.74035 13.5249 3.52653L15.4245 7.74809C15.5682 8.06731 15.8683 8.28818 16.2158 8.33042L20.7605 8.88291C21.6005 8.98502 21.9419 10.0192 21.3278 10.6013L17.9347 13.8181C17.6867 14.0532 17.5759 14.3987 17.641 14.7342L18.5368 19.3549C18.6998 20.1953 17.8 20.8386 17.0574 20.4126L13.1106 18.1481C12.8024 17.9712 12.4235 17.9712 12.1153 18.1481L8.16847 20.4126C7.42589 20.8386 6.52614 20.1953 6.68909 19.3549L7.58493 14.7342C7.64998 14.3987 7.53919 14.0532 7.29115 13.8181L3.89745 10.6014C3.28331 10.0193 3.62472 8.98501 4.46472 8.88291L9.01011 8.33041C9.35761 8.28817 9.65772 8.0673 9.80137 7.74808L11.701 3.52654Z' stroke='#FCCB00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
-        },      
-        {
-            "type": "range",
-            "id": "gap",
-            "label": "Gap",
-            "max": 100,
-            "min": 0,
-            "step": 2,
-            "default": 8,
-            "unit": "px"
+          "label": "t:blocks.rating.settings.align_items.options.flex-end",
+          "value": "flex-end"
         },
         {
-            "type": "select",
-            "id": "align_items",
-            "label": "Align Items",
-            "options": [
-                {
-                    "label": "Left",
-                    "value": "flex-start"
-                },
-                {
-                    "label": "Right",
-                    "value": "flex-end"
-                },
-                {
-                    "label": "Center",
-                    "value": "center"
-                }
-            ],
-            "default":"center"
-        },
-        {
-            "type": "header",
-            "content": "Icon styling"
-        },
-          {
-            "type": "range",
-            "id": "icon_size",
-            "label": "Icon Size",
-            "max": 200,
-            "min": 0,
-            "step": 4,
-            "default": 16,
-            "unit": "px"
-        },
-        {
-            "type": "color",
-            "id": "icon_color",
-            "label": "Icon color",
-            "default":"#042f2e"
+          "label": "t:blocks.rating.settings.align_items.options.center",
+          "value": "center"
         }
-        ]
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.header.icon-styling"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "t:blocks.rating.settings.icon_size.label",
+      "max": 200,
+      "min": 0,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "t:blocks.rating.settings.icon_color.label",
+      "default": "#042f2e"
+    }
+  ]
 }
 {% endschema %}

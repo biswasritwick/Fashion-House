@@ -74,23 +74,23 @@
 
 {% schema %}
 {
-  "name": "t:blocks.buy-buttons.name",
+  "name": "t:blocks._buy-buttons.name",
   "settings": [
     {
       "type": "product",
       "id": "product",
-      "label": "t:blocks.buy-buttons.settings.product"
+      "label": "t:blocks._buy-buttons.settings.product.label"
     },
     {
       "type": "checkbox",
       "id": "gift_card_recipient",
-      "label": "t:sections.product-information.blocks.payment.settings.gift_card_recipient.label",
+      "label": "t:blocks._buy-buttons.settings.gift_card_recipient.label",
       "default": true
     }
   ],
   "presets": [
     {
-      "name": "t:blocks.buy-buttons.name",
+      "name": "t:blocks._buy-buttons.name",
       "category": "Product",
       "settings": {
         "product": "{{ closest.product }}",

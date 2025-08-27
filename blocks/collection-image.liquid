@@ -128,72 +128,72 @@
 
 {% schema %}
 {
-  "name": "t:section.blocks.collection-image.name",
+  "name": "t:blocks.collection-image.name",
   "class": "img-box",
   "settings": [
     {
       "type": "collection",
-      "label": "t:section.blocks.collection-image.settings.collection.label",
+      "label": "t:blocks.collection-image.settings.collection.label",
       "id": "collection"
     },
     {
       "type": "select",
       "id": "height",
-      "label": "t:section.blocks.collection-image.settings.height.label",
+      "label": "t:blocks.collection-image.settings.height.label",
       "options": [
-        { "label": "t:section.blocks.collection-image.settings.height.options.300px", "value": "250px" },
-        { "label": "t:section.blocks.collection-image.settings.height.options.550px", "value": "550px" },
-        { "label": "t:section.blocks.collection-image.settings.height.options.680px", "value": "680px" }
+        { "label": "t:blocks.collection-image.settings.height.options.250px", "value": "250px" },
+        { "label": "t:blocks.collection-image.settings.height.options.550px", "value": "550px" },
+        { "label": "t:blocks.collection-image.settings.height.options.680px", "value": "680px" }
       ],
       "default": "250px"
     },
     {
       "type": "checkbox",
       "id": "enable_image_content",
-      "label": "t:section.blocks.collection-image.settings.enable_image_content.label",
+      "label": "t:blocks.collection-image.settings.enable_image_content.label",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "enable_hover_content",
-      "label": "t:section.blocks.collection-image.settings.enable_hover_content.label",
+      "label": "t:blocks.collection-image.settings.enable_hover_content.label",
       "default": false,
       "visible_if": "{{ block.settings.enable_image_content == true }}"
     },
     {
       "type": "checkbox",
       "id": "enable_url",
-      "label": "t:section.blocks.collection-image.settings.enable_url.label",
+      "label": "t:blocks.collection-image.settings.enable_url.label",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "enable_custom_image",
-      "label": "t:section.blocks.collection-image.settings.enable_custom_image.label",
+      "label": "t:blocks.collection-image.settings.enable_custom_image.label",
       "default": false
     },
     {
       "type": "select",
       "id": "hover_effect",
-      "label": "Hover Effect",
+      "label": "t:blocks.collection-image.settings.hover_effect.label",
       "options": [
-        { "value": "arch", "label": "Grey on Hover" },
-        { "value": "zoom", "label": "Zoom" },
-        { "value": "carcul", "label": "Circle Radius" },
-        { "value": "carcul_color", "label": "Circle Grey" },
-        { "value": "carcul_blur", "label": "Circle Blur" }
+        { "value": "arch", "label": "t:blocks.collection-image.settings.hover_effect.options.arch" },
+        { "value": "zoom", "label": "t:blocks.collection-image.settings.hover_effect.options.zoom" },
+        { "value": "carcul", "label": "t:blocks.collection-image.settings.hover_effect.options.carcul" },
+        { "value": "carcul_color", "label": "t:blocks.collection-image.settings.hover_effect.options.carcul_color" },
+        { "value": "carcul_blur", "label": "t:blocks.collection-image.settings.hover_effect.options.carcul_blur" }
       ],
       "default": "arch"
     },
     {
       "type": "image_picker",
       "id": "featured_image",
-      "label": "t:section.blocks.collection-image.settings.featured_image.label"
+      "label": "t:blocks.collection-image.settings.featured_image.label"
     }
   ],
   "presets": [
     {
-      "name": "t:section.blocks.collection-image.name",
+      "name": "t:blocks.collection-image.name",
       "category": "Collection",
       "settings": {}
     }

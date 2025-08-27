@@ -139,12 +139,12 @@
 </div>
 {% schema %}
 {
-  "name": "Product Image",
+  "name": "t:blocks.Product-Image.name",
   "settings": [
     {
       "type": "product",
       "id": "product",
-      "label": "t:blocks._product-description.settings.product"
+      "label": "t:blocks.Product-Image.settings.product.label"
     },
     {
       "type": "checkbox",
@@ -156,26 +156,26 @@
     {
       "type": "select",
       "id": "product_card_style",
-      "label": "Product Card Style",
+      "label": "t:blocks.Product-Image.settings.product_card_style.label",
       "default": "slider",
       "options": [
         {
           "value": "slider",
-          "label": "Slider"
+          "label": "t:blocks.Product-Image.settings.product_card_style.options.slider"
         },
         {
           "value": "hover",
-          "label": "Hover Effect"
+          "label": "t:blocks.Product-Image.settings.product_card_style.options.hover"
         },
         {
           "value": "default",
-          "label": "Default"
+          "label": "t:blocks.Product-Image.settings.product_card_style.options.default"
         }
       ]
     },
     {
       "type": "header",
-      "content": "Image Settings"
+      "content": "t:blocks.header.image"
     },
     {
       "type": "select",
@@ -258,14 +258,14 @@
     {
       "type": "checkbox",
       "id": "autoplay",
-      "label": "t:sections.slideshow.autoplay.label",
+      "label": "t:blocks.Product-Image.settings.autoplay.label",
       "default": false,
       "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
     },
     {
       "type": "range",
       "id": "autoplay_delay",
-      "label": "t:sections.slideshow.autoplay_delay.label",
+      "label": "t:blocks.Product-Image.settings.autoplay_delay.label",
       "max": 6000,
       "min": 0,
       "step": 200,
@@ -276,7 +276,7 @@
     {
       "type": "range",
       "id": "speed",
-      "label": "t:sections.slideshow.speed.label",
+      "label": "t:blocks.Product-Image.settings.speed.label",
       "max": 5000,
       "min": 0,
       "step": 200,
@@ -288,7 +288,7 @@
     {
       "type": "range",
       "id": "space_between",
-      "label": "t:sections.slideshow.space_between.label",
+      "label": "t:blocks.Product-Image.settings.space_between.label",
       "max": 100,
       "min": 0,
       "step": 10,
@@ -299,7 +299,7 @@
     {
       "type": "range",
       "id": "slides_per_view",
-      "label": "t:sections.slideshow.slides_per_view.label",
+      "label": "t:blocks.Product-Image.settings.slides_per_view.label",
       "max": 6,
       "min": 1,
       "step": 1,
@@ -309,22 +309,22 @@
     {
       "type": "checkbox",
       "id": "customize_breakpoints",
-      "label": "t:sections.slideshow.customize_breakpoints.label",
+      "label": "t:blocks.Product-Image.settings.customize_breakpoints.label",
       "default": false,
       "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
     },
     {
       "type": "select",
       "id": "slides_per_view_mobile",
-      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label",
+      "label": "t:blocks.Product-Image.settings.slides_per_view_mobile.label",
       "options": [
         {
           "value": "1",
-          "label": "1"
+          "label": "t:blocks.Product-Image.settings.slides_per_view_mobile.options.1"
         },
         {
           "value": "2",
-          "label": "2"
+          "label": "t:blocks.Product-Image.settings.slides_per_view_mobile.options.2"
         }
       ],
       "default": "1",
@@ -333,19 +333,19 @@
     {
       "type": "select",
       "id": "slides_per_view_tablet",
-      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label2",
+      "label": "t:blocks.Product-Image.settings.slides_per_view_tablet.label",
       "options": [
         {
           "value": "1",
-          "label": "1"
+          "label": "t:blocks.Product-Image.settings.slides_per_view_tablet.options.1"
         },
         {
           "value": "2",
-          "label": "2"
+          "label": "t:blocks.Product-Image.settings.slides_per_view_tablet.options.2"
         },
         {
           "value": "3",
-          "label": "3"
+          "label": "t:blocks.Product-Image.settings.slides_per_view_tablet.options.3"
         }
       ],
       "default": "1",
@@ -354,31 +354,31 @@
     {
       "type": "select",
       "id": "slides_per_view_desktop",
-      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label3",
+      "label": "t:blocks.Product-Image.settings.slides_per_view_desktop.label",
       "options": [
         {
           "value": "1",
-          "label": "1"
+          "label": "t:blocks.Product-Image.settings.slides_per_view_desktop.options.1"
         },
         {
           "value": "2",
-          "label": "2"
+          "label": "t:blocks.Product-Image.settings.slides_per_view_desktop.options.2"
         },
         {
           "value": "3",
-          "label": "3"
+          "label": "t:blocks.Product-Image.settings.slides_per_view_desktop.options.3"
         },
         {
           "value": "4",
-          "label": "1"
+          "label": "t:blocks.Product-Image.settings.slides_per_view_desktop.options.4"
         },
         {
           "value": "5",
-          "label": "2"
+          "label": "t:blocks.Product-Image.settings.slides_per_view_desktop.options.5"
         },
         {
           "value": "6",
-          "label": "3"
+          "label": "t:blocks.Product-Image.settings.slides_per_view_desktop.options.6"
         }
       ],
       "default": "1",
@@ -387,59 +387,59 @@
     {
       "type": "checkbox",
       "id": "slider_loop",
-      "label": "t:sections.slideshow.slider_loop.label",
+      "label": "t:blocks.Product-Image.settings.slider_loop.label",
       "default": false,
       "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
     },
     {
       "type": "checkbox",
       "id": "show_nav",
-      "label": "t:sections.slideshow.show_nav.label",
+      "label": "t:blocks.Product-Image.settings.show_nav.label",
       "default": false,
       "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
     },
     {
       "type": "color",
       "id": "swiper_color",
-      "label": "t:sections.slideshow.swiper_color.label",
+      "label": "t:blocks.Product-Image.settings.swiper_color.label",
       "default": "#000",
       "visible_if": "{{ block.settings.product_card_style == 'slider' and block.settings.show_nav == true }}"
     },
     {
       "type": "color",
       "id": "swiper_accent",
-      "label": "t:sections.slideshow.swiper_accent.label",
+      "label": "t:blocks.Product-Image.settings.swiper_accent.label",
       "default": "#fff",
       "visible_if": "{{ block.settings.product_card_style == 'slider' and block.settings.show_pagi == true or block.settings.show_nav == true }}"
     },
     {
       "type": "checkbox",
       "id": "show_pagi",
-      "label": "t:sections.slideshow.show_pagi.label",
+      "label": "t:blocks.Product-Image.settings.show_pagi.label",
       "default": true,
       "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
     },
     {
       "type": "select",
       "id": "slider_pagination_type",
-      "label": "t:sections.slideshow.slider_pagination_type.label",
+      "label": "t:blocks.Product-Image.settings.slider_pagination_type.label",
       "default": "bullets",
       "options": [
         {
           "value": "bullets",
-          "label": "t:sections.slideshow.slider_pagination_type.option_1"
+          "label": "t:blocks.Product-Image.settings.slider_pagination_type.options.bullets"
         },
         {
           "value": "fraction",
-          "label": "t:sections.slideshow.slider_pagination_type.option_2"
+          "label": "t:blocks.Product-Image.settings.slider_pagination_type.options.fraction"
         },
         {
           "value": "progressbar",
-          "label": "t:sections.slideshow.slider_pagination_type.option_3"
+          "label": "t:blocks.Product-Image.settings.slider_pagination_type.options.progressbar"
         },
         {
           "value": "none",
-          "label": "t:sections.slideshow.slider_pagination_type.option_4"
+          "label": "t:blocks.Product-Image.settings.slider_pagination_type.options.none"
         }
       ],
       "visible_if": "{{ block.settings.product_card_style == 'slider' and block.settings.show_pagi == true }}"
@@ -447,7 +447,7 @@
     {
       "type": "checkbox",
       "id": "scroll_animation",
-      "label": "t:sections.slideshow.scroll_animation.label",
+      "label": "t:blocks.Product-Image.settings.scroll_animation.label",
       "default": false,
       "visible_if": "{{ block.settings.product_card_style == 'slider' }}"
     }
@@ -462,7 +462,7 @@
   ],
   "presets": [
     {
-      "name": "Product Image",
+      "name": "t:blocks.Product-Image.name",
       "category": "Product",
       "settings": {
         "product": "{{ closest.product }}"

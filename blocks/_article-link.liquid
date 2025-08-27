@@ -10,23 +10,23 @@
 
 {% schema %}
 {
-  "name": "t:blocks.article-link.name",
+  "name": "t:blocks._article-link.name",
   "settings": [
     {
       "type": "article",
       "id": "article",
-      "label": "t:blocks.article-link.settings.article"
+      "label": "t:blocks._article-link.settings.article.label"
     },
     {
       "type": "color",
       "id": "text_color",
-      "label": "t:blocks.article-content.settings.color.label",
+      "label": "t:blocks._article-link.settings.text_color.label",
       "default": "#5A9DE5"
     }
   ],
   "presets": [
     {
-      "name": "t:blocks.article-link.name",
+      "name": "t:blocks._article-link.name",
       "category": "Blog",
       "settings": {
         "article": "{{ closest.article }}"
