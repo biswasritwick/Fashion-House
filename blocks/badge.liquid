@@ -72,6 +72,13 @@
      position: absolute;
      transform-origin: 0 75px;
    }
+       #{{ block.id }} .rotate-div{
+     max-width:150px;
+     width:150px;
+     max-height:150px;
+     height:150px;
+     position: absolute;
+   }
    @media screen and (max-width:768px){
      #{{ block.id }}{
       max-width:120px;
@@ -81,16 +88,22 @@
      }
     #{{ block.id }}  .circle-text-wrap span {
     position: absolute;
-    transform-origin: 0 60px;
+    transform-origin: 0 50px;
     font-size: 12px;
      }
-   }
-    #{{ block.id }} .rotate-div{
-     max-width:150px;
-     width:150px;
-     max-height:150px;
-     height:150px;
+        #{{ block.id }} .rotate-div{
+     max-width:100px;
+     width:100px;
+     max-height:100px;
+     height:100px;
      position: absolute;
+   }
+     #{{ block.id }} .middle_image{
+
+       max-width:40px;
+       max-height:40px;
+
+    }
    }
 {%- endstyle -%}
 
@@ -100,7 +113,7 @@
   </figure>
   <div class="rotate-div">
     <p class="circle-text-wrap">{{ block.settings.rotate_text }}</p>
-  </div>  
+  </div>
   <figure class="middle_image">
     {{ block.settings.middle_image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy' }}
   </figure>
@@ -220,8 +233,7 @@
       "label": "t:blocks.badge.settings.right.label",
       "default": "auto",
       "visible_if": "{{ block.settings.position == 'absolute' }}"
-    },
-
+    }
   ],
   "presets": [
     {

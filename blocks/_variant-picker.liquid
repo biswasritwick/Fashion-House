@@ -64,7 +64,7 @@
                   {% if option.name == 'Size' and product.collections[0].metafields.custom.size_chart.value != blank %}
                     {% assign size_chart_page = product.collections[0].metafields.custom.size_chart.value %}
                     <button type="button" class="size_chart_btn">{% render 'icon-size-chart' %} Size Chart</button>
-                    <div id="size_chart-{{ block.id }}" class="size-chart">
+                    <div id="size_chart-{{ block.id }}" class="size-chart z-[9999]">
                       <div class="size-chart-modal">
                         <div class="size-chart-header">
                           <h3>{{ 'products.product.size_chart' | t | downcase }}</h3>
@@ -258,21 +258,83 @@
 <script>
   // Size Chart
 
-  let sizeChartBtns = document.querySelectorAll('.size_chart_btn');
+(function () {
+  // ---- Scroll lock helpers (JS-only) ----
+  let lockCount = 0;
+  function lockScroll() {
+    if (lockCount === 0) {
+      const body = document.body;
+      const prevOverflow = body.style.overflow;
+      const prevPaddingRight = body.style.paddingRight;
 
-  if (sizeChartBtns) {
-    sizeChartBtns.forEach((sizeChartBtn) => {
-      let wrapper = sizeChartBtn.closest('.option__field');
-      let sizeChart = wrapper.querySelector('.size-chart');
-      let sizeChartClose = wrapper.querySelector('.size_chart_close');
+      // Save previous inline styles so we can restore exactly
+      body.dataset.prevOverflow = prevOverflow || '';
+      body.dataset.prevPaddingRight = prevPaddingRight || '';
 
-      sizeChartBtn.addEventListener('click', () => {
-        sizeChart.classList.add('modal-active');
-      });
-
-      sizeChartClose.addEventListener('click', () => {
-        sizeChart.classList.remove('modal-active');
-      });
-    });
+      // Compensate for scrollbar width to prevent layout shift
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      if (scrollbarWidth > 0) {
+        body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+      body.style.overflow = 'hidden';
+    }
+    lockCount++;
   }
+
+  function unlockScroll() {
+    if (lockCount > 0) {
+      lockCount--;
+      if (lockCount === 0) {
+        const body = document.body;
+        body.style.overflow = body.dataset.prevOverflow || '';
+        body.style.paddingRight = body.dataset.prevPaddingRight || '';
+        delete body.dataset.prevOverflow;
+        delete body.dataset.prevPaddingRight;
+      }
+    }
+  }
+
+  // ---- Size chart behavior ----
+  const sizeChartBtns = document.querySelectorAll('.size_chart_btn');
+  if (!sizeChartBtns.length) return;
+
+  sizeChartBtns.forEach((sizeChartBtn) => {
+    const wrapper = sizeChartBtn.closest('.option__field');
+    if (!wrapper) return;
+
+    const sizeChart = wrapper.querySelector('.size-chart');
+    const sizeChartClose = wrapper.querySelector('.size_chart_close');
+    if (!sizeChart) return;
+
+    // Open
+    sizeChartBtn.addEventListener('click', () => {
+      sizeChart.classList.add('modal-active');
+      lockScroll();
+    });
+
+    // Close (button)
+    sizeChartClose?.addEventListener('click', () => {
+      sizeChart.classList.remove('modal-active');
+      unlockScroll();
+    });
+
+    // Close (clicking backdrop)
+    sizeChart.addEventListener('click', (e) => {
+      // Only if clicking outside the inner modal content
+      if (e.target === sizeChart) {
+        sizeChart.classList.remove('modal-active');
+        unlockScroll();
+      }
+    });
+
+    // Close (Esc key) - only when this modal is open
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sizeChart.classList.contains('modal-active')) {
+        sizeChart.classList.remove('modal-active');
+        unlockScroll();
+      }
+    });
+  });
+})();
+
 </script>

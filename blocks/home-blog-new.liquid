@@ -92,7 +92,7 @@
     }
   }
   .{{ block.id}}.home-blog-slider.home-blog .base-slider-controls{
-   display:none !important; 
+   display:none !important;
   }
   .{{ block.id}}.home-blog-slider.home-blog .swiper.product-swiper {
    padding: 0 !important;
@@ -101,8 +101,6 @@
   .{{ block.id}}.home-blog .card-box>:nth-child(even) {
         margin-top: 40px;
     }
-
-  
 {% endstyle %}
 
 {% assign blog = block.settings.featured_blog %}
@@ -127,7 +125,14 @@
             {% endpaginate %}
           </div>
         {% elsif block.settings.slider_or_grid == 'slider' %}
-          {% render 'slide-show', children: blog_list, data: block, class: 'product-swiper' %}
+          {% render 'slide-show',
+            children: blog_list,
+            slides_per_view: 1,
+            show_nav: true,
+            slides_per_view_tablet:1
+            data: block,
+            class: 'product-swiper'
+          %}
         {% endif %}
       </div>
     {% else %}
@@ -213,7 +218,7 @@
       ],
       "label": "t:blocks.home-blog-new.settings.slider_or_grid.label"
     },
-      {
+    {
       "type": "checkbox",
       "id": "enable_columns",
       "label": "t:blocks.home-blog-new.settings.enable_columns.label",
@@ -246,7 +251,7 @@
       "default": "#fff",
       "label": "t:blocks.home-blog-new.settings.content_color.label"
     },
-        {
+    {
       "type": "checkbox",
       "id": "autoplay",
       "label": "t:blocks.home-blog-new.settings.autoplay.label",
@@ -441,7 +446,7 @@
       "default": false,
       "visible_if": "{{ block.settings.slider_or_grid == 'slider' }}"
     },
-      {
+    {
       "type": "checkbox",
       "id": "enable_tablet_settings",
       "label": "t:blocks.home-blog-new.settings.enable_tablet_settings.name",
@@ -475,13 +480,12 @@
       "default": 12,
       "step": 1,
       "visible_if": "{{ block.settings.enable_columns == true and block.settings.enable_mobile_settings == true }}"
-    },
-
+    }
   ],
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
   "presets": [
     {
-      "name": "t:blocks.home-blog-new.name",
+      "name": "t:blocks.home-blog-new.name"
     }
   ]
 }

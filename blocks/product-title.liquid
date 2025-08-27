@@ -44,6 +44,18 @@
      #{{ block.id }}.product-item-content a{
       display: flex;
      }
+     @media only screen and (max-width: 1024px){
+      #{{ block.id }} .product-title,
+      #{{ block.id }} .product-title > *{
+        font-size:30px !important;
+      }
+     } 
+      @media only screen and (max-width: 768px){
+      #{{ block.id }} .product-title,
+      #{{ block.id }} .product-title > *{
+        font-size:24px !important;
+      }
+     } 
 {% endstyle %}
 
 {% schema %}

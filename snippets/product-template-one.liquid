@@ -205,8 +205,15 @@
         id="product_main_left"
       >
         <div class="xl:hidden mobile_images">
-          {{ zoom_img }}
-
+          {% comment %} {{ zoom_img }} {% endcomment %}
+          {%
+            render 'slide-show',
+            children: zoom_img,
+            slides_per_view: 1,
+            show_nav: true,
+            space_between:30px
+            class: 'product-swiper mobile_images_slider'
+          %}
           <div
             thumbsSlider=""
             class="swiper singleProductThumbs h-fit"
@@ -337,7 +344,8 @@
             </p>
             <div class="swiper productZoomSwiper !pb-7 md:!pb-5">
               {% comment %} zoom slide show {% endcomment %}
-              {% render 'slide-show',
+              {%
+                render 'slide-show',
                 children: zoom_img,
                 slides_per_view: 2,
                 show_nav: true,
@@ -348,7 +356,7 @@
           </div>
         </div>
       </div>
-      <div class="col-span-12 lg:col-span-5 2xl:col-span-6 flex justify-start flex-col text-left 2xl:p-10 xl:p-5 relative">
+      <div class="col-span-12 lg:col-span-5 2xl:col-span-6 flex justify-start flex-col text-left 2xl:p-10 xl:p-5 relative z-[99]">
         <div
           id="product_main_right"
           class="overflow-y-auto pr-2 sticky top-24 left-0 scrollbar-none"
@@ -466,15 +474,14 @@
 
     // Per-slide zoom + pan
 
-
-console.log(slides)
+    console.log(slides);
     slides.forEach((item) => {
       const img = item.querySelector('.product-single__media');
-      console.log("img", img)
+      console.log('img', img);
       if (!img) return;
       // Toggle zoom on click
       img.addEventListener('click', () => {
-        console.log("hello")
+        console.log('hello');
         img.classList.toggle('image-zoom-active');
         img.style.transition = img.classList.contains('image-zoom-active') ? '.5s ease' : '.2s ease';
       });
