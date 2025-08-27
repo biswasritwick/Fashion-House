@@ -1,5 +1,13 @@
 {
   "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "settings": {
+        "section_margin_top": 40,
+        "section_margin_bottom": 40,
+        "text_color": "#3a3a3a"
+      }
+    },
     "privacy-policy": {
       "type": "section",
       "name": "Privacy Policy",
@@ -8,7 +16,9 @@
         "background_color": "#ffffff",
         "content_width": "container",
         "align_items": "flex-start",
-        "flex_direction": "column"
+        "flex_direction": "column",
+        "enable_mobile_settings": true,
+        "enable_tablet_settings": true
       },
       "blocks": {
         "pp-intro": {
@@ -18,5 +28,5 @@
       "block_order": ["pp-intro"]
     }
   },
-  "order": ["privacy-policy"]
+  "order": ["breadcrumb", "privacy-policy"]
 }
