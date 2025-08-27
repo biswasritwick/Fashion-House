@@ -30,7 +30,7 @@
   }
   #{{ block.id }}-input-wrapper .input-wrapper-inner{
       display: flex;
-          flex-direction: column;
+      flex-direction: column;
       gap: {{ block.settings.input_gap }}px;
   }
 
@@ -38,15 +38,25 @@
     max-width:100% !important;
    }
 
-  #{{ block.id }} form input,
-  #{{ block.id }} form textarea,
+   #{{ block.id }} form input,
+   #{{ block.id }} form textarea,
    #{{ block.id }} form select{
     border-color:{{ block.settings.input_border_color }} !important;
     color:{{ block.settings.input_text_color }} !important;
   }
 
    #{{ block.id }} form .input-group__btn svg path{
-       fill:{{ block.settings.input_text_color }} !important;
+       stroke:{{ block.settings.input_text_color }} !important;
+   }
+   #{{ block.id }} form .input-group__btn svg {
+       max-width:32px;
+       max-height:32px;
+       width:100%;
+       height:100%;
+       position: relative;
+       top: unset;
+       left: unset;
+       padding: 0;
    }
 
   #{{ block.id }} form input::placeholder,

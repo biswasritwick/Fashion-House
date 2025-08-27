@@ -74,6 +74,22 @@ let formatMoney = function (cents, format) {
   return formatString.replace(placeholderRegex, value);
 };
 
+function newFormatMoney(cents) {
+  let currency = document.body.getAttribute("data-currency")
+  let locale = document.body.getAttribute("data-locale")
+  if (typeof cents === 'string') {
+    cents = cents.replace('.', '')
+  }
+  if (isNaN(cents)) return ''
+
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }).format(cents / 100)
+}
+
 class LocalizationForm extends HTMLElement {
   constructor() {
     super();

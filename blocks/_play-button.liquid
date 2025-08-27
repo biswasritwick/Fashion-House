@@ -1,3 +1,25 @@
+{%- style -%}
+  .play-status{
+    display:flex;
+    gap:5px;
+    font-weight: 700;
+  }
+  .play-status .play-pause{
+    display:none;
+  }
+  .play-status.play .play-start{
+    display:none !important;
+  }
+  .play-status.paush .play-pause{
+    display:none;
+  }
+  .play-status.paush .play-start{
+    display:block;
+  }
+  .play-status.play .play-pause{
+   display:block;
+  }
+{%- endstyle -%}
 <div class="play-btn" id="{{ block.id }}">
   {% if block.settings.button_text_active == true %}
     {% if block.settings.circle_text != blank %}
@@ -17,6 +39,7 @@
     {% render 'icon-play' %}
     {% render 'icon-pause' %}
  </button>
+ <p class="play-status"><span class="play-start">PLAY</span> <span class="play-pause">PAUSE</span> VIDEO</p>
 </div>
 
 {% schema %}

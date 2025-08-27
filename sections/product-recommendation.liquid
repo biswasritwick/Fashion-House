@@ -1,191 +1,101 @@
-<section
+{% style %}
+  {% if section.settings.layout_style == 'grid' %}
+   #{{ section.id }} .product-grid-main{
+     display: grid;
+     grid-template-columns: repeat({{ section.settings.row_limit }}, minmax(0,1fr));
+     gap: {{ section.settings.horizontal_gap }}px {{ section.settings.vertical_gap }}px;
+   }
+  {% endif %}
+
+    #{{ section.id }}{
+      display:block;
+      padding-top:{{ section.settings.padding_top }}px;
+      padding-bottom:{{ section.settings.padding_bottom }}px;
+    }
+{% endstyle %}
+
+{% liquid
+  assign no_of_coloumn = section.settings.row_limit
+%}
+
+<product-recommendations
+  id="{{ section.id }}"
   class="product-recommendations"
-  style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
   data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4&intent={{ section.settings.product_type }}"
 >
-  <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto">
-    <div
-      {% if section.settings.product_view == 'grid' %}
-        class="product-grid-view-inner"
-      {% endif %}
-    >
-      {%- if recommendations.performed and recommendations.products_count > 0 -%}
-        <div class="product-recommendations-inner pt-0 xl:pt-10 relative">
-          {% liquid
-            assign product_view = section.settings.product_view
-            assign items_number = section.settings.items_number
-            assign items_row = section.settings.post_row_limit | plus: 0
-          %}
-          {% if product_view == 'grid' %}
-            <h2 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-center {{ section.settings.font_size }}">
-              {{ section.settings.section_title }}
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 {% case items_row %}{% when '1' %}lg:grid-cols-1{% when '2' %}lg:grid-cols-2{% when '3' %}lg:grid-cols-3{% when '4' %}lg:grid-cols-4{% endcase %}  gap-[20px]">
-              {% for product in recommendations.products limit: items_number %}
-                {% if product.available %}
-                  <div>
-                    {% render 'product-item' with product: product %}
-                  </div>
-                {% endif %}
-              {%- endfor -%}
-            </div>
-          {% elsif product_view == 'slider' %}
-            {% if section.settings.style_picker == 'style-1' %}
-              <h2 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-center">
-                {{ section.settings.section_title }}
-              </h2>
-            {% else %}
-              <h4 class="lg:leading-[0.6] sm:leading-none leading-[1.4] text-left absolute left-4 sm:top-[3%] top-[4%] {{ section.settings.font_size }} ">
-                {{ section.settings.section_title }}
-              </h4>
-            {% endif %}
-            <div
-              class="swiper recommendedSwiper"
-              data-count="{{ items_row }}"
-              id="recommendations-swiper"
-            >
-              <div class="swiper-wrapper {%  if section.settings.style_picker == 'style-2' %} pt-[6rem] {% endif %} sm:pb-10 pb-16">
-                {% for product in recommendations.products limit: items_number %}
-                  {% if product.available %}
-                    <div class="swiper-slide">
-                      {% render 'product-item', product: product %}
-                    </div>
-                  {% endif %}
-                {%- endfor -%}
-              </div>
+  <div class="{{ section.settings.width }} mx-auto pl-5 pr-5 lg:mt-20 mt-10 ">
+    {%- if recommendations.products_count > 0 -%}
+      {% capture product_list %}
+        {% for product in recommendations.products limit: section.settings.product_limit %}
+              {% content_for 'block', type: 'product-card', id: 'product-card', closest.product: product %}
+        {% endfor %}
+      {% endcapture %}
+      <div class="flex justify-start items-center ">
+        <h2 class=" sm:leading-none leading-[1.4] text-center {{ section.settings.font_size }}">
+          {{ section.settings.section_title }}
+        </h2>
+      </div>
 
-              {% if section.settings.slider_arrows == true %}
-                {% if section.settings.style_picker == 'style-1' %}
-                  <div class="absolute sm:top-[40%] sm:right-0 slider-5 flex w-full items-center sm:gap-5 justify-between top-[40%]">
-                    <div class="swiper-button-prev !relative">
-                      {% render 'btn-swiper', class: 'rotate-180' %}
-                    </div>
-                    <div class="swiper-button-next !relative">
-                      {% render 'btn-swiper' %}
-                    </div>
-                  </div>
-                {% elsif section.settings.style_picker == 'style-2' %}
-                  <div class="absolute lg:top-[3%] sm:right-0 slider-5 flex w-full items-center justify-between lg:justify-end sm:gap-[3rem] gap-[3.5rem] top-[50%]">
-                    <div class="swiper-button-prev !relative">
-                      {% render 'btn-swiper', class: 'rotate-180' %}
-                    </div>
-                    <div class="swiper-button-next !relative">
-                      {% render 'btn-swiper' %}
-                    </div>
-                  </div>
-                {% endif %}
-              {% endif %}
-              <div class="swiper-pagination !mt-[60px]"></div>
-            </div>
-          {% endif %}
-        </div>
-      {% endif %}
-    </div>
+      <div class="product-recommendations-inner">
+        {% if section.settings.layout_style == 'grid' %}
+          <div class="product-grid-main">
+            {{ product_list }}
+          </div>
+        {% elsif section.settings.layout_style == 'slider' %}
+          {% render 'slide-show', children: product_list, data: section, class: 'product-swiper' %}
+        {% endif %}
+      </div>
+    {%- endif -%}
   </div>
-</section>
+</product-recommendations>
 
 {% schema %}
 {
-  "name": "t:section.product-recommendation.name",
-  "limit": 1,
+  "name": "t:section.sections.product-recommendation.name",
+  "enabled_on": {
+    "templates": ["product"]
+  },
   "settings": [
-    {
-      "type": "text",
-      "default": "t:section.product-recommendation.settings.section_title",
-      "id": "section_title",
-      "label": "Section Title"
-    },
     {
       "type": "range",
       "id": "padding_top",
-      "max": 100,
+      "label": "t:section.sections.product-recommendation.settings.padding_top.label",
+      "max": 200,
       "min": 0,
-      "step": 10,
-      "label": "t:section.product-recommendation.settings.padding_top",
+      "step": 2,
       "default": 60
     },
     {
       "type": "range",
       "id": "padding_bottom",
-      "max": 100,
+      "label": "t:section.sections.product-recommendation.settings.padding_bottom.label",
+      "max": 200,
       "min": 0,
-      "step": 10,
-      "label": "t:section.product-recommendation.settings.padding_bottom",
+      "step": 2,
       "default": 60
     },
     {
       "type": "select",
-      "id": "product_type",
-      "default": "related",
-      "label": "t:section.product-recommendation.settings.product_type.label",
+      "id": "width",
+      "label": "t:section.sections.product-recommendation.settings.width.label",
+      "default": "container-fluid",
       "options": [
         {
-          "label": "t:section.product-recommendation.settings.product_type.options.related",
-          "value": "related"
+          "label": "t:section.sections.product-recommendation.settings.width.options.container-fluid",
+          "value": "container-fluid"
         },
-        {
-          "label": "t:section.product-recommendation.settings.product_type.options.complementary",
-          "value": "complementary"
-        }
+        { "label": "t:section.sections.product-recommendation.settings.width.options.container", "value": "container" }
       ]
     },
     {
-      "type": "select",
-      "id": "product_view",
-      "default": "slider",
-      "label": "t:section.product-recommendation.settings.product_view.label",
-      "info": "t:section.product-recommendation.settings.product_view.info",
-      "options": [
-        {
-          "value": "grid",
-          "label": "t:section.product-recommendation.settings.product_view.options.grid"
-        },
-        {
-          "value": "slider",
-          "label": "t:section.product-recommendation.settings.product_view.options.slider"
-        }
-      ]
+      "type": "richtext",
+      "id": "section_title",
+      "label": "t:section.sections.product-recommendation.settings.section_title.label",
+      "default": "<h3>Featured Products</h3>"
     },
     {
-      "type": "range",
-      "default": 6,
-      "id": "items_number",
-      "label": "t:section.product-recommendation.settings.items_number",
-      "step": 1,
-      "min": 3,
-      "max": 9
-    },
-    {
-      "type": "range",
-      "default": 3,
-      "id": "post_row_limit",
-      "label": "t:section.product-recommendation.settings.post_row_limit",
-      "step": 1,
-      "min": 1,
-      "max": 4
-    },
-    {
-      "type": "checkbox",
-      "label": "t:section.product-recommendation.settings.slider_arrows == true.label",
-      "default": true,
-      "id": "slider_arrows",
-      "info": "t:section.product-recommendation.settings.slider_arrows.info"
-    },
-    {
-      "type": "select",
-      "id": "style_picker",
-      "label": "Style Picker",
-      "options": [
-        {
-          "label": "Style 1",
-          "value": "style-1"
-        },
-        {
-          "label": "Style 2",
-          "value": "style-2"
-        }
-      ],
-      "default": "style-1"
+      "type": "header",
+      "content": "t:section.sections.headers.product_recommendation"
     },
     {
       "type": "select",
@@ -206,77 +116,337 @@
         }
       ],
       "default": "h3"
+    },
+    {
+      "type": "radio",
+      "id": "layout_style",
+      "default": "slider",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:section.sections.product-recommendation.settings.layout_style.options.grid"
+        },
+        {
+          "value": "slider",
+          "label": "t:section.sections.product-recommendation.settings.layout_style.options.slider"
+        }
+      ],
+      "label": "t:section.sections.product-recommendation.settings.layout_style.label"
+    },
+    {
+      "type": "select",
+      "id": "product_type",
+      "default": "related",
+      "label": "t:section.sections.product-recommendation.settings.product_type.label",
+      "options": [
+        {
+          "label": "t:section.sections.product-recommendation.settings.product_type.options.related",
+          "value": "related"
+        },
+        {
+          "label": "t:section.sections.product-recommendation.settings.product_type.options.complementary",
+          "value": "complementary"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "row_limit",
+      "label": "t:section.sections.product-recommendation.settings.row_limit.label",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "visible_if": "{{ section.settings.layout_style == 'grid' }}"
+    },
+    {
+      "type": "range",
+      "id": "vertical_gap",
+      "label": "t:section.sections.product-recommendation.settings.vertical_gap.label",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 20,
+      "unit": "px",
+      "visible_if": "{{ section.settings.layout_style == 'grid' }}"
+    },
+    {
+      "type": "range",
+      "id": "horizontal_gap",
+      "label": "t:section.sections.product-recommendation.settings.horizontal_gap.label",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 20,
+      "unit": "px",
+      "visible_if": "{{ section.settings.layout_style == 'grid' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:section.sections.product-recommendation.settings.autoplay.label",
+      "default": true,
+      "visible_if": "{{ section.settings.layout_style == 'slider' }}"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "t:section.sections.product-recommendation.settings.autoplay_delay.label",
+      "max": 6000,
+      "min": 0,
+      "step": 200,
+      "default": 4000,
+      "unit": "ms",
+      "visible_if": "{{ section.settings.layout_style == 'slider' and section.settings.autoplay == true }}"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:section.sections.product-recommendation.settings.speed.label",
+      "max": 5000,
+      "min": 0,
+      "step": 200,
+      "default": 1000,
+      "unit": "ms",
+      "visible_if": "{{ section.settings.layout_style == 'slider' }}"
+    },
+    {
+      "type": "range",
+      "id": "space_between",
+      "label": "t:section.sections.product-recommendation.settings.space_between.label",
+      "max": 100,
+      "min": 0,
+      "step": 10,
+      "default": 20,
+      "unit": "px",
+      "visible_if": "{{ section.settings.layout_style == 'slider' }}"
+    },
+    {
+      "type": "range",
+      "id": "slides_per_view",
+      "label": "t:section.sections.product-recommendation.settings.slides_per_view.label",
+      "max": 6,
+      "min": 1,
+      "step": 1,
+      "default": 3,
+      "visible_if": "{{ section.settings.layout_style == 'slider' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "customize_breakpoints",
+      "label": "t:section.sections.product-recommendation.settings.customize_breakpoints.label",
+      "default": true,
+      "visible_if": "{{ section.settings.layout_style == 'slider' }}"
+    },
+    {
+      "type": "select",
+      "id": "slides_per_view_mobile",
+      "label": "t:section.sections.product-recommendation.settings.slides_per_view_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1",
+      "visible_if": "{{ section.settings.layout_style == 'slider' and section.settings.customize_breakpoints == true }}"
+    },
+    {
+      "type": "select",
+      "id": "slides_per_view_tablet",
+      "label": "t:section.sections.product-recommendation.settings.slides_per_view_tablet.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ],
+      "default": "2",
+      "visible_if": "{{ section.settings.layout_style == 'slider' and section.settings.customize_breakpoints == true }}"
+    },
+    {
+      "type": "select",
+      "id": "slides_per_view_desktop",
+      "label": "t:section.sections.product-recommendation.settings.slides_per_view_desktop.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "1"
+        },
+        {
+          "value": "5",
+          "label": "2"
+        },
+        {
+          "value": "6",
+          "label": "3"
+        }
+      ],
+      "default": "3",
+      "visible_if": "{{ section.settings.layout_style == 'slider' and section.settings.customize_breakpoints == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_loop",
+      "label": "t:section.sections.product-recommendation.settings.slider_loop.label",
+      "default": false,
+      "visible_if": "{{ section.settings.layout_style == 'slider' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav",
+      "label": "t:section.sections.product-recommendation.settings.show_nav.label",
+      "default": true,
+      "visible_if": "{{ section.settings.layout_style == 'slider' }}"
+    },
+    {
+      "type": "color",
+      "id": "swiper_color",
+      "label": "t:section.sections.product-recommendation.settings.swiper_color.label",
+      "default": "#000",
+      "visible_if": "{{ section.settings.layout_style == 'slider' and section.settings.show_nav == true }}"
+    },
+    {
+      "type": "color",
+      "id": "swiper_accent",
+      "label": "t:section.sections.product-recommendation.settings.swiper_accent.label",
+      "default": "#fff",
+      "visible_if": "{{ section.settings.layout_style == 'slider' and section.settings.show_pagi == true or section.settings.show_nav == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagi",
+      "label": "t:section.sections.product-recommendation.settings.show_pagi.label",
+      "default": true,
+      "visible_if": "{{ section.settings.layout_style == 'slider' }}"
+    },
+    {
+      "type": "select",
+      "id": "slider_pagination_type",
+      "label": "t:section.sections.product-recommendation.settings.slider_pagination_type.label",
+      "default": "bullets",
+      "options": [
+        {
+          "value": "bullets",
+          "label": "t:section.sections.product-recommendation.settings.slider_pagination_type.options.bullets"
+        },
+        {
+          "value": "fraction",
+          "label": "t:section.sections.product-recommendation.settings.slider_pagination_type.options.fraction"
+        },
+        {
+          "value": "progressbar",
+          "label": "t:section.sections.product-recommendation.settings.slider_pagination_type.options.progressbar"
+        },
+        {
+          "value": "none",
+          "label": "t:section.sections.product-recommendation.settings.slider_pagination_type.options.none"
+        }
+      ],
+      "visible_if": "{{ section.settings.layout_style == 'slider' and section.settings.show_pagi == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "scroll_animation",
+      "label": "t:section.sections.product-recommendation.settings.scroll_animation.label",
+      "default": false,
+      "visible_if": "{{ section.settings.layout_style == 'slider' }}"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "min": 1,
+      "max": 16,
+      "step": 1,
+      "default": 6,
+      "label": "t:section.sections.product-recommendation.settings.product_limit.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:new_section.complimentary_products.name",
+      "category": "Product",
+      "settings": {
+        "section_title": "<h3>Recommended Products</h3>",
+        "row_limit": 3,
+        "layout_style": "grid",
+        "product_limit": 6
+      },
+      "blocks": [
+        {
+          "type": "product-card",
+          "id": "product-card",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}"
+          },
+          "blocks": [
+            {
+              "type": "product-image",
+              "settings": {
+                "product": "{{ closest.product}}"
+              }
+            },
+            {
+              "type": "group",
+              "name": "Product Details",
+              "settings": {
+                "width": "block",
+                "justify_content": "space-between"
+              },
+              "blocks": [
+                {
+                  "type": "product-title",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+                {
+                  "type": "price",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
 {% endschema %}
 
-{% javascript %}
-  const handleIntersection = (entries, observer) => {
-    if (!entries[0].isIntersecting) return;
 
-    observer.unobserve(productRecommendationsSection);
-
-    const url = productRecommendationsSection.dataset.url;
-
-    fetch(url)
-      .then((response) => response.text())
-      .then((text) => {
-        const html = document.createElement('div');
-        html.innerHTML = text;
-        const recommendations = html.querySelector('.product-recommendations');
-
-        if (recommendations && recommendations.innerHTML.trim().length) {
-          productRecommendationsSection.innerHTML = recommendations.innerHTML;
-        }
-        if (document.querySelector('.recommendedSwiper')) {
-          var swiper = new Swiper('.recommendedSwiper', {
-            slidesPerView: document.querySelector('.recommendedSwiper').getAttribute('data-count'),
-            spaceBetween: 20,
-            pagination: {
-              el: '.swiper-pagination',
-              clickable: true,
-            },
-            navigation: {
-              nextEl: '.swiper-button-next',
-              prevEl: '.swiper-button-prev',
-            },
-            breakpoints: {
-              0: {
-                slidesPerView: 1,
-                spaceBetween: 20,
-              },
-              767: {
-                slidesPerView: 2,
-                spaceBetween: 20,
-              },
-              1280: {
-                slidesPerView: document.querySelector('.recommendedSwiper').getAttribute('data-count'),
-                spaceBetween: 20,
-              },
-            },
-          });
-        }
-        document.querySelectorAll('.recommendedSwiper .quick_view_btn').forEach((btn, index) => {
-          btn.addEventListener('click', (e) => {
-            let quickViewModal = document.querySelector('#quickView');
-            let product = btn.getAttribute('data-handle');
-            if (product) {
-              quickViewModal.classList.add('quickview_active');
-              quickView(product);
-            }
-          });
-        });
-      })
-      .catch((e) => {
-        console.error(e);
-      });
-  };
-
-  const productRecommendationsSection = document.querySelector('.product-recommendations');
-  const observer = new IntersectionObserver(handleIntersection, { rootMargin: '0px 0px 200px 0px' });
-
-  window.addEventListener('load', () => {
-    observer.observe(productRecommendationsSection);
-  });
-{% endjavascript %}

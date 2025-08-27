@@ -84,17 +84,15 @@
             "product": "{{ closest.product }}"
           }
         },
-        "features":{
-          "type":"features_div",
-          "name":"Features",
-          "settings":{
-
-          }
+        "features": {
+          "type": "features_div",
+          "name": "Features",
+          "settings": {}
         },
-         "product_info":{
-          "type":"info-div",
-          "name":"Product Info",
-          "settings":{}
+        "product_info": {
+          "type": "info-div",
+          "name": "Product Info",
+          "settings": {}
         }
       },
       "block_order": [
@@ -106,11 +104,8 @@
         "buy-buttons",
         "features",
         "product_info"
-
-        
       ]
     },
-
     "new-collection-banner": {
       "type": "section",
       "name": "collection banner",
@@ -118,8 +113,8 @@
         "background_type": "image",
         "background_image": "shopify:\/\/shop_images\/garden-banner.jpg",
         "min_height": "750px",
-        "display_condition":"flex",
-        "flex_direction":"column"
+        "display_condition": "flex",
+        "flex_direction": "column"
       },
       "blocks": {
         "heading": {
@@ -127,8 +122,8 @@
           "name": "heading",
           "settings": {
             "text": "<h3>Work place plants - Up to 30% Off <\/h3>",
-            "font_size":"var(--h4-font-size)",
-            "text_color":"#ffffff"
+            "font_size": "var(--h4-font-size)",
+            "text_color": "#ffffff"
           }
         },
         "card_button": {
@@ -163,13 +158,106 @@
         "padding_top": 0,
         "padding_bottom": 80,
         "product_type": "related",
-        "product_view": "slider",
         "items_number": 6,
         "post_row_limit": 3,
         "slider_arrows": true,
         "style_picker": "style-2",
-        "font_size": "h3"
-      }
+        "font_size": "h3",
+        "autoplay": true,
+        "autoplay_delay": 4000,
+        "speed": 1000,
+        "space_between": 20,
+        "slides_per_view": 3,
+        "customize_breakpoints": true,
+        "slides_per_view_mobile": "1",
+        "slides_per_view_tablet": "2",
+        "slides_per_view_desktop": "3",
+        "slider_loop": false,
+        "show_nav": true,
+        "swiper_color": "#000000",
+        "swiper_accent": "#ffffff",
+        "show_pagi": true,
+        "slider_pagination_type": "bullets",
+        "scroll_animation": false,
+        "product_limit": 6
+      },
+      "blocks": {
+        "product-card": {
+          "type": "product-card",
+          "name": "Product Card",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}"
+          },
+          "blocks": {
+            "group1": {
+              "type": "container",
+              "name": "Product Group 1",
+              "settings": {
+                "content_width": "block",
+                "flex_direction": "column",
+                "gap": 0
+              },
+              "blocks": {
+                "product-image": {
+                  "type": "product-image",
+                  "name": "Product Image",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+                "product-title": {
+                  "type": "product-title",
+                  "name": "Product Title",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+              },
+              "block_order": [
+                "product-image",
+                "product-title"
+              ]
+            },
+            "group2": {
+              "type": "group",
+              "name": "Product Group 2",
+              "settings": {
+                "justify_content": "space-between",
+                "width": "block",
+                "enable_margin": true,
+                "margin_top": 20,
+              },
+              "blocks": {
+                "variant-picker": {
+                  "type": "_variant-picker",
+                  "name": "Variant Picker",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "enable_selected_option": true,
+                    "selected_option": "Color",
+                  }
+                },
+                "product-price": {
+                  "type": "price",
+                  "name": "Product Price",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+              },
+              "block_order": [
+                "variant-picker",
+                "product-price"
+              ]
+            }
+          },
+          "block_order": [
+            "group1",
+            "group2"
+          ]
+        }
+      }                                                                 
     }
   },
   "order": [

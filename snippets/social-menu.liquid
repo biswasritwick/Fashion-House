@@ -1,0 +1,23 @@
+<ul class="flex items-center gap-4">
+  {% if settings.social_instagram_link != blank %}
+    <li>
+      <a href="{{ settings.social_instagram_link }}" rel="nofollow">
+        {%- render 'icon-instagram', class: 'w-6 h-6' -%}
+      </a>
+    </li>
+  {% endif %}
+  {% if settings.social_facebook_link != blank %}
+    <li>
+      <a href="{{ settings.social_facebook_link }}" rel="nofollow">
+        {%- render 'icon-facebook', class: 'w-6 h-6' -%}
+      </a>
+    </li>
+  {% endif %}
+  {% if settings.social_youtube_link != blank %}
+    <li>
+      <a href="{{ settings.social_youtube_link }}" rel="nofollow">
+        {%- render 'icon-youtube', class: 'w-6 h-6' -%}
+      </a>
+    </li>
+  {% endif %}
+</ul>

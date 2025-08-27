@@ -249,7 +249,7 @@ body.dark__mode{
     {%- endunless -%}
     <meta name="google-site-verification" content="cB4pVon80fleoX5alFsGEE6xKATkjfkD2e8UUzoLFOc">
   </head>
-  <body class="global-{{ settings.theme_style }} {% if template == 'product' or template == 'search' %}overflow-auto{% else %}overflow-x-clip{% endif %} {% if settings.enable_dark_mode_toggle == true %}dark_mode_toggle{% endif %}">
+  <body data-money-format={{ shop.money_format }} data-currency="{{ localization.country.currency.iso_code }}" data-locale="{{ localization.language.iso_code }}" class="global-{{ settings.theme_style }} {% if template == 'product' or template == 'search' %}overflow-auto{% else %}overflow-x-clip{% endif %} {% if settings.enable_dark_mode_toggle == true %}dark_mode_toggle{% endif %}">
     {% if settings.enable_page_transition %}
       <div
         id="page_loader"

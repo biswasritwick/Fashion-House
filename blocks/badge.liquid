@@ -51,6 +51,7 @@
        left: 0;
        top: 0;
        text-align: center;
+       font-size: 16px;
        {%- if block.settings.animation_text == true -%}
         animation: circle-text 30s linear infinite;
         {%- else -%}
@@ -69,12 +70,12 @@
 
   #{{ block.id }}  .circle-text-wrap span {
      position: absolute;
-     transform-origin: 0 85px;
+     transform-origin: 0 75px;
    }
    @media screen and (max-width:768px){
      #{{ block.id }}{
-       max-width:120px;
-       width:120px;
+      max-width:120px;
+      width:120px;
       max-height:120px;
       height:120px;
      }
@@ -84,13 +85,22 @@
     font-size: 12px;
      }
    }
+    #{{ block.id }} .rotate-div{
+     max-width:150px;
+     width:150px;
+     max-height:150px;
+     height:150px;
+     position: absolute;
+   }
 {%- endstyle -%}
 
 <div id="{{ block.id }}">
   <figure class="back_image">
     {{ block.settings.back_image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy' }}
   </figure>
-  <p class="circle-text-wrap">{{ block.settings.rotate_text }}</p>
+  <div class="rotate-div">
+    <p class="circle-text-wrap">{{ block.settings.rotate_text }}</p>
+  </div>  
   <figure class="middle_image">
     {{ block.settings.middle_image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy' }}
   </figure>
@@ -125,7 +135,7 @@
       "type": "text",
       "id": "rotate_text",
       "label": " Text",
-      "default": "beauty and touch of nature * solace,"
+      "default": "BOTANICA BOTANICA BOTANICA"
     },
     {
       "type": "checkbox",

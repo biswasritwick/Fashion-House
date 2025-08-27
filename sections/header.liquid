@@ -298,7 +298,7 @@
       header{
         padding-left:20px !important;
         padding-right:20px !important;
-      }      
+      }
 
     }
   {% endif %}
@@ -357,7 +357,12 @@
   #nav_left {
     max-height: 550px;
   }
-
+  #nav_right>*{
+      position: absolute;
+      display: block;
+      width: 100%;
+      height: 100%;
+  }
   {% if header1 == true %}
 
     #search_bar:before {
@@ -569,9 +574,9 @@
           rel="nofollow"
           aria-label="{{ shop.name }}"
           class="flex items-center header-font w-full {% if settings.logo_header == blank %} !text-[1.125rem] md:!text-[1.25rem] lg:!text-[2rem] {% else %} !text-[0px]{% endif %}"
-          >
+        >
           {%- if settings.logo_header != blank -%}
-            {% assign altText = shop.name |  append: '-logo' %}
+            {% assign altText = shop.name | append: '-logo' %}
             {{
               settings.logo_header
               | image_url: width: 500
@@ -598,102 +603,9 @@
       >
         <div class="container header_list mx-auto w-full h-full pb-10 relative">
           <nav class="w-full grid grid-cols-12">
-            <ul
-              class="flex flex-col gap-5 col-span-12 xl:col-span-5 xl:mt-[120px] overflow-auto scrollbar-none"
-              id="nav_left"
-            >
-              {% for link in linklists['main-menu'].links limit: 8 %}
-                <li
-                  class="menu-item {% if link.links != blank -%} dropdown-item {%- endif %} z-50 h-auto xl:h-full w-full cursor-pointer xl:w-fit xl:p-0 items-start xl:items-center flex flex-col xl:flex-row relative group/item xl:hover:bg-transparent bg-transparent duration-150 ease-in-out"
-                  data-menu="{{ forloop.index | minus: 1 }}"
-                >
-                  <div class="flex items-center w-full gap-4 mega-links">
-                    <a
-                      rel="nofollow"
-                      href="{{ link.url }}"
-                      data-handle="{{ link.handle }}"
-                      class="menu-link inline-flex items-center gap-2 w-fit justify-between xl:justify-start xl:w-auto duration-300 ease-in-out aria-hidden overflow-hidden"
-                    >
-                      <p class="link_text duration-300 ease-in-out h3 flex items-center !leading-tight">
-                        <span
-                          class="w-1/2 {% if link.links != blank -%}mobile-icon flex{% else %}hidden{%- endif %} dropdown-icon rotate-[-90deg] xl:rotate-0 w-fit h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn"
-                        >
-                          {%- render 'icon-arrow',
-                            class: 'nav-arrow w-4 xl:w-5 h-auto ml-0 stroke ease-in-out duration-300 xl:translate-x-10 rotate-90
-                        xl:rotate-0'
-                          -%}
-                        </span>
-                        {{- link.title -}}
-                      </p>
-                    </a>
-                    {% liquid
-                      assign icon_key = 'link_icon_' | append: forloop.index
-                      assign icon_value = section.settings[icon_key]
-
-                      if icon_value != blank
-                        echo icon_value | image_url: width: 100 | image_tag: class: 'h-6 w-auto max-w-[120px] object-contain'
-
-                        if forloop.index == 8
-                          echo '<style>.xl\\:hidden{display:none !important;}</style>'
-                        endif
-                      endif
-                    %}
-                  </div>
-                  {% if link.links != blank %}
-                    <ul
-                      class="sub-menu hidden relative top-auto z-50 left-0 w-full flex-col gap-3 mt-[20px] xl:mt-0"
-                      id="{{ link.handle }}-id"
-                    >
-                      {% for child_link in link.links %}
-                        <li
-                          class="p-0 relative min-w-full max-w-full xl:min-w-[150px] xl:max-w-[300px] flex flex-col gap-[10px] group/submenu"
-                        >
-                          <a
-                            rel="nofollow"
-                            href="{{ child_link.url }}"
-                            class="sub-link p-0 xl:hover:opacity-80 ease-in-out duration-150 whitespace-nowrap flex items-center justify-between"
-                            aria-controls="{{ child_link.handle }}-id"
-                          >
-                            {{- child_link.title -}}
-                            {%- if child_link.links != blank -%}
-                              <span
-                                class="w-1/2 xl:w-auto dropdown-icon h-[25px] flex items-center xl:h-auto relative z-[99] mobile-icon"
-                              >
-                                {% render 'icon-arrow-down',
-                                  class: 'w-[12px] h-[12px] rotate-0 xl:-rotate-90 ml-auto xl:ml-0'
-                                %}
-                              </span>
-                            {% endif %}
-                          </a>
-                          {% if child_link.links != blank %}
-                            <ul
-                              class="sub-menu2 relative xl:absolute xl:left-full xl:top-0 hidden xl:hover:block xl:group-hover/submenu:block mt-[10px] xl:mt-0"
-                              id="{{ child_link.handle }}-id"
-                            >
-                              {% for grandchild_link in child_link.links %}
-                                <li
-                                  class="relative min-w-full max-w-full xl:min-w-[150px] xl:max-w-[300px] flex flex-col gap-[10px]"
-                                >
-                                  <a
-                                    rel="nofollow"
-                                    href="{{ grandchild_link.url }}"
-                                    class="px-3 border-b-[#ccc] whitespace-nowrap hover:bg-transparent xl:hover:opacity-80 ease-in-out duration-150"
-                                  >
-                                    {{- grandchild_link.title -}}
-                                  </a>
-                                </li>
-                              {% endfor %}
-                            </ul>
-                          {% endif %}
-                        </li>
-                      {% endfor %}
-                    </ul>
-                  {% endif %}
-                </li>
-              {% endfor %}
-            </ul>
+            {% render 'menu', id: section.id, menu: section.settings.menu %}
             <div class="absolute left-0 top-0 w-full h-full hidden xl:block xl:mt-[120px] ml-[-10px]" id="nav_right">
-              {% render 'mega-menu-main', section: section %}
+              {% content_for 'blocks' %}
             </div>
           </nav>
         </div>
@@ -701,29 +613,9 @@
           <div class="flex flex-col xl:hidden gap-5 border-t py-6 px-4 w-full global_border_color mobile_menu_footer w-fit">
             <div class="flex flex-col gap-3 header_social">
               <p>Follow Us:</p>
-              <ul class="flex items-center gap-4">
-                {% if settings.social_instagram_link != blank %}
-                  <li>
-                    <a href="{{ settings.social_instagram_link }}" rel="nofollow">
-                      {%- render 'icon-instagram', class: 'w-6 h-6' -%}
-                    </a>
-                  </li>
-                {% endif %}
-                {% if settings.social_facebook_link != blank %}
-                  <li>
-                    <a href="{{ settings.social_facebook_link }}" rel="nofollow">
-                      {%- render 'icon-facebook', class: 'w-6 h-6' -%}
-                    </a>
-                  </li>
-                {% endif %}
-                {% if settings.social_youtube_link != blank %}
-                  <li>
-                    <a href="{{ settings.social_youtube_link }}" rel="nofollow">
-                      {%- render 'icon-youtube', class: 'w-6 h-6' -%}
-                    </a>
-                  </li>
-                {% endif %}
-              </ul>
+              <div class="social_icons">
+                {%- render 'social-menu' -%}
+              </div>
             </div>
             {% if localization.available_countries.size > 1 and settings.enable_currency_switch == true %}
               <div class="modal-body flex items-center justify-between flex-wrap gap-5">
@@ -815,7 +707,8 @@
                 style="color:white !important;{% if cart.item_count > 99 %}font-size:12px !important;width:26px;height:26px;{% endif %}"
                 class="cart-icon-status cart_count {% if cart.empty? == true %} hidden {% endif %} rounded-full theme-bg text-center !text-[.875rem] absolute right-[-9px] !leading-[0] top-[-9px] z-50 h-[18px] w-[18px] md:h-[22px] md:w-[22px] flex items-center justify-center pointer-events-none"
               >
-            {{ cart.item_count | at_most: 99 }}{% if cart.item_count > 99 %}+{% endif %}
+                {{ cart.item_count | at_most: 99 -}}
+                {%- if cart.item_count > 99 %}+{% endif %}
               </span>
               {% if settings.cart_type == 'page' %}
                 <a href="{{ routes.cart_url }}" rel="nofollow" class="!text-[0px] flex items-center z-20">
@@ -1021,172 +914,13 @@
   ],
   "blocks": [
     {
-      "type": "mega-item",
-      "name": "t:section.header.blocks.mega-item.name",
-      "limit": 8,
-      "settings": [
-        {
-          "type": "select",
-          "id": "menu_index",
-          "label": "t:section.header.blocks.mega-item.settings.menu_index.label",
-          "default": "1",
-          "options": [
-            {
-              "label": "t:section.header.blocks.mega-item.settings.menu_index.options.first",
-              "value": "0"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.menu_index.options.second",
-              "value": "1"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.menu_index.options.third",
-              "value": "2"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.menu_index.options.fourth",
-              "value": "3"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.menu_index.options.fifth",
-              "value": "4"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.menu_index.options.sixth",
-              "value": "5"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.menu_index.options.seventh",
-              "value": "6"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.menu_index.options.eight",
-              "value": "7"
-            }
-          ]
-        },
-        {
-          "type": "select",
-          "id": "mega_top",
-          "default": "top_banner",
-          "label": "t:section.header.blocks.mega-item.settings.mega_top.label",
-          "info": "t:section.header.blocks.mega-item.settings.mega_top.info",
-          "options": [
-            {
-              "label": "t:section.header.blocks.mega-item.settings.mega_top.options.map",
-              "value": "map"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.mega_top.options.blog",
-              "value": "blog"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.mega_top.options.banner",
-              "value": "top_banner"
-            }
-          ]
-        },
-        {
-          "type": "select",
-          "id": "mega_bottom",
-          "default": "default",
-          "label": "t:section.header.blocks.mega-item.settings.mega_bottom.label",
-          "info": "Select the type of content you want to display on the Bottom Panel of this Mega Menu",
-          "options": [
-            {
-              "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.none",
-              "value": "none"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.navigation",
-              "value": "default"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.menu",
-              "value": "menu_select"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.collection",
-              "value": "collection_list"
-            },
-            {
-              "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.contact",
-              "value": "contact_info"
-            }
-          ]
-        },
-        {
-          "type": "header",
-          "content": "t:section.header.blocks.mega-item.settings.mega_menu_top.content"
-        },
-        {
-          "type": "text",
-          "id": "top_title",
-          "label": "t:section.header.blocks.mega-item.settings.top_title",
-          "default": "Trending News"
-        },
-        {
-          "type": "blog",
-          "id": "featured_blog",
-          "label": "t:section.header.blocks.mega-item.settings.featured_article.label",
-          "info": "t:section.header.blocks.mega-item.settings.featured_article.info"
-        },
-        {
-          "type": "textarea",
-          "id": "map_embed",
-          "label": "t:section.header.blocks.mega-item.settings.map.label",
-          "info": "t:section.header.blocks.mega-item.settings.map.info"
-        },
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "t:section.header.blocks.mega-item.settings.image.label",
-          "info": "t:section.header.blocks.mega-item.settings.image.info"
-        },
-        {
-          "type": "text",
-          "id": "banner_title",
-          "label": "t:section.header.blocks.mega-item.settings.banner_title.label",
-          "default": "GET SERVICING AT YOUR DOOORSTEP",
-          "info": "t:section.header.blocks.mega-item.settings.banner_title.info"
-        },
-        {
-          "type": "color",
-          "id": "banner_color",
-          "default": "#fff",
-          "label": "Banner Color"
-        },
-        {
-          "type": "url",
-          "id": "banner_url",
-          "label": "t:section.header.blocks.mega-item.settings.banner_button_url.label",
-          "info": "t:section.header.blocks.mega-item.settings.banner_button_url.info"
-        },
-        {
-          "type": "header",
-          "content": "t:section.header.blocks.mega-item.settings.mega_menu_bottom.content"
-        },
-        {
-          "type": "text",
-          "id": "left_title",
-          "label": "t:section.header.blocks.mega-item.settings.bottom_title.label",
-          "placeholder": "t:section.header.blocks.mega-item.settings.bottom_title.placeholder",
-          "default": "Support"
-        },
-        {
-          "type": "link_list",
-          "id": "featured_menu",
-          "label": "t:section.header.blocks.mega-item.settings.featured_menu.label",
-          "info": "t:section.header.blocks.mega-item.settings.featured_menu.info"
-        },
-        {
-          "type": "collection_list",
-          "id": "featured_collections",
-          "label": "t:section.header.blocks.mega-item.settings.featured_collections.label",
-          "limit": 8,
-          "info": "t:section.header.blocks.mega-item.settings.featured_collections.info"
-        }
-      ]
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_mega-menu-block"
     }
   ]
 }
@@ -1435,34 +1169,37 @@
   }
 
   let hoverMegaItems = document.querySelectorAll('.mega-item-main');
-  let hoverMegaLinks = document.querySelectorAll(".mega_menu_item")
+  let hoverMegaLinks = document.querySelectorAll('.mega_menu_item');
   if (hoverMegaItems) {
-    hoverMegaItems.forEach((item) => {    
+    console.log(hoverMegaItems);
+    
+    hoverMegaItems.forEach((item) => {
       item.addEventListener('mouseenter', (e) => {
-        let megaIndex = e.target.getAttribute("data-mega")        
+        console.log("enter");
+        
+        let megaIndex = e.target.getAttribute('data-mega');
         item.classList.add('mega_item_active');
-        hoverMegaLinks[megaIndex].classList.add("active-mega")
+        hoverMegaLinks[megaIndex].classList.add('active-mega');
       });
       item.addEventListener('mouseleave', (e) => {
-        let megaIndex = e.target.getAttribute("data-mega")
+        let megaIndex = e.target.getAttribute('data-mega');
         item.classList.remove('mega_item_active');
-        hoverMegaLinks[megaIndex].classList.remove("active-mega")
+        hoverMegaLinks[megaIndex].classList.remove('active-mega');
       });
     });
   }
-
 {% endjavascript %}
 
-<script
+{% comment %} <script
   defer="defer"
->  
+>
   const searchIcon = document.querySelectorAll('.search-icon');
   const searchBar = document.getElementById('search-bar');
   const searchClose = document.getElementById('close-btn');
   const header = document.querySelector('header');
 
-  function setSearchHeight(searchBarHeight){
-    console.log(searchBarHeight)
+  function setSearchHeight(searchBarHeight) {
+    console.log(searchBarHeight);
     if (!searchBar.classList.contains('el-hidden')) {
       header.style.setProperty('--headerBgHeight', `calc(100% + ${searchBarHeight}px)`);
     } else {
@@ -1477,8 +1214,8 @@
         // Toggle the hidden class of the search bar
         searchBar.classList.toggle('el-hidden');
         if (header.classList.contains('header_full')) {
-          let searchBarHeight = searchBar.querySelector('.search_inner').offsetHeight;    
-          console.log(setSearchHeight())     
+          let searchBarHeight = searchBar.querySelector('.search_inner').offsetHeight;
+          console.log(setSearchHeight());
           setSearchHeight(searchBarHeight);
         }
         header.classList.remove('hamburger-active');
@@ -1514,18 +1251,19 @@
 
   function setSearchGridHeight() {
     // Create a MediaQueryList object
-    let el = document.getElementById('search_results')
-    let header = el.closest("header")
-    if(header.classList.contains("header_container")){
+    let el = document.getElementById('search_results');
+    let header = el.closest('header');
+    if (header.classList.contains('header_container')) {
       let elTop = el.getBoundingClientRect().top;
-      let searchHeight
-      let mediaQuery = window.matchMedia("(max-width: 980px)")
-      if (mediaQuery.matches) { // If media query matches
-      searchHeight = window.innerHeight - elTop - 60;
+      let searchHeight;
+      let mediaQuery = window.matchMedia('(max-width: 980px)');
+      if (mediaQuery.matches) {
+        // If media query matches
+        searchHeight = window.innerHeight - elTop - 60;
       } else {
         searchHeight = window.innerHeight - elTop - 100;
       }
-    
+
       document.getElementById('search_results').style.maxHeight = `${searchHeight}px`;
     }
   }
@@ -1544,7 +1282,7 @@
         if (header.classList.contains('header_container')) {
           setSearchGridHeight();
         }
-        fetchPredictiveSearch()
+        fetchPredictiveSearch();
       } else {
         document.getElementById('search_results').style.marginTop = '0px';
         document.getElementById('search_results').style.transform = 'scaleY(0)';
@@ -1574,7 +1312,7 @@
         if (products.length > 0) {
           searchBar.classList.add('searching');
           searchBar.classList.remove('search--empty');
-          setTimeout(()=>{
+          setTimeout(() => {
             products.forEach(function (product, index) {
               document.getElementById('search_results').innerHTML += `
                 <div class="search-item-single">
@@ -1591,7 +1329,7 @@
                   </div>
                 </div>`;
             });
-          },500)
+          }, 500);
         } else {
           searchBar.classList.remove('searching');
           searchBar.classList.add('search--empty');
@@ -1601,4 +1339,4 @@
         }
       });
   }
-</script>
+</script> {% endcomment %}

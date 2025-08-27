@@ -2,6 +2,7 @@ export class Video extends HTMLElement {
   constructor() {
     super();
     this.button = this.querySelector('.video-btn');
+    this.status = this.querySelector('.play-status')
     this.video = this.querySelector('video');
     this.progress = this.querySelector('.video_controls input[type="range"]');
     this.volumeBtn = this.querySelector('.volume-btn');
@@ -73,11 +74,13 @@ export class Video extends HTMLElement {
       this.video.play();
       if (this.controlsWrapper) this.controlsWrapper.style.display = 'flex';
       this.button?.classList.add('is-playing'); // optional styling
+      this.status?.classList.add('play')
     } else {
       // Pause video
       this.video.pause();
       this.classList.remove('video-active');
       this.button?.classList.remove('is-playing'); // optional styling
+      this.status?.classList.replace('play', "paush")
     }
   }
 
@@ -134,4 +137,48 @@ function adjustVideoLayout() {
     video.style.marginBottom = `${value + 80}px`; // extra space for controls
     video_control.style.bottom = `${value + 25}px`
   }
+}
+
+
+// product-recomendation js
+class ProductRecommendations extends HTMLElement {
+  constructor() {
+    super();
+    this._observer = null;
+    this._handleIntersection = this._handleIntersection.bind(this);
+  }
+
+  connectedCallback() {
+    this._observer = new IntersectionObserver(this._handleIntersection, { rootMargin: '0px 0px 200px 0px' });
+    this._observer.observe(this);
+  }
+
+  disconnectedCallback() {
+    if (this._observer) {
+      this._observer.disconnect();
+    }
+  }
+
+  _handleIntersection(entries, observer) {
+    if (!entries[0].isIntersecting) return;
+    observer.unobserve(this);
+    const url = this.dataset.url;
+    fetch(url)
+      .then((response) => response.text())
+      .then((text) => {
+        const html = document.createElement('div');
+        html.innerHTML = text;
+        const recommendations = html.querySelector('.product-recommendations');
+        if (recommendations && recommendations.innerHTML.trim().length) {
+          this.innerHTML = recommendations.innerHTML;
+        }
+      })
+      .catch((e) => {
+        console.error(e);
+      });
+  }
+}
+
+if (!customElements.get('product-recommendations')) {
+  window.customElements.define('product-recommendations', ProductRecommendations);
 }

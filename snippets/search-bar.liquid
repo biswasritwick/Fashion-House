@@ -1,6 +1,12 @@
-<div
+<search-controller
   class="search_bar_main el-hidden h-full w-full z-[399] absolute left-0 top-full md:overflow-y-visible"
   id="search-bar"
+    data-icon-selector=".search-icon"
+  data-bar-selector="#search-bar"
+  data-close-selector="#close-btn"
+  data-input-selector="#searchInputField"
+  data-results-selector="#search_results"
+  data-header-selector="header"
 >
   <div class="ml-auto search_inner">
     <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
@@ -37,4 +43,4 @@
       </div>
     </div>
   </div>
-</div>
+</search-controller>

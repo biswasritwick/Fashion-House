@@ -79,12 +79,14 @@
 
 .play-btn {
   width: 115px;
-  height: 115px;
+
   margin: auto;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
+  gap: 32px;
 
   .svg_watchVideo {
     position: absolute;
@@ -92,6 +94,11 @@
     left: 50%;
     animation: rotateSvg 25s linear infinite;
   }
+}
+
+.play-btn>button {
+  width: 115px;
+  height: 115px;
 }
 
 .play-btn .circle-text-wrap * {
@@ -167,30 +174,36 @@
 }
 
 .video-btn.play-btn2 svg {
-   max-width: 30px;
-   max-height: 30px; 
+  max-width: 30px;
+  max-height: 30px;
 }
-.video-btn.play-btn2 svg path{
-   fill: #ECFCCB !important; 
+
+.video-btn.play-btn2 svg path {
+  fill: #ECFCCB !important;
 }
-.video-active .video-btn .icon-play{
+
+.video-active .video-btn .icon-play {
   display: none;
 }
+
 .video-active .video-btn .icon-pause {
   display: block;
 }
-  .video-content .video-banner-blocks{
-    opacity:0;
-    pointer-events:none;
-    padding:0;
-  }
-  .video-content .video-banner-blocks:has(*){
-    opacity:1;
-     pointer-events: all;
-     padding: 64px 80px;
-  }
+
+.video-content .video-banner-blocks {
+  opacity: 0;
+  pointer-events: none;
+  padding: 0;
+}
+
+.video-content .video-banner-blocks:has(*) {
+  opacity: 1;
+  pointer-events: all;
+  padding: 64px 80px;
+}
+
 .video_controls.video_controls_active.fullScreenActive,
-.video-content .video-banner-blocks.fullScreenActive{
+.video-content .video-banner-blocks.fullScreenActive {
   opacity: 0;
   pointer-events: none;
 }
@@ -198,7 +211,7 @@
 
 
 
-  
+
 @media screen and (max-width: 1366px) {
   .video-2 {
     height: 600px !important;
@@ -207,15 +220,17 @@
 }
 
 @media screen and (max-width: 768px) {
-.video-content .video-banner-blocks:has(*) {
+  .video-content .video-banner-blocks:has(*) {
     padding: 64px 40px;
+  }
+
+  .video-content {
+    padding: 0 20px !important;
+  }
 }
-.video-content {
-  padding: 0 20px !important;
-}
-}
+
 @media screen and (max-width: 540px) {
-.video-content .video-banner-blocks:has(*) {
-    padding:56px 35px;
-}
+  .video-content .video-banner-blocks:has(*) {
+    padding: 56px 35px;
+  }
 }

@@ -1,0 +1,105 @@
+{% assign menu = block.settings.menu_list %}
+{% assign hasMegaMenu = hasMegaMenu | default: false %}
+
+{% style %}
+{% endstyle %}
+
+<nav
+  role="navigation"
+  class="main-navigation-block gap-5 col-span-12 xl:col-span-5 xl:mt-[120px] overflow-auto scrollbar-none lg:pl-0 lg:pr-0 pl-5 pr-5"
+  id="{{ block.id }}-nav"
+>
+  <ul
+    class="flex flex-col gap-5  {{ custom_class }}"
+    id="nav_left {{ block.id }}"
+  >
+    {% for link in linklists['main-menu'].links limit: 8 %}
+      <li
+        class="menu-item {% if link.links != blank -%} dropdown-item {%- endif %} z-50 h-auto xl:h-full w-full cursor-pointer xl:w-fit xl:p-0 items-start xl:items-center flex flex-col xl:flex-row relative group/item xl:hover:bg-transparent bg-transparent duration-150 ease-in-out"
+        data-menu="{{ forloop.index | minus: 1 }}"
+      >
+        <div class="flex items-center w-full gap-4 mega-links">
+          <a
+            rel="nofollow"
+            href="{{ link.url }}"
+            data-handle="{{ link.handle }}"
+            class="menu-link inline-flex items-center gap-2 w-fit justify-between xl:justify-start xl:w-auto duration-300 ease-in-out aria-hidden overflow-hidden"
+          >
+            <p class="link_text duration-300 ease-in-out h3 flex items-center !leading-tight">
+              <span
+                class="w-1/2 {% if link.links != blank -%}mobile-icon flex{% else %}hidden{%- endif %} dropdown-icon rotate-[-90deg] xl:rotate-0 w-fit h-full absolute left-0 top-0 z-[99] overflow-hidden items-center revert_btn"
+              >
+                {%- render 'icon-arrow',
+                  class: 'nav-arrow w-4 xl:w-5 h-auto ml-0 stroke ease-in-out duration-300 xl:translate-x-10 rotate-90
+                        xl:rotate-0'
+                -%}
+              </span>
+              {{- link.title -}}
+            </p>
+          </a>
+          {% liquid
+            assign icon_key = 'link_icon_' | append: forloop.index
+            assign icon_value = section.settings[icon_key]
+
+            if icon_value != blank
+              echo icon_value | image_url: width: 100 | image_tag: class: 'h-6 w-auto max-w-[120px] object-contain'
+
+              if forloop.index == 8
+                echo '<style>.xl\\:hidden{display:none !important;}</style>'
+              endif
+            endif
+          %}
+        </div>
+        {% if link.links != blank %}
+          <ul
+            class="sub-menu hidden relative top-auto z-50 left-0 w-full flex-col gap-3 mt-[20px] xl:mt-0"
+            id="{{ link.handle }}-id"
+          >
+            {% for child_link in link.links %}
+              <li
+                class="p-0 relative min-w-full max-w-full xl:min-w-[150px] xl:max-w-[300px] flex flex-col gap-[10px] group/submenu"
+              >
+                <a
+                  rel="nofollow"
+                  href="{{ child_link.url }}"
+                  class="sub-link p-0 xl:hover:opacity-80 ease-in-out duration-150 whitespace-nowrap flex items-center justify-between"
+                  aria-controls="{{ child_link.handle }}-id"
+                >
+                  {{- child_link.title -}}
+                  {%- if child_link.links != blank -%}
+                    <span
+                      class="w-1/2 xl:w-auto dropdown-icon h-[25px] flex items-center xl:h-auto relative z-[99] mobile-icon"
+                    >
+                      {% render 'icon-arrow-down', class: 'w-[12px] h-[12px] rotate-0 xl:-rotate-90 ml-auto xl:ml-0' %}
+                    </span>
+                  {% endif %}
+                </a>
+                {% if child_link.links != blank %}
+                  <ul
+                    class="sub-menu2 relative xl:absolute xl:left-full xl:top-0 hidden xl:hover:block xl:group-hover/submenu:block mt-[10px] xl:mt-0"
+                    id="{{ child_link.handle }}-id"
+                  >
+                    {% for grandchild_link in child_link.links %}
+                      <li
+                        class="relative min-w-full max-w-full xl:min-w-[150px] xl:max-w-[300px] flex flex-col gap-[10px]"
+                      >
+                        <a
+                          rel="nofollow"
+                          href="{{ grandchild_link.url }}"
+                          class="px-3 border-b-[#ccc] whitespace-nowrap hover:bg-transparent xl:hover:opacity-80 ease-in-out duration-150"
+                        >
+                          {{- grandchild_link.title -}}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</nav>
+
