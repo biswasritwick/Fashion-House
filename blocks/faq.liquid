@@ -79,100 +79,100 @@
     {
       "type": "text",
       "id": "faq_title",
-      "label": "t:sections.main-faq.blocks.accordion.settings.faq_title",
+      "label": "t:blocks.faq.settings.faq_title.label",
       "default": "Where can I view my orders ?"
     },
 
     {
       "type": "select",
       "id": "faq_title_size",
-      "label": "t:blocks.text.settings.font_size.label",
+      "label": "t:blocks.faq.settings.faq_title_size.label",
       "default": "var(--h6-font-size)",
       "options": [
         {
           "value": "var(--h1-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h1"
+          "label": "t:blocks.faq.settings.faq_title_size.options.h1"
         },
         {
           "value": "var(--h2-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h2"
+          "label": "t:blocks.faq.settings.faq_title_size.options.h2"
         },
         {
           "value": "var(--h3-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h3"
+          "label": "t:blocks.faq.settings.faq_title_size.options.h3"
         },
         {
           "value": "var(--h4-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h4"
+          "label": "t:blocks.faq.settings.faq_title_size.options.h4"
         },
         {
           "value": "var(--h5-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h5"
+          "label": "t:blocks.faq.settings.faq_title_size.options.h5"
         },
         {
           "value": "var(--h6-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h6"
+          "label": "t:blocks.faq.settings.faq_title_size.options.h6"
         },
         {
           "value": "var(--p-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.paragraph"
+          "label": "t:blocks.faq.settings.faq_title_size.options.paragraph"
         }
       ]
     },
     {
       "type": "select",
       "id": "font_family",
-      "label": "t:blocks.text.settings.font_family.label",
+      "label": "t:blocks.faq.settings.font_family.label",
       "default": "var(--body-font-family)",
       "options": [
         {
           "value": "var(--secondary-h1-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h1"
+          "label": "t:blocks.faq.settings.font_family.options.h1"
         },
         {
           "value": "var(--secondary-h2-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h2"
+          "label": "t:blocks.faq.settings.font_family.options.h2"
         },
         {
           "value": "var(--secondary-h3-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h3"
+          "label": "t:blocks.faq.settings.font_family.options.h3"
         },
         {
           "value": "var(--secondary-h4-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h4"
+          "label": "t:blocks.faq.settings.font_family.options.h4"
         },
         {
           "value": "var(--secondary-h5-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h5"
+          "label": "t:blocks.faq.settings.font_family.options.h5"
         },
         {
           "value": "var(--body-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.paragraph"
+          "label": "t:blocks.faq.settings.font_family.options.paragraph"
         }
       ]
     },
     {
       "type": "color",
       "id": "faq_title_color",
-      "label": "t:sections.main-faq.blocks.accordion.settings.faq_title_color",
+      "label": "t:blocks.faq.settings.faq_title_color.label",
       "default": "#042F2E"
     },
     {
       "type": "checkbox",
       "id": "enable_border_top",
-      "label": "Enable border",
+      "label": "t:blocks.faq.settings.enable_border_top.label",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "enable_border_bottom",
-      "label": "Enable border",
+      "label": "t:blocks.faq.settings.enable_border_bottom.label",
       "default": false
     },
     {
       "type": "color",
       "id": "border_color",
-      "label": "Border Color",
+      "label": "t:blocks.faq.settings.border_color.label",
       "default": "#b6c1b6",
       "visible_if": "{{ block.settings.enable_border_top == true }}"
     },
@@ -180,13 +180,13 @@
     {
       "type": "checkbox",
       "id": "enable_padding",
-      "label": "t:blocks.padding-enable.name",
+      "label": "t:blocks.faq.settings.enable_padding.label",
       "default": true
     },
     {
       "type": "range",
       "id": "padding_top",
-      "label": "t:blocks.padding-enable.settings.padding_top.label",
+      "label": "t:blocks.faq.settings.padding_top.label",
       "default": 40,
       "min": 0,
       "max": 100,
@@ -197,7 +197,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "t:blocks.padding-enable.settings.padding_bottom.label",
+      "label": "t:blocks.faq.settings.padding_bottom.label",
       "default": 40,
       "min": 0,
       "max": 100,
@@ -208,7 +208,7 @@
     {
       "type": "range",
       "id": "padding_left",
-      "label": "t:blocks.padding-enable.settings.padding_left.label",
+      "label": "t:blocks.faq.settings.padding_left.label",
       "default": 50,
       "min": 0,
       "max": 100,
@@ -219,7 +219,7 @@
     {
       "type": "range",
       "id": "padding_right",
-      "label": "t:blocks.padding-enable.settings.padding_right.label",
+      "label": "t:blocks.faq.settings.padding_right.label",
       "default": 50,
       "min": 0,
       "max": 100,

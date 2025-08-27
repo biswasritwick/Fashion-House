@@ -57,28 +57,28 @@
 
 {% schema %}
 {
-  "name": "t:blocks.collection-banner.name",
+  "name": "t:blocks._collection-banner.name",
   "settings": [
     {
       "type": "select",
       "id": "layout",
-      "label": "t:blocks.general.layout.label",
+      "label": "t:blocks._collection-banner.settings.layout.label",
       "default": "box",
       "options": [
         {
           "value": "box",
-          "label": "t:blocks.general.layout.options.box"
+          "label": "t:blocks._collection-banner.settings.layout.options.box"
         },
         {
           "value": "full_width",
-          "label": "t:blocks.general.layout.options.full_width"
+          "label": "t:blocks._collection-banner.settings.layout.options.full_width"
         }
       ]
     },
     {
         "type": "collection",
         "id": "collection",
-        "label": "t:blocks.collection-banner.settings.collection"
+        "label": "t:blocks.header.banner"
     },
     {
       "type": "header",
@@ -86,13 +86,13 @@
     },
     {
       "type": "color",
-      "label": "t:sections.template-collection.blocks.collection_banner.settings.banner_overlay_color.label",
+      "label": "t:blocks._collection-banner.settings.banner_overlay_color.label",
       "id": "banner_overlay_color",
       "default": "#000"
     },
     {
       "type": "color",
-      "label": "t:sections.template-collection.blocks.collection_banner.settings.banner_text_color.label",
+      "label": "t:blocks._collection-banner.settings.banner_text_color.label",
       "id": "banner_text_color",
       "default": "#fff"
     },
@@ -103,11 +103,11 @@
       "default": 4,
       "step": 1,
       "id": "banner_overlay_opacity",
-      "label": "t:sections.template-collection.blocks.collection_banner.settings.banner_overlay_opacity.label"
+      "label": "t:blocks._collection-banner.settings.banner_overlay_opacity.label"
     },
     {
       "type": "range",
-      "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_height.label",
+      "label": "t:blocks._collection-banner.settings.collection_banner_height.label",
       "id": "collection_banner_height",
       "default": 300,
       "max": 700,
@@ -118,51 +118,51 @@
     {
       "type": "select",
       "id": "collection_banner_position",
-      "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.label",
+      "label": "t:blocks._collection-banner.settings.collection_banner_position.label",
       "default": "center center",
       "options": [
         {
           "value": "left top",
-          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.left_top.label"
+          "label": "t:blocks._collection-banner.settings.collection_banner_position.options.left-top"
         },
         {
           "value": "right top",
-          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.right_top.label"
+          "label": "t:blocks._collection-banner.settings.collection_banner_position.options.right-top"
         },
         {
           "value": "center top",
-          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.center_top.label"
+          "label": "t:blocks._collection-banner.settings.collection_banner_position.options.center-top"
         },
         {
           "value": "left bottom",
-          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.left_bottom.label"
+          "label": "t:blocks._collection-banner.settings.collection_banner_position.options.left-bottom"
         },
         {
           "value": "right bottom",
-          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.right_bottom.label"
+          "label": "t:blocks._collection-banner.settings.collection_banner_position.options.right-bottom"
         },
         {
           "value": "center bottom",
-          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.center_bottom.label"
+          "label": "t:blocks._collection-banner.settings.collection_banner_position.options.center-bottom"
         },
         {
           "value": "left center",
-          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.left_center.label"
+          "label": "t:blocks._collection-banner.settings.collection_banner_position.options.left-center"
         },
         {
           "value": "right center",
-          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.right_center.label"
+          "label": "t:blocks._collection-banner.settings.collection_banner_position.options.right-center"
         },
         {
           "value": "center center",
-          "label": "t:sections.template-collection.blocks.collection_banner.settings.collection_banner_position.options.center_center.label"
+          "label": "t:blocks._collection-banner.settings.collection_banner_position.options.center-center"
         }
       ]
     },
     {
       "type": "image_picker",
       "id": "banner_image",
-      "label": "t:sections.template-collection.blocks.collection_banner.settings.banner_image.label"
+      "label": "t:blocks._collection-banner.settings.banner_image.label"
     }
   ]
 }

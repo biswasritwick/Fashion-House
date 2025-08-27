@@ -116,7 +116,7 @@
     {
       "type": "range",
       "id": "margin_top",
-      "label": "t:blocks.margin-enable.settings.margin_top.label",
+      "label": "t:blocks.text.settings.margin_top.label",
       "min": 0,
       "max": 160,
       "step": 2,
@@ -126,7 +126,7 @@
     {
       "type": "range",
       "id": "margin_bottom",
-      "label": "t:blocks.margin-enable.settings.margin_bottom.label",
+      "label": "t:blocks.text.settings.margin_bottom.label",
       "min": 0,
       "max": 160,
       "step": 2,
@@ -189,7 +189,7 @@
     {
       "type": "range",
       "id": "max_width",
-      "label": "Custom Width (%)",
+      "label": "t:blocks.text.settings.max_width.label",
       "default": 100,
       "min": 0,
       "max": 100,
@@ -238,7 +238,7 @@
     {
       "type": "select",
       "id": "font_size",
-      "label": "t:blocks.text.settings.font_size.label",
+      "label": "t:blocks.text.settings.font_size.options.h1",
       "default": "var(--p-font-size)",
       "options": [
         {
@@ -306,13 +306,13 @@
     {
       "type": "checkbox",
       "id": "jumbo_text",
-      "label": "t:blocks.text.settings.enable_jumbo.label",
+      "label": "t:blocks.text.settings.jambo_text.label",
       "default": false
     },
     {
       "type": "range",
       "id": "jumbo_text_size",
-      "label": "t:blocks.text.settings.jumbo_font_size.label",
+      "label": "t:blocks.text.settings.jambo_text_size.label",
       "min": 20,
       "max": 300,
       "step": 4,
@@ -329,31 +329,31 @@
     {
       "type": "select",
       "id": "animation_type",
-      "label": "t:blocks.image.settings.animation_type.label",
+      "label": "t:blocks.text.settings.animation_type.label",
       "default": "slide_up",
       "options": [
         {
-          "label": "t:blocks.image.settings.animation_type.options.SlideUp",
+          "label": "t:blocks.text.settings.animation_type.options.slide_up",
           "value": "slide_up"
         },
         {
-          "label": "t:blocks.image.settings.animation_type.options.SlideDown",
+          "label": "t:blocks.text.settings.animation_type.options.slide_down",
           "value": "slide_down"
         },
         {
-          "label": "t:blocks.image.settings.animation_type.options.SlideLeft",
+          "label": "t:blocks.text.settings.animation_type.options.slide_left",
           "value": "slide_left"
         },
         {
-          "label": "t:blocks.image.settings.animation_type.options.SlideRight",
+          "label": "t:blocks.text.settings.animation_type.options.slide_right",
           "value": "slide_right"
         },
         {
-          "label": "t:blocks.image.settings.animation_type.options.ZoomIn",
+          "label": "t:blocks.text.settings.animation_type.options.zoom_in",
           "value": "zoom_in"
         },
         {
-          "label": "t:blocks.image.settings.animation_type.options.ZoomOut",
+          "label": "t:blocks.text.settings.animation_type.options.zoom_out",
           "value": "zoom_out"
         }
       ],
@@ -362,7 +362,7 @@
     {
       "type": "range",
       "id": "animation_delay",
-      "label": "t:blocks.image.settings.animation_delay.label",
+      "label": "t:blocks.text.settings.animation_delay.label",
       "min": 0,
       "max": 20,
       "step": 0.2,
@@ -398,7 +398,7 @@
     {
       "type": "checkbox",
       "id": "enable_laptop_settings",
-      "label": "t:blocks.container.settings.enable_laptop_settings.label",
+      "label": "t:blocks.text.settings.enable_laptop_settings.label",
       "default": false,
       "visible_if": "{{ section.settings.jumbo_text == true }}"
     },
@@ -406,7 +406,7 @@
     {
       "type": "range",
       "id": "laptop_Jambo_size",
-      "label": "laptop jambo text size ",
+      "label": "t:blocks.text.settings.laptop_Jambo_size.label",
       "default": 70,
       "min": 0,
       "max": 100,
@@ -417,14 +417,14 @@
     {
       "type": "checkbox",
       "id": "enable_tablet_settings",
-      "label": "t:blocks.container.settings.enable_tablet_settings.label",
+      "label": "t:blocks.text.settings.enable_tablet_settings.label",
       "default": false,
       "visible_if": "{{ section.settings.jumbo_text == true }}"
     },
     {
       "type": "range",
       "id": "tablet_max_width",
-      "label": "Custom Width (%)",
+      "label": "t:blocks.text.settings.tablet_max_width.label",
       "default": 100,
       "min": 0,
       "max": 100,
@@ -435,7 +435,7 @@
     {
       "type": "range",
       "id": "tablet_Jambo_size",
-      "label": "jambo text size ",
+      "label": "t:blocks.text.settings.tablet_Jambo_size.label",
       "default": 30,
       "min": 0,
       "max": 100,
@@ -446,14 +446,14 @@
     {
       "type": "checkbox",
       "id": "enable_mobile_settings",
-      "label": "t:blocks.container.settings.enable_mobile_settings.label",
+      "label": "t:blocks.text.settings.enable_mobile_settings.label",
       "default": false,
       "visible_if": "{{ section.settings.jumbo_text == true }}"
     },
     {
       "type": "range",
       "id": "mobile_max_width",
-      "label": "Custom Width (%)",
+      "label": "t:blocks.text.settings.mobile_max_width.label",
       "default": 100,
       "min": 0,
       "max": 100,
@@ -464,7 +464,7 @@
     {
       "type": "range",
       "id": "mobile_Jambo_size",
-      "label": "jambo mobile text size ",
+      "label": "t:blocks.text.settings.mobile_Jambo_size.label",
       "default": 24,
       "min": 0,
       "max": 100,

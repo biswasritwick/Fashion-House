@@ -196,13 +196,13 @@
       "label": "t:blocks.container.settings.content-width.label",
       "default": "inline-block",
       "options": [
-        { "label": "t:blocks.container.settings.content-width.options.inline", "value": "inline-block" },
-        { "label": "t:blocks.container.settings.content-width.options.full", "value": "block" }
+        { "label": "t:blocks.container.settings.content-width.options.inline-block", "value": "inline-block" },
+        { "label": "t:blocks.container.settings.content-width.options.block", "value": "block" }
       ]
     },
     {
       "type": "header",
-      "content": "t:blocks.general.headers.layout"
+      "content": "t:blocks.header.container-layout"
     },
     {
       "type": "select",
@@ -335,13 +335,13 @@
     {
       "type": "checkbox",
       "id": "enable_padding",
-      "label": "t:blocks.padding-enable.name",
+      "label": "t:blocks.container.settings.enable_padding.label",
       "default": false
     },
     {
       "type": "range",
       "id": "padding_top",
-      "label": "t:blocks.padding-enable.settings.padding_top.label",
+      "label": "t:blocks.container.settings.padding_top.label",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -351,7 +351,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "t:blocks.padding-enable.settings.padding_bottom.label",
+      "label": "t:blocks.container.settings.padding_bottom.label",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -361,7 +361,7 @@
     {
       "type": "range",
       "id": "padding_right",
-      "label": "t:blocks.padding-enable.settings.padding_right.label",
+      "label": "t:blocks.container.settings.padding_right.label",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -371,7 +371,7 @@
     {
       "type": "range",
       "id": "padding_left",
-      "label": "t:blocks.padding-enable.settings.padding_left.label",
+      "label": "t:blocks.container.settings.padding_left.label",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -381,13 +381,13 @@
     {
       "type": "checkbox",
       "id": "enable_margin",
-      "label": "t:blocks.margin-enable.name",
+      "label": "t:blocks.container.settings.enable_margin.label",
       "default": false
     },
     {
       "type": "range",
       "id": "margin_top",
-      "label": "t:blocks.margin-enable.settings.margin_top.label",
+      "label": "t:blocks.container.settings.margin_top.label",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -397,7 +397,7 @@
     {
       "type": "range",
       "id": "margin_bottom",
-      "label": "t:blocks.margin-enable.settings.margin_bottom.label",
+      "label": "t:blocks.container.settings.margin_bottom.label",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -407,7 +407,7 @@
     {
       "type": "range",
       "id": "margin_right",
-      "label": "t:blocks.margin-enable.settings.margin_right.label",
+      "label": "t:blocks.container.settings.margin_right.label",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -417,7 +417,7 @@
     {
       "type": "range",
       "id": "margin_left",
-      "label": "t:blocks.margin-enable.settings.margin_left.label",
+      "label": "t:blocks.container.settings.margin_left.label",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -466,13 +466,13 @@
     {
       "type": "checkbox",
       "id": "sticky_children",
-      "label": "Sticky Content",
+      "label": "t:blocks.container.settings.sticky_children.label",
       "default": false
     },
     {
       "type": "range",
       "id": "sticky_top_margin",
-      "label": " Top Margin Content",
+      "label": "t:blocks.container.settings.sticky_top_margin.label",
       "min": 0,
       "max": 200,
       "step": 10,
@@ -482,41 +482,41 @@
     },
     {
       "type": "header",
-      "content": "t:blocks.general.headers.border"
+      "content": "t:blocks.header.conatainer-border"
     },
     {
       "type": "select",
       "id": "border_sides",
-      "label": "Border sides",
+      "label": "t:blocks.container.settings.border_sides.label",
       "default": "all",
       "options": [
         {
           "value": "top",
-          "label": "Top"
+          "label": "t:blocks.container.settings.border_sides.options.top"
         },
         {
           "value": "left",
-          "label": "Left"
+          "label": "t:blocks.container.settings.border_sides.options.left"
         },
         {
           "value": "right",
-          "label": "Right"
+          "label": "t:blocks.container.settings.border_sides.options.right"
         },
         {
           "value": "bottom",
-          "label": "Bottom"
+          "label": "t:blocks.container.settings.border_sides.options.bottom"
         },
         {
           "value": "vertical",
-          "label": "Vertical"
+          "label": "t:blocks.container.settings.border_sides.options.vertical"
         },
         {
           "value": "horizontal",
-          "label": "Horizontal"
+          "label": "t:blocks.container.settings.border_sides.options.horizontal"
         },
         {
           "value": "all",
-          "label": "All sides"
+          "label": "t:blocks.container.settings.border_sides.options.all"
         }
       ]
     },
@@ -559,7 +559,7 @@
 
     {
       "type": "header",
-      "content": "t:blocks.general.headers.background"
+      "content": "t:blocks.header.container-background"
     },
     {
       "type": "radio",
@@ -625,7 +625,7 @@
     },
     {
       "type": "header",
-      "content": "t:blocks.general.headers.overlay"
+      "content": "t:blocks.header.container-overlay"
     },
     {
       "type": "checkbox",

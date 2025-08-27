@@ -98,8 +98,8 @@
       "label": "t:blocks._product-container.settings.width.label",
       "default": "container",
       "options": [
-        { "label": "t:blocks._product-container.settings.width.options.full", "value": "container-fluid" },
-        { "label": "t:blocks._product-container.settings.width.options.inline", "value": "container" }
+        { "label": "t:blocks._product-container.settings.width.options.container-fluid", "value": "container-fluid" },
+        { "label": "t:blocks._product-container.settings.width.options.container", "value": "container" }
       ]
     },
     {
@@ -110,7 +110,7 @@
     },
     {
       "type": "header",
-      "content": "t:blocks.general.layout.label"
+      "content": "t:blocks.header.layout"
     },
     {
       "type": "select",
@@ -138,7 +138,7 @@
     {
       "type": "select",
       "id": "flex_wrap",
-      "label": "Display Condition",
+      "label": "t:blocks._product-container.settings.flex_wrap.label",
       "default": "nowrap",
       "options": [
         { "label": "t:blocks._product-container.settings.flex_wrap.options.nowrap", "value": "nowrap" },
@@ -205,7 +205,7 @@
     {
       "type": "select",
       "id": "min_height",
-      "label": "t:blocks._product-container.settings.min_height.label",
+      "label": "t:blocks._product-container.settings.padding.label",
       "default": "auto",
       "options": [
         {
@@ -213,26 +213,26 @@
           "value": "auto"
         },
         {
-          "label": "t:blocks._product-container.settings.min_height.options.small",
+          "label": "t:blocks._product-container.settings.min_height.options.240px",
           "value": "240px"
         },
         {
-          "label": "t:blocks._product-container.settings.min_height.options.medium",
+          "label": "t:blocks._product-container.settings.min_height.options.460px",
           "value": "460px"
         },
         {
-          "label": "t:blocks._product-container.settings.min_height.options.large",
+          "label": "t:blocks._product-container.settings.min_height.options.700px",
           "value": "700px"
         },
         {
-          "label": "t:blocks._product-container.settings.min_height.options.full",
+          "label": "t:blocks._product-container.settings.min_height.options.100vh",
           "value": "100vh"
         }
       ]
     },
     {
       "type": "header",
-      "content": "t:blocks.general.headers.border"
+      "content": "t:blocks.header.product border"
     },
     {
       "type": "range",
@@ -258,7 +258,7 @@
     {
       "type": "color",
       "id": "border_color",
-      "label": "Border Color",
+      "label": "t:blocks._product-container.settings.border_color.label",
       "default": "#000000"
     },
     {
@@ -272,7 +272,7 @@
     },
     {
       "type": "header",
-      "content": "t:blocks.general.headers.background"
+      "content": "t:blocks.header.product-background"
     },
     {
       "type": "radio",
@@ -302,7 +302,7 @@
     },
     {
       "type": "header",
-      "content": "t:blocks.general.headers.overlay"
+      "content": "t:blocks.header.product-overlay"
     },
     {
       "type": "checkbox",
@@ -337,7 +337,7 @@
     {
       "type": "range",
       "id": "tablet_block_columns",
-      "label": "t:blocks._product-container.settings.tablet_columns_number.label",
+      "label": "t:blocks._product-container.settings.tablet_block_columns.label",
       "max": 12,
       "min": 1,
       "default": 12,
@@ -377,7 +377,7 @@
     {
       "type": "select",
       "id": "mobile_flex_direction",
-      "label": "t:blocks._product-container.settings.tablet_flex_direction.label2",
+      "label": "t:blocks._product-container.settings.mobile_flex_direction.label",
       "default": "column",
       "options": [
         { "label": "t:blocks._product-container.settings.tablet_flex_direction.options.row", "value": "row" },

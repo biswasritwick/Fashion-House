@@ -2,7 +2,7 @@
 
 {% schema %}
 {
-  "name": "Button",
+  "name": "t:blocks.button.name",
   "settings": [
     {
       "type": "text",
@@ -60,19 +60,19 @@
     {
       "type": "select",
       "id": "latter_case",
-      "label": "Latter Case",
+      "label": "t:blocks.button.settings.latter_case.label",
       "default": "uppercase",
       "options": [
         {
-          "label": "uppercase",
+          "label": "t:blocks.button.settings.latter_case.options.uppercase",
           "value": "uppercase"
         },
         {
-          "label": "lowercase",
+          "label": "t:blocks.button.settings.latter_case.options.lowercase",
           "value": "lowercase"
         },
         {
-          "label": "capitalize",
+          "label": "t:blocks.button.settings.latter_case.options.capitalize",
           "value": "capitalize"
         }
       ]
@@ -81,7 +81,7 @@
     {
       "type": "range",
       "id": "font_weight",
-      "label": "Button Font Weight",
+      "label": "t:blocks.button.settings.font_weight.label",
       "default": 600,
       "min": 100,
       "max": 900,
@@ -125,7 +125,7 @@
     {
       "type": "checkbox",
       "id": "hover_effect",
-      "label": "Hover Effect",
+      "label": "t:blocks.button.settings.hover_effect.label",
       "default": true
     },
     {
@@ -138,7 +138,7 @@
     {
       "type": "color",
       "id": "hover_color",
-      "label": "Hover Button Color",
+      "label": "t:blocks.button.settings.hover_color.label",
       "default": "#a0d448",
       "visible_if": "{{ block.settings.hover_effect == true}}"
     },
@@ -171,13 +171,13 @@
     {
       "type": "checkbox",
       "id": "enable_margin",
-      "label": "t:blocks.margin-enable.name",
+      "label": "t:blocks.button.settings.enable_margin.label",
       "default": false
     },
     {
       "type": "range",
       "id": "margin_top",
-      "label": "t:blocks.margin-enable.settings.margin_top.label",
+      "label": "t:blocks.button.settings.margin_top.label",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -187,7 +187,7 @@
     {
       "type": "range",
       "id": "margin_bottom",
-      "label": "t:blocks.margin-enable.settings.margin_bottom.label",
+      "label": "t:blocks.button.settings.margin_bottom.label",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -197,7 +197,7 @@
     {
       "type": "range",
       "id": "margin_right",
-      "label": "t:blocks.margin-enable.settings.margin_right.label",
+      "label": "t:blocks.button.settings.margin_right.label",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -207,7 +207,7 @@
     {
       "type": "range",
       "id": "margin_left",
-      "label": "t:blocks.margin-enable.settings.margin_left.label",
+      "label": "t:blocks.button.settings.margin_left.label",
       "min": 0,
       "max": 200,
       "step": 4,

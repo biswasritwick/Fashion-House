@@ -23,33 +23,33 @@
 
 {% schema %}
 {
-  "name": "t:blocks.Quantity.name",
+  "name": "t:blocks.quantity.name",
   "settings": [
     {
       "type": "product",
       "id": "product",
-      "label": "t:blocks.Quantity.settings.product.label"
+      "label": "t:blocks.quantity.settings.product.label"
     },
     {
       "type": "select",
       "id": "quantity_size",
-      "label": "t:blocks.Quantity.settings.quantity_size.label",
+      "label": "t:blocks.quantity.settings.quantity_size.label",
       "default": "small",
       "options": [
         {
           "value": "small",
-          "label": "t:blocks.Quantity.settings.quantity_size.options.small"
+          "label": "t:blocks.quantity.settings.quantity_size.options.small"
         },
         {
           "value": "large",
-          "label": "t:blocks.Quantity.settings.quantity_size.options.large"
+          "label": "t:blocks.quantity.settings.quantity_size.options.large"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "t:blocks.Quantity.name",
+      "name": "t:blocks.quantity.name",
       "category": "Product",
       "settings": {
         "product": "{{ closest.product }}"

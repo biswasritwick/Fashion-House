@@ -15,17 +15,17 @@
 
 {% schema %}
 {
-  "name": "t:blocks.product_card.name",
+  "name": "t:blocks.product-card.name",
   "settings": [
     {
       "type": "product",
       "id": "product",
-      "label": "t:blocks.product_card.settings.product"
+      "label": "t:blocks.product-card.settings.product.label"
     },
     {
       "type": "range",
       "id": "border_width",
-      "label": "t:blocks._product-container.settings.border_width.label",
+      "label": "t:blocks.product-card.settings.border_width.label",
       "default": 0,
       "min": 0,
       "max": 20,
@@ -34,7 +34,7 @@
     {
       "type": "range",
       "id": "border_radius",
-      "label": "t:blocks._product-container.settings.border_radius.label",
+      "label": "t:blocks.product-card.settings.border_radius.label",
       "default": 0,
       "min": 0,
       "max": 100,
@@ -42,12 +42,12 @@
     },
     {
       "type": "header",
-      "content": "Padding"
+      "content": "t:blocks.header.padding"
     },
     {
       "type": "range",
       "id": "padding_top",
-      "label": "t:blocks.padding-enable.settings.padding_top.label",
+      "label": "t:blocks.product-card.settings.padding_top.label",
       "default": 20,
       "min": 0,
       "max": 100,
@@ -57,7 +57,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-     "label": "t:blocks.padding-enable.settings.padding_bottom.label",
+     "label": "t:blocks.product-card.settings.padding_bottom.label",
       "default": 20,
       "min": 0,
       "max": 100,
@@ -67,7 +67,7 @@
     {
       "type": "range",
       "id": "padding_left",
-      "label": "t:blocks.padding-enable.settings.padding_left.label",
+      "label": "t:blocks.product-card.settings.padding_left.label",
       "default": 20,
       "min": 0,
       "max": 100,
@@ -77,7 +77,7 @@
     {
       "type": "range",
       "id": "padding_right",
-      "label": "t:blocks.padding-enable.settings.padding_right.label",
+      "label": "t:blocks.product-card.settings.padding_right.label",
       "default": 20,
       "min": 0,
       "max": 100,
@@ -101,7 +101,7 @@
   ],
   "presets": [
     {
-      "name": "t:blocks.product_card.name",
+      "name": "t:blocks.product-card.name",
       "settings": {
         "product": "{{ closest.product }}"
       },

@@ -58,30 +58,30 @@
 
 {% schema %}
 {
-  "name": "t:blocks.article-content.name",
+  "name": "t:blocks._article-content.name",
   "class": "article-content",
   "settings": [
     {
       "type": "article",
       "id": "article",
-      "label": "t:blocks.article.select_article"
+      "label": "t:blocks._article-content.settings.article.label"
     },
     {
       "type": "color",
       "id": "text_color",
-      "label": "t:blocks.article-content.settings.color.label",
+      "label": "t:blocks._article-content.settings.text_color.label",
       "default": "#434242"
     },
     {
       "type": "checkbox",
       "id": "max_words",
-      "label": "t:blocks.article-content.settings.max-words.label",
+      "label": "t:blocks._article-content.settings.max_words.label",
       "default": true
     },
     {
       "type": "range",
       "id": "max_word_count",
-      "label": "t:blocks.article-content.settings.max-words.label2",
+      "label": "t:blocks._article-content.settings.max_word_count.label",
       "default": 25,
       "min": 10,
       "max": 100,
@@ -91,15 +91,15 @@
     {
       "type": "radio",
       "id": "element_style",
-      "label": "t:blocks.slide-element.settings.element_style.label",
+      "label": "t:blocks._article-content.settings.element_style.label",
       "default": "inline-flex",
       "options": [
         {
-          "label": "t:blocks.slide-element.settings.element_style.options.block",
+          "label": "t:blocks._article-content.settings.element_style.options.flex",
           "value": "flex"
         },
         {
-          "label": "t:blocks.slide-element.settings.element_style.options.inline",
+          "label": "t:blocks._article-content.settings.element_style.options.inline-flex",
           "value": "inline-flex"
         }
       ]
@@ -107,7 +107,7 @@
     {
       "type": "range",
       "id": "max_width",
-      "label": "t:blocks.article-content.settings.max-Width.label",
+      "label": "t:blocks._article-content.settings.max_width.label",
       "default": 100,
       "min": 0,
       "max": 100,
@@ -117,19 +117,19 @@
     {
       "type": "radio",
       "id": "text_alignment",
-      "label": "t:blocks.article-content.settings.text-alignment.label",
+      "label": "t:blocks._article-content.settings.text_alignment.label",
       "default": "left",
       "options": [
         {
-          "label": "t:blocks.article-content.settings.text-alignment.options.left",
+          "label": "t:blocks._article-content.settings.text_alignment.options.left",
           "value": "left"
         },
         {
-          "label": "t:blocks.article-content.settings.text-alignment.options.center",
+          "label": "t:blocks._article-content.settings.text_alignment.options.center",
           "value": "center"
         },
         {
-          "label": "t:blocks.article-content.settings.text-alignment.options.right",
+          "label": "t:blocks._article-content.settings.text_alignment.options.right",
           "value": "right"
         }
       ]
@@ -137,19 +137,19 @@
     {
       "type": "select",
       "id": "text_case",
-      "label": "t:blocks.article-content.settings.text-case.label",
+      "label": "t:blocks._article-content.settings.text_case.label",
       "default": "none",
       "options": [
-        { "label": "t:blocks.article-content.settings.text-case.options.none", "value": "none" },
-        { "label": "t:blocks.article-content.settings.text-case.options.uppercase", "value": "uppercase" },
-        { "label": "t:blocks.article-content.settings.text-case.options.lowercase", "value": "lowercase" },
-        { "label": "t:blocks.article-content.settings.text-case.options.capitalize", "value": "capitalize" }
+        { "label": "t:blocks._article-content.settings.text_case.options.none", "value": "none" },
+        { "label": "t:blocks._article-content.settings.text_case.options.uppercase", "value": "uppercase" },
+        { "label": "t:blocks._article-content.settings.text_case.options.lowercase", "value": "lowercase" },
+        { "label": "t:blocks._article-content.settings.text_case.options.Capitalize", "value": "capitalize" }
       ]
     },
     {
       "type": "range",
       "id": "letter_spacing",
-      "label": "t:blocks.article-content.settings.letter-spacing.label",
+      "label": "t:blocks._article-content.settings.letter_spacing.label",
       "default": 0,
       "min": -5,
       "max": 20,
@@ -158,7 +158,7 @@
     {
       "type": "range",
       "id": "line_height",
-      "label": "t:blocks.article-content.settings.line-height.label",
+      "label": "t:blocks._article-content.settings.line_height.label",
       "default": 1.5,
       "min": 1,
       "max": 3,
@@ -167,7 +167,7 @@
     {
       "type": "range",
       "id": "font_weight",
-      "label": "t:blocks.article-content.settings.font-weight.label",
+      "label": "t:blocks._article-content.settings.font_weight.label",
       "default": 400,
       "min": 100,
       "max": 900,
@@ -176,71 +176,71 @@
     {
       "type": "select",
       "id": "font_size",
-      "label": "t:blocks.text.settings.font_size.label",
+      "label": "t:blocks._article-content.settings.font_size.label",
       "default": "var(--primary-font-size)",
       "options": [
         {
           "value": "var(--secondary-h1-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h1"
+          "label": "t:blocks._article-content.settings.font_size.options.h1"
         },
         {
           "value": "var(--secondary-h2-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h2"
+          "label": "t:blocks._article-content.settings.font_size.options.h2"
         },
         {
           "value": "var(--secondary-h3-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h3"
+          "label": "t:blocks._article-content.settings.font_size.options.h3"
         },
         {
           "value": "var(--secondary-h4-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h4"
+          "label": "t:blocks._article-content.settings.font_size.options.h4"
         },
         {
           "value": "var(--secondary-h5-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.h5"
+          "label": "t:blocks._article-content.settings.font_size.options.h5"
         },
         {
           "value": "var(--primary-font-size)",
-          "label": "t:blocks.text.settings.font_size.options.paragraph"
+          "label": "t:blocks._article-content.settings.font_size.options.paragraph"
         }
       ]
     },
     {
       "type": "select",
       "id": "font_family",
-      "label": "t:blocks.text.settings.font_family.label",
+      "label": "t:blocks._article-content.settings.font_family.label",
       "default": "var(--primary-font-family)",
       "options": [
         {
           "value": "var(--secondary-h1-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h1"
+          "label": "t:blocks._article-content.settings.font_family.options.h1"
         },
         {
           "value": "var(--secondary-h2-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h2"
+          "label": "t:blocks._article-content.settings.font_family.options.h2"
         },
         {
           "value": "var(--secondary-h3-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h3"
+          "label": "t:blocks._article-content.settings.font_family.options.h3"
         },
         {
           "value": "var(--secondary-h4-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h4"
+          "label": "t:blocks._article-content.settings.font_family.options.h4"
         },
         {
           "value": "var(--secondary-h5-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h5"
+          "label": "t:blocks._article-content.settings.font_family.options.h5"
         },
         {
           "value": "var(--primary-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.paragraph"
+          "label": "t:blocks._article-content.settings.font_family.options.paragraph"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "t:blocks.article-content.name",
+      "name": "t:blocks._article-content.name",
       "category": "Blog",
       "settings": {
         "article": "{{ closest.article }}"
