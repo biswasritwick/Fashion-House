@@ -16,7 +16,7 @@
       rows="5"
       placeholder="{{ block.settings.placeholder }}"
       contact[body]
-      class="pl-[30px] block p-3 rounded-md  border border-spacing-2 w-full mt-[6px]"
+      class="pl-[30px] block p-3 rounded-md  border border-spacing-2 w-full mt-[6px] text-gray-300"
     ></textarea>
   {% elsif block.settings.input_type == 'select' or block.settings.input_type == 'radio' or block.settings.input_type == 'checkbox' %}
     <input-group data-type="{{ block.settings.input_type }}" data-name="{{ block.settings.label | handle }}">
@@ -54,7 +54,7 @@
       {% endcase %}
       name="{{ input_name }}"
       placeholder="{{ block.settings.placeholder }}"
-      class="pl-[30px] block p-3  border border-spacing-2 w-full mt-[6px]"
+      class="pl-[30px] block p-3  border border-spacing-2 w-full mt-[6px] text-gray-300"
       required
     >
   {% endif %}
