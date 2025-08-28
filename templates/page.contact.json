@@ -22,11 +22,14 @@
       "type": "section",
       "name": "Contact Wraper",
       "settings": {
-        "width": "container-fluid",
+        "width": "container",
         "display_condition": "grid",
         "columns_number": 2,
         "enable_margin": true,
-        "margin_bottom": 80
+        "margin_bottom": 80,
+        "gap":90,
+        "custom_css":"@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px 20px !important; } }"
+
       },
       "blocks": {
         "form_wraper": {
@@ -137,7 +140,8 @@
                       "type": "group",
                       "name": "Details",
                       "settings": {
-                        "flex_direction": "column"
+                        "flex_direction": "column",
+                        "gap":8
                       },
                       "blocks": {
                         "location_button": {
@@ -171,7 +175,8 @@
                       "type": "group",
                       "name": "Details",
                       "settings": {
-                        "flex_direction": "column"
+                        "flex_direction": "column",
+                        "gap":8
                       },
                       "blocks": {
                         "timing": {
