@@ -2577,8 +2577,30 @@ summary::marker {
 	opacity: 1;
 	height: 100%;
 	pointer-events: all;
+	z-index: 9999;
 }
+mega-menu{
+	opacity: 1 !important;
+}
+/* mega-menu.mega_item_active:hover,
+mega-menu.mega_item_active {
+		opacity: 0;
+	height: 0;
+	pointer-events: none;
+}
+mega-menu.mega_item_active {
+	opacity: 1;
+	height: 100%;
+} */
 
+.main-navigation-block,
+#nav_right>*,
+#nav_right>*>*{
+	pointer-events: none;
+}
+.main-navigation-block>ul>li{
+	pointer-events: all;
+}
 .mega-item-main .mega-top {
 	opacity: 0;
 	transition: 0.5s ease 0.5s;

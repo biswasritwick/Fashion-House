@@ -1059,12 +1059,12 @@
         menuItem.addEventListener('mouseenter', (e) => {
           menuLink.setAttribute('aria-expanded', 'true');
           item.classList.add(`mega_item_active`);
-          item.classList.remove(`opacity-0`);
+          // item.classList.remove(`opacity-0`);
         });
         menuItem.addEventListener('mouseleave', (e) => {
           menuLink.setAttribute('aria-expanded', 'false');
           item.classList.remove(`mega_item_active`);
-          item.classList.add(`opacity-0`);
+          // item.classList.add(`opacity-0`);
         });
 
         menuLink.addEventListener('keyup', (e) => {
@@ -1170,13 +1170,13 @@
 
   let hoverMegaItems = document.querySelectorAll('.mega-item-main');
   let hoverMegaLinks = document.querySelectorAll('.mega_menu_item');
+
+
   if (hoverMegaItems) {
-    console.log(hoverMegaItems);
-    
     hoverMegaItems.forEach((item) => {
       item.addEventListener('mouseenter', (e) => {
-        console.log("enter");
-        
+        console.log('enter');
+
         let megaIndex = e.target.getAttribute('data-mega');
         item.classList.add('mega_item_active');
         hoverMegaLinks[megaIndex].classList.add('active-mega');
@@ -1188,6 +1188,35 @@
       });
     });
   }
+
+
+// document.addEventListener('DOMContentLoaded', () => {
+//   const hoverLinks = document.querySelectorAll('.mega_menu_item');
+//   const hoverMegaItems = document.querySelectorAll('.mega-item-main');
+
+//   if (!hoverLinks.length || !hoverMegaItems.length) return;
+
+//   hoverLinks.forEach((link, i) => {
+//     link.addEventListener('mouseenter', () => {
+//       // remove previous active states
+//       hoverLinks.forEach(l => l.classList.remove('active-mega'));
+//       hoverMegaItems.forEach(item => item.classList.remove('mega_item_active'));
+
+//       // add new active state
+//       link.classList.add('active-mega');
+//       if (hoverMegaItems[i]) {
+//         hoverMegaItems[i].classList.add('mega_item_active');
+//       }
+//     });
+
+//     link.addEventListener('mouseleave', () => {
+//       link.classList.remove('active-mega');
+//       if (hoverMegaItems[i]) {
+//         hoverMegaItems[i].classList.remove('mega_item_active');
+//       }
+//     });
+//   });
+// });
+
+
 {% endjavascript %}
-
-
