@@ -21,7 +21,6 @@
   }
 {% endstyle %}
 
-
 <search-filters
   class="filter-options"
   style="background-color: {{ section.settings.filter_sidebar_color }};"
@@ -85,7 +84,6 @@
       <div class="font-semibold">{{ filter.label }}</div>
       <div class="filter_group mb-[40px]">
         {%- case filter.type -%}
-
           {%- when 'boolean' -%}
             <ul class="filter-list">
               <li>
@@ -96,8 +94,12 @@
                       name="{{ filter.param_name }}"
                       value="{{ filter.true_value.value }}"
                       id="Filter-{{ filter.param_name }}"
-                      {% if filter.true_value.active -%}checked{%- endif %}
-                      {% if filter.true_value.count == 0 and filter.true_value.active == false -%}disabled aria-disabled="true"{%- endif %}
+                      {% if filter.true_value.active -%}
+                        checked
+                      {%- endif %}
+                      {% if filter.true_value.count == 0 and filter.true_value.active == false -%}
+                        disabled aria-disabled="true"
+                      {%- endif %}
                     >
                     i
                   </span>
@@ -112,8 +114,12 @@
                       name="{{ filter.param_name }}"
                       value="{{ filter.false_value.value }}"
                       id="Filter-{{ filter.param_name }}"
-                      {% if filter.false_value.active -%}checked{%- endif %}
-                      {% if filter.false_value.count == 0 and filter.false_value.active == false -%}disabled aria-disabled="true"{%- endif %}
+                      {% if filter.false_value.active -%}
+                        checked
+                      {%- endif %}
+                      {% if filter.false_value.count == 0 and filter.false_value.active == false -%}
+                        disabled aria-disabled="true"
+                      {%- endif %}
                     >
                     i
                   </span>
@@ -125,45 +131,66 @@
           {%- when 'list' -%}
             <ul class="filter-list flex {% if filter.label == 'Color' %} flex-row gap-[10px] {% else %} flex-col gap-[20px] {% endif %} my-5 flex-wrap">
               {%- for filter_value in filter.values -%}
-                <li class="relative flex items-center {% if filter.label == "Color" %}color-swatch{% else %}checkbox-filter{% endif %}">
-                  {% assign color_swatch = filter_value.label | append: '.jpg' %}
+                {%- liquid
+                  assign swatch_image = filter_value.swatch.image
+                  assign swatch_color = filter_value.swatch.color
+                  assign has_swatch = false
+                  if swatch_image != blank or swatch_color != blank
+                    assign has_swatch = true
+                  endif
+                -%}
+
+                <li class="relative flex items-center gap-3 {% if has_swatch %} color-swatch {% else %} checkbox-filter {% endif %}">
                   <label
                     for="Filter-{{ filter.param_name }}-{{ forloop.index }}"
                     data="{{ filter_value.label }}"
-                    title="{{ filter_value.value }}"
+                    title="{{ filter_value.label }}"
                   >
                     <span
                       {% if filter.label == 'Color' %}
                         class="color-input checkbox-input"
                       {% else %}
-                        class="checkbox-input"
-                      {% endif -%}
+                        class= "checkbox-input"
+                      {% endif %}
                     >
                       <input
                         type="checkbox"
                         name="{{ filter_value.param_name }}"
                         value="{{ filter_value.value }}"
                         id="Filter-{{ filter.param_name }}-{{ forloop.index }}"
-                        {% if filter_value.active -%}checked{%- endif %}
-                        {% if filter_value.active == false and filter_value.count == 0 -%}disabled aria-disabled="true"{%- endif %}
+                        {% if filter_value.active %}
+                          checked
+                        {% endif %}
+                        {% if filter_value.active == false and filter_value.count == 0 %}
+                          disabled aria-disabled="true"
+                        {% endif %}
                       >
-                      {% if filter.label == 'Color' %}
-                        {% if 'color_swatch' != blank %}
+
+                      {%- if filter.label == 'Color' -%}
+                        {%- if swatch_image != blank -%}
                           <span
                             class="color-shape"
-                            style="background-image:url('{{ color_swatch | file_img_url }}');"
+                            style="background-image:url('{{ swatch_image | image_url: width: 40, height: 40, crop: "center" }}'); background-size: cover; background-position: center;"
+                            aria-hidden="true"
                           ></span>
-                        {% else %}
-                          <span class="color-shape" style="background-color: gray"></span>
-                        {% endif %}
-                      {% else %}
+                        {%- elsif swatch_color != blank -%}
+                          <span
+                            class="color-shape"
+                            style="background-color: {{ swatch_color }};"
+                            aria-hidden="true"
+                          ></span>
+                        {%- else -%}
+                          <span class="color-shape" style="background-color: #ccc;" aria-hidden="true"></span>
+                        {%- endif -%}
+                      {%- else -%}
                         {%- render 'icon-check', class: 'search_filter_icon' -%}
-                      {% endif %}
+                      {%- endif -%}
                     </span>
+
                     <span>
                       {%- case filter_value.display.type -%}
                         {%- when 'colors' -%}
-                          {% liquid
+                          {%- liquid
                             assign size_limit = filter_value.display.value.size | at_most: 4
                             assign rotation = '0deg'
                             if size_limit == 2
@@ -171,28 +198,32 @@
                             endif
                             assign angle_increment = 360 | divided_by: size_limit
                             assign angle = 0
-                          %}
+                          -%}
                           {%- capture conic_gradient -%}
-                            {%- for color in filter_value.display.value limit: size_limit -%}
-                              {{ color }} {{ angle }}deg{%- assign angle = angle | plus: angle_increment %} {{ angle }}deg{%- unless forloop.last %}, {%- endunless -%}
-                            {%- endfor -%}
-                          {%- endcapture -%}
+                {%- for color in filter_value.display.value limit: size_limit -%}
+                  {{ color }} {{ angle }}deg{%- assign angle = angle | plus: angle_increment %} {{ angle }}deg{%- unless forloop.last %}, {%- endunless -%}
+                {%- endfor -%}
+              {%- endcapture -%}
                           <span
                             style="
-                              width: 25px; height: 25px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+                              width: 25px; height: 25px; border-radius: 50%; display: inline-flex; justify-content: center; align-items: center;
                               background: conic-gradient({{ conic_gradient }}); transform: rotateZ({{ rotation }});
                             "
+                            aria-hidden="true"
                           ></span>
+
                         {%- when 'image' -%}
                           {{
                             filter_value.display.value
-                            | image_url: width: 25
-                            | image_tag: alt: filter_value.display.value.alt
+                            | image_url: width: 25, height: 25, crop: 'center'
+                            | image_tag: alt: filter_value.display.value.alt, class: 'inline-block rounded-full'
                           }}
+
                         {%- else -%}
                           <span class="visual-display__child"></span>
                       {%- endcase -%}
                     </span>
+
                     {% if filter.label != 'Color' %}
                       <span class="ml-2">{{ filter_value.label }}</span>
                     {% endif %}
@@ -200,6 +231,7 @@
                 </li>
               {%- endfor -%}
             </ul>
+
             <div class="filter-group-display__submit text-btn hidden">
               {% render 'btn-secondary', src: 'Apply', type: 'submit' %}
             </div>
@@ -280,11 +312,9 @@
                 </div>
               </span>
             </div>
-
         {%- endcase -%}
       </div>
     {%- endfor -%}
   </form>
 </search-filters>
-<script src="{{ 'search-filter.js' | asset_url }}" defer ></script>
-
+<script src="{{ 'search-filter.js' | asset_url }}" defer></script>

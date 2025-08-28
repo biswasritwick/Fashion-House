@@ -103,7 +103,7 @@
     <div id="{{ block.id }}-input-wrapper">
       <div class="input-wrapper-inner">
         {% if block.settings.form_type == 'customer' %}
-          <div class="input-group newsLetter ">
+          <div class="input-group newsLetter stroke">
             <input
               type="email"
               name="contact[email]"
@@ -124,7 +124,7 @@
                 </button>
               </span>
             {% else %}
-              <span class="input-group__btn {% if block.settings.separet_btn == true %} detach-btn {% endif %} btn-text">
+              <span class="input-group__btn {% if block.settings.separet_btn == true %} detach-btn {% endif %} btn-text font-semibold">
                 <button type="submit" class="theme-btn theme-btn1" name="commit">
                   <span class="btn-bg"></span>
                   <span class="btn-text">

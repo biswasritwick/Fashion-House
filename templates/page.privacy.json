@@ -26,7 +26,39 @@
         }
       },
       "block_order": ["pp-intro"]
+    },
+    "copyright": {
+      "type": "section",
+      "name": "Details",
+      "settings": {
+        "flex_direction": "column",
+        "gap": 4,
+        "enable_padding": true,
+        "padding_bottom": 20,
+        "element_style": "block"
+      },
+      "blocks": {
+        "text1": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<p>qt-botanica.</p>",
+            "jumbo_text": true,
+            "jumbo_text_size": 28
+          }
+        },
+        "text2": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<p>© 2025 copyright.</p>",
+            "font_weight": 400,
+            "font_size": "var(--p-font-size)"
+          }
+        }
+      },
+      "block_order": ["text1", "text2"]
     }
   },
-  "order": ["breadcrumb", "privacy-policy"]
+  "order": ["breadcrumb", "privacy-policy", "copyright"]
 }
