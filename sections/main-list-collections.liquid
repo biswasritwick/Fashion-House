@@ -1,14 +1,23 @@
 {% style %}
-  .card{
-      height:calc(10px * {{ section.settings.cards_height }});
-  }
   .card-overlay{
     background-color:{{ section.settings.overlay_color }}{{ section.settings.overlay_opacity }};
   }
 
-  #main-list-collection{
+  #{{ section.id }}{
     padding-top:calc(var(--page-title-font-size)/1.2);
   }
+  
+    #{{ section.id }} .collection-list{
+      display:grid;
+      grid-template-columns:repeat({{ section.settings.items_per_row }}, minmax(0,1fr));
+      gap:{{ section.settings.gap }}px;
+    }
+  
+    @media screen and (min-width:768px){
+       #{{ section.id }} .collection-list > *:has(.card__banner){
+  grid-column: span {{ section.settings.items_per_row}} / span {{ section.settings.items_per_row}};
+ }
+    }
 
   {% if section.settings.enable_banner == true %}
      .{{ section.id }} .collection-list li:nth-child(3n){
@@ -17,32 +26,33 @@
     {% endif %}
 
   @media screen and (max-width:1366px){
-    #main-list-collection{
+     #{{ section.id }}{
     padding-top:calc(var(--h2-font-size)/1.2);
   }
   }
 
   @media screen and (max-width:980px) {
 
-    #main-list-collection{
+     #{{ section.id }}{
       margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
     }
   }
   @media only screen and (max-width:767px){
-    .card{
-      height: auto;
+    #{{ section.id }} .collection-list{
+      display:flex !important;
+      flex-direction:column;
     }
   }
 {% endstyle %}
 
 <section
-  id="main-list-collection"
+  id="{{ section.id }}"
   class="list_collection w-full relative {{ section.id }}"
-  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px; padding-top: {% if section.settings.Header_style == 'style-1' %} calc(var(--h2-font-size)/1.2) {% else %} 0 {% endif %}"
+  style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom:{{ section.settings.section_margin_bottom }}px; padding-top: {% if section.settings.Header_style == 'style-2' %} calc(var(--h2-font-size)/1.2) {% else %} 0 {% endif %}"
 >
   <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto">
-    <h2 class="collection-header leading-[1.1] text-center w-full {% if section.settings.Header_style == 'style-1' %} absolute  {% else %} relative uppercase {% endif %} top-0 left-0">
+    <h2 class="collection-header leading-[1.1] text-center w-full {% if section.settings.Header_style == 'style-2' %} absolute  {% else %} relative uppercase {% endif %} top-0 left-0">
       {{ section.settings.heading }}
     </h2>
     {%- liquid
@@ -58,17 +68,22 @@
       endif
     -%}
     {% if collections.size > 0 %}
-      {%- paginate collections by section.settings.number_of_items -%}
+      {%- paginate collections by section.settings.items_per_page -%}
         <ul
-          class="collection-list grid grid-cols-12 gap-5 lg:mt-0 mt-5"
+          class="collection-list"
           role="list"
         >
           {%- for collection in collections -%}
-            <li
-              class="collection-item col-span-12 md:col-span-6 {% case section.settings.cards_to_show %}{% when 1 %}lg:col-span-12{% when 2 %}lg:col-span-6{% when 3 %}lg:col-span-4{% when 4 %}lg:col-span-3{% else %}{% endcase %}"
-            >
-              {% render 'card-collection', card_collection: collection, section: section %}
-            </li>
+            {%- liquid
+              assign divide_by = section.settings.items_per_row | plus: 1
+              assign loop_res = forloop.index | modulo: divide_by
+              if forloop.index != 1 and loop_res == 0 and section.settings.enable_banner == true
+              assign className = "card__banner"
+              else
+              assign className = ""
+              endif
+            -%}
+            {% content_for 'block', id: 'collection-card', type: 'collection-card', className: className, closest.collection: collection %}
           {%- endfor -%}
         </ul>
         {% render 'pagination', pagination: paginate %}
@@ -107,7 +122,7 @@
       "type": "text",
       "id": "heading",
       "label": "t:section.main-list-collections.settings.heading.label",
-      "default": "Collection List",
+      "default": "Collection",
       "placeholder": "t:section.main-list-collections.settings.heading.placeholder"
     },
     {
@@ -146,7 +161,7 @@
       "type": "checkbox",
       "id": "enable_banner",
       "label": "t:section.main-list-collections.settings.enable_banner",
-      "default": false
+      "default": true
     },
     {
       "type": "select",
@@ -165,51 +180,35 @@
       "default": "style-1"
     },
     {
-      "type": "range",
-      "id": "cards_height",
-      "label": "t:section.main-list-collections.settings.cards_height",
-      "max": 800,
-      "min": 400,
-      "step": 50,
-      "default": 450
-    },
-    {
-      "type": "color",
-      "id": "button_color",
-      "default": "#fff",
-      "label": "t:section.main-list-collections.settings.button_color"
-    },
-    {
-      "type": "range",
-      "id": "image_position",
-      "default": 50,
-      "max": 100,
-      "min": 0,
-      "step": 1,
-      "unit": "%",
-      "label": "t:section.main-list-collections.settings.image_position"
-    },
-    {
       "type": "header",
       "content": "t:section.main-list-collections.settings.header.grid"
     },
     {
       "type": "range",
-      "id": "cards_to_show",
+      "id": "items_per_row",
       "label": "t:section.main-list-collections.settings.cards_to_show",
       "max": 4,
       "min": 1,
       "step": 1,
-      "default": 3
+      "default": 2
     },
     {
       "type": "range",
-      "id": "number_of_items",
-      "min": 3,
-      "max": 12,
+      "id": "items_per_page",
+      "min": 2,
+      "max": 16,
       "label": "t:section.main-list-collections.settings.number_of_items",
       "step": 1,
-      "default": 9
+      "default": 3
+    },
+     {
+      "type": "range",
+      "id": "gap",
+      "min": 0,
+      "max": 100,
+      "label": "t:section.main-list-collections.settings.gap",
+      "step": 2,
+      "default": 20
     }
   ],
   "presets": [
@@ -220,9 +219,8 @@
         "section_margin_bottom": 40,
         "heading": "Title",
         "sort": "alphabetical",
-        "cards_height": 450,
-        "cards_to_show": 3,
-        "number_of_items": 9
+        "items_per_row": 3,
+        "items_per_page": 9
       }
     }
   ]
