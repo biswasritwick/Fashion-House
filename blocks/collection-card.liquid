@@ -22,7 +22,7 @@
   {% endif %}
 {% endstyle %}
 
-<div class="collection-card" id="shopify-block-{{ block.id }}">
+<div class="collection-card {{ className }}" id="shopify-block-{{ block.id }}">
   <div class="collection-block-{{ block.id }}">
     {% content_for 'blocks', closest.collection: collection %}
   </div>

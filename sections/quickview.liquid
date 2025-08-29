@@ -21,7 +21,7 @@
     {% endif %}
     {% if settings.theme_style=='style2' %}
       #quickView .product_price span{
-        color: var(--theme-secondary-color) !important;
+        color: #fff !important;
     }
     .product-add .text{
       text-transform: uppercase !important;
@@ -172,7 +172,7 @@
           </div>
           <div>
             <p class="font-semibold mb-3">{{ 'quickview.description' | t }}:</p>
-            <div class="product_description"></div>
+            <div class="product_description font-normal"></div>
           </div>
           {% render 'btn-secondary', src: 'Buy Now', type: 'submit', class: 'product-buy' %}
           <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold capitalize">
