@@ -34,7 +34,8 @@
       display: flex;
       flex-direction: column;
       align-items: {% case block.settings.text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %};
-  }
+    }
+
 
   #{{ block.id }}.text_el > *{
    display: {{ block.settings.element_style }};
@@ -56,7 +57,10 @@
     display:block;
     font-style: italic;
     font-family: var(--header-font-family) !important;
+    font-weight:400 !important;
    }
+
+ 
    @media screen and (max-width: 1280px) {
        #{{ block.id }}.text_el > *{
         {% if block.settings.jumbo_text == true and block.settings.enable_laptop_settings == true %}
@@ -80,6 +84,14 @@
         max-width: 100% !important;
         {%- endif -%}
       }
+      {%- if block.settings.tablet_text_alignment_enable == true -%}
+          #{{ block.id }}.text_el{
+              align-items: {% case block.settings.tablet_text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %};
+          }
+          #{{ block.id }}.text_el > *{
+             text-align: {{ block.settings.tablet_text_alignment }};
+          }
+      {%- endif -%}
   }
   @media screen and (max-width: 640px) {
     #{{ block.id }}.text_el > *{
@@ -185,6 +197,34 @@
           "value": "right"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "tablet_text_alignment_enable",
+      "label": "t:blocks._product-description.settings.enable_truncate.label",
+      "default": false,
+      "info": "t:blocks._product-description.settings.enable_truncate.info"
+    },
+    {
+      "type": "radio",
+      "id": "tablet_text_alignment",
+      "label": "t:blocks.text.settings.text_alignment.label",
+      "default": "left",
+      "options": [
+        {
+          "label": "t:blocks.text.settings.text_alignment.options.left",
+          "value": "left"
+        },
+        {
+          "label": "t:blocks.text.settings.text_alignment.options.center",
+          "value": "center"
+        },
+        {
+          "label": "t:blocks.text.settings.text_alignment.options.right",
+          "value": "right"
+        }
+      ],
+      "visible_if": "{{ block.settings.tablet_text_alignment_enable == true}}"
     },
     {
       "type": "range",

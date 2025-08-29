@@ -17,7 +17,9 @@
         "slider_height": "full",
         "autoplay": false,
         "slider_direction": "horizontal",
-        "slider_class": "herobanner"
+        "slider_class": "herobanner",
+        "slider_loop": false,
+        "margin_bottom":80
       },
       "blocks": {
         "slide1": {
@@ -31,9 +33,16 @@
             "background_image": "shopify:\/\/shop_images\/new_slide_1.jpg",
             "enable_overlay": true,
             "overlay_opacity": 0.1,
-            "custom_css": "@media screen and (max-width: 1440px) { >.flex-content.container{ padding:20px 0; } }"
+            "custom_css": "@media screen and (max-width: 1440px) { >.flex-content.container{ padding:20px 0; } } @media screen and (min-width: 769px) { >.flex-content.container{ position: static!important; } }"
           },
           "blocks": {
+            "back": {
+              "type": "image",
+              "settings": {
+                "image": "shopify:\/\/shop_images\/slider_element.png",
+                "position": "absolute"
+              }
+            },
             "slider_wraper": {
               "type": "group",
               "settings": {
@@ -41,14 +50,14 @@
                 "justify_content": "center",
                 "align_items": "center",
                 "gap": 40,
-                "background_type": "image",
-                "background_image": "shopify:\/\/shop_images\/slider_element.png",
+                // "background_type": "image",
+                // "background_image": "shopify:\/\/shop_images\/slider_element.png",
                 "enable_padding": true,
                 "padding_top": 52,
                 "padding_bottom": 52,
                 "padding_right": 52,
                 "padding_left": 52,
-                "custom_css": "@media screen and (max-width: 1440px) { >.flex-content.container{ padding:20px 0; } }"
+                "custom_css": "@media screen and (max-width: 1440px) { >.flex-content{ padding:20px 0 !important; } } @media screen and (max-width: 768px) { >.flex-content{ gap:20px!important; } } "
               },
               "blocks": {
                 "title": {
@@ -71,6 +80,7 @@
                     "font_family": "var(--body-font-family)",
                     "line_height": 1.7,
                     "text_alignment": "center",
+                    "tablet_Jambo_size": 18,
                     "mobile_Jambo_size": 18
                   }
                 },
@@ -96,6 +106,7 @@
             }
           },
           "block_order": [
+            "back",
             "slider_wraper"
           ]
         },
@@ -110,9 +121,16 @@
             "background_image": "shopify:\/\/shop_images\/new_slide_2.jpg",
             "enable_overlay": true,
             "overlay_opacity": 0.1,
-            "custom_css": "@media screen and (max-width: 1440px) { >.flex-content.container{ padding:20px 0; } }"
+            "custom_css": "@media screen and (max-width: 1440px) { >.flex-content.container{ padding:20px 0; } } @media screen and (min-width: 769px) { >.flex-content.container{ position: static !important; } }"
           },
           "blocks": {
+            "back": {
+              "type": "image",
+              "settings": {
+                "image": "shopify:\/\/shop_images\/slider_element.png",
+                "position": "absolute"
+              }
+            },
             "slider_wraper": {
               "type": "group",
               "settings": {
@@ -120,13 +138,12 @@
                 "justify_content": "center",
                 "align_items": "center",
                 "gap": 40,
-                "background_type": "image",
-                "background_image": "shopify:\/\/shop_images\/slider_element.png",
                 "enable_padding": true,
                 "padding_top": 52,
                 "padding_bottom": 52,
                 "padding_right": 52,
-                "padding_left": 52
+                "padding_left": 52,
+                "custom_css": "@media screen and (max-width: 1440px) { >.flex-content{ padding:20px 0 !important; } } @media screen and (max-width: 768px) { >.flex-content{ gap:20px!important; } } "
               },
               "blocks": {
                 "title": {
@@ -149,6 +166,7 @@
                     "font_family": "var(--body-font-family)",
                     "line_height": 1.7,
                     "text_alignment": "center",
+                    "tablet_Jambo_size": 18,
                     "mobile_Jambo_size": 18
                   }
                 },
@@ -174,6 +192,7 @@
             }
           },
           "block_order": [
+            "back",
             "slider_wraper"
           ]
         },
@@ -225,6 +244,7 @@
                     "font_family": "var(--body-font-family)",
                     "line_height": 1.7,
                     "text_alignment": "center",
+                    "tablet_Jambo_size": 18,
                     "mobile_Jambo_size": 18
                   }
                 },
@@ -392,11 +412,11 @@
                   "type": "text",
                   "name": "card heading",
                   "settings": {
-                    "text": "<h3>Plants For <i>Interior<\/i><\/h3>",
+                    "text": "<h3>PLANTS FOR <i>Interior<\/i><\/h3>",
                     "color": "#042F2E",
-                    "font_weight": 500,
+                    "font_weight": 600,
                     "line_height": 1,
-                    "font_size": "var(--h3-font-size)"
+                    "font_size": "var(--h3-font-size)",
                   }
                 },
                 "description": {
@@ -476,11 +496,11 @@
                   "type": "text",
                   "name": "card heading",
                   "settings": {
-                    "text": "<h3>Plants For <i>workplace<\/i><\/h3>",
+                    "text": "<h3>PLANTS FOR <i>workplace<\/i><\/h3>",
                     "color": "#042F2E",
-                    "font_weight": 500,
+                    "font_weight": 600,
                     "line_height": 1,
-                    "font_size": "var(--h3-font-size)"
+                    "font_size": "var(--h3-font-size)",
                   }
                 },
                 "description": {
@@ -561,9 +581,9 @@
                   "settings": {
                     "text": "<h3>SAPLING <i>accessories<\/i><\/h3>",
                     "color": "#042F2E",
-                    "font_weight": 500,
+                    "font_weight": 600,
                     "line_height": 1,
-                    "font_size": "var(--h3-font-size)"
+                    "font_size": "var(--h3-font-size)",
                   }
                 },
                 "description": {
@@ -1004,7 +1024,8 @@
             "gap": 40,
             "enable_padding": true,
             "padding_left": 20,
-            "padding_right": 20
+            "padding_right": 124,
+            "custom_css": " @media screen and (max-width: 1280px) { >.flex-content.container{ padding-right:30px !important;} }"
           },
           "blocks": {
             "heading": {
@@ -1110,9 +1131,6 @@
                     "tablet_max_width": 60,
                     "enable_mobile_settings": true,
                     "tablet_mobile_width": 65,
-                    
-                    
-
                   }
                 },
               },
@@ -1192,7 +1210,7 @@
         "padding_left": 20,
         "padding_right": 20,
         "gapY": 64,
-        "custom_css":"@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px 20px !important; } }"
+        "custom_css": "@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px 20px !important; } }"
       },
       "blocks": {
         "image_Wraper": {
@@ -1249,7 +1267,7 @@
               "settings": {
                 "text": "<h3>FOLLOW US<i>on Instagram<\/i><\/h3>",
                 "color": "#042F2E",
-                "font_weight": 500,
+                "font_weight": 600,
                 "line_height": 1,
                 "font_size": "var(--h3-font-size)"
               }

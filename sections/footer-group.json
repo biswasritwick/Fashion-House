@@ -16,13 +16,14 @@
       "settings": {
         "margin_top": 0,
         "footer_padding": 100,
-        "footer_title": "<h4>Faucibus pulvinar elementum integer</h4>",
         "border_top": true,
         "enable_lines": false,
         "footer_menu": "footer",
         "background_color": "#042F2E",
         "content_color": "#ffffff",
-        "enable_follow_on_shop": true
+        "enable_follow_on_shop": true,
+        "tablet_text_alignment_enable": true,
+        "tablet_text_alignment": "center"
       },
       "blocks": {
         "main_wraper": {
@@ -35,8 +36,7 @@
             "enable_padding": true,
             "padding_top": 40,
             "padding_bottom": 40,
-            "gapX":20
-
+            "gapX": 20
           },
           "blocks": {
             "footer_menu1": {
@@ -49,8 +49,8 @@
                 "align_items": "flex-start",
                 "content_width": "block",
                 "enable_tablet_settings": true,
-                "tablet_block_columns":12,
-                "custom_css":" @media screen and (max-width: 1024px){ .flex-content>*{ display: flex;justify-content: center;align-items: center; } }"
+                "tablet_block_columns": 12,
+                "custom_css": " @media screen and (max-width: 1024px){ .flex-content>*{ display: flex;justify-content: center;align-items: center; } }"
               },
               "blocks": {
                 "title": {
@@ -61,6 +61,8 @@
                     "text_alignment": "left",
                     "font_size": "var(--h4-font-size)",
                     "font_family": "var(--header-font-family)",
+                    "tablet_text_alignment_enable": true,
+                    "tablet_text_alignment": "center"
                   }
                 },
                 "newsletterForm": {
@@ -78,15 +80,13 @@
                     "form_header_color": "#ffffff"
                   }
                 },
-                "social":{
-                  "type":"social-menu",
-                  "name":"social menu",
-                  "settings":{
+                "social": {
+                  "type": "social-menu",
+                  "name": "social menu",
+                  "settings": {
                     "gap": 40
                   }
-
                 }
-
               },
               "block_order": [
                 "title",
@@ -100,15 +100,14 @@
               "settings": {
                 "block_columns": 6,
                 "enable_columns": true,
-                "display_condition":"grid",
-                "columns_number":4,
+                "display_condition": "grid",
+                "columns_number": 4,
                 "content_width": "block",
                 "enable_tablet_settings": true,
-                "tablet_flex_direction":"row",
-                "align_items":"flex-start",
+                "tablet_flex_direction": "row",
+                "align_items": "flex-start",
                 "enable_mobile_settings": true,
                 "mobile_flex_direction": "column",
-
               },
               "blocks": {
                 "menu1": {

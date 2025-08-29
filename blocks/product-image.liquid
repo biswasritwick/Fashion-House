@@ -5,7 +5,11 @@
 {% capture children %}
   {% content_for 'blocks', closest.product: product %}
 {% endcapture %}
-
+{%- style -%}
+  .product-badge,.product-badge>*{
+    font-size:16px;
+  }
+{%- endstyle -%}
 
 <div class="product-image">
   {% if block.settings.product_card_style == 'hover' %}
