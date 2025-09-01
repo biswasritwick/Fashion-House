@@ -13,18 +13,18 @@
 <section class="{{ section.id }}">{{ section.settings.custom_liquid }}</section>
 {% schema %}
 {
-   "name": "Custom Liquid",
+   "name": "t:sections.section-custom-liquid.name",
    "settings": [
    {
       "type": "liquid",
       "id": "custom_liquid",
-      "label": "Custom Liquid",
+      "label": "t:sections.section-custom-liquid.settings.custom_liquid.label",
       "info": "Add app snippets or other liquid code to create advanced customizations."
    },
    {
       "type": "range",
       "id": "section_margin_top",
-      "label": "Margin Top",
+      "label": "t:sections.section-custom-liquid.settings.section_margin_top.label",
       "max": 100,
       "min": 0,
       "step": 10,
@@ -34,7 +34,7 @@
    {
       "type": "range",
       "id": "section_margin_bottom",
-      "label": "Margin Bottom",
+      "label": "t:sections.section-custom-liquid.settings.section_margin_bottom.label",
       "max": 100,
       "min": 0,
       "step": 10,
@@ -43,7 +43,7 @@
    } ],
    "presets": [
    {
-      "name": "Custom Liquid"
+      "name": "t:sections.section-custom-liquid.name"
    }]
 }
 {% endschema %}

@@ -128,12 +128,12 @@
 
 {% schema %}
 {
-  "name": "t:section.feature-collection.name",
+  "name": "t:sections.feature-collection.name",
   "settings": [
     {
       "type": "range",
       "id": "section_margin_top",
-      "label": "t:section.feature-collection.settings.section_margin_top",
+      "label": "t:sections.feature-collection.settings.margin_top.label",
       "default": 0,
       "max": 200,
       "step": 10,
@@ -143,7 +143,7 @@
     {
       "type": "range",
       "id": "section_margin_bottom",
-      "label": "t:section.feature-collection.settings.section_margin_bottom",
+      "label": "t:sections.feature-collection.settings.margin_bottom.label",
       "default": 0,
       "max": 100,
       "step": 10,
@@ -153,7 +153,7 @@
     {
       "type": "range",
       "id": "padding",
-      "label": "t:section.feature-collection.settings.padding",
+      "label": "t:sections.feature-collection.settings.padding.label",
       "default": 0,
       "max": 80,
       "step": 10,
@@ -163,15 +163,15 @@
     {
       "type": "select",
       "id": "slider_style",
-      "label": "Slider Style",
+      "label": "t:sections.feature-collection.settings.slider_style.label",
       "options": [
         {
           "value": "style1",
-          "label": "Style 1"
+          "label": "t:sections.feature-collection.settings.slider_style.options.style1"
         },
         {
           "value": "style2",
-          "label": "Style 2"
+          "label": "t:sections.feature-collection.settings.slider_style.options.style2"
         }
       ],
       "default": "style1"
@@ -179,15 +179,15 @@
     {
       "type": "select",
       "id": "style_picker",
-      "label": "Layout Style",
+      "label": "t:sections.feature-collection.settings.style_picker.label",
       "options": [
         {
           "value": "style-1",
-          "label": "Style 1"
+          "label": "t:sections.feature-collection.settings.style_picker.options.style1"
         },
         {
           "value": "style-2",
-          "label": "Style 2"
+          "label": "t:sections.feature-collection.settings.style_picker.options.style2"
         }
       ],
       "default": "style-1"
@@ -195,25 +195,25 @@
     {
       "type": "richtext",
       "id": "title",
-      "label": "t:section.feature-collection.settings.title",
+      "label": "t:sections.feature-collection.settings.title.label",
       "default": "<h2>Collection</h2>"
     },
     {
       "type": "color",
       "id": "heading_color",
-      "label": "t:section.feature-collection.settings.heading_color",
+      "label": "t:sections.feature-collection.settings.heading_color.label",
       "default": "#253237"
     },
     {
       "type": "collection",
       "id": "collection",
-      "label": "t:section.feature-collection.settings.collection",
+      "label": "t:sections.feature-collection.settings.collection.label",
       "info": "Select Collection"
     },
     {
       "type": "color",
       "id": "background_color",
-      "label": "t:section.feature-collection.settings.background_color"
+      "label": "t:sections.feature-collection.settings.background_color.label"
     },
     {
       "type": "range",
@@ -222,7 +222,7 @@
       "max": 12,
       "step": 1,
       "default": 6,
-      "label": "t:section.feature-collection.settings.products_to_show"
+      "label": "t:sections.feature-collection.settings.products_to_show.label"
     },
     {
       "type": "range",
@@ -231,23 +231,23 @@
       "max": 4,
       "step": 1,
       "default": 3,
-      "label": "t:section.feature-collection.settings.products_per_row"
+      "label": "t:sections.feature-collection.settings.products_per_row.label"
     },
     {
       "type": "select",
       "id": "variant_type",
-      "label": "t:section.feature-collection.settings.variant_type.label",
+      "label": "t:sections.feature-collection.settings.variant_type.label",
       "options": [
         {
-          "label": "t:section.feature-collection.settings.variant_type.options.Size",
+          "label": "t:sections.feature-collection.settings.variant_type.options.size",
           "value": "Size"
         },
         {
-          "label": "t:section.feature-collection.settings.variant_type.options.Color",
+          "label": "t:sections.feature-collection.settings.variant_type.options.color",
           "value": "Color"
         },
         {
-          "label": "t:section.feature-collection.settings.variant_type.options.Material",
+          "label": "t:sections.feature-collection.settings.variant_type.options.material",
           "value": "Material"
         }
       ],
@@ -255,29 +255,29 @@
     },
     {
       "type": "header",
-      "content": "Button"
+      "content": "t:sections.headers.button"
     },
     {
       "type": "checkbox",
       "id": "enable_collection_button",
-      "label": "t:section.feature-collection.settings.enable_collection_button",
+      "label": "t:sections.feature-collection.settings.enable_collection_button.label",
       "default": false
     },
     {
       "type": "text",
       "id": "button_text",
       "default": "Button",
-      "label": "t:section.feature-collection.settings.banner_button_text"
+      "label": "t:sections.feature-collection.settings.button_text.label"
     },
     {
       "type": "url",
       "id": "url",
-      "label": "t:section.feature-collection.settings.url"
+      "label": "t:sections.feature-collection.settings.url.label"
     }
   ],
   "presets": [
     {
-      "name": "t:section.feature-collection.presets.name",
+      "name": "t:sections.feature-collection.name",
       "settings": {
         "title": "<h2>Title</h2>",
         "section_margin_top": 0,

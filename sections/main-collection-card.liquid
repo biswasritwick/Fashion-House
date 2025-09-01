@@ -81,7 +81,7 @@
 
 {% schema %}
 {
-  "name": "t:section.main-collection-card.name",
+  "name": "t:sections.main-collection-card.name",
   "settings": [
     {
       "type": "range",
@@ -90,7 +90,7 @@
       "max": 100,
       "step": 10,
       "unit": "px",
-      "label": "t:section.main-collection-card.settings.padding_top",
+      "label": "t:sections.main-collection-card.settings.padding_top.label",
       "default": 40
     },
     {
@@ -100,7 +100,7 @@
       "max": 100,
       "step": 10,
       "unit": "px",
-      "label": "t:section.main-collection-card.settings.padding_bottom",
+      "label": "t:sections.main-collection-card.settings.padding_bottom.label",
       "default": 40
     },
     {
@@ -109,28 +109,28 @@
       "options": [
         {
           "value": "style1",
-          "label": "t:section.main-collection-card.settings.heading_style.style_1"
+          "label": "t:sections.main-collection-card.settings.heading_style.options.style1"
         },
         {
           "value": "style2",
-          "label": "t:section.main-collection-card.settings.heading_style.style_2"
+          "label": "t:sections.main-collection-card.settings.heading_style.options.style2"
         }
       ],
       "default": "style1",
-      "label": "t:section.main-collection-card.settings.heading_style.label"
+      "label": "t:sections.main-collection-card.settings.heading_style.label"
     },
     {
       "type": "select",
       "id": "heading_size",
-      "label": "t:section.main-collection-card.settings.heading_size.label",
+      "label": "t:sections.main-collection-card.settings.heading_size.label",
       "options": [
         {
           "value": "h4",
-          "label": "t:section.main-collection-card.settings.heading_size.options.h4"
+          "label": "t:sections.main-collection-card.settings.heading_size.options.h4"
         },
         {
           "value": "h5",
-          "label": "t:section.main-collection-card.settings.heading_size.options.h5"
+          "label": "t:sections.main-collection-card.settings.heading_size.options.h5"
         }
       ],
       "default": "h4"
@@ -138,19 +138,19 @@
     {
       "type": "richtext",
       "id": "section_heading",
-      "label": "t:section.main-collection-card.settings.section_heading",
+      "label": "t:sections.main-collection-card.settings.section_heading.label",
       "default": "<h4>Shop By Collection</h4>"
     },
     {
       "type": "checkbox",
       "id": "border_top",
-      "label": "t:section.main-collection-card.settings.border_top",
+      "label": "t:sections.main-collection-card.settings.border_top.label",
       "default": true
     },
     {
       "type": "range",
       "id": "cards_height",
-      "label": "t:section.main-collection-card.settings.cards_height",
+      "label": "t:sections.main-collection-card.settings.cards_height.label",
       "max": 800,
       "min": 100,
       "step": 50,
@@ -159,12 +159,12 @@
     },
     {
       "type": "header",
-      "content": "t:section.main-collection-card.settings.header.swiper"
+      "content": "t:sections.headers.swiper"
     },
     {
       "type": "range",
       "id": "cards_to_show",
-      "label": "t:section.main-collection-card.settings.cards_to_show",
+      "label": "t:sections.main-collection-card.settings.cards_to_show.label",
       "max": 4,
       "min": 1,
       "step": 1,
@@ -173,17 +173,17 @@
     {
       "type": "checkbox",
       "id": "slider_arrows",
-      "label": "t:section.main-collection-card.settings.slider_arrows",
+      "label": "t:sections.main-collection-card.settings.slider_arrows.label",
       "default": true
     },
     {
       "type": "header",
-      "content": "t:section.main-collection-card.settings.button"
+      "content": "t:sections.headers.button"
     },
     {
       "type": "text",
       "id": "button_text",
-      "label": "t:section.main-collection-card.settings.button_text"
+      "label": "t:sections.main-collection-card.settings.button_text.label"
     }
   ],
   "blocks": [
@@ -227,7 +227,7 @@
   ],
   "presets": [
     {
-      "name": "t:section.main-collection-card.presets.name",
+      "name": "t:sections.main-collection-card.name",
       "settings": {
         "padding_top": 80,
         "padding_bottom": 80,

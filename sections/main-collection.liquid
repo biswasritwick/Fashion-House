@@ -223,7 +223,7 @@
 
 {% schema %}
 {
-  "name": "t:section.main-collection.name",
+  "name": "t:sections.main-collection.name",
   "class": "section",
   "settings": [
     {
@@ -233,7 +233,7 @@
       "max": 100,
       "step": 10,
       "unit": "px",
-      "label": "t:section.main-collection.settings.margin_top",
+      "label": "t:sections.main-collection.settings.padding_top.label",
       "default": 0
     },
     {
@@ -243,24 +243,24 @@
       "max": 100,
       "step": 10,
       "unit": "px",
-      "label": "t:section.main-collection.settings.margin_bottom",
+      "label": "t:sections.main-collection.settings.padding_bottom.label",
       "default": 0
     },
     {
       "type": "select",
       "id": "variant_type",
-      "label": "t:section.feature-collection.settings.variant_type.label",
+      "label": "t:sections.main-collection.settings.variant_type.label",
       "options": [
         {
-          "label": "t:section.feature-collection.settings.variant_type.options.Size",
+          "label": "t:sections.main-collection.settings.variant_type.options.size",
           "value": "Size"
         },
         {
-          "label": "t:section.feature-collection.settings.variant_type.options.Color",
+          "label": "t:sections.main-collection.settings.variant_type.options.color",
           "value": "Color"
         },
         {
-          "label": "t:section.feature-collection.settings.variant_type.options.Material",
+          "label": "t:sections.main-collection.settings.variant_type.options.material",
           "value": "Material"
         }
       ],
@@ -269,13 +269,13 @@
     {
       "type": "color",
       "id": "sidebar_bg",
-      "label": "t:section.main-collection.settings.sidebar_bg",
+      "label": "t:sections.main-collection.settings.sidebar_bg.label",
       "default": "#fff"
     },
     {
       "type": "range",
       "id": "items_page",
-      "label": "Items Per Page",
+      "label": "t:sections.main-collection.settings.items_page.label",
       "max": 20,
       "min": 2,
       "step": 1,
@@ -284,7 +284,7 @@
     {
       "type": "checkbox",
       "id": "border_top",
-      "label": "t:section.main-collection-card.settings.border_top",
+      "label": "t:sections.main-collection.settings.border_top.label",
       "default": true
     }
   ]
