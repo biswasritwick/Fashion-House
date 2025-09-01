@@ -150,134 +150,10 @@ if (goTopBtn) {
     document.documentElement.scrollTop = 0;
   })
 }
-// Swiper 
-
-let productSlider = document.querySelectorAll(".productSwiper");
-
-
-if (productSlider) {
-  sliderNum = 1
-  productSlider.forEach(slider => {
-    sliderNum++
-
-    slider.setAttribute("id", `product-swiper-${sliderNum}`)
-    let sliderId = slider.getAttribute("id")
-
-    const productSwiper = new Swiper(`#${sliderId}`, {
-      slidesPerView: document.getElementById(`${sliderId}`).getAttribute('data-col'),
-      spaceBetween: 20,
-      pagination: {
-        el: `#${sliderId} .swiper-pagination`,
-        clickable: true
-      },
-      allowTouchMove: false,
-      navigation: {
-        nextEl: `#${sliderId} .swiper-button-next`,
-        prevEl: `#${sliderId} .swiper-button-prev`,
-      },
-      breakpoints: {
-        0: {
-          slidesPerView: 1,
-          spaceBetween: 20,
-        },
-        768: {
-          slidesPerView: 2,
-          spaceBetween: 20,
-        },
-        1280: {
-          slidesPerView: document.getElementById(`${sliderId}`).getAttribute('data-col'),
-          spaceBetween: 20,
-        },
-      },
-      
-    });
-
-  })
-}
-
-if (document.querySelector(".productZoomSwiper")) {
-  const productZoomSwiper = new Swiper(`.productZoomSwiper`, {
-    slidesPerView: 2,
-    spaceBetween: 20,
-    allowTouchMove: false,
-    navigation: {
-      nextEl: '.productZoomSwiper .swiper-button-next',
-      prevEl: '.productZoomSwiper .swiper-button-prev',
-    },
-    pagination: {
-      el: '.productZoomSwiper .swiper-pagination',
-      clickable: true
-    },
-    breakpoints: {
-      0: {
-        slidesPerView: 1,
-        spaceBetween: 20,
-      },
-      768: {
-        slidesPerView: 2,
-        spaceBetween: 20,
-      }
-    },
-  });
-}
-if (document.querySelectorAll(".testimonial")) {
-  var swiper = new Swiper('.testimonial', {
-    speed: 1000,
-    pagination: {
-      el: '.testimonial .swiper-pagination',
-      clickable: true,
-    },
-    navigation: {
-      nextEl: '.testimonial .swiper-button-next',
-      prevEl: '.testimonial .swiper-button-prev',
-    },
-  });
-}
-
-let blogSwiper = document.querySelectorAll('.homeBlogSwiper');
-
-if (blogSwiper) {
-  sliderNum = 0
-  blogSwiper.forEach(slider => {
-    sliderNum++
-    slider.setAttribute("id", `blog-swiper-${sliderNum}`)
-    let sliderId = slider.getAttribute("id")
-
-    window.addEventListener("load", (e) => {
-      const blogSwiper = new Swiper(`#${sliderId}`, {
-        slidesPerView: document.getElementById(`${sliderId}`).getAttribute('data-count'),
-        spaceBetween: 20,
-        pagination: {
-          el: '.swiper-pagination',
-          clickable: true,
-        },
-        navigation: {
-          nextEl: '.blog-btn .swiper-button-next',
-          prevEl: '.blog-btn .swiper-button-prev',
-        },
-        breakpoints: {
-          0: {
-            slidesPerView: 1,
-            spaceBetween: 10,
-          },
-          540: {
-            slidesPerView: 2,
-            spaceBetween: 20,
-          },
-          1280: {
-            slidesPerView: document.getElementById(`${sliderId}`).getAttribute('data-count'),
-            spaceBetween: 20,
-          },
-        }
-      });
-    })
-
-  })
-}
 
 // Quantity Counter
 
-function quantityCounter() {
+function quantityCounter() { 
   const quantityCounters = document.querySelectorAll('.quantity-counter');
   if (quantityCounters) {
     quantityCounters.forEach((counter) => {
@@ -329,62 +205,6 @@ function quantityCounter() {
 
 quantityCounter();
 
-// Swiper
-
-let itemSlideActive = false
-
-document.querySelectorAll(".productSwiper .swiper-slide").forEach(slide => {
-  slide.addEventListener("mouseenter", (e) => {
-    //  itemSlideActive = {
-    //   delay:2000
-    //  }
-
-  })
-  slide.addEventListener("mouseleave", (e) => {
-    itemSlideActive = false
-  })
-})
-
-const productItemSlider = new Swiper('.productItemSlider', {
-  // Default parameters
-  slidesPerView: 1,
-  spaceBetween: 20,
-  navigation: {
-    nextEl: '.productItemSlider .swiper-button-next',
-    prevEl: '.productItemSlider .swiper-button-prev',
-  },
-  pagination: {
-    el: '.productItemSlider .swiper-pagination',
-    clickable: true,
-  },
-})
-
-
-
-
-    let productSingle = document.querySelectorAll('.product_item_main[data-slider]')
-    let allProducts = document.querySelectorAll('.product_item_main')
-    if(allProducts){
-    allProducts.forEach(item => {
-      let productSwiper = item.querySelector(".productItemSlider")
-      if(productSwiper){
-        let cardContent = item.querySelector(".product-item-content")
-        let pagi = productSwiper.querySelector(".swiper-pagination")            
-      }
-    })
-
-    }
-    productSingle.forEach((item, index) => {      
-      item.querySelectorAll("input[type='radio']").forEach((radio) => {
-        radio.addEventListener('change', () => {
-          if (productItemSlider) {
-            productItemSlider[index + 1].slideTo(0)
-          }
-        })
-      })
-    })
-
-
 let chartBtn = document.querySelector(".chart_btn")
 if (chartBtn) {
   let chartModal = document.querySelector(".chart_modal")
@@ -406,7 +226,6 @@ if (secondaryIcon) {
     icon.innerHTML = string;
   })
 }
-
 
 // SEO & Accessibility
 
@@ -569,7 +388,6 @@ animationSection.forEach(section => {
   observer.observe(section);
 })
 
-
 // Product Question Form
 
 let questionBtn = document.querySelector(".question_btn");
@@ -593,7 +411,6 @@ if (questionBtn) {
     }
   })
 }
-
 
 // Input Secondary
 
@@ -661,87 +478,6 @@ isFocused.forEach(item => {
   })
 })
 
-
-// complementary products
-if (document.querySelector('.product-complementary')) {
-  const handleIntersection = (entries, observer) => {
-    if (!entries[0].isIntersecting) return;
-
-    observer.unobserve(productRecommendationsSection);
-
-    const url = productRecommendationsSection.dataset.url;
-
-    
-
-    fetch(url)
-      .then(response => response.text())
-      .then(text => {
-        const html = document.createElement('div');
-        html.innerHTML = text;
-        const recommendations = html.querySelector('.product-complementary');
-
-        if (recommendations && recommendations.innerHTML.trim().length) {
-          productRecommendationsSection.innerHTML = recommendations.innerHTML;
-        }
-      })
-      .catch(e => {
-        console.error(e);
-      });
-  };
-  
-  const productRecommendationsSection = document.querySelector('.product-complementary');
-  const newObserver = new IntersectionObserver(handleIntersection, { rootMargin: '0px 0px 200px 0px' });
-  
-
-  newObserver.observe(productRecommendationsSection);
-}
-
-
-
-// Quantity Update
-// const cartBtns = document.querySelectorAll('.quantity-counter-main .button');
-// const cartInputs = document.querySelectorAll('#inventoryQuantityData');
-// let form = document.querySelector('.cart-form-main');
-// cartInputs.forEach(input => {
-//   let maxMsg = document.createElement("small")
-//   maxMsg.textContent = "Max limit"
-//   input.parentElement.append(maxMsg)
-//   let key = input.parentElement.closest(".cart-item-main").getAttribute("data-key")
-//   input.addEventListener("change", (e) => {
-//     changeItemQuantity(key, e.target.value)
-//   })
-// })
-
-// cartBtns.forEach((btn) => {
-//   const input = btn.parentElement.querySelector("input")
-
-//   btn.addEventListener('click', (e) => {
-//     const isPlus = btn.classList.contains("plus");
-//     const value = Number(input.value)
-//     let max = input.getAttribute("max")
-//     const key = btn.closest(".cart-item-main").getAttribute("data-key")
-
-//     if (isPlus) {
-//       let newValue = ""
-//       if (value < max) {
-//         newValue = value + 1
-//       } else {
-//         input.parentElement.querySelector("small").style.opacity = "1"
-//         newValue = max
-//       }
-//       input.value = newValue
-//       changeItemQuantity(key, newValue)
-//     } else if (value > 1) {
-//       const newValue = value - 1
-//       if (input.parentElement.querySelector("small")) {
-//         input.parentElement.querySelector("small").style.opacity = "0"
-//       }
-//       input.value = newValue
-//       changeItemQuantity(key, newValue)
-//     }
-//   });
-// });
-
 // AR Button
 
 function setupShopifyXr() {
@@ -783,62 +519,6 @@ function filterButtonClick() {
 }
 
 filterButtonClick();
-
-function featuredSwiper() {
-  let divs = document.querySelectorAll(".featured_product_section")
-
-  divs.forEach((div, index) => {
-
-    div.querySelector(".singleProductThumbs").setAttribute("data-index", index)
-    div.querySelector(".singleProductSwiper").setAttribute("data-index", index)
-
-    const swiperSingleThumbs = new Swiper(`.singleProductThumbs[data-index='${index}']`, {
-      slidesPerView: div.querySelector(".singleProductThumbs").getAttribute("data-col"),
-      spaceBetween: 10,
-      freeMode: true,
-      watchSlidesProgress: true,
-    });
-    const swiperSingle = new Swiper(`.singleProductSwiper[data-index='${index}']`, {
-      slidesPerView: 1,
-      spaceBetween: 20,
-      observer: true,
-      observeParents: true,
-      loop: false,
-      navigation: {
-        nextEl: '.singleProductSwiper .swiper-button-next',
-        prevEl: '.singleProductSwiper .swiper-button-prev',
-      },
-      autoplay: {
-        delay: 3000,
-      },
-      thumbs: {
-        swiper: swiperSingleThumbs,
-      },
-    });
-
-    // Variant Option for Slider
-
-    let variantBtns = div.querySelectorAll(".product_options input[type='radio']");
-    let variantDropdowns = div.querySelectorAll('select.product-variant-dropdown');
-
-    if (variantBtns && variantDropdowns) {
-      variantBtns.forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          swiperSingle.slideTo(0);
-        });
-      });
-      variantDropdowns.forEach((select) => {
-        select.addEventListener('change', (e) => {
-          swiperSingle.slideTo(0);
-        });
-      });
-    }
-  })
-}
-
-featuredSwiper();
-
-// Size Chart
 
 function filterRange() {
   const rangeInput = document.querySelectorAll('.range-input input'),

@@ -6,6 +6,7 @@ class SlideShow extends HTMLElement {
   #circleInterval = null
   #resizeObserver = null
   sliderDirection = null
+  id = null 
 
   static #zoomImgStyle = `
     .swiper-slide img {
@@ -34,6 +35,7 @@ class SlideShow extends HTMLElement {
     this.#zoomEnabled = this.dataset.zoomEnabled === 'true'
     this.#loader = this.querySelector(".loader__swiper-div")
     this.#slides = this.querySelectorAll('.swiper-wrapper > *')
+    this.id = this.querySelector(".swiper").getAttribute("id")
     this.#hasAllClass(this.#slides)
     this.sliderDirection = this.dataset.direction
     this.#initSwiper()
@@ -121,13 +123,13 @@ class SlideShow extends HTMLElement {
       },
       parallax: true,
       on: {
-        slideChange: () => {
-          this.#playCurrentSlideVideo()
+        slideChange: (e) => {
+          this.#playCurrentSlideVideo(e)
           this.#resetCircle()
           if (this.#zoomEnabled) this.#resetZoom()
         },
-        init: () => {
-          this.#playCurrentSlideVideo()
+        init: (e) => {
+          this.#playCurrentSlideVideo(e)
           this.#hideLoader()
         }
       },
@@ -240,17 +242,17 @@ class SlideShow extends HTMLElement {
     }
   }
 
-  #playCurrentSlideVideo () {
+  #playCurrentSlideVideo (e) {   
     const slides = this.querySelectorAll('.swiper-slide')
-    slides.forEach(slide => {
-      const video = slide.querySelector('video')
-      if (video) video.pause()
-    })
-
-    const activeSlide = this.querySelector('.swiper-slide-active')
-    if (activeSlide) {
-      const video = activeSlide.querySelector('video')
-      if (video) video.play().catch(() => {})
+    if(slides && this.id == "template--19472519397533__new-hero-section-swiper"){
+    slides.forEach((slide,index) => {
+       let video = slide.querySelector("video")
+       if(index == e.activeIndex){
+         if (video) video.play().catch(() => {})
+      }else{
+         if (video) video.pause()
+       }
+     })
     }
   }
 

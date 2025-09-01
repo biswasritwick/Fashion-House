@@ -3009,6 +3009,7 @@ svg.prev-arrow {
 	padding: 6px 26px;
 	border-radius: var(--variant-pill-radius);
 	border: var(--variant-pill-border-thickness) solid var(--form-border-color);
+	cursor: pointer;
 	transition: 0.3s ease;
 }
 
@@ -3043,11 +3044,6 @@ body.dark__mode .product_item_main .product-variant-option label {
 	border-radius: var(--variant-pill-radius);
 	width: fit-content !important;
 } */
-
-.global-style2 .product_item_main .product-variant-option input:checked~label {
-	background-color: var(--theme-primary-color) !important;
-	color: var(--body-background);
-}
 
 .product-variant-option input:hover~label {
 	opacity: calc(var(--variant-pill-opacity) / 10);
@@ -3098,7 +3094,8 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 	border: var(--variant-pill-border-thickness) solid var(--global-font-color);
 }
 
-.product-variant-option input:checked~label {
+.product-variant-option input:checked ~ label,
+.product-variant-option input:hover ~ label {
 	background: var(--primary-btn-bg);
 	color: var(--primary-btn-text);
 	border-color: var(--global-font-color);
@@ -3108,12 +3105,11 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 	border-color: var(--global-font-color);
 } */
 
-.global-style2 .product-variant-option input:checked~label {
-	background: var(--theme-primary-color);
-	color: var(--body-background);
+.global-style2 .product-variant-option input:checked ~ label,
+.global-style2 .product-variant-option input:hover ~ label {
+	background: var(--theme-primary-color) !important;
+	color: var(--body-background) !important;
 }
-
-
 
 .color-swatch li label {
 	opacity: 0;
@@ -4869,7 +4865,7 @@ video-component .video_controls {
 
 .slider__horizontal .base-slider-controls.style1 .swiper-pagination-el {
 	display: flex;
-	gap: 5px;
+	gap: 16px;
 }
 
 @media screen and (max-width: 380px) {

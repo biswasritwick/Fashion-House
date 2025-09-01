@@ -1,47 +1,3 @@
-function cartMoneyFormat(cents, format) {
-  if (typeof cents == 'string') { cents = cents.replace('.', ''); }
-  let value = '';
-  let placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
-  let formatString = (format || this.money_format);
-
-  function defaultOption(opt, def) {
-    return (typeof opt == 'undefined' ? def : opt);
-  }
-
-  function formatWithDelimiters(number, precision, thousands, decimal) {
-    precision = defaultOption(precision, 2);
-    thousands = defaultOption(thousands, ',');
-    decimal = defaultOption(decimal, '.');
-
-    if (isNaN(number) || number == null) { return 0; }
-
-    number = (number / 100.0).toFixed(precision);
-
-    let parts = number.split('.'),
-      dollars = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1' + thousands),
-      cents = parts[1] ? (decimal + parts[1]) : '';
-
-    return dollars + cents;
-  }
-
-  switch (formatString.match(placeholderRegex)[1]) {
-    case 'amount':
-      value = formatWithDelimiters(cents, 2);
-      break;
-    case 'amount_no_decimals':
-      value = formatWithDelimiters(cents, 0);
-      break;
-    case 'amount_with_comma_separator':
-      value = formatWithDelimiters(cents, 2, '.', ',');
-      break;
-    case 'amount_no_decimals_with_comma_separator':
-      value = formatWithDelimiters(cents, 0, '.', ',');
-      break;
-  }
-
-  return formatString.replace(placeholderRegex, value);
-};
-
 let sellingPlanSelectors = document.querySelectorAll('[name="selling-plan"]');
 sellingPlanSelectors.forEach(function (element, index) {
   element.addEventListener('change', function (e) {
@@ -141,13 +97,13 @@ document.querySelectorAll(".trash-item").forEach(remove => {
       } else {
         const format = document.querySelector("[data-money-format]").getAttribute("data-money-format")
         const itemsQuantity = res.data.item_count
-        const itemsSubtotalPrice = cartMoneyFormat(res.data.items_subtotal_price, format)
-        const totalDiscount = cartMoneyFormat(res.data.total_discount, format)
-        const totalPrice = cartMoneyFormat(res.data.total_price, format)
+        const itemsSubtotalPrice = newFormatMoney(res.data.items_subtotal_price)
+        const totalDiscount = newFormatMoney(res.data.total_discount)
+        const totalPrice = newFormatMoney(res.data.total_price)
         freeDelivery(res.data.total_price, format)
         document.querySelector("#total-price").textContent = totalPrice
         document.querySelector("#total-discount").textContent = totalDiscount
-        document.querySelector('#original-total-price').textContent = cartMoneyFormat(res.data.original_total_price, format);
+        document.querySelector('#original-total-price').textContent = newFormatMoney(res.data.original_total_price);
 
         if (document.querySelector("#discount-amount")) {
           document.querySelectorAll("#discount-amount li").forEach(listItem => {
@@ -158,7 +114,7 @@ document.querySelectorAll(".trash-item").forEach(remove => {
               itemTotalDiscountArray.push(discount.discount_application.total_allocated_amount)
             })
             let itemTotalDiscountAmt = itemTotalDiscountArray.reduce((a, b) => a + b, 0)
-            let itemTotalDiscount = cartMoneyFormat(itemTotalDiscountAmt, format)
+            let itemTotalDiscount = newFormatMoney(itemTotalDiscountAmt)
             listItem.querySelector("span").textContent = itemTotalDiscount
           })
         }
@@ -177,7 +133,7 @@ function freeDelivery(totalPrice, format) {
       goalProgress.value = totalPrice
     } else {
       let goalDiff = freeDel - totalPrice
-      goalMsg.innerHTML = `You're only ${cartMoneyFormat(goalDiff, format)} away from free shipping.`
+      goalMsg.innerHTML = `You're only ${newFormatMoney(goalDiff)} away from free shipping.`
       goalProgress.value = totalPrice
     }
   }
@@ -220,13 +176,13 @@ function changeItemQuantity(key, quantity) {
       document.querySelector(".cart-empty").style.display = "flex";
     } else {
       const format = document.querySelector("[data-money-format]").getAttribute("data-money-format")
-      const totalDiscount = cartMoneyFormat(res.data.total_discount, format)
-      const totalPrice = cartMoneyFormat(res.data.total_price, format)
+      const totalDiscount = newFormatMoney(res.data.total_discount)
+      const totalPrice = newFormatMoney(res.data.total_price)
       const item = res.data.items.find(item => item.id === Number(key))
       let itemPrice
    
         if(item && item.quantity > 0){
-          itemPrice = cartMoneyFormat(item.final_line_price, format)
+          itemPrice = newFormatMoney(item.final_line_price)
           document.querySelector(`[data-key="${key}"] .line_item_price`).textContent = itemPrice
         }else{
           document.querySelector(`[data-key="${key}"]`).remove()
@@ -234,7 +190,7 @@ function changeItemQuantity(key, quantity) {
       freeDelivery(res.data.total_price, format)
       document.querySelector("#total-price").textContent = totalPrice
       document.querySelector("#total-discount").textContent = totalDiscount
-      document.querySelector('#original-total-price').textContent = cartMoneyFormat(res.data.original_total_price, format);
+      document.querySelector('#original-total-price').textContent = newFormatMoney(res.data.original_total_price);
 
       if (document.querySelector("#discount-amount")) {
         document.querySelectorAll("#discount-amount li").forEach(listItem => {
@@ -245,7 +201,7 @@ function changeItemQuantity(key, quantity) {
             itemTotalDiscountArray.push(discount.discount_application.total_allocated_amount)
           })
           let itemTotalDiscountAmt = itemTotalDiscountArray.reduce((a, b) => a + b, 0)
-          let itemTotalDiscount = cartMoneyFormat(itemTotalDiscountAmt, format)
+          let itemTotalDiscount = newFormatMoney(itemTotalDiscountAmt)
           listItem.querySelector("span").textContent = itemTotalDiscount
         })
       }

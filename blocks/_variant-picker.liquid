@@ -179,6 +179,7 @@
     {% for variant in product.variants %}
       <option
         value="{{ variant.id }}"
+        data-quantity="{{ variant.inventory_quantity }}"
         {% if variant == product.selected_or_first_available_variant %}
           selected="selected"
         {% endif %}

@@ -2,7 +2,7 @@
 
 {% liquid
   if data != blank
-    assign section = data
+    assign id = data.id
     assign slider_loop = data.settings.slider_loop
     assign autoplay = data.settings.autoplay
     assign autoplay_delay = data.settings.autoplay_delay
@@ -20,6 +20,7 @@
     assign defult_btn_style = data.settings.defult_btn_style | default: 'style1'
     assign slider_direction = data.settings.slider_direction | default: 'horizontal'
     else
+    assign id = id 
     assign slider_loop = slider_loop
     assign autoplay = autoplay
     assign autoplay_delay = autoplay_delay
@@ -56,7 +57,7 @@
   data-disable-on-desktop="false"
   data-direction="{{ slider_direction }}"
 >
-  <div class="swiper {{ class }} slider__{{ slider_direction }}">
+  <div class="swiper {{ class }} slider__{{ slider_direction }}" id="{{ id }}-swiper">
     <div class="swiper-wrapper">
       {{ children }}
     </div>
@@ -95,13 +96,3 @@
     {% render 'loader-swiper' %}
   </div>
 </slide-show>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  var nextBtn = document.querySelector('.swiper-button-next');
-  if (nextBtn) {
-    nextBtn.addEventListener('click', function() {
-      console.log('Next button clicked');
-    });
-  }
-});
-</script>

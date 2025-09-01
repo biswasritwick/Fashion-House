@@ -60,17 +60,6 @@
     font-weight:400 !important;
    }
 
- 
-   @media screen and (max-width: 1280px) {
-       #{{ block.id }}.text_el > *{
-        {% if block.settings.jumbo_text == true and block.settings.enable_laptop_settings == true %}
-           font-size: {{ block.settings.laptop_Jambo_size }}px !important;
-        {% else %}
-        font-size: {{ block.settings.font_size }} !important;
-        {% endif %}
-
-      }
-  }
      @media screen and (max-width: 1024px) {
        #{{ block.id }}.text_el > *{
         {% if block.settings.jumbo_text == true %}
@@ -93,7 +82,7 @@
           }
       {%- endif -%}
   }
-  @media screen and (max-width: 640px) {
+  @media screen and (max-width: 767px) {
     #{{ block.id }}.text_el > *{
       {% if block.settings.jumbo_text == true %}
            font-size: {{block.settings.mobile_Jambo_size}}px !important;
@@ -315,32 +304,16 @@
       "type": "select",
       "id": "font_family",
       "label": "t:blocks.text.settings.font_family.label",
-      "default": "var(--primary-font-family)",
+      "default": "var(--body-font-family)",
       "options": [
         {
-          "value": "var(--secondary-h1-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h1"
-        },
-        {
-          "value": "var(--secondary-h2-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h2"
-        },
-        {
-          "value": "var(--secondary-h3-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h3"
-        },
-        {
-          "value": "var(--secondary-h4-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h4"
+          "value": "var(--body-font-family)",
+          "label": "t:blocks.text.settings.font_family.options.body"
         },
         {
           "value": "var(--header-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.h5"
-        },
-        {
-          "value": "var(--primary-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.paragraph"
-        }
+          "label": "t:blocks.text.settings.font_family.options.header"
+        }   
       ]
     },
     {
@@ -434,25 +407,6 @@
       "max": 100,
       "step": 10,
       "visible_if": "{{ block.settings.enable_parallax == true }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_laptop_settings",
-      "label": "t:blocks.text.settings.enable_laptop_settings.label",
-      "default": false,
-      "visible_if": "{{ section.settings.jumbo_text == true }}"
-    },
-
-    {
-      "type": "range",
-      "id": "laptop_Jambo_size",
-      "label": "t:blocks.text.settings.laptop_Jambo_size.label",
-      "default": 70,
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "visible_if": "{{ section.settings.enable_laptop_settings == true }}"
     },
     {
       "type": "checkbox",

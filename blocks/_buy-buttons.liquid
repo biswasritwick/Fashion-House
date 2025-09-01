@@ -41,7 +41,7 @@
           {{ 'product-template-one.btn-text' | t }}
         {% endif %}
       </div>
-      {% render 'loader' %}
+      {% render 'icon-loader', class: 'hidden' %}
     </button>
     {%- if show_dynamic_checkout -%}
       <button
@@ -60,7 +60,7 @@
             {{ 'product-template-one.btn-text' | t }}
           {% endif -%}
         </span>
-        {% render 'loader' %}
+        {% render 'icon-loader', class: 'hidden' %}
       </button>
     {% endif %}
 

@@ -5,6 +5,10 @@
   #{{ block.id }} .quantity-view > *{
      min-height:{% if block.settings.quantity_size == 'small' %}30px{% elsif block.settings.quantity_size == 'large' %}50px{% endif %};
   }
+   
+  #{{ block.id }} .quantity-view > *{
+    min-width:24px !important;
+  }
 
     #{{ block.id }} .quantity-view{
       min-width:{% if block.settings.quantity_size == 'small' %}0px{% elsif block.settings.quantity_size == 'large' %}150px{% endif %};

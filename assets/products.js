@@ -26,10 +26,12 @@ class QuantityPicker extends HTMLElement {
   setMax(val) {
     this.max = val
     this.input.setAttribute('max', val)
-    if (parseInt(this.input.value) > val) {
-      this.input.value = val
+      if(val <= 0){
+        this.input.value = 0
+      }else{
+        this.input.value = 1
+      }
       this.dispatchChange()
-    }
   }
 
   changeQuantity(delta) {
@@ -99,6 +101,7 @@ class VariantPicker extends HTMLElement {
     this.form = null
     this.wrapper = null
     this.hiddenInput = null
+    this.selectVariant = null
   }
 
   async connectedCallback() {
@@ -140,14 +143,19 @@ class VariantPicker extends HTMLElement {
     this.moneyFormat = this.dataset.moneyFormat
     this.form = this.closest('form')
     this.hiddenInput = this.form?.querySelector('input[name="id"]')
+    this.selectVariant = this.form?.querySelector("select.product-variant-select")
     if (!this.product || !this.moneyFormat || !this.form) {
       console.warn('VariantPicker requires product data and money format')
       return
     }
 
     if (this.product.variants?.length) {
-      const defaultVariant = this.product.variants[0]
-      if (this.hiddenInput) this.hiddenInput.value = defaultVariant.id
+      const currentVariant = this.product.variants.find(variant => variant.id == this.hiddenInput.value)
+      const defaultVariant = currentVariant || this.product.variants[0]
+      if (this.hiddenInput && this.selectVariant) {
+        this.hiddenInput.value = defaultVariant.id
+        this.selectVariant.value = defaultVariant.id
+      }
       this.updateUI(defaultVariant)
       this.handleVariantChange(defaultVariant)
     }
@@ -175,18 +183,20 @@ class VariantPicker extends HTMLElement {
         return variant.options.every((opt, i) => selectedOptions[i] === opt)
       })
     }
-
-    if (matchedVariant) {
-      this.hiddenInput.value = matchedVariant.id
-      this.dispatchEvent(
+    
+    this.dispatchEvent(
         new CustomEvent('variant-change', {
-          detail: { variant: matchedVariant },
+          detail: { variant: matchedVariant ? matchedVariant : undefined },
           bubbles: true
         })
       )
+
+    if (matchedVariant) {
+      this.hiddenInput.value = matchedVariant.id
+      this.selectVariant.value = matchedVariant.id
       this.updateUI(matchedVariant)
       // Slide the single-product-swiper to the first slide
-      const swiperEl = this.wrapper.querySelector('.single-product-swiper')
+      const swiperEl = this.wrapper.querySelector('.product-swiper')
       if (swiperEl && swiperEl.swiper) {
         swiperEl.swiper.slideTo(0)
       }
@@ -252,8 +262,21 @@ class VariantPicker extends HTMLElement {
     if (pickupEl) pickupEl.setAttribute('data-variant-id', variant.id)
     // Variant image
     if (variant.featured_image) {
-      const swiper = this.wrapper.querySelector('.single-product-swiper')
+      const swiper = this.wrapper.querySelector('.variant_swiper')
+      const variantSlide = () => {
+        let cardImgs = this.wrapper.querySelectorAll(".variant_slide img")
+        if (cardImgs) {
+          cardImgs.forEach(cardImg=>{
+          cardImg.setAttribute("src", variant.featured_image.src)
+          cardImg.setAttribute('alt', variant.featured_image.alt)
+          cardImg.removeAttribute("srcset")
+          })          
+        }
+      }
+
       if (swiper) {
+        let displayEl = window.getComputedStyle(swiper).getPropertyValue('display')
+        if(displayEl != "none"){
         const firstSlide = swiper.querySelector('.swiper-slide')
         if (firstSlide) {
           const img = firstSlide.querySelector('img')
@@ -264,13 +287,11 @@ class VariantPicker extends HTMLElement {
             img.removeAttribute('srcset')
           }
         }
+      }else{
+        variantSlide()
+      }
       } else {
-        let cardImg = this.wrapper.querySelector(".product__image")
-        if (cardImg) {
-          cardImg.setAttribute("src", variant.featured_image.src)
-          cardImg.setAttribute('alt', variant.featured_image.alt)
-          cardImg.removeAttribute("srcset")
-        }
+        variantSlide()
       }
     }
     // Update URL
@@ -363,6 +384,8 @@ class BuyButtons extends HTMLElement {
     this.variant = null
     this.quantity = 1
     this.form = null
+    this.selectVariant = null
+    this.product = null
   }
 
   connectedCallback() {
@@ -371,6 +394,7 @@ class BuyButtons extends HTMLElement {
     const wrapper =
       this.closest('product-details') || this.closest('product-card')
     if (!wrapper) return
+    this.selectVariant = this.form.querySelector("select[name='id']")
     this.addBtn = this.querySelector('.product-add')
     this.buyBtn = this.querySelector('.product-buy')
     this.addBtn?.addEventListener('click', e => this.addToCart(e))
@@ -386,26 +410,40 @@ class BuyButtons extends HTMLElement {
       product = null
     }
     if (product && product.variants) {
-      const initialVariant = product.variants[0]
+      this.product = product
+      let currentVariant = product.variants.find(variant => variant.id == this.selectVariant?.value)
+      const initialVariant = currentVariant || product.variants[0]
       if (initialVariant) {
         this.variant = initialVariant
+        this.setQuantity(initialVariant.id)
         this.updateButtons()
         // Set max for quantity picker
         const quantityPicker = this.form.querySelector('quantity-picker')
-        if (quantityPicker && this.variant) {
-          quantityPicker.setMax(this.variant.inventory_quantity)
+        if (quantityPicker) {
+          quantityPicker.setMax(this.quantity)
         }
+      }
+    }
+  }
+  
+  setQuantity(currentId){
+    let options = this.selectVariant.querySelectorAll("option")
+    if(options){
+      let currentOption = Array.from(options).find(option=>option.value == currentId)
+      if(currentOption){
+        this.quantity = currentOption.getAttribute("data-quantity")
       }
     }
   }
 
   onVariantChange(e) {
-    this.variant = e.detail.variant
+    this.variant = e.detail.variant || this.product.variants[0]
+    this.setQuantity(this.variant.id)
     this.updateButtons()
     // Set max for quantity picker
     const quantityPicker = this.form.querySelector('quantity-picker')
-    if (quantityPicker && this.variant) {
-      quantityPicker.setMax(this.variant.inventory_quantity)
+    if (quantityPicker) {
+      quantityPicker.setMax(this.quantity)
     }
   }
 
@@ -432,12 +470,9 @@ class BuyButtons extends HTMLElement {
   }
 
   async addToCart(e) {
-    console.log("addcart");
-     console.log(e);
     e.preventDefault()
     if (!this.variant) return
     this.addBtn.querySelector('.spinner').style.display = 'inline-block'
-    console.log(this.addBtn);
 
     this.addBtn.querySelector('.btn-text').textContent = ''
     await fetch('/cart/add', {
@@ -454,15 +489,10 @@ class BuyButtons extends HTMLElement {
     }, 5000)
     const res = await fetch('/cart.json')
     const cart = await res.json()
-    console.log(cart);
     
     document.querySelectorAll('.cart-count').forEach(el => {
-      el.textContent = cart.item_count
-      console.log(el,"el");
-      
+      el.textContent = cart.item_count      
     })
-
-
 
   }
 

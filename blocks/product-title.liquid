@@ -2,7 +2,7 @@
   assign product = block.settings.product
 -%}
 <div
-  class="product-item-content {% if block.settings.hover_effect == true %}product-details-hover-effect{% endif %} {% if block.settings.enable_padding == false %} xl:px-12 px-10 xl:py-6 py-4 {% endif %}z-30 {% if block.settings.postion == 'absolute' %} absolute {% endif %} bottom-0 left-0 w-full"
+  class="product-item-content {% if block.settings.hover_effect == true %}product-details-hover-effect{% endif %} {% if block.settings.enable_padding == false %} xl:px-12 px-10 xl:py-6 py-4 {% endif %} z-50 {% if block.settings.postion == 'absolute' %} absolute {% endif %} bottom-0 left-0 w-full"
   id="{{ block.id }}"
 >
   {% if product.title != blank %}
