@@ -57,7 +57,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-     "label": "t:blocks.product-card.settings.padding_bottom.label",
+      "label": "t:blocks.product-card.settings.padding_bottom.label",
       "default": 20,
       "min": 0,
       "max": 100,
@@ -108,32 +108,57 @@
       "category": "Product",
       "blocks": [
         {
-          "type": "product-image",
+          "type": "container",
+          "name": "Product Group 1",
           "settings": {
-            "product": "{{ closest.product }}"
-          }
-        },
-        {
-          "type": "group",
-          "name": "t:blocks.product_card.product_details",
+            "content_width": "block",
+            "flex_direction": "column",
+            "gap": 0
+          },
           "blocks": [
             {
-              "type": "product-title",
+              "type": "product-image",
+              "name": "Product Image",
               "settings": {
                 "product": "{{ closest.product }}"
               }
             },
             {
-              "type": "price",
+              "type": "product-title",
+              "name": "Product Title",
               "settings": {
                 "product": "{{ closest.product }}"
               }
             }
-          ],
+          ]
+        },
+        {
+          "type": "group",
+          "name": "Product Group 2",
           "settings": {
+            "justify_content": "space-between",
             "width": "block",
-            "justify_content": "space-between"
-          }
+            "enable_margin": true,
+            "margin_top": 20
+          },
+          "blocks": [
+            {
+              "type": "_variant-picker",
+              "name": "Variant Picker",
+              "settings": {
+                "product": "{{ closest.product }}",
+                "enable_selected_option": true,
+                "selected_option": "Size"
+              }
+            },
+            {
+              "type": "price",
+              "name": "Product Price",
+              "settings": {
+                "product": "{{ closest.product }}"
+              }
+            }
+          ]
         }
       ]
     }

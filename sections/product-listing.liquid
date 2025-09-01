@@ -12,9 +12,8 @@
       padding-bottom:{{ section.settings.padding_bottom }}px;
     }
     #{{ section.id }} .section-header{
-      text-transform: capitalize;     
+      text-transform: capitalize;
     }
-
 {% endstyle %}
 {% liquid
   assign featured_collection = section.settings.collection
@@ -57,16 +56,16 @@
       "max": 200,
       "min": 0,
       "step": 2,
-      "default":60
+      "default": 60
     },
-     {
+    {
       "type": "range",
       "id": "padding_bottom",
       "label": "t:blocks.padding-enable.settings.padding_bottom.label",
       "max": 200,
       "min": 0,
       "step": 2,
-      "default":60
+      "default": 60
     },
     {
       "type": "select",
@@ -169,7 +168,7 @@
       "unit": "ms",
       "visible_if": "{{ section.settings.layout_style == 'slider' }}"
     },
-    
+
     {
       "type": "range",
       "id": "space_between",
@@ -344,8 +343,7 @@
       "step": 1,
       "default": 6,
       "label": "t:sections.product-listing.product_limit.label"
-    },
-
+    }
   ],
   "blocks": [
     {
@@ -368,42 +366,69 @@
       "blocks": {
         "product-card": {
           "type": "product-card",
+          "name": "Product Card",
           "static": true,
           "settings": {
             "product": "{{ closest.product }}"
           },
           "blocks": {
-            "product-image": {
-              "type": "product-image",
+            "group1": {
+              "type": "container",
+              "name": "Product Group 1",
               "settings": {
-                "product": "{{ closest.product}}"
-              }
-            },
-            "group": {
-              "type": "group",
-              "name": "Product Details",
-              "settings": {
-                "width": "block",
-                "justify_content": "space-between"
+                "content_width": "block",
+                "flex_direction": "column",
+                "gap": 0
               },
               "blocks": {
-                "product-title": {
-                  "type": "product-title",
+                "product-image": {
+                  "type": "product-image",
+                  "name": "Product Image",
                   "settings": {
                     "product": "{{ closest.product }}"
                   }
                 },
-                "price": {
-                  "type": "price",
+                "product-title": {
+                  "type": "product-title",
+                  "name": "Product Title",
                   "settings": {
                     "product": "{{ closest.product }}"
                   }
                 }
               },
-              "block_order": ["product-title", "price"]
+              "block_order": ["product-image", "product-title"]
+            },
+            "group2": {
+              "type": "group",
+              "name": "Product Group 2",
+              "settings": {
+                "justify_content": "space-between",
+                "width": "block",
+                "enable_margin": true,
+                "margin_top": 20
+              },
+              "blocks": {
+                "variant-picker": {
+                  "type": "_variant-picker",
+                  "name": "Variant Picker",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "enable_selected_option": true,
+                    "selected_option": "Size"
+                  }
+                },
+                "product-price": {
+                  "type": "price",
+                  "name": "Product Price",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                }
+              },
+              "block_order": ["variant-picker", "product-price"]
             }
           },
-          "block_order": ["product-image", "group"]
+          "block_order": ["group1", "group2"]
         }
       }
     }

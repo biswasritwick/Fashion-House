@@ -93,6 +93,108 @@
           "type": "info-div",
           "name": "Product Info",
           "settings": {}
+        },
+        "more_like_this": {
+          "type": "product-recommendation",
+          "settings": {
+            "section_title": "<h5>More Like This</h5>",
+            "layout_style": "slider",
+            "product_limit": 3,
+            "product_card_type": "product_mini_card",
+            "slides_per_view": 3,
+            "slides_per_view_mobile": "1",
+            "slides_per_view_tablet": "3",
+            "autoplay": true,
+            "autoplay_delay": 4000,
+            "speed": 1000,
+            "space_between": 20,
+            "customize_breakpoints": true,
+            "slides_per_view_desktop": "2",
+            "slider_loop": false,
+            "show_nav": false,
+            "swiper_color": "#000000",
+            "swiper_accent": "#ffffff",
+            "show_pagi": true,
+            "slider_pagination_type": "bullets",
+            "scroll_animation": false,
+          },
+          "blocks": {
+            "product-card": {
+              "type": "product-card",
+              "name": "Product Card",
+              "static": true,
+              "settings": {
+                "product": "{{ closest.product }}"
+              },
+              "blocks": {
+                "group1": {
+                  "type": "container",
+                  "name": "Product Group 1",
+                  "settings": {
+                    "content_width": "block",
+                    "flex_direction": "column",
+                    "gap": 0
+                  },
+                  "blocks": {
+                    "product-image": {
+                      "type": "product-image",
+                      "name": "Product Image",
+                      "settings": {
+                        "product": "{{ closest.product }}"
+                      }
+                    },
+                    "product-title": {
+                      "type": "product-title",
+                      "name": "Product Title",
+                      "settings": {
+                        "product": "{{ closest.product }}"
+                      }
+                    },
+                  },
+                  "block_order": [
+                    "product-image",
+                    "product-title"
+                  ]
+                },
+                "group2": {
+                  "type": "group",
+                  "name": "Product Group 2",
+                  "settings": {
+                    "justify_content": "space-between",
+                    "width": "block",
+                    "enable_margin": true,
+                    "margin_top": 20,
+                  },
+                  "blocks": {
+                    "variant-picker": {
+                      "type": "_variant-picker",
+                      "name": "Variant Picker",
+                      "settings": {
+                        "product": "{{ closest.product }}",
+                        "enable_selected_option": true,
+                        "selected_option": "Color",
+                      }
+                    },
+                    "product-price": {
+                      "type": "price",
+                      "name": "Product Price",
+                      "settings": {
+                        "product": "{{ closest.product }}"
+                      }
+                    },
+                  },
+                  "block_order": [
+                    "variant-picker",
+                    "product-price"
+                  ]
+                }
+              },
+              "block_order": [
+                "group1",
+                "group2"
+              ]
+            }
+          }
         }
       },
       "block_order": [
@@ -103,7 +205,8 @@
         "product-description",
         "buy-buttons",
         "features",
-        "product_info"
+        "product_info",
+        "more_like_this"
       ]
     },
     "new-collection-banner": {
@@ -257,7 +360,7 @@
             "group2"
           ]
         }
-      }                                                                 
+      }
     }
   },
   "order": [

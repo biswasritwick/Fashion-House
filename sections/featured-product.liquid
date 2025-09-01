@@ -408,6 +408,30 @@
                               <div class="product_option single_options">
                                 {% for option in featured_product.options_with_values %}
                                   {% case block.settings.option_style %}
+                                    {% when 'dropdown' %}
+                                      <div>
+                                        <legend>
+                                          {{- option.name }}:
+                                          <span class="option_value">{{ option.selected_value }}</span>
+                                        </legend>
+                                        <select
+                                          class="product-variant-dropdown py-2 px-4 border w-[150px] mt-3 product_options"
+                                        >
+                                          {% for value in option.values %}
+                                            <option
+                                              class="product-variant-option {% if option.name == "Color" %}product-color{% endif %}"
+                                              {% if option.selected_value == value %}
+                                                selected="true"
+                                              {% endif -%}
+                                              name="{{ option.name }}{{ section.index }}"
+                                              value="{{ value }}"
+                                              id="{{ option.name | handleize }}-{{ value | handleize }}"
+                                            >
+                                              {{ value }}
+                                            </option>
+                                          {% endfor %}
+                                        </select>
+                                      </div>
                                     {% when 'pill' %}
                                       <fieldset
                                         class="flex flex-col  {% if settings.enable_swatch == false and option.name == 'Color' %}hide-option{% endif -%}"
@@ -464,30 +488,7 @@
                                           {% endfor %}
                                         </div>
                                       </fieldset>
-                                    {% when 'dropdown' %}
-                                      <div>
-                                        <legend>
-                                          {{- option.name }}:
-                                          <span class="option_value">{{ option.selected_value }}</span>
-                                        </legend>
-                                        <select
-                                          class="product-variant-dropdown py-2 px-4 border w-[150px] mt-3 product_options"
-                                        >
-                                          {% for value in option.values %}
-                                            <option
-                                              class="product-variant-option {% if option.name == "Color" %}product-color{% endif %}"
-                                              {% if option.selected_value == value %}
-                                                selected="true"
-                                              {% endif -%}
-                                              name="{{ option.name }}{{ section.index }}"
-                                              value="{{ value }}"
-                                              id="{{ option.name | handleize }}-{{ value | handleize }}"
-                                            >
-                                              {{ value }}
-                                            </option>
-                                          {% endfor %}
-                                        </select>
-                                      </div>
+
                                     {% else %}
 
                                   {% endcase %}

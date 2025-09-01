@@ -1,7 +1,7 @@
 <div class="relative {% if block.settings.enable_lines == true %} border-t {% endif %} global_border_color lg:mt-0 mt-5">
   <div class="footer_bottom">
     <div class="flex items-center flex-col xl:flex-row xl:justify-between gap-8">
-      <div class="flex xl:items-start items-center gap-8 flex-col 2xl:flex-row">
+      <div class="flex xl:items-start items-center gap-8 flex-col xl:flex-row">
         <div class="copyright-info flex flex-col xl:items-start items-center">
           <span
             >&copy; {{ 'copyright.copyright' | t }}
@@ -109,7 +109,7 @@
           {% endif %}
         </ul>
       </div>
-      <div class="flex xl:flex-row flex-col items-center gap-10">
+      <div class="flex 2xl:flex-row flex-col items-center gap-10">
         <span class="flex flex-wrap gap-7 justify-center lg:justify-start payment-svg">
           {% for type in shop.enabled_payment_types -%}
             {{ type | payment_type_svg_tag: class: 'w-[40px] app_payments' }}
