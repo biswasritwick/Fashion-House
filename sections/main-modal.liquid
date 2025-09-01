@@ -65,21 +65,21 @@
 
 {% schema %}
 {
-  "name": "t:section.main-modal.name",
+  "name": "t:sections.main-modal.name",
   "limit": 1,
   "settings": [
     {
       "type": "select",
       "id": "theme_value",
-      "label": "Theme Styles",
+      "label": "t:sections.main-modal.settings.theme_value.label",
       "options": [
         {
           "value": "style_1",
-          "label": "Style 1"
+          "label": "t:sections.main-modal.settings.theme_value.options.style_1"
         },
         {
           "value": "style_2",
-          "label": "Style 2"
+          "label": "t:sections.main-modal.settings.theme_value.options.style_2"
         }
       ],
       "default": "style_2"
@@ -87,45 +87,45 @@
     {
       "type": "checkbox",
       "id": "enable_modal",
-      "label": "t:section.main-modal.settings.enable_modal",
+      "label": "t:sections.main-modal.settings.enable_modal.label",
       "default": true
     },
     {
       "type": "image_picker",
       "id": "image",
-      "label": "t:section.main-modal.settings.image"
+      "label": "t:sections.main-modal.settings.image.label"
     },
     {
       "type": "image_picker",
       "id": "wave_image",
-      "label": "Background Wave"
+      "label": "t:sections.main-modal.settings.wave_image.label"
     },
     {
       "type": "color",
       "id": "modal_bg",
-      "label": "t:section.main-modal.settings.modal_bg",
+      "label": "t:sections.main-modal.settings.modal_bg.label",
       "default": "#042F2E"
     },
     {
       "type": "color",
       "id": "modal_content_color",
-      "label": "Content color",
+      "label": "t:sections.main-modal.settings.modal_content_color.label",
       "default": "#000"
     },
     {
       "type": "color",
       "id": "modal_icon_color",
-      "label": "Icon color",
+      "label": "t:sections.main-modal.settings.modal_icon_color.label",
       "default": "#fff"
     },
     {
       "type": "header",
-      "content": "Modal overlay"
+      "content": "t:sections.headers.overlay"
     },
     {
       "type": "color",
       "id": "overlay_color",
-      "label": "Overlay color",
+      "label": "t:sections.main-modal.settings.overlay_color.label",
       "default": "#000"
     },
     {
@@ -135,7 +135,7 @@
       "min": 0,
       "step": 1,
       "default": 0,
-      "label": "Overlay opacity"
+      "label": "t:sections.main-modal.settings.overlay_opacity.label"
     }
   ],
   "blocks": [
@@ -148,7 +148,7 @@
   ],
   "presets": [
     {
-      "name": "t:section.main-modal.presets.name",
+      "name": "t:sections.main-modal.name",
       "settings": {
         "enable_modal": true
       }

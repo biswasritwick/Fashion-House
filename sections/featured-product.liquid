@@ -785,7 +785,7 @@
 
 {% schema %}
 {
-  "name": "t:section.featured_product.name",
+  "name": "t:sections.featured-product.name",
   "settings": [
     {
       "type": "range",
@@ -794,7 +794,7 @@
       "max": 100,
       "min": 0,
       "step": 10,
-      "label": "t:section.main-product.settings.section_margin_top",
+      "label": "t:sections.featured-product.settings.section_margin_top.label",
       "unit": "px"
     },
     {
@@ -804,18 +804,18 @@
       "max": 100,
       "min": 0,
       "step": 10,
-      "label": "t:section.main-product.settings.section_margin_bottom",
+      "label": "t:sections.featured-product.settings.section_margin_bottom.label",
       "unit": "px"
     },
     {
       "type": "product",
       "id": "product",
-      "label": "Featured product"
+      "label": "t:sections.featured-product.settings.product.label"
     },
     {
       "type": "range",
       "id": "products_per_row",
-      "label": "t:section.main-product.settings.products_per_row",
+      "label": "t:sections.featured-product.settings.products_per_row.label",
       "default": 3,
       "max": 4,
       "min": 2,
@@ -824,13 +824,13 @@
     },
     {
       "type": "header",
-      "content": "t:section.main-product.settings.product_zoom_feature"
+      "content": "t:sections.headers.product_zoom_feature"
     },
     {
       "type": "checkbox",
       "id": "enable_zoom_feature",
       "default": true,
-      "label": "t:section.main-product.settings.enable_zoom_feature"
+      "label": "t:sections.featured-product.settings.enable_zoom_feature.label"
     }
   ],
   "blocks": [
@@ -928,7 +928,7 @@
   ],
   "presets": [
     {
-      "name": "t:section.featured_product.name",
+      "name": "t:sections.featured-product.name",
       "blocks": [
         {
           "type": "title"

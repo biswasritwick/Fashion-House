@@ -754,7 +754,7 @@
 
 {% schema %}
 {
-  "name": "t:section.header.name",
+  "name": "t:sections.header.name",
   "class": "header",
   "settings": [
     {
@@ -764,32 +764,32 @@
       "max": 100,
       "step": 10,
       "unit": "px",
-      "label": "t:section.header.settings.margin_bottom",
+      "label": "t:sections.header.settings.margin_bottom.label",
       "default": 0
     },
     {
       "type": "image_picker",
       "id": "hamburger_img",
-      "label": "t:section.header.settings.hamburger_img"
+      "label": "t:sections.header.settings.hamburger_img.label"
     },
     {
       "type": "checkbox",
       "id": "sticky_header",
       "default": false,
-      "label": "t:section.header.settings.sticky_header"
+      "label": "t:sections.header.settings.sticky_header.label"
     },
     {
       "type": "select",
       "id": "header_logo_style",
-      "label": "t:section.header.settings.header_logo_style.label",
+      "label": "t:sections.header.settings.header_logo_style.label",
       "options": [
         {
           "value": "center",
-          "label": "Center"
+          "label": "t:sections.header.settings.header_logo_style.options.center"
         },
         {
           "value": "left",
-          "label": "Left"
+          "label": "t:sections.header.settings.header_logo_style.options.left"
         }
       ],
       "default": "left"
@@ -797,7 +797,7 @@
     {
       "type": "range",
       "id": "header_bg_opacity",
-      "label": "t:section.header.settings.header_bg_opacity",
+      "label": "t:sections.header.settings.header_bg_opacity.label",
       "max": 100,
       "min": 40,
       "step": 10,
@@ -806,7 +806,7 @@
     {
       "type": "range",
       "id": "header_bg_blur",
-      "label": "t:section.header.settings.header_bg_blur",
+      "label": "t:sections.header.settings.header_bg_blur.label",
       "max": 20,
       "min": 0,
       "step": 1,
@@ -816,43 +816,43 @@
       "type": "color",
       "id": "header_accent",
       "default": "#3A3A3A",
-      "label": "t:section.header.settings.header_accent"
+      "label": "t:sections.header.settings.header_accent.label"
     },
     {
       "type": "color_background",
       "id": "header_gradient",
       "default": "linear-gradient(180deg, #F7FEE7 14.14%, rgba(247, 254, 231, 0.00) 232.83%)",
-      "label": "t:section.header.settings.header_gradient"
+      "label": "t:sections.header.settings.header_gradient.label"
     },
     {
       "type": "color",
       "id": "header_content_color",
       "default": "#fff",
-      "label": "t:section.header.settings.header_content_color"
+      "label": "t:sections.header.settings.header_content_color.label"
     },
     {
       "type": "checkbox",
       "id": "logo_overlay",
-      "label": "t:section.header.settings.logo_overlay.label",
+      "label": "t:sections.header.settings.logo_overlay.label",
       "info": "t:section.header.settings.logo_overlay.info",
       "default": true
     },
     {
       "type": "select",
       "id": "header_width",
-      "label": "t:section.header.settings.header_width.label",
+      "label": "t:sections.header.settings.header_width.label",
       "options": [
         {
           "value": "small",
-          "label": "t:section.header.settings.header_width.options.small"
+          "label": "t:sections.header.settings.header_width.options.small"
         },
         {
           "value": "medium",
-          "label": "t:section.header.settings.header_width.options.medium"
+          "label": "t:sections.header.settings.header_width.options.medium"
         },
         {
           "value": "full_width",
-          "label": "t:section.header.settings.header_width.options.full_width"
+          "label": "t:sections.header.settings.header_width.options.full_width"
         }
       ],
       "default": "full_width"
@@ -860,7 +860,7 @@
     {
       "type": "range",
       "id": "header_radius",
-      "label": "t:section.header.settings.header_radius",
+      "label": "t:sections.header.settings.header_radius.label",
       "max": 120,
       "min": 0,
       "step": 6,
@@ -873,43 +873,43 @@
     {
       "type": "image_picker",
       "id": "link_icon_1",
-      "label": "t:section.header.settings.link_icon_1",
+      "label": "t:sections.header.settings.link_icon_1.label",
       "info": "t:section.header.settings.link_icon_info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_2",
-      "label": "t:section.header.settings.link_icon_2",
+      "label": "t:sections.header.settings.link_icon_2.label",
       "info": "t:section.header.settings.link_icon_info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_3",
-      "label": "t:section.header.settings.link_icon_3",
+      "label": "t:sections.header.settings.link_icon_3.label",
       "info": "t:section.header.settings.link_icon_info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_4",
-      "label": "t:section.header.settings.link_icon_4",
+      "label": "t:sections.header.settings.link_icon_4.label",
       "info": "t:section.header.settings.link_icon_info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_5",
-      "label": "t:section.header.settings.link_icon_5",
+      "label": "t:sections.header.settings.link_icon_5.label",
       "info": "t:section.header.settings.link_icon_info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_6",
-      "label": "t:section.header.settings.link_icon_6",
+      "label": "t:sections.header.settings.link_icon_6.label",
       "info": "t:section.header.settings.link_icon_info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_7",
-      "label": "t:section.header.settings.link_icon_7",
+      "label": "t:sections.header.settings.link_icon_7.label",
       "info": "t:section.header.settings.link_icon_info"
     }
   ],
