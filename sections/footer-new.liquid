@@ -163,9 +163,7 @@
   <div
     class="{% if section.settings.layout == 'container' %} container {% else %} container-fluid {% endif %} mx-auto footer-padding"
   >
-
     {% content_for 'blocks' %}
-
   </div>
 </footer>
 
@@ -263,7 +261,147 @@
   "presets": [
     {
       "name": "t:sections.footer-new.name",
-      "settings": {}
+      "settings": {
+        "margin_top": 0,
+        "footer_padding": 100,
+        "border_top": true,
+        "enable_lines": false,
+        "footer_menu": "footer",
+        "background_color": "#042F2E",
+        "content_color": "#ffffff",
+        "enable_follow_on_shop": true
+      },
+      "blocks": [
+        {
+          "type": "container",
+          "name": "Main Wrapper",
+          "settings": {
+            "display_condition": "grid",
+            "columns_number": 12,
+            "content_width": "block",
+            "enable_padding": true,
+            "padding_top": 40,
+            "padding_bottom": 40,
+            "gapX": 20
+          },
+          "blocks": [
+            {
+              "type": "container",
+              "name": "Footer Menu1",
+              "settings": {
+                "block_columns": 6,
+                "enable_columns": true,
+                "flex_direction": "column",
+                "align_items": "flex-start",
+                "content_width": "block",
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 12,
+                "custom_css": " @media screen and (max-width: 1024px){ .flex-content>*{ display: flex;justify-content: center;align-items: center; } }"
+              },
+              "blocks": [
+                {
+                  "type": "text",
+                  "name": "Footer Title",
+                  "settings": {
+                    "text": "<h4>Faucibus pulvinar elementum integer</h4>",
+                    "text_alignment": "left",
+                    "font_size": "var(--h4-font-size)",
+                    "font_family": "var(--header-font-family)",
+                    "tablet_text_alignment_enable": true,
+                    "tablet_text_alignment": "center"
+                  }
+                },
+                {
+                  "type": "form",
+                  "name": "Newsletter Form",
+                  "settings": {
+                    "form_type": "customer",
+                    "form_header_title": "<p>Subscribe to our Newsletter</p>",
+                    "form_header_title_alignment": "center",
+                    "align_items": "center",
+                    "max_width": 100,
+                    "font_weight": 700,
+                    "form_header_color": "#ffffff",
+                    "before_effect": true
+                  }
+                },
+                {
+                  "type": "social-menu",
+                  "name": "social menu",
+                  "settings": {
+                    "gap": 40
+                  }
+                }
+              ]
+            },
+            {
+              "type": "container",
+              "name": "Footer Menu1",
+              "settings": {
+                "block_columns": 6,
+                "enable_columns": true,
+                "display_condition": "grid",
+                "columns_number": 4,
+                "content_width": "block",
+                "enable_tablet_settings": true,
+                "tablet_flex_direction": "row",
+                "align_items": "flex-start",
+                "enable_mobile_settings": true,
+                "mobile_flex_direction": "column"
+              },
+              "blocks": [
+                {
+                  "type": "footer-collection-links",
+                  "settings": {
+                    "footer_menu_title": " <p>Shop</p>",
+                    "collection_list": ["house-plants", "new-accessories", "work-place-plants"],
+                    "link_limit": 7,
+                    "footer_url": ""
+                  }
+                },
+                {
+                  "type": "footer-page-list",
+                  "settings": {
+                    "footer_menu_title": " <p>Store</p>",
+                    "menu_links": "footer",
+                    "link_limit": 4
+                  }
+                },
+                {
+                  "type": "footer-page-list",
+                  "settings": {
+                    "footer_menu_title": "<p>Legal</p>",
+                    "menu_links": "legal",
+                    "link_limit": 3
+                  }
+                },
+                {
+                  "type": "footer-quick-links",
+                  "settings": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "name": "Footer Wrapper",
+          "settings": {
+            "enable_padding": true,
+            "padding_top": 40,
+            "padding_bottom": 40
+          },
+          "blocks": [
+            {
+              "type": "footer_bottom",
+              "name": "Footer Bottom Menu",
+              "settings": {
+                "enable_lines": false
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

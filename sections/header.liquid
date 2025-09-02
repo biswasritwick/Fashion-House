@@ -564,7 +564,6 @@
               </li>
             {%- endif -%}
           {%- endif -%}
-          
         </ul>
       </div>
     {% endif %}
@@ -923,6 +922,116 @@
     {
       "type": "_mega-menu-block"
     }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.header.name",
+      "settings": {
+        "margin_bottom": 0,
+        "hamburger_img": "shopify:\/\/shop_images\/hamburger_bg.jpg",
+        "sticky_header": true,
+        "header_logo_style": "center",
+        "header_bg_opacity": 70,
+        "header_bg_blur": 8,
+        "header_accent": "#95af5f",
+        "header_gradient": "linear-gradient(180deg, rgba(247, 254, 231, 1) 14.14%, rgba(247, 254, 231, 0) 232.83%)",
+        "header_content_color": "#042f2e",
+        "logo_overlay": true,
+        "header_width": "small",
+        "header_radius": 120
+      },
+      "blocks": [
+        {
+          "type": "_mega-menu-block",
+          "settings": {
+            "menu_index": "0",
+            "mega_top": "top_banner",
+            "mega_bottom": "menu_select",
+            "top_title": "",
+            "featured_blog": "",
+            "map_embed": "",
+            "image": "shopify:\/\/shop_images\/mega-img.jpg",
+            "banner_title": "Up to 30% Off",
+            "banner_color": "#fff",
+            "banner_url": "shopify:\/\/collections",
+            "left_title": "Support",
+            "featured_menu": "menu-1",
+            "featured_collections": []
+          }
+        },
+        {
+          "type": "_mega-menu-block",
+          "settings": {
+            "menu_index": "1",
+            "mega_top": "top_banner",
+            "mega_bottom": "menu_select",
+            "top_title": "",
+            "featured_blog": "",
+            "map_embed": "",
+            "image": "shopify:\/\/shop_images\/home-banner.jpg",
+            "banner_title": "",
+            "banner_color": "#fff",
+            "banner_url": "shopify:\/\/collections",
+            "left_title": "Support",
+            "featured_menu": "menu-2",
+            "featured_collections": []
+          }
+        },
+        {
+          "type": "_mega-menu-block",
+          "settings": {
+            "menu_index": "2",
+            "mega_top": "map",
+            "mega_bottom": "",
+            "top_title": "",
+            "featured_blog": "",
+            "map_embed": "",
+            "banner_title": "",
+            "banner_color": "#fff",
+            "banner_url": "",
+            "left_title": "Support",
+            "featured_menu": "menu-3",
+            "featured_collections": []
+          }
+        },
+        {
+          "type": "_mega-menu-block",
+          "settings": {
+            "menu_index": "3",
+            "mega_top": "blog",
+            "mega_bottom": "menu_select",
+            "top_title": "",
+            "featured_blog": "tree-details",
+            "map_embed": "",
+            "image": "",
+            "banner_title": "",
+            "banner_color": "#fff",
+            "banner_url": "",
+            "left_title": "Support",
+            "featured_menu": "",
+            "featured_collections": []
+          }
+        },
+        {
+          "type": "_mega-menu-block",
+          "settings": {
+            "menu_index": "4",
+            "mega_top": "top_banner",
+            "mega_bottom": "menu_select",
+            "top_title": "",
+            "featured_blog": "",
+            "map_embed": "",
+            "image": "shopify:\/\/shop_images\/garden-banner.jpg",
+            "banner_title": "",
+            "banner_color": "#fff",
+            "banner_url": "",
+            "left_title": "Support",
+            "featured_menu": "legal-1",
+            "featured_collections": []
+          }
+        }
+      ]
+    }
   ]
 }
 {% endschema %}
@@ -1172,7 +1281,6 @@
   let hoverMegaItems = document.querySelectorAll('.mega-item-main');
   let hoverMegaLinks = document.querySelectorAll('.mega_menu_item');
 
-
   if (hoverMegaItems) {
     hoverMegaItems.forEach((item) => {
       item.addEventListener('mouseenter', (e) => {
@@ -1189,9 +1297,4 @@
       });
     });
   }
-
-
-
-
-
 {% endjavascript %}
