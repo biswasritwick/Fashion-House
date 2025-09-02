@@ -620,13 +620,16 @@
         "display_condition": "grid",
         "columns_number": 12,
         "enable_margin": true,
-        "margin_top": 60,
+        "margin_top": 80,
         "margin_bottom": 100,
         "enable_padding": true,
         "padding_left": 20,
         "padding_right": 20,
         "gapY": 64,
-        "custom_css": "@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px 20px !important; } }"
+        "background_type": "image",
+        "background_image": "shopify:\/\/shop_images\/right-to-left-line.svg",
+        "flex_direction": "column",
+        "custom_css": "@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px 20px !important; } }  >.flex-media-wrapper{ max-height: 500px; }"
       },
       "blocks": {
         "image_Wraper": {
@@ -642,11 +645,11 @@
             "insta_img": {
               "type": "image",
               "settings": {
-                "image": "shopify:\/\/shop_images\/insta-banner.jpg",
+                "image": "shopify://shop_images/insta-banner.jpg",
                 "rounded_corner": true,
                 "top_left": 50,
                 "top_right": 50
-              },
+              }
             },
             "badge": {
               "type": "badge",
@@ -654,15 +657,12 @@
                 "position": "absolute",
                 "top": "0px",
                 "left": "0px",
-                "back_image": "shopify:\/\/shop_images\/insta-back.svg",
-                "middle_image": "shopify:\/\/shop_images\/insta-logo.png"
+                "back_image": "shopify://shop_images/insta-back.svg",
+                "middle_image": "shopify://shop_images/insta-logo.png"
               }
             }
           },
-          "block_order": [
-            "insta_img",
-            "badge"
-          ]
+          "block_order": ["insta_img", "badge"]
         },
         "content_Wraper": {
           "type": "container",
@@ -674,14 +674,14 @@
             "tablet_block_columns": 12,
             "flex_direction": "column",
             "width": "block",
-            "align_items": "flex-start",
+            "align_items": "flex-start"
           },
           "blocks": {
             "heading": {
               "type": "text",
               "name": "card heading",
               "settings": {
-                "text": "<h3>FOLLOW US<i>on Instagram<\/i><\/h3>",
+                "text": "<h3>FOLLOW US<i>on Instagram</i></h3>",
                 "color": "#042F2E",
                 "font_weight": 500,
                 "line_height": 1,
@@ -693,24 +693,18 @@
               "name": "card button",
               "settings": {
                 "btn_text": "EXPLORE COLLECTION",
-                "btn_link": "shopify:\/\/collections\/interior-plants",
+                "btn_link": "shopify://collections/interior-plants",
                 "color": "#042F2E",
                 "btn_type": "1",
                 "accent_color": "#c3ff5c"
               }
             }
           },
-          "block_order": [
-            "heading",
-            "card_button"
-          ]
+          "block_order": ["heading", "card_button"]
         }
       },
-      "block_order": [
-        "image_Wraper",
-        "content_Wraper"
-      ]
-    },
+      "block_order": ["image_Wraper", "content_Wraper"]
+    }
   },
   "order": [
     "breadcrumb",

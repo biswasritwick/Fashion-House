@@ -10,40 +10,40 @@
 
 {%- liquid
   if block.settings.collection != blank
-  assign collection = block.settings.collection
+    assign collection = block.settings.collection
   elsif collection != blank
-  assign collection = collection
+    assign collection = collection
   else
-  assign collection = null
+    assign collection = null
   endif
 -%}
 
 {% style %}
-    {% if block.settings.enable_tablet_settings == true %}
-      @media screen and (max-width: 1024px){
-            #shopify-block-{{ block.id }}{
-              grid-column: span {{ block.settings.tablet_columns }} / span {{ block.settings.tablet_columns }};
-            }
-           
+  {% if block.settings.enable_tablet_settings == true %}
+    @media screen and (max-width: 1024px){
+          #shopify-block-{{ block.id }}{
+            grid-column: span {{ block.settings.tablet_columns }} / span {{ block.settings.tablet_columns }};
+          }
+
+          #collection-{{ block.id }} .flex-content{
+                display:flex !important;
+                flex-direction: {{ block.settings.tablet_flex_direction }};
+          }
+    }
+    {% endif %}
+
+  {% if block.settings.enable_mobile_settings == true %}
+    @media screen and (max-width: 768px){
+       #shopify-block-{{ block.id }}{
+            grid-column: span {{ block.settings.mobile_columns }} / span {{ block.settings.mobile_columns }};
+          }
+
             #collection-{{ block.id }} .flex-content{
-                  display:flex !important;
-                  flex-direction: {{ block.settings.tablet_flex_direction }};         
-            }
-      }
-      {% endif %}
-
-    {% if block.settings.enable_mobile_settings == true %}
-      @media screen and (max-width: 768px){     
-         #shopify-block-{{ block.id }}{
-              grid-column: span {{ block.settings.mobile_columns }} / span {{ block.settings.mobile_columns }};
-            } 
-
-              #collection-{{ block.id }} .flex-content{
-                  display:flex !important;
-                  flex-direction: {{ block.settings.mobile_flex_direction }};         
-            }
-      }
-      {% endif %}
+                display:flex !important;
+                flex-direction: {{ block.settings.mobile_flex_direction }};
+          }
+    }
+    {% endif %}
 {% endstyle %}
 
 <div
@@ -108,7 +108,10 @@
       "label": "t:blocks._collection-container.settings.width.label",
       "default": "container",
       "options": [
-        { "label": "t:blocks._collection-container.settings.width.options.container-fluid", "value": "container-fluid" },
+        {
+          "label": "t:blocks._collection-container.settings.width.options.container-fluid",
+          "value": "container-fluid"
+        },
         { "label": "t:blocks._collection-container.settings.width.options.container", "value": "container" }
       ]
     },
@@ -139,9 +142,15 @@
       "default": "row",
       "options": [
         { "label": "t:blocks._collection-container.settings.flex_direction.options.row", "value": "row" },
-        { "label": "t:blocks._collection-container.settings.flex_direction.options.row-reverse", "value": "row-reverse" },
+        {
+          "label": "t:blocks._collection-container.settings.flex_direction.options.row-reverse",
+          "value": "row-reverse"
+        },
         { "label": "t:blocks._collection-container.settings.flex_direction.options.column", "value": "column" },
-        { "label": "t:blocks._collection-container.settings.flex_direction.options.column-reverse", "value": "column-reverse" }
+        {
+          "label": "t:blocks._collection-container.settings.flex_direction.options.column-reverse",
+          "value": "column-reverse"
+        }
       ]
     },
     {
@@ -160,12 +169,24 @@
       "label": "t:blocks._collection-container.settings.justify_content.label",
       "default": "center",
       "options": [
-        { "label": "t:blocks._collection-container.settings.justify_content.options.flex-start", "value": "flex-start" },
+        {
+          "label": "t:blocks._collection-container.settings.justify_content.options.flex-start",
+          "value": "flex-start"
+        },
         { "label": "t:blocks._collection-container.settings.justify_content.options.center", "value": "center" },
         { "label": "t:blocks._collection-container.settings.justify_content.options.flex-end", "value": "flex-end" },
-        { "label": "t:blocks._collection-container.settings.justify_content.options.space-between", "value": "space-between" },
-        { "label": "t:blocks._collection-container.settings.justify_content.options.space-around", "value": "space-around" },
-        { "label": "t:blocks._collection-container.settings.justify_content.options.space-evenly", "value": "space-evenly" }
+        {
+          "label": "t:blocks._collection-container.settings.justify_content.options.space-between",
+          "value": "space-between"
+        },
+        {
+          "label": "t:blocks._collection-container.settings.justify_content.options.space-around",
+          "value": "space-around"
+        },
+        {
+          "label": "t:blocks._collection-container.settings.justify_content.options.space-evenly",
+          "value": "space-evenly"
+        }
       ]
     },
     {
@@ -363,9 +384,15 @@
       "default": "column",
       "options": [
         { "label": "t:blocks._collection-container.settings.tablet_flex_direction.options.row", "value": "row" },
-        { "label": "t:blocks._collection-container.settings.tablet_flex_direction.options.row-reverse", "value": "row-reverse" },
+        {
+          "label": "t:blocks._collection-container.settings.tablet_flex_direction.options.row-reverse",
+          "value": "row-reverse"
+        },
         { "label": "t:blocks._collection-container.settings.tablet_flex_direction.options.column", "value": "column" },
-        { "label": "t:blocks._collection-container.settings.tablet_flex_direction.options.column-reverse", "value": "column-reverse" }
+        {
+          "label": "t:blocks._collection-container.settings.tablet_flex_direction.options.column-reverse",
+          "value": "column-reverse"
+        }
       ],
       "visible_if": "{{ block.settings.enable_tablet_settings == true }}"
     },
@@ -393,9 +420,15 @@
       "default": "column",
       "options": [
         { "label": "t:blocks._collection-container.settings.mobile_flex_direction.options.row", "value": "row" },
-        { "label": "t:blocks._collection-container.settings.mobile_flex_direction.options.row-reverse", "value": "row-reverse" },
+        {
+          "label": "t:blocks._collection-container.settings.mobile_flex_direction.options.row-reverse",
+          "value": "row-reverse"
+        },
         { "label": "t:blocks._collection-container.settings.mobile_flex_direction.options.column", "value": "column" },
-        { "label": "t:blocks._collection-container.settings.mobile_flex_direction.options.column-reverse", "value": "column-reverse" }
+        {
+          "label": "t:blocks._collection-container.settings.mobile_flex_direction.options.column-reverse",
+          "value": "column-reverse"
+        }
       ],
       "visible_if": "{{ block.settings.enable_mobile_settings == true }}"
     }
@@ -403,6 +436,46 @@
 
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
 
-  "presets": [{ "name": "t:blocks._collection-container.name", "category": "Collection" }]
+  "presets": [
+    {
+      "name": "t:blocks._collection-container.name",
+      "category": "Collection",
+      "settings": {
+        "min_height": "100vh",
+        "flex_direction": "column",
+        "align_items": "flex-start",
+        "gap": 12,
+        "enable_image": true,
+        "enable_overlay": true,
+        "overlay_opacity": 1
+      },
+      "blocks": [
+        {
+          "type": "group",
+          "settings": {
+            "flex_direction": "column",
+            "align_items": "flex-start",
+            "gap": 12,
+            "enable_padding": true,
+            "padding_left": 20,
+            "padding_right": 20,
+            "width": "block"
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "settings": {
+                "text": "<h2>{{ closest.collection.title }}</h2>",
+                "font_size": "var(--h3-font-size)",
+                "font_family": "var(--heading-font-family)",
+                "text_color": "#fff",
+                "text_alignment": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

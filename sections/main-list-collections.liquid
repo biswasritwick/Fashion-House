@@ -1,49 +1,49 @@
 {% style %}
-  .card-overlay{
-    background-color:{{ section.settings.overlay_color }}{{ section.settings.overlay_opacity }};
-  }
+   .card-overlay{
+     background-color:{{ section.settings.overlay_color }}{{ section.settings.overlay_opacity }};
+   }
 
-  #{{ section.id }}{
-    padding-top:calc(var(--page-title-font-size)/1.2);
-  }
-  
-    #{{ section.id }} .collection-list{
-      display:grid;
-      grid-template-columns:repeat({{ section.settings.items_per_row }}, minmax(0,1fr));
-      gap:{{ section.settings.gap }}px;
-    }
-  
-    @media screen and (min-width:768px){
-       #{{ section.id }} .collection-list > *:has(.card__banner){
-  grid-column: span {{ section.settings.items_per_row}} / span {{ section.settings.items_per_row}};
- }
-    }
+   #{{ section.id }}{
+     padding-top:calc(var(--page-title-font-size)/1.2);
+   }
 
-  {% if section.settings.enable_banner == true %}
-     .{{ section.id }} .collection-list li:nth-child(3n){
-        grid-column:span 12 / span 12 !important;
+     #{{ section.id }} .collection-list{
+       display:grid;
+       grid-template-columns:repeat({{ section.settings.items_per_row }}, minmax(0,1fr));
+       gap:{{ section.settings.gap }}px;
      }
-    {% endif %}
 
-  @media screen and (max-width:1366px){
-     #{{ section.id }}{
-    padding-top:calc(var(--h2-font-size)/1.2);
+     @media screen and (min-width:768px){
+        #{{ section.id }} .collection-list > *:has(.card__banner){
+   grid-column: span {{ section.settings.items_per_row}} / span {{ section.settings.items_per_row}};
   }
-  }
+     }
 
-  @media screen and (max-width:980px) {
+   {% if section.settings.enable_banner == true %}
+      .{{ section.id }} .collection-list li:nth-child(3n){
+         grid-column:span 12 / span 12 !important;
+      }
+     {% endif %}
 
-     #{{ section.id }}{
-      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
-      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
-    }
-  }
-  @media only screen and (max-width:767px){
-    #{{ section.id }} .collection-list{
-      display:flex !important;
-      flex-direction:column;
-    }
-  }
+   @media screen and (max-width:1366px){
+      #{{ section.id }}{
+     padding-top:calc(var(--h2-font-size)/1.2);
+   }
+   }
+
+   @media screen and (max-width:980px) {
+
+      #{{ section.id }}{
+       margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+       margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+     }
+   }
+   @media only screen and (max-width:767px){
+     #{{ section.id }} .collection-list{
+       display:flex !important;
+       flex-direction:column;
+     }
+   }
 {% endstyle %}
 
 <section
@@ -78,12 +78,17 @@
               assign divide_by = section.settings.items_per_row | plus: 1
               assign loop_res = forloop.index | modulo: divide_by
               if forloop.index != 1 and loop_res == 0 and section.settings.enable_banner == true
-              assign className = "card__banner"
+                assign className = 'card__banner'
               else
-              assign className = ""
+                assign className = ''
               endif
             -%}
-            {% content_for 'block', id: 'collection-card', type: 'collection-card', className: className, closest.collection: collection %}
+            {% content_for 'block',
+              id: 'collection-card',
+              type: 'collection-card',
+              className: className,
+              closest.collection: collection
+            %}
           {%- endfor -%}
         </ul>
         {% render 'pagination', pagination: paginate %}
@@ -201,7 +206,7 @@
       "step": 1,
       "default": 3
     },
-     {
+    {
       "type": "range",
       "id": "gap",
       "min": 0,
@@ -214,14 +219,29 @@
   "presets": [
     {
       "name": "t:sections.main-list-collection.name",
-      "settings": {
-        "section_margin_top": 60,
-        "section_margin_bottom": 40,
-        "heading": "Title",
-        "sort": "alphabetical",
-        "items_per_row": 3,
-        "items_per_page": 9
-      }
+      "blocks": [
+        {
+          "type": "collection-card",
+          "id": "collection-card",
+          "static": true,
+          "name": "Collection card",
+          "settings": {
+            "collection": "{{ closest.collection }}"
+          },
+          "blocks": [
+            {
+              "type": "collection-image",
+              "name": "Collection image",
+              "settings": {
+                "collection": "{{ closest.collection }}",
+                "enable_url": true,
+                "hover_effect": "arch",
+                "height": "680px"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

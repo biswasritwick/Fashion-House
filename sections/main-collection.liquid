@@ -287,6 +287,84 @@
       "label": "t:sections.main-collection.settings.border_top.label",
       "default": true
     }
+  ],
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "presets": [
+    {
+      "name": "t:sections.main-collection.name",
+      "settings": {
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "variant_type": "Size",
+        "sidebar_bg": "#F7FEE7",
+        "items_page": 12,
+        "border_top": true
+      },
+      "blocks": [
+        {
+          "type": "product-card",
+          "name": "Product Card",
+          "settings": {
+            "product": "{{ closest.product }}"
+          },
+          "blocks": [
+            {
+              "type": "container",
+              "name": "Product Group 1",
+              "settings": {
+                "content_width": "block",
+                "flex_direction": "column",
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "type": "product-image",
+                  "name": "Product Image",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+                {
+                  "type": "product-title",
+                  "name": "Product Title",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "name": "Product Group 2",
+              "settings": {
+                "justify_content": "space-between",
+                "width": "block",
+                "enable_margin": true,
+                "margin_top": 20
+              },
+              "blocks": [
+                {
+                  "type": "_variant-picker",
+                  "name": "Variant Picker",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "enable_selected_option": true,
+                    "selected_option": "Color"
+                  }
+                },
+                {
+                  "type": "price",
+                  "name": "Product Price",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
 {% endschema %}
