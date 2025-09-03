@@ -51,6 +51,9 @@
 {% schema %}
 {
   "name": "t:sections.new-main-product.name",
+  "enabled_on": {
+    "templates": ["product"]
+  },
   "settings": [
     {
       "type": "range",
@@ -142,14 +145,14 @@
   ],
   "presets": [
     {
-      "name": "t:sections.new-main-product.name"
+      "name": "t:sections.new-main-product.name",
+      "category": "Product"
     }
   ]
 }
 {% endschema %}
-{% javascript %}
-  // Sticky Product
 
+{% javascript %}
   let stickyBar = document.querySelector('#product_sticky_main');
   let productMain = document.querySelector('.single_product_main');
   if (stickyBar) {
@@ -168,52 +171,6 @@
       } else {
         stickyBar.classList.remove('sticky-active');
       }
-    });
-  }
-
-  // Sliders
-
-  var productThumbMedia = window.matchMedia('(min-width: 767px)');
-
-  const swiperSingleThumbs = new Swiper('.singleProductThumbs', {
-    slidesPerView: document.getElementById('single_product_thumbs').getAttribute('data-col'),
-    spaceBetween: 10,
-    freeMode: true,
-    watchSlidesProgress: true,
-  });
-  const swiperSingle = new Swiper('.singleProductSwiper', {
-    slidesPerView: 1,
-    spaceBetween: 20,
-    observer: true,
-    observeParents: true,
-    loop: false,
-    navigation: {
-      nextEl: '.singleProductSwiper .swiper-button-next',
-      prevEl: '.singleProductSwiper .swiper-button-prev',
-    },
-    autoplay: {
-      delay: 3000,
-    },
-    thumbs: {
-      swiper: swiperSingleThumbs,
-    },
-  });
-
-  // Variant Option for Slider
-
-  let variantBtns = document.querySelectorAll("#product_options input[type='radio']");
-  let variantDropdowns = document.querySelectorAll('select.product-variant-dropdown');
-
-  if (variantBtns && variantDropdowns) {
-    variantBtns.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        swiperSingle.slideTo(0);
-      });
-    });
-    variantDropdowns.forEach((select) => {
-      select.addEventListener('change', (e) => {
-        swiperSingle.slideTo(0);
-      });
     });
   }
 {% endjavascript %}

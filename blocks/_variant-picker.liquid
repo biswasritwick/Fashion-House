@@ -56,7 +56,7 @@
                 data-option="{{ forloop.index }}"
                 class="option__field {% if selected_option == current_option and enable_selected_option == true %}active_option{% endif %}"
               >
-                <legend>
+                <legend data-title="{{ option.name }}">
                   <span>
                     {{ 'product-template-one.product_option' | t }}
                     {{ option.name }}
@@ -81,8 +81,17 @@
                 </legend>
                 <div class="product_options">
                   {% for value in option.values %}
+                    {% liquid
+                      if value.swatch.image != blank
+                        assign swatch = value.swatch.image
+                      elsif value.swatch.color != blank
+                        assign swatch = value.swatch.color
+                      else
+                        assign swatch = ''
+                      endif
+                    %}
                     <div
-                      class="product-variant-option {% if value.swatch.color != blank %}product-color{% endif %}"
+                      class="product-variant-option {% if swatch != blank %}product-color{% endif %}"
                       tabindex="0"
                     >
                       <input
@@ -96,19 +105,21 @@
                       >
                       <label
                         for="{{ block.id }}-{{ option.name | handleize }}-{{ value | handleize }}"
-                        {% if block.settings.enable_swatch == true and value.swatch.color != blank %}
+                        {% if block.settings.enable_swatch == true and swatch != blank %}
                           class="color_label"
                         {% endif %}
                       >
-                        {% if block.settings.enable_swatch == true and value.swatch.color != blank %}
+                        {% if block.settings.enable_swatch == true and swatch != blank %}
                           <div
-                            class="label-inner"
-                            style="background-color:{{ value.swatch.color }};"
+                            class="label-inner item-color_value"
+                            data-val="{{ value.name }}"
+                            data-swatch="{{ swatch }}"
+                            style="background:{{ swatch }};"
                           >
-                            {{ value }}
+                            {{ value.name }}
                           </div>
                         {% else %}
-                          {{ value }}
+                          {{ value.name }}
                         {% endif %}
                       </label>
                     </div>
@@ -118,22 +129,35 @@
 
             {% when 'dropdown' %}
               <div class="option__field single-prodcut-dropdown {% if selected_option == current_option and enable_selected_option == true %}active_option{% endif %}">
-                <legend>
+                <legend data-title="{{ option.name }}">
                   {{ 'product-template-one.single-prodcut-dropdown' | t -}}
                   {{- option.name }}
                 </legend>
                 <select class="product-variant-dropdown product_options">
                   {% for value in option.values %}
+                    {% liquid
+                      if value.swatch.image != blank
+                        assign swatch = value.swatch.image
+                      elsif value.swatch.color != blank
+                        assign swatch = value.swatch.color
+                      else
+                        assign swatch = ''
+                      endif
+                    %}
                     <option
-                      class="product-variant-option {% if value.swatch.color != blank %}product-color{% endif %}"
+                      class="product-variant-option {% if swatch != blank %}product-color item-color_value{% endif %}"
                       {% if option.selected_value == value %}
                         selected="true"
                       {% endif -%}
+                      {% if swatch != blank %}
+                        data-val="{{ value.name }}"
+                        data-swatch="{{ swatch }}"
+                      {% endif %}
                       name="{{ option.name }}"
                       value="{{ value }}"
                       id="{{ block.id }}-{{ option.name | handleize }}-{{ value | handleize }}"
                     >
-                      {{ value }}
+                      {{ value.name }}
                     </option>
                   {% endfor %}
                 </select>

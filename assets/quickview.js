@@ -55,6 +55,7 @@ class QuickView extends HTMLElement {
     if (!handle) return;
 
     await this._renderQuickView(handle, btn);
+    await this._applyColorSwatchesFromCard(btn);
     this._open();
   }
 
@@ -147,31 +148,28 @@ class QuickView extends HTMLElement {
     }
   }
 
-  _applyColorSwatchesFromCard(triggerBtn) {
+  async _applyColorSwatchesFromCard(triggerBtn) {
     const card = triggerBtn.closest('.product_item_main');
     if (!card) return;
+    const options = card.querySelectorAll('.single-product-options .option__field');
     const swatches = card.querySelectorAll('.item-color_value');
-    const colors = Array.from(swatches).map(s => ({
+    const swatchVals = Array.from(swatches).map(s => ({
       name: s.getAttribute('data-val'),
-      colorVal: s.getAttribute('data-color') || '#c4c4c4'
+      swatchVal: s.getAttribute('data-swatch') || '#c4c4c4'
     }));
-    if (!colors.length) return;
+    if (!swatchVals.length) return;
 
     this.modal.querySelectorAll('fieldset').forEach((field) => {
       const legend = field.querySelector('legend');
-      if (!legend || !legend.textContent.includes('Color')) return;
+      let matchingTitle = Array.from(options).find(option => option.querySelector(".color_label") && option.querySelector("legend").getAttribute("data-title") == legend.getAttribute("data-title"));
+      if (!legend || !matchingTitle) return;
       const inputs = field.querySelectorAll('input');
       inputs.forEach((input, i) => {
-        const label = input.closest('li')?.querySelector('.color_input');
+        const label = input.closest('li')?.querySelector('.radio_input');
         if (!label) return;
-        label.classList.add('color-active');
-        if (i === 0) label.classList.add('active-outline');
-        label.style.backgroundColor = colors[i]?.colorVal || '#c4c4c4';
-        if (!colors[i]?.colorVal) label.classList.add('default_color');
-        label.addEventListener('click', () => {
-          inputs.forEach(r => r.closest('li')?.querySelector('.color_input')?.classList.remove('active-outline'));
-          label.classList.add('active-outline');
-        });
+        label.classList.add('color-input');
+        label.querySelector(".label-inner").style.background = swatchVals[i]?.swatchVal || '#c4c4c4';
+        if (!swatchVals[i]?.swatchVal) label.classList.add('default_color');
       });
     });
   }
@@ -233,21 +231,22 @@ class QuickView extends HTMLElement {
     // Build options (radios)
     if (this.optionsList) {
       this.optionsList.innerHTML = '';
-      (product.options || []).forEach((opt) => {
+      (product.options || []).forEach((opt,index) => {
         const field = document.createElement('fieldset');
         const legend = document.createElement('legend');
         const span = document.createElement('span');
         span.className = 'option_val';
         legend.textContent = `${opt.name}:`;
+        legend.setAttribute('data-title', opt.name);
         legend.append(span);
 
         const ul = document.createElement('ul');
         opt.values.forEach((value) => {
           const li = document.createElement('li');
           li.innerHTML = `
-            <div class="${opt.name === 'Color' ? 'color_input radio_input' : 'radio_input'}">
-              <input type="radio" value="${value}" name="${opt.name}" />
-              <label><span class="val">${value}</span></label>
+            <div class="radio_input">
+              <input type="radio" value="${value}" name="${opt.name}" id="${index}_${opt.name}--${value}" />
+              <label for="${index}_${opt.name}--${value}"><span class="val label-inner">${value}</span></label>
             </div>`;
           ul.append(li);
         });
@@ -327,9 +326,7 @@ class QuickView extends HTMLElement {
       });
       this.buyBtn.__wired = true;
     }
-
-    // Mirror color swatches from the clicked product card
-    this._applyColorSwatchesFromCard(triggerBtn);
+  
   }
 }
 

@@ -1,5 +1,6 @@
 class SlideShow extends HTMLElement {
   swiperInstance = null
+  swiperThumbsInstance = null
   #controller = new AbortController()
   #circle = null
   #circleMax = 115
@@ -7,6 +8,9 @@ class SlideShow extends HTMLElement {
   #resizeObserver = null
   sliderDirection = null
   id = null 
+  enableThumbs = false
+  thumbCols = 3
+  thumbDirection = 'horizontal'
 
   static #zoomImgStyle = `
     .swiper-slide img {
@@ -36,6 +40,7 @@ class SlideShow extends HTMLElement {
     this.#loader = this.querySelector(".loader__swiper-div")
     this.#slides = this.querySelectorAll('.swiper-wrapper > *')
     this.id = this.querySelector(".swiper").getAttribute("id")
+    this.enableThumbs = this.dataset.thumbs || false
     this.#hasAllClass(this.#slides)
     this.sliderDirection = this.dataset.direction
     this.#initSwiper()
@@ -78,7 +83,11 @@ class SlideShow extends HTMLElement {
   }
 
   get swiperContainer () {
-    return this.querySelector('.swiper')
+    return this.querySelector(`#${this.id}`)
+  }
+
+   get swiperThumbs () {
+    return this.querySelector(`#${this.id}-thumbs-swiper`)
   }
 
   #hideLoader () {
@@ -87,7 +96,7 @@ class SlideShow extends HTMLElement {
 
   #initSwiper () {
     if (!this.swiperContainer) return
-    const isMobile = window.innerWidth <= 768
+    const isMobile = window.innerWidth <= 768   
     const disableMobile = this.dataset.disableOnMobile === 'true'
     const disableDesktop = this.dataset.disableOnDesktop === 'true'
     if ((isMobile && disableMobile) || (!isMobile && disableDesktop)) return
@@ -113,13 +122,13 @@ class SlideShow extends HTMLElement {
             }
           : false,
       pagination: {
-        el: this.querySelector('.swiper-pagination-el'),
+        el: this.querySelector(`#${this.id} > .base-slider-controls .swiper-pagination-el`),
         clickable: true,
         type: paginationType
       },
       navigation: {
-        nextEl: this.querySelector('.swiper-button-next'),
-        prevEl: this.querySelector('.swiper-button-prev')
+        nextEl: this.querySelector(`#${this.id} > .base-slider-controls .swiper-button-next`),
+        prevEl: this.querySelector(`#${this.id} > .base-slider-controls .swiper-button-prev`)
       },
       parallax: true,
       on: {
@@ -133,10 +142,19 @@ class SlideShow extends HTMLElement {
           this.#hideLoader()
         }
       },
+      thumbs: this.enableThumbs && this.swiperThumbsInstance ? { swiper: this.swiperThumbsInstance } : false,
       breakpoints: this.#parseBreakpoints()
     }
     
-    setTimeout(()=>{
+    setTimeout(()=>{     
+       if(this.enableThumbs && this.swiperThumbs){
+      this.swiperThumbsInstance = new Swiper(this.swiperThumbs, {
+        slidesPerView: this.thumbCols,
+        spaceBetween: 12,
+        freeMode: true,
+        watchSlidesProgress: true,
+      })
+      }  
       this.swiperInstance = new Swiper(this.swiperContainer, swiperOptions)
     },600)
   }

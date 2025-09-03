@@ -1,4 +1,4 @@
-class ShopifyCartDrawer extends HTMLElement {
+class CartDrawer extends HTMLElement {
   constructor() {
     super();
     this.onGlobalClick = this.onGlobalClick.bind(this);
@@ -23,20 +23,20 @@ class ShopifyCartDrawer extends HTMLElement {
 
     if (!window.cartCountUpdate) {
       window.cartCountUpdate = (count) => {
-        const el = document.querySelector("shopify-cart-drawer");
+        const el = document.querySelector("cart-drawer");
         if (el) el.cartCountUpdate(count);
       };
     }
     if (!window.updateCartDrawer) {
       window.updateCartDrawer = async () => {
-        const el = document.querySelector("shopify-cart-drawer");
+        const el = document.querySelector("cart-drawer");
         if (el) return el.updateCartDrawer();
       };
     }
     if (!window.cartDrawerMoneyFormat) {
       window.cartDrawerMoneyFormat = (cents, format) => {
-        const el = document.querySelector("shopify-cart-drawer");
-        return el ? el.moneyFormat(cents, format) : String(cents);
+        const el = document.querySelector("cart-drawer");
+        return el ? el.newFormatMoney(cents, format) : String(cents);
       };
     }
 
@@ -51,54 +51,6 @@ class ShopifyCartDrawer extends HTMLElement {
       window.__shopifyCartDrawerGlobalsWired__ = false;
       this._globalsWired = false;
     }
-  }
-
-  moneyFormat(cents, format) {
-    if (typeof cents === "string") cents = cents.replace(".", "");
-    let value = "";
-    const placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
-    const formatString =
-      format ||
-      this.money_format ||
-      this.querySelector("[data-money-format]")?.getAttribute(
-        "data-money-format"
-      ) ||
-      "{{ amount }}";
-
-    const def = (opt, d) => (typeof opt === "undefined" ? d : opt);
-    function withDelims(number, precision, thousands, decimal) {
-      precision = def(precision, 2);
-      thousands = def(thousands, ",");
-      decimal = def(decimal, ".");
-      if (isNaN(number) || number == null) return 0;
-      number = (number / 100.0).toFixed(precision);
-      const parts = number.split(".");
-      const dollars = parts[0].replace(
-        /(\d)(?=(\d\d\d)+(?!\d))/g,
-        "$1" + thousands
-      );
-      const cents = parts[1] ? decimal + parts[1] : "";
-      return dollars + cents;
-    }
-
-    const token = (formatString.match(placeholderRegex) || [, "amount"])[1];
-    switch (token) {
-      case "amount":
-        value = withDelims(cents, 2);
-        break;
-      case "amount_no_decimals":
-        value = withDelims(cents, 0);
-        break;
-      case "amount_with_comma_separator":
-        value = withDelims(cents, 2, ".", ",");
-        break;
-      case "amount_no_decimals_with_comma_separator":
-        value = withDelims(cents, 0, ".", ",");
-        break;
-      default:
-        value = withDelims(cents, 2);
-    }
-    return formatString.replace(placeholderRegex, value);
   }
 
   postJSON(url, data) {
@@ -272,9 +224,9 @@ class ShopifyCartDrawer extends HTMLElement {
     const form = e.target;
     if (!(form instanceof HTMLFormElement)) return;
     if (!form.matches("form[action='/cart/add']")) return;
-
+    
     e.preventDefault();
-
+    
     const submitBtn =
       e.submitter ||
       form.querySelector(
@@ -283,12 +235,13 @@ class ShopifyCartDrawer extends HTMLElement {
     const labelEl = submitBtn
       ? submitBtn.querySelector(".text") || submitBtn
       : null;
-
+    const spinner = submitBtn ? submitBtn.querySelector(".spinner") : null;
     if (submitBtn) {
       submitBtn.setAttribute("aria-busy", "true");
       submitBtn.setAttribute("disabled", "disabled");
     }
     if (labelEl) labelEl.textContent = "Adding...";
+    if (spinner) spinner.style.display = "flex";
 
     try {
       const fd = new FormData(form);
@@ -298,8 +251,10 @@ class ShopifyCartDrawer extends HTMLElement {
       this.cartCountUpdate(cart.item_count);
 
       if (labelEl) labelEl.textContent = "Added to Cart!";
+      
       setTimeout(() => {
         if (!submitBtn || !submitBtn.isConnected) return;
+        if (spinner) spinner.style.display = "none";
         if (labelEl) labelEl.textContent = "Add to Cart";
         submitBtn.removeAttribute("aria-busy");
         submitBtn.removeAttribute("disabled");
@@ -308,7 +263,10 @@ class ShopifyCartDrawer extends HTMLElement {
       await this.updateCartDrawer();
       this.bindDirectDomListeners();
 
-      if (!form.closest("#quickView")) this.open();
+        this.open();
+        if(form.closest("quick-view")){
+          form.closest("quick-view")?.close();
+        }
     } catch (err) {
       console.error(err);
       if (labelEl) labelEl.textContent = "Try again";
@@ -346,8 +304,8 @@ class ShopifyCartDrawer extends HTMLElement {
         const format = this.getFormatString();
         this.cartCountUpdate(res.data.item_count);
 
-        const totalDiscount = this.moneyFormat(res.data.total_discount, format);
-        const totalPrice = this.moneyFormat(res.data.total_price, format);
+        const totalDiscount = newFormatMoney(res.data.total_discount, format);
+        const totalPrice = newFormatMoney(res.data.total_price, format);
         const totalPriceEl = this.querySelector("#drawer-total-price");
         if (totalPriceEl) totalPriceEl.textContent = totalPrice;
         const totalDiscountEl = this.querySelector("#drawer-total-discount");
@@ -355,7 +313,7 @@ class ShopifyCartDrawer extends HTMLElement {
 
         const item = res.data.items.find((i) => i.id === Number(key));
         if (item && item.quantity > 0) {
-          const itemPrice = this.moneyFormat(item.final_line_price, format);
+          const itemPrice = newFormatMoney(item.final_line_price, format);
           const priceEl = this.querySelector(
             `[data-key="${key}"] .drawer_line_item_price`
           );
@@ -382,8 +340,8 @@ class ShopifyCartDrawer extends HTMLElement {
       return;
     }
 
-    const totalDiscount = this.moneyFormat(data.total_discount, format);
-    const totalPrice = this.moneyFormat(data.total_price, format);
+    const totalDiscount = newFormatMoney(data.total_discount, format);
+    const totalPrice = newFormatMoney(data.total_price, format);
     const totalPriceEl = this.querySelector("#drawer-total-price");
     if (totalPriceEl) totalPriceEl.textContent = totalPrice;
     const totalDiscountEl = this.querySelector("#drawer-total-discount");
@@ -409,7 +367,7 @@ class ShopifyCartDrawer extends HTMLElement {
       progress.value = Math.min(totalPrice, drawerFreeDel);
     } else {
       const diff = drawerFreeDel - totalPrice;
-      msg.innerHTML = `You're only ${this.moneyFormat(
+      msg.innerHTML = `You're only ${newFormatMoney(
         diff,
         format
       )} away from free shipping.`;
@@ -469,15 +427,15 @@ class ShopifyCartDrawer extends HTMLElement {
   }
 }
 
-if (!customElements.get("shopify-cart-drawer")) {
-  customElements.define("shopify-cart-drawer", ShopifyCartDrawer);
+if (!customElements.get("cart-drawer")) {
+  customElements.define("cart-drawer", CartDrawer);
 }
 
 (function upgradeCartDrawerRoot() {
   const root = document.getElementById("cartDrawer");
   if (!root) return;
-  if (root.tagName.toLowerCase() === "shopify-cart-drawer") return;
-  const wrapper = document.createElement("shopify-cart-drawer");
+  if (root.tagName.toLowerCase() === "cart-drawer") return;
+  const wrapper = document.createElement("cart-drawer");
   for (const attr of Array.from(root.attributes)) {
     wrapper.setAttribute(attr.name, attr.value);
   }

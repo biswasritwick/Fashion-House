@@ -213,6 +213,39 @@
     },
     {
       "type": "checkbox",
+      "id": "enable_thumbs",
+      "label": "t:sections.slideshow.settings.enable_thumbs.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "thumb_cols",
+      "label": "t:sections.slideshow.settings.thumb_cols.label",
+      "max": 5,
+      "min": 1,
+      "step": 1,
+      "default": 3,
+      "visible_if": "{{ section.settings.enable_thumbs == true }}"
+    },
+    {
+      "type": "select",
+      "id": "thumb_direction",
+      "label": "t:sections.slideshow.settings.thumb_direction.label",
+      "options": [
+        {
+          "value": "vertical",
+          "label": "t:sections.slideshow.settings.thumb_direction.options.vertical"
+        },
+        {
+          "value": "horizontal",
+          "label": "t:sections.slideshow.settings.thumb_direction.options.horizontal"
+        }
+      ],
+      "default": "horizontal",
+      "visible_if": "{{ section.settings.enable_thumbs == true }}"
+    },
+    {
+      "type": "checkbox",
       "id": "customize_breakpoints",
       "label": "t:sections.slideshow.settings.customize_breakpoints.label",
       "default": false

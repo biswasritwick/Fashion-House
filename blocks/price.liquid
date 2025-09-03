@@ -36,11 +36,9 @@
       <div
         class="flex flex-wrap items-center pl-2 flex-row md:flex-col lg:flex-row md:justify-end gap-2 md:gap-0 lg:gap-4"
         style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-end {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
-      >
-        {% if settings.theme_style == 'style2' %}
-        {% endif %}
-        <p class="line-through compared_price">{{ product.compare_at_price_max | money_with_currency }}</p>
-        <p class="font-semibold">
+      >        
+        <p class="line-through compared_price product-compare-price">{{ product.compare_at_price_max | money_with_currency }}</p>
+        <p class="font-semibold product-price">
           {{- product.price | money_with_currency }}
         </p>
       </div>
@@ -51,25 +49,31 @@
       {% endif %}
       {% assign variant = product.selected_or_first_available_variant %}
       {% if variant.unit_price_measurement %}
-        <div class="flex justify-center items-center gap-3 opacity-50 xs:text-sm text-xs">
-          {{ variant.unit_price | money }}
+        <div class="flex items-center gap-3 xs:text-sm text-xs">
+          <p class="unit-price">
+            {{ variant.unit_price | money }}
+          </p>
           {% if variant.unit_price_measurement.reference_value != 1 %}
-            <div>
-              {{ variant.unit_price_measurement.reference_value -}}
-              {{- variant.unit_price_measurement.reference_unit }}
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="productUnitPriceMeasurement">
+                {{ variant.unit_price_measurement.reference_value -}}              
+              </span>
+              <span class="productReferenceUnit">
+                {{- variant.unit_price_measurement.reference_unit }}
+              </span>
             </div>
           {% endif %}
         </div>
       {% endif %}
     {% else %}
-      <p class="font-semibold md:text-right">
+      <p class="font-semibold md:text-right product-price">
         {{ product.price | money_with_currency }}
       </p>
     {% endif %}
   {% else %}
     <div
-      class="flex gap-5"
-      style="pl-2 justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
+      class="flex gap-5 pl-2"
+      style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-start {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
     >
       <p class="line-through compared_price">{{ 100 | money_with_currency }}</p>
       <p class="text-lg  font-medium ">{{- 80 | money_with_currency }}</p>

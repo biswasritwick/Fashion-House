@@ -2165,6 +2165,53 @@ body.dark__mode .focal-after {
 	cursor: pointer;
 }
 
+.radio_input.color-input{
+	padding: 0px;
+	height: 24px;
+	width: 24px;
+	position: relative;
+	overflow: visible;
+	border-radius: 100%;
+}
+
+.radio_input.color-input,
+.radio_input.color-input *{
+	font-size: 0px !important;
+}
+
+.radio_input.color-input *{
+	width: 100%;
+	height: 100%;
+}
+
+.radio_input.color-input .label-inner{
+	border-radius: 100% !important;
+	overflow: hidden;
+}
+
+.radio_input.color-input label:before,
+.radio_input.color-input label:after{
+   display: none !important;
+}
+
+.radio_input.color-input:after{
+	width: 12px;
+	height: 3px;
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: calc(100% + 6px);
+	background-color: var(--body-background);
+	transform: translateX(-50%) translateY(20px);
+	opacity: 0;
+	transition: 0.3s ease;
+}
+
+.radio_input.color-input:has(input:checked):after{
+	transform: translateX(-50%) translateY(0px);
+	opacity: 1;
+}
+
 .global-style1 #quickView .radio_input:hover label:before {
 	border: 1px solid var(--body-background);
 	background-color: #525255;
@@ -4405,20 +4452,19 @@ product-card .product_item_main>form .variant-picker .single-product-options fie
 }
 
 .product_option.single_options .product-variant-option.product-color label {
-	max-width: 26px;
-	max-height: 26px;
+	width: 26px;
+	height: 26px;
 	padding: 0;
 	background: transparent;
 	border-radius: 50%;
 }
 
 .product_option.single_options .product-variant-option.product-color label>.label-inner {
-	max-width: 26px;
-	max-height: 26px;
 	width: 100%;
 	height: 100%;
-	border-radius: 50%;
+	border-radius: 100%;
 	overflow: hidden;
+	font-size: 0px !important;
 	padding: 0;
 	color: transparent;
 }
@@ -4621,6 +4667,10 @@ quantity-picker.quantity-wrapper {
 	align-items: flex-start;
 }
 
+quantity-picker input:focus{
+	outline: none !important;
+}
+
 /* .spinner-style1 {
 					width: 40px;
 					height: 40px;
@@ -4631,6 +4681,10 @@ quantity-picker.quantity-wrapper {
 					top: 50%;
 					transform: translate(-50%, -50%);
 				} */
+
+buy-buttons .loader-main{
+	background-color: var(--body-background);
+}
 
 .buy-buttons .button-wrap .product-add {
 	max-width: 740px;

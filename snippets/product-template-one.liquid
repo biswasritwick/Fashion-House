@@ -220,39 +220,7 @@
               show_nav: true,
               space_between:30px
               class: 'product-swiper mobile_images_slider variant_swiper xl:hidden'
-            %}
-            <div
-              thumbsSlider=""
-              class="swiper singleProductThumbs h-fit xl:hidden"
-              id="single_product_thumbs"
-              data-col="{{ section.settings.products_per_row }}"
-            >
-              <div class="swiper-wrapper flex flex-row text-left">
-                {% if product.media.size > 1 %}
-                  {% for media in product.media %}
-                    <div class="swiper-slide">
-                      <a
-                        rel="nofollow"
-                        {% if forloop.index == 1 %}
-                          class="variant_slide"
-                        {% endif %}
-                        data-thumbnail-id="{{ media.id }}"
-                      >
-                        {{
-                          media.preview_image
-                          | image_url: width: 1500
-                          | image_tag:
-                            loading: 'lazy',
-                            sizes: '100',
-                            widths: '165, 360, 535, 750, 1070, 1500',
-                            class: 'object-cover w-full h-[150px] sm:h-[200px] md:h-[300px]'
-                        }}
-                      </a>
-                    </div>
-                  {% endfor %}
-                {% endif %}
-              </div>
-            </div>
+            %}           
           </div>
           <div class="product_images grid-cols-12 gap-5 hidden xl:grid">
             {% if product.media != blank %}

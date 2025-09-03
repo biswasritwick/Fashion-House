@@ -397,7 +397,6 @@ class BuyButtons extends HTMLElement {
     this.selectVariant = this.form.querySelector("select[name='id']")
     this.addBtn = this.querySelector('.product-add')
     this.buyBtn = this.querySelector('.product-buy')
-    this.addBtn?.addEventListener('click', e => this.addToCart(e))
     this.buyBtn?.addEventListener('click', e => this.buyNow(e))
     document.addEventListener('variant-change', e => this.onVariantChange(e))
     document.addEventListener('quantity-change', e => this.onQuantityChange(e))
@@ -467,33 +466,6 @@ class BuyButtons extends HTMLElement {
       this.buyBtn.disabled = true
       if (this.additionCheckout) this.additionCheckout.classList.add('disabled')
     }
-  }
-
-  async addToCart(e) {
-    e.preventDefault()
-    if (!this.variant) return
-    this.addBtn.querySelector('.spinner').style.display = 'inline-block'
-
-    this.addBtn.querySelector('.btn-text').textContent = ''
-    await fetch('/cart/add', {
-      method: 'post',
-      body: new URLSearchParams({
-        id: this.variant.id,
-        quantity: this.quantity
-      })
-    })
-    this.addBtn.querySelector('.spinner').style.display = 'none'
-    this.addBtn.querySelector('.btn-text').textContent = 'Added to Cart'
-    setTimeout(() => {
-      this.addBtn.querySelector('.btn-text').textContent = 'Add to Cart'
-    }, 5000)
-    const res = await fetch('/cart.json')
-    const cart = await res.json()
-    
-    document.querySelectorAll('.cart-count').forEach(el => {
-      el.textContent = cart.item_count      
-    })
-
   }
 
   buyNow(e) {

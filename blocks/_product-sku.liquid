@@ -15,7 +15,7 @@
    }
 {% endstyle %}
 
-<div id="sku-{{ block.id }}" {{ block.shopify_attributes }}>
+<div id="sku-{{ block.id }}" class="product-sku" {{ block.shopify_attributes }}>
   {% if product.selected_or_first_available_variant.sku != blank %}
       {{ product.selected_or_first_available_variant.sku }}
   {% endif %}
