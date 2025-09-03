@@ -1,14 +1,16 @@
 export class Video extends HTMLElement {
   constructor() {
     super();
-    this.button = this.querySelector('.video-btn');
-    this.status = this.querySelector('.play-status')
-    this.video = this.querySelector('video');
+    this.button = this.querySelector(".video-btn");
+    this.status = this.querySelector(".play-status");
+    this.video = this.querySelector("video");
     this.progress = this.querySelector('.video_controls input[type="range"]');
-    this.volumeBtn = this.querySelector('.volume-btn');
-    this.videoBanner = this.querySelector('.video-content .video-banner-blocks');
-    this.fullscreenBtn = this.querySelector('.fullscreen-btn');
-    this.controlsWrapper = this.querySelector('.video_controls');
+    this.volumeBtn = this.querySelector(".volume-btn");
+    this.videoBanner = this.querySelector(
+      ".video-content .video-banner-blocks"
+    );
+    this.fullscreenBtn = this.querySelector(".fullscreen-btn");
+    this.controlsWrapper = this.querySelector(".video_controls");
 
     this.togglePlay = this.togglePlay.bind(this);
     this.updateProgress = this.updateProgress.bind(this);
@@ -20,48 +22,63 @@ export class Video extends HTMLElement {
   connectedCallback() {
     // Hide controls initially
     if (this.controlsWrapper) {
-      this.controlsWrapper.style.display = 'none';
+      this.controlsWrapper.style.display = "none";
     }
 
     if (this.button) {
-      this.button.addEventListener('click', this.togglePlay);
+      this.button.addEventListener("click", this.togglePlay);
     } else {
       this.togglePlay();
     }
 
     // Video events
-    this.video.addEventListener('timeupdate', this.updateProgress);
+    this.video.addEventListener("timeupdate", this.updateProgress);
 
     if (this.progress) {
-      this.progress.addEventListener('input', this.seekVideo);
+      this.progress.addEventListener("input", this.seekVideo);
     }
     if (this.volumeBtn) {
-      this.volumeBtn.addEventListener('click', this.toggleMute);
+      this.volumeBtn.addEventListener("click", this.toggleMute);
     }
+
     if (this.fullscreenBtn) {
-      this.fullscreenBtn.addEventListener('click', this.toggleFullscreen);
+      this.fullscreenBtn.addEventListener(
+        "click",
+        this.toggleFullscreen,
+        () => {
+          if (this.video.requestFullscreen) {
+            this.video.requestFullscreen();
+          } else if (this.video.webkitRequestFullscreen) {
+            // Safari
+            this.video.webkitRequestFullscreen();
+          } else if (this.video.msRequestFullscreen) {
+            // IE11
+            this.video.msRequestFullscreen();
+          }
+        }
+      );
     }
-    document.addEventListener('fullscreenchange', () => {
+    document.addEventListener("fullscreenchange", () => {
       if (!document.fullscreenElement) {
-        this.videoBanner?.classList.remove('fullScreenActive');
-        this.controlsWrapper?.classList.remove('fullScreenActive');
+        this.videoBanner?.classList.remove("fullScreenActive");
+        this.controlsWrapper?.classList.remove("fullScreenActive");
       }
     });
   }
 
   disconnectedCallback() {
     if (this.button) {
-      this.button.removeEventListener('click', this.togglePlay);
+      this.button.removeEventListener("click", this.togglePlay);
     }
-    this.video.removeEventListener('timeupdate', this.updateProgress);
+    this.video.removeEventListener("timeupdate", this.updateProgress);
     if (this.progress) {
-      this.progress.removeEventListener('input', this.seekVideo);
+      this.progress.removeEventListener("input", this.seekVideo);
     }
     if (this.volumeBtn) {
-      this.volumeBtn.removeEventListener('click', this.toggleMute);
+      this.volumeBtn.removeEventListener("click", this.toggleMute);
     }
     if (this.fullscreenBtn) {
-      this.fullscreenBtn.removeEventListener('click', this.toggleFullscreen);
+      this.fullscreenBtn.removeEventListener("click", this.toggleFullscreen);
     }
   }
 
@@ -70,23 +87,24 @@ export class Video extends HTMLElement {
 
     if (this.video.paused) {
       // Play video
-      this.classList.add('video-active');
+      this.classList.add("video-active");
       this.video.play();
-      if (this.controlsWrapper) this.controlsWrapper.style.display = 'flex';
-      this.button?.classList.add('is-playing'); // optional styling
-      this.status?.classList.add('play')
+      if (this.controlsWrapper) this.controlsWrapper.style.display = "flex";
+      this.button?.classList.add("is-playing"); // optional styling
+      this.status?.classList.add("play");
     } else {
       // Pause video
       this.video.pause();
-      this.classList.remove('video-active');
-      this.button?.classList.remove('is-playing'); // optional styling
-      this.status?.classList.replace('play', "paush")
+      this.classList.remove("video-active");
+      this.button?.classList.remove("is-playing"); // optional styling
+      this.status?.classList.replace("play", "paush");
     }
   }
 
   updateProgress() {
     if (this.progress) {
-      this.progress.value = (this.video.currentTime / this.video.duration) * 100;
+      this.progress.value =
+        (this.video.currentTime / this.video.duration) * 100;
     }
   }
 
@@ -103,42 +121,40 @@ export class Video extends HTMLElement {
     if (!document.fullscreenElement) {
       // enter fullscreen on video only
       this.video.requestFullscreen?.();
-      this.videoBanner?.classList.add('fullScreenActive');
-      this.controlsWrapper?.classList.add('fullScreenActive');
+      this.videoBanner?.classList.add("fullScreenActive");
+      this.controlsWrapper?.classList.add("fullScreenActive");
     } else {
       // exit fullscreen
       document.exitFullscreen?.();
-      this.videoBanner?.classList.remove('fullScreenActive');
-      this.controlsWrapper?.classList.remove('fullScreenActive');
+      this.videoBanner?.classList.remove("fullScreenActive");
+      this.controlsWrapper?.classList.remove("fullScreenActive");
     }
   }
-
 }
 
-if (!customElements.get('video-component')) {
-  customElements.define('video-component', Video);
+if (!customElements.get("video-component")) {
+  customElements.define("video-component", Video);
 }
 
 adjustVideoLayout();
 
-window.addEventListener('resize', adjustVideoLayout);
+window.addEventListener("resize", adjustVideoLayout);
 
 function adjustVideoLayout() {
-  const video_banner = document.querySelector('video-component .video-content');
-  const video = document.querySelector('video-component');
-  const video_control = document.querySelector('.video_controls.video_controls_active');
-
-
+  const video_banner = document.querySelector("video-component .video-content");
+  const video = document.querySelector("video-component");
+  const video_control = document.querySelector(
+    ".video_controls.video_controls_active"
+  );
 
   if (video_banner) {
     const height = video_banner.offsetHeight;
     const value = height / 2;
     video_banner.style.top = `calc(100% - ${value}px)`;
     video.style.marginBottom = `${value + 80}px`; // extra space for controls
-    video_control.style.bottom = `${value + 25}px`
+    video_control.style.bottom = `${value + 25}px`;
   }
 }
-
 
 // product-recomendation js
 class ProductRecommendations extends HTMLElement {
@@ -149,7 +165,9 @@ class ProductRecommendations extends HTMLElement {
   }
 
   connectedCallback() {
-    this._observer = new IntersectionObserver(this._handleIntersection, { rootMargin: '0px 0px 200px 0px' });
+    this._observer = new IntersectionObserver(this._handleIntersection, {
+      rootMargin: "0px 0px 200px 0px",
+    });
     this._observer.observe(this);
   }
 
@@ -166,9 +184,9 @@ class ProductRecommendations extends HTMLElement {
     fetch(url)
       .then((response) => response.text())
       .then((text) => {
-        const html = document.createElement('div');
+        const html = document.createElement("div");
         html.innerHTML = text;
-        const recommendations = html.querySelector('.product-recommendations');
+        const recommendations = html.querySelector(".product-recommendations");
         if (recommendations && recommendations.innerHTML.trim().length) {
           this.innerHTML = recommendations.innerHTML;
         }
@@ -179,6 +197,9 @@ class ProductRecommendations extends HTMLElement {
   }
 }
 
-if (!customElements.get('product-recommendations')) {
-  window.customElements.define('product-recommendations', ProductRecommendations);
+if (!customElements.get("product-recommendations")) {
+  window.customElements.define(
+    "product-recommendations",
+    ProductRecommendations
+  );
 }
