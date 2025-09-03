@@ -223,7 +223,7 @@
 
 {% schema %}
 {
-  "name": "t:section.main-collection.name",
+  "name": "t:sections.main-collection.name",
   "class": "section",
   "settings": [
     {
@@ -233,7 +233,7 @@
       "max": 100,
       "step": 10,
       "unit": "px",
-      "label": "t:section.main-collection.settings.margin_top",
+      "label": "t:sections.main-collection.settings.padding_top.label",
       "default": 0
     },
     {
@@ -243,24 +243,24 @@
       "max": 100,
       "step": 10,
       "unit": "px",
-      "label": "t:section.main-collection.settings.margin_bottom",
+      "label": "t:sections.main-collection.settings.padding_bottom.label",
       "default": 0
     },
     {
       "type": "select",
       "id": "variant_type",
-      "label": "t:section.feature-collection.settings.variant_type.label",
+      "label": "t:sections.main-collection.settings.variant_type.label",
       "options": [
         {
-          "label": "t:section.feature-collection.settings.variant_type.options.Size",
+          "label": "t:sections.main-collection.settings.variant_type.options.size",
           "value": "Size"
         },
         {
-          "label": "t:section.feature-collection.settings.variant_type.options.Color",
+          "label": "t:sections.main-collection.settings.variant_type.options.color",
           "value": "Color"
         },
         {
-          "label": "t:section.feature-collection.settings.variant_type.options.Material",
+          "label": "t:sections.main-collection.settings.variant_type.options.material",
           "value": "Material"
         }
       ],
@@ -269,13 +269,13 @@
     {
       "type": "color",
       "id": "sidebar_bg",
-      "label": "t:section.main-collection.settings.sidebar_bg",
+      "label": "t:sections.main-collection.settings.sidebar_bg.label",
       "default": "#fff"
     },
     {
       "type": "range",
       "id": "items_page",
-      "label": "Items Per Page",
+      "label": "t:sections.main-collection.settings.items_page.label",
       "max": 20,
       "min": 2,
       "step": 1,
@@ -284,8 +284,86 @@
     {
       "type": "checkbox",
       "id": "border_top",
-      "label": "t:section.main-collection-card.settings.border_top",
+      "label": "t:sections.main-collection.settings.border_top.label",
       "default": true
+    }
+  ],
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "presets": [
+    {
+      "name": "t:sections.main-collection.name",
+      "settings": {
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "variant_type": "Size",
+        "sidebar_bg": "#F7FEE7",
+        "items_page": 12,
+        "border_top": true
+      },
+      "blocks": [
+        {
+          "type": "product-card",
+          "name": "Product Card",
+          "settings": {
+            "product": "{{ closest.product }}"
+          },
+          "blocks": [
+            {
+              "type": "container",
+              "name": "Product Group 1",
+              "settings": {
+                "content_width": "block",
+                "flex_direction": "column",
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "type": "product-image",
+                  "name": "Product Image",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
+                {
+                  "type": "product-title",
+                  "name": "Product Title",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "name": "Product Group 2",
+              "settings": {
+                "justify_content": "space-between",
+                "width": "block",
+                "enable_margin": true,
+                "margin_top": 20
+              },
+              "blocks": [
+                {
+                  "type": "_variant-picker",
+                  "name": "Variant Picker",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "enable_selected_option": true,
+                    "selected_option": "Color"
+                  }
+                },
+                {
+                  "type": "price",
+                  "name": "Product Price",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

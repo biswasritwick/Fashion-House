@@ -1,91 +1,97 @@
 <link rel="stylesheet" href="{{ 'contact.css' | asset_url }}">
 
 {%- style -%}
-  #{{ block.id }} .newsletter-input:focus{
-     outline:none !important;
-  }
-  #{{ block.id }}__modal_form{
-    width:100%;
-  }
-  #{{ block.id }} .form-header > *,
-  #{{ block.id }} .form-description > *{
-    color: {{ block.settings.form_header_color }} !important;
-    text-align: {{block.settings.form_header_title_alignment}};
-    font-weight: {{ block.settings.font_weight }};
-  }
-  #{{ block.id }}-input-wrapper{
-  }
-  #{{ block.id }}-input-wrapper .input-wrapper-inner{
-    justify-content: {{ block.settings.justify_content }};
-    align-items: {{ block.settings.align_items }};
-  }
-  #{{ block.id }}-input-wrapper .input-wrapper-inner > *,
-  #{{ block.id }}-input-wrapper .input-wrapper-inner > *{
-     max-width: {{ block.settings.max_width }}% !important;
-     width: 100%;
-  }
-  #{{ block.id }}-input-wrapper .input-wrapper-inner>.input-group>input{
-     max-width: {{ block.settings.max_width }}% !important;
-     width: 100%;
-  }
-  #{{ block.id }}-input-wrapper .input-wrapper-inner{
+    #{{ block.id }} .newsletter-input:focus{
+       outline:none !important;
+    }
+    #{{ block.id }}__modal_form{
+      width:100%;
+    }
+    #{{ block.id }} .form-header > *,
+    #{{ block.id }} .form-description > *{
+      color: {{ block.settings.form_header_color }} !important;
+      text-align: {{block.settings.form_header_title_alignment}};
+      font-weight: {{ block.settings.font_weight }};
+    }
+    #{{ block.id }}-input-wrapper{
+    }
+    #{{ block.id }}-input-wrapper .input-wrapper-inner{
+      justify-content: {{ block.settings.justify_content }};
+      align-items: {{ block.settings.align_items }};
+    }
+    #{{ block.id }}-input-wrapper .input-wrapper-inner > *,
+    #{{ block.id }}-input-wrapper .input-wrapper-inner > *{
+       max-width: {{ block.settings.max_width }}% !important;
+       width: 100%;
+    }
+    #{{ block.id }}-input-wrapper .input-wrapper-inner>.input-group>input{
+       max-width: {{ block.settings.max_width }}% !important;
+       width: 100%;
+    }
+    #{{ block.id }}-input-wrapper .input-wrapper-inner{
+        display: flex;
+        flex-direction: column;
+        gap: {{ block.settings.input_gap }}px;
+    }
+
+     #{{ block.id }} form select{
+      max-width:100% !important;
+     }
+
+     #{{ block.id }} form input,
+     #{{ block.id }} form textarea,
+     #{{ block.id }} form select{
+      border-color:{{ block.settings.input_border_color }} !important;
+      color:{{ block.settings.input_text_color }} !important;
+    }
+
+     #{{ block.id }} form .input-group__btn svg path{
+         stroke:{{ block.settings.input_icon_color }} !important;
+     }
+     #{{ block.id }} form .input-group__btn svg {
+         max-width:32px;
+         max-height:32px;
+         width:100%;
+         height:100%;
+         position: relative;
+         top: unset;
+         left: unset;
+         padding: 0;
+     }
+
+    #{{ block.id }} form input::placeholder,
+    #{{ block.id }} form textarea::placeholder{
+       opacity:0.8 !important;
+       color:{{ block.settings.input_text_color }} !important;
+    }
+     #{{ block.id }} form .submit.theme-btn{
+      max-width: 100% !important;
+      width: 100%;
+      height: 48px;
+      max-height: 48px;
+      border-radius: 40px;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
-      gap: {{ block.settings.input_gap }}px;
+      justify-content: center;
+      align-items: center;
+      margin-top: 40px;
+     }
+     #{{ block.id }} form .submit.theme-btn .btn-bg{
+          width: 100%;
+      background-color: var(--primary-btn-bg) !important;
+      height: 100%;
+      position: absolute;
+
+     }
+     #{{ block.id }} form .submit.theme-btn .btn-text{
+       z-index:999;
+     }
+     ::placeholder{
+      color:#fff;
+     }
+     .newsletter_email_input:focus {
+      outline: 1px solid var(--theme-secondary-color) !important;
   }
-
-   #{{ block.id }} form select{
-    max-width:100% !important;
-   }
-
-   #{{ block.id }} form input,
-   #{{ block.id }} form textarea,
-   #{{ block.id }} form select{
-    border-color:{{ block.settings.input_border_color }} !important;
-    color:{{ block.settings.input_text_color }} !important;
-  }
-
-   #{{ block.id }} form .input-group__btn svg path{
-       stroke:{{ block.settings.input_text_color }} !important;
-   }
-   #{{ block.id }} form .input-group__btn svg {
-       max-width:32px;
-       max-height:32px;
-       width:100%;
-       height:100%;
-       position: relative;
-       top: unset;
-       left: unset;
-       padding: 0;
-   }
-
-  #{{ block.id }} form input::placeholder,
-  #{{ block.id }} form textarea::placeholder{
-     opacity:0.8 !important;
-     color:{{ block.settings.input_text_color }} !important;
-  }
-   #{{ block.id }} form .submit.theme-btn{
-    max-width: 100% !important;
-    width: 100%;
-    height: 48px;
-    max-height: 48px;
-    border-radius: 40px;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 40px;
-   }
-   #{{ block.id }} form .submit.theme-btn .btn-bg{
-        width: 100%;
-    background-color: var(--primary-btn-bg) !important;
-    height: 100%;
-    position: absolute;
-
-   }
-   #{{ block.id }} form .submit.theme-btn .btn-text{
-     z-index:999;
-   }
 {%- endstyle -%}
 
 <div class="contact-wrapper {{ block.settings.form_type }}__form" id="{{ block.id }}">
@@ -103,7 +109,7 @@
     <div id="{{ block.id }}-input-wrapper">
       <div class="input-wrapper-inner">
         {% if block.settings.form_type == 'customer' %}
-          <div class="input-group newsLetter stroke">
+          <div class="input-group newsLetter stroke {% if block.settings.before_effect == true %}before-effect{% endif %}"> 
             <input
               type="email"
               name="contact[email]"
@@ -141,7 +147,7 @@
     </div>
     {% if block.settings.form_type == 'contact' %}
       <button type="submit" class="submit theme-btn" tabindex="0">
-        <div class="btn-bg" ></div>
+        <div class="btn-bg"></div>
         <div class="btn-text font-bold">
           {{ block.settings.submit_text }}
         </div>
@@ -194,6 +200,13 @@
       "label": "t:blocks.form.settings.separet_btn.label",
       "default": false,
       "visible_if": "{{ block.settings.button == 'button'}}"
+    },
+      {
+      "type": "checkbox",
+      "id": "before_effect",
+      "label": "t:blocks.form.settings.separet_btn.label",
+      "default": false,
+
     },
     {
       "type": "text",
@@ -283,7 +296,13 @@
       "type": "color",
       "id": "input_text_color",
       "label": "t:blocks.form.settings.input_text_color.label",
-      "default": "#253237"
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "input_icon_color",
+      "label": "t:blocks.form.settings.input_icon_color.label",
+      "default": "#ffffff"
     },
     {
       "type": "range",
@@ -349,7 +368,39 @@
       "blocks": [
         {
           "type": "_form-input",
-          "name": "Input"
+          "name": "Name",
+          "settings": {
+            "label": "Name",
+            "input_type": "text",
+            "placeholder": "Full Name"
+          }
+        },
+        {
+          "type": "_form-input",
+          "name": "Email",
+          "settings": {
+            "label": "Email",
+            "input_type": "email",
+            "placeholder": "Email"
+          }
+        },
+        {
+          "type": "_form-input",
+          "name": "Phone No",
+          "settings": {
+            "label": "Phone No.",
+            "input_type": "tel",
+            "placeholder": "Phone No."
+          }
+        },
+        {
+          "type": "_form-input",
+          "name": "Text Message",
+          "settings": {
+            "label": "Message",
+            "input_type": "textarea",
+            "placeholder": "Your Message"
+          }
         }
       ]
     }

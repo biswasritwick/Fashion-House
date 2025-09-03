@@ -39,12 +39,12 @@
 
 {% schema %}
 {
-  "name": "Page",
+  "name": "t:sections.page.name",
   "settings": [
     {
       "type": "range",
       "id": "margin_top",
-      "label": "Margin top",
+      "label": "t:sections.page.settings.margin_top.label",
       "max": 100,
       "min": 0,
       "step": 10,
@@ -54,7 +54,7 @@
     {
       "type": "range",
       "id": "margin_bottom",
-      "label": "Margin bottom",
+      "label": "t:sections.page.settings.margin_bottom.label",
       "max": 100,
       "min": 0,
       "step": 10,
@@ -64,17 +64,17 @@
     {
       "type": "page",
       "id": "page",
-      "label": "Select page"
+      "label": "t:sections.page.settings.page.label"
     },
     {
       "type": "image_picker",
       "id": "section_image",
-      "label": "Select image"
+      "label": "t:sections.page.settings.section_image.label"
     },
     {
       "type": "range",
       "id": "image_height",
-      "label": "Image height",
+      "label": "t:sections.page.settings.image_height.label",
       "max": 800,
       "min": 400,
       "step": 50,
@@ -84,7 +84,7 @@
   ],
   "presets": [
     {
-      "name": "Page"
+      "name": "t:sections.page.name"
     }
   ]
 }

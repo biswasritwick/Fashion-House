@@ -108,7 +108,7 @@
                       {{ block.settings.map_embed }}
                     {% else %}
                       <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387194.07350440696!2d-74.31000645294431!3d40.69701735376086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1693804206070!5m2!1sen!2sin"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3069.001037008358!2d-105.04277368436631!3d39.71715940581052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876b80a45e5b0fcf%3A0x6356045b1cb8a5df!2s28%20S%20Quitman%20St%2C%20Denver%2C%20CO%2080219%2C%20USA!5e0!3m2!1sen!2sin!4v1676972522769!5m2!1sen!2sin"
                         width="600"
                         height="450"
                         style="border:0;"
@@ -292,42 +292,50 @@
 
 {% schema %}
 {
-  "name": "t:sections.mega-menu.name.name",
+  "name": "t:blocks._mega-menu-block.name",
   "class": "mega-menu-block",
   "settings": [
     {
       "type": "header",
-      "content": "t:sections.header.blocks.settings.headers.mega_menu"
+      "content": "t:blocks.header.mega-menu-header"
     },
     {
       "type": "select",
       "id": "menu_index",
-      "label": "t:sections.header.blocks.settings.menu_index.label",
+      "label": "t:blocks._mega-menu-block.settings.menu_index.label",
       "default": "2",
       "options": [
         {
           "value": "1",
-          "label": "t:sections.header.blocks.settings.menu_index.options.1.label"
+          "label": "t:blocks._mega-menu-block.settings.menu_index.options.1"
         },
         {
           "value": "2",
-          "label": "t:sections.header.blocks.settings.menu_index.options.2.label"
+          "label": "t:blocks._mega-menu-block.settings.menu_index.options.2"
         },
         {
           "value": "3",
-          "label": "t:sections.header.blocks.settings.menu_index.options.3.label"
+          "label": "t:blocks._mega-menu-block.settings.menu_index.options.3"
         },
         {
           "value": "4",
-          "label": "t:sections.header.blocks.settings.menu_index.options.4.label"
+          "label": "t:blocks._mega-menu-block.settings.menu_index.options.4"
         },
         {
           "value": "5",
-          "label": "t:sections.header.blocks.settings.menu_index.options.5.label"
+          "label": "t:blocks._mega-menu-block.settings.menu_index.options.5"
         },
         {
           "value": "6",
-          "label": "t:sections.header.blocks.settings.menu_index.options.6.label"
+          "label": "t:blocks._mega-menu-block.settings.menu_index.options.6"
+        },
+        {
+          "value": "7",
+          "label": "t:blocks._mega-menu-block.settings.menu_index.options.7"
+        },
+        {
+          "value": "8",
+          "label": "t:blocks._mega-menu-block.settings.menu_index.options.8"
         }
       ]
     },
@@ -335,19 +343,18 @@
       "type": "select",
       "id": "mega_top",
       "default": "top_banner",
-      "label": "t:section.header.blocks.mega-item.settings.mega_top.label",
-      "info": "t:section.header.blocks.mega-item.settings.mega_top.info",
+      "label": "t:blocks._mega-menu-block.settings.mega_top.label",
       "options": [
         {
-          "label": "t:section.header.blocks.mega-item.settings.mega_top.options.map",
+          "label": "t:blocks._mega-menu-block.settings.mega_top.options.map",
           "value": "map"
         },
         {
-          "label": "t:section.header.blocks.mega-item.settings.mega_top.options.blog",
+          "label": "t:blocks._mega-menu-block.settings.mega_top.options.blog",
           "value": "blog"
         },
         {
-          "label": "t:section.header.blocks.mega-item.settings.mega_top.options.banner",
+          "label": "t:blocks._mega-menu-block.settings.mega_top.options.top_banner",
           "value": "top_banner"
         }
       ]
@@ -356,107 +363,101 @@
       "type": "select",
       "id": "mega_bottom",
       "default": "default",
-      "label": "t:section.header.blocks.mega-item.settings.mega_bottom.label",
+      "label": "t:blocks._mega-menu-block.settings.mega_bottom.label",
       "info": "Select the type of content you want to display on the Bottom Panel of this Mega Menu",
       "options": [
         {
-          "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.none",
+          "label": "t:blocks._mega-menu-block.settings.mega_bottom.options.none",
           "value": "none"
         },
         {
-          "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.navigation",
+          "label": "t:blocks._mega-menu-block.settings.mega_bottom.options.default",
           "value": "default"
         },
         {
-          "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.menu",
+          "label": "t:blocks._mega-menu-block.settings.mega_bottom.options.menu_select",
           "value": "menu_select"
         },
         {
-          "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.collection",
+          "label": "t:blocks._mega-menu-block.settings.mega_bottom.options.colection_list",
           "value": "collection_list"
         },
         {
-          "label": "t:section.header.blocks.mega-item.settings.mega_bottom.options.contact",
+          "label": "t:blocks._mega-menu-block.settings.mega_bottom.options.contact_info",
           "value": "contact_info"
         }
       ]
     },
     {
       "type": "header",
-      "content": "t:section.header.blocks.mega-item.settings.mega_menu_top.content"
+      "content": "t:blocks.header.mega-menu-top"
     },
     {
       "type": "text",
       "id": "top_title",
-      "label": "t:section.header.blocks.mega-item.settings.top_title",
+      "label": "t:blocks._mega-menu-block.settings.top_title.label",
       "default": "Trending News"
     },
     {
       "type": "blog",
       "id": "featured_blog",
-      "label": "t:section.header.blocks.mega-item.settings.featured_article.label",
-      "info": "t:section.header.blocks.mega-item.settings.featured_article.info"
+      "label": "t:blocks._mega-menu-block.settings.featured_blog.label",
     },
     {
       "type": "textarea",
       "id": "map_embed",
-      "label": "t:section.header.blocks.mega-item.settings.map.label",
-      "info": "t:section.header.blocks.mega-item.settings.map.info"
+      "label": "t:blocks._mega-menu-block.settings.map_embed.label",
+      "info": "t:blocks._mega-menu-block.settings.map_embed.info"
     },
     {
       "type": "image_picker",
       "id": "image",
-      "label": "t:section.header.blocks.mega-item.settings.image.label",
-      "info": "t:section.header.blocks.mega-item.settings.image.info"
+      "label": "t:blocks._mega-menu-block.settings.image.label",
     },
     {
       "type": "text",
       "id": "banner_title",
-      "label": "t:section.header.blocks.mega-item.settings.banner_title.label",
+      "label": "t:blocks._mega-menu-block.settings.banner_title.label",
       "default": "GET SERVICING AT YOUR DOOORSTEP",
-      "info": "t:section.header.blocks.mega-item.settings.banner_title.info"
     },
     {
       "type": "color",
       "id": "banner_color",
       "default": "#fff",
-      "label": "Banner Color"
+      "label": "t:blocks._mega-menu-block.settings.banner_color.label"
     },
     {
       "type": "url",
       "id": "banner_url",
-      "label": "t:section.header.blocks.mega-item.settings.banner_button_url.label",
-      "info": "t:section.header.blocks.mega-item.settings.banner_button_url.info"
+      "label": "t:blocks._mega-menu-block.settings.banner_url.label",
     },
     {
       "type": "header",
-      "content": "t:section.header.blocks.mega-item.settings.mega_menu_bottom.content"
+      "content": "t:blocks.header.mega-menu-bottom"
     },
     {
       "type": "text",
       "id": "left_title",
-      "label": "t:section.header.blocks.mega-item.settings.bottom_title.label",
+      "label": "t:blocks._mega-menu-block.settings.left_title.label",
       "placeholder": "t:section.header.blocks.mega-item.settings.bottom_title.placeholder",
       "default": "Support"
     },
     {
       "type": "link_list",
       "id": "featured_menu",
-      "label": "t:section.header.blocks.mega-item.settings.featured_menu.label",
-      "info": "t:section.header.blocks.mega-item.settings.featured_menu.info"
+      "label": "t:blocks._mega-menu-block.settings.featured_menu.label",
     },
     {
       "type": "collection_list",
       "id": "featured_collections",
-      "label": "t:section.header.blocks.mega-item.settings.featured_collections.label",
+      "label": "t:blocks._mega-menu-block.settings.featured_collections.label",
       "limit": 8,
-      "info": "t:section.header.blocks.mega-item.settings.featured_collections.info"
     }
   ],
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
   "presets": [
     {
-      "name": "t:sections.mega-menu.name.name",
+      "name": "t:blocks._mega-menu-block.name",
       "category": "Header"
     }
   ]

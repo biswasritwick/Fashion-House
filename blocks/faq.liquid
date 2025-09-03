@@ -7,7 +7,7 @@
       {%- elsif block.settings.enable_border_bottom == true -%}
         border-bottom: 1px solid {{ block.settings.border_color }} !important;
       {%- else -%}
-        border: none !important;          
+        border: none !important;
       {%- endif -%}
       border-bottom: 1px solid var(--form-border-color);
     }
@@ -42,6 +42,11 @@
     font-family: {{ block.settings.font_family }} !important;
     color: {{ block.settings.faq_title_color }} !important;
     font-size: {{ block.settings.faq_title_size }} !important;
+  }
+  @media only screen and (max-width:540px){
+     #{{ block.id }} .wraper{
+      padding:20px;
+     }
   }
 {%- endstyle -%}
 
@@ -239,7 +244,16 @@
   "presets": [
     {
       "name": "t:blocks.faq.name",
-      "category": "General"
+      "category": "FAQ",
+      "blocks": [
+        {
+          "type": "text",
+          "settings": {
+            "text": "<p>At Botanica, we offer a wide variety of plants, including indoor, outdoor, succulents, herbs, and flowering plants. Each plant is carefully selected to ensure it thrives in your space.</p>",
+            "font_size": "var(--primary-font-size)"
+          }
+        }
+      ]
     }
   ]
 }

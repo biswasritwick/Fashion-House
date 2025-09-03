@@ -97,7 +97,7 @@
 
 {% schema %}
 {
-  "name": "t:section.about-us.name",
+  "name": "t:sections.about-us.name",
   "settings": [
     {
       "type": "range",
@@ -106,7 +106,7 @@
       "max": 80,
       "step": 10,
       "unit": "px",
-      "label": "t:section.about-us.settings.margin_top",
+      "label": "t:sections.about-us.settings.margin_top.label",
       "default": 40
     },
     {
@@ -116,7 +116,7 @@
       "max": 80,
       "step": 10,
       "unit": "px",
-      "label": "t:section.about-us.settings.margin_bottom",
+      "label": "t:sections.about-us.settings.margin_bottom.label",
       "default": 40
     },
     {
@@ -126,25 +126,25 @@
       "max": 160,
       "step": 4,
       "unit": "px",
-      "label": "Content padding left",
+      "label": "t:sections.about-us.settings.padding_left.label",
       "default": 0
     },
     {
       "type": "select",
       "id": "font_size",
-      "label": "Header font size",
+      "label": "t:sections.about-us.settings.font_size.label",
       "options": [
         {
           "value": "h2",
-          "label": "Heading 1"
+          "label": "t:sections.about-us.settings.font_size.options.h2"
         },
         {
           "value": "h3",
-          "label": "Heading 2"
+          "label": "t:sections.about-us.settings.font_size.options.h3"
         },
         {
           "value": "h4",
-          "label": "Heading 3"
+          "label": "t:sections.about-us.settings.font_size.options.h4"
         }
       ],
       "default": "h2"
@@ -152,15 +152,15 @@
     {
       "type": "select",
       "id": "border_radius",
-      "label": "Image border radius",
+      "label": "t:sections.about-us.settings.border_radius.label",
       "options": [
         {
           "value": "rounded",
-          "label": "Rounded"
+          "label": "t:sections.about-us.settings.border_radius.options.rounded"
         },
         {
           "value": "none",
-          "label": "None"
+          "label": "t:sections.about-us.settings.border_radius.options.none"
         }
       ],
       "default": "rounded"
@@ -168,47 +168,47 @@
     {
       "type": "image_picker",
       "id": "image",
-      "label": "t:section.about-us.settings.image.label"
+      "label": "t:sections.about-us.settings.image.label"
     },
     {
       "type": "checkbox",
       "id": "toggle_logo",
-      "label": "Show or hide logo",
+      "label": "t:sections.about-us.settings.toggle_logo.label",
       "default": false
     },
     {
       "type": "image_picker",
       "id": "content_image",
-      "label": "t:section.about-us.settings.content_image.label"
+      "label": "t:sections.about-us.settings.content_image.label"
     },
     {
       "type": "text",
       "id": "text_content",
-      "label": "t:section.about-us.settings.text_content",
+      "label": "t:sections.about-us.settings.text_content.label",
       "default": "Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa."
     },
     {
       "type": "text",
       "id": "text_content_hero",
-      "label": "t:section.about-us.settings.text_content",
+      "label": "t:sections.about-us.settings.text_content_hero.label",
       "default": "Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa."
     },
     {
       "type": "select",
       "id": "text_align",
-      "label": "Text align",
+      "label": "t:sections.about-us.settings.text_align.label",
       "options": [
         {
           "value": "left text",
-          "label": "Left"
+          "label": "t:sections.about-us.settings.text_align.options.left-text"
         },
         {
           "value": "center text",
-          "label": "Center"
+          "label": "t:sections.about-us.settings.text_align.options.center-text"
         },
         {
           "value": "right text",
-          "label": "Right"
+          "label": "t:sections.about-us.settings.text_align.options.right-text"
         }
       ],
       "default": "center text"
@@ -216,12 +216,12 @@
     {
       "type": "text",
       "id": "header_content",
-      "label": "header content text"
+      "label": "t:sections.about-us.settings.header_content.label"
     }
   ],
   "presets": [
     {
-      "name": "t:section.about-us.presets.name",
+      "name": "t:sections.about-us.name",
       "settings": {
         "margin_top": 60,
         "margin_bottom": 0,

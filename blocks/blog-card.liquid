@@ -64,7 +64,7 @@
       "label": "t:blocks.blog-card.settings.border_color.label",
       "default": "#fff"
     },
-     {
+    {
       "type": "color",
       "id": "hover_border_color",
       "label": "t:blocks.blog-card.settings.hover_border_color.label",
@@ -90,31 +90,23 @@
       "blocks": [
         {
           "type": "article-image",
+          "name": "Aritcle image",
           "settings": {
             "article": "{{ closest.article }}"
           }
         },
         {
           "type": "article-title",
+          "name": "Aritcle title",
           "settings": {
             "article": "{{ closest.article }}",
-            "enable_link": true
-          }
-        },
-        {
-          "type": "_article-content",
-          "settings": {
-            "article": "{{ closest.article }}"
-          }
-        },
-        {
-          "type": "_article-link",
-          "settings": {
-            "article": "{{ closest.article }}"
+            "font_weight": 600,
+            "font_size": "var(--p-font-size)"
           }
         },
         {
           "type": "_article-info",
+          "name": "Aritcle info",
           "settings": {
             "article": "{{ closest.article }}"
           }
