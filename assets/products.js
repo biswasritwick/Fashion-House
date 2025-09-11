@@ -383,6 +383,7 @@ class BuyButtons extends HTMLElement {
     super()
     this.variant = null
     this.quantity = 1
+    this.maxQuantity = null
     this.form = null
     this.selectVariant = null
     this.product = null
@@ -406,9 +407,8 @@ class BuyButtons extends HTMLElement {
     try {     
           product = JSON.parse(wrapper.querySelector('.product-json').textContent) || fetchProduct()
         } catch (e) {
-
-      product = null
-    }
+          product = null
+        }
 
     function fetchProduct() {
       const handle = wrapper.dataset.productHandle || ''
@@ -434,7 +434,8 @@ class BuyButtons extends HTMLElement {
         // Set max for quantity picker
         const quantityPicker = this.form.querySelector('quantity-picker')
         if (quantityPicker) {
-          quantityPicker.setMax(this.quantity)
+          console.log(this.maxQuantity)
+          quantityPicker.setMax(this.maxQuantity)
         }
       }
     }
@@ -445,7 +446,7 @@ class BuyButtons extends HTMLElement {
     if(options){
       let currentOption = Array.from(options).find(option=>option.value == currentId)
       if(currentOption){
-        this.quantity = currentOption.getAttribute("data-quantity")
+        this.maxQuantity = currentOption.getAttribute("data-quantity")
       }
     }
   }
@@ -457,7 +458,7 @@ class BuyButtons extends HTMLElement {
     // Set max for quantity picker
     const quantityPicker = this.form.querySelector('quantity-picker')
     if (quantityPicker) {
-      quantityPicker.setMax(this.quantity)
+      quantityPicker.setMax(this.maxQuantity)
     }
   }
 
