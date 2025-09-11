@@ -54,7 +54,7 @@ class QuickView extends HTMLElement {
     const handle = btn.getAttribute('data-handle');
     if (!handle) return;
 
-    await this._renderQuickView(handle, btn);
+    await this.renderQuickView(handle, btn);
     await this._applyColorSwatchesFromCard(btn);
     this._open();
   }
@@ -133,14 +133,17 @@ class QuickView extends HTMLElement {
 
   _setStock(available) {
     if (!this.stockEl || !this.addBtn || !this.buyBtn) return;
+    let stockWrapper = this.stockEl.closest('.stock_div');
     if (available) {
       this.stockEl.textContent = 'In Stock';
+      stockWrapper.classList.remove('out_of_stock');
       this.addBtn.disabled = false;
       this.buyBtn.disabled = false;
       this.addBtn.querySelector('.text')?.replaceChildren(document.createTextNode('Add to Cart'));
       this.buyBtn.querySelector('.text')?.replaceChildren(document.createTextNode('Buy Now'));
     } else {
       this.stockEl.textContent = 'Out of Stock';
+      stockWrapper.classList.add('out_of_stock');
       this.addBtn.disabled = true;
       this.buyBtn.disabled = true;
       this.addBtn.querySelector('.text')?.replaceChildren(document.createTextNode('Out of Stock'));
@@ -185,10 +188,16 @@ class QuickView extends HTMLElement {
   }
 
   // ---------- Main render ----------
-  async _renderQuickView(handle, triggerBtn) {
+  async renderQuickView(handle, triggerBtn) {
     const res = await fetch(`/products/${handle}.js`);
     const product = await res.json();
-
+    
+    this.setAttribute("data-product-handle", handle);
+    let productJson = document.createElement('div');
+    productJson.classList.add("product-json");
+    productJson.innerHTML = JSON.stringify(product);
+    this.prepend(productJson);
+    
     // IDs, title, desc
     this.form?.setAttribute('id', `product_form_${product.id}`);
     if (this.titleLink) {
@@ -220,9 +229,13 @@ class QuickView extends HTMLElement {
     // Variant select
     if (this.variantSelect) {
       this.variantSelect.innerHTML = '';
-      product.variants.forEach((v) => {
+      let cardVariants = triggerBtn.closest('.product_item_main')?.querySelectorAll('.product-variant-select option');
+      product.variants.forEach((v,index) => {
         const opt = document.createElement('option');
         opt.value = v.id;
+        if(cardVariants && cardVariants[index]) {
+            opt.setAttribute("data-quantity", cardVariants[index].getAttribute("data-quantity") || "0");
+        }   
         opt.innerHTML = `${v.title} - ${this._money(v.price)}`;
         this.variantSelect.append(opt);
       });

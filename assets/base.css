@@ -1650,9 +1650,10 @@ body.dark__mode .btn-outline:not([disabled]) {
 	border-radius: var(--button-radius);
 }
 
-.btn-secondary .text,
-.btn-secondary .text * {
+.btn-secondary .btn-text,
+.btn-secondary .btn-text * {
 	color: var(--secondary-btn-text) !important;
+	z-index: 20;
 }
 
 .btn-secondary .overlay {
@@ -1888,6 +1889,13 @@ header.header_container .search_bar_main .search_inner {
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
+	transition: .3s ease;
+}
+
+#quickView.quickview_active {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: all;
 }
 
 #quickView .color_input.color-active {
@@ -1908,12 +1916,6 @@ header.header_container .search_bar_main .search_inner {
 	display: none !important;
 }
 
-#quickView.quickview_active {
-	opacity: 1;
-	visibility: visible;
-	pointer-events: all;
-}
-
 #quickView .product_image {
 	background-color: #fff !important;
 }
@@ -1925,12 +1927,25 @@ header.header_container .search_bar_main .search_inner {
 }
 
 #quickView .quickbar {
-	transform: translateX(100%);
-	transition: ease-in-out;
+	transform: translateX(120px);
+	transition: .5s ease-in-out;
+	transition-delay: .2s !important;
 }
 
 #quickView.quickview_active .quickbar {
-	transform: translateX(0);
+	transform: translateX(0px);
+}
+
+#quickView .stock_div .sold-out-icon{
+	display: none;
+}
+
+#quickView .stock_div.out_of_stock .sold-out-icon{
+	display: block;
+}
+
+#quickView .stock_div.out_of_stock .in-stock-icon{
+  display: none;
 }
 
 #quickView .product_options_list {
@@ -3156,6 +3171,25 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 .global-style2 .product-variant-option input:hover ~ label {
 	background: var(--theme-primary-color) !important;
 	color: var(--body-background) !important;
+}
+
+.product-variant-option.product-color label:after{
+	display: block !important;
+   content: '';
+   height: 3px;
+   width: 12px;
+   position: absolute;
+   top: calc(100% + 5px);
+   left: 50%;
+   transform: translateX(-50%) translateY(10px);
+   background-color: var(--global-font-color);
+   opacity: 0;
+   transition: .3s ease;
+}
+
+.product-variant-option.product-color input:checked ~ label:after{
+	 transform: translateX(-50%) translateY(0px);
+	 opacity: 1;
 }
 
 .color-swatch li label {
@@ -4457,6 +4491,7 @@ product-card .product_item_main>form .variant-picker .single-product-options fie
 	padding: 0;
 	background: transparent;
 	border-radius: 50%;
+	position: relative;
 }
 
 .product_option.single_options .product-variant-option.product-color label>.label-inner {

@@ -265,7 +265,7 @@ class CartDrawer extends HTMLElement {
 
         this.open();
         if(form.closest("quick-view")){
-          form.closest("quick-view")?.close();
+          console.log(form.closest("quick-view"))
         }
     } catch (err) {
       console.error(err);

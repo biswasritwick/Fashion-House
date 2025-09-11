@@ -392,7 +392,7 @@ class BuyButtons extends HTMLElement {
     // Only activate if inside product-details or product-card
     this.form = this.closest('form')
     const wrapper =
-      this.closest('product-details') || this.closest('product-card')
+      this.closest('product-details') || this.closest('product-card') || this.closest("quick-view")
     if (!wrapper) return
     this.selectVariant = this.form.querySelector("select[name='id']")
     this.addBtn = this.querySelector('.product-add')
@@ -403,11 +403,26 @@ class BuyButtons extends HTMLElement {
 
     // Try to find the product JSON in the closest wrapper
     let product = null
-    try {
-      product = JSON.parse(wrapper.querySelector('.product-json').textContent)
-    } catch (e) {
+    try {     
+          product = JSON.parse(wrapper.querySelector('.product-json').textContent) || fetchProduct()
+        } catch (e) {
+
       product = null
     }
+
+    function fetchProduct() {
+      const handle = wrapper.dataset.productHandle || ''
+      if (handle) {
+        return fetch(`${window.Shopify.routes.root}products/${handle}.js`)
+          .then(res => res.ok ? res.json() : null)
+          .catch(err => {
+            console.warn('Error fetching product data:', err)
+            return null
+          })
+      }
+      return null
+    }
+
     if (product && product.variants) {
       this.product = product
       let currentVariant = product.variants.find(variant => variant.id == this.selectVariant?.value)
