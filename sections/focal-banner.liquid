@@ -1,21 +1,26 @@
 {% style %}
-  #focal-{{ section.id }}-banner{
-      margin-top:{{ section.settings.margin-top }}px;
-      margin-bottom:{{ section.settings.margin-bottom }}px;
+    #focal-{{ section.id }}-banner{
+        margin-top:{{ section.settings.margin-top }}px;
+        margin-bottom:{{ section.settings.margin-bottom }}px;
+      }
+
+    @media screen and (max-width: 1200px) {
+      #focal-{{ section.id }}-banne{
+        margin-top:{{ section.settings.margin-top | divided_by: 2 }}px;
+        margin-bottom:{{ section.settings.margin-bottom | divided_by: 2 }}px;
+      }
     }
 
-  @media screen and (max-width: 1200px) {
-    #focal-{{ section.id }}-banne{
-      margin-top:{{ section.settings.margin-top | divided_by: 2 }}px;
-      margin-bottom:{{ section.settings.margin-bottom | divided_by: 2 }}px;
+    @media screen and (min-width: 767px) {
+      .focal-active .focal-content {
+        display: block;
+      }
     }
-  }
-
-  @media screen and (min-width: 767px) {
-    .focal-active .focal-content {
-      display: block;
+    .{{ section.id }} .focal-swiper.product-swiper .base-slider-controls.style2 .base-slider-controls-right{
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 999;
     }
-  }
 {% endstyle %}
 
 <section id="focal-{{ section.id }}-banner" class="{{ section.id }} focal-banner">
@@ -114,7 +119,7 @@
             {% endcase %}
           {% endfor %}
         {%- endcapture -%}
-        {% render 'slide-show', children: focal_product_value, data: section, class: 'focal-swiper' %}
+        {% render 'slide-show', children: focal_product_value, data: section, class: 'focal-swiper product-swiper' %}
       </div>
     </div>
   </div>
@@ -315,6 +320,22 @@
       "id": "show_nav",
       "label": "t:section.sections.product-recommendation.settings.show_nav.label",
       "default": false
+    },
+    {
+      "type": "select",
+      "id": "defult_btn_style",
+      "label": "t:sections.slideshow.settings.defult_btn_style.label",
+      "default": "style2",
+      "options": [
+        {
+          "value": "style1",
+          "label": "t:sections.slideshow.settings.defult_btn_style.options.style1"
+        },
+        {
+          "value": "style2",
+          "label": "t:sections.slideshow.settings.defult_btn_style.options.style2"
+        }
+      ]
     },
     {
       "type": "color",
