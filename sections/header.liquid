@@ -833,7 +833,7 @@
       "type": "checkbox",
       "id": "logo_overlay",
       "label": "t:sections.header.settings.logo_overlay.label",
-      "info": "t:section.header.settings.logo_overlay.info",
+      "info": "t:sections.header.settings.logo_overlay.info",
       "default": true
     },
     {
@@ -867,49 +867,49 @@
     },
     {
       "type": "header",
-      "content": "t:section.header.settings.responsive_link_icons"
+      "content": "t:sections.headers.responsive"
     },
     {
       "type": "image_picker",
       "id": "link_icon_1",
       "label": "t:sections.header.settings.link_icon_1.label",
-      "info": "t:section.header.settings.link_icon_info"
+      "info": "t:sections.header.settings.link_icon_1.info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_2",
       "label": "t:sections.header.settings.link_icon_2.label",
-      "info": "t:section.header.settings.link_icon_info"
+      "info": "t:sections.header.settings.link_icon_2.info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_3",
       "label": "t:sections.header.settings.link_icon_3.label",
-      "info": "t:section.header.settings.link_icon_info"
+      "info": "t:sections.header.settings.link_icon_3.info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_4",
       "label": "t:sections.header.settings.link_icon_4.label",
-      "info": "t:section.header.settings.link_icon_info"
+      "info": "t:sections.header.settings.link_icon_4.info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_5",
       "label": "t:sections.header.settings.link_icon_5.label",
-      "info": "t:section.header.settings.link_icon_info"
+      "info": "t:sections.header.settings.link_icon_5.info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_6",
       "label": "t:sections.header.settings.link_icon_6.label",
-      "info": "t:section.header.settings.link_icon_info"
+      "info": "t:sections.header.settings.link_icon_6.info"
     },
     {
       "type": "image_picker",
       "id": "link_icon_7",
       "label": "t:sections.header.settings.link_icon_7.label",
-      "info": "t:section.header.settings.link_icon_info"
+      "info": "t:sections.header.settings.link_icon_7.info"
     }
   ],
   "blocks": [
@@ -1284,7 +1284,6 @@
   if (hoverMegaItems) {
     hoverMegaItems.forEach((item) => {
       item.addEventListener('mouseenter', (e) => {
-
         let megaIndex = e.target.getAttribute('data-mega');
         item.classList.add('mega_item_active');
         hoverMegaLinks[megaIndex].classList.add('active-mega');

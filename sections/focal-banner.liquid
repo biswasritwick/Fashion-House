@@ -1,26 +1,26 @@
 {% style %}
-    #focal-{{ section.id }}-banner{
-        margin-top:{{ section.settings.margin-top }}px;
-        margin-bottom:{{ section.settings.margin-bottom }}px;
-      }
-
-    @media screen and (max-width: 1200px) {
-      #focal-{{ section.id }}-banne{
-        margin-top:{{ section.settings.margin-top | divided_by: 2 }}px;
-        margin-bottom:{{ section.settings.margin-bottom | divided_by: 2 }}px;
-      }
+  #focal-{{ section.id }}-banner{
+      margin-top:{{ section.settings.margin-top }}px;
+      margin-bottom:{{ section.settings.margin-bottom }}px;
     }
 
-    @media screen and (min-width: 767px) {
-      .focal-active .focal-content {
-        display: block;
-      }
+  @media screen and (max-width: 1200px) {
+    #focal-{{ section.id }}-banne{
+      margin-top:{{ section.settings.margin-top | divided_by: 2 }}px;
+      margin-bottom:{{ section.settings.margin-bottom | divided_by: 2 }}px;
     }
-    .{{ section.id }} .focal-swiper.product-swiper .base-slider-controls.style2 .base-slider-controls-right{
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 999;
+  }
+
+  @media screen and (min-width: 767px) {
+    .focal-active .focal-content {
+      display: block;
     }
+  }
+  .{{ section.id }} .focal-swiper.product-swiper .base-slider-controls.style2 .base-slider-controls-right{
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 999;
+  }
 {% endstyle %}
 
 <section id="focal-{{ section.id }}-banner" class="{{ section.id }} focal-banner">
@@ -440,26 +440,28 @@
 {% endschema %}
 
 <script defer>
-  let focalPoints = document.querySelectorAll('#focal-{{ section.id }}-banner .focal-point');
-  let focalSwiperEl = document.querySelector('#focal-{{ section.id }}-banner .focalSwiper .focal-swiper');
+  document.addEventListener('DomContetnLoaded', function () {
+    let focalPoints = document.querySelectorAll('#focal-{{ section.id }}-banner .focal-point');
+    let focalSwiperEl = document.querySelector('#focal-{{ section.id }}-banner .focalSwiper .focal-swiper');
 
-  if (focalPoints.length && focalSwiperEl) {
-    // Poll until swiper is ready
-    let checkSwiper = setInterval(() => {
-      if (focalSwiperEl.swiper) {
-        clearInterval(checkSwiper);
-        let focalSwiper = focalSwiperEl.swiper;
+    if (focalPoints.length && focalSwiperEl) {
+      // Poll until swiper is ready
+      let checkSwiper = setInterval(() => {
+        if (focalSwiperEl.swiper) {
+          clearInterval(checkSwiper);
+          let focalSwiper = focalSwiperEl.swiper;
 
-        focalPoints.forEach((focalpoint, index) => {
-          let btn = focalpoint.querySelector('.focal_button');
-          if (btn) {
-            btn.addEventListener('click', () => {
-              console.log('clicked', index);
-              focalSwiper.slideTo(index);
-            });
-          }
-        });
-      }
-    }, 100);
-  }
+          focalPoints.forEach((focalpoint, index) => {
+            let btn = focalpoint.querySelector('.focal_button');
+            if (btn) {
+              btn.addEventListener('click', () => {
+                console.log('clicked', index);
+                focalSwiper.slideTo(index);
+              });
+            }
+          });
+        }
+      }, 100);
+    }
+  });
 </script>
