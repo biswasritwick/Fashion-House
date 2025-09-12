@@ -1,21 +1,52 @@
-  <div id="{{ block.id }}">
-    {% form 'localization', class: 'currencyFooter' %}
-      <div class="select-wrap">
-        <select name="language_code" aria-label="Language picker">
-          {% for language in localization.available_languages %}
-            <option
-              value="{{ language.iso_code }}"
-              {%- if language == localization.language %}
-                selected="selected"
-              {% endif %}
+<div class="flex flex-col md:flex-row items-center gap-3">
+  {% if localization.available_languages.size > 1 %}
+    <div class="modal-body relative z-[299]">
+      <localization-form class="w-[250px] inline-block rounded-md">
+        {% form 'localization', id: 'local_languages_footer' %}
+          <div class="disclosure select relative z-[99]">
+            <button
+              type="button"
+              class="disclosure__button flex items-center justify-between w-full px-3 py-2 overflow-hidden form-radius relative"
+              aria-expanded="false"
+              aria-controls="LanguageList"
             >
-              {{ language.endonym_name }}
-            </option>
-          {% endfor %}
-        </select>   
-      </div>
-    {% endform %}
-  </div>
+              <span class="absolute footer_content left-0 top-0 w-full h-full opacity-20"></span>
+              {{ localization.language.endonym_name | capitalize }}
+
+              {% render 'icon-arrow-down', class: 'w-4 h-4' %}
+            </button>
+
+            <ul
+              id="LanguageList"
+              role="list"
+              class="text-left disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
+              hidden
+            >
+              {% for language in localization.available_languages %}
+                <li class="disclosure__item" tabindex="-1">
+                  <a
+                    href="#"
+                    class="text-[14px]"
+                    {% if language.iso_code == localization.language.iso_code %}
+                      aria-current="true"
+                    {% endif %}
+                    hreflang="{{ language.iso_code }}"
+                    lang="{{ language.iso_code }}"
+                    data-value="{{ language.iso_code }}"
+                  >
+                    {{ language.endonym_name | capitalize }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+
+            <input type="hidden" name="language_code" value="{{ localization.language.iso_code }}">
+          </div>
+        {% endform %}
+      </localization-form>
+    </div>
+  {% endif %}
+</div>
 
 {% schema %}
 {

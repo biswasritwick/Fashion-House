@@ -1,0 +1,40 @@
+{% style %}
+  #{{ block.id }}{
+    color:{{ block.settings.color }} !important;
+  }
+  {%- if block.settings.background_enable == true -%}
+
+    #{{ block.id }} svg{
+      background-color: {{ block.settings.color | color_modify: 'alpha', 0.1 }} !important;
+    }
+  {%- endif -%}
+    #{{ block.id }} svg path{
+      stroke: {{ block.settings.color }} !important;
+    }
+{% endstyle %}
+
+<button type="button" id="{{ block.id }}" class="go_to_top flex items-center gap-3" {{ block.shopify_attributes }}>
+  <p>{{ 'footer.back_to_top' | t }}</p>
+  {% render 'icon-chevron-right', class: 'z-20 -rotate-90 ease-in-out duration-200 stroke w-5 h-5' %}
+</button>
+
+{% schema %}
+{
+  "name": "t:blocks.back-to-top.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "background_enable",
+      "label": "t:blocks.container.settings.enable_padding.label",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "t:blocks.back-to-top.settings.color.label",
+      "default": "#3a3a3a",
+      "visible_if": "{{ block.settings.background_enable  == true }}"
+    }
+  ]
+}
+{% endschema %}

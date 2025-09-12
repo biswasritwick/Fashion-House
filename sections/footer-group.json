@@ -15,7 +15,7 @@
       "type": "footer-new",
       "settings": {
         "margin_top": 0,
-        "footer_padding": 100,
+        "footer_padding": 20,
         "border_top": true,
         "enable_lines": false,
         "footer_menu": "footer",
@@ -59,6 +59,7 @@
                   "settings": {
                     "text": "<h4>Faucibus pulvinar elementum integer</h4>",
                     "text_alignment": "left",
+                    "max_width": 98,
                     "font_size": "var(--h4-font-size)",
                     "font_family": "var(--header-font-family)",
                     "tablet_text_alignment_enable": true,
@@ -159,24 +160,129 @@
           ]
         },
         "footer_wraper": {
-          "type": "container",
+          "type": "group",
           "name": "Footer Wrapper",
           "settings": {
+            "width": "block",
             "enable_padding": true,
             "padding_top": 40,
             "padding_bottom": 40,
+            "justify_content": "space-between",
+            "align_items": "center",
+            "enable_mobile_settings": true,
+               "enable_tablet_settings": true,
+              "tablet_flex_direction": "column",
+            "mobile_flex_direction": "column",
+            "mobile_justify_content": "center",
+            "mobile_align_items": "center",
+            "gap": 28
           },
           "blocks": {
-            "footer_bottom": {
-              "type": "footer_bottom",
-              "name": "Footer Bottom Menu",
+            "left_wraper": {
+              "type": "group",
+              "name": "Wrapper",
               "settings": {
-                "enable_lines": false
-              }
+                "width": "block",
+                "enable_tablet_settings": true,
+                "tablet_flex_direction": "column",
+                "mobile_flex_direction": "column",
+                "tablet_justify_content": "center",
+                "tablet_align_items": "center",
+                "mobile_justify_content": "center",
+                "mobile_align_items": "center",
+                "gap": 28
+              },
+              "blocks": {
+                "copyright": {
+                  "type": "text",
+                  "name": "Copyright Text",
+                  "settings": {
+                    "text": "<p>© 2025, All Rights Reserved Powered by shopify</p>",
+                    "text_alignment": "center",
+                    "font_size": "var(--base-font-size)",
+                    "font_family": "var(--body-font-family)",
+                    "max_width": 100,
+                    "font_weight": 400
+                  }
+                },
+                "wraper": {
+                  "type": "group",
+                  "name": "Wrapper",
+                  "settings": {
+                    "width": "block",
+                    "enable_tablet_settings": true,
+                    "tablet_flex_direction": "column",
+                    "mobile_flex_direction": "column",
+                    "tablet_justify_content": "center",
+                    "tablet_align_items": "center",
+                    "mobile_justify_content": "center",
+                    "mobile_align_items": "center",
+                    "gap": 20
+                  },
+                  "blocks": {
+                    "currency": {
+                      "type": "currency",
+                      "name": "currency",
+                      "settings": {}
+                    },
+                    "language-picker": {
+                      "type": "language-picker",
+                      "name": "Language Picker",
+                      "settings": {
+                        "color": "#ffffff"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "currency",
+                    "language-picker"
+                  ]
+                }
+              },
+              "block_order": [
+                "copyright",
+                "wraper"
+              ]
+            },
+            "right_wraper": {
+              "type": "group",
+              "name": "Wrapper",
+              "settings": {
+                "width": "block",
+                "enable_tablet_settings": true,
+                "tablet_flex_direction": "column",
+                "mobile_flex_direction": "column",
+                "tablet_justify_content": "center",
+                "tablet_align_items": "center",
+                "mobile_justify_content": "center",
+                "mobile_align_items": "center",
+                "gap": 28
+              },
+              "blocks": {
+                "payment": {
+                  "type": "_payment-methods",
+                  "settings": {
+                    "flex_direction": "row",
+                    "gap": 12
+                  },
+                  "blocks": {}
+                },
+                "back_to_top": {
+                  "type": "back-to-top",
+                  "settings": {
+                    "color": "#ffffff"
+                  },
+                }
+              },
+              "block_order": [
+                "payment",
+                "back_to_top"
+              ]
             }
           },
           "block_order": [
-            "footer_bottom"
+            "left_wraper",
+            "right_wraper"
           ]
         }
       },
