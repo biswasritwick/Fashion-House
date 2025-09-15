@@ -4,23 +4,21 @@ class ProductStickyBar extends HTMLElement {
   }
 
   init() {
-    const productDataEl = document.querySelector('#sticky-product-data');
+    const productDataEl = this.querySelector('.product-json');
     if (!productDataEl) return;
 
-    const product = JSON.parse(productDataEl.dataset.product || '{}');
+    const product = JSON.parse(productDataEl.textContent || '{}');
     if (!product || !product.variants) return;
 
-    const variantSelect = document.querySelector('#variant_select_sticky');
-    const quantityInput = document.querySelector("#quantity_sticky input[name='quantity']");
-    const addToCartBtn = document.querySelector('#sticky_add');
-    const addToCartText = addToCartBtn.querySelector('.text');
-    const closeSticky = document.querySelector('.close_sticky');
-    const stickyMain = document.querySelector('#product_sticky_main');
+    const variantSelect = this.querySelector('#variant_select_sticky');
+    const quantityInput = this.querySelector("#quantity_sticky input[name='quantity']");
+    const addToCartBtn = this.querySelector('#sticky_add');
+    const closeSticky = this.querySelector('.close_sticky');
 
-    const variants = product.variants.map(variant => ({
-      id: variant.id.toString(),
-      quantity: variant.inventory_quantity,
-      available: variant.available
+    const variants = Array.from(variantSelect.querySelectorAll("option")).map(option => ({
+      id: option.value.toString(),
+      quantity: option.getAttribute("data-quantity"),
+      available: option.getAttribute("data-available")
     }));
 
     const updateQuantityLimits = (variantId) => {
@@ -38,11 +36,11 @@ class ProductStickyBar extends HTMLElement {
       if (!variant.available || variant.quantity < 1) {
         addToCartBtn.setAttribute('disabled', 'disabled');
         addToCartBtn.style.opacity = 0.7;
-        addToCartText.innerText = 'Out of Stock';
+        addToCartBtn.querySelector(".btn-text").textContent = 'Out of Stock';
       } else {
         addToCartBtn.removeAttribute('disabled');
         addToCartBtn.style.opacity = 1;
-        addToCartText.innerText = 'Add to Cart';
+        addToCartBtn.querySelector(".btn-text").textContent = 'Add to Cart';
       }
     };
 
@@ -59,12 +57,14 @@ class ProductStickyBar extends HTMLElement {
       updateAddToCartState(initialId);
     }
 
-    if (closeSticky && stickyMain) {
+    if (closeSticky) {
       closeSticky.addEventListener('click', () => {
-        stickyMain.classList.toggle('minimize_sticky');
+        this.classList.toggle('minimize_sticky');
       });
     }
   }
 }
 
-customElements.define('product-sticky-bar', ProductStickyBar);
+if(!customElements.get("product-sticky-bar")){
+  customElements.define('product-sticky-bar', ProductStickyBar);
+}

@@ -233,7 +233,7 @@ class CartDrawer extends HTMLElement {
         'button[type="submit"], .product-add, [data-add-to-cart]'
       );
     const labelEl = submitBtn
-      ? submitBtn.querySelector(".text") || submitBtn
+      ? submitBtn.querySelector(".btn-text") || submitBtn
       : null;
     const spinner = submitBtn ? submitBtn.querySelector(".spinner") : null;
     if (submitBtn) {
@@ -258,14 +258,14 @@ class CartDrawer extends HTMLElement {
         if (labelEl) labelEl.textContent = "Add to Cart";
         submitBtn.removeAttribute("aria-busy");
         submitBtn.removeAttribute("disabled");
-      }, 1500);
+      }, 2500);
 
       await this.updateCartDrawer();
       this.bindDirectDomListeners();
 
         this.open();
         if(form.closest("quick-view")){
-          console.log(form.closest("quick-view"))
+          form.closest("quick-view").close()
         }
     } catch (err) {
       console.error(err);

@@ -5,9 +5,6 @@
       gap: 10px;
       align-items: flex-start;
     }
-  #{{section.id}}.product-item-content .product-title{
-    color:#042f2e !important;
-  }
 {%- endstyle -%}
 <div id="{{section.id}}-{{ product.id }} {{section.id}}" class="mini-card">
   <div class="product-image">
@@ -47,20 +44,20 @@
     </figure>
   </div>
   <div
-    class="product-item-content z-30  bottom-0 left-0 w-full"
+    class="product-item-title z-30  bottom-0 left-0 w-full"
     id="{{ section.id }}"
   >
     {% if product.title != blank %}
       <a rel="nofollow" href="{{ product.url }}">
-        <p class="font-medium body-bg-text product-title">{{ product.title | truncatewords: 8 }}</p>
+        <p class="font-medium product-title">{{ product.title | truncatewords: 8 }}</p>
       </a>
     {% else %}
       <a rel="nofollow" href="#">
-        <p class="font-medium body-bg-text product-title">Sample Product</p>
+        <p class="font-medium product-title">Sample Product</p>
       </a>
     {% endif %}
   </div>
-  <div class="flex flex-col  gap-1 md:text-right  ">
+  <div class="flex flex-col gap-1 md:text-right  ">
     {% if product.price != blank %}
       {% if product.price_varies or product.compare_at_price > product.price %}
         <div

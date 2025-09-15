@@ -24,6 +24,7 @@
 	--button-tertiary: #3a3a3a;
 	--secondary-color: #e4e1df;
 	--Bicycle-secondary: #e4e1df;
+	--hidden-variant:#D9D8CB;
 }
 
 *,
@@ -756,6 +757,7 @@ svg path {
 	opacity: 0;
 	pointer-events: none;
 	visibility: hidden;
+	padding-right: 40px !important;
 	transition: 0.3s ease;
 }
 
@@ -1324,6 +1326,10 @@ header.header_full #search-bar .search-item-single .search_price * {
 .quantity-counter input:focus {
 	border: none !important;
 	outline: none !important;
+}
+
+.quantity-counter input{
+	z-index: 20;
 }
 
 .quantity-counter-main input {
@@ -3067,12 +3073,61 @@ svg.prev-arrow {
 	z-index: 99;
 }
 
-.product-variant-option label {
+.product-variant-option label{
+	position: relative;
+}
+
+.product-variant-option:not(.product-color) label{
+	position: relative;
+	overflow: hidden;
+}
+
+.product-variant-option:not(.product-color) label {
 	padding: 6px 26px;
 	border-radius: var(--variant-pill-radius);
 	border: var(--variant-pill-border-thickness) solid var(--form-border-color);
 	cursor: pointer;
 	transition: 0.3s ease;
+}
+
+.product-variant-option label.disabled:before{
+   content: '';
+   display: block;
+   width: calc(100% + 16px);
+   height: 1px;
+   position: absolute;
+   left: -8px;
+   top: 50%;
+   background: var(--global-font-color);
+   opacity: 1;
+   transform: rotate(25deg);
+}
+
+.global-style2 .product-variant-option label.disabled:before{
+	background-color: var(--theme-secondary-color) !important;
+}
+
+.global-style2 .product-variant-option:not(.hasStock) label.disabled:before{
+	background-color: var(--primary-color) !important;
+}
+
+.global-style2 .product-variant-option input:checked ~ label.disabled:before{
+    background-color: var(--global-font-color) !important;
+}
+
+.product-variant-option:not(.hasStock){
+	opacity: .8;
+	pointer-events: none !important;
+	cursor: not-allowed !important;
+}
+
+.product-variant-option:not(.hasStock):not(.product-color) label{
+  background-color: var(--hidden-variant) !important;
+  border-color: var(--form-border-color) !important;
+}
+
+.product-variant-option.product-color:not(.hasStock) .label-inner{
+   background-color: var(--hidden-variant) !important;
 }
 
 .product-variant-option label.value_large {
@@ -3091,7 +3146,6 @@ svg.prev-arrow {
 	align-items: center;
 	justify-content: center;
 	font-weight: 600 !important;
-	background: transparent !important;
 	border: 1px solid transparent;
 	color: var(--theme-primary-color);
 	overflow: hidden;
@@ -3152,7 +3206,7 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 	background-color: #828282;
 }
 
-.product-variant-option input:hover~label {
+.product-variant-option:not(.product-color) input:hover~label {
 	border: var(--variant-pill-border-thickness) solid var(--global-font-color);
 }
 
@@ -3167,10 +3221,20 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 	border-color: var(--global-font-color);
 } */
 
-.global-style2 .product-variant-option input:checked ~ label,
-.global-style2 .product-variant-option input:hover ~ label {
+.global-style2 .product-variant-option label,
+.global-style2 .product-variant-option label {
 	background: var(--theme-primary-color) !important;
 	color: var(--body-background) !important;
+	border-color: var(--global-font-color) !important;
+}
+
+.global-style2 .product-variant-option:not(.product-color) input:hover ~ label {
+	border-color: var(--theme-secondary-color) !important;
+}
+
+.global-style2 .product-variant-option:not(.product-color) input:checked ~ label{
+   border-color: var(--theme-secondary-color) !important;
+   background: var(--theme-secondary-color) !important;
 }
 
 .product-variant-option.product-color label:after{
@@ -4238,6 +4302,14 @@ textarea.field__input {
 	justify-content: center;
 }
 
+.mini-card:hover .product-image img{
+	transform: scale(1.1);
+}
+
+.mini-card:hover .product-title{
+	text-decoration: underline !important;
+}
+
 product-card .product-details-hover-effect {
 	opacity: 0;
 	visibility: hidden;
@@ -4490,8 +4562,18 @@ product-card .product_item_main>form .variant-picker .single-product-options fie
 	height: 26px;
 	padding: 0;
 	background: transparent;
+	border-width: 1px !important;
+	cursor: pointer !important;
 	border-radius: 50%;
+	outline: 1px solid transparent;
+	outline-offset: .25rem;
 	position: relative;
+}
+
+.product_option.single_options .product-variant-option.product-color input:hover ~ label:after,
+.product_option.single_options .product-variant-option.product-color input:checked ~ label:after {
+   opacity: 1;
+   transform: translateX(-50%) translateY(0px);
 }
 
 .product_option.single_options .product-variant-option.product-color label>.label-inner {
