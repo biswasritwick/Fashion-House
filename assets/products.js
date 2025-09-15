@@ -390,6 +390,7 @@ class VariantPicker extends HTMLElement {
 
     // 🔹 Added from your snippet
   updateVariantStatuses (variants, inputField) {
+    if(!variants || variants.length <= 1 || !inputField) return
     const selectedOptionOneVariants = variants.filter(
       variant => inputField.querySelector(':checked')?.value === variant.option1
     )
