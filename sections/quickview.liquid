@@ -87,6 +87,7 @@
 {% endstyle %}
 
 <quick-view data-buttons=".quick_view_btn">
+  <div class="product-json"></div>
   <!-- your existing quickview markup (unchanged) -->
   <section
     id="quickView"
@@ -125,11 +126,11 @@
             <div class="flex flex-col gap-2  justify-center ">
               <a class="product_title"></a>
               <p class="flex items-center gap-3 product_price"></p>
-              <p class="flex items-center gap-2 ">
+              <div class="stock_div flex items-center gap-2">
                 {% render 'emptyStock', class: 'w-5 h-5 stroke' %}
                 {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
                 <span class="product_stock"></span>
-              </p>
+              </div>
             </div>
           </div>
           <div class="product_options" id="quickview_options">
@@ -138,21 +139,21 @@
           </div>
           <div class="flex flex-col gap-4">
             <p class="flex items-center gap-2 font-semibold">{{ 'quickview.quantity' | t }}</p>
-            <div class="quantity-counter">
-              <div class="inner-wrapper !border-none">
+            <quantity-picker class="quantity-wrapper quantity-counter">
+              <div class="inner-wrapper quantity-view !border-none">
                 <span
                   class="absolute w-full h-full left-0 top-0 opacity-20"
                   style="background-color: {{ section.settings.content_color }};"
                 ></span>
                 <button
                   type="button"
-                  class="decrease h-full bg-transparent outline-none cursor-pointer"
+                  class="decrease input-number-decrement button h-full bg-transparent outline-none cursor-pointer"
                   id="decrement-count"
                 >
                   {% render 'icon-minus', class: 'stroke' %}
                 </button>
                 <input
-                  class="quantity max-w-[40px] !border-none !bg-transparent h-full !m-0"
+                  class="quantity input-number max-w-[40px] !border-none !bg-transparent h-full !m-0"
                   type="number"
                   name="quantity"
                   id="quickview_quantity"
@@ -162,23 +163,26 @@
                 >
                 <button
                   type="button"
-                  class="increase h-full bg-transparent outline-none cursor-pointer"
+                  class="increase input-number-increment button h-full bg-transparent outline-none cursor-pointer"
                   id="increment-count"
                 >
                   {% render 'icon-plus', class: 'stroke' %}
                 </button>
               </div>
-            </div>
+            </quantity-picker>
           </div>
           <div>
             <p class="font-semibold mb-3">{{ 'quickview.description' | t }}:</p>
             <div class="product_description font-normal"></div>
           </div>
-          {% render 'btn-secondary', src: 'Buy Now', type: 'submit', class: 'product-buy' %}
-          <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold capitalize">
-            {% render 'icon-cart', class: 'w-5 h-5 stroke' %}
-            {% render 'hover-link', class: 'text', src: 'Add to Cart' %}
-          </button>
+          <buy-buttons class="flex flex-col gap-4 w-full">
+            {% render 'btn-secondary', src: 'Buy Now', type: 'submit', class: 'product-buy' %}
+            <button type="submit" class="product-add flex items-center justify-center gap-2 font-semibold capitalize">
+              {% render 'icon-cart', class: 'w-5 h-5 stroke' %}
+              {% render 'hover-link', class: 'btn-text', src: 'Add to Cart' %}
+              {% render 'icon-loader', class: 'hidden' %}
+            </button>          
+          </buy-buttons>
         </div>
       </form>
     </div>

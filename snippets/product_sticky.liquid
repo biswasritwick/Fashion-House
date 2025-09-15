@@ -31,10 +31,11 @@
     }
   }
 {% endstyle %}
-<div
+<product-sticky-bar
   id="product_sticky_main"
   class="fixed flex justify-center items-center py-[10px] bottom-0 right-0 w-full z-[899]"
 >
+<div class="product-json">{{ product | json }}</div>
 <span class="absolute left-0 top-0 w-full h-full" style="background-color: {{ section.settings.bar_bg }};"></span>
   <div class="absolute right-5 top-0 flex justify-center items-center h-full iconBox">
     <button type="button" class="close_dark close_sticky z-50">
@@ -80,6 +81,8 @@
               {% for variant in product.variants %}
                 <option
                   value="{{ variant.id }}"
+                  data-quantity="{{ variant.inventory_quantity }}"
+                  data-available="{{ variant.available }}"
                   {% if variant == product.selected_or_first_available_variant %}
                     selected="selected"
                   {% endif %}
@@ -127,7 +130,7 @@
           class="product-add flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary 2xl:min-w-[240px] min-w-[208px] h-[48px]"
         >
           <span class="overlay"></span>
-          <span class="text">
+          <span class="btn-text">
             {% if product.selected_or_first_available_variant.available == true %}
               {{ 'main-product.add_cart' | t }}
             {% else %}
@@ -138,5 +141,5 @@
       </div>
     </div>
   {% endform %}
-</div>
+</product-sticky-bar>
 

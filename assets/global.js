@@ -157,6 +157,7 @@ function quantityCounter() {
   const quantityCounters = document.querySelectorAll('.quantity-counter');
   if (quantityCounters) {
     quantityCounters.forEach((counter) => {
+      if(counter.tagName === "QUANTITY-PICKER") return
       const button = counter.querySelectorAll('button');
       const increaseButton = counter.querySelector('.increase');
       const decreaseButton = counter.querySelector('.decrease');

@@ -440,26 +440,26 @@
 {% endschema %}
 
 <script defer>
-  let focalPoints = document.querySelectorAll('#focal-{{ section.id }}-banner .focal-point');
-  let focalSwiperEl = document.querySelector('#focal-{{ section.id }}-banner .focalSwiper .focal-swiper');
+    let focalPoints = document.querySelectorAll('#focal-{{ section.id }}-banner .focal-point');
+    let focalSwiperEl = document.querySelector('#focal-{{ section.id }}-banner .focalSwiper .focal-swiper');
 
-  if (focalPoints.length && focalSwiperEl) {
-    // Poll until swiper is ready
-    let checkSwiper = setInterval(() => {
-      if (focalSwiperEl.swiper) {
-        clearInterval(checkSwiper);
-        let focalSwiper = focalSwiperEl.swiper;
+    if (focalPoints.length && focalSwiperEl) {
+      // Poll until swiper is ready
+      let checkSwiper = setInterval(() => {
+        if (focalSwiperEl.swiper) {
+          clearInterval(checkSwiper);
+          let focalSwiper = focalSwiperEl.swiper;
 
-        focalPoints.forEach((focalpoint, index) => {
-          let btn = focalpoint.querySelector('.focal_button');
-          if (btn) {
-            btn.addEventListener('click', () => {
-              console.log('clicked', index);
-              focalSwiper.slideTo(index);
-            });
-          }
-        });
-      }
-    }, 100);
-  }
+          focalPoints.forEach((focalpoint, index) => {
+            let btn = focalpoint.querySelector('.focal_button');
+            if (btn) {
+              btn.addEventListener('click', () => {
+                console.log('clicked', index);
+                focalSwiper.slideTo(index);
+              });
+            }
+          });
+        }
+      }, 100);
+    }
 </script>

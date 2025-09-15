@@ -32,13 +32,7 @@ class QuickView extends HTMLElement {
     // Events
     document.addEventListener('click', this._onDocClick);
     window.addEventListener('keyup', this._onKeyUp);
-    this.closeBtn?.addEventListener('click', this._onClose);
-
-    // Qty controls (optional wiring)
-    const dec = this.modal.querySelector('#decrement-count');
-    const inc = this.modal.querySelector('#increment-count');
-    dec?.addEventListener('click', () => this._changeQty(-1));
-    inc?.addEventListener('click', () => this._changeQty(1));
+    this.closeBtn?.addEventListener('click', this._onClose);   
   }
 
   disconnectedCallback() {
@@ -54,19 +48,19 @@ class QuickView extends HTMLElement {
     const handle = btn.getAttribute('data-handle');
     if (!handle) return;
 
-    await this._renderQuickView(handle, btn);
+    await this.renderQuickView(handle, btn);
     await this._applyColorSwatchesFromCard(btn);
     this._open();
   }
 
   _onKeyUp(e) {
     if (e.key === 'Escape' && this.modal.classList.contains('quickview_active')) {
-      this._close();
+      this.close();
     }
   }
 
   _onClose() {
-    this._close();
+    this.close();
   }
 
   _open() {
@@ -75,7 +69,7 @@ class QuickView extends HTMLElement {
     document.querySelectorAll(this.btnSelector).forEach(b => b.setAttribute('aria-expanded', 'true'));
   }
 
-  _close() {
+  close() {
     this.modal.classList.remove('quickview_active');
     document.documentElement.style.overflow = 'auto';
     document.querySelectorAll(this.btnSelector).forEach(b => b.setAttribute('aria-expanded', 'false'));
@@ -133,18 +127,21 @@ class QuickView extends HTMLElement {
 
   _setStock(available) {
     if (!this.stockEl || !this.addBtn || !this.buyBtn) return;
+    let stockWrapper = this.stockEl.closest('.stock_div');
     if (available) {
       this.stockEl.textContent = 'In Stock';
+      stockWrapper.classList.remove('out_of_stock');
       this.addBtn.disabled = false;
       this.buyBtn.disabled = false;
-      this.addBtn.querySelector('.text')?.replaceChildren(document.createTextNode('Add to Cart'));
-      this.buyBtn.querySelector('.text')?.replaceChildren(document.createTextNode('Buy Now'));
+      this.addBtn.querySelector('.btn-text').textContent = "Add to Cart";
+      this.buyBtn.querySelector('.btn-text').textContent = "Buy Now";
     } else {
       this.stockEl.textContent = 'Out of Stock';
+      stockWrapper.classList.add('out_of_stock');
       this.addBtn.disabled = true;
       this.buyBtn.disabled = true;
-      this.addBtn.querySelector('.text')?.replaceChildren(document.createTextNode('Out of Stock'));
-      this.buyBtn.querySelector('.text')?.replaceChildren(document.createTextNode('Out of Stock'));
+      this.addBtn.querySelector('.btn-text').textContent = "Out of Stock";
+      this.buyBtn.querySelector('.btn-text').textContent = "Out of Stock";
     }
   }
 
@@ -174,21 +171,15 @@ class QuickView extends HTMLElement {
     });
   }
 
-  _changeQty(delta) {
-    if (!this.qtyEl) return;
-    const min = parseInt(this.qtyEl.min || '1', 10);
-    const max = parseInt(this.qtyEl.max || '9999', 10);
-    let val = parseInt(this.qtyEl.value || '1', 10);
-    val = isNaN(val) ? 1 : val + delta;
-    val = Math.max(min, Math.min(max, val));
-    this.qtyEl.value = String(val);
-  }
-
   // ---------- Main render ----------
-  async _renderQuickView(handle, triggerBtn) {
+  async renderQuickView(handle, triggerBtn) {
     const res = await fetch(`/products/${handle}.js`);
     const product = await res.json();
-
+    
+    this.setAttribute("data-product-handle", handle);
+    let productJson = this.querySelector('.product-json');
+    productJson.innerHTML = JSON.stringify(product);
+    
     // IDs, title, desc
     this.form?.setAttribute('id', `product_form_${product.id}`);
     if (this.titleLink) {
@@ -220,9 +211,13 @@ class QuickView extends HTMLElement {
     // Variant select
     if (this.variantSelect) {
       this.variantSelect.innerHTML = '';
-      product.variants.forEach((v) => {
+      let cardVariants = triggerBtn.closest('.product_item_main')?.querySelectorAll('.product-variant-select option');
+      product.variants.forEach((v,index) => {
         const opt = document.createElement('option');
         opt.value = v.id;
+        if(cardVariants && cardVariants[index]) {
+            opt.setAttribute("data-quantity", cardVariants[index].getAttribute("data-quantity") || "0");
+        }   
         opt.innerHTML = `${v.title} - ${this._money(v.price)}`;
         this.variantSelect.append(opt);
       });
@@ -287,7 +282,12 @@ class QuickView extends HTMLElement {
         idInput && (idInput.value = matched.id);
         const selectEl = this.modal.querySelector('#quickview_variant_select');
         if (selectEl) selectEl.value = matched.id;
-
+        
+        if(this.qtyEl){
+          let newMax = Array.from(selectEl.querySelectorAll("option")).find(option=> option.value == matched.id).getAttribute("data-quantity")
+          this.qtyEl.setAttribute("max",newMax)
+          this.dispatchEvent(new CustomEvent("quantity_max:ready", { detail: { maxQuantity: parseInt(newMax) },bubbles: true }));
+        }
         // image
         if (matched.featured_image) {
           this.imgEl?.setAttribute('src', matched.featured_image.src);
@@ -326,7 +326,8 @@ class QuickView extends HTMLElement {
       });
       this.buyBtn.__wired = true;
     }
-  
+   
+    this.dispatchEvent(new CustomEvent("quickview:ready", { bubbles: true }));
   }
 }
 
