@@ -96,11 +96,9 @@
             >
               <span class="inline-block">
                 {%- if collection.title != blank -%}
-                  <h6
-                    class="duration-200 ease-in-out card-title tracking-[1.8px] text-white text-sm md:text-base"
-                  >
+                  <h5 class="duration-200 ease-in-out card-title text-white text-sm md:text-base">
                     {{- collection.title | escape -}}
-                  </h6>
+                  </h5>
                 {%- else -%}
                   <h5
                     {% if settings.enable_hover_collection == true %}

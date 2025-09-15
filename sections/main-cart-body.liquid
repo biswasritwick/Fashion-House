@@ -43,9 +43,10 @@
 
     #cartNote{
       width: 100%;
-      max-width: 435px;
-      height: 170px;
-      resize: none;
+      max-width: 430px;
+      max-height: 180px;
+      min-height:80px;
+      transition:0s linear !important;
     }
     @media screen and (max-width: 639px) {
       #cartNote{
@@ -54,9 +55,9 @@
   }
 {% endstyle %}
 
-<section class="cart_main_sec my-[40px]">
+<cart-section class="cart_main_sec my-[40px] block" id="{{ section.id }}">
   {% if cart.item_count > 0 %}
-    <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto cart-header">
+    <div class="{{ section.settings.layout }} mx-auto cart-header">
       <h3 class="flex items-center justify-center max-md:!text-[36px] font-medium sm:mb mb-5">
         {{ 'main-cart-body.title' | t }}
       </h3>
@@ -93,11 +94,10 @@
         <!-- cart & total -->
         <div class="flex flex-col gap-5 lg:gap-10 w-full">
           <!-- products -->
-          <div class="w-full {% if settings.container == 'boxed' %} container {% else %} container-fluid px-0 {% endif %} mx-auto">
+          <div class="w-full">
             <div class="max-h-[500px] md:max-h-full overflow-y-scroll md:overflow-y-hidden h-full">
               <table
-                id="cart_table"
-                class="w-full"
+                class="w-full cart_table"
               >
                 <thead class="text-left">
                   <tr>
@@ -121,9 +121,7 @@
                               {{
                                 item.image
                                 | image_url: width: item.image.width
-                                | image_tag:
-                                  loading: 'lazy',                                
-                                  class: 'object-contain w-full max-w-[80px] max-h-[100px]'
+                                | image_tag: loading: 'lazy', class: 'object-contain w-full max-w-[80px] max-h-[100px]'
                               }}
                             {% else %}
                               {{ 'product-1' | placeholder_svg_tag: 'w-20 h-20 object-cover border' }}
@@ -217,7 +215,6 @@
                         <div class="quantity-counter-main w-full max-w-[200px] relative">
                           <div class="inner-wrapper ">
                             <button
-                              id="inventoryQuantityDecrease"
                               type="button"
                               class="button minus decrease bg-transparent outline-none inline-flex h-full"
                             >
@@ -227,8 +224,7 @@
                               {% render 'icon-minus' %}
                             </button>
                             <input
-                              id="inventoryQuantityData"
-                              class="quantity max-w-[40px] h-full !m-0 !border-none"
+                              class="quantity quantity-input max-w-[40px] h-full !m-0 !border-none"
                               type="number"
                               name="updates[]"
                               value="{{ item.quantity }}"
@@ -236,7 +232,6 @@
                               max="{{ item.variant.inventory_quantity }}"
                             >
                             <button
-                              id="inventoryQuantityIncrease"
                               type="button"
                               class="button plus  increase h-full bg-transparent outline-none inline-flex"
                             >
@@ -279,35 +274,37 @@
           </div>
 
           <!-- billing section -->
-          <div class="">
-            <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto px-0 lg:pt-6 sm:pt-10 pt-3 border-t global_border_color">
-              <div class="px-5 mb-6 pb-6 border-b global_border_color flex justify-end">
-                <div class="flex flex-col gap-5 sm:min-w-[420px] justify-between">
-                  <div class="discount cart-total-main flex justify-between gap-5">
-                    <p class="data font-semibold">Total Cart Price</p>
-                    <p class="data" id="original-total-price">{{ cart.original_total_price | money }}</p>
-                  </div>
-                  {% if cart.cart_level_discount_applications.size > 0 %}
-                    <div class="cart-total-main flex justify-between gap-5">
-                      <p class="data font-semibold">Sale Discount</p>
-                      <div class="data">
-                        <ul id="discount-amount" class="flex flex-col gap-5">
-                          {% for discount_application in cart.cart_level_discount_applications %}
-                            <li class="flex flex-col items-end" data-title="{{ discount_application.title }}">
-                              <p class="discount-title" id="">{{ discount_application.title }}</p>
-                              <div>
-                                <span>{{ discount_application.total_allocated_amount | money }}</span>
-                              </div>
-                            </li>
-                          {% endfor %}
-                        </ul>
-                      </div>
+          <div class="billing_section">
+            <div class=" px-0 lg:pt-6 sm:pt-10 pt-3 border-t global_border_color">
+              <div class="px-5 mb-6 pb-6 border-b global_border_color">
+                <div class="{{ section.settings.layout }} mx-auto flex justify-end">
+                  <div class="flex flex-col gap-5 sm:min-w-[420px] justify-between">
+                    <div class="discount cart-total-main flex justify-between gap-5">
+                      <p class="data font-semibold">Total Cart Price</p>
+                      <p class="data original-total-price">{{ cart.original_total_price | money }}</p>
                     </div>
-                  {% endif %}
-                  <p class="flex justify-between gap-5">
-                    <strong>{{ 'main-cart-body.discount' | t }}:</strong>
-                    <span id="total-discount">{{ cart.total_discount | money }}</span>
-                  </p>
+                    {% if cart.cart_level_discount_applications.size > 0 %}
+                      <div class="cart-total-main flex justify-between gap-5">
+                        <p class="data font-semibold">Sale Discount</p>
+                        <div class="data">
+                          <ul class="discount-amount flex flex-col gap-5">
+                            {% for discount_application in cart.cart_level_discount_applications %}
+                              <li class="flex flex-col items-end" data-title="{{ discount_application.title }}">
+                                <p class="discount-title">{{ discount_application.title }}</p>
+                                <div>
+                                  <span>{{ discount_application.total_allocated_amount | money }}</span>
+                                </div>
+                              </li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                    {% endif %}
+                    <p class="flex justify-between gap-5">
+                      <strong>{{ 'main-cart-body.discount' | t }}:</strong>
+                      <span class="total-discount">{{ cart.total_discount | money }}</span>
+                    </p>
+                  </div>
                 </div>
               </div>
               <div class="flex gap-5 lg:flex-row lg:items-center items-end flex-col px-5 justify-between">
@@ -338,7 +335,7 @@
                     {% else %}
                       {{ 'main-cart-body.total' | t }}:
                     {% endif %}
-                    <span id="total-price">{{ cart.total_price | money }}</span>
+                    <span class="total-price">{{ cart.total_price | money }}</span>
                   </h5>
                   <div class="opacity-80 {% if settings.theme_style == 'style2'%} lg:mb-5 {% else %} lg:mb-10 {% endif %}">
                     {% if settings.theme_style == 'style1' %}
@@ -426,7 +423,7 @@
       </div>
     </div>
   {% endif %}
-</section>
+</cart-section>
 
 <script src="{{ 'axios.min.js' | asset_url }}" defer></script>
 
@@ -435,7 +432,26 @@
 {% schema %}
 {
   "name": "t:sections.main-cart-body.name",
+  "enabled_on": {
+    "templates": ["cart"]
+  },
   "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.main-cart-body.settings.layout.label",
+      "options": [
+        {
+          "label": "t:sections.main-cart-body.settings.layout.options.container",
+          "value": "container"
+        },
+        {
+          "label": "t:sections.main-cart-body.settings.layout.options.container-fluid",
+          "value": "container-fluid"
+        }
+      ],
+      "default": "container"
+    },
     {
       "type": "range",
       "id": "section_margin_top",

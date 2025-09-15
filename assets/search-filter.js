@@ -1,5 +1,4 @@
-// search-filters.js
-// No Shadow DOM. Works with your existing Liquid markup.
+// assets/search-filters.js
 
 class SearchFilters extends HTMLElement {
   connectedCallback () {
@@ -7,8 +6,8 @@ class SearchFilters extends HTMLElement {
     this.form = this.querySelector('#search_filters')
     if (!this.form) return
 
-    // debounce apply (range inputs used to wait ~3000ms; we’ll use a snappier debounce)
-    this.debouncedApply = this._debounce(this._applyFilters.bind(this), 700)
+    // debounce apply (similar to collection-filters ~300ms)
+    this.debouncedApply = this._debounce(this._applyFilters.bind(this), 300)
 
     this._bindFormEvents()
     this._initPriceSliders()
@@ -18,16 +17,17 @@ class SearchFilters extends HTMLElement {
   /* -------------------- Events & Apply -------------------- */
 
   _bindFormEvents () {
-    // Any input change inside the form triggers debounced fetch
     this.form.addEventListener('change', (e) => {
-      this.debouncedApply()
+      const t = e.target
+      if (t && (t.matches('input') || t.matches('select') || t.matches('textarea'))) {
+        if (!t.matches("input[type='range']")) {
+          this._applyFilters()
+        }
+      }
     })
 
-    // Optional: live feedback while dragging range sliders
     this.form.addEventListener('input', (e) => {
       if (e.target && e.target.type === 'range') {
-        // Live progress update handled in _initPriceSliders
-        // Only fetch after user pauses (debounce)
         this.debouncedApply()
       }
     })
@@ -51,17 +51,15 @@ class SearchFilters extends HTMLElement {
           oldGrid.innerHTML = newGrid.innerHTML
         }
 
-        // Update filters (replacing the inner content of our form)
+        // Update filters
         const newFilters = htmlDiv.querySelector('#search_filters')
         const currentFilters = this.querySelector('#search_filters')
         if (newFilters && currentFilters) {
           currentFilters.innerHTML = newFilters.innerHTML
         }
 
-        // Re-upgrade listeners because we replaced the inner nodes
         this._upgradeAfterDOMSwap()
 
-        // Update URL
         history.replaceState(null, null, '?' + queryString)
       })
       .catch((error) => console.error('Error:', error))
@@ -71,11 +69,9 @@ class SearchFilters extends HTMLElement {
   }
 
   _upgradeAfterDOMSwap () {
-    // refresh form reference
     this.form = this.querySelector('#search_filters')
     if (!this.form) return
 
-    // Bind again on the *new* form node
     this._bindFormEvents()
     this._initPriceSliders()
     this._rebindQuickViewButtons()
@@ -86,7 +82,6 @@ class SearchFilters extends HTMLElement {
   _rebindQuickViewButtons () {
     const buttons = document.querySelectorAll('.search-grid .quick_view_btn')
     buttons.forEach((btn) => {
-      // ensure we don’t overbind — bind once
       if (btn.__qvBound) return
       btn.__qvBound = true
 
@@ -103,85 +98,93 @@ class SearchFilters extends HTMLElement {
     })
   }
 
-  /* -------------------- Price Slider logic -------------------- */
+  /* -------------------- Price Slider logic (from collection-filters) -------------------- */
 
-  _initPriceSliders () {
-    const sliders = this.querySelectorAll('.price-slider')
-    sliders.forEach((wrap) => {
-      const max = Number(wrap.dataset.max || '0')
-      const rangeMin = wrap.querySelector('.range-min')
-      const rangeMax = wrap.querySelector('.range-max')
-      const progress = wrap.querySelector('.progress')
+  _initPriceSliders (scope = this) {
+    this._$all('.price-slider', scope).forEach((container) => this._setupPriceSlider(container))
+  }
 
-      // find corresponding number inputs within the same price block
-      const group = wrap.closest('.filter_group') || this
-      // Shopify param names vary; we target the *actual* inputs present
-      // By structure these are the two numeric inputs rendered below the slider:
-      const numMin = group.querySelector('.price-min input[type="number"]')
-      const numMax = group.querySelector('.price-max input[type="number"]')
+  _setupPriceSlider (container) {
+    const maxAttr = container.getAttribute('data-max')
+    const hardMax = this._toNumber(maxAttr, 0)
 
-      if (!rangeMin || !rangeMax || !numMin || !numMax) return
+    const rangeMin = container.querySelector('.range-min')
+    const rangeMax = container.querySelector('.range-max')
+    const progress = container.querySelector('.progress')
 
-      const clamp = (v) => Math.max(0, Math.min(max, Number(isNaN(v) ? 0 : v)))
+    const fieldset = container.closest('fieldset') || container
+    const numMin = fieldset.querySelector(".price-min input[type='number']")
+    const numMax = fieldset.querySelector(".price-max input[type='number']")
 
-      const syncFromRanges = () => {
-        const minVal = clamp(rangeMin.value)
-        const maxVal = clamp(rangeMax.value)
+    if (!rangeMin || !rangeMax || !progress || !numMin || !numMax) return
 
-        // keep order (no crossing)
-        if (minVal > maxVal) {
-          rangeMin.value = maxVal
-        }
-        if (maxVal < minVal) {
-          rangeMax.value = minVal
-        }
-
-        // update number inputs
-        numMin.value = Math.round(clamp(rangeMin.value))
-        numMax.value = Math.round(clamp(rangeMax.value))
-
-        // progress bar
-        if (progress && max > 0) {
-          const left = (clamp(rangeMin.value) / max) * 100
-          const right = 100 - (clamp(rangeMax.value) / max) * 100
-          progress.style.left = left + '%'
-          progress.style.right = right + '%'
-        }
-      }
-
-      const syncFromNumbers = () => {
-        const minVal = clamp(numMin.value)
-        const maxVal = clamp(numMax.value)
-
-        const fixedMin = Math.min(minVal, maxVal)
-        const fixedMax = Math.max(minVal, maxVal)
-
-        rangeMin.value = fixedMin
-        rangeMax.value = fixedMax
-        syncFromRanges()
-      }
-
-      // initial sync
-      syncFromRanges()
-
-      ;['input', 'change'].forEach((evt) => {
-        rangeMin.addEventListener(evt, () => {
-          syncFromRanges()
-        })
-        rangeMax.addEventListener(evt, () => {
-          syncFromRanges()
-        })
-      })
-
-      ;['change', 'blur', 'input'].forEach((evt) => {
-        numMin.addEventListener(evt, () => {
-          syncFromNumbers()
-        })
-        numMax.addEventListener(evt, () => {
-          syncFromNumbers()
-        })
-      })
+    ;[rangeMin, rangeMax, numMin, numMax].forEach((el) => {
+      if (el && !el.hasAttribute('max')) el.setAttribute('max', hardMax)
+      if (el && !el.hasAttribute('min')) el.setAttribute('min', 0)
     })
+
+    const minGap = 0
+
+    const initMin = this._toNumber(numMin.value, 0)
+    const initMax = this._toNumber(numMax.value || hardMax, hardMax)
+    rangeMin.value = this._clamp(initMin, 0, hardMax)
+    rangeMax.value = this._clamp(initMax, 0, hardMax)
+    this._applyProgress(progress, rangeMin, rangeMax, hardMax)
+
+    let debounceId
+    const debounceFetch = () => {
+      clearTimeout(debounceId)
+      debounceId = setTimeout(() => this._applyFilters(), 300)
+    }
+
+    rangeMin.addEventListener('input', () => {
+      let minVal = this._toNumber(rangeMin.value, 0)
+      let maxVal = this._toNumber(rangeMax.value, hardMax)
+      if (minVal > maxVal - minGap) {
+        minVal = Math.max(0, maxVal - minGap)
+        rangeMin.value = minVal
+      }
+      numMin.value = minVal
+      this._applyProgress(progress, rangeMin, rangeMax, hardMax)
+      debounceFetch()
+    })
+
+    rangeMax.addEventListener('input', () => {
+      let minVal = this._toNumber(rangeMin.value, 0)
+      let maxVal = this._toNumber(rangeMax.value, hardMax)
+      if (maxVal < minVal + minGap) {
+        maxVal = Math.min(hardMax, minVal + minGap)
+        rangeMax.value = maxVal
+      }
+      numMax.value = maxVal
+      this._applyProgress(progress, rangeMin, rangeMax, hardMax)
+      debounceFetch()
+    })
+
+    numMin.addEventListener('change', () => {
+      let v = this._clamp(this._toNumber(numMin.value, 0), 0, this._toNumber(numMax.value || hardMax, hardMax))
+      numMin.value = v
+      rangeMin.value = v
+      this._applyProgress(progress, rangeMin, rangeMax, hardMax)
+      this._applyFilters()
+    })
+
+    numMax.addEventListener('change', () => {
+      let v = this._clamp(this._toNumber(numMax.value || hardMax, hardMax), this._toNumber(numMin.value, 0), hardMax)
+      numMax.value = v
+      rangeMax.value = v
+      this._applyProgress(progress, rangeMin, rangeMax, hardMax)
+      this._applyFilters()
+    })
+  }
+
+  _applyProgress (progressEl, rangeMin, rangeMax, maxVal) {
+    const minV = this._toNumber(rangeMin.value, 0)
+    const maxV = this._toNumber(rangeMax.value, maxVal)
+    const left = (minV / maxVal) * 100
+    const right = 100 - (maxV / maxVal) * 100
+    progressEl.style.left = left + '%'
+    progressEl.style.right = right + '%'
   }
 
   /* -------------------- Utils -------------------- */
@@ -193,6 +196,21 @@ class SearchFilters extends HTMLElement {
       t = setTimeout(() => fn.apply(this, args), wait)
     }
   }
+
+  _$all (sel, root = this) {
+    return Array.from((root || this).querySelectorAll(sel))
+  }
+
+  _toNumber (v, fallback = 0) {
+    const n = parseFloat(String(v).replace(/,/g, ''))
+    return Number.isFinite(n) ? n : fallback
+  }
+
+  _clamp (v, min, max) {
+    return Math.max(min, Math.min(max, v))
+  }
 }
 
-customElements.define('search-filters', SearchFilters)
+if(!customElements.get("search-filters")){
+  customElements.define('search-filters', SearchFilters)
+}

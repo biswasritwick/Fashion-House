@@ -221,7 +221,7 @@ class CartDrawer extends HTMLElement {
   }
 
   async onGlobalSubmit(e) {
-    const form = e.target;
+    let form = e.target;
     if (!(form instanceof HTMLFormElement)) return;
     if (!form.matches("form[action='/cart/add']")) return;
     

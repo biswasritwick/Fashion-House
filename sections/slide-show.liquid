@@ -3,59 +3,70 @@
 {% style %}
         :root{
             --arrow-color: {{ section.settings.arrow_color }};
+            --{{ section.id }}-swiper-color:{{ section.settings.swiper_color }};
+            --{{ section.id }}-swiper-accent:{{ section.settings.swiper_accent }};
+            --{{ section.id }}-progressbar: {{ section.settings.swiper_accent | color_modify: 'alpha', 0.5 }};
         }
+        
+        {% if section.settings.enable_dark_mode == true %}
+          body.dark__mode{
+            --{{ section.id }}-swiper-color:#fff;
+            --{{ section.id }}-swiper-accent:#b5b5b5;
+            --{{ section.id }}-progressbar: #b5b5b5;
+          }
+        {% endif %}
 
         #{{ section.id }} .swiper-slide > *{
           min-height: {% case section.settings.slider_height %}{% when 'none' %}0px{% when 'small' %}320px{% when 'medium' %}500px{% when 'large' %}650px{% when 'xl' %}720px{% when 'full' %}100vh{% else %}500px{% endcase %} !important;
         }
 
         {% if section.settings.show_slider_loader == true %}
-      #{{ section.id }} .autoplay .circle-svg__circle-1{
-          stroke: {{ section.settings.swiper_color }};
+        #{{ section.id }} .autoplay .circle-svg__circle-1{
+          stroke: var(--{{ section.id }}-swiper-color);
         }
         #{{ section.id }} .autoplay .circle-svg__circle-2{
-          stroke: {{ section.settings.swiper_accent }};
+          stroke: var(--{{ section.id }}-swiper-accent);
         }
         {% endif %}
 
          {% if section.settings.slider_pagination_type == "fraction" %}
-        #{{ section.id }} .swiper-pagination-el,
-        #{{ section.id }} .swiper-pagination-el *{
-          color: {{ section.settings.swiper_accent }};
-        }
-    {% endif %}
+         #{{ section.id }} .swiper-pagination-el,
+         #{{ section.id }} .swiper-pagination-el *{
+          color: var(--{{ section.id }}-swiper-accent);
+         }
+        {% endif %}
 
     {% if section.settings.slider_pagination_type == "bullets" %}
     #{{ section.id }} .swiper-pagination-bullet{
-      background: {{ section.settings.swiper_accent }} !important;
+      background: var(--{{ section.id }}-swiper-accent) !important;
     }
     {% endif %}
 
     {% if section.settings.slider_pagination_type == "progressbar" %}
     #{{ section.id }} .swiper-pagination-progressbar-fill{
-      background: {{ section.settings.swiper_accent }} !important;
+      background: var(--{{ section.id }}-swiper-accent) !important;
     }
     {% endif %}
 
     {% if section.settings.slider_pagination_type == "progressbar" %}
     #{{ section.id }} .swiper-pagination-progressbar{
-      background: {{ section.settings.swiper_accent | color_modify: 'alpha', 0.5 }} !important;
+      background: var(--{{ section.id }}-progressbar) !important;
     }
     {% endif %}
 
   {% if section.settings.show_nav == true %}
     #{{ section.id }} .swiper-button-next:hover:after,
     #{{ section.id }} .swiper-button-prev:hover:after {
-         color: {{ section.settings.swiper_color }};
+         color: var(--{{ section.id }}-swiper-color);
     }
         #{{ section.id }} .swiper-button-prev, #{{ section.id }} .swiper-button-next{
-          border:1px solid {{ section.settings.swiper_accent }};
+          border:1px solid var(--{{ section.id }}-swiper-accent);
         }
          #{{ section.id }} .swiper-button-prev:after, #{{ section.id }} .swiper-button-next:after{
-          color:{{ section.settings.swiper_accent }};
+          color:var(--{{ section.id }}-swiper-accent);
         }
         #{{ section.id }} .swiper-button-next:hover, #{{ section.id }} .swiper-button-prev:hover{
-       background: {{ section.settings.swiper_accent }};
+       background: var(--{{ section.id }}-swiper-accent);
         }
           {% endif %}
 {% endstyle %}
@@ -123,7 +134,6 @@
       "type": "color",
       "id": "bg_color",
       "label": "t:sections.slideshow.settings.bg_color.label",
-      "default": "#fff"
     },
     {
       "type": "range",
@@ -310,7 +320,7 @@
       "type": "color",
       "id": "swiper_color",
       "label": "t:sections.slideshow.settings.swiper_color.label",
-      "default": "#000",
+      "default": "#042F2E",
       "visible_if": "{{ section.settings.show_slider_loader == true or section.settings.show_nav == true }}"
     },
     {
@@ -399,6 +409,12 @@
       "min": 0,
       "step": 10,
       "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_dark_mode",
+      "label": "t:blocks.text.settings.enable_dark_mode.label",
+      "default": false
     }
   ],
   "max_blocks": 10,

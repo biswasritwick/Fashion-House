@@ -43,6 +43,13 @@
     color: {{ block.settings.faq_title_color }} !important;
     font-size: {{ block.settings.faq_title_size }} !important;
   }
+
+  {% if block.settings.enable_dark_mode == true %}
+  body.dark__mode #{{ block.id }} .accordion-button .heading {
+    color: var(--title-text-color) !important;
+  }
+  {% endif %}
+
   @media only screen and (max-width:540px){
      #{{ block.id }} .wraper{
       padding:20px;
@@ -61,9 +68,10 @@
         <h4 class="heading leading-none text-left ">
           {{ block.settings.faq_title }}
         </h4>
-        <span class="accordion-icon flex items-center justify-center flex-shrink-0 leading-none rounded-full w-[36px] h-[36px] !text-[24px] md:!ext-[32px] border"
-          >+</span
-        >
+        <span class="accordion-icon flex items-center justify-center flex-shrink-0 leading-none rounded-full w-[36px] h-[36px] !text-[24px] md:!ext-[32px] border">
+          <span class="line"></span>
+          <span class="line"></span>
+        </span>
       </div>
     </button>
     <div
@@ -137,7 +145,7 @@
         {
           "value": "var(--header-font-family)",
           "label": "t:blocks.text.settings.font_family.options.header"
-        }  
+        }
       ]
     },
     {
@@ -215,6 +223,12 @@
       "step": 5,
       "unit": "px",
       "visible_if": "{{ section.settings.enable_padding == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_dark_mode",
+      "label": "t:blocks.text.settings.enable_dark_mode.label",
+      "default": true
     }
   ],
   "blocks": [
@@ -248,17 +262,5 @@
     const accordionContent = button.closest('.faq_item');
     const accordionIcon = button.querySelector('.accordion-icon');
     accordionContent.classList.toggle('active');
-
-    // Close all other accordions
-    const allAccordions = document.querySelectorAll('.accordion-content');
-    const allAccordionIcons = document.querySelectorAll('.accordion-icon');
-    const allAccordionButtons = document.querySelectorAll('.accordion-button');
-
-    // Toggle the clicked accordion
-    if (accordionContent.classList.contains('active')) {
-      accordionIcon.textContent = '-';
-    } else {
-      accordionIcon.textContent = '+';
-    }
   }
 </script>
