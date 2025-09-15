@@ -9,8 +9,6 @@
  */
 {
   //old sections and blocks
-
-
   // new v2-staging locals
   "blocks": {
     "_product-features": {
@@ -716,7 +714,21 @@
       }
     },
     "_payment-methods": {
-      "name": "Payment Methods"
+      "name": "Payment Methods",
+      "settings": {
+        "flex_direction": {
+          "label": "Flex Direction",
+          "options": {
+            "row": "Row",
+            "row-reverse": "Row-reverse",
+            "column": "Column",
+            "column-reverse": "Column-reverse"
+          }
+        },
+        "gap": {
+          "label": "Gap"
+        }
+      }
     },
     "_play-button": {
       "name": "Play Button",
@@ -890,7 +902,8 @@
           "label": "Product"
         },
         "enable_truncate": {
-          "label": "Enable Truncate"
+          "label": "Enable Truncate",
+          "info": "Enable Truncate Info"
         },
         "enable_read_more": {
           "label": "Enable Read More"
@@ -954,12 +967,8 @@
         "font_family": {
           "label": "Font Family",
           "options": {
-            "h1": "h1",
-            "h2": "h2",
-            "h3": "h3",
-            "h4": "h4",
-            "h5": "h5",
-            "paragraph": "paragraph"
+            "body": "Body",
+            "header": "Header"
           }
         }
       }
@@ -2076,6 +2085,9 @@
         "input_text_color": {
           "label": "Input Text Color"
         },
+        "input_icon_color": {
+          "label": "Input Icon Color"
+        },
         "input_gap": {
           "label": "Input Gap"
         },
@@ -2652,6 +2664,12 @@
         },
         "enable_custom_height": {
           "label": "Enable Custom Height"
+        },
+        "max_height": {
+          "label": "Max Height"
+        },
+        "min_height": {
+          "label": "Min Height"
         },
         "custom_height": {
           "label": "Custom Height (%)"
@@ -3935,7 +3953,8 @@
           }
         },
         "margin_bottom": {
-          "label": "Margin Bottom"
+          "label": "Margin Bottom",
+          "info": "Margin Bottom"
         },
         "defult_btn_style": {
           "label": "Default Btn Style",
@@ -4244,6 +4263,10 @@
         },
         "parallax_opacity": {
           "label": "Parallax opacity"
+        },
+        "enable_truncate": {
+          "label": "Enable Truncate",
+          "info": "Enable Truncate Info"
         },
         "parallax_amount": {
           "label": "Parallax amount"
@@ -4564,7 +4587,8 @@
       "advertisement": "Advertisement",
       "stickey_content": "Stickey Content",
       "all_collection_page": "All Collection Page",
-      "swiper": "Swiper"
+      "swiper": "Swiper",
+      "responsive": "Responsive Link Icons"
     },
     "collection-banner": {
       "name": "Collection Banner",
@@ -4732,6 +4756,101 @@
         },
         "background_image": {
           "label": "Background Iamge"
+        },
+        "row_limit": {
+          "label": "Row Limit"
+        },
+        "vertical_gap": {
+          "label": "Vertical Gap"
+        },
+        "horizontal_gap": {
+          "label": "Horizontal Gap"
+        },
+        "autoplay": {
+          "label": "Autoplay"
+        },
+        "autoplay_delay": {
+          "label": "Autoplay Delay"
+        },
+        "speed": {
+          "label": "Speed"
+        },
+        "space_between": {
+          "label": "Space Between"
+        },
+        "slides_per_view": {
+          "label": "Slides Per View"
+        },
+        "customize_breakpoints": {
+          "label": "Customize Breakpoints"
+        },
+        "slides_per_view_mobile": {
+          "label": "Slides Per View Mobile",
+          "options": {
+            "1": "1",
+            "2": "2"
+          }
+        },
+        "slides_per_view_tablet": {
+          "label": "Slides Per View Tablet",
+          "options": {
+            "1": "1",
+            "2": "2",
+            "3": "3"
+          }
+        },
+        "slides_per_view_desktop": {
+          "label": "Slides Per View Desktop",
+          "options": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "1",
+            "5": "2",
+            "6": "3"
+          }
+        },
+        "slider_loop": {
+          "label": "Slider Loop"
+        },
+        "show_nav": {
+          "label": "Show Nav"
+        },
+        "swiper_color": {
+          "label": "Swiper Color"
+        },
+        "swiper_accent": {
+          "label": "Swiper Accent"
+        },
+        "show_pagi": {
+          "label": "Show Pagi"
+        },
+        "slider_pagination_type": {
+          "label": "Slider Pagination Type",
+          "options": {
+            "bullets": "Bullets",
+            "fraction": "Fraction",
+            "progressbar": "Progressbar",
+            "none": "None"
+          }
+        },
+        "scroll_animation": {
+          "label": "Scroll Animation"
+        },
+        "product_limit": {
+          "label": "Product Limit"
+        },
+        "blocks": {
+          "focal_point": {
+            "label": "Focal Point"
+          },
+          "image": {
+            "label": "Focal Product Image",
+            "info": "Focal Product Image Info"
+          },
+          "focal_product": {
+            "label": "Focal Product"
+          }
         }
       }
     },
@@ -4864,7 +4983,8 @@
           "label": "Header Content Color"
         },
         "logo_overlay": {
-          "label": "Logo Overlay"
+          "label": "Logo Overlay",
+          "info": "Logo Overlay Info"
         },
         "header_width": {
           "label": "Header Width",
@@ -4878,25 +4998,32 @@
           "label": "Header Radius"
         },
         "link_icon_1": {
-          "label": "Link Icon1"
+          "label": "Link Icon1",
+          "info": "Link Icon Info"
         },
         "link_icon_2": {
-          "label": "Link Icon2"
+          "label": "Link Icon2",
+          "info": "Link Icon Info"
         },
         "link_icon_3": {
-          "label": "Link Icon3"
+          "label": "Link Icon3",
+          "info": "Link Icon Info"
         },
         "link_icon_4": {
-          "label": "Link Icon4"
+          "label": "Link Icon4",
+          "info": "Link Icon Info"
         },
         "link_icon_5": {
-          "label": "Link Icon5"
+          "label": "Link Icon5",
+          "info": "Link Icon Info"
         },
         "link_icon_6": {
-          "label": "Link Icon6"
+          "label": "Link Icon6",
+          "info": "Link Icon Info"
         },
         "link_icon_7": {
-          "label": "Link Icon7"
+          "label": "Link Icon7",
+          "info": "Link Icon Info"
         },
         "custom_css": {
           "label": "Custom CSS"
@@ -5430,7 +5557,6 @@
         }
       }
     },
-
     "main-blog": {
       "name": "Main Blog",
       "settings": {

@@ -80,26 +80,7 @@
          padding-right:{{ section.settings.footer_padding }}px;
        }
 
-       @media screen and (max-width: 980px){
-         .footer-padding{
-           padding-left: calc({{ section.settings.footer_padding }}px / 2);
-           padding-right: calc({{ section.settings.footer_padding }}px / 2);
-         }
-       }
 
-       @media screen and (max-width: 820px){
-         .footer-padding{
-           padding-left: calc({{ section.settings.footer_padding }}px / 2);
-           padding-right: calc({{ section.settings.footer_padding }}px / 2);
-         }
-       }
-
-       @media screen and (max-width: 480px){
-         .footer-padding{
-           padding-left: calc({{ section.settings.footer_padding }}px / 4);
-           padding-right: calc({{ section.settings.footer_padding }}px / 4);
-         }
-       }
 
        @media screen and (max-width: 350px){
          .footer-ul-list{
@@ -175,7 +156,7 @@
       "type": "select",
       "id": "layout",
       "label": "t:sections.footer-new.settings.layout.label",
-      "default": "container-fluid",
+      "default": "container",
       "options": [
         {
           "label": "t:sections.footer-new.settings.layout.options.container",

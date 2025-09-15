@@ -1,8 +1,8 @@
 <link rel="stylesheet" href="{{ 'contact.css' | asset_url }}">
 
 {%- style -%}
-    #{{ block.id }} .newsletter-input:focus{
-       outline:none !important;
+    #{{ block.id }} input:focus{
+       outline:1px solid {{block.settings.input_focus_color}} !important;
     }
     #{{ block.id }}__modal_form{
       width:100%;
@@ -180,7 +180,8 @@
       "default": "contact",
       "options": [
         { "label": "t:blocks.form.settings.form_type.options.contact", "value": "contact" },
-        { "label": "t:blocks.form.settings.form_type.options.subcription", "value": "customer" }
+        { "label": "t:blocks.form.settings.form_type.options.customer", "value": "customer" }
+
       ]
     },
     {
@@ -303,6 +304,12 @@
       "id": "input_icon_color",
       "label": "t:blocks.form.settings.input_icon_color.label",
       "default": "#ffffff"
+    },
+     {
+      "type": "color",
+      "id": "input_focus_color",
+      "label": "t:blocks.form.settings.input_text_color.label",
+      "default": "#C3FF5C"
     },
     {
       "type": "range",

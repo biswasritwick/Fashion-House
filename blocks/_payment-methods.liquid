@@ -1,24 +1,65 @@
-<div class="footer__payment">
+{% style %}
+  #{{ block.id }} ul{
+    display: flex;
+    flex-direction: {{ block.settings.flex_direction }};
+    gap: {{ block.settings.gap | divided_by: 2 }}px;
+  }
+{% endstyle %}
+
+<div class="footer__payment" id="{{ block.id }}">
   <ul class="list list-payment" role="list">
-    {%- for type in shop.enabled_payment_types -%}
-      <li class="list-payment__item">
-        {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+
+    {% for type in shop.enabled_payment_types -%}
+      <li>
+        {{ type | payment_type_svg_tag: class: 'w-[40px] app_payments' }}
       </li>
-    {%- endfor -%}
+    {% endfor %}
   </ul>
 </div>
 
 {% schema %}
-  {
-    "name": "t:blocks._payment-methods.name",
-    "settings": [
-      
-    ],
-    "presets": [
-      {
-        "name": "t:blocks._payment-methods.name",
-        "settings": {}
-      }
-    ]
-  }
+{
+  "name": "t:blocks._payment-methods.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "flex_direction",
+      "label": "t:blocks._payment-methods.settings.flex_direction.label",
+      "default": "row",
+      "options": [
+        {
+          "label": "t:blocks._payment-methods.settings.flex_direction.options.row",
+          "value": "row"
+        },
+        {
+          "label": "t:blocks._payment-methods.settings.flex_direction.options.row-reverse",
+          "value": "row-reverse"
+        },
+        {
+          "label": "t:blocks._payment-methods.settings.flex_direction.options.column",
+          "value": "column"
+        },
+        {
+          "label": "t:blocks._payment-methods.settings.flex_direction.options.column-reverse",
+          "value": "column-reverse"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:section.blocks._payment-methods.settings.gap.label",
+      "default": 12,
+      "min": 0,
+      "max": 50,
+      "step": 2
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks._payment-methods.name",
+      "settings": {}
+    }
+  ]
+}
 {% endschema %}

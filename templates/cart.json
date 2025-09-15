@@ -9,7 +9,6 @@
         "banner_button_text": "Add Item"
       }
     },
-
     "info-grid": {
       "type": "section",
       "settings": {
@@ -17,7 +16,7 @@
       },
       "blocks": {
         "benefits-strip": {
-          "type": "group",
+          "type": "container",
           "name": "Cart Benefits Strip",
           "settings": {
             "flex_direction": "row",
@@ -25,20 +24,35 @@
             "justify_content": "space-between",
             "align_items": "center",
             "gap": 40,
+            "display_condition": "grid",
+            "content_width": "block",
+            "columns_number": 4,
+            "enable_columns": true,
+            "gapX": 20,
+            "gapY": 210,
             "background_type": "color",
-            "background_color": "#EAF5D1"
+            "enable_padding": true,
+            "padding_top": 40,
+            "padding_bottom": 40,
+            "background_color": "#EAF5D1",
+            "custom_css":"@media screen and (max-width: 1024px){ >.flex-content.container{ gap:20px 250px !important; } } @media screen and (max-width: 640px){ >.flex-content.container{ gap:20px 20px !important; } }",
           },
           "blocks": {
             "item-1": {
               "type": "group",
               "name": "Easy Exchange",
               "settings": {
-                "width": "inline-block",
-                "max_width": "fit-content",
+                "width": "block",
+                "max_width": "100%",
                 "flex_direction": "row",
                 "flex_wrap": "nowrap",
                 "justify_content": "flex-start",
-                "align_items": "center"
+                "align_items": "center",
+                "enable_columns": true,
+                "block_columns": 1,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 2,
+                "tablet_flex_direction": "row"
               },
               "blocks": {
                 "icon": {
@@ -62,19 +76,26 @@
                   }
                 }
               },
-              "block_order": ["icon", "text"]
+              "block_order": [
+                "icon",
+                "text"
+              ]
             },
-
             "item-2": {
               "type": "group",
               "name": "Easy Returns",
               "settings": {
-                "width": "inline-block",
-                "max_width": "fit-content",
+                "width": "block",
+                "max_width": "100%",
                 "flex_direction": "row",
                 "flex_wrap": "nowrap",
                 "justify_content": "flex-start",
-                "align_items": "center"
+                "align_items": "center",
+                "enable_columns": true,
+                "block_columns": 1,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 2,
+                "tablet_flex_direction": "row"
               },
               "blocks": {
                 "icon": {
@@ -99,19 +120,26 @@
                   }
                 }
               },
-              "block_order": ["icon", "text"]
+              "block_order": [
+                "icon",
+                "text"
+              ]
             },
-
             "item-3": {
               "type": "group",
               "name": "Fast Shipping",
               "settings": {
-                "width": "inline-block",
-                "max_width": "fit-content",
+                "width": "block",
+                "max_width": "100%",
                 "flex_direction": "row",
                 "flex_wrap": "nowrap",
                 "justify_content": "flex-start",
-                "align_items": "center"
+                "align_items": "center",
+                "enable_columns": true,
+                "block_columns": 1,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 2,
+                "tablet_flex_direction": "row"
               },
               "blocks": {
                 "icon": {
@@ -135,19 +163,26 @@
                   }
                 }
               },
-              "block_order": ["icon", "text"]
+              "block_order": [
+                "icon",
+                "text"
+              ]
             },
-
             "item-4": {
               "type": "group",
               "name": "Genuine Products",
               "settings": {
-                "width": "inline-block",
-                "max_width": "fit-content",
+                "width": "block",
+                "max_width": "100%",
                 "flex_direction": "row",
                 "flex_wrap": "nowrap",
                 "justify_content": "flex-start",
-                "align_items": "center"
+                "align_items": "center",
+                "enable_columns": true,
+                "block_columns": 1,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 2,
+                "tablet_flex_direction": "row"
               },
               "blocks": {
                 "icon": {
@@ -172,15 +207,27 @@
                   }
                 }
               },
-              "block_order": ["icon", "text"]
+              "block_order": [
+                "icon",
+                "text"
+              ]
             }
           },
-          "block_order": ["item-1", "item-2", "item-3", "item-4"]
+          "block_order": [
+            "item-1",
+            "item-2",
+            "item-3",
+            "item-4"
+          ]
         }
       },
-      "block_order": ["benefits-strip"]
+      "block_order": [
+        "benefits-strip"
+      ]
     }
   },
-
-  "order": ["cart_body", "info-grid"]
+  "order": [
+    "cart_body",
+    "info-grid"
+  ]
 }
