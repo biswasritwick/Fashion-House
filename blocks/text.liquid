@@ -36,7 +36,6 @@
       align-items: {% case block.settings.text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %};
     }
 
-
   #{{ block.id }}.text_el > *{
    display: {{ block.settings.element_style }};
    max-width: {{ block.settings.max_width }}%;
@@ -53,6 +52,13 @@
    color: {{ block.settings.text_color }};
    text-align: {{ block.settings.text_alignment }};
    }
+  
+   {% if block.settings.enable_dark_mode == true %}
+    body.dark__mode #{{ block.id }}.text_el > *{
+    color: var(--title-text-color) !important;
+   }
+  {% endif %}
+
    #{{ block.id }}.text_el > * i{
     display:block;
     font-style: italic;
@@ -63,7 +69,7 @@
      @media screen and (max-width: 1024px) {
        #{{ block.id }}.text_el > *{
         {% if block.settings.jumbo_text == true %}
-           font-size: {{block.settings.tablet_Jambo_size}}px !important;
+           font-size: {{block.settings.tablet_jumbo_size}}px !important;
         {% else %}
         font-size: {{ block.settings.font_size }} !important;
         {% endif %}
@@ -85,7 +91,7 @@
   @media screen and (max-width: 767px) {
     #{{ block.id }}.text_el > *{
       {% if block.settings.jumbo_text == true %}
-           font-size: {{block.settings.mobile_Jambo_size}}px !important;
+           font-size: {{block.settings.mobile_jumbo_size}}px !important;
         {% else %}
         font-size: {{ block.settings.font_size }} !important;
         {% endif %}
@@ -321,13 +327,13 @@
     {
       "type": "checkbox",
       "id": "jumbo_text",
-      "label": "t:blocks.text.settings.jambo_text.label",
+      "label": "t:blocks.text.settings.jumbo_text.label",
       "default": false
     },
     {
       "type": "range",
       "id": "jumbo_text_size",
-      "label": "t:blocks.text.settings.jambo_text_size.label",
+      "label": "t:blocks.text.settings.jumbo_text_size.label",
       "min": 20,
       "max": 300,
       "step": 4,
@@ -430,8 +436,8 @@
     },
     {
       "type": "range",
-      "id": "tablet_Jambo_size",
-      "label": "t:blocks.text.settings.tablet_Jambo_size.label",
+      "id": "tablet_jumbo_size",
+      "label": "t:blocks.text.settings.tablet_jumbo_size.label",
       "default": 30,
       "min": 0,
       "max": 100,
@@ -459,14 +465,20 @@
     },
     {
       "type": "range",
-      "id": "mobile_Jambo_size",
-      "label": "t:blocks.text.settings.mobile_Jambo_size.label",
+      "id": "mobile_jumbo_size",
+      "label": "t:blocks.text.settings.mobile_jumbo_size.label",
       "default": 24,
       "min": 0,
       "max": 100,
       "step": 1,
       "unit": "px",
       "visible_if": "{{ section.settings.enable_tablet_settings == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_dark_mode",
+      "label": "t:blocks.text.settings.enable_dark_mode.label",
+      "default": true
     }
   ],
   "presets": [{ "name": "t:blocks.text.name", "category": "General" }]

@@ -31,6 +31,11 @@
     color: {{ block.settings.text_color }};
     text-align: {{ block.settings.text_alignment }};
   }
+     {% if block.settings.enable_dark_mode == true %}
+    body.dark__mode #{{ block.id }}.article-content > *{
+    color: var(--title-text-color) !important;
+   }
+  {% endif %}
 {% endstyle %}
 
 <div
@@ -220,6 +225,12 @@
           "label": "t:blocks.text.settings.font_family.options.header"
         }  
       ]
+    },
+      {
+      "type": "checkbox",
+      "id": "enable_dark_mode",
+      "label": "t:blocks.text.settings.enable_dark_mode.label",
+      "default": true
     }
   ],
   "presets": [

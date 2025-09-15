@@ -1,42 +1,78 @@
 {{ 'slide-show.css' | asset_url | stylesheet_tag }}
 
 {% style %}
-    :root{
-        --arrow-color: {{ block.settings.arrow_color }};
-    }
+     :root{
+         --arrow-color: {{ block.settings.arrow_color }};
+           --{{ block.id }}-swiper-color:{{ block.settings.swiper_color }};
+             --{{ block.id }}-swiper-accent:{{ block.settings.swiper_accent }};
+             --{{ block.id }}-progressbar: {{ block.settings.swiper_accent | color_modify: 'alpha', 0.5 }};
+     }
 
-    #shopify-block-{{ block.id }}{
-      width:100% !important;
-    }
+      {% if section.settings.enable_dark_mode == true %}
+           body.dark__mode{
+             --{{ block.id }}-swiper-color:#fff;
+             --{{ block.id }}-swiper-accent:#b5b5b5;
+             --{{ block.id }}-progressbar: #b5b5b5;
+           }
+         {% endif %}
 
-    #{{ block.id }} .swiper-slide > *{
-      min-height: {% case block.settings.slider_height %}{% when 'none' %}0px{% when 'small' %}320px{% when 'medium' %}500px{% when 'large' %}650px{% when 'xl' %}720px{% when 'full' %}100vh{% else %}500px{% endcase %} !important;
-    }
-   #{{ block.id }} .autoplay .circle-svg__circle-1{
-        stroke: {{ block.settings.swiper_color }};
-      }
-      #{{ block.id }} .autoplay .circle-svg__circle-2{
-        stroke: {{ block.settings.swiper_accent }};
-      }
-      #{{ block.id }} .swiper-pagination-el,
-      #{{ block.id }} .swiper-pagination-el *{
-        color: {{ block.settings.swiper_accent }};
-      }
+     #shopify-block-{{ block.id }}{
+       width:100% !important;
+     }
 
-  #{{ block.id }} .swiper-button-next:hover:after,
-  #{{ block.id }} .swiper-button-prev:hover:after {
-       color: {{ block.settings.swiper_accent }};
-  }
+     #{{ block.id }} .swiper-slide > *{
+       min-height: {% case block.settings.slider_height %}{% when 'none' %}0px{% when 'small' %}320px{% when 'medium' %}500px{% when 'large' %}650px{% when 'xl' %}720px{% when 'full' %}100vh{% else %}500px{% endcase %} !important;
+     }
+     {% if block.settings.show_slider_loader == true %}
+    #{{ block.id }} .autoplay .circle-svg__circle-1{
+         stroke: var(--{{ block.id }}-swiper-color);
+       }
+       #{{ block.id }} .autoplay .circle-svg__circle-2{
+         stroke: var(--{{ block.id }}-swiper-accent);
+       }
+      {% endif %}
 
-      #{{ block.id }} .swiper-button-prev, #{{ block.id }} .swiper-button-next{
-        border:1px solid {{ block.settings.swiper_color }};
-      }
-       #{{ block.id }} .swiper-button-prev:after, #{{ block.id }} .swiper-button-next:after{
-        color:{{ block.settings.swiper_color }};
-      }
-      #{{ block.id }} .swiper-button-next:hover, #{{ block.id }} .swiper-button-prev:hover{
-     background: {{ block.settings.swiper_color }};
-      }
+  {% if block.settings.slider_pagination_type == "fraction" %}
+          #{{ block.id }} .swiper-pagination-el,
+          #{{ block.id }} .swiper-pagination-el *{
+           color: var(--{{ block.id }}-swiper-accent);
+          }
+         {% endif %}
+
+    {% if block.settings.slider_pagination_type == "bullets" %}
+     #{{ block.id }} .swiper-pagination-bullet{
+       background: var(--{{ block.id }}-swiper-accent) !important;
+     }
+     {% endif %}
+
+    {% if block.settings.slider_pagination_type == "progressbar" %}
+     #{{ block.id }} .swiper-pagination-progressbar-fill{
+       background: var(--{{ block.id }}-swiper-accent) !important;
+     }
+     {% endif %}
+
+     {% if block.settings.slider_pagination_type == "progressbar" %}
+     #{{ block.id }} .swiper-pagination-progressbar{
+       background: var(--{{ block.id }}-progressbar) !important;
+     }
+     {% endif %}
+
+  {% if block.settings.show_nav == true %}
+   #{{ block.id }} .swiper-button-next:hover:after,
+   #{{ block.id }} .swiper-button-prev:hover:after {
+        color: var(--{{ block.id }}-swiper-accent);
+   }
+
+       #{{ block.id }} .swiper-button-prev, #{{ block.id }} .swiper-button-next{
+         border:1px solid var(--{{ block.id }}-swiper-color);
+       }
+        #{{ block.id }} .swiper-button-prev:after, #{{ block.id }} .swiper-button-next:after{
+         color:var(--{{ block.id }}-swiper-color);
+       }
+       #{{ block.id }} .swiper-button-next:hover, #{{ block.id }} .swiper-button-prev:hover{
+      background: var(--{{ block.id }}-swiper-color);
+       }
+       {% endif %}
 {% endstyle %}
 
 <div id="{{ block.id }}" class="slider-section" style="margin-bottom:{{ block.settings.margin_bottom }}px;">
@@ -164,7 +200,7 @@
       "step": 0.5,
       "default": 1
     },
-     {
+    {
       "type": "checkbox",
       "id": "enable_thumbs",
       "label": "t:sections.slideshow.settings.enable_thumbs.label",
@@ -296,7 +332,7 @@
       "type": "color",
       "id": "swiper_color",
       "label": "t:blocks.slide-show.settings.swiper_color.label",
-      "default": "#000",
+      "default": "#042F2E",
       "visible_if": "{{ block.settings.show_slider_loader == true or block.settings.show_nav == true }}"
     },
     {
@@ -357,6 +393,12 @@
         }
       ],
       "default": "horizontal"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_dark_mode",
+      "label": "t:blocks.text.settings.enable_dark_mode.label",
+      "default": false
     }
   ],
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],

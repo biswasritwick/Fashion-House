@@ -22,9 +22,9 @@
          .then(data => {
            let html_div = document.createElement('div');
            html_div.innerHTML = data;
-          let html_dom = html_div.querySelector('#productGridContainer').innerHTML;
+          let html_dom = html_div.querySelector('#{{ section.id }}-productGridContainer').innerHTML;
 
-            document.querySelector('#productGridContainer').innerHTML = html_dom
+            document.querySelector('#{{ section.id }}-productGridContainer').innerHTML = html_dom
             history.replaceState(null,null,'?sort_by=' + this.sort)
          })
          .catch(error => console.log('Error:', error))

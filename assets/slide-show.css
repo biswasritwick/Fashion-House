@@ -27,6 +27,7 @@
   gap: 16px;
   align-items: center;
   justify-content: center;
+  z-index: 50;
 }
 
 .home-slider .button-group {
@@ -228,11 +229,24 @@ quick-view buy-buttons .product-add .spinner{
   object-position: center;
 }
 
-
-
-.slider__horizontal .base-slider-controls.style1 .autoplay,
-.slider__vertical .base-slider-controls.style1 .autoplay {
+.slider__horizontal .autoplay,
+.slider__vertical  .autoplay {
   display: none;
+}
+
+.slider__horizontal:has(.swiper-pagination-el) .base-slider-controls.style2 .autoplay,
+.slider__vertical:has(.swiper-pagination-el) .base-slider-controls.style2 .autoplay {
+  display: block;
+}
+
+slide-show .base-slider-controls.style2 .swiper-pagination-el.pagi__fraction{
+    position: absolute !important;
+    left: 0;
+    bottom: 0;
+    gap: 1px;
+    font-size: 12px;
+    height: 40px;
+    width: 40px;
 }
 
 .slider__horizontal .base-slider-controls.style1 .swiper-pagination-el {

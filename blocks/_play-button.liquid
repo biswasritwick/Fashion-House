@@ -19,6 +19,12 @@
   .play-status.play .play-pause{
    display:block;
   }
+  #{{ block.id }} .play-btn2:before, #{{ block.id }} .play-btn2:after{
+     background-color:{{ block.settings.button_color }};
+  }
+  #{{ block.id }} *{
+    color:{{ block.settings.button_color }};
+  }
 {%- endstyle -%}
 <div class="play-btn" id="{{ block.id }}">
   {% if block.settings.button_text_active == true %}
@@ -57,6 +63,12 @@
       "label": "t:blocks._play-button.settings.button_text_active.label",
       "id": "button_text_active",
       "default": false
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label":"t:blocks.video.settings.play_btn_color.label",
+      "default":"#042F2E"
     }
   ],
   "presets": [

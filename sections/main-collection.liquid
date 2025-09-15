@@ -95,7 +95,7 @@
   }
 {%- endstyle -%}
 
-<section class="collection-main pl-5 pr-5 {% if section.settings.border_top == true %} border-t border-b {% endif %}  global_border_color">
+<section id="{{ section.id }}" class="collection-main pl-5 pr-5 {% if section.settings.border_top == true %} border-t border-b {% endif %}  global_border_color">
   <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto flex">
     <aside
       id="collection_sidebar"
@@ -118,13 +118,18 @@
           </div>
 
           <div class="cont mt-4">
-            {% render 'filter-options' %}
+            {% render 'filter-options', section: section, collection: collection %}
 
-            <collection-filter>
+            <collection-filters
+             data-collection-handle="{{ collection.handle }}"
+             data-grid-selector="#{{ section.id }}-productGridContainer"
+             data-filter-selector="#{{ section.id }}-filter_by_collection"
+            data-filter-collection-selector="#{{ section.id }}-filter_by_collection"
+            >
               {% render 'loader' %}
               <form
                 name="filter-collection"
-                id="filter_by_collection"
+                id="{{ section.id }}-filter_by_collection"
                 class="relative z-10"
               >
                 <fieldset>
@@ -160,7 +165,7 @@
                   </div>
                 </fieldset>
               </form>
-            </collection-filter>
+            </collection-filters>
             <!-- /web component wrapper -->
           </div>
         </div>
@@ -189,14 +194,14 @@
                 {{ collection.products_count | pluralize: 'Product', 'Products' }}
               </p>
             </div>
-            {% render 'sort-options' %}
+            {% render 'sort-options', section: section %}
           </div>
         {% else %}
 
         {% endif %}
       </div>
 
-      <div id="productGridContainer">
+      <div id="{{ section.id }}-productGridContainer">
         {% if collection.products.size > 0 %}
           {% paginate collection.products by section.settings.items_page %}
             <div
@@ -224,7 +229,9 @@
 {% schema %}
 {
   "name": "t:sections.main-collection.name",
-  "class": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
   "settings": [
     {
       "type": "range",

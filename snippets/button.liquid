@@ -51,26 +51,63 @@
 {% endif %}
 
 {% style %}
+  :root{
+    --{{ block.id }}-text-color:{{ text_color }};
+    --{{ block.id }}-accent-color:{{ accent_color }};
+    --{{ block.id }}-hover-color:{{ hover_color }};
+    --{{ block.id }}-text-hover-color:{{ text_hover_color }};
+    --{{ block.id }}-border-color:{{ border_color }};
+  }
+
   #{{ block.id }} button{
     max-height: 48px;
     padding: 12px 32px;
     text-transform: {{ latter_case }};
     font-weight: {{ font_weight }};
     border-radius: 40px;
-    background-color: {{ accent_color }};
+    background-color: var(--{{ block.id }}-accent-color);
   }
    #{{ block.id }} button,
    #{{ block.id }} button .text{
-      color: {{ text_color }};
+      color: var(--{{ block.id }}-text-color);
    }
+
+   {% if block.settings.enable_dark_mode == true %}
+     body.dark__mode #{{ block.id }} button{
+       color: #fff;
+       {%- if block.settings.btn_type == '2' -%}
+         border: 1px solid #fff;
+        {% endif %}
+       {%- if block.settings.btn_type != '3' and block.settings.btn_type != '2' -%}
+        background-color:#3b3b3b;
+        {%- if block.settings.hover_effect == true -%}
+        &:hover{
+          background-color:#fff;
+        }
+        {%- endif -%}
+
+        {% endif %}       
+      .text{
+         color: #fff;
+      }
+    {%- if block.settings.hover_effect == true -%}
+      &:hover > *{
+        color:#3b3b3b;
+      }
+    {%- endif -%}
+    .btn-icon{
+      filter:brightness(100);
+    }
+    }
+    {% endif %}
+
   {%- if block.settings.hover_effect == true -%}
     #{{ block.id }} button:hover{
-      background-color: {{ hover_color }};
-      color: {{ text_hover_color }} !important;
+      background-color: var(--{{ block.id }}-hover-color);
+      color: var(--{{ block.id }}-text-hover-color) !important;
     }
      #{{ block.id }} button:hover>*{
-
-      color: {{ text_hover_color }} !important;
+      color: var(--{{ block.id }}-text-hover-color) !important;
     }
     {%- else -%}
     #{{ block.id }} button::before{
@@ -101,7 +138,7 @@
   }
   {%- if block.settings.btn_type == '2' -%}
     #{{ block.id }} button{
-      border: 1px solid {{ border_color }};
+      border: 1px solid var(--{{ block.id }}-border-color);
       background-color: transparent;
     }
 

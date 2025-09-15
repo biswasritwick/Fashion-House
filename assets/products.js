@@ -572,7 +572,7 @@ class BuyButtons extends HTMLElement {
   buyNow (e) {
     e.preventDefault()
     if (!this.variant) return
-    const form = document.createElement('form')
+    let form = document.createElement('form')
     form.method = 'POST'
     form.action = '/checkout'
     form.style.display = 'none'

@@ -1,8 +1,4 @@
 // assets/collection-filters.js
-
-(function registerCollectionFilters() {
-  if (customElements.get('collection-filters')) return;
-
   class CollectionFilters extends HTMLElement {
     constructor() {
       super();
@@ -10,17 +6,19 @@
       this.triggerFilterUpdate = this.triggerFilterUpdate.bind(this);
       this.bindFormChangeHandlers = this.bindFormChangeHandlers.bind(this);
       this._onDomReady = this._onDomReady.bind(this);
+      this.query = false
     }
 
     connectedCallback() {
       // Attributes (allow overriding selectors if your DOM differs)
-      this.collectionHandle = this.getAttribute('data-collection-handle') || '';
-      this.gridSelector = this.getAttribute('data-grid-selector') || '#productGridContainer';
-      this.filterSelector = this.getAttribute('data-filter-selector') || '#collection_filter_form';
-      this.filterCollectionSelector = this.getAttribute('data-filter-collection-selector') || '#filter_by_collection';
+      this.collectionHandle = this.getAttribute('data-collection-handle');
+      this.gridSelector = this.getAttribute('data-grid-selector');
+      this.filterSelector = this.getAttribute('data-filter-selector');
+      this.filterCollectionSelector = this.getAttribute('data-filter-collection-selector');
+      this.query = this.getAttribute("data-query")
 
       // Scope
-      this.main = this.querySelector('#collection_filter_main') || this;
+      this.main = this.querySelector('.collection__filter') || this;
       this.form = this.querySelector(this.filterSelector);
 
       // Init once DOM is ready (in case this file loads before HTML)
@@ -38,7 +36,6 @@
     _onDomReady() {
       this.bindFormChangeHandlers();
       this.setupPriceSliders(this);
-      this.bindQuickViewButtons(document);
     }
 
     // ---------- Helpers ----------
@@ -153,19 +150,35 @@
       progressEl.style.left = left + '%';
       progressEl.style.right = right + '%';
     }
+    
+    updateMarkup(html,query){
+          let newEls = html.querySelectorAll(query);
+          let currentEls = document.querySelectorAll(query)
+          if(newEls){
+            newEls.forEach((el,index)=>{
+               currentEls[index].innerHTML = el.innerHTML
+            })
+          }        
+    }
 
     // ---------- Fetch + Swap ----------
-    triggerFilterUpdate() {
+    triggerFilterUpdate(e) {
       if (!this.form) this.form = this.querySelector(this.filterSelector);
       if (!this.form) return;
 
       const formData = new FormData(this.form);
       const queryString = new URLSearchParams(formData).toString();
       const handle = this.collectionHandle || '';
+      let fullQuery
+      if(this.query){
+        fullQuery = '/collections/' + encodeURIComponent(handle) + '?' + queryString
+      }else{
+        fullQuery = e.target.value
+      }
 
       this.showLoader(this.main);
 
-      fetch('/collections/' + encodeURIComponent(handle) + '?' + queryString)
+      fetch(fullQuery)
         .then((r) => r.text())
         .then((html) => {
           const scratch = document.createElement('div');
@@ -184,6 +197,8 @@
           if (newForm && curForm) {
             curForm.innerHTML = newForm.innerHTML;
           }
+          
+          this.updateMarkup(scratch,".collection__container")
 
           // Optional: replace "filter_by_collection" area if present
           if (this.filterCollectionSelector) {
@@ -202,7 +217,6 @@
           // Rebind events for newly injected DOM
           this.bindFormChangeHandlers();
           this.setupPriceSliders(this);
-          this.bindQuickViewButtons(document);
         })
         .catch((e) => console.error('Filter fetch error:', e))
         .finally(() => this.hideLoader(this.main));
@@ -210,21 +224,21 @@
 
     // ---------- Event Bindings ----------
     bindFormChangeHandlers() {
-      const form = this.querySelector(this.filterSelector);
+      let form = this.querySelector(this.filterSelector);
       if (!form) return;
 
       // Reset listeners by cloning (prevents stacking after re-render)
       const clone = form.cloneNode(true);
       form.parentNode.replaceChild(clone, form);
       this.form = this.querySelector(this.filterSelector);
-
+      
       // Change on any input/select/textarea triggers fetch
       this.form.addEventListener('change', (e) => {
         const t = e.target;
         if (t && (t.matches('input') || t.matches('select') || t.matches('textarea'))) {
           // Range inputs use debounced handler in setupPriceSlider; others go immediately
           if (!t.matches("input[type='range']")) {
-            this.triggerFilterUpdate();
+            this.triggerFilterUpdate(e);
           }
         }
       });
@@ -232,26 +246,8 @@
       // Ensure price sliders are wired on fresh DOM
       this.setupPriceSliders(this.form);
     }
-
-    // Hook QuickView buttons in the product grid
-    bindQuickViewButtons(scope = document) {
-      const buttons = Array.from(scope.querySelectorAll(`${this.gridSelector} .quick_view_btn`));
-      if (!buttons.length) return;
-
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const quickViewModal = document.querySelector('#quickView');
-          const product = btn.getAttribute('data-handle');
-          if (product && quickViewModal) {
-            quickViewModal.classList.add('quickview_active');
-            if (typeof window.quickView === 'function') {
-              window.quickView(product);
-            }
-          }
-        });
-      });
-    }
   }
 
-  customElements.define('collection-filters', CollectionFilters);
-})();
+  if(!customElements.get("collection-filters")){
+    customElements.define('collection-filters', CollectionFilters);
+  }

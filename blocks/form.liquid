@@ -1,6 +1,16 @@
 <link rel="stylesheet" href="{{ 'contact.css' | asset_url }}">
 
 {%- style -%}
+    :root{
+      --{{ block.id }}-form-color:{{ block.settings.form_header_color }};
+    }
+    
+    {% if block.settings.enable_dark_mode == true %}
+    body.dark__mode{
+      --{{ block.id }}-form-color: #fff;
+    }
+    {% endif %}
+
     #{{ block.id }} input:focus{
        outline:1px solid {{block.settings.input_focus_color}} !important;
     }
@@ -9,10 +19,11 @@
     }
     #{{ block.id }} .form-header > *,
     #{{ block.id }} .form-description > *{
-      color: {{ block.settings.form_header_color }} !important;
+      color: var(--{{ block.id }}-form-color) !important;
       text-align: {{block.settings.form_header_title_alignment}};
       font-weight: {{ block.settings.font_weight }};
     }
+
     #{{ block.id }}-input-wrapper{
     }
     #{{ block.id }}-input-wrapper .input-wrapper-inner{
@@ -355,6 +366,12 @@
       "id": "submit_text",
       "label": "t:blocks.form.settings.submit_text.label",
       "default": "SUBMIT"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_dark_mode",
+      "label": "t:blocks.text.settings.enable_dark_mode.label",
+      "default": false
     }
   ],
   "blocks": [

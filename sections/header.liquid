@@ -602,12 +602,12 @@
         id="nav_link_list"
       >
         <div class="container header_list mx-auto w-full h-full pb-10 relative">
-          <nav class="w-full grid grid-cols-12">
-            {% render 'menu', id: section.id, menu: section.settings.menu %}
+          <div class="w-full grid grid-cols-12 h-full">
+            {% render 'menu', id: section.id, menu: section.settings.menu, class: 'h-full' %}
             <div class="absolute left-0 top-0 w-full h-full hidden xl:block xl:mt-[120px] ml-[-10px]" id="nav_right">
               {% content_for 'blocks' %}
             </div>
-          </nav>
+          </div>
         </div>
         <div class="mobile_menu_footer flex flex-row items-start gap-4 justify-between w-full">
           <div class="flex flex-col xl:hidden gap-5 border-t py-6 px-4 w-full global_border_color mobile_menu_footer w-fit">
