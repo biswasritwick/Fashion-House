@@ -3,6 +3,24 @@
     .modal-form {
       border: 1px solid var(--form-border-color);
     }
+ 
+    .modal_content_wrapper > *{
+      width:100%;
+    }
+    
+    #modal{
+      pointer-events:none;
+      visibility:hidden;
+      opacity:0;
+      transition:.5s ease;
+    }
+
+     #modal.active{
+        pointer-events:all;
+        visibility:visible;
+        opacity:1;
+     }
+
     .socialIcons .social_icons path,
     .socialIcons .social_icons rect{
       stroke: transparent !important;
@@ -13,32 +31,14 @@
         }
   {% endstyle %}
 
-  <section
-    id="modal"
-    class="{{ section.id }} hidden z-[9999] w-full h-full fixed bottom-0 right-0 sm:justify-end justify-center sm:items-end items-center p-5"
-  >
+  <section id="modal" class="{{ section.id }} z-[9999] w-full h-full fixed bottom-0 right-0 sm:justify-end justify-center sm:items-end items-center p-5">
     <!-- modal section -->
-
-    <div class="h-screen w-screen flex justify-center items-center">
+    <div class="h-screen w-full flex justify-center items-center">
       <div class="flex relative justify-center overflow-hidden items-center w-full 2xl:max-w-[670px] md:max-w-[575px] max-w-[420px] max-h-[90vh] md:max-h-[600px] mx-auto bg-body z-[99]">
         <span
           class="absolute left-0 bottom-0 z-20 w-full h-[50%]"
           style="background:linear-gradient(to top, {{ section.settings.overlay_color }}, transparent);opacity:calc({{ section.settings.overlay_opacity }} / 10);"
-        ></span>
-        {% comment %} {% if section.settings.wave_image != blank %}
-          {{
-            section.settings.wave_image
-            | image_url: width: 500
-            | image_tag: class: 'rotate-[-25deg] absolute top-[50%] left-0 w-full'
-          }}
-        {% endif %}
-        {% if section.settings.image != blank %}
-          {{
-            section.settings.image
-            | image_url: width: 500
-            | image_tag: class: 'w-full h-full absolute bottom-[-50%] left-0 object-cover'
-          }}
-        {% endif %} {% endcomment %}
+        ></span>    
         <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
           <button
             class="btn-close absolute right-5 top-5 sm:z-50 z-50 flex justify-center items-center"
@@ -49,17 +49,14 @@
               class: 'w-[16px] h-[16px] md:w-[20px] md:h-[20px] ease-in-out duration-150 hover:scale-90'
             %}
           </button>
-          <div class="flex gap-10 flex-col items-center justify-center  sm:mt-[20px] lg:mt-0 text-center z-40 w-full ">
+          <div class="modal_content_wrapper flex gap-10 flex-col items-center justify-center  sm:mt-[20px] lg:mt-0 text-center z-40 w-full ">
             {% content_for 'blocks' %}
           </div>
         </div>
       </div>
     </div>
 
-    <div
-      class="fixed modal-bg top-0 bottom-0 left-0 right-0 w-full h-full"
-      style="background-color:{{ section.settings.modal_bg |  color_modify: 'alpha', 0.3 }};"
-    ></div>
+    <div class="fixed modal-bg top-0 bottom-0 left-0 right-0 w-full h-full" style="background-color:{{ section.settings.modal_bg |  color_modify: 'alpha', 0.3 }};"></div>
   </section>
 {% endif %}
 
@@ -165,8 +162,7 @@
     const closeModalBtn = modal.querySelector('.btn-close');
     // close modal function
     const closeModal = function () {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.remove('active');
       sessionStorage.setItem('modalStatus', 'hidden');
     };
 
@@ -174,11 +170,9 @@
       let status = sessionStorage.getItem('modalStatus');
 
       if (status === 'hidden') {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        modal.classList.remove('active');
       } else {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        modal.classList.add('active');
       }
     }, 5000);
 

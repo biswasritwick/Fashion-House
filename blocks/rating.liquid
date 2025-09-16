@@ -1,4 +1,14 @@
 {% style %}
+  :root{
+    --{{ block.id }}-icon-color:{{ block.settings.icon_color }};
+  }
+
+  {% if block.settings.enable_dark_mode == true %}
+  body.dark__mode{
+    --{{ block.id }}-icon-color:#fff;
+  }
+  {% endif %}
+
   #{{ block.id }}{
       display:flex;
       flex-direction:row;
@@ -11,12 +21,12 @@
       width:{{ block.settings.icon_size }}px;
        height:{{ block.settings.icon_size }}px;
   }
-  #{{ block.id }} .rating svg path{
+    #{{ block.id }} .rating svg path{
       fill:transparent !important;
-      stroke:{{ block.settings.icon_color }};
+      stroke:var(--{{ block.id }}-icon-color);
      }
      #{{ block.id }} .rating.rating_active svg path{
-      fill:{{ block.settings.icon_color }} !important;
+      fill:var(--{{ block.id }}-icon-color) !important;
      }
 {% endstyle %}
 
@@ -96,6 +106,12 @@
       "id": "icon_color",
       "label": "t:blocks.rating.settings.icon_color.label",
       "default": "#042f2e"
+    },
+      {
+      "type": "checkbox",
+      "id": "enable_dark_mode",
+      "label": "t:blocks.text.settings.enable_dark_mode.label",
+      "default": true
     }
   ]
 }

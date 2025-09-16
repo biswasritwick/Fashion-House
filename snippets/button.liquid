@@ -64,8 +64,10 @@
     padding: 12px 32px;
     text-transform: {{ latter_case }};
     font-weight: {{ font_weight }};
-    border-radius: 40px;
-    background-color: var(--{{ block.id }}-accent-color);
+    border-radius: var(--button-radius);
+    .btn-overlay{
+      background-color: var(--{{ block.id }}-accent-color);
+    }
   }
    #{{ block.id }} button,
    #{{ block.id }} button .text{
@@ -79,13 +81,14 @@
          border: 1px solid #fff;
         {% endif %}
        {%- if block.settings.btn_type != '3' and block.settings.btn_type != '2' -%}
-        background-color:#3b3b3b;
+         .btn-overlay{
+        background-color:#3b3b3b;        
+        }
         {%- if block.settings.hover_effect == true -%}
-        &:hover{
+        &:hover .btn-overlay{
           background-color:#fff;
         }
         {%- endif -%}
-
         {% endif %}       
       .text{
          color: #fff;
@@ -140,6 +143,9 @@
     #{{ block.id }} button{
       border: 1px solid var(--{{ block.id }}-border-color);
       background-color: transparent;
+      .btn-overlay{
+        background:transparent !important;
+      }
     }
 
   {%- endif -%}
@@ -150,7 +156,9 @@
       padding: 0;
       margin: 0;
 
-
+      .btn-overlay{
+        background:transparent !important;
+      }
     }
   {%- endif -%}
   
@@ -181,7 +189,8 @@
     {% assign target_attr = '' %}
   {% endif %}
 
-  <a
+  {% if link != blank %}
+    <a
     href="{{ link }}"
     {{ target_attr }}
     {% if has_parallax == true %}
@@ -189,11 +198,14 @@
       data-swiper-parallax-opacity="{{ parallax_opacity }}"
     {% endif %}
     id="{{ block.id }}"
+    class="button__main"
   >
+  {% endif %}
     <button
       type="{% if type == 'submit' %}submit{% else %}button{% endif %}"
-      class="{{ class }} flex btn-main items-center justify-center"
+      class="{{ class }} btn__{{ btn_type }} flex btn-main {% if link == blank %}button__main{% endif %} items-center justify-center"
     >
+      <span class="btn-overlay"></span>
       {% if has_btn_icon and btn_icon %}
         {% if btn_icon_position == 'left' %}
           <span class="btn-icon btn-icon-left">
@@ -213,5 +225,7 @@
         {% endif %}
       {% endif %}
     </button>
+      {% if link != blank %}
   </a>
+    {% endif %}
 {% endif %}

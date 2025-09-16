@@ -32,7 +32,11 @@
   	background-color: {{ section.settings.cart_content_color }};
   }
       .cart_scroll_div{
-        height: 47vh;
+        height: 45vh;
+      }
+     
+      cart-drawer:has(.accordion-drawer) .cart_scroll_div{
+        height:40vh !important;
       }
 
       .cart-drawer-inner svg path{
@@ -47,6 +51,9 @@
       }
       .cart-drawer-inner .cart-billing *{
         color:{{ section.settings.cart_total_content }};
+      }
+      .cart-drawer-inner .accordion-drawer textarea{
+        color:{{ section.settings.cart_total_bg }};
       }
       .global-style1 .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
         background-color:{{ section.settings.cart_scrollbar_bg }};
@@ -92,13 +99,13 @@
 
       @media screen and (max-width:1600px){
         .cart_scroll_div{
-          height: 47vh;
+          height: 45vh;
         }
       }
 
       @media screen and (max-width:1366px){
         .cart_scroll_div{
-          height: 47vh;
+          height: 45vh;
         }
       }
 
@@ -222,20 +229,14 @@
                       <!-- leave a note -->
                       <div class="py-3 flex flex-col gap-[15px]">
                         <div class="bg-opacity-20 w-full rounded-t-md accordion-drawer">
-                          <div class="flex justify-between w-full">
+                          <button type="button" class="flex justify-between w-full cursor-pointer" aria-label="Add a note" aria-controls="cartDrawerNote">
                             <p class="underline font-medium !text-sm">{{ 'cart-drawer.order_note' | t }}</p>
-                            <button
-                              type="button"
-                              class="flex cursor-pointer"
-                              aria-label="Add a note"
-                              aria-controls="cartDrawerNote"
-                            >
+                            <span>
                               {%- render 'icon-plus', class: 'accor-plus-img transition duration-300 ease stroke' -%}
-                            </button>
-                          </div>
-                        </div>
-                        <div class="accordion-content-drawer w-full bg-opacity-20 h-0 overflow-hidden">
-                          <textarea
+                            </span>
+                          </button>
+                          <div class="accordion-content-drawer w-full bg-opacity-20 overflow-hidden">
+                            <textarea
                             name="note"
                             id="cartDrawerNote"
                             placeholder="Your Note"
@@ -243,7 +244,8 @@
                             class="w-full p-5 min-h-[80px] max-h-[140px] border note-form"
                           ></textarea>
                         </div>
-                      </div>
+                        </div>
+                        </div>
                       <!-- leave a note -->
                     {% endif %}
                     <a href="{{ routes.cart_url }}" rel="nofollow" class="w-full">
@@ -387,21 +389,3 @@
   ]
 }
 {% endschema %}
-
-{% javascript %}
-  let drawerEmpty = document.querySelector('.cart-drawer-empty');
-  if (drawerEmpty.classList.contains('drawer_empty_main')) {
-  } else {
-    const accordion = document.querySelector('.accordion-drawer');
-    if (accordion) {
-      const accordionContent = document.querySelector('.accordion-content-drawer');
-      const accorpositive = accordion.querySelector('.accor-plus-img');
-      if (accordion) {
-        accordion.addEventListener('click', () => {
-          accorpositive.classList.toggle('rotate');
-          accordionContent.classList.toggle('active');
-        });
-      }
-    }
-  }
-{% endjavascript %}

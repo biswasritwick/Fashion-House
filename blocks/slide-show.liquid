@@ -8,7 +8,7 @@
              --{{ block.id }}-progressbar: {{ block.settings.swiper_accent | color_modify: 'alpha', 0.5 }};
      }
 
-      {% if section.settings.enable_dark_mode == true %}
+      {% if block.settings.enable_dark_mode == true %}
            body.dark__mode{
              --{{ block.id }}-swiper-color:#fff;
              --{{ block.id }}-swiper-accent:#b5b5b5;

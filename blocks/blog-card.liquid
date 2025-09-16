@@ -1,8 +1,6 @@
 <link rel="stylesheet" href="{{ 'main-blog.css' | asset_url }}">
 
-{%- liquid
-  assign article = block.settings.article
--%}
+{%- liquid assign article = block.settings.article -%}
 
 {% style %}
   {% if block.settings.show_author == true %}
@@ -11,14 +9,17 @@
       padding-right: 6px;
     }
   {% endif %}
+
   #{{ block.id }} .blog-box-content {
-    border: 1px solid {{block.settings.border_color}};
-    border-radius: 10px;
-    padding: 24px;
+    border: 1px solid {{ block.settings.border_color }};
     gap: {{ block.settings.gap | divided_by: 2 }}px;
+
+    *{
+      text-align:{{ settings.blog_card_text_alignment }};
+    }
   }
     #{{ block.id }} .blog-box-content:hover {
-    border: 1px solid {{block.settings.hover_border_color}};
+    border: 1px solid {{ block.settings.hover_border_color }};
   }
 {% endstyle %}
 

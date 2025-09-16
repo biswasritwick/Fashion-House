@@ -32,7 +32,7 @@
     }
     #{{ block.id }}-input-wrapper .input-wrapper-inner > *,
     #{{ block.id }}-input-wrapper .input-wrapper-inner > *{
-       max-width: {{ block.settings.max_width }}% !important;
+       max-width: {{ block.settings.max_width }} !important;
        width: 100%;
     }
     #{{ block.id }}-input-wrapper .input-wrapper-inner>.input-group>input{
@@ -105,7 +105,7 @@
   }
 {%- endstyle -%}
 
-<div class="contact-wrapper {{ block.settings.form_type }}__form" id="{{ block.id }}">
+<div class="contact-wrapper w-full {{ block.settings.form_type }}__form" id="{{ block.id }}">
   {%- if block.settings.form_header_enabled == true -%}
     <div class="form-header">
       {{ block.settings.form_header_title }}
@@ -157,8 +157,8 @@
       </div>
     </div>
     {% if block.settings.form_type == 'contact' %}
-      <button type="submit" class="submit theme-btn" tabindex="0">
-        <div class="btn-bg"></div>
+      <button type="submit" class="submit theme-btn button__main" tabindex="0">
+        <div class="btn-overlay"></div>
         <div class="btn-text font-bold">
           {{ block.settings.submit_text }}
         </div>
@@ -286,13 +286,11 @@
       "default": true
     },
     {
-      "type": "range",
+      "type": "text",
       "id": "max_width",
-      "label": "t:blocks.form.settings.max_width.label",
-      "min": 1,
-      "max": 100,
-      "default": 100,
-      "unit": "%"
+      "label": "t:blocks.group.settings.max_width.label",
+      "placeholder": "auto, 100%, 700px",
+      "default": "100%"
     },
     {
       "type": "header",

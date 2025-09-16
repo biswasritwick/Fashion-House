@@ -40,9 +40,10 @@
           },
           "blocks": {
             "footer_menu1": {
-              "type": "container",
+              "type": "group",
               "name": "Footer Menu1",
               "settings": {
+                "width":"block",
                 "block_columns": 6,
                 "enable_columns": true,
                 "flex_direction": "column",
@@ -50,7 +51,7 @@
                 "content_width": "block",
                 "enable_tablet_settings": true,
                 "tablet_block_columns": 12,
-                "custom_css": " @media screen and (max-width: 1024px){ .flex-content>*{ display: flex;justify-content: center;align-items: center; } }"
+                "custom_css": " @media screen and (max-width: 1024px){ .flex-content>*{ display: flex;justify-content: center;align-items: center; } .contact-wrapper .input-wrapper-inner{ align-items:center !important; } }"
               },
               "blocks": {
                 "title": {
@@ -75,8 +76,7 @@
                     "form_header_title_color": "#ffffff",
                     "form_header_title": "<p>Subscribe to our Newsletter</p>",
                     "form_header_title_alignment": "center",
-                    "align_items": "center",
-                    "max_width": 100,
+                    "max_width": "420px",
                     "font_weight": 600,
                     "form_header_color": "#ffffff",
                     "before_effect": true
@@ -101,11 +101,11 @@
                 "display_condition": "grid",
                 "columns_number": 4,
                 "content_width": "block",
+                "flex_wrap":"wrap",
                 "enable_tablet_settings": true,
                 "tablet_flex_direction": "row",
                 "align_items": "flex-start",
-                "enable_mobile_settings": true,
-                "mobile_flex_direction": "column"
+                "custom_css":"@media screen and (max-width:767px){ > .flex-content > *{ flex:50%; } } @media screen and (max-width:420px){ > .flex-content > *{ flex:100%; margin-bottom:20px !important; } }"                
               },
               "blocks": {
                 "menu1": {

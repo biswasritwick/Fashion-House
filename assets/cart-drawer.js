@@ -6,6 +6,7 @@ class CartDrawer extends HTMLElement {
     this.onGlobalSubmit = this.onGlobalSubmit.bind(this);
     this.debouncedNoteHandler = null;
     this._globalsWired = false;
+    this.note = null
 
     this._delegatedBound = false;
   }
@@ -41,6 +42,7 @@ class CartDrawer extends HTMLElement {
     }
 
     this.initialLineItemPrice();
+    this.accordionNote()
   }
 
   disconnectedCallback() {
@@ -276,6 +278,16 @@ class CartDrawer extends HTMLElement {
       }
     }
   }
+  
+  accordionNote(){
+    this.note = this.querySelector(".accordion-drawer")
+    if (this.note) {
+        this.note.querySelector("button").addEventListener('click', (e) => {
+          console.log("Working")
+          this.note.classList.toggle('active');
+        });
+      }
+  }
 
   async updateCartDrawer() {
     let htmlStr = "";
@@ -296,6 +308,7 @@ class CartDrawer extends HTMLElement {
 
     this.bindDirectDomListeners();
     this.refreshTotalsFromDOM();
+    this.accordionNote();
   }
 
   changeItemQuantity(key, quantity) {

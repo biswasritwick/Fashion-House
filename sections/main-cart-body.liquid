@@ -309,8 +309,9 @@
               </div>
               <div class="flex gap-5 lg:flex-row lg:items-center items-end flex-col px-5 justify-between">
                 <div class="sm:min-w-[420px] min-w-full">
-                  <!-- leave a note -->
-                  <div class="flex flex-col gap-4 w-full lg:min-w-[400px]">
+                  {% if settings.show_cart_note == true %}
+                    <!-- leave a note -->
+                     <div class="flex flex-col gap-4 w-full lg:min-w-[400px]">
                     <div class="bg-opacity-20 w-full rounded-t-md accordion">
                       <div class="flex justify-between w-full">
                         <p>{{ 'main-cart-body.add_note' | t }}</p>
@@ -327,6 +328,7 @@
                     </div>
                   </div>
                   <!-- leave a note -->
+                   {% endif %}                 
                 </div>
                 <div class="sm:min-w-[420px] min-w-full flex flex-col sm:items-start items-center">
                   <h5 class="!text-[26px] lg:mb-4 mb-2 {% if settings.theme_style == 'style2' %} font-normal h6 {% endif %}">

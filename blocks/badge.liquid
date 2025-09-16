@@ -58,6 +58,11 @@
          animation: stop;
        {%- endif -%}
        }
+
+      #{{ block.id }} .circle-text-wrap *{
+        color:{{ block.settings.text_color }} !important;
+      }
+
         @keyframes circle-text {
       from {
         transform: rotate(0);
@@ -110,7 +115,11 @@
     {{ block.settings.back_image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy' }}
   </figure>
   <div class="rotate-div">
-    <p class="circle-text-wrap">{{ block.settings.rotate_text }}</p>
+    <p class="circle-text-wrap">
+      {% for i in (1..3) %}
+          {{ block.settings.rotate_text }}
+      {% endfor %}    
+      </p>
   </div>
   <figure class="middle_image">
     {{ block.settings.middle_image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy' }}
@@ -145,8 +154,15 @@
     {
       "type": "text",
       "id": "rotate_text",
-      "label": " Text",
-      "default": "BOTANICA BOTANICA BOTANICA"
+      "label": "t:blocks.badge.settings.rotate_text.label",
+      "default": "BOTANICA"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:blocks.badge.settings.text_color.label",
+      "default":"#042F2E",
+      "visible_if": "{{ block.settings.rotate_text != blank }}"
     },
     {
       "type": "checkbox",

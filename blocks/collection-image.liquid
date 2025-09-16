@@ -94,19 +94,19 @@
               class="w-full flex items-center collection_image_title mt-[60px]"
               style="justify-content:{% case settings.collection_card_text_alignment %}{% when 'left' %}flex-start{% when 'center' %}center{% when 'right' %}flex-end{% else %}{% endcase %} !important;"
             >
-              <span class="inline-block">
+              <span class="block w-fit">
                 {%- if collection.title != blank -%}
-                  <h5 class="duration-200 ease-in-out card-title text-white text-sm md:text-base">
+                  <h4 class="duration-200 ease-in-out card-title text-white">
                     {{- collection.title | escape -}}
-                  </h5>
+                  </h4>
                 {%- else -%}
-                  <h5
+                  <h4
                     {% if settings.enable_hover_collection == true %}
-                      class="group-hover/collection:!text-2xl duration-200 ease-in-out !text-xl card-title uppercase"
+                      class="duration-200 ease-in-out card-title uppercase"
                     {% endif %}
                   >
                     {{ 'card-collection.no_title' | t }}
-                  </h5>
+                  </h4>
                 {%- endif -%}
               </span>
             </span>

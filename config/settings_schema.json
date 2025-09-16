@@ -82,18 +82,18 @@
       {
         "type": "range",
         "id": "page_title_font_size",
-        "min": 64,
-        "max": 296,
+        "min": 48,
+        "max": 300,
         "step": 4,
         "unit": "px",
         "label": "Page Title - Font Size",
-        "default": 288
+        "default": 292
       },
       {
         "type": "range",
         "id": "section_title_font_size",
         "min": 28,
-        "max": 108,
+        "max": 120,
         "step": 2,
         "unit": "px",
         "label": "Section Title - Font Size",
@@ -103,7 +103,7 @@
         "type": "range",
         "id": "heading_font_size",
         "min": 18,
-        "max": 84,
+        "max": 92,
         "step": 2,
         "unit": "px",
         "label": "Heading - Font Size",
@@ -113,7 +113,7 @@
         "type": "range",
         "id": "sub_heading_font_size",
         "min": 16,
-        "max": 48,
+        "max": 64,
         "step": 2,
         "unit": "px",
         "label": "Sub-Heading - Font Size",
@@ -134,7 +134,7 @@
         "type": "range",
         "id": "body_font_size",
         "min": 14,
-        "max": 24,
+        "max": 32,
         "step": 2,
         "unit": "px",
         "label": "Body Font - Font Size",
@@ -305,6 +305,7 @@
         "type": "select",
         "label": "Search only",
         "id": "search_only",
+        "default":"product_page",
         "options": [
           {
             "value": "product",
@@ -333,16 +334,16 @@
         "type": "checkbox",
         "id": "enable_page_transition",
         "label": "Enable Animation",
-        "default": false
+        "default": true
       },
       {
         "type": "range",
         "id": "loader_opacity",
         "label": "Page Loader Opacity",
         "min": 0,
-        "max": 10,
-        "step": 1,
-        "default": 6
+        "max": 1,
+        "step": 0.1,
+        "default": 0.6
       },
       {
         "type": "color",
@@ -379,10 +380,10 @@
         "type": "range",
         "id": "buttons_opacity",
         "min": 0,
-        "max": 10,
-        "step": 1,
+        "max": 1,
+        "step": 0.1,
         "label": "Button Opacity",
-        "default": 10
+        "default": 1
       },
       {
         "type": "range",
@@ -412,10 +413,10 @@
         "type": "range",
         "id": "buttons_shadow_opacity",
         "min": 0,
-        "max": 10,
-        "step": 1,
+        "max": 1,
+        "step": 0.1,
         "label": "Opacity",
-        "default": 5
+        "default": 0
       },
       {
         "type": "range",
@@ -441,11 +442,11 @@
         "type": "range",
         "id": "buttons_shadow_blur",
         "min": 0,
-        "max": 24,
-        "step": 4,
+        "max": 36,
+        "step": 2,
         "unit": "px",
         "label": "Blur",
-        "default": 0
+        "default": 16
       }
     ]
   },
@@ -474,10 +475,10 @@
         "type": "range",
         "id": "variant_pills_border_opacity",
         "min": 0,
-        "max": 10,
-        "step": 1,
+        "max": 1,
+        "step": 0.1,
         "label": "Opacity",
-        "default": 10
+        "default": 1
       },
       {
         "type": "range",
@@ -497,10 +498,10 @@
         "type": "range",
         "id": "variant_pills_shadow_opacity",
         "min": 0,
-        "max": 10,
-        "step": 1,
+        "max": 1,
+        "step": 0.1,
         "label": "Opacity",
-        "default": 5
+        "default": 0.5
       },
       {
         "type": "range",
@@ -643,51 +644,10 @@
     "name": "Product Cards",
     "settings": [
       {
-        "type": "select",
-        "id": "product_card_style",
-        "label": "Product Card Style",
-        "default": "hover",
-        "options": [
-          {
-            "value": "slider",
-            "label": "Slider"
-          },
-          {
-            "value": "hover",
-            "label": "Hover Effect"
-          },
-          {
-            "value": "default",
-            "label": "Default"
-          }
-        ]
-      },
-      {
-        "type": "checkbox",
-        "id": "enable_swatch",
-        "label": "Enable Swatches",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "enable_product_description",
-        "label": "Enable Product Description",
-        "default": false
-      },
-      {
         "type": "checkbox",
         "id": "enable_product_range",
         "label": "Enable Product Price Range",
         "default": false
-      },
-      {
-        "type": "range",
-        "id": "product_title_font_size",
-        "label": "Product Title Font Size",
-        "max": 64,
-        "min": 22,
-        "step": 2,
-        "default":36
       },
       {
         "type": "range",
@@ -757,10 +717,10 @@
         "type": "range",
         "id": "product_shadow_opacity",
         "min": 0,
-        "max": 10,
-        "step": 1,
+        "max": 1,
+        "step": 0.1,
         "label": "Opacity",
-        "default": 4
+        "default": 0.4
       },
       {
         "type": "range",
@@ -770,7 +730,7 @@
         "step": 1,
         "unit": "px",
         "label": "Horizontal offset",
-        "default": 1
+        "default": 0
       },
       {
         "type": "range",
@@ -780,17 +740,17 @@
         "step": 1,
         "unit": "px",
         "label": "Vertical offset",
-        "default": 1
+        "default": 0
       },
       {
         "type": "range",
         "id": "product_shadow_blur",
         "min": 0,
         "max": 40,
-        "step": 4,
+        "step": 2,
         "unit": "px",
         "label": "Blur",
-        "default": 28
+        "default": 16
       }
     ]
   },
@@ -817,7 +777,7 @@
         "type": "checkbox",
         "id": "show_cart_note",
         "label": "Enable cart note",
-        "default": false
+        "default": true
       },
       {
         "type": "number",
@@ -834,11 +794,11 @@
         "type": "range",
         "id": "collection_card_image_padding",
         "min": 0,
-        "max": 20,
+        "max": 120,
         "step": 2,
         "unit": "px",
         "label": "Image padding",
-        "default": 0
+        "default": 40
       },
       {
         "type": "select",
@@ -884,11 +844,11 @@
         "type": "range",
         "id": "collection_card_corner_radius",
         "min": 0,
-        "max": 140,
-        "step": 10,
+        "max": 240,
+        "step": 4,
         "unit": "px",
         "label": "Corner radius",
-        "default": 140
+        "default": 100
       },
       {
         "type": "header",
@@ -898,10 +858,10 @@
         "type": "range",
         "id": "collection_card_shadow_opacity",
         "min": 0,
-        "max": 10,
-        "step": 1,
+        "max": 1,
+        "step": 0.1,
         "label": "Opacity",
-        "default": 5
+        "default": 0.5
       },
       {
         "type": "range",
@@ -928,7 +888,7 @@
         "id": "collection_card_shadow_blur",
         "min": 0,
         "max": 40,
-        "step": 4,
+        "step": 2,
         "unit": "px",
         "label": "Blur",
         "default": 0
@@ -942,8 +902,8 @@
         "type": "range",
         "id": "blog_card_image_padding",
         "min": 0,
-        "max": 24,
-        "step": 1,
+        "max": 60,
+        "step": 2,
         "unit": "px",
         "label": "Image padding",
         "default": 24
@@ -983,12 +943,6 @@
         "default": 1
       },
       {
-        "type": "color",
-        "id": "blog_card_border_color",
-        "label": "Border Color",
-        "default": "#042F2E"
-      },
-      {
         "type": "range",
         "id": "blog_card_corner_radius",
         "min": 0,
@@ -1006,10 +960,10 @@
         "type": "range",
         "id": "blog_card_shadow_opacity",
         "min": 0,
-        "max": 10,
-        "step": 1,
+        "max": 1,
+        "step": 0.1,
         "label": "Opacity",
-        "default": 5
+        "default": 0
       },
       {
         "type": "range",
@@ -1035,8 +989,8 @@
         "type": "range",
         "id": "blog_card_shadow_blur",
         "min": 0,
-        "max": 40,
-        "step": 5,
+        "max": 64,
+        "step": 4,
         "unit": "px",
         "label": "Blur",
         "default": 0
