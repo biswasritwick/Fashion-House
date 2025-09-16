@@ -64,89 +64,115 @@
       }
     },
     "collection-card": {
-      "type": "slide-show",
+      "type": "section",
       "blocks": {
-        "card-1": {
-          "type": "collection-card",
-          "name": "Collection card",
+        "heading-block": {
+          "type": "text",
+          "name": "Section Heading",
           "settings": {
-            "collection": "new-accessories",
-            "enable_columns": true
-          },
-          "blocks": {
-            "collection-image": {
-              "type": "collection-image",
-              "name": "Collection image",
-              "settings": {
-                "collection": "{{ closest.collection }}",
-                "enable_url": true,
-                "hover_effect": "arch"
-              }
-            }
-          },
-          "block_order": ["collection-image"]
+            "text": "<h2>Shop By Collection</h2>",
+            "text_align": "center",
+            "font_size": "var(--h5-font-size)",
+            "font_weight": 400,
+            "font_family": "var(--header-font-family)"
+          }
         },
-        "card-2": {
-          "type": "collection-card",
-          "name": "Collection card",
-          "settings": {
-            "collection": "work-place-plants",
-            "enable_columns": true
-          },
+        "collection-card": {
+          "type": "slide-show",
+          "name": "Collection Cards Slider",
           "blocks": {
-            "collection-image": {
-              "type": "collection-image",
-              "name": "Collection image",
+            "card-1": {
+              "type": "collection-card",
+              "name": "Collection card",
               "settings": {
-                "collection": "{{ closest.collection }}",
-                "enable_url": true,
-                "hover_effect": "arch"
-              }
+                "collection": "new-accessories",
+                "enable_columns": true
+              },
+              "blocks": {
+                "collection-image": {
+                  "type": "collection-image",
+                  "name": "Collection image",
+                  "settings": {
+                    "collection": "{{ closest.collection }}",
+                    "enable_url": true,
+                    "hover_effect": "arch"
+                  }
+                }
+              },
+              "block_order": ["collection-image"]
+            },
+            "card-2": {
+              "type": "collection-card",
+              "name": "Collection card",
+              "settings": {
+                "collection": "work-place-plants",
+                "enable_columns": true
+              },
+              "blocks": {
+                "collection-image": {
+                  "type": "collection-image",
+                  "name": "Collection image",
+                  "settings": {
+                    "collection": "{{ closest.collection }}",
+                    "enable_url": true,
+                    "hover_effect": "arch"
+                  }
+                }
+              },
+              "block_order": ["collection-image"]
+            },
+            "card-3": {
+              "type": "collection-card",
+              "name": "Collection card",
+              "settings": {
+                "collection": "house-plants",
+                "enable_columns": true
+              },
+              "blocks": {
+                "collection-image": {
+                  "type": "collection-image",
+                  "name": "Collection image",
+                  "settings": {
+                    "collection": "{{ closest.collection }}",
+                    "enable_url": true,
+                    "hover_effect": "arch"
+                  }
+                }
+              },
+              "block_order": ["collection-image"]
             }
           },
-          "block_order": ["collection-image"]
-        },
-        "card-3": {
-          "type": "collection-card",
-          "name": "Collection card",
+          "block_order": ["card-1", "card-2", "card-3"],
           "settings": {
-            "collection": "house-plants",
-            "enable_columns": true
-          },
-          "blocks": {
-            "collection-image": {
-              "type": "collection-image",
-              "name": "Collection image",
-              "settings": {
-                "collection": "{{ closest.collection }}",
-                "enable_url": true,
-                "hover_effect": "arch"
-              }
-            }
-          },
-          "block_order": ["collection-image"]
-        },        
+            "slides_per_view": 3,
+            "slider_loop": false,
+            "show_pagi": false,
+            "show_nav": false,
+            "autoplay": false,
+            "customize_breakpoints": true,
+            "slides_per_view_tablet": "2",
+            "slides_per_view_mobile": "1",
+            "space_between": 20,
+            "swiper_accent": "#000",
+            "swiper_color": "#c4c4c4",
+            "enable_dark_mode": true,
+            "defult_btn_style": "style2",
+            "slider_height": "none",
+            "padding_top": 60,
+            "padding_left": 20,
+            "padding_right": 20,
+            "margin_bottom": 60
+          }
+        }
       },
-      "block_order": ["card-1", "card-2", "card-3"],
-      "settings": {       
-        "slides_per_view": 3,
-        "slider_loop": false,
-        "show_pagi": false,
-        "show_nav": false,
-        "autoplay": false,
-        "customize_breakpoints": true,
-        "slides_per_view_tablet": "2",
-        "slides_per_view_mobile": "1",
-        "space_between": 20,
-        "swiper_accent":"#000",
-        "swiper_color":"#c4c4c4",
-        "enable_dark_mode":true,
-        "defult_btn_style": "style2",
-        "slider_height": "none",
-        "padding_top": 60,
+      "block_order": ["heading-block", "collection-card"],
+      "settings": {
+        "display_condition": "flex",
+        "flex_direction": "column",
+        "width": "container-fluid",
+        "enable_padding": true,
         "padding_left": 20,
         "padding_right": 20,
-        "margin_bottom": 60
       }
     },
     "template-collection": {
