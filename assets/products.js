@@ -569,26 +569,27 @@ class BuyButtons extends HTMLElement {
     }
   }
 
-  buyNow (e) {
-    e.preventDefault()
-    if (!this.variant) return
-    let form = document.createElement('form')
-    form.method = 'POST'
-    form.action = '/checkout'
-    form.style.display = 'none'
-    const idInput = document.createElement('input')
-    idInput.type = 'hidden'
-    idInput.name = 'id'
-    idInput.value = this.variant.id
-    form.appendChild(idInput)
-    const qtyInput = document.createElement('input')
-    qtyInput.type = 'hidden'
-    qtyInput.name = 'quantity'
-    qtyInput.value = this.quantity
-    form.appendChild(qtyInput)
-    document.body.appendChild(form)
-    form.submit()
-  }
+buyNow(e) {
+  e.preventDefault();
+  if (!this.variant) return;
+
+  fetch('/cart/clear.js', { method: 'POST' }) // optional: clear cart for true "Buy Now"
+    .then(() => {
+      return fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: this.variant.id,
+          quantity: this.quantity || 1
+        })
+      });
+    })
+    .then(res => res.json())
+    .then(() => {
+      window.location.href = '/checkout';
+    })
+    .catch(err => console.error('Buy Now error:', err));
+}
 }
 
 if (!customElements.get('buy-buttons')) {
