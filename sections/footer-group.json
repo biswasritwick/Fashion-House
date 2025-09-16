@@ -13,42 +13,29 @@
   "sections": {
     "footer-block": {
       "type": "footer",
-      "settings": {
-        "margin_top": 0,
-        "footer_padding": 20,
-        "border_top": true,
-        "enable_lines": false,
-        "footer_menu": "footer",
-        "background_color": "#042F2E",
-        "content_color": "#ffffff",
-        "enable_follow_on_shop": true,
-        "tablet_text_alignment_enable": true,
-        "tablet_text_alignment": "center"
-      },
       "blocks": {
         "main_wraper": {
           "type": "container",
           "name": "Main Wrapper",
           "settings": {
+            "content_width": "block",
             "display_condition": "grid",
             "columns_number": 12,
-            "content_width": "block",
+            "gapX": 20,
             "enable_padding": true,
             "padding_top": 40,
-            "padding_bottom": 40,
-            "gapX": 20
+            "padding_bottom": 40
           },
           "blocks": {
             "footer_menu1": {
               "type": "group",
               "name": "Footer Menu1",
               "settings": {
-                "width":"block",
-                "block_columns": 6,
-                "enable_columns": true,
+                "width": "block",
                 "flex_direction": "column",
                 "align_items": "flex-start",
-                "content_width": "block",
+                "enable_columns": true,
+                "block_columns": 6,
                 "enable_tablet_settings": true,
                 "tablet_block_columns": 12,
                 "custom_css": " @media screen and (max-width: 1024px){ .flex-content>*{ display: flex;justify-content: center;align-items: center; } .contact-wrapper .input-wrapper-inner{ align-items:center !important; } }"
@@ -60,11 +47,11 @@
                   "settings": {
                     "text": "<h4>Faucibus pulvinar elementum integer</h4>",
                     "text_alignment": "left",
+                    "tablet_text_alignment_enable": true,
+                    "tablet_text_alignment": "center",
                     "max_width": 98,
                     "font_size": "var(--h4-font-size)",
-                    "font_family": "var(--header-font-family)",
-                    "tablet_text_alignment_enable": true,
-                    "tablet_text_alignment": "center"
+                    "font_family": "var(--header-font-family)"
                   }
                 },
                 "newsletterForm": {
@@ -72,14 +59,12 @@
                   "name": "Newsletter Form",
                   "settings": {
                     "form_type": "customer",
-                    "button_background_color": "#3a3a3a",
-                    "form_header_title_color": "#ffffff",
+                    "before_effect": true,
                     "form_header_title": "<p>Subscribe to our Newsletter</p>",
-                    "form_header_title_alignment": "center",
-                    "max_width": "420px",
-                    "font_weight": 600,
                     "form_header_color": "#ffffff",
-                    "before_effect": true
+                    "font_weight": 600,
+                    "form_header_title_alignment": "center",
+                    "max_width": "420px"
                   }
                 },
                 "social": {
@@ -90,54 +75,58 @@
                   }
                 }
               },
-              "block_order": ["title", "newsletterForm", "social"]
+              "block_order": [
+                "title",
+                "newsletterForm",
+                "social"
+              ]
             },
             "footer_menu2": {
               "type": "container",
               "name": "Footer Menu1",
               "settings": {
-                "block_columns": 6,
-                "enable_columns": true,
-                "display_condition": "grid",
-                "columns_number": 4,
                 "content_width": "block",
-                "flex_wrap":"wrap",
+                "display_condition": "grid",
+                "flex_wrap": "wrap",
+                "align_items": "flex-start",
+                "columns_number": 4,
+                "enable_columns": true,
+                "block_columns": 6,
                 "enable_tablet_settings": true,
                 "tablet_flex_direction": "row",
-                "align_items": "flex-start",
-                "custom_css":"@media screen and (max-width:767px){ > .flex-content > *{ flex:50%; } } @media screen and (max-width:420px){ > .flex-content > *{ flex:100%; margin-bottom:20px !important; } }"                
+                "custom_css": "@media screen and (max-width:767px){ > .flex-content > *{ flex:50%; } } @media screen and (max-width:420px){ > .flex-content > *{ flex:100%; margin-bottom:20px !important; } }"
               },
               "blocks": {
                 "menu1": {
                   "type": "footer-collection-links",
                   "settings": {
                     "footer_menu_title": " <p>Shop</p>",
+                    "font_weight": 600,
                     "collection_list": [
                       "house-plants",
                       "new-accessories",
                       "work-place-plants"
                     ],
                     "link_limit": 7,
-                    "footer_url": "",
-                    "font_weight": 600
+                    "footer_url": ""
                   }
                 },
                 "menu2": {
                   "type": "footer-page-list",
                   "settings": {
                     "footer_menu_title": " <p>Store</p>",
+                    "font_weight": 600,
                     "menu_links": "footer",
-                    "link_limit": 4,
-                    "font_weight": 600
+                    "link_limit": 4
                   }
                 },
                 "menu3": {
                   "type": "footer-page-list",
                   "settings": {
                     "footer_menu_title": "<p>Legal</p>",
+                    "font_weight": 600,
                     "menu_links": "legal",
-                    "link_limit": 3,
-                    "font_weight": 600
+                    "link_limit": 3
                   }
                 },
                 "menu4": {
@@ -147,28 +136,36 @@
                   }
                 }
               },
-              "block_order": ["menu1", "menu2", "menu3", "menu4"]
+              "block_order": [
+                "menu1",
+                "menu2",
+                "menu3",
+                "menu4"
+              ]
             }
           },
-          "block_order": ["footer_menu1", "footer_menu2"]
+          "block_order": [
+            "footer_menu1",
+            "footer_menu2"
+          ]
         },
         "footer_wraper": {
           "type": "group",
           "name": "Footer Wrapper",
           "settings": {
             "width": "block",
+            "justify_content": "space-between",
+            "align_items": "center",
+            "gap": 28,
             "enable_padding": true,
             "padding_top": 40,
             "padding_bottom": 40,
-            "justify_content": "space-between",
-            "align_items": "center",
-            "enable_mobile_settings": true,
             "enable_tablet_settings": true,
             "tablet_flex_direction": "column",
+            "enable_mobile_settings": true,
             "mobile_flex_direction": "column",
             "mobile_justify_content": "center",
-            "mobile_align_items": "center",
-            "gap": 28
+            "mobile_align_items": "center"
           },
           "blocks": {
             "left_wraper": {
@@ -176,14 +173,14 @@
               "name": "Wrapper",
               "settings": {
                 "width": "block",
+                "gap": 28,
                 "enable_tablet_settings": true,
                 "tablet_flex_direction": "column",
-                "mobile_flex_direction": "column",
                 "tablet_justify_content": "center",
                 "tablet_align_items": "center",
+                "mobile_flex_direction": "column",
                 "mobile_justify_content": "center",
-                "mobile_align_items": "center",
-                "gap": 28
+                "mobile_align_items": "center"
               },
               "blocks": {
                 "copyright": {
@@ -192,10 +189,10 @@
                   "settings": {
                     "text": "<p>© 2025, All Rights Reserved Powered by shopify</p>",
                     "text_alignment": "center",
-                    "font_size": "var(--base-font-size)",
-                    "font_family": "var(--body-font-family)",
                     "max_width": 100,
-                    "font_weight": 400
+                    "font_weight": 400,
+                    "font_size": "var(--base-font-size)",
+                    "font_family": "var(--body-font-family)"
                   }
                 },
                 "wraper": {
@@ -203,14 +200,14 @@
                   "name": "Wrapper",
                   "settings": {
                     "width": "block",
+                    "gap": 20,
                     "enable_tablet_settings": true,
                     "tablet_flex_direction": "column",
-                    "mobile_flex_direction": "column",
                     "tablet_justify_content": "center",
                     "tablet_align_items": "center",
+                    "mobile_flex_direction": "column",
                     "mobile_justify_content": "center",
-                    "mobile_align_items": "center",
-                    "gap": 20
+                    "mobile_align_items": "center"
                   },
                   "blocks": {
                     "currency": {
@@ -221,29 +218,33 @@
                     "language-picker": {
                       "type": "language-picker",
                       "name": "Language Picker",
-                      "settings": {
-                        "color": "#ffffff"
-                      }
+                      "settings": {}
                     }
                   },
-                  "block_order": ["currency", "language-picker"]
+                  "block_order": [
+                    "currency",
+                    "language-picker"
+                  ]
                 }
               },
-              "block_order": ["copyright", "wraper"]
+              "block_order": [
+                "copyright",
+                "wraper"
+              ]
             },
             "right_wraper": {
               "type": "group",
               "name": "Wrapper",
               "settings": {
                 "width": "block",
+                "gap": 28,
                 "enable_tablet_settings": true,
                 "tablet_flex_direction": "column",
-                "mobile_flex_direction": "column",
                 "tablet_justify_content": "center",
                 "tablet_align_items": "center",
+                "mobile_flex_direction": "column",
                 "mobile_justify_content": "center",
-                "mobile_align_items": "center",
-                "gap": 28
+                "mobile_align_items": "center"
               },
               "blocks": {
                 "payment": {
@@ -261,14 +262,35 @@
                   }
                 }
               },
-              "block_order": ["payment", "back_to_top"]
+              "block_order": [
+                "payment",
+                "back_to_top"
+              ]
             }
           },
-          "block_order": ["left_wraper", "right_wraper"]
+          "block_order": [
+            "left_wraper",
+            "right_wraper"
+          ]
         }
       },
-      "block_order": ["main_wraper", "footer_wraper"]
+      "block_order": [
+        "main_wraper",
+        "footer_wraper"
+      ],
+      "settings": {
+        "margin_top": 0,
+        "footer_padding": 20,
+        "border_top": true,
+        "enable_lines": false,
+        "footer_menu": "footer",
+        "background_color": "#042F2E",
+        "content_color": "#ffffff",
+        "enable_follow_on_shop": true
+      }
     }
   },
-  "order": ["footer-block"]
+  "order": [
+    "footer-block"
+  ]
 }

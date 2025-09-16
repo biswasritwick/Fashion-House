@@ -1,12 +1,12 @@
 /*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin theme editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "breadcrumb": {
@@ -19,28 +19,17 @@
     },
     "new-main-product": {
       "type": "main-product",
-      "name": "Main Product",
-      "settings": {
-        "section_margin_top": 0,
-        "section_margin_bottom": 60,
-        "products_per_row": 3,
-        "enable_borders": false,
-        "enable_sticky_bar": true,
-        "bar_bg": "#042F2E",
-        "bar_content": "#ffffff",
-        "enable_zoom_feature": true
-      },
       "blocks": {
         "product-title": {
           "type": "product-title",
           "name": "Product Title",
           "settings": {
             "product": "{{ closest.product }}",
-            "font_size": "var(--h6-font-size)",
-            "font_family": "var(--header-font-family)",
-            "postion": "relative",
             "background_color": false,
             "text_color": "#042f2e",
+            "postion": "relative",
+            "font_size": "var(--h6-font-size)",
+            "font_family": "var(--header-font-family)",
             "enable_padding": true
           }
         },
@@ -49,8 +38,8 @@
           "name": "Price",
           "settings": {
             "product": "{{ closest.product }}",
-            "font_size": "var(--secondary-h5-font-size)",
-            "text_alignment": "right"
+            "text_alignment": "right",
+            "font_size": "var(--secondary-h5-font-size)"
           }
         },
         "variant-picker": {
@@ -73,8 +62,8 @@
           "settings": {
             "product": "{{ closest.product }}",
             "enable_read_more": true,
-            "truncate_words": 50,
-            "heding_enable": true
+            "heding_enable": true,
+            "truncate_words": 50
           }
         },
         "buy-buttons": {
@@ -94,44 +83,47 @@
           "name": "Product Info",
           "settings": {}
         },
-        "button_group":{
-          "type":"group",
-          "settings":{
-            "flex_wrap":"wrap",
-            "gap":20,
-            "enable_padding":true,
-            "padding_bottom":24
+        "button_group": {
+          "type": "group",
+          "settings": {
+            "flex_wrap": "wrap",
+            "gap": 20,
+            "enable_padding": true,
+            "padding_bottom": 24
           },
-          "blocks":{
-            "question_button":{
-              "type":"_product-question-form"
+          "blocks": {
+            "question_button": {
+              "type": "_product-question-form",
+              "settings": {}
             },
-            "share":{
-              "type":"share-button",
-              "settings":{
-                "button_text":"Share"
+            "share": {
+              "type": "share-button",
+              "settings": {
+                "button_text": "Share"
               }
             }
           },
-          "block_order":["question_button","share"]
+          "block_order": [
+            "question_button",
+            "share"
+          ]
         },
         "more_like_this": {
           "type": "product-recommendation",
           "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
             "section_title": "<h5>More Like This</h5>",
             "layout_style": "slider",
-            "product_limit": 3,
             "product_card_type": "product_mini_card",
-            "slides_per_view": 3,
-            "slides_per_view_mobile": "1",
-            "slides_per_view_tablet": "3",
             "autoplay": true,
             "autoplay_delay": 4000,
             "speed": 1000,
             "space_between": 20,
-            "padding_top":0,
-            "padding_bottom":0,
+            "slides_per_view": 3,
             "customize_breakpoints": true,
+            "slides_per_view_mobile": "1",
+            "slides_per_view_tablet": "3",
             "slides_per_view_desktop": "2",
             "slider_loop": false,
             "show_nav": false,
@@ -140,6 +132,7 @@
             "show_pagi": true,
             "slider_pagination_type": "bullets",
             "scroll_animation": false,
+            "product_limit": 3
           },
           "blocks": {
             "product-card": {
@@ -172,7 +165,7 @@
                       "settings": {
                         "product": "{{ closest.product }}"
                       }
-                    },
+                    }
                   },
                   "block_order": [
                     "product-image",
@@ -183,10 +176,10 @@
                   "type": "group",
                   "name": "Product Group 2",
                   "settings": {
-                    "justify_content": "space-between",
                     "width": "block",
+                    "justify_content": "space-between",
                     "enable_margin": true,
-                    "margin_top": 20,
+                    "margin_top": 20
                   },
                   "blocks": {
                     "variant-picker": {
@@ -195,7 +188,7 @@
                       "settings": {
                         "product": "{{ closest.product }}",
                         "enable_selected_option": true,
-                        "selected_option": "Color",
+                        "selected_option": "Color"
                       }
                     },
                     "product-price": {
@@ -204,7 +197,7 @@
                       "settings": {
                         "product": "{{ closest.product }}"
                       }
-                    },
+                    }
                   },
                   "block_order": [
                     "variant-picker",
@@ -231,26 +224,29 @@
         "product_info",
         "button_group",
         "more_like_this"
-      ]
+      ],
+      "name": "Main Product",
+      "settings": {
+        "section_margin_top": 0,
+        "section_margin_bottom": 60,
+        "products_per_row": 3,
+        "enable_borders": false,
+        "enable_sticky_bar": true,
+        "bar_bg": "#042F2E",
+        "bar_content": "#ffffff",
+        "enable_zoom_feature": true
+      }
     },
     "new-collection-banner": {
       "type": "section",
-      "name": "collection banner",
-      "settings": {
-        "background_type": "image",
-        "background_image": "shopify:\/\/shop_images\/garden-banner.jpg",
-        "min_height": "750px",
-        "display_condition": "flex",
-        "flex_direction": "column"
-      },
       "blocks": {
         "heading": {
           "type": "text",
           "name": "heading",
           "settings": {
-            "text": "<h3>Work place plants - Up to 30% Off <\/h3>",
-            "font_size": "var(--h4-font-size)",
-            "text_color": "#ffffff"
+            "text": "<h3>Work place plants - Up to 30% Off </h3>",
+            "text_color": "#ffffff",
+            "font_size": "var(--h4-font-size)"
           }
         },
         "card_button": {
@@ -258,8 +254,7 @@
           "name": "card button",
           "settings": {
             "btn_text": "Shop Now",
-            "btn_link": "shopify:\/\/collections\/work-place-plants",
-            "color": "#042F2E",
+            "btn_link": "shopify://collections/work-place-plants",
             "btn_type": "1",
             "accent_color": "#c3ff5c"
           }
@@ -268,7 +263,15 @@
       "block_order": [
         "heading",
         "card_button"
-      ]
+      ],
+      "name": "collection banner",
+      "settings": {
+        "display_condition": "flex",
+        "flex_direction": "column",
+        "min_height": "750px",
+        "background_type": "image",
+        "background_image": "shopify://shop_images/garden-banner.jpg"
+      }
     },
     "product-review": {
       "type": "product-review",
@@ -280,34 +283,6 @@
     },
     "related-product": {
       "type": "product-recommendation",
-      "settings": {
-        "section_title": "<h3>Similar</h3>",
-        "padding_top": 0,
-        "padding_bottom": 80,
-        "product_type": "related",
-        "items_number": 6,
-        "post_row_limit": 3,
-        "slider_arrows": true,
-        "style_picker": "style-2",
-        "font_size": "h3",
-        "autoplay": true,
-        "autoplay_delay": 4000,
-        "speed": 1000,
-        "space_between": 20,
-        "slides_per_view": 3,
-        "customize_breakpoints": true,
-        "slides_per_view_mobile": "1",
-        "slides_per_view_tablet": "2",
-        "slides_per_view_desktop": "3",
-        "slider_loop": false,
-        "show_nav": true,
-        "swiper_color": "#000000",
-        "swiper_accent": "#ffffff",
-        "show_pagi": true,
-        "slider_pagination_type": "bullets",
-        "scroll_animation": false,
-        "product_limit": 6
-      },
       "blocks": {
         "product-card": {
           "type": "product-card",
@@ -339,7 +314,7 @@
                   "settings": {
                     "product": "{{ closest.product }}"
                   }
-                },
+                }
               },
               "block_order": [
                 "product-image",
@@ -350,10 +325,10 @@
               "type": "group",
               "name": "Product Group 2",
               "settings": {
-                "justify_content": "space-between",
                 "width": "block",
+                "justify_content": "space-between",
                 "enable_margin": true,
-                "margin_top": 20,
+                "margin_top": 20
               },
               "blocks": {
                 "variant-picker": {
@@ -362,7 +337,7 @@
                   "settings": {
                     "product": "{{ closest.product }}",
                     "enable_selected_option": true,
-                    "selected_option": "Color",
+                    "selected_option": "Color"
                   }
                 },
                 "product-price": {
@@ -371,7 +346,7 @@
                   "settings": {
                     "product": "{{ closest.product }}"
                   }
-                },
+                }
               },
               "block_order": [
                 "variant-picker",
@@ -384,6 +359,30 @@
             "group2"
           ]
         }
+      },
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 80,
+        "section_title": "<h3>Similar</h3>",
+        "font_size": "h3",
+        "product_type": "related",
+        "autoplay": true,
+        "autoplay_delay": 4000,
+        "speed": 1000,
+        "space_between": 20,
+        "slides_per_view": 3,
+        "customize_breakpoints": true,
+        "slides_per_view_mobile": "1",
+        "slides_per_view_tablet": "2",
+        "slides_per_view_desktop": "3",
+        "slider_loop": false,
+        "show_nav": true,
+        "swiper_color": "#000000",
+        "swiper_accent": "#ffffff",
+        "show_pagi": true,
+        "slider_pagination_type": "bullets",
+        "scroll_animation": false,
+        "product_limit": 6
       }
     }
   },
