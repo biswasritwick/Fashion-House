@@ -258,7 +258,7 @@
                             href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
                             rel="nofollow"
                             aria-label="Delete {{ item.product.title }}"
-                            class="flex items-center gap-2 font-semibold"
+                            class="flex items-center gap-2 font-normal"
                           >
                             {%- render 'icon-trash', class: 'stroke w-5 h-5' -%}
                             {% render 'hover-link', src: 'Remove' %}
@@ -278,7 +278,7 @@
             <div class=" px-0 lg:pt-6 sm:pt-10 pt-3 border-t global_border_color">
               <div class="px-5 mb-6 pb-6 border-b global_border_color">
                 <div class="{{ section.settings.layout }} mx-auto flex justify-end">
-                  <div class="flex flex-col gap-5 sm:min-w-[420px] justify-between">
+                  <div class="flex flex-col gap-5 sm:min-w-[420px] justify-between md:w-auto w-full">
                     <div class="discount cart-total-main flex justify-between gap-5">
                       <p class="data font-semibold">Total Cart Price</p>
                       <p class="data original-total-price">{{ cart.original_total_price | money }}</p>
@@ -329,7 +329,7 @@
                   <!-- leave a note -->
                 </div>
                 <div class="sm:min-w-[420px] min-w-full flex flex-col sm:items-start items-center">
-                  <h5 class="!text-[26px] lg:mb-4 mb-2 {% if settings.theme_style == 'style2' %} font-normal h6 {% endif %}">
+                  <h5 class="!text-[26px] lg:mb-4 mb-2 gap-5{% if settings.theme_style == 'style2' %} font-normal h6 {% endif %}">
                     {% if settings.theme_style == 'style1' %}
                       <strong>{{ 'main-cart-body.total' | t }}:</strong>
                     {% else %}
