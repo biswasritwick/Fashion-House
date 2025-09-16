@@ -251,3 +251,52 @@
   if(!customElements.get("collection-filters")){
     customElements.define('collection-filters', CollectionFilters);
   }
+
+  // assets/collection-sort.js
+class CollectionSort extends HTMLElement {
+  constructor() {
+    super();
+    this.loading = false;
+    this.sort = this.getAttribute("data-default-sort") || "";
+    this.sectionId = this.getAttribute("data-section-id");
+    this.collectionHandle = this.getAttribute("data-collection-handle");
+  }
+
+  connectedCallback() {
+    this.selectEl = this.querySelector("select.sort-by");
+    this.selectEl.addEventListener("change", () => this.sortCollection());
+  }
+
+  async sortCollection() {
+    if (this.loading) return;
+    this.loading = true;
+
+    try {
+      const response = await fetch(
+        `/collections/${this.collectionHandle}?sort_by=${this.selectEl.value}`
+      );
+      const data = await response.text();
+      const htmlDiv = document.createElement("div");
+      htmlDiv.innerHTML = data;
+
+      const newGrid = htmlDiv.querySelector(
+        `#${this.sectionId}-productGridContainer`
+      )?.innerHTML;
+
+      if (newGrid) {
+        document.querySelector(
+          `#${this.sectionId}-productGridContainer`
+        ).innerHTML = newGrid;
+        history.replaceState(null, null, `?sort_by=${this.selectEl.value}`);
+      }
+    } catch (err) {
+      console.error("Error:", err);
+    } finally {
+      this.loading = false;
+    }
+  }
+}
+
+if(!customElements.get("collection-sort")){
+  customElements.define("collection-sort", CollectionSort);
+}
