@@ -1,3 +1,13 @@
+{% liquid
+  if block.settings.product != blank
+  assign product = block.settings.product
+  elsif product != blank
+  assign product = product
+  else 
+  assign product = null
+  endif
+%}
+
 <div {{ block.shopify_attributes }} class="info_div ">
   {% if product.metafields.custom.product_info.value != blank %}
     <div class="flex sm:gap-8 2xl:gap-20 xl:gap-12 lg:gap-10 gap-4 justify-start flex-wrap w-full overflow-x-scroll scrollbar-none pb-3 ">
@@ -40,7 +50,13 @@
 {% schema %}
 {
   "name": "t:blocks.info-div.name",
-  "settings": [],
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.featured-product.settings.product.label"
+    },
+  ],
   "presets": [
     {
       "name": "t:blocks.info-div.name",

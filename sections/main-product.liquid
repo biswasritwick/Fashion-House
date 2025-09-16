@@ -28,17 +28,21 @@
       stroke:{{ section.settings.bar_bg }} !important;
     }
     @media screen and (max-width:980px){
-       #main-product{
+       #{{ section.id }}{
         margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
         margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
         }
      }
 {% endstyle %}
+{% capture children %}
+  {% content_for 'blocks', closest.product: product %}
+{% endcapture %}
+
 <section
-  id="main-product"
+  id="{{ section.id }}"
   style="margin-top:{{ section.settings.section_margin_top }}px; margin-bottom: {{ section.settings.section_margin_bottom }}px;"
->
-  {% render 'product-template-one', section: section %}
+>  
+  {% render 'product-template', product: product, data: section, children: children %}
   {% if section.settings.enable_sticky_bar == true %}
     {% render 'product_sticky', product: product, section: section %}
   {% endif %}
@@ -46,7 +50,7 @@
 
 {% schema %}
 {
-  "name": "t:sections.main-product.name",
+  "name": "t:sections.new-main-product.name",
   "enabled_on": {
     "templates": ["product"]
   },
@@ -58,7 +62,7 @@
       "max": 100,
       "min": 0,
       "step": 10,
-      "label": "t:sections.main-product.settings.section_margin_top.label",
+      "label": "t:sections.new-main-product.settings.section_margin_top.label",
       "unit": "px"
     },
     {
@@ -68,13 +72,13 @@
       "max": 100,
       "min": 0,
       "step": 10,
-      "label": "t:sections.main-product.settings.section_margin_bottom.label",
+      "label": "t:sections.new-main-product.settings.section_margin_bottom.label",
       "unit": "px"
     },
     {
       "type": "range",
       "id": "products_per_row",
-      "label": "t:sections.main-product.settings.products_per_row.label",
+      "label": "t:sections.new-main-product.settings.products_per_row.label",
       "default": 3,
       "max": 4,
       "min": 2,
@@ -84,7 +88,7 @@
     {
       "type": "checkbox",
       "id": "enable_borders",
-      "label": "t:sections.main-product.settings.enable_borders.label",
+      "label": "t:sections.new-main-product.settings.enable_borders.label",
       "default": true
     },
     {
@@ -95,21 +99,22 @@
       "type": "checkbox",
       "id": "enable_sticky_bar",
       "default": true,
-      "label": "t:sections.main-product.settings.enable_sticky_bar.label"
+      "label": "t:sections.new-main-product.settings.enable_sticky_bar.label"
     },
     {
       "type": "color",
       "id": "bar_bg",
       "default": "#27272A",
-      "label": "t:sections.main-product.settings.bar_bg.label"
+      "label": "t:sections.new-main-product.settings.bar_bg.label"
     },
     {
       "type": "color",
       "id": "bar_content",
       "default": "#fff",
-      "label": "t:sections.main-product.settings.bar_content.label"
+      "label": "t:sections.new-main-product.settings.bar_content.label"
     },
     {
+      
       "type": "header",
       "content": "t:sections.headers.product_zoom_feature"
     },
@@ -117,248 +122,200 @@
       "type": "checkbox",
       "id": "enable_zoom_feature",
       "default": true,
-      "label": "t:sections.main-product.settings.enable_zoom_feature.label"
+      "label": "t:sections.new-main-product.settings.enable_zoom_feature.label"
     }
   ],
   "blocks": [
     {
-      "name": "t:section.main-product.blocks.title",
-      "limit": 1,
-      "type": "title"
-    },
-    {
-      "name": "t:section.main-product.blocks.vendor",
-      "limit": 1,
-      "type": "vendor"
-    },
-    {
-      "name": "t:section.main-product.blocks.description",
-      "limit": 1,
-      "type": "description"
-    },
-    {
-      "name": "t:section.main-product.blocks.info",
-      "limit": 1,
-      "type": "info"
-    },
-    {
-      "name": "t:section.main-product.blocks.stock",
-      "limit": 1,
-      "type": "stock"
-    },
-    {
-      "name": "t:section.main-product.blocks.features",
-      "limit": 1,
-      "type": "features"
-    },
-    {
-      "name": "t:section.main-product.blocks.share",
-      "limit": 1,
-      "type": "share"
-    },
-    {
-      "name": "t:section.main-product.blocks.options.name",
-      "limit": 1,
-      "type": "options",
-      "settings": [
-        {
-          "type": "select",
-          "id": "option_style",
-          "label": "t:section.main-product.blocks.options.settings.option_style.label",
-          "options": [
-            {
-              "value": "pill",
-              "label": "t:section.main-product.blocks.options.settings.option_style.options.pill"
-            },
-            {
-              "value": "dropdown",
-              "label": "t:section.main-product.blocks.options.settings.option_style.options.dropdown"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "t:section.main-product.blocks.quantity",
-      "limit": 1,
-      "type": "quantity"
-    },
-    {
-      "name": "t:section.main-product.blocks.price",
-      "limit": 1,
-      "type": "price"
-    },
-    {
-      "name": "t:section.main-product.blocks.sizing",
-      "limit": 1,
-      "type": "sizing"
-    },
-    {
-      "name": "t:section.main-product.blocks.pickup",
-      "limit": 1,
-      "type": "pickup"
-    },
-    {
-      "name": "t:section.main-product.blocks.payment",
-      "limit": 1,
-      "type": "payment",
-      "settings": [
-        {
-          "type": "checkbox",
-          "id": "gift_card_recipient",
-          "label": "t:section.main-product.blocks.payment.settings.gift_card_recipient.label",
-          "default": true
-        }
-      ]
-    },
-    {
-      "type": "sku",
-      "name": "SKU block",
-      "limit": 1
-    },
-    {
-      "name": "Related Products",
-      "limit": 1,
-      "type": "complementary",
-      "settings": [
-        {
-          "type": "paragraph",
-          "content": "Dynamic recommendations use order and product information to change and improve over time. [Learn more](https:\/\/help.shopify.com\/themes\/development\/recommended-products)"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Heading",
-          "default": "Pairs well with"
-        },
-        {
-          "type": "range",
-          "id": "complementary_product_show",
-          "label": "Maximum products to show",
-          "default": 3,
-          "max": 10,
-          "min": 3,
-          "step": 1
-        }
-      ]
+      "type": "@theme"
     },
     {
       "type": "@app"
     },
     {
-      "name": "Custom Block",
-      "type": "liquid",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "liquid",
-          "id": "custom_liquid",
-          "label": "Custom Block",
-          "info": "Add app snippets or other liquid code to create advanced customizations."
-        }
-      ]
+      "type": "_variant-picker"
+    },
+    {
+      "type": "_product-description"
+    },
+    {
+      "type": "_buy-buttons"
     }
+
   ],
   "presets": [
-    {
-      "name": "t:sections.main-product.name",
+     {
+      "name": "t:sections.featured-product.name",
+      "category": "Product",
+      "settings": {
+        "section_margin_top": 0,
+        "section_margin_bottom": 60,
+        "products_per_row": 3,
+        "enable_borders": false,
+        "enable_sticky_bar": true,
+        "bar_bg": "#042F2E",
+        "bar_content": "#ffffff",
+        "enable_zoom_feature": true
+      },
       "blocks": [
         {
-          "type": "title"
+          "type": "product-title",
+          "name": "Product Title",
+          "settings": {
+            "product": "{{ closest.product }}",
+            "font_size": "var(--h6-font-size)",
+            "font_family": "var(--header-font-family)",
+            "postion": "relative",
+            "background_color": false,
+            "text_color": "#042f2e",
+            "enable_padding": true
+          }
         },
         {
-          "type": "vendor"
+          "type": "price",
+          "name": "Price",
+          "settings": {
+            "product": "{{ closest.product }}",
+            "font_size": "var(--secondary-h5-font-size)",
+            "text_alignment": "right"
+          }
         },
         {
-          "type": "description"
+          "type": "_variant-picker",
+          "name": "Variant Picker",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
         },
         {
-          "type": "options"
+          "type": "quantity",
+          "name": "Quantity",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
         },
         {
-          "type": "quantity"
+          "type": "_product-description",
+          "name": "Product Description",
+          "settings": {
+            "product": "{{ closest.product }}",
+            "enable_read_more": true,
+            "truncate_words": 50,
+            "heding_enable": true
+          }
         },
         {
-          "type": "sizing"
+          "type": "_buy-buttons",
+          "name": "Buy Buttons",
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
         },
         {
-          "type": "price"
+          "type": "features_div",
+          "name": "Features",
+          "settings": {}
         },
         {
-          "type": "payment"
+          "type": "info-div",
+          "name": "Product Info",
+          "settings": {}
+        },
+        {
+          "type": "product-recommendation",
+          "settings": {
+            "section_title": "<h5>More Like This</h5>",
+            "layout_style": "slider",
+            "product_limit": 3,
+            "product_card_type": "product_mini_card",
+            "slides_per_view": 3,
+            "slides_per_view_mobile": "1",
+            "slides_per_view_tablet": "3",
+            "autoplay": true,
+            "autoplay_delay": 4000,
+            "speed": 1000,
+            "space_between": 20,
+            "padding_top":0,
+            "padding_bottom":0,
+            "customize_breakpoints": true,
+            "slides_per_view_desktop": "2",
+            "slider_loop": false,
+            "show_nav": false,
+            "swiper_color": "#000000",
+            "swiper_accent": "#ffffff",
+            "show_pagi": true,
+            "slider_pagination_type": "bullets",
+            "scroll_animation": false,
+          },
+          "blocks": [
+            {
+              "type": "product-card",
+              "name": "Product Card",
+              "id":"product-card",
+              "static": true,
+              "settings": {
+                "product": "{{ closest.product }}"
+              },
+              "blocks": [
+                {
+                  "type": "container",
+                  "name": "Product Group 1",
+                  "settings": {
+                    "content_width": "block",
+                    "flex_direction": "column",
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "type": "product-image",
+                      "name": "Product Image",
+                      "settings": {
+                        "product": "{{ closest.product }}"
+                      }
+                    },
+                    {
+                      "type": "product-title",
+                      "name": "Product Title",
+                      "settings": {
+                        "product": "{{ closest.product }}"
+                      }
+                    }
+                  ]               
+                },
+                {
+                  "type": "group",
+                  "name": "Product Group 2",
+                  "settings": {
+                    "justify_content": "space-between",
+                    "width": "block",
+                    "enable_margin": true,
+                    "margin_top": 20,
+                  },
+                  "blocks": [
+                   {
+                      "type": "_variant-picker",
+                      "name": "Variant Picker",
+                      "settings": {
+                        "product": "{{ closest.product }}",
+                        "enable_selected_option": true,
+                        "selected_option": "Color",
+                      }
+                    },
+                    {
+                      "type": "price",
+                      "name": "Product Price",
+                      "settings": {
+                        "product": "{{ closest.product }}"
+                      }
+                    },
+                  ]                 
+                }
+              ]              
+            }
+          ]
         }
-      ]
-    }
+      ],     
+    },
   ]
 }
 {% endschema %}
-{% javascript %}
-  // Sticky Product
-
-  let stickyBar = document.querySelector('#product_sticky_main');
-  let productMain = document.querySelector('.single_product_main');
-  if (stickyBar) {
-    let productTop = productMain.offsetTop;
-    let productBottom = productMain.offsetTop + productMain.offsetHeight;
-    if (window.scrollY > productBottom) {
-      stickyBar.classList.add("sticky-active")
-    } else {
-      stickyBar.classList.remove("sticky-active")
-    }
-    window.addEventListener('scroll', (e) => {
-      productTop = productMain.offsetTop;
-      productBottom = productMain.offsetTop + productMain.offsetHeight;
-      if (window.scrollY >= productBottom) {
-        stickyBar.classList.add("sticky-active")
-      } else {
-        stickyBar.classList.remove("sticky-active")
-      }
-    });
-  }
-
-  // Sliders
-
-  var productThumbMedia = window.matchMedia('(min-width: 767px)');
-
-  const swiperSingleThumbs = new Swiper('.singleProductThumbs', {
-    slidesPerView: document.getElementById('single_product_thumbs').getAttribute('data-col'),
-    spaceBetween: 10,
-    freeMode: true,
-    watchSlidesProgress: true,
-  });
-  const swiperSingle = new Swiper('.singleProductSwiper', {
-    slidesPerView: 1,
-    spaceBetween: 20,
-    observer: true,
-    observeParents: true,
-    loop: false,
-    navigation: {
-      nextEl: '.singleProductSwiper .swiper-button-next',
-      prevEl: '.singleProductSwiper .swiper-button-prev',
-    },
-    autoplay: {
-      delay: 3000,
-    },
-    thumbs: {
-      swiper: swiperSingleThumbs,
-    },
-  });
-
-  // Variant Option for Slider
-
-  let variantBtns = document.querySelectorAll("#product_options input[type='radio']");
-  let variantDropdowns = document.querySelectorAll('select.product-variant-dropdown');
-
-  if (variantBtns && variantDropdowns) {
-    variantBtns.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        swiperSingle.slideTo(0);
-      });
-    });
-    variantDropdowns.forEach((select) => {
-      select.addEventListener('change', (e) => {
-        swiperSingle.slideTo(0);
-      });
-    });
-  }
-{% endjavascript %}

@@ -331,4 +331,6 @@ class QuickView extends HTMLElement {
   }
 }
 
-customElements.define('quick-view', QuickView);
+if(!customElements.get("quick-view")){
+  customElements.define('quick-view', QuickView);
+}

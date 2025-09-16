@@ -1,5 +1,6 @@
 class ProductStickyBar extends HTMLElement {
   connectedCallback() {
+    this.sectionId = this.getAttribute("data-section")
     this.init();
   }
 
@@ -10,9 +11,9 @@ class ProductStickyBar extends HTMLElement {
     const product = JSON.parse(productDataEl.textContent || '{}');
     if (!product || !product.variants) return;
 
-    const variantSelect = this.querySelector('#variant_select_sticky');
-    const quantityInput = this.querySelector("#quantity_sticky input[name='quantity']");
-    const addToCartBtn = this.querySelector('#sticky_add');
+    const variantSelect = this.querySelector('.variant_select_sticky');
+    const quantityInput = this.querySelector(".quantity_sticky input[name='quantity']");
+    const addToCartBtn = this.querySelector('.sticky_add');
     const closeSticky = this.querySelector('.close_sticky');
 
     const variants = Array.from(variantSelect.querySelectorAll("option")).map(option => ({
@@ -62,6 +63,29 @@ class ProductStickyBar extends HTMLElement {
         this.classList.toggle('minimize_sticky');
       });
     }
+
+    this.stickyDisplay()
+  }
+
+  stickyDisplay(){
+    let productMain = document.querySelector(`#${this.sectionId}`)
+    let stickyBar = this
+    let productTop = productMain.offsetTop;
+    let productBottom = productMain.offsetTop + productMain.offsetHeight;
+    if (window.scrollY > productBottom) {
+      stickyBar.classList.add('sticky-active');
+    } else {
+      stickyBar.classList.remove('sticky-active');
+    }
+    window.addEventListener('scroll', (e) => {
+      productTop = productMain.offsetTop;
+      productBottom = productMain.offsetTop + productMain.offsetHeight;
+      if (window.scrollY >= productBottom) {
+        stickyBar.classList.add('sticky-active');
+      } else {
+        stickyBar.classList.remove('sticky-active');
+      }
+    });
   }
 }
 

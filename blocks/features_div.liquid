@@ -1,3 +1,13 @@
+{% liquid
+  if block.settings.product != blank
+  assign product = block.settings.product
+  elsif product != blank
+  assign product = product
+  else 
+  assign product = null
+  endif
+%}
+
 <div
   {{ block.shopify_attributes }}
   class="features_div flex items-center border-b border-b-[#B6C1B6]  "
@@ -24,7 +34,13 @@
 {% schema %}
 {
   "name": "t:blocks.features_div.label",
-  "settings": [],
+  "settings": [
+     {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.featured-product.settings.product.label"
+    },
+  ],
   "presets": [
     {
       "name": "t:blocks.features_div.label",

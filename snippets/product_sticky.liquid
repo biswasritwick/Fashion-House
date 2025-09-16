@@ -20,7 +20,10 @@
     left: 0px;
     width: 100%;
     height: 100%;
-    background: url({{'arrow-down.svg'|asset_url}}) no-repeat center right 10px;
+    background-color:rgba(255,255,255,0.1);
+    background-image: url({{'arrow-down.svg'|asset_url}});
+    background-repeat:no-repeat;
+    background-position:calc(100% - 10px) center;
   }
   .varient-selector #variant_select_sticky {
     padding: 10px 30px 10px 15px !important;
@@ -31,9 +34,11 @@
     }
   }
 {% endstyle %}
+
 <product-sticky-bar
-  id="product_sticky_main"
-  class="fixed flex justify-center items-center py-[10px] bottom-0 right-0 w-full z-[899]"
+  id="{{ section.id }}-product_sticky_main"
+  data-section="{{ section.id }}"
+  class="product_sticky_main fixed flex justify-center items-center py-[10px] bottom-0 right-0 w-full z-[899]"
 >
 <div class="product-json">{{ product | json }}</div>
 <span class="absolute left-0 top-0 w-full h-full" style="background-color: {{ section.settings.bar_bg }};"></span>
@@ -77,7 +82,7 @@
             value="{{ product.selected_or_first_available_variant.id }}"
           >
           <div class="relative inline-flex overflow-hidden form-radius down-arrow">
-            <select name="id" id="variant_select_sticky" class="!h-[48px] min-w-[240px] !border-none z-20 relative">
+            <select name="id" class="variant_select_sticky !h-[48px] min-w-[240px] !border-none z-20 relative">
               {% for variant in product.variants %}
                 <option
                   value="{{ variant.id }}"
@@ -94,10 +99,10 @@
             <span class="absolute left-0 top-0 w-full h-full sticky_content opacity-20"></span>
           </div>
         </div>
-        <div id="quantity_sticky">
+        <div class="quantity_sticky">
           <div class="quantity-counter">
             <div class="inner-wrapper min-w-[208px] !border-none">
-              <span class="sticky_content absolute left-0 top-0 w-full h-full opacity-20"></span>
+              <span class="sticky_content absolute left-0 top-0 w-full h-full"></span>
               <button
                 type="button"
                 class="decrease h-full bg-transparent outline-none cursor-pointer relative z-20 px-4"
@@ -126,8 +131,7 @@
         </div>
         <button
           type="submit"
-          id="sticky_add"
-          class="product-add flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary 2xl:min-w-[240px] min-w-[208px] h-[48px]"
+          class="product-add sticky_add flex items-center btn-main font-semibold justify-center py-[12px] px-[32px] duration-300 ease-in-out overflow-hidden group/btn-secondary btn-secondary 2xl:min-w-[240px] min-w-[208px] h-[48px]"
         >
           <span class="overlay"></span>
           <span class="btn-text">
@@ -143,3 +147,4 @@
   {% endform %}
 </product-sticky-bar>
 
+<script src="{{ 'product-sticky-bar.js' | asset_url }}" defer type="module"></script>

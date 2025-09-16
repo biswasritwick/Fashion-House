@@ -1,15 +1,25 @@
+{% comment %} Global JS {% endcomment %}
+<script type="importmap">
+  {
+    "imports": {
+      "@theme/slideshow": "{{ 'slide-show.js' | asset_url }}",
+      "@theme/products": "{{ 'products.js' | asset_url }}",
+      "@theme/cart-drawer": "{{ 'cart-drawer.js' | asset_url }}",
+      "@theme/components": "{{ 'components.js' | asset_url }}",
+      "@theme/search-bar": "{{ 'search-bar.js' | asset_url }}",
+      "@theme/quickview": "{{ 'quickview.js' | asset_url }}"
+    }
+  }
+</script>
 
-
-
-<script src="{{ 'jquery-2.1.4.min.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'jquery-2.1.4.min.js' | asset_url }}" defer></script>
 <script src="{{ 'alpine.min.js' | asset_url }}" defer></script>
 <script src="{{ 'swiper.js' | asset_url }}" defer></script>
 <script src="{{ 'url-parse.min.js' | asset_url }}" defer></script>
 <script src="{{ 'global.js' | asset_url }}" defer></script>
-<script src="{{ 'quickview.js' | asset_url }}" defer></script>
 
-<script src="{{ 'slide-show.js' | asset_url }}" type="module"></script>
+<script src="{{ 'quickview.js' | asset_url }}" defer type="module"></script>
+<script src="{{ 'slide-show.js' | asset_url }}" defer type="module"></script>
 <script src="{{ 'products.js' | asset_url }}" defer="defer" type="module"></script>
 <script src="{{ 'components.js' | asset_url }}" defer type="module"></script>
-<script type="module" src="{{ 'product-sticky-bar.js' | asset_url }}"></script>
-<script src="{{ 'search-bar.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'search-bar.js' | asset_url }}" defer="defer" type="module"></script>

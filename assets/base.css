@@ -760,7 +760,7 @@ svg path {
 	stroke: var(--global-font-color) !important;
 }
 
-#product_sticky_main {
+.product_sticky_main {
 	transform: translateY(100%);
 	opacity: 0;
 	pointer-events: none;
@@ -769,14 +769,44 @@ svg path {
 	transition: 0.3s ease;
 }
 
-#product_sticky_main.sticky-active {
+.product_sticky_main *{
+	color: var(--body-background);
+}
+
+.product_sticky_main select{
+	background: none !important;
+	appearance: none;
+}
+
+.product_sticky_main select option{
+	background-color: var(--global-font-color) !important;
+	color: var(--body-background) !important;
+}
+
+.product_sticky_main .quantity_sticky .sticky_content{
+	background-color: rgba(255,255,255,0.1);
+}
+
+.product_sticky_main.minimize_sticky .close_sticky{
+	background: transparent !important;
+}
+
+.product_sticky_main.minimize_sticky .close_sticky svg path{
+  stroke: var(--body-background) !important;
+}
+
+.product_sticky_main .quantity_sticky svg path{
+	stroke: var(--body-background) !important;
+}
+
+.product_sticky_main.sticky-active {
 	transform: translateY(0);
 	opacity: 1;
 	pointer-events: all;
 	visibility: visible;
 }
 
-#product_sticky_main form {
+.product_sticky_main form {
 	transition: 0.5s ease;
 	transform-origin: bottom;
 	max-height: 200px;
@@ -784,14 +814,14 @@ svg path {
 	pointer-events: all;
 }
 
-#product_sticky_main.minimize_sticky form {
+.product_sticky_main.minimize_sticky form {
 	transform: translateY(-60px);
 	opacity: 0;
 	max-height: 0px;
 	pointer-events: none;
 }
 
-#product_sticky_main.minimize_sticky {
+.product_sticky_main.minimize_sticky {
 	overflow: hidden;
 	display: flex;
 	align-items: center;
@@ -799,7 +829,7 @@ svg path {
 	animation: hideSticky 0.7s ease 1 forwards;
 }
 
-#product_sticky_main.minimize_sticky .iconBox {
+.product_sticky_main.minimize_sticky .iconBox {
 	animation: hideIconBox 0.7s ease 1 forwards;
 }
 
@@ -858,11 +888,11 @@ svg path {
 	transition: 0.7s ease !important;
 }
 
-/* #product_sticky_main.minimize_sticky .close_dark{
+/* .product_sticky_main.minimize_sticky .close_dark{
 	background-color: transparent !important;
   } */
 
-.global-style2 #product_sticky_main.minimize_sticky {
+.global-style2 .product_sticky_main.minimize_sticky {
 	outline: 1px solid var(--body-background);
 }
 
@@ -1363,12 +1393,12 @@ header.header_full #search-bar .search-item-single .search_price * {
 }
 
 #quickView .quantity-counter .inner-wrapper:focus-within,
-#product_sticky_main .quantity-counter .inner-wrapper:focus-within {
+.product_sticky_main .quantity-counter .inner-wrapper:focus-within {
 	outline: 1px solid var(--body-background) !important;
 	outline-offset: 0px;
 }
 
-.global-style2 #product_sticky_main .varient-selector .form-radius:focus-within {
+.global-style2 .product_sticky_main .varient-selector .form-radius:focus-within {
 	outline: 1px solid var(--theme-secondary-color) !important;
 	outline-offset: 0px !important;
 }
