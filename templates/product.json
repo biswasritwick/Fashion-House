@@ -94,6 +94,27 @@
           "name": "Product Info",
           "settings": {}
         },
+        "button_group":{
+          "type":"group",
+          "settings":{
+            "flex_wrap":"wrap",
+            "gap":20,
+            "enable_padding":true,
+            "padding_bottom":24
+          },
+          "blocks":{
+            "question_button":{
+              "type":"_product-question-form"
+            },
+            "share":{
+              "type":"share-button",
+              "settings":{
+                "button_text":"Share"
+              }
+            }
+          },
+          "block_order":["question_button","share"]
+        },
         "more_like_this": {
           "type": "product-recommendation",
           "settings": {
@@ -208,6 +229,7 @@
         "buy-buttons",
         "features",
         "product_info",
+        "button_group",
         "more_like_this"
       ]
     },

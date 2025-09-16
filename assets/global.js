@@ -340,17 +340,18 @@ animationSection.forEach(section => {
 
 // Product Question Form
 
-let questionBtn = document.querySelector(".question_btn");
+let questionBtns = document.querySelectorAll(".question_button");
 
-if (questionBtn) {
-  let questionForm = document.querySelector(".question_form")
+if (questionBtns) {
+  questionBtns.forEach(btn=>{
+    let formId = btn.getAttribute("aria-controls")
+  let questionForm = document.querySelector(`#${formId}`)
   let questionClose = questionForm.querySelectorAll(".question_close")
-  questionBtn.addEventListener("click", (e) => {
+  btn.addEventListener("click", (e) => {
     questionForm.classList.add("modal_active")
   })
 
   questionClose.forEach(btn => {
-
     btn.addEventListener("click", (e) => {
       questionForm.classList.remove("modal_active")
     })
@@ -359,6 +360,7 @@ if (questionBtn) {
     if (e.key == "Escape") {
       questionForm.classList.remove("modal_active")
     }
+  })
   })
 }
 

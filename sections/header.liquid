@@ -331,7 +331,7 @@
   {% endif %}
 
   .icon path {
-    fill: #000 !important;
+    fill: var(--global-font-color) !important;
   }
   .modal-body * {
     color: var(--header-content)
@@ -595,7 +595,6 @@
     <div
       class="nav-main xl:bg-transparent flex-row xl:h-auto flex items-center justify-end"
       id="nav_mobile"
-      x-data="{mobileMenuOpen: false, searchBarOpen: false}"
     >
       <div
         class="w-full h-full fixed left-0 top-0 pointer-events-none invisible pt-[120px] sm:pt-[140px] xl:pt-20 flex flex-col justify-between overflow-hidden duration-300 ease-in-out"

@@ -1,0 +1,16 @@
+<div id="{{ block.id }}">
+    {% assign id = block.id | append: '-question-form' %}
+    <button class="question_button flex items-center gap-2 hover-link" type="button" aria-controls="{{ id }}">
+      {% render 'icon-question', class:"stroke" %}
+      <span>Ask a Question</span>
+    </button>
+    {% render 'question_form', id: id %}
+</div>
+
+{% schema %}
+{
+    "name": "t:sections.new-main-product.settings.question_form.label",
+    "settings": [
+        ]
+}
+{% endschema %}

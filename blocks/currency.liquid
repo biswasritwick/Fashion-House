@@ -59,11 +59,11 @@
 {% endschema %}
 
 <script defer>
-  let form = document.querySelector('#{{ block.id }} form');
-  if (form) {
-    let select = form.querySelector('select');
+  const currencyForm = document.querySelector('#{{ block.id }} form');
+  if (currencyForm) {
+    let select = currencyForm.querySelector('select');
     select.addEventListener('change', (e) => {
-      form.submit();
+      currencyForm.submit();
     });
   }
 </script>

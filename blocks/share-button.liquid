@@ -3,10 +3,9 @@
  data-share-url="{{ block.settings.share_url }}"
  data-button-text="{{ block.settings.button_text }}"
  >
-  <button type="button" class="share-button">
-    {% render 'share-icon', class: 'share-icon-svg' %}
-    {% render 'hover-link', src: 'Share', class: ' ' %}
-    <span class="btn-underline"></span>
+  <button type="button" class="share-button flex items-center gap-2">
+    {% render 'icon-share-btn' %}
+    {% render 'hover-link', src: 'Share' %}
   </button>
 </share-button>
 
