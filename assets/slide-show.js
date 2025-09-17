@@ -37,7 +37,7 @@ class SlideShow extends HTMLElement {
   connectedCallback () {
     const { signal } = this.#controller
     this.#zoomEnabled = this.dataset.zoomEnabled === 'true'
-    this.#loader = this.querySelector(".loader__swiper-div")
+    this.#loader = this.querySelector(":scope > .loader__swiper-div")
     this.#slides = this.querySelectorAll('.swiper-wrapper > *')
     this.id = this.querySelector(".swiper").getAttribute("id")
     this.enableThumbs = this.dataset.thumbs || false
@@ -45,17 +45,22 @@ class SlideShow extends HTMLElement {
     this.sliderDirection = this.dataset.direction
     this.#initSwiper()
     window.addEventListener('resize', this.#handleResize, { signal })
-
+    
     this.addEventListener('mouseenter', () =>
       this.swiperInstance?.autoplay?.stop?.()
     )
+
+    if(this.sliderDirection != "vertical"){
     this.addEventListener('mouseleave', () =>
       this.swiperInstance?.autoplay?.start?.()
     )
+    }else{
+      this.swiperInstance?.autoplay?.stop?.()
+    }
 
     // Circle SVG Animation
     this.#circle = this.querySelector('.circle-svg__circle-1')
-    if (this.#circle) this.#startCircleAnimation()
+    if (this.#circle && this.dataset.autoplay === 'true') this.#startCircleAnimation()
 
     // Inject transition style for smooth zoom (only once)
     if (!document.getElementById('slide-show-zoom-style')) {
@@ -91,7 +96,9 @@ class SlideShow extends HTMLElement {
   }
 
   #hideLoader () {
-    if (this.#loader) this.#loader.classList.add("hide_loader")
+    if (this.#loader) {
+      this.#loader.classList.add("hide_loader")
+    }
   }
 
   #initSwiper () {
@@ -106,7 +113,7 @@ class SlideShow extends HTMLElement {
       return
     }
     const paginationType = this.dataset.paginationType || 'bullets'
-
+    
     const swiperOptions = {
       // vertical hero must not loop so that edges can release page scroll
       loop: this.sliderDirection === "vertical" ? false : (this.dataset.loop === 'true'),
@@ -115,7 +122,7 @@ class SlideShow extends HTMLElement {
       slidesPerView: this.dataset.slidesPerView || 1,
       direction: `${this.sliderDirection}`,
       autoplay:
-        this.dataset.autoplay === 'true'
+        this.dataset.autoplay == 'true'
           ? {
               delay: parseInt(this.dataset.autoplayDelay || '4000'),
               disableOnInteraction: false

@@ -452,6 +452,21 @@ form label {
 	width: max-content;
 }
 
+/* Product Listing */
+
+.global-style1 .product-listing .section-header *{
+	font-size: var(--h2-font-size) !important;
+	line-height: 1;
+	margin-bottom: calc(var(--h2-font-size) / -2.2);
+	text-align: center;
+}
+
+@media screen and (min-width:640px){
+.global-style1 .product-listing .swiper .swiper-wrapper > *:nth-child(even){
+	margin-top: 100px !important;
+}
+}
+
 .product-single-div>* {
 	margin-bottom: 24px;
 }
@@ -741,6 +756,12 @@ header.header_container {
 	margin: 40px auto;
 }
 
+@media screen and (max-width:1279px){
+	header .header_list{
+		max-height: calc(100vh - 80px - 170px);
+	}
+}
+
 .nav_main>div {
 	flex: 1;
 }
@@ -765,6 +786,11 @@ header.header_container {
 	justify-content: center;
 	cursor: pointer;
 }
+
+.global-style1 .close_dark svg path{
+	stroke:var(--global-font-color) !important;
+}
+
 svg path {
 	stroke: var(--global-font-color);
 }
@@ -2319,18 +2345,11 @@ body.dark__mode .focal-after {
 }
 
 .global-style1 #quickView .radio_input:hover label:before {
-	border: 1px solid var(--body-background);
-	background-color: #525255;
-}
-
-.global-style1 #quickView .radio_input:hover label,
-.global-style1 #quickView .radio_input input:hover~label .val {
-	color: var(--body-background) !important;
+	border: 1px solid var(--theme-secondary-color);
 }
 
 .global-style1 #quickView .radio_input:focus label:before {
 	border: 1px solid var(--body-background);
-	background-color: #fff;
 }
 
 .global-style1 #quickView .radio_input:focus label,
@@ -2379,6 +2398,7 @@ body.dark__mode .focal-after {
 	top: 0;
 	width: 100%;
 	height: 100%;
+	border: 1px solid transparent;
 	border-radius: var(--variant-pill-radius);
 	overflow: hidden;
 }
@@ -2459,6 +2479,10 @@ body.dark__mode .focal-after {
 
 .swiper .swiper-pagination-bullet.swiper-pagination-bullet-active {
 	opacity: 1 !important;
+}
+
+.global-style1 .swiper-pagination-el{
+  gap: 0 !important;
 }
 
 .global-style1 .swiper .swiper-pagination-bullet {
@@ -3227,6 +3251,11 @@ svg.prev-arrow {
    transform: rotate(25deg);
 }
 
+.product-variant-option.product-color label.disabled:before{
+   width: 100%;
+   left: 0px;
+}
+
 .global-style2 .product-variant-option label.disabled:before{
 	background-color: var(--theme-secondary-color) !important;
 }
@@ -3235,19 +3264,24 @@ svg.prev-arrow {
 	background-color: var(--primary-color) !important;
 }
 
-.global-style2 .product-variant-option input:checked ~ label.disabled:before{
-    background-color: var(--global-font-color) !important;
+.product-variant-option input:checked ~ label.disabled:before{
+    background-color: var(--body-background) !important;
 }
 
 .product-variant-option:not(.hasStock){
 	opacity: .8;
 	pointer-events: none !important;
 	cursor: not-allowed !important;
+	input{
+		pointer-events: none !important;
+	}
 }
 
 .product-variant-option:not(.hasStock):not(.product-color) label{
-  background-color: var(--hidden-variant) !important;
+  background-color: transparent !important;
   border-color: var(--form-border-color) !important;
+  color: var(--form-border-color) !important;
+  pointer-events: none;
 }
 
 .product-variant-option.product-color:not(.hasStock) .label-inner{
@@ -3330,7 +3364,7 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 	background-color: #828282;
 }
 
-.product-variant-option:not(.product-color) input:hover~label {
+.product-variant-option:not(.product-color):not(.hasStock) input:hover ~ label {
 	border: var(--variant-pill-border-thickness) solid var(--global-font-color);
 }
 
@@ -3345,20 +3379,21 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 	border-color: var(--global-font-color);
 } */
 
-.global-style2 .product-variant-option label,
-.global-style2 .product-variant-option label {
-	background: var(--theme-primary-color) !important;
-	color: var(--body-background) !important;
+.product-variant-option label,
+.product-variant-option label {
+	background: transparent !important;
+	color: var(--form-label-color) !important;
+	border-color: var(--form-border-color) !important;
+}
+
+.product-variant-option:not(.product-color) input:hover ~ label {
 	border-color: var(--global-font-color) !important;
 }
 
-.global-style2 .product-variant-option:not(.product-color) input:hover ~ label {
-	border-color: var(--theme-secondary-color) !important;
-}
-
-.global-style2 .product-variant-option:not(.product-color) input:checked ~ label{
-   border-color: var(--theme-secondary-color) !important;
-   background: var(--theme-secondary-color) !important;
+.product-variant-option:not(.product-color) input:checked ~ label{
+   border-color: var(--body-background) !important;
+   background: var(--global-font-color) !important;
+   color: var(--body-background) !important;
 }
 
 .product-variant-option.product-color label:after{
@@ -4429,6 +4464,25 @@ textarea.field__input {
 	pointer-events: all !important;
 }
 
+.global-style1 .product-swiper .base-slider-controls .base-slider-controls-right{
+   top: 50%;
+   right: 0;
+   width: 100% !important;
+   display: flex !important;
+   align-items: center;
+   justify-content: space-between !important;
+   gap: 20px;
+   transform: translateY(-50%);
+   padding: 0 20px;
+   pointer-events: none !important;
+}
+
+.global-style1 .product-swiper .base-slider-controls .base-slider-controls-right > *{
+	left: auto !important;
+	right: auto !important;
+	pointer-events: all !important;
+}
+
 .product-swiper .base-slider-controls .base-slider-controls-right .swiper-button-prev,
 .product-swiper .base-slider-controls .base-slider-controls-right .swiper-button-next {
 	border: 2px solid var(--theme-primary-color);
@@ -4607,7 +4661,7 @@ product-card .product_item_main>form .variant-picker .single-product-options fie
 	top: 0;
 	height: 100%;
 	width: 100%;
-	background: var(--body-background);
+	background-color: var(--body-background);
 	pointer-events: none;
 	display: flex;
 	align-items: center;
@@ -4627,6 +4681,8 @@ product-card .product_item_main>form .variant-picker .single-product-options fie
 
 .loader__swiper-div.hide_loader {
 	opacity: 0;
+	visibility: hidden;
+	background-color: transparent !important;
 }
 
 .power_by_link a {
@@ -4646,7 +4702,15 @@ product-card .product_item_main>form .variant-picker .single-product-options fie
 	padding: 0px;
 }
 
+/* Slide Show */
 
+slide-show{
+	width: 100%;
+	display: block;
+	position: relative;
+	height: 100%;
+	max-height: 100%;
+}
 
 .base-slider-controls {
 	position: absolute;
@@ -4707,7 +4771,8 @@ product-card .product_item_main>form .variant-picker .single-product-options fie
 }
 
 .single_product_div .product-block-wrapper variant-picker .single_options fieldset[data-option='1'].option__field .product_options,
-.single_product_div .product-block-wrapper variant-picker .single_options fieldset[data-option='2'].option__field .product_options {
+.single_product_div .product-block-wrapper variant-picker .single_options fieldset[data-option='2'].option__field .product_options,
+.single_product_div .product-block-wrapper variant-picker .single_options fieldset[data-option='3'].option__field .product_options {
 	display: flex;
 	gap: 24px;
 	margin-top: 16px;
@@ -4976,12 +5041,12 @@ buy-buttons .loader-main{
 	background-color: var(--body-background);
 }
 
+
 .buy-buttons .button-wrap .product-add {
 	max-width: 740px;
-	border: 1.5px solid var(--primary-btn-text) !important;
+	background-color: var(--secondary-btn-bg);
 	border-radius: var(--button-radius);
-	color: var(--theme-primary-color);
-	background-color: transparent;
+	color: var(--secondary-btn-text);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -4991,12 +5056,21 @@ buy-buttons .loader-main{
 	height: 57px !important;
 }
 
+.global-style2 .buy-buttons .button-wrap .product-add{
+	background-color: transparent !important;
+	border: 1.5px solid var(--secondary-btn-bg) !important;
+}
+
 .buy-buttons .button-wrap .product-buy {
 	height: 48px;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	border-radius: var(--button-radius);
+
+	.btn-text{
+		color:var(--primary-btn-text);
+	}
 }
 
 .buy-buttons .button-wrap .product-buy .btn-bg {

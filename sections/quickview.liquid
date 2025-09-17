@@ -19,14 +19,7 @@
           border-color:{{ section.settings.content_color }} !important;
       }
     {% endif %}
-    {% if settings.theme_style=='style2' %}
-      #quickView .product_price span{
-        color: #fff !important;
-    }
-    .product-add .text{
-      text-transform: uppercase !important;
-    }
-    {% endif %}
+   
     #quickView svg path{
         fill:{{ section.settings.content_color }};
     }
@@ -34,13 +27,45 @@
       fill:transparent !important;
         stroke:{{ section.settings.content_color }};
     }
-    #quickView .radio_input label,#quickView .radio_input label{
-      color:{{ section.settings.content_color }};
+    #quickView .radio_input{
+      border:1px solid transparent !important;
+    }
+    #quickView .radio_input label,#quickView .radio_input label *{
+      color:{{ section.settings.bg_color }};
     }
     #quickView .radio_input label:before{
       background-color:{{ section.settings.hover_color }};
       opacity:0.2;
       transition: .3s ease;
+    }
+
+    #quickView .radio_input input:checked ~ label *{
+         color:{{ section.settings.bg_color }} !important;
+    }
+    #quickView .radio_input input:checked ~ label:before{
+         opacity:1;
+    }
+    
+    .global-style1 #quickView .close_dark svg path{
+      stroke:{{ section.settings.bg_color }} !important;
+    }
+
+
+    .global-style1 #quickView .close_dark{
+       background:{{ section.settings.content_color }} !important;
+    }
+
+    #quickView .product-add .hover-link:before{
+      background-color:{{ section.settings.content_color }};
+    }
+
+    #quickView .radio_input:hover,
+    #quickView .radio_input:has(input:hover){
+      border:1px solid {{ section.settings.hover_color }} !important;
+    }
+
+      #quickView .color_input.color-active:has(input:checked):before{
+     opacity:1;
     }
 
     #quickView .color_input.color-active:before{
@@ -54,36 +79,6 @@
     opacity:0;
     transition:.3s ease;
   }
-
-  #quickView .color_input.color-active:has(input:checked):before{
-    opacity:1;
-  }
-
-    #quickView .radio_input input:hover ~ label .val,#quickView .radio_input input:checked ~ label .val{
-         color:{{ section.settings.bg_color }} !important;
-    }
-    #quickView .radio_input input:hover ~ label:before,#quickView .radio_input input:checked ~ label:before{
-         opacity:1;
-    }
-    #quickView .product-add .hover-link:before{
-      background-color:{{ section.settings.content_color }};
-    }
-
-    /* Style 2 */
-
-    .global-style2 #quickView .radio_input input:hover ~ label:before{
-      background-color:{{ section.settings.hover_color }};
-      opacity:0.2;
-    }
-    .global-style2 #quickView .radio_input input:hover ~ label .val{
-      color:{{ section.settings.hover_color }} !important;
-    }
-    .global-style2 #quickView .radio_input input:hover ~ label:after{
-      border:1px solid var(--theme-secondary-color) !important;
-    }
-    .global-style2 #quickView .radio_input input:checked ~ label:before{
-      background-color:var(--theme-secondary-color) !important;
-    }
 {% endstyle %}
 
 <quick-view data-buttons=".quick_view_btn">

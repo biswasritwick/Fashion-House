@@ -1,83 +1,97 @@
 {%- style -%}
-        {% if block.settings.enable_columns == true %}
-      #shopify-block-{{ block.id }} {
-             grid-column: span {{ block.settings.block_columns }} / span {{ block.settings.block_columns }};
-            }
+      {% if block.settings.enable_columns == true %}
+    #shopify-block-{{ block.id }} {
+           grid-column: span {{ block.settings.block_columns }} / span {{ block.settings.block_columns }};
+          }
+          {% endif %}
+
+  #shopify-block-{{ block.id }} {
+      max-width: {{ block.settings.custom_width }}%;
+      position: {{ block.settings.position }} !important;
+        {% if block.settings.center_align == true %}
+        margin:0 auto;
+      {% endif %}
+      {% if block.settings.position == 'absolute' %}
+        top: {{ block.settings.top }};
+        bottom: {{ block.settings.bottom }};
+        left: {{ block.settings.left }};
+        right: {{ block.settings.right }};
+      {% endif %}
+    }
+
+    #{{ block.id }} .base-image-block__figure {
+      width: 100%;
+      height: 100%;
+      {% if block.settings.center_align == true %}
+        margin:0 auto;
+      {% endif %}
+     }
+     #{{ block.id }} img {
+      width: {{ block.settings.width }};
+      height: {{ block.settings.height }};
+      {% if block.settings.enable_custom_height == true %}
+         max-height: {{ block.settings.max_height }}px;
+        min-height: {{ block.settings.min_height }}px;
+      {% endif %}
+      object-fit: {{ block.settings.object_fit }};
+      object-position: {{ block.settings.object_postion }};
+     }
+      #{{ block.id }} img {
+        transition: all .3s ease-in-out;
+        {% if block.settings.rounded_corner == true %}
+              border-top-right-radius:{{ block.settings.top_left }}%;
+              border-top-left-radius:{{ block.settings.top_right }}%;
+              border-bottom-right-radius:{{ block.settings.bottom_right }}%;
+              border-bottom-left-radius:{{ block.settings.bottom_left }}%;
+          {% endif %}
+     }
+       #{{ block.id }} img:hover {
+            {% if block.settings.hover_effect == "arch" %}
+              border-top-right-radius:50%;
+              border-top-left-radius:50%;
+            {% elsif block.settings.hover_effect == "zoom" %}
+              transform: scale(1.1);
+            {% elsif block.settings.hover_effect == "circle" %}
+               border-radius: 20%;
+            {% elsif block.settings.hover_effect == "circle_color" %}
+              border-radius: 20%;
+              filter: grayscale(100%);
+            {% elsif block.settings.hover_effect == "circle_blur" %}
+              border-radius: 20%;
+              filter: blur(6px);
             {% endif %}
 
-    #shopify-block-{{ block.id }} {
-        max-width: {{ block.settings.custom_width }}%;
-        position: {{ block.settings.position }} !important;
-          {% if block.settings.center_align == true %}
-          margin:0 auto;
-        {% endif %}
-        {% if block.settings.position == 'absolute' %}
-          top: {{ block.settings.top }};
-          bottom: {{ block.settings.bottom }};
-          left: {{ block.settings.left }};
-          right: {{ block.settings.right }};
-        {% endif %}
       }
 
-      #{{ block.id }} .base-image-block__figure {
-        width: 100%;
-        height: 100%;
-        {% if block.settings.center_align == true %}
-          margin:0 auto;
-        {% endif %}
-       }
-       #{{ block.id }} img {
-        width: {{ block.settings.width }};
-        height: {{ block.settings.height }};
-        {% if block.settings.enable_custom_height == true %}
-           max-height: {{ block.settings.max_height }}px;
-          min-height: {{ block.settings.min_height }}px;
-        {% endif %}
-        object-fit: {{ block.settings.object_fit }};
-        object-position: {{ block.settings.object_postion }};
-       }
-        #{{ block.id }} img {
-          transition: all .3s ease-in-out;
-          {% if block.settings.rounded_corner == true %}
-                border-top-right-radius:{{block.settings.top_left}}%;
-                border-top-left-radius:{{block.settings.top_left}}%;
-                border-bottom-right-radius:{{block.settings.bottom_right}}%;
-                border-bottom-left-radius:{{block.settings.bottom_left}}%;
+      {% if block.settings.enable_tablet_settings == true %}
+        @media screen and (max-width: 1024px){
+           #shopify-block-{{ block.id }} {
+              grid-column: span {{ block.settings.tablet_block_columns }} / span {{ block.settings.tablet_block_columns }};
+               max-width: {{ block.settings.tablet_custom_width }}%;
+            }
+
+            {% if block.settings.enable_custom_height == true %}
+            #{{ block.id }} img{
+              max-height: {{ block.settings.tablet_max_height }}px;
+              }
             {% endif %}
-       }
-         #{{ block.id }} img:hover {
-              {% if block.settings.hover_effect == "arch" %}
-                border-top-right-radius:50%;
-                border-top-left-radius:50%;
-              {% elsif block.settings.hover_effect == "zoom" %}
-                transform: scale(1.1);
-              {% elsif block.settings.hover_effect == "carcul" %}
-                 border-radius: 240px;
-              {% elsif block.settings.hover_effect == "carcul_color" %}
-                border-radius: 240px;
-                filter: grayscale(100%);
-              {% elsif block.settings.hover_effect == "carcul_blur" %}
-                border-radius: 240px;
-                filter: blur(5px);
-              {% endif %}
-
         }
+        {% endif %}
 
-        {% if block.settings.enable_tablet_settings == true %}
-          @media screen and (max-width: 1024px){
-             #shopify-block-{{ block.id }} {
-                grid-column: span {{ block.settings.tablet_block_columns }} / span {{ block.settings.tablet_block_columns }};
-              }
-          }
-          {% endif %}
+      {% if block.settings.enable_mobile_settings == true %}
+        @media screen and (max-width: 768px){
+           #shopify-block-{{ block.id }} {
+              grid-column: span {{ block.settings.mobile_block_columns }} / span {{ block.settings.mobile_block_columns }};
+              max-width: {{ block.settings.mobile_custom_width }}%;
+            }
 
-        {% if block.settings.enable_mobile_settings == true %}
-          @media screen and (max-width: 768px){
-             #shopify-block-{{ block.id }} {
-                grid-column: span {{ block.settings.mobile_block_columns }} / span {{ block.settings.mobile_block_columns }};
+             {% if block.settings.enable_custom_height == true %}
+            #{{ block.id }} img{
+              max-height: {{ block.settings.mobile_max_height }}px;
               }
-          }
-          {% endif %}
+            {% endif %}
+        }
+        {% endif %}
 {%- endstyle -%}
 
 {% if block.settings.enabe_href == true %}
@@ -340,9 +354,9 @@
         { "value": "none", "label": "t:blocks.image.settings.hover_effect.options.none" },
         { "value": "zoom", "label": "t:blocks.image.settings.hover_effect.options.zoom" },
         { "value": "arch", "label": "t:blocks.image.settings.hover_effect.options.arch" },
-        { "value": "carcul", "label": "t:blocks.image.settings.hover_effect.options.carcul" },
-        { "value": "carcul_color", "label": "t:blocks.image.settings.hover_effect.options.carcul_color" },
-        { "value": "carcul_blur", "label": "t:blocks.image.settings.hover_effect.options.carcul_blur" }
+        { "value": "circle", "label": "t:blocks.image.settings.hover_effect.options.circle" },
+        { "value": "circle_color", "label": "t:blocks.image.settings.hover_effect.options.circle_color" },
+        { "value": "circle_blur", "label": "t:blocks.image.settings.hover_effect.options.circle_blur" }
       ]
     },
     {
@@ -429,6 +443,25 @@
       "visible_if": "{{ block.settings.enable_tablet_settings == true }}"
     },
     {
+      "type": "range",
+      "id": "tablet_custom_width",
+      "label": "t:blocks.image.settings.custom_width.tablet",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "tablet_max_height",
+      "label": "t:blocks.image.settings.max_height.tablet",
+      "default": 500,
+      "min": 0,
+      "max": 1400,
+      "step": 20,
+      "visible_if": "{{ block.settings.enable_custom_height == true and block.settings.enable_tablet_settings == true }}"
+    },
+    {
       "type": "checkbox",
       "id": "enable_mobile_settings",
       "label": "t:blocks.image.settings.enable_mobile_settings.label",
@@ -438,12 +471,30 @@
       "type": "range",
       "id": "mobile_block_columns",
       "label": "t:blocks.image.settings.mobile_block_columns.label",
-
       "max": 12,
       "min": 1,
       "default": 12,
       "step": 1,
       "visible_if": "{{ block.settings.enable_mobile_settings == true }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_custom_width",
+      "label": "t:blocks.image.settings.custom_width.mobile",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "mobile_max_height",
+      "label": "t:blocks.image.settings.max_height.mobile",
+      "default": 400,
+      "min": 0,
+      "max": 1400,
+      "step": 20,
+      "visible_if": "{{ block.settings.enable_custom_height == true and block.settings.enable_mobile_settings == true }}"
     }
   ],
   "presets": [

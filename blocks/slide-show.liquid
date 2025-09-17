@@ -19,6 +19,11 @@
      #shopify-block-{{ block.id }}{
        width:100% !important;
      }
+     
+     #{{ block.id }} .swiper__main{
+      padding-top:{{ block.settings.padding_top }}px !important;
+      padding-bottom:{{ block.settings.padding_bottom }}px !important;
+     }
 
      #{{ block.id }} .swiper-slide > *{
        min-height: {% case block.settings.slider_height %}{% when 'none' %}0px{% when 'small' %}320px{% when 'medium' %}500px{% when 'large' %}650px{% when 'xl' %}720px{% when 'full' %}100vh{% else %}500px{% endcase %} !important;
@@ -63,13 +68,13 @@
         color: var(--{{ block.id }}-swiper-accent);
    }
 
-       #{{ block.id }} .swiper-button-prev, #{{ block.id }} .swiper-button-next{
+       #{{ block.id }} .swiper-button-prev .btn-swiper, #{{ block.id }} .swiper-button-next .btn-swiper{
          border:1px solid var(--{{ block.id }}-swiper-color);
        }
         #{{ block.id }} .swiper-button-prev:after, #{{ block.id }} .swiper-button-next:after{
          color:var(--{{ block.id }}-swiper-color);
        }
-       #{{ block.id }} .swiper-button-next:hover, #{{ block.id }} .swiper-button-prev:hover{
+       #{{ block.id }} .swiper-button-next:hover .btn-swiper, #{{ block.id }} .swiper-button-prev:hover .btn-swiper{
       background: var(--{{ block.id }}-swiper-color);
        }
        {% endif %}
@@ -103,6 +108,10 @@
       "id": "slider_height",
       "options": [
         {
+          "value": "none",
+          "label": "t:blocks.slide-show.settings.slider_height.options.none"
+        },
+        {
           "value": "small",
           "label": "t:blocks.slide-show.settings.slider_height.options.small"
         },
@@ -131,11 +140,29 @@
       "id": "margin_bottom",
       "default": 60,
       "label": "t:blocks.slide-show.settings.margin_bottom.label",
-      "info": "t:blocks.slide-show.settings.margin_bottom.info",
-
       "max": 120,
       "min": 0,
       "step": 10,
+      "unit": "px"
+    },
+      {
+      "type": "range",
+      "id": "padding_top",
+      "default": 0,
+      "label": "t:blocks.slide-show.settings.padding_top.label",
+      "max": 140,
+      "min": 0,
+      "step": 2,
+      "unit": "px"
+    },
+      {
+      "type": "range",
+      "id": "padding_bottom",
+      "default": 0,
+      "label": "t:blocks.slide-show.settings.padding_bottom.label",
+      "max": 140,
+      "min": 0,
+      "step": 2,
       "unit": "px"
     },
     {
@@ -326,7 +353,7 @@
       "type": "checkbox",
       "id": "show_slider_loader",
       "label": "t:blocks.slide-show.settings.show_slider_loader.label",
-      "default": true
+      "default": false
     },
     {
       "type": "color",
@@ -352,7 +379,7 @@
       "type": "select",
       "id": "slider_pagination_type",
       "label": "t:blocks.slide-show.settings.slider_pagination_type.label",
-      "default": "fraction",
+      "default": "bullets",
       "options": [
         {
           "value": "bullets",

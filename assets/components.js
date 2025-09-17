@@ -20,6 +20,7 @@ export class Video extends HTMLElement {
   }
 
   connectedCallback() {
+    if(!this.video) return;
     // Hide controls initially
     if (this.controlsWrapper) {
       this.controlsWrapper.style.display = "none";
@@ -30,6 +31,8 @@ export class Video extends HTMLElement {
     } else {
       this.togglePlay();
     }
+    
+    
 
     // Video events
     this.video.addEventListener("timeupdate", this.updateProgress);

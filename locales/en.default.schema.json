@@ -1522,9 +1522,9 @@
           "options": {
             "arch": "Grey on Hover",
             "zoom": "Zoom",
-            "carcul": "Circle Radius",
-            "carcul_color": "Circle Grey",
-            "carcul_blur": "Circle Blur"
+            "circle": "Circle Radius",
+            "circle_color": "Circle Grey",
+            "circle_blur": "Circle Blur"
           }
         }
       }
@@ -2132,7 +2132,7 @@
             "inline-block": "Inline Block",
             "block": "Block"
           }
-        },
+        },     
         "content-width": {
           "label": "Content Width",
           "options": {
@@ -2142,6 +2142,12 @@
         },
         "max_width": {
           "label": "Max Width"
+        },
+        "flex": {
+          "label": "Flex value",
+          "tablet": "Tablet flex value",
+          "mobile": "Mobile flex value",
+          "info":"Enter custom css for flex value of this element"
         },
         "height": {
           "label": "Height",
@@ -2659,7 +2665,9 @@
           }
         },
         "custom_width": {
-          "label": "Custom Width (%)"
+          "label": "Custom Width (%)",
+          "tablet":"Tablet Custom Width(%)",
+          "mobile":"Mobile Custom Width(%)"
         },
         "height": {
           "label": "Height",
@@ -2673,7 +2681,9 @@
           "label": "Enable Custom Height"
         },
         "max_height": {
-          "label": "Max Height"
+          "label": "Max Height",
+          "tablet":"Tablet Max Height",
+          "mobile":"Mobile Max Height"
         },
         "min_height": {
           "label": "Min Height"
@@ -2748,9 +2758,9 @@
             "none": "None",
             "zoom": "Zoom",
             "arch": "arch",
-            "carcul": "Carcul",
-            "carcul_color": "Carcul With Color Effect",
-            "carcul_blur": "Carcul With Color Blur"
+            "circle": "circle",
+            "circle_color": "circle With Color Effect",
+            "circle_blur": "circle With Color Blur"
           }
         },
         "rounded_corner": {
@@ -3948,6 +3958,7 @@
         "slider_height": {
           "label": "Slider Height",
           "options": {
+             "none": "None (0px)",
             "small": "Small (240px)",
             "medium": "Medium (480px)",
             "large": "Large (620px)",
@@ -3957,7 +3968,12 @@
         },
         "margin_bottom": {
           "label": "Margin Bottom",
-          "info": "Margin Bottom"
+        },
+        "padding_top": {
+          "label": "Padding top",
+        },
+        "padding_bottom": {
+          "label": "Padding bottom",
         },
         "defult_btn_style": {
           "label": "Default Btn Style",
