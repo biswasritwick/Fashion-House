@@ -52,6 +52,10 @@
     visibility: visible;
     transform: translateY(0);
   }
+  #{{ block.id }} .collection_image_title .card-title{
+    font-size: {{ block.settings.font_size }} !important;
+    
+  }
 {% endstyle %}
 
 {% liquid
@@ -151,6 +155,42 @@
       "id": "enable_image_content",
       "label": "t:blocks.collection-image.settings.enable_image_content.label",
       "default": true
+    },
+        {
+      "type": "select",
+      "id": "font_size",
+      "label": "t:blocks.text.settings.font_size.options.h1",
+      "default": "var(--h6-font-size)",
+      "options": [
+        {
+          "value": "var(--h1-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h1"
+        },
+        {
+          "value": "var(--h2-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h2"
+        },
+        {
+          "value": "var(--h3-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h3"
+        },
+        {
+          "value": "var(--h4-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h4"
+        },
+        {
+          "value": "var(--h5-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h5"
+        },
+        {
+          "value": "var(--h6-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h6"
+        },
+        {
+          "value": "var(--p-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.paragraph"
+        }
+      ]
     },
     {
       "type": "checkbox",

@@ -1,65 +1,76 @@
 {% style %}
-#{{ section.id }}{
-  --blog-content:{{ section.settings.content_color }};
-  --blog-content-opacity:{{ section.settings.content_color | color_modify: 'alpha', 0.5 }};
-}
-
-body.dark__mode #{{ section.id }}{
-  --blog-content:#fff;
-  --blog-content-opacity:rgba(255,255,255,.5);
-}
-
-  .blog.swiper-button-next {
-    left: 80px;
-  }
-  .card-list .article_card_main:hover .article_card_image img{
-    filter: grayscale(1);
+  #{{ section.id }}{
+    --blog-content:{{ section.settings.content_color }};
+    --blog-content-opacity:{{ section.settings.content_color | color_modify: 'alpha', 0.5 }};
   }
 
-  #{{ section.id }} *{
-    color:var(--blog-content) !important;
+  body.dark__mode #{{ section.id }}{
+    --blog-content:#fff;
+    --blog-content-opacity:rgba(255,255,255,.5);
   }
 
-  #{{ section.id }} .blog-title{
-    color:var(--blog-content) !important;
-  }
-
-  #{{ section.id }} .article_card_main{
-    border-color:var(--blog-content-opacity) !important;
-    transition: .3s ease;
-  }
-
-  #{{ section.id }} .article_card_main:hover{
-    outline-color:var(--blog-content) !important;
-  }
-
-  @media only screen and (min-width: 1200px){
-    {% if section.settings.post_row_limit != 1 %}
-    .card-box .card-list:nth-child(even){
-      margin-top: 80px;
+    .blog.swiper-button-next {
+      left: 80px;
     }
+    .card-list .article_card_main:hover .article_card_image img{
+      filter: grayscale(1);
+    }
+
+    #{{ section.id }} *{
+      color:var(--blog-content) !important;
+    }
+
+    #{{ section.id }} .blog-title{
+      color:var(--blog-content) !important;
+    }
+
+    #{{ section.id }} .article_card_main{
+      border-color:var(--blog-content-opacity) !important;
+      transition: .3s ease;
+    }
+
+    #{{ section.id }} .article_card_main:hover{
+      outline-color:var(--blog-content) !important;
+    }
+
+    @media only screen and (min-width: 1200px){
+      {% if section.settings.post_row_limit != 1 %}
+      .card-box .card-list:nth-child(even){
+        margin-top: 80px;
+      }
+      {% endif %}
+    }
+
+    {% if section.settings.theme_style == 'style2' %}
+      @media only screen and (max-width: 1280px){
+        .{{ section.id }} .section-title h3{
+        margin-bottom: 0.5rem !important;
+        }
+      }
     {% endif %}
-  }
 
-  {% if settings.theme_style == 'style2' %}
-    @media only screen and (max-width: 1280px){
-      .{{ section.id }} .section-title h3{
-      margin-bottom: 0.5rem !important;
+    @media only screen and (max-width: 980px){
+      #home-blog{
+        margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
+        margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
+        }
       }
-    }
-  {% endif %}
+    .article_card_main:hover{
+      box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
+      outline: 1px solid var(--global-font-color) ;
 
-  @media only screen and (max-width: 980px){
-    #home-blog{
-      margin-top: {{ section.settings.section_margin_top | divided_by: 2 }}px !important;
-      margin-bottom: {{ section.settings.section_margin_bottom | divided_by: 2 }}px !important;
-      }
     }
-  .article_card_main:hover{
-    box-shadow: var(--blog-card-shadow-horizontal) var(--blog-card-shadow-vertical) var(--blog-card-shadow-blur) rgba(163, 163, 163,calc(var(--blog-card-shadow-opacity)/10));
-    outline: 1px solid var(--global-font-color) ;
+    #{{ section.id }} .home_blog_left{
 
+      font-size: {{ section.settings.font_size }};
+    }
+    {%- if section.settings.theme_style == 'style1' -%}
+       @media only screen and (min-width: 1280px){
+      #{{ section.id }} .card-box>:nth-child(even) {
+      margin-top: 40px;
+    }
   }
+    {%- endif -%}
 {% endstyle %}
 <section
   id="{{ section.id }}"
@@ -70,28 +81,21 @@ body.dark__mode #{{ section.id }}{
     {% if blog != blank %}
       <div class="relative product-grid-view-inner">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
-        <div class="flex-container grid grid-cols-12">
-          <div class="{% if settings.theme_style == 'style2' %} xl:order-2 order-none {% endif %}  2xl:col-span-6 xl:col-span-5 col-span-12 mt-10 mb-2 relative flex xl:justify-start justify-center">
-            <div class="w-full home_blog_left xl:pr-5 sticky lg:top-[60px] left-0 h-fit {% if settings.theme_style == 'style2' %} flex items-end flex-col justify-between {% endif %}">
+        <div class="flex-container grid grid-cols-12 pl-5 pr-5">
+          <div class="{% if section.settings.theme_style == 'style2' %} xl:order-2 order-none {% else %} xl:order-2 order-1 xl:pl-10 xl:pr-0 pr-5 pl-5 xl:sticky xl:top-1/4 {% endif %}  2xl:col-span-6 xl:col-span-5 col-span-12 mt-10 mb-2 relative flex xl:justify-start justify-center">
+            <div class="w-full home_blog_left xl:pr-5  left-0 h-fit {% if section.settings.theme_style == 'style2' %} flex items-end flex-col justify-between {% endif %}">
               <h3
-                class="!text-4xl xl:!text-7xl mb-5 blog-title !leading-normal lg:max-w-full max-w-xl xl:text-left text-center lg:mx-0 mx-auto {% if settings.theme_style == 'style2' %} xl:w-[80%] {% endif %}"               
+                class=" mb-5 blog-title !leading-normal lg:max-w-full max-w-xl xl:text-left text-center lg:mx-0 mx-auto {% if section.settings.theme_style == 'style2' %} xl:w-[80%] {% endif %}"
               >
                 {{ section.settings.section_title }}
               </h3>
             </div>
           </div>
-          <div class="2xl:col-span-6 xl:col-span-7 col-span-12">
+          <div class="2xl:col-span-6 xl:col-span-7 col-span-12 {% if section.settings.theme_style == 'style2' %} xl:order-1 order-none {% else %} xl:order-1 order-2  {% endif %} ">
             {% paginate blog.articles by section.settings.item_limit %}
-              <ul class="card-box grid gap-5 {% if item_number == 1 %} grid-cols-1 {% elsif item_number == 2 %} md:grid-cols-2 grid-cols-1 {% elsif item_number == 3 %} xl:grid-cols-3 lg:grid-cols-2 grid-cols-1 {% endif %}">
+              <ul class="card-box grid gap-5{% if section.settings.theme_style == 'style2' %} {% if item_number == 1 %} grid-cols-1 {% elsif item_number == 2 %} md:grid-cols-2 grid-cols-1 {% elsif item_number == 3 %} xl:grid-cols-3 lg:grid-cols-2 grid-cols-1 {% endif %} {% else %} md:grid-cols-2 grid-cols-1 {% endif %}">
                 {% for article in blog.articles %}
-                  <li class="card-list">
-                    {%- render 'article-card',
-                      article: article,
-                      show_date: section.settings.show_date,
-                      show_author: section.settings.show_author,
-                      class: 'article-card'
-                    %}
-                  </li>
+                  {% content_for 'block', type: 'blog-card', id: 'blog-card', closest.article: article %}
                 {% endfor %}
               </ul>
               <div class="w-full">
@@ -110,6 +114,9 @@ body.dark__mode #{{ section.id }}{
 {% schema %}
 {
   "name": "t:sections.main-blog.name",
+  "enabled_on": {
+    "templates": ["blog"]
+  },
   "settings": [
     {
       "type": "range",
@@ -119,6 +126,30 @@ body.dark__mode #{{ section.id }}{
       "step": 10,
       "default": 0,
       "label": "t:sections.main-blog.settings.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "theme_style",
+      "label": "t:sections.main-blog.settings.theme_style.label",
+      "default": "style1",
+      "options": [
+        {
+          "value": "style1",
+          "label": "t:sections.main-blog.settings.theme_style.options.style1"
+
+        },
+        {
+          "value": "style2",
+          "label": "t:sections.main-blog.settings.theme_style.options.style2"
+
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "t:blocks.blog-card.settings.border_color.label",
+      "default": "#fff"
     },
     {
       "type": "range",
@@ -134,6 +165,42 @@ body.dark__mode #{{ section.id }}{
       "id": "background_color",
       "label": "t:sections.main-blog.settings.background_color.label",
       "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "t:blocks.text.settings.font_size.options.h1",
+      "default": "var(--h3-font-size)",
+      "options": [
+        {
+          "value": "var(--h1-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h1"
+        },
+        {
+          "value": "var(--h2-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h2"
+        },
+        {
+          "value": "var(--h3-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h3"
+        },
+        {
+          "value": "var(--h4-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h4"
+        },
+        {
+          "value": "var(--h5-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h5"
+        },
+        {
+          "value": "var(--h6-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.h6"
+        },
+        {
+          "value": "var(--p-font-size)",
+          "label": "t:blocks.text.settings.font_size.options.paragraph"
+        }
+      ]
     },
     {
       "type": "checkbox",
@@ -154,7 +221,8 @@ body.dark__mode #{{ section.id }}{
       "min": 1,
       "max": 3,
       "step": 1,
-      "default": 3
+      "default": 3,
+      "visible_if": "{{ section.settings.theme_style == 'style2' }}"
     },
     {
       "type": "header",
@@ -166,7 +234,7 @@ body.dark__mode #{{ section.id }}{
       "min": 2,
       "max": 12,
       "step": 1,
-      "default": 9,
+      "default": 6,
       "label": "t:sections.main-blog.settings.item_limit.label"
     },
     {
@@ -177,7 +245,7 @@ body.dark__mode #{{ section.id }}{
       "type": "text",
       "id": "section_title",
       "label": "t:sections.main-blog.settings.section_title.label",
-      "info": "t:section.home-blog.settings.sticky_content.info",
+      "info": "t:sections.main-blog.settings.section_title.info",
       "default": "Read what excites you more, visit our blog"
     },
     {
