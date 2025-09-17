@@ -13,8 +13,8 @@
     }
 {% endstyle %}
 
-<button type="button" id="{{ block.id }}" class="go_to_top flex items-center gap-3" {{ block.shopify_attributes }}>
-  <p>{{ 'footer.back_to_top' | t }}</p>
+<button type="button" id="{{ block.id }}" class="go_to_top flex items-center gap-3 " {{ block.shopify_attributes }}>
+  <p class="!capitalize">{{ 'footer.back_to_top' | t }}</p>
   {% render 'icon-chevron-right', class: 'z-20 -rotate-90 ease-in-out duration-200 stroke w-5 h-5' %}
 </button>
 
