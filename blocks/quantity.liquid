@@ -16,7 +16,7 @@
 {% endstyle %}
 
 <quantity-picker class="quantity-wrapper" id="{{ block.id }}" {{ block.shopify_attributes }}>
-  <label>{{ 'product-template-one.quantity' | t }}</label>
+  <label class="font-semibold">{{ 'product-template-one.quantity' | t }}:</label>
   {%
     render 'quantity-picker',
     max: product.selected_or_first_available_variant.inventory_quantity,

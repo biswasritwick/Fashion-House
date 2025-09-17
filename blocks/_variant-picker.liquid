@@ -57,9 +57,9 @@
                 class="option__field {% if selected_option == current_option and enable_selected_option == true %}active_option{% endif %}"
               >
                 <legend data-title="{{ option.name }}">
-                  <span>
+                  <span class="font-semibold">
                     {{ 'product-template-one.product_option' | t }}
-                    {{ option.name }}
+                    {{ option.name }}:
                   </span>
                   {% if option.name == 'Size' and product.collections[0].metafields.custom.size_chart.value != blank %}
                     {% assign size_chart_page = product.collections[0].metafields.custom.size_chart.value %}
