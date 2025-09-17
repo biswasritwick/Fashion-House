@@ -8,6 +8,11 @@
     fill: transparent !important;
    stroke: {{  block.settings.icon_color }} !important;
   }
+     #{{ block.id }} svg:hover path,
+     #{{ block.id }} svg:hover rect{
+
+    stroke: var(--theme-secondary-color) !important;
+  }
 {%- endstyle -%}
 
 <div id="{{ block.id }}" class="social-info social_menu">
@@ -119,7 +124,7 @@
       "type": "color",
       "id": "icon_color",
       "label": "t:blocks.social-menu.settings.icon_color.label",
-      "default":"#FFFFFF"
+      "default": "#FFFFFF"
     }
   ],
   "presets": [

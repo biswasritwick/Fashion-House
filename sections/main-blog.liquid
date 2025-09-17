@@ -82,8 +82,8 @@
       <div class="relative product-grid-view-inner">
         {% assign item_number = section.settings.post_row_limit | plus: 0 %}
         <div class="flex-container grid grid-cols-12 pl-5 pr-5">
-          <div class="{% if section.settings.theme_style == 'style2' %} xl:order-2 order-none {% else %} xl:order-2 order-1 xl:pl-10 xl:pr-0 pr-5 pl-5 xl:sticky xl:top-1/4 {% endif %}  2xl:col-span-6 xl:col-span-5 col-span-12 mt-10 mb-2 relative flex xl:justify-start justify-center">
-            <div class="w-full home_blog_left xl:pr-5  left-0 h-fit {% if section.settings.theme_style == 'style2' %} flex items-end flex-col justify-between {% endif %}">
+          <div class="{% if section.settings.theme_style == 'style2' %} xl:order-2 order-none {% else %} xl:order-2 order-1 xl:pl-10 xl:pr-0 pr-5 pl-5 {% endif %}  2xl:col-span-6 xl:col-span-5 col-span-12 mt-10 mb-2 relative flex xl:justify-start justify-center h-full">
+            <div class="w-full home_blog_left 2xl:pr-72 xl:pr-24  left-0 h-fit {% if section.settings.theme_style == 'style2' %} flex items-end flex-col justify-between {% else %} xl:sticky xl:top-1/4 {% endif %}">
               <h3
                 class=" mb-5 blog-title !leading-normal lg:max-w-full max-w-xl xl:text-left text-center lg:mx-0 mx-auto {% if section.settings.theme_style == 'style2' %} xl:w-[80%] {% endif %}"
               >

@@ -1612,7 +1612,7 @@ button.button__main,
 }
 
 .button__main:hover{
-	transform: scale(.99);
+	/* transform: scale(.99); */
 }
 
 .button__main *{
@@ -3264,12 +3264,12 @@ svg.prev-arrow {
 .global-style2 .product_item_main .product-variant-option label {
 	padding: 8px;
 	border-radius: 100%;
-	height: 42px;
-	width: 42px;
+	height: 36px;
+	width: 36px;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	font-weight: 600 !important;
+	font-weight: 400 !important;
 	border: 1px solid transparent;
 	color: var(--theme-primary-color);
 	overflow: hidden;
@@ -3332,6 +3332,9 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 
 .product-variant-option:not(.product-color) input:hover~label {
 	border: var(--variant-pill-border-thickness) solid var(--global-font-color);
+	background: var(--theme-secondary-color) !important;
+	color: var(--body-background) !important;
+
 }
 
 .product-variant-option input:checked ~ label,
@@ -3347,9 +3350,10 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 
 .global-style2 .product-variant-option label,
 .global-style2 .product-variant-option label {
-	background: var(--theme-primary-color) !important;
-	color: var(--body-background) !important;
-	border-color: var(--global-font-color) !important;
+	background: transparent !important;
+	border-color: var(--global-border-color) !important;
+	/* color: var(--body-background) !important; */
+	color: var(--global-font-color) !important;
 }
 
 .global-style2 .product-variant-option:not(.product-color) input:hover ~ label {
@@ -3357,8 +3361,12 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 }
 
 .global-style2 .product-variant-option:not(.product-color) input:checked ~ label{
-   border-color: var(--theme-secondary-color) !important;
-   background: var(--theme-secondary-color) !important;
+   /* border-color: var(--theme-secondary-color) !important;
+   background: var(--theme-secondary-color) !important; */
+   	background: var(--theme-primary-color) !important;
+	border-color: var(--global-font-color) !important;
+	color: var(--body-background) !important;
+
 }
 
 .product-variant-option.product-color label:after{
@@ -3603,8 +3611,8 @@ collection-sort select{
 	content: "";
 	display: block;
 	position: absolute;
-	left: 0;
-	width: 100%;
+	right: 0;
+	width: calc(100% - 24px);
 	height: 1px;
 	transition: 0.3s ease;
 	bottom: 0px;
@@ -3705,6 +3713,9 @@ collection-sort select{
 	#size_chart_btn {
 		right: 10% !important;
 	}
+	slide-show .swiper.testimonial{
+	padding-bottom: 50px !important;
+}
 }
 
 @media screen and (max-width: 480px) {
@@ -3912,7 +3923,7 @@ collection-sort select{
 .quantity-counter .main {
 	border: 1px solid var(--form-border-color);
 	border-radius: var(--form-input-radius);
-	height: 48px;
+	height: 40px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -4679,6 +4690,7 @@ product-card .product_item_main>form .variant-picker .single-product-options fie
 
 .product-variant-option{
 	position: relative;
+	display: flex;
 }
 
 .product-variant-option input{
@@ -4916,7 +4928,7 @@ input:hover {
 	max-width: 230px;
 	border: 1px solid var(--form-border-color);
 	border-radius: var(--form-input-radius);
-	height: 48px;
+	height: 40px;
 	justify-content: space-between;
 }
 
@@ -5210,6 +5222,7 @@ form .input-option-wrapper:has(input:hover) label svg{
 .quantity-counter-drawer .quantity-view {
 	max-width: 150px;
 	width: 150px;
+	max-height: 40px;
 }
 
 .zoom_modal .swiper.product-swiper .base-slider-controls .container .base-slider-controls-right {

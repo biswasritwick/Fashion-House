@@ -13,11 +13,11 @@
 
 <div id="{{ block.id }}" class="stock_div ">
   <div class="flex items-center gap-2 has-stock">
-    {% render 'emptyStock', class: 'w-5 h-5 stroke' %}
+    {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
     <span class="product_stock">In Stock</span>
   </div>
   <div class="flex items-center gap-2 out-stock">
-      {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
+    {% render 'emptyStock', class: 'w-5 h-5 stroke' %}
     <span class="product_stock">Out Of Stock</span>
   </div>
 </div>

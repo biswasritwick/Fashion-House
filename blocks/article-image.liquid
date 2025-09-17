@@ -36,6 +36,10 @@
      #{{ block.id }}:hover {
       transform: scale(1.04);
       }  
+    {%- elsif block.settings.hover_effect =="overlay" -%}
+         #{{ block.id }}:hover img {
+            filter: grayscale(100%);
+         }
     {%- else -%}
     #{{ block.id }}:hover {
       border-radius: 100px;
@@ -130,7 +134,9 @@
       "default": "zoom",
       "options": [
         { "label": "t:blocks.article-image.settings.hover_effect.options.zoom", "value": "zoom" },
-        { "label": "t:blocks.article-image.settings.hover_effect.options.round", "value": "round" }
+        { "label": "t:blocks.article-image.settings.hover_effect.options.round", "value": "round" },
+        { "label": "t:blocks.article-image.settings.hover_effect.options.round", "value": "overlay" }
+
       ]
     }
   ],
