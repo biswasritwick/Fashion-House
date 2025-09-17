@@ -42,15 +42,23 @@
                 Sold Out
               </span>
             {% endif %}
-            {% if product.images.size > 0 %}              
-              {{ product.images[0] 
-              | image_url: width: product.images[0].width, height: product.images[0].height 
-              | image_tag: class: 'relative w-full h-full object-cover duration-500 ease-in-out group-hover/item:opacity-0',
-               sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px', loading: 'lazy' }}
-               {{ product.images[1]
-              | image_url: width: product.images[1].width, height: product.images[1].height 
-              | image_tag: class: 'w-full h-full object-cover duration-500 absolute left-0 top-0 z-[20] ease-in-out opacity-0 group-hover/item:opacity-100',
-               sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px', loading: 'lazy' }}         
+            {% if product.images.size > 0 %}
+              {{
+                product.images[0]
+                | image_url: width: product.images[0].width, height: product.images[0].height
+                | image_tag:
+                  class: 'relative w-full h-full object-cover duration-500 ease-in-out group-hover/item:opacity-0',
+                  sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px',
+                  loading: 'lazy'
+              }}
+              {{
+                product.images[1]
+                | image_url: width: product.images[1].width, height: product.images[1].height
+                | image_tag:
+                  class: 'w-full h-full object-cover duration-500 absolute left-0 top-0 z-[20] ease-in-out opacity-0 group-hover/item:opacity-100',
+                  sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px',
+                  loading: 'lazy'
+              }}
             {% else %}
               <div class="placeholder-div">
                 {{ 'product-1' | placeholder_svg_tag }}
@@ -84,9 +92,14 @@
                 <div class="swiper-slide">
                   <figure class="product-image product_outer relative overflow-hidden h-[500px] {% if settings.container == 'boxed' %}2xl:h-[500px]{% else %} 2xl:h-[700px]{% endif %} group/item duration-150 ease-in-out w-full">
                     <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
-                      {{ image | image_url: width: image.width, height: image.height 
-                      | image_tag: class: 'relative w-full h-full object-cover bg-[#ECECEC]',
-                      sizes: "(max-width: 960px) 450px, (max-width: 720px) 300px, 600px", loading: lazy }}                    
+                      {{
+                        image
+                        | image_url: width: image.width, height: image.height
+                        | image_tag:
+                          class: 'relative w-full h-full object-cover bg-[#ECECEC]',
+                          sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px',
+                          loading: lazy
+                      }}
                       {% if forloop.first %}
                         <div
                           class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"
@@ -127,9 +140,14 @@
               </span>
             {% endif %}
             {% if product.featured_image != blank %}
-              {{ product.featured_image | image_url: width: product.featured_image.width, height: product.featured_image.height 
-              | image_tag: class: 'relative w-full h-full object-cover', 
-              sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px', loading: 'lazy' }}              
+              {{
+                product.featured_image
+                | image_url: width: product.featured_image.width, height: product.featured_image.height
+                | image_tag:
+                  class: 'relative w-full h-full object-cover',
+                  sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px',
+                  loading: 'lazy'
+              }}
             {% else %}
               <div class="placeholder-div">
                 {{ 'product-1' | placeholder_svg_tag }}
@@ -158,9 +176,14 @@
             </span>
           {% endif %}
           {% if product.featured_image != blank %}
-            {{ product.featured_image | image_url: width: product.featured_image.width, height: product.featured_image.height 
-            | image_tag: class: 'relative w-full h-full object-cover', sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px',
-            loading: 'lazy' }}
+            {{
+              product.featured_image
+              | image_url: width: product.featured_image.width, height: product.featured_image.height
+              | image_tag:
+                class: 'relative w-full h-full object-cover',
+                sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px',
+                loading: 'lazy'
+            }}
           {% else %}
             <div class="placeholder-div scale-[1.5]">
               {{ 'product-1' | placeholder_svg_tag }}

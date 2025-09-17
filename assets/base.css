@@ -747,7 +747,6 @@ header.header_container {
 
 .global-style2 .close_dark,
 .global-style2 .close_light {
-	background-color: var(--body-background);
 	height: 36px;
 	width: 36px;
 	display: inline-flex;
@@ -756,6 +755,16 @@ header.header_container {
 	cursor: pointer;
 }
 
+.global-style1 .close_dark,
+.global-style1 .close_light {
+	background-color: var(--body-background);
+	height: 36px;
+	width: 36px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
 svg path {
 	stroke: var(--global-font-color);
 }
@@ -902,6 +911,13 @@ svg path {
 
 .global-style2 .close_dark svg,
 .global-style2 .close_light svg {
+	height: 18px;
+	width: 18px;
+	filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(14%) hue-rotate(212deg) brightness(104%) contrast(104%);
+}
+
+.global-style1 .close_dark svg,
+.global-style1 .close_light svg {
 	height: 18px;
 	width: 18px;
 }
@@ -3566,7 +3582,7 @@ collection-sort select{
 /* hover link */
 
 .hover-link {
-	font-weight: 600;
+	font-weight: 400;
 	font-size: 1rem !important;
 	color: var(--title-text-color);
 	text-decoration: none !important;
