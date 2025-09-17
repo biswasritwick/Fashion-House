@@ -32,7 +32,22 @@ class QuickView extends HTMLElement {
     // Events
     document.addEventListener('click', this._onDocClick);
     window.addEventListener('keyup', this._onKeyUp);
-    this.closeBtn?.addEventListener('click', this._onClose);   
+    this.closeBtn?.addEventListener('click', this._onClose); 
+    document.addEventListener("quickview-variant",(e)=>{
+    this.variantId = e.detail.variantId
+     })
+    this.addEventListener("quantity-change",(e)=>{
+      this.quantity = e.target.querySelector("input").value
+    }) 
+     // Buy Now behavior: add return_to and submit
+    if (this.buyBtn) {
+      this.buyBtn.addEventListener('click', (e) => {
+        // It's rendered as a submit, but we enforce /checkout return
+         e.preventDefault();
+        
+         this._buyButton(this.variantId,this.quantity)
+    })
+  }
   }
 
   disconnectedCallback() {
@@ -73,6 +88,27 @@ class QuickView extends HTMLElement {
     this.modal.classList.remove('quickview_active');
     document.documentElement.style.overflow = 'auto';
     document.querySelectorAll(this.btnSelector).forEach(b => b.setAttribute('aria-expanded', 'false'));
+  }
+
+  _buyButton(variantId,quantity) {
+    if(!variantId || !quantity) return;
+       
+       fetch('/cart/clear.js', { method: 'POST' }) // optional: clear cart for true "Buy Now"
+       .then(() => {
+       return fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: variantId,
+          quantity: quantity || 1
+        })
+      });
+     })
+    .then(res => res.json())
+    .then(() => {
+      window.location.href = '/checkout';
+    })
+    .catch(err => console.error('Buy Now error:', err));
   }
 
   // ---------- Utils ----------
@@ -282,7 +318,9 @@ class QuickView extends HTMLElement {
         idInput && (idInput.value = matched.id);
         const selectEl = this.modal.querySelector('#quickview_variant_select');
         if (selectEl) selectEl.value = matched.id;
+        
         this.variantId = matched.id
+        this.dispatchVariantChange()
         
         if(this.qtyEl){
           let newMax = Array.from(selectEl.querySelectorAll("option")).find(option=> option.value == matched.id).getAttribute("data-quantity")
@@ -310,38 +348,19 @@ class QuickView extends HTMLElement {
     };
 
     allRadios.forEach(radio => radio.addEventListener('change', updateForSelection));
-    updateForSelection(); // initialize with defaults
-
-    // Buy Now behavior: add return_to and submit
-    if (this.buyBtn && !this.buyBtn.__wired) {
-      
-      this.buyBtn.addEventListener('click', (e) => {
-        // It's rendered as a submit, but we enforce /checkout return
-         e.preventDefault();
-        if (!this.variantId) return;
-
-       fetch('/cart/clear.js', { method: 'POST' }) // optional: clear cart for true "Buy Now"
-    .then(() => {
-      return fetch('/cart/add.js', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: this.variantId,
-          quantity: this.quantity || 1
-        })
-      });
-    })
-    .then(res => res.json())
-    .then(() => {
-      window.location.href = '/checkout';
-    })
-    .catch(err => console.error('Buy Now error:', err));
-
-      this.buyBtn.__wired = true;
-    })
-   
+    updateForSelection(); // initialize with defaults   
     this.dispatchEvent(new CustomEvent("quickview:ready", { bubbles: true }));
+}
+
+  dispatchVariantChange () {
+    this.dispatchEvent(
+      new CustomEvent('quickview-variant', {
+        detail: { variantId: parseInt(this.variantId) },
+        bubbles: true
+      })
+    )
   }
+
 }
 
 if(!customElements.get("quick-view")){

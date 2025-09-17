@@ -20,8 +20,13 @@ class QuantityPicker extends HTMLElement {
     this.incBtn.addEventListener('click', () => this.changeQuantity(1))
     this.decBtn.addEventListener('click', () => this.changeQuantity(-1))
     this.input.addEventListener('input', () => this.onInputChange())
-    document.addEventListener("quantity_max:ready",(e)=>{
+    document.addEventListener("quantity_max:ready",(e)=>{    
       this.setMax(e.detail.maxQuantity)
+      if(e.detail.maxQuantity <= 0){
+        this.disableButtons()
+      }else{
+        this.enableButtons()
+      }
     })
     this.addMaxMsgHandler()
   }
@@ -64,6 +69,18 @@ class QuantityPicker extends HTMLElement {
       })
     )
   }
+  
+  enableButtons(){
+    this.incBtn.removeAttribute("disabled")
+    this.decBtn.removeAttribute("disabled")
+    this.input.removeAttribute("disabled")
+  }
+
+  disableButtons(){
+    this.incBtn.setAttribute("disabled",true)
+    this.decBtn.setAttribute("disabled",true)
+    this.input.setAttribute("disabled",true)
+  }
 
   createMaxMsg () {
     const msg = document.createElement('span')
@@ -80,11 +97,13 @@ class QuantityPicker extends HTMLElement {
   }
 
   checkMaxMsg () {
-    if (this.max && parseInt(this.input.value) >= this.max) {
+    if (parseInt(this.input.value) >= this.max) {
       this.maxMsg.innerText = `Max limit reached: ${this.max}`
       this.maxMsg.style.display = 'inline-block'
+      // this.disableButtons()
     } else {
       this.maxMsg.style.display = 'none'
+      // this.enableButtons()
     }
   }
 }
