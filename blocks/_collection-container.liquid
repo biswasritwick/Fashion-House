@@ -57,11 +57,26 @@
   class="flex-container collection__container {{ class }}"
   style="min-height:{{ block.settings.min_height }};background:{{ background }};"
 >
-  {%- if collection.image != blank and block.settings.enable_image == true -%}
+{% if request.path != routes.all_products_collection_url  %}
+  {%- if collection.image != blank and block.settings.enable_image == true  -%}
     <div class="flex-media-wrapper">
       {{ collection.image | image_url: width: collection.image.width | image_tag: class: 'flex-bg-image' }}
-    </div>
-  {%- endif -%}
+      </div>
+    {%- endif -%}
+  {% else %}
+      <div class="flex-media-wrapper">
+        {% if block.settings.custom_image1 != blank %}
+           <figure>
+          {{ block.settings.custom_image1 | image_url: width: block.settings.custom_image1.width | image_tag: class: 'collection__image1' }}
+        </figure>
+        {% endif %}
+       {% if block.settings.custom_image2 != blank %}
+        <figure>
+          {{ block.settings.custom_image2 | image_url: width: block.settings.custom_image2.width | image_tag: class: 'collection__image2' }}
+        </figure>
+         {% endif %}
+      </div>
+  {% endif %}
 
   {% if block.settings.enable_overlay == true %}
     <div
@@ -126,6 +141,20 @@
       "id": "enable_image",
       "label": "t:blocks._collection-container.settings.enable_image.label",
       "default": false
+    },
+    { 
+       "type": "image_picker",
+       "id":"custom_image1",
+       "label": "Custom image 1",
+       "info": "This image will be enabled on /collections/all page",
+       "visible_if": "{{ block.settings.enable_image == true }}"
+    },
+     { 
+       "type": "image_picker",
+       "id":"custom_image2",
+       "label": "Custom image 2",
+       "info": "This image will be enabled on /collections/all page",
+       "visible_if": "{{ block.settings.enable_image == true }}"
     },
     {
       "type": "header",

@@ -462,7 +462,7 @@ form label {
 }
 
 @media screen and (min-width:640px){
-.global-style1 .product-listing .swiper .swiper-wrapper > *:nth-child(even){
+.global-style1 .product-listing .product-listing-inner > slide-show > .swiper > .swiper-wrapper > *:nth-child(even){
 	margin-top: 100px !important;
 }
 }
@@ -2436,6 +2436,9 @@ body.dark__mode .focal-after {
 	#sidebar_inner {
 		max-height: 100%;
 	}
+	body.dark__mode .dark-toggle .toggle{
+		left: calc(100% - 30px);
+	}
 }
 
 @media screen and (max-width: 1023px) {
@@ -2913,6 +2916,8 @@ svg.prev-arrow {
 
 .product_item_main .product_option {
 	overflow-x: auto;
+	overflow-y: hidden;
+	padding-bottom: 10px;
 	max-width: 300px;
 }
 
