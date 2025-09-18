@@ -45,22 +45,36 @@
               border-bottom-left-radius:{{ block.settings.bottom_left }}%;
           {% endif %}
      }
-       #{{ block.id }} img:hover {
+       #{{ block.id }} img {
             {% if block.settings.hover_effect == "arch" %}
-              border-top-right-radius:50%;
-              border-top-left-radius:50%;
+              &:hover{
+                border-top-right-radius:50%;
+                border-top-left-radius:50%;
+              }
             {% elsif block.settings.hover_effect == "zoom" %}
-              transform: scale(1.1);
+              &:hover{
+                transform: scale(1.1);
+              }
+              {% elsif block.settings.hover_effect == "grayscale" %}
+                filter:grayscale(100%);
+                &:hover{
+                  filter:grayscale(0%);
+                }
             {% elsif block.settings.hover_effect == "circle" %}
-               border-radius: 20%;
+              &:hover{
+                border-radius: 20%;
+              }
             {% elsif block.settings.hover_effect == "circle_color" %}
-              border-radius: 20%;
-              filter: grayscale(100%);
+              &:hover{
+                border-radius: 20%;
+                filter: grayscale(100%);
+              }
             {% elsif block.settings.hover_effect == "circle_blur" %}
-              border-radius: 20%;
-              filter: blur(6px);
+              &:hover{
+                border-radius: 20%;
+                filter: blur(6px);
+              }
             {% endif %}
-
       }
 
       {% if block.settings.enable_tablet_settings == true %}
@@ -354,6 +368,7 @@
         { "value": "none", "label": "t:blocks.image.settings.hover_effect.options.none" },
         { "value": "zoom", "label": "t:blocks.image.settings.hover_effect.options.zoom" },
         { "value": "arch", "label": "t:blocks.image.settings.hover_effect.options.arch" },
+        { "value": "grayscale", "label": "t:blocks.image.settings.hover_effect.options.grayscale" },
         { "value": "circle", "label": "t:blocks.image.settings.hover_effect.options.circle" },
         { "value": "circle_color", "label": "t:blocks.image.settings.hover_effect.options.circle_color" },
         { "value": "circle_blur", "label": "t:blocks.image.settings.hover_effect.options.circle_blur" }

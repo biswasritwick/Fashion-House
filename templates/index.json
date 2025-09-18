@@ -551,14 +551,17 @@
             "gap":0,
             "align_items":"center",
             "justify_content":"flex-start",
-            "content_width":"inline-block"
+            "content_width":"inline-block",
+            "custom_css":" > .flex-content{ gap:40px 0 !important; } @media screen and (max-width:420px){ > .flex-content > *{ flex:100% !important; .flex-content{ align-items:center !important; } } }"
           },
           "blocks":{
             "item1":{
               "type":"group",
               "settings":{
-                "flex":"25%",
-                "width":"inline-block"
+                "flex":"33%",
+                "width":"block",
+                "enable_mobile_settings":true,
+                "mobile_flex":"50%"
               },
               "blocks":{
                 "image":{
@@ -568,7 +571,8 @@
                     "width":"100%",
                     "enable_custom_height":true,
                     "max_height":60,
-                    "min_height":0
+                    "min_height":60,
+                    "hover_effect":"grayscale",                    
                   }
                 }
               },
@@ -577,8 +581,10 @@
             "item2":{
               "type":"group",
               "settings":{
-                "flex":"25%",
-                "width":"inline-block"
+                "flex":"33%",
+                "width":"block",
+                 "enable_mobile_settings":true,
+                "mobile_flex":"50%"
               },
               "blocks":{
                 "image":{
@@ -588,14 +594,153 @@
                     "width":"100%",
                     "enable_custom_height":true,
                     "max_height":60,
-                    "min_height":0
+                    "min_height":60,
+                    "hover_effect":"grayscale"
+                  }
+                }
+              },
+              "block_order":["image"]
+            },
+            "item3":{
+              "type":"group",
+              "settings":{
+                "flex":"33%",
+                "width":"block",
+                 "enable_mobile_settings":true,
+                "mobile_flex":"50%"
+              },
+              "blocks":{
+                "image":{
+                  "type":"image",
+                  "settings":{
+                    "image":"shopify:\/\/shop_images\/wave.png",
+                    "width":"100%",
+                    "enable_custom_height":true,
+                    "max_height":60,
+                    "min_height":60,
+                    "hover_effect":"grayscale"
+                  }
+                }
+              },
+              "block_order":["image"]
+            },
+            "item4":{
+              "type":"group",
+              "settings":{
+                "flex":"33%",
+                "width":"block",
+                 "enable_mobile_settings":true,
+                "mobile_flex":"50%"
+              },
+              "blocks":{
+                "image":{
+                  "type":"image",
+                  "settings":{
+                    "image":"shopify:\/\/shop_images\/studio.png",
+                    "width":"100%",
+                    "enable_custom_height":true,
+                    "max_height":60,
+                    "min_height":60,
+                    "hover_effect":"grayscale"
+                  }
+                }
+              },
+              "block_order":["image"]
+            },
+             "item5":{
+              "type":"group",
+              "settings":{
+                "flex":"33%",
+                "width":"block",
+                 "enable_mobile_settings":true,
+                "mobile_flex":"50%"
+              },
+              "blocks":{
+                "image":{
+                  "type":"image",
+                  "settings":{
+                    "image":"shopify:\/\/shop_images\/organic.png",
+                    "width":"100%",
+                    "enable_custom_height":true,
+                    "max_height":60,
+                    "min_height":60,
+                    "hover_effect":"grayscale"
+                  }
+                }
+              },
+              "block_order":["image"]
+            },
+             "item6":{
+              "type":"group",
+              "settings":{
+                "flex":"33%",
+                "width":"block",
+                 "enable_mobile_settings":true,
+                "mobile_flex":"50%"
+              },
+              "blocks":{
+                "image":{
+                  "type":"image",
+                  "settings":{
+                    "image":"shopify:\/\/shop_images\/everyday.png",
+                    "width":"100%",
+                    "enable_custom_height":true,
+                    "max_height":60,
+                    "min_height":60,
+                    "hover_effect":"grayscale"
+                  }
+                }
+              },
+              "block_order":["image"]
+            },
+            "item7":{
+              "type":"group",
+              "settings":{
+                "flex":"50%",
+                "width":"block",
+                 "enable_mobile_settings":true,
+                "mobile_flex":"50%"
+              },
+              "blocks":{
+                "image":{
+                  "type":"image",
+                  "settings":{
+                    "image":"shopify:\/\/shop_images\/iconic.png",
+                    "width":"100%",
+                    "enable_custom_height":true,
+                    "max_height":60,
+                    "min_height":60,
+                    "hover_effect":"grayscale"
+                  }
+                }
+              },
+              "block_order":["image"]
+            },
+            "item8":{
+              "type":"group",
+              "settings":{
+                "flex":"50%",
+                "width":"block",
+                 "enable_mobile_settings":true,
+                "mobile_flex":"50%"
+              },
+              "blocks":{
+                "image":{
+                  "type":"image",
+                  "settings":{
+                    "image":"shopify:\/\/shop_images\/retro.png",
+                    "width":"100%",
+                    "enable_custom_height":true,
+                    "max_height":60,
+                    "min_height":60,
+                    "hover_effect":"grayscale"
                   }
                 }
               },
               "block_order":["image"]
             }
           },
-          "block_order":["item1","item2"]
+          "block_order":["item1","item2","item3","item4","item5","item6","item7","item8"]
         }
       },
       "block_order": ["title","brands"]
