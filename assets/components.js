@@ -155,7 +155,9 @@ function adjustVideoLayout() {
     const value = height / 2;
     video_banner.style.top = `calc(100% - ${value}px)`;
     video.style.marginBottom = `${value + 80}px`; // extra space for controls
-    video_control.style.bottom = `${value + 25}px`;
+    if(video_control){
+      video_control.style.bottom = `${value + 25}px`;
+    }
   }
 }
 

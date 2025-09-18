@@ -861,7 +861,7 @@
           "type": "home-blog-new",
           "name": "Home Blog",
           "settings": {
-            "featured_blog": "tree-details",
+            "featured_blog": "news",
             "post_row_limit": 2,
             "slider_or_grid": "grid",
             "enable_columns": true,
@@ -919,13 +919,13 @@
             "block_columns": 6,
             "gap": 40,
             "enable_padding": true,
-            "padding_right": 124,
-            "padding_left": 20,
+            "padding_left": 140,
+            "padding_right": 20,
             "sticky_children": true,
             "sticky_top_margin": 200,
             "enable_tablet_settings": true,
             "tablet_block_columns": 12,
-            "custom_css": " @media screen and (max-width: 1280px) { >.flex-content.container{ padding-right:30px !important;} }"
+            "custom_css": " @media screen and (max-width: 1024px) { > .flex-content{ padding-left:20px !important;} }"
           },
           "blocks": {
             "heading": {
@@ -946,16 +946,17 @@
               "name": "card button",
               "settings": {
                 "btn_text": "View all our Blogs",
-                "btn_link": "shopify://collections/interior-plants",
+                "btn_link": "shopify://blogs/news",
                 "btn_type": "1",
-                "accent_color": "#c3ff5c"
+                "accent_color": "#FFF0E1",
+                "text_color":"#27272A"
               }
             }
           },
           "block_order": ["heading", "card_button"]
         }
       },
-      "block_order": ["home_blog", "heading_wraper"],
+      "block_order": ["heading_wraper","home_blog"],
       "name": "New Home Blog",
       "settings": {
         "width": "container-fluid",
@@ -966,8 +967,7 @@
         "padding_bottom": 52,
         "enable_fixed_background": true,
         "background_type": "color",
-        "background_image": "shopify://shop_images/waves.png",
-        "background_color": "#042F2E"
+        "background_color": "#27272A"
       }
     },
     "testimonial_slider": {
@@ -1029,7 +1029,7 @@
                   }
                 }
               },
-              "block_order": ["rating", "text-1", "text-2"]
+              "block_order": ["text-2", "text-1","rating" ]
             },
             "slide_container2": {
               "type": "container",
@@ -1071,7 +1071,7 @@
                   }
                 }
               },
-              "block_order": ["rating", "text-1", "text-2"]
+              "block_order": ["text-2", "text-1","rating" ]
             }
           },
           "block_order": ["slide_container1", "slide_container2"]
