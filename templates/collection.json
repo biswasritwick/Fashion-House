@@ -59,7 +59,7 @@
         "min_height": "100vh",
         "width": "container-fluid",
         "background_type": "image",
-        "background_image": "shopify://shop_images/home-banner.jpg",
+        "background_image": "shopify:\/\/shop_images\/all_collection.jpg",
         "content_width": "block"
       }
     },
@@ -73,7 +73,7 @@
             "text": "<h2>Shop By Collection</h2>",
             "text_align": "center",
             "font_size": "var(--h5-font-size)",
-            "font_weight": 400,
+            "font_weight": 500,
             "font_family": "var(--header-font-family)"
           }
         },
@@ -85,7 +85,7 @@
               "type": "collection-card",
               "name": "Collection card",
               "settings": {
-                "collection": "new-accessories",
+                "collection": "bikini",
                 "enable_columns": true
               },
               "blocks": {
@@ -105,7 +105,7 @@
               "type": "collection-card",
               "name": "Collection card",
               "settings": {
-                "collection": "work-place-plants",
+                "collection": "lingerie",
                 "enable_columns": true
               },
               "blocks": {
@@ -125,7 +125,27 @@
               "type": "collection-card",
               "name": "Collection card",
               "settings": {
-                "collection": "house-plants",
+                "collection": "swimwear",
+                "enable_columns": true
+              },
+              "blocks": {
+                "collection-image": {
+                  "type": "collection-image",
+                  "name": "Collection image",
+                  "settings": {
+                    "collection": "{{ closest.collection }}",
+                    "enable_url": true,
+                    "hover_effect": "arch"
+                  }
+                }
+              },
+              "block_order": ["collection-image"]
+            },
+            "card-4": {
+              "type": "collection-card",
+              "name": "Collection card",
+              "settings": {
+                "collection": "shapewear",
                 "enable_columns": true
               },
               "blocks": {
@@ -142,9 +162,9 @@
               "block_order": ["collection-image"]
             }
           },
-          "block_order": ["card-1", "card-2", "card-3"],
+          "block_order": ["card-1", "card-2", "card-3", "card-4"],
           "settings": {
-            "slides_per_view": 3,
+            "slides_per_view": 4,
             "slider_loop": false,
             "show_pagi": false,
             "show_nav": false,
@@ -173,7 +193,7 @@
         "enable_padding": true,
         "padding_left": 20,
         "padding_right": 20,
-         "custom_css": ">.section__inner .flex-content { border-top: 1px solid #042F2E33 !important; padding-top: 40px !important; margin-top: 40px !important}"
+        "custom_css": ">.section__inner .flex-content { border-top: 1px solid #042F2E33 !important; padding-top: 40px !important; margin-top: 40px !important}"
       }
     },
     "template-collection": {
@@ -259,7 +279,7 @@
     "latest-collection": {
       "type": "product-listing",
       "settings": {
-        "section_title": "<h3>Similar</h3>",
+        "section_title": "<h3>Latest</h3>",
         "collection": "new-accessories",
         "layout_style": "slider",
         "row_limit": 3,
