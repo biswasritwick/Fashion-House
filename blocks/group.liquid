@@ -111,6 +111,26 @@
 
       {% endif %}
       border:{{ block.settings.border_width }}px {{ block.settings.border_style }} {{ block.settings.border_color }};
+      border-style:none;
+       {% case block.settings.border_sides %}
+       {% when 'top' %}
+       border-top-style: solid !important;
+       {% when 'left' %}
+       border-left-style: solid !important;
+       {% when 'bottom' %}
+       border-bottom-style: solid !important;
+       {% when 'right' %}
+       border-right-style: solid !important;
+       {% when 'vertical' %}
+       border-top-style: solid !important;
+       border-bottom-style: solid !important;
+       {% when 'horizontal' %}
+       border-left-style: solid !important;
+       border-right-style: solid !important;
+       {% when 'all' %}
+       border-style: solid !important;
+       {% else %}
+       {% endcase %}
 
       width:{% if block.settings.width == 'inline-flex' %}fit-content{% else %}100%{% endif %};
       position:relative;
@@ -340,6 +360,42 @@
       "id": "border_color",
       "label": "t:blocks.group.settings.border_color.label",
       "default": "#000000"
+    },
+        {
+      "type": "select",
+      "id": "border_sides",
+      "label": "t:blocks.container.settings.border_sides.label",
+      "default": "all",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:blocks.container.settings.border_sides.options.top"
+        },
+        {
+          "value": "left",
+          "label": "t:blocks.container.settings.border_sides.options.left"
+        },
+        {
+          "value": "right",
+          "label": "t:blocks.container.settings.border_sides.options.right"
+        },
+        {
+          "value": "bottom",
+          "label": "t:blocks.container.settings.border_sides.options.bottom"
+        },
+        {
+          "value": "vertical",
+          "label": "t:blocks.container.settings.border_sides.options.vertical"
+        },
+        {
+          "value": "horizontal",
+          "label": "t:blocks.container.settings.border_sides.options.horizontal"
+        },
+        {
+          "value": "all",
+          "label": "t:blocks.container.settings.border_sides.options.all"
+        }
+      ]
     },
     {
       "type": "range",
