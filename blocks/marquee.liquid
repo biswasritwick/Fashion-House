@@ -1,4 +1,10 @@
 {% style %}
+{% if block.settings.marquee_style == "rotate" %}
+  #{{ block.id }}{
+      transform:rotate(-3deg);
+  }
+{% endif %}
+
   #{{ block.id }} .new-marquee-main{
     display:flex;
     align-items:center;
@@ -163,7 +169,7 @@
       "type": "range",
       "id": "gap",
       "default": 20,
-      "max": 100,
+      "max": 140,
       "min": 0,
       "step": 10,
       "label": "t:blocks.marquee.setting.gap.label",
@@ -190,6 +196,22 @@
       "id": "enable_mobile",
       "label": "t:blocks.marquee.setting.enable_mobile.label",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "marquee_style",
+      "label": "Marquee style",
+      "options": [
+        {
+          "label": "Default",
+          "value": "default"
+        },
+        {
+          "label": "Rotate",
+          "value": "rotate"
+        }
+      ],
+      "default": "default"
     }
   ],
   "blocks": [

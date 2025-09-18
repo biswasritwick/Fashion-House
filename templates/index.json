@@ -529,7 +529,9 @@
         "align_items":"center",
         "enable_padding":true,
         "padding_left":20,
-        "padding_right":20
+        "padding_right":20,
+        "enable_margin":true,
+        "margin_bottom":80
       },
       "blocks": {
         "title":{
@@ -751,15 +753,15 @@
         "focal1": {
           "type": "focal_point",
           "settings": {
-            "image": "shopify://shop_images/focal-img2.jpg",
-            "focal_product": "small-pot-plant"
+            "image": "shopify://shop_images/focal_image_01.jpg",
+            "focal_product": "high-leg-padded-cup-swimsuit"
           }
         },
         "focal2": {
           "type": "focal_point",
           "settings": {
-            "image": "shopify://shop_images/focal-img3.jpg",
-            "focal_product": "medium-pot-plant"
+            "image": "shopify://shop_images/focal_image_02.jpg",
+            "focal_product": "regal-indigo-elegance-swimwear"
           }
         }
       },
@@ -767,10 +769,118 @@
       "settings": {
         "margin-top": 0,
         "margin-bottom": 80,
-        "background_image": "shopify://shop_images/focal-img1.jpg",
+        "background_image": "shopify://shop_images/focal_image.jpg",
         "show_nav": false,
-        "show_pagi": true
+        "show_pagi": true,
+        "padding_left":20,
+        "padding_right":20
       }
+    },
+    "marquee": {
+      "type": "section",
+      "name": "Marquee",
+      "settings": {
+        "width":"container-fluid",
+        "flex_direction":"column",
+        "align_items":"flex-start",
+        "gap":20
+      },
+      "blocks": {
+        "marquee": {
+          "type": "marquee",
+          "name": "Marquee",
+          "settings": {
+            "enable_desktop": true,
+            "enable_mobile": true,
+            "enable_tablet": true,
+            "gap":50,
+            "duration": 40,
+            "marquee_style":"rotate"
+          },
+          "blocks": {
+            "marquee-text1": {
+              "type": "_marquee-item",
+              "name": "Marquee item",
+              "settings": {
+                "image": "shopify://shop_images/marquee_vector.svg"
+              }
+            },
+            "marquee-text2": {
+              "type": "_marquee-item",
+              "name": "Marquee item",
+              "settings": {
+                "image": "shopify://shop_images/marquee_vector1.svg"
+              }
+            }
+          },
+          "block_order": ["marquee-text1", "marquee-text2"]
+        },
+        "marquee2": {
+          "type": "marquee",
+          "name": "Marquee",
+          "settings": {
+            "enable_desktop": true,
+            "enable_mobile": true,
+            "enable_tablet": true,
+            "gap":50,
+            "duration": 40,
+            "marquee_style":"rotate"
+          },
+          "blocks": {
+            "marquee-text1": {
+              "type": "_marquee-item",
+              "name": "Marquee item",
+              "settings": {
+                "image": "shopify://shop_images/marquee_vector.svg"
+              }
+            },
+            "marquee-text2": {
+              "type": "_marquee-item",
+              "name": "Marquee item",
+              "settings": {
+                "image": "shopify://shop_images/marquee_vector1.svg"
+              }
+            }
+          },
+          "block_order": ["marquee-text1", "marquee-text2"]
+        }
+      },
+      "block_order": ["marquee","marquee2"]
+    },
+    "featured_collection":{
+      "type":"section",
+      "settings": {
+        "width":"container-fluid",
+        "enable_margin":true,
+        "margin_bottom":80
+      },
+      "blocks":{
+        "container":{
+          "type":"_collection-container",
+          "settings":{
+             "collection":"bikini",
+             "enable_image":true,
+             "min_height":"700px",
+             "padding":20,
+             "enable_overlay":true,
+             "overlay_opacity":0.1
+          },
+          "blocks":{
+            "title":{
+              "type":"text",
+              "settings":{
+                "text":"<h3>Summer Bikinis Up to 30% Off </h3>",
+                "font_size":"var(--h3-font-size)",
+                "font_family":"var(--header-font-family)",
+                "line_height":1,
+                "text_color":"#fff"
+              }
+            }
+          },
+          "block_order":["title"]
+        }
+      },
+      "block_order":["container"]
     },
     "new-accessories": {
       "type": "product-listing",
@@ -885,7 +995,8 @@
                   "type": "article-image",
                   "name": "Aritcle image",
                   "settings": {
-                    "article": "{{ closest.article }}"
+                    "article": "{{ closest.article }}",
+                    "hover_effect":"grayscale"
                   }
                 },
                 "article-title": {
@@ -1097,7 +1208,9 @@
     "new-video",
     "collection-slider",
     "branding",
+    "featured_collection",
     "focal-banner",
+    "marquee",
     "new-accessories",
     "new-home-blog",
     "testimonial_slider"
