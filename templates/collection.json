@@ -276,17 +276,8 @@
       }
     },
 
-    "latest-collection": {
+    "Similar": {
       "type": "product-listing",
-      "settings": {
-        "section_title": "<h3>Latest</h3>",
-        "collection": "new-accessories",
-        "layout_style": "slider",
-        "row_limit": 3,
-        "width": "container-fluid",
-        "space_between": 20,
-        "product_limit": 6
-      },
       "blocks": {
         "product-card": {
           "type": "product-card",
@@ -316,7 +307,8 @@
                   "type": "product-title",
                   "name": "Product Title",
                   "settings": {
-                    "product": "{{ closest.product }}"
+                    "product": "{{ closest.product }}",
+                    "font_size": "var(--h4-font-size)"
                   }
                 }
               },
@@ -326,8 +318,8 @@
               "type": "group",
               "name": "Product Group 2",
               "settings": {
-                "justify_content": "space-between",
                 "width": "block",
+                "justify_content": "space-between",
                 "enable_margin": true,
                 "margin_top": 20
               },
@@ -338,7 +330,7 @@
                   "settings": {
                     "product": "{{ closest.product }}",
                     "enable_selected_option": true,
-                    "selected_option": "Color"
+                    "selected_option": "Size"
                   }
                 },
                 "product-price": {
@@ -354,13 +346,25 @@
           },
           "block_order": ["group1", "group2"]
         }
+      },
+      "settings": {
+        "width": "container-fluid",
+        "section_title": "<h3>Similar</h3>",
+        "collection": "swimwear",
+        "layout_style": "slider",
+        "row_limit": 3,
+        "space_between": 20,
+        "product_limit": 10,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "customize_breakpoints": true
       }
-    }
+    },
   },
   "order": [
     "collection-banner",
     "collection-card",
     "template-collection",
-    "latest-collection"
+    "Similar"
   ]
 }

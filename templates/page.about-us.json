@@ -65,7 +65,10 @@
           }
         }
       },
-      "block_order": ["heading", "description"]
+      "block_order": [
+        "heading",
+        "description"
+      ]
     },
     "new-title": {
       "type": "section",
@@ -77,6 +80,9 @@
         "enable_padding": true,
         "padding_top": 40,
         "padding_bottom": 80,
+       "padding_right":20,
+       "padding_left":20,
+
         "custom_css": "@media screen and (max-width: 768px) { >.container>.flex-content{ padding:40px 20px !important;} }"
       },
       "blocks": {
@@ -85,16 +91,19 @@
           "name": "card heading",
           "settings": {
             "text": "<h5>Faucibus pulvinar elementum integer enim neque volutpat. Vel pretium lectus quam id leo in vitae turpis massa.</h5>",
-            "line_height": 1.4,
+            "line_height": 1.5,
             "font_size": "var(--h3-font-size)",
             "text_alignment": "center",
             "font_family": "var(--header-font-family)",
             "font_weight": 500,
-            "max_width": 80
+            "max_width": 80,
+            "text_color":"#27272A"
           }
         }
       },
-      "block_order": ["description"]
+      "block_order": [
+        "description"
+      ]
     },
     "new_video": {
       "type": "section",
@@ -115,7 +124,9 @@
           }
         }
       },
-      "block_order": ["video"]
+      "block_order": [
+        "video"
+      ]
     },
     "new-marquee": {
       "type": "section",
@@ -147,103 +158,178 @@
               }
             }
           },
-          "block_order": ["marquee-text1", "marquee-text2"]
+          "block_order": [
+            "marquee-text1",
+            "marquee-text2"
+          ]
         }
       },
-      "block_order": ["marquee"]
+      "block_order": [
+        "marquee"
+      ]
     },
-    "new-instagram-2": {
+    "instagram": {
       "type": "section",
-      "name": "instagram section",
       "settings": {
-        "display_condition": "grid",
-        "columns_number": 12,
-        "enable_margin": true,
-        "margin_top": 80,
-        "margin_bottom": 100,
+        "flex_direction": "column",
+        "align_items": "center",
+        "width": "container-fluid",
+        "content_width": "block",
+        "gap": 20,
         "enable_padding": true,
         "padding_left": 20,
         "padding_right": 20,
-        "gapY": 64,
-        "background_type": "image",
-        "background_image": "shopify://shop_images/right-to-left-line.svg",
-        "flex_direction": "column",
-        "custom_css": "@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px 20px !important; } }  >.flex-media-wrapper{ max-height: 500px; }"
+        "padding_bottom": 80,
+        "custom_css": "@media screen and (max-width:1024px){ .text_el{ margin-bottom:0px !important; } }"
       },
       "blocks": {
-        "image_Wraper": {
-          "type": "container",
-          "name": "image wraper",
+        "title": {
+          "type": "text",
           "settings": {
-            "enable_columns": true,
-            "block_columns": 6,
-            "enable_tablet_settings": true,
-            "tablet_block_columns": 12
+            "text": "<h3>Instagram</h3>",
+            "font_size": "var(--h2-font-size)",
+            "font_family": "var(--header-font-family)",
+            "line_height": 1,
+            "text_alignment": "center",
+            "margin_bottom": -124,
+            "text_color":"#27272A"
           },
-          "blocks": {
-            "insta_img": {
-              "type": "image",
-              "settings": {
-                "image": "shopify://shop_images/insta-banner.jpg",
-                "rounded_corner": true,
-                "top_left": 50,
-                "top_right": 50
-              }
-            },
-            "badge": {
-              "type": "badge",
-              "settings": {
-                "position": "absolute",
-                "top": "0px",
-                "left": "0px",
-                "back_image": "shopify://shop_images/insta-back.svg",
-                "middle_image": "shopify://shop_images/insta-logo.png"
-              }
-            }
-          },
-          "block_order": ["insta_img", "badge"]
         },
-        "content_Wraper": {
+        "container": {
           "type": "container",
-          "name": "content wraper",
           "settings": {
-            "block_columns": 6,
-            "enable_columns": true,
-            "enable_tablet_settings": true,
-            "tablet_block_columns": 12,
-            "flex_direction": "column",
-            "width": "block",
-            "align_items": "flex-start",
-            "custom_css": " @media screen and (max-width: 768px) { >.flex-content{ align-items: center !important;  gap:40px !important; } } "
+            "width": "container-fluid",
+            "display_condition": "grid",
+            "columns_number": 6,
+            "gapX": 40,
+            "gapY": 40
           },
           "blocks": {
-            "heading": {
-              "type": "text",
-              "name": "card heading",
+            "item1": {
+              "type": "group",
               "settings": {
-                "text": "<h3>FOLLOW US<i>on Instagram</i></h3>",
-                "color": "#042F2E",
-                "font_weight": 500,
-                "line_height": 1,
-                "font_size": "var(--h3-font-size)"
-              }
+                "enable_columns": true,
+                "block_columns": 2,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 6,
+              },
+              "blocks": {
+                "image": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify:\/\/shop_images\/insta_1.jpg",
+                    "width": "100%",
+                    "height": "100%",
+                    "hover_effect": "none",
+                    "enable_href": true,
+                    "link_href": "www.instagram.com"
+                  }
+                }
+              },
+              "block_order": [
+                "image"
+              ]
             },
-            "card_button": {
-              "type": "button",
-              "name": "card button",
+            "item2": {
+              "type": "group",
               "settings": {
-                "btn_text": "EXPLORE COLLECTION",
-                "btn_link": "shopify://collections/interior-plants",
-                "color": "#042F2E",
-                "btn_type": "1",
-                "accent_color": "#c3ff5c"
+                "enable_columns": true,
+                "block_columns": 2,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 6,
+                "enable_margin": true,
+                "margin_top": 100,
+                "custom_css": "@media screen and (max-width:1024px){ > .flex-content{ margin-top:0px !important; } }"
+              },
+              "blocks": {
+                "image": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify:\/\/shop_images\/insta_2.jpg",
+                    "width": "100%",
+                    "height": "100%",
+                    "hover_effect": "none",
+                    "enable_href": true,
+                    "link_href": "www.instagram.com"
+                  }
+                }
+              },
+              "block_order": [
+                "image"
+              ]
+            },
+            "item3": {
+              "type": "group",
+              "settings": {
+                "enable_columns": true,
+                "block_columns": 2,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 6
+              },
+              "blocks": {
+                "image": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify:\/\/shop_images\/instagram-3.jpg",
+                    "width": "100%",
+                    "height": "100%",
+                    "hover_effect": "none",
+                    "enable_href": true,
+                    "link_href": "www.instagram.com"
+                  }
+                }
+              },
+              "block_order": [
+                "image"
+              ]
+            }
+          },
+          "block_order": [
+            "item1",
+            "item2",
+            "item3"
+          ]
+        },
+        "footer": {
+          "type": "container",
+          "settings": {
+            "flex_direction":"column",
+            "gap":4
+          },
+          "blocks": {
+            "footer_title": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Follow us on Instagram</p>",
+                "font_size": "var(--p-font-size)",
+                "font_family": "var(--body-font-family)",
+                "line_height": 1,
+                "text_alignment": "center",
+              },
+            },
+            "button":{
+              "type":"button",
+              "settings":{
+                "btn_type":"3",
+                "btn_link":"https://www.instagram.com/",
+                "btn_text":"@Womenswearr",
+                "text_color":"#27272A",
+                "font_weight":400,
+                "hover_effect":false,
+                "text_hover_color":"#27272A",
+                "has_btn_icon":false
+                
               }
             }
           },
-          "block_order": ["heading", "card_button"]
+          "block_order": ["footer_title","button"]
         }
       },
-      "block_order": ["image_Wraper", "content_Wraper"]
+      "block_order": [
+        "title",
+        "container",
+        "footer"
+      ]
     }
   },
   "order": [
@@ -252,6 +338,6 @@
     "new-title",
     "new_video",
     "new-marquee",
-    "new-instagram-2"
+    "instagram"
   ]
 }
