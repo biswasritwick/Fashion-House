@@ -74,7 +74,7 @@
 >
   {%- if block.settings.background_type == 'image' and block.settings.background_image != blank -%}
     <div class="flex-media-wrapper">
-      {{ block.settings.background_image | image_url: width: block.settings.background_image | image_tag: widths: '200, 400, 600, 800,1000, 1200', sizes: '(max-width: 768px) 400px, 100vw', class: 'flex-bg-image' }}
+      {{ block.settings.background_image | image_url: width: block.settings.background_image | image_tag: widths: '200, 400, 600, 800,1000, 1200', sizes: '(max-width: 768px) 640px, 100vw', class: 'flex-bg-image' }}
     </div>
   {%- elsif block.settings.background_type == 'video' and block.settings.background_video != blank -%}
     <div class="flex-media-wrapper">
