@@ -77,8 +77,8 @@
     {%- if image != blank -%}
       {{
         image
-        | image_url: width: image.width, height: image.height
-        | image_tag: class: 'w-full h-full object-center z-10 brightness-75'
+        | image_url: width: image.width
+        | image_tag: widths: '200, 400, 600, 800, 1000', sizes: '(min-width: 768px) 400px, 33vw', class: 'w-full h-full object-center z-10 brightness-75'
       }}
     {% else %}
       {{ 'collection-1' | placeholder_svg_tag: 'w-full h-full z-10 bg-[#ccc]' }}

@@ -122,7 +122,7 @@
   >
     {% if block.settings.image != blank %}
       <figure class="base-image-block__figure">
-        {{ block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy' }}
+        {{ block.settings.image | image_url: width: block.settings.image.width | image_tag: widths: '160, 200, 400, 600, 800', sizes: '(max-width: 540px) 240px, (max-width: 768px) 300px, 33vw', loading: 'lazy' }}
       </figure>
     {% else %}
       {{ 'product-1' | placeholder_svg_tag: 'placeholder-main' }}
@@ -139,7 +139,7 @@
         data-animation-delay="{{ block.settings.animation_delay }}"
       {% endif %}
     >
-      {{ block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy' }}
+      {{ block.settings.image | image_url: width: block.settings.image.width | image_tag: widths: '160, 200, 400, 600, 800', sizes: '(max-width: 540px) 240px, (max-width: 768px) 300px, 33vw', loading: 'lazy' }}
     </figure>
   {% else %}
     {{ 'product-1' | placeholder_svg_tag: 'placeholder-main' }}

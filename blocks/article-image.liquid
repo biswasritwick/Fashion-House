@@ -46,7 +46,7 @@
        #{{ block.id }}:hover {
        filter:grayscale(100%);
       }
-      {% else %}
+      {% elsif block.settings.hover_effect == "round" %}
     #{{ block.id }}:hover {
       border-radius: 80px;
       }

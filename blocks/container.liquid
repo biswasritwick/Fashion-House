@@ -5,7 +5,7 @@
          width:100% !important;
         }
         {% endif %}
-     #{{ block.id }} .flex-content > *{
+     #{{ block.id }} > .flex-content > *{
       display:{{ block.settings.content_width }};
       width:{% if block.settings.content_width == "inline-block" %}fit-content{% else %}100%{% endif %};
     }
@@ -92,14 +92,7 @@
     <div class="flex-media-wrapper">
       {% if block.settings.background_image != blank %}
         {% assign image_width = block.settings.background_image.width %}
-        {{
-          block.settings.background_image
-          | image_url: width: image_width
-          | image_tag:
-            class: 'flex-bg-image',
-            widths: '200, 320, 480, 768, 1024, 1440,2048',
-            sizes: '(max-width: 768px) 300px, (max-width: 1024px) 100vw, 100vw'
-        }}
+        {{ block.settings.background_image | image_url: width: image_width | image_tag: widths: '160, 200, 400, 600, 800,1000, 1200', sizes: '(max-width: 540px) 300px, (max-width: 768px) 400px, 100vw', class: 'flex-bg-image' }}
       {% else %}
         {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-main' }}
       {% endif %}

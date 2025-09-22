@@ -12,6 +12,7 @@
 	--p-font-size: var(--body-font-size);
 	--progress-bar-height: 8px;
 	--form-input-radius: 6px;
+	--stickyBorder:var(--body-background);
 
 	/* Default */
 
@@ -468,8 +469,8 @@ form label {
 
 @media screen and (min-width:640px) {
 
-	.global-style1 .product-listing .swiper .swiper-wrapper>*:nth-child(even),
-	.global-style1 product-recommendations.product-recommendations:not(.more-like-this) .swiper .swiper-wrapper>*:nth-child(even) {
+	.global-style1 .product-listing-inner > slide-show > .swiper > .swiper-wrapper > *:nth-child(even),
+	.global-style1 product-recommendations.product-recommendations:not(.more-like-this) .swiper .swiper-wrapper > *:nth-child(even) {
 		margin-top: 100px !important;
 	}
 }
@@ -819,6 +820,10 @@ svg path {
 	color: var(--body-background);
 }
 
+body.dark__mode .product_sticky_main *{
+	color: var(--global-font-color);
+}
+
 .product_sticky_main select {
 	background: none !important;
 	appearance: none;
@@ -841,8 +846,16 @@ svg path {
 	stroke: var(--body-background) !important;
 }
 
+body.dark__mode .product_sticky_main.minimize_sticky .close_sticky svg path{
+   stroke: var(--global-font-color) !important;
+}
+
 .product_sticky_main .quantity_sticky svg path {
 	stroke: var(--body-background) !important;
+}
+
+body.dark__mode .product_sticky_main .quantity_sticky svg path{
+	stroke: var(--global-font-color) !important;
 }
 
 .product_sticky_main.sticky-active {
@@ -873,6 +886,10 @@ svg path {
 	align-items: center;
 	justify-content: center;
 	animation: hideSticky 0.7s ease 1 forwards;
+}
+
+body.dark__mode {
+	--stickyBorder:var(--global-font-color);
 }
 
 .product_sticky_main.minimize_sticky .iconBox {
@@ -910,6 +927,7 @@ svg path {
 		border-radius: 100%;
 		bottom: 40px;
 		right: 20px;
+		border: 1px solid var(--stickyBorder);
 	}
 }
 
@@ -3201,6 +3219,12 @@ svg.prev-arrow {
 	background-color: var(--body-background);
 }
 
+.variant_slide img{
+	object-fit: cover;
+	height: 100%;
+	width: 100%;
+}
+
 .product-item-content svg.star-icon path {
 	fill: var(--body-background) !important;
 	stroke: var(--body-background) !important;
@@ -3351,7 +3375,6 @@ body.dark__mode .product_item_main .product-variant-option label {
 	overflow: hidden;
 }
 
-body.dark__mode .product-variant-option,
 body.dark__mode #addSaleTag {
 	--body-background: #fff;
 }
@@ -3414,9 +3437,16 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 }
 
 .product-variant-option:not(.product-color) input:checked~label {
-	border-color: var(--body-background) !important;
-	background: var(--global-font-color) !important;
-	color: var(--body-background) !important;
+	--variantTextColor:var(--body-background);
+	--variantBg:var(--global-font-color);
+	border-color: var(--variantTextColor) !important;
+	background: var(--variantBg) !important;
+	color: var(--variantTextColor) !important;
+}
+
+body.dark__mode .product-variant-option:not(.product-color) input:checked~label {
+   --variantTextColor:var(--body-background);
+   --variantBg:var(--global-font-color);
 }
 
 .product-variant-option.product-color label:after {
@@ -3762,6 +3792,12 @@ collection-sort select {
 @media screen and (max-width: 540px) {
 	#size_chart_btn {
 		right: 10% !important;
+	}
+	.global-style1 .swiper .swiper-pagination-bullet{
+		width: 20px !important;
+	}
+	.global-style1 .swiper-pagination-el{
+		gap: 5px !important;
 	}
 }
 
@@ -4500,6 +4536,11 @@ textarea.field__input {
 	transform: translateY(-50%);
 	padding: 0 20px;
 	pointer-events: none !important;
+}
+
+.global-style1 .product-swiper:has(.base-slider-controls-right){
+   padding-top: 0 !important;
+   margin-top: 0px !important;
 }
 
 .global-style1 .product-swiper .base-slider-controls .base-slider-controls-right>* {

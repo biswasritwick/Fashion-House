@@ -52,17 +52,23 @@
   {% endif %}
 
    #{{ block.id }}.product-item-content{
+    --titleCardColor:var(--global-font-color);
     {%- if block.settings.background_color == true -%}
       max-height: 155px;
       min-height: 155px;
       display: flex;
       align-items: center;
-      background-color: var(--global-font-color);
+      background-color: var(--titleCardColor);
     {%- endif -%}
     {% if block.settings.enable_padding == true %}
       padding:{{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;
     {% endif %}
   }
+
+   body.dark__mode #{{ block.id }}.product-item-content{
+    --titleCardColor:var(--body-background);
+   }
+
    #{{ block.id }}.product-item-content a{
     display: flex;
    }

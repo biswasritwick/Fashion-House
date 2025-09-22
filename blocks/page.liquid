@@ -42,11 +42,15 @@
       }
   {% endif %}
 
-  @media screen and (min-width: 1025px){
           #{{ block.id }}{
     {{ block.settings.custom_css }}
   }
-  }
+ 
+ #{{ block.id }} > .flex-media-wrapper .flex-bg-image{
+      object-fit:{{ block.settings.background_fit }};
+       object-position:{{ block.settings.background_position }};
+     }
+
   .page__title {
     text-align: center;
   }
@@ -70,14 +74,7 @@
 >
   {%- if block.settings.background_type == 'image' and block.settings.background_image != blank -%}
     <div class="flex-media-wrapper">
-      {{
-        block.settings.background_image
-        | image_url: width: 2000
-        | image_tag: class: 'flex-bg-image', style: 'object-fit:'
-        | append: block.settings.background_fit
-        | append: '; object-position:'
-        | append: block.settings.background_position
-      }}
+      {{ block.settings.background_image | image_url: width: block.settings.background_image | image_tag: widths: '200, 400, 600, 800,1000, 1200', sizes: '(max-width: 768px) 400px, 100vw', class: 'flex-bg-image' }}
     </div>
   {%- elsif block.settings.background_type == 'video' and block.settings.background_video != blank -%}
     <div class="flex-media-wrapper">

@@ -312,15 +312,9 @@ class VariantPicker extends HTMLElement {
           .getComputedStyle(swiper)
           .getPropertyValue('display')
         if (displayEl != 'none') {
-          const firstSlide = swiper.querySelector('.swiper-slide')
-          if (firstSlide) {
-            const img = firstSlide.querySelector('img')
-            if (img) {
-              img.setAttribute('src', variant.featured_image.src)
-              img.setAttribute('alt', variant.featured_image.alt)
-              img.setAttribute('loading', 'lazy')
-              img.removeAttribute('srcset')
-            }
+          const firstSlide = swiper.querySelector('.swiper-slide .variant_slide')
+          if (firstSlide) {              
+              firstSlide.innerHTML = `<img src="${variant.featured_image.src}" alt="${variant.featured_image.alt}" loading="lazy" width="300" height="300" sizes="(min-width: 768px) 100vw, 300px" />`
           }
         } else {
           variantSlide()
