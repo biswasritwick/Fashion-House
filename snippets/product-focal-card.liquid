@@ -5,12 +5,14 @@
       gap: 10px;
       align-items: flex-start;
     }
-  #{{section.id}}.product-item-content .product-title{
-    color:#ffffff !important;
-    font-size:var(--product-item-font-size) !important;
+    #{{ section.id }}-item-content{
+      background-color:var(--global-font-color);
+    }
+  #{{ section.id }}-item-content .product-title{
+    color:var(--body-background) !important;    
   }
 {%- endstyle -%}
-<div id="{{section.id}}-{{ product.id }} {{section.id}}" class="focal-mini-card">
+<div id="{{ section.id }}-{{ product.id }}" class="focal-mini-card">
   <div class="relative">
     <div class="product-image">
       <figure class="product-image product_outer relative overflow-hidden h-[500px] 2xl:h-[700px] group/item duration-150 ease-in-out w-full z-40">
@@ -50,8 +52,8 @@
       
     </div>
     <div
-      class="product-item-content z-50 absolute  bottom-0 left-0 w-full min-h-[155px] flex items-center " style="background-color:#042F2E; padding: 20px 50px !important;"
-      id="{{ section.id }}"
+      class="product-item-content z-50 absolute  bottom-0 left-0 w-full min-h-[155px] flex items-center p-5"
+      id="{{ section.id }}-item-content"
     >
       {% if product.title != blank %}
         <a rel="nofollow" href="{{ product.url }}">
@@ -59,7 +61,7 @@
         </a>
       {% else %}
         <a rel="nofollow" href="#">
-          <p class="font-medium body-bg-text product-title">Sample Product</p>
+          <h4 class="font-medium body-bg-text product-title">Sample Product</h4>
         </a>
       {% endif %}
     </div>

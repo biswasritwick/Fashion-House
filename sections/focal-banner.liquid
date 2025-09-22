@@ -24,7 +24,8 @@
 {% endstyle %}
 
 <section id="focal-{{ section.id }}-banner" class="{{ section.id }} focal-banner">
-  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto grid grid-cols-12 gap-5 2xl:gap-16">
+  <div class="{% if settings.container == 'boxed' %} container {% else %} container-fluid {% endif %} mx-auto grid grid-cols-12 gap-5 2xl:gap-16"
+   style="padding-left:{{ section.settings.padding_left }}px;padding-right:{{ section.settings.padding_right }}px;">
     <div class="col-span-12 xl:col-span-8 relative">
       <div class="relative h-full max-h-[800px] z-20">
         {% if section.settings.background_image != blank %}
@@ -149,6 +150,26 @@
       "default": 80,
       "unit": "px",
       "label": "t:sections.focal-banner.settings.margin-bottom.label"
+    },
+     {
+      "type": "range",
+      "id": "padding_left",
+      "max": 200,
+      "min": 0,
+      "step": 10,
+      "default": 0,
+      "unit": "px",
+      "label": "t:sections.focal-banner.settings.padding-left.label"
+    },
+      {
+      "type": "range",
+      "id": "padding_right",
+      "max": 200,
+      "min": 0,
+      "step": 10,
+      "default": 0,
+      "unit": "px",
+      "label": "t:sections.focal-banner.settings.padding-right.label"
     },
     {
       "type": "image_picker",

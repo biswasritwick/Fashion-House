@@ -67,15 +67,17 @@
    #{{ block.id }} .swiper-button-prev:hover:after {
         color: var(--{{ block.id }}-swiper-accent);
    }
-
+       {% if settings.theme_style == "style2" %}
        #{{ block.id }} .swiper-button-prev .btn-swiper, #{{ block.id }} .swiper-button-next .btn-swiper{
          border:1px solid var(--{{ block.id }}-swiper-color);
        }
+       {% endif %}
+       
         #{{ block.id }} .swiper-button-prev:after, #{{ block.id }} .swiper-button-next:after{
          color:var(--{{ block.id }}-swiper-color);
        }
        #{{ block.id }} .swiper-button-next:hover .btn-swiper, #{{ block.id }} .swiper-button-prev:hover .btn-swiper{
-      background: var(--{{ block.id }}-swiper-color);
+         background: var(--{{ block.id }}-swiper-color);
        }
        {% endif %}
 {% endstyle %}

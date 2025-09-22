@@ -22,10 +22,12 @@
     #{{ block.id }} .base-image-block__figure {
       width: 100%;
       height: 100%;
+      overflow:hidden;
       {% if block.settings.center_align == true %}
         margin:0 auto;
       {% endif %}
      }
+
      #{{ block.id }} img {
       width: {{ block.settings.width }};
       height: {{ block.settings.height }};
@@ -108,9 +110,9 @@
         {% endif %}
 {%- endstyle -%}
 
-{% if block.settings.enabe_href == true %}
+{% if block.settings.enable_href == true %}
   <a
-    href="{{ block.settings.link_href}}"
+    href="{{ block.settings.link_href }}"
     {% if block.settings.enable_animation == true %}
       data-animation-main="true"
       data-animation-type="{{ block.settings.animation_type }}"
@@ -155,15 +157,15 @@
     },
     {
       "type": "checkbox",
-      "id": "enabe_href",
-      "label": "t:blocks.image.settings.enabe_href.label",
+      "id": "enable_href",
+      "label": "t:blocks.image.settings.enable_href.label",
       "default": false
     },
     {
       "type": "text",
       "id": "link_href",
       "label": "t:blocks.image.settings.link_href.label",
-      "visible_if": "{{ block.settings.enabe_href == true }}"
+      "visible_if": "{{ block.settings.enable_href == true }}"
     },
     {
       "type": "select",

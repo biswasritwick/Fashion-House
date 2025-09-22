@@ -2451,6 +2451,9 @@ body.dark__mode .focal-after {
 	#sidebar_inner {
 		max-height: 100%;
 	}
+	body.dark__mode .dark-toggle .toggle{
+		left: calc(100% - 30px);
+	}
 }
 
 @media screen and (max-width: 1023px) {
@@ -2928,6 +2931,8 @@ svg.prev-arrow {
 
 .product_item_main .product_option {
 	overflow-x: auto;
+	overflow-y: hidden;
+	padding-bottom: 10px;
 	max-width: 300px;
 }
 
@@ -4746,10 +4751,21 @@ slide-show {
 
 /* Marquee */
 
+.global-style1 .marquee__item > .marquee_list:first-child .marquee__text{
+	padding-left: 60px;
+	padding-right: 60px;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	background-color: var(--global-font-color) !important;
+	color: var(--body-background) !important;
+	border-radius: 100px !important;
+	line-height: 1.5 !important;
+}
+
 .marquee_main {
 	position: relative;
 	max-width: 100vw;
-	overflow-x: hidden;
+	overflow: hidden;
 }
 
 .disclosure__button {
