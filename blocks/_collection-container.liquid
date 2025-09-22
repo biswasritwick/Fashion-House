@@ -19,12 +19,35 @@
 -%}
 
 {% style %}
-
    #shopify-block-{{ block.id }}{
      display:block !important;
      width:100% !important;
    }
+  #collection-{{ block.id }} .flex-media-wrapper.default>*{
+    max-width:50%;
+    width:100%;
+    max-height: 80%;
+  }
+  #collection-{{ block.id }} .flex-media-wrapper.default{
+        justify-content: space-between;
 
+  }
+   #collection-{{ block.id }} .flex-media-wrapper.default figure:nth-child(2){
+       position:relative;
+      top: 20%;
+     }
+
+  #collection-{{ block.id }} .flex-media-wrapper.default figure img{
+    width:100%;
+    height:100%;
+    object-position: top;
+  }
+   {% if settings.theme_style == 'style1' %}
+    #collection-{{ block.id }}.collection__container:has(.flex-media-wrapper.default ) .text_el>*{
+      color:#27272A !important;
+
+    }
+   {% endif %}
   {% if block.settings.enable_tablet_settings == true %}
     @media screen and (max-width: 1024px){
           #shopify-block-{{ block.id }}{
@@ -48,8 +71,20 @@
                 display:flex !important;
                 flex-direction: {{ block.settings.mobile_flex_direction }};
           }
+          
     }
     {% endif %}
+    @media screen and (max-width: 768px){
+     #collection-{{ block.id }} .flex-media-wrapper.default figure:nth-child(2){
+       position:relative;
+      top: unset;
+     }
+     #collection-{{ block.id }} .flex-media-wrapper.default>*{
+      max-width:100%;
+      width:100%;
+      max-height: 50%;
+     }
+  }
 {% endstyle %}
 
 <div
@@ -57,25 +92,47 @@
   class="flex-container collection__container {{ class }}"
   style="min-height:{{ block.settings.min_height }};background:{{ background }};"
 >
-{% if request.path != routes.all_products_collection_url  %}
-  {%- if collection.image != blank and block.settings.enable_image == true  -%}
-    <div class="flex-media-wrapper">
-      {{ collection.image | image_url: width: collection.image.width | image_tag: class: 'flex-bg-image' }}
+  {% if request.path != routes.all_products_collection_url %}
+    {%- if collection.image != blank and block.settings.enable_image == true -%}
+      <div class="flex-media-wrapper">
+        {{ collection.image | image_url: width: collection.image.width | image_tag: class: 'flex-bg-image' }}
       </div>
     {%- endif -%}
   {% else %}
+    {%- if settings.theme_style == 'style1' -%}
+      <div class="flex-media-wrapper default flex md:flex-row flex-col gap-10 pl-5 pr-5 ">
+        {% if block.settings.custom_image1 != blank %}
+          <figure>
+            {{
+              block.settings.custom_image1
+              | image_url: width: block.settings.custom_image1.width
+              | image_tag: class: 'collection__image1'
+            }}
+          </figure>
+        {% endif %}
+        {% if block.settings.custom_image2 != blank %}
+          <figure>
+            {{
+              block.settings.custom_image2
+              | image_url: width: block.settings.custom_image2.width
+              | image_tag: class: 'collection__image2'
+            }}
+          </figure>
+        {% endif %}
+      </div>
+    {%- else -%}
       <div class="flex-media-wrapper">
         {% if block.settings.custom_image1 != blank %}
-           <figure>
-          {{ block.settings.custom_image1 | image_url: width: block.settings.custom_image1.width | image_tag: class: 'collection__image1' }}
-        </figure>
+          <figure>
+            {{
+              block.settings.custom_image1
+              | image_url: width: block.settings.custom_image1.width
+              | image_tag: class: 'collection__image1'
+            }}
+          </figure>
         {% endif %}
-       {% if block.settings.custom_image2 != blank %}
-        <figure>
-          {{ block.settings.custom_image2 | image_url: width: block.settings.custom_image2.width | image_tag: class: 'collection__image2' }}
-        </figure>
-         {% endif %}
       </div>
+    {%- endif -%}
   {% endif %}
 
   {% if block.settings.enable_overlay == true %}
@@ -142,19 +199,19 @@
       "label": "t:blocks._collection-container.settings.enable_image.label",
       "default": false
     },
-    { 
-       "type": "image_picker",
-       "id":"custom_image1",
-       "label": "Custom image 1",
-       "info": "This image will be enabled on /collections/all page",
-       "visible_if": "{{ block.settings.enable_image == true }}"
+    {
+      "type": "image_picker",
+      "id": "custom_image1",
+      "label": "Custom image 1",
+      "info": "This image will be enabled on /collections/all page",
+      "visible_if": "{{ block.settings.enable_image == true }}"
     },
-     { 
-       "type": "image_picker",
-       "id":"custom_image2",
-       "label": "Custom image 2",
-       "info": "This image will be enabled on /collections/all page",
-       "visible_if": "{{ block.settings.enable_image == true }}"
+    {
+      "type": "image_picker",
+      "id": "custom_image2",
+      "label": "Custom image 2",
+      "info": "This image will be enabled on /collections/all page",
+      "visible_if": "{{ block.settings.enable_image == true and settings.theme_style == 'style1' }}"
     },
     {
       "type": "header",

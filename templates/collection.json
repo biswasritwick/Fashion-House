@@ -9,6 +9,9 @@
  */
 {
   "sections": {
+    "breadcrump":{
+      "type":"breadcrumb"
+    },
     "collection-banner": {
       "type": "section",
       "name": "Collection banner",
@@ -20,9 +23,14 @@
             "flex_direction": "column",
             "align_items": "flex-start",
             "gap": 12,
+            "background_type":"none",
+
             "enable_image": true,
-            "enable_overlay": true,
-            "overlay_opacity": 0.2
+            "enable_overlay": false,
+            "overlay_opacity": 0.2,
+            "custom_image1":"shopify://shop_images/collection-banner-1.jpg",
+            "custom_image2":"shopify://shop_images/collection-banner-2.jpg"
+
           },
           "blocks": {
             "group": {
@@ -41,10 +49,11 @@
                   "type": "text",
                   "settings": {
                     "text": "<h2>{{ closest.collection.title }}</h2>",
-                    "font_size": "var(--h3-font-size)",
+                    "font_size": "var(--h2-font-size)",
                     "font_family": "var(--header-font-family)",
-                    "text_color": "#fff",
-                    "text_alignment": "center"
+                    "text_color": "#FFF",
+                    "text_alignment": "center",
+
                   }
                 }
               },
@@ -93,7 +102,8 @@
                   "settings": {
                     "collection": "{{ closest.collection }}",
                     "enable_url": true,
-                    "hover_effect": "arch"
+                    "hover_effect": "arch",
+                    "font_size":"var(--h4-font-size)"
                   }
                 }
               },
@@ -113,7 +123,9 @@
                   "settings": {
                     "collection": "{{ closest.collection }}",
                     "enable_url": true,
-                    "hover_effect": "arch"
+                    "hover_effect": "arch",
+                    "font_size":"var(--h4-font-size)"
+
                   }
                 }
               },
@@ -133,7 +145,9 @@
                   "settings": {
                     "collection": "{{ closest.collection }}",
                     "enable_url": true,
-                    "hover_effect": "arch"
+                    "hover_effect": "arch",
+                    "font_size":"var(--h4-font-size)"
+
                   }
                 }
               },
@@ -153,7 +167,9 @@
                   "settings": {
                     "collection": "{{ closest.collection }}",
                     "enable_url": true,
-                    "hover_effect": "arch"
+                    "hover_effect": "arch",
+                    "font_size":"var(--h4-font-size)"
+
                   }
                 }
               },
@@ -360,6 +376,7 @@
     },
   },
   "order": [
+    "breadcrump",
     "collection-banner",
     "collection-card",
     "template-collection",
