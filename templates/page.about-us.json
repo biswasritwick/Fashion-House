@@ -1,12 +1,12 @@
 /*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
 {
   "sections": {
     "breadcrumb": {
@@ -27,49 +27,46 @@
         "justify_content": "flex-start",
         "flex_direction": "column",
         "enable_padding": true,
-        "padding_left": 80,
+        "padding_left": 20,
         "padding_top": 100,
         "padding_bottom": 200,
-        "background_image": "shopify://shop_images/about_us_1.jpg",
-        "custom_css": ">.flex-media-wrapper{ display: flex;justify-content: flex-end;} .flex-media-wrapper img{ max-width: 55%;} @media screen and (max-width: 640px) {flex-direction: column-reverse;padding: 0px 20px 50px 20px !important; >.flex-media-wrapper{ position: relative;} .flex-content{ padding: 0px 0px 40px 0px !important;} .flex-media-wrapper>img{max-width:100%;} }"
+        "background_image": "shopify:\/\/shop_images\/about-hero.jpg",
+        "custom_css": ">.flex-media-wrapper{ display: flex;justify-content: flex-end;} .flex-media-wrapper img{ max-width: 55%;border-radius: 50% 50% 0 0;} @media screen and (max-width: 640px) {flex-direction: column-reverse;padding: 0px 20px 50px 20px !important; >.flex-media-wrapper{ position: relative;} .flex-content{ padding: 0px 0px 40px 0px !important;} .flex-media-wrapper>img{max-width:100%;} }"
       },
       "blocks": {
         "heading": {
           "type": "text",
           "name": "card heading",
           "settings": {
-            "text": "<h2>About Us</h2>",
+            "text": "<h2>our mission<\/h2>",
             "line_height": 1,
-            "text_case": "capitalize",
+            "text_case": "uppercase",
+            "max_width": 55,
             "jumbo_text": true,
             "text_alignment": "left",
             "jumbo_text_size": 292,
             "tablet_jumbo_size": 90,
             "font_size": "var(--h2-font-size)",
             "font_family": "var(--header-font-family)",
-            "font_weight": 500,
-            "text_color": "#27272A",
-            "padding_left": 80
           }
         },
         "description": {
           "type": "text",
           "name": "card heading",
           "settings": {
-            "text": "<h2>Lacinia at quis risus sed vulputate. Lacus viverra vitae congue eu. Praesent tristique magna sit amet purus gravida quis. Ut pharetra sit amet aliquam id diam maecenas ultricies mi. Non consectetur a erat nam at lectus.</h2>",
+            "text": "<h2>Lacinia at quis risus sed vulputate. Lacus viverra vitae congue eu. Praesent tristique magna sit amet purus gravida quis. Ut pharetra sit amet aliquam id diam maecenas ultricies mi. Non consectetur a erat nam at lectus.<\/h2>",
             "line_height": 1.4,
             "max_width": 30,
             "enable_tablet_settings": true,
             "tablet_max_width": 60,
-                        "text_color": "#27272A",
-            "font_family": "var(--body-font-family)"
+            "font_family": "var(--body-font-family)",
           }
-        }
+        },
       },
       "block_order": [
         "heading",
         "description"
-      ]
+      ],
     },
     "new-title": {
       "type": "section",
@@ -81,12 +78,23 @@
         "enable_padding": true,
         "padding_top": 40,
         "padding_bottom": 80,
-       "padding_right":20,
-       "padding_left":20,
-
         "custom_css": "@media screen and (max-width: 768px) { >.container>.flex-content{ padding:40px 20px !important;} }"
       },
       "blocks": {
+        "logo": {
+          "type": "icon",
+          "name": "logo",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/pot.png",
+            "content_type": "image",
+            "custom_width": 80,
+            "enable_custom_height": true,
+            "custom_height": 80,
+            "icon_color": "#042F2E",
+            "enable_icon": true,
+            "enable_text": false
+          }
+        },
         "description": {
           "type": "text",
           "name": "card heading",
@@ -95,16 +103,448 @@
             "line_height": 1.3,
             "font_size": "var(--h3-font-size)",
             "text_alignment": "center",
-            "font_family": "var(--header-font-family)",
-            "font_weight": 500,
-            "max_width": 80,
-            "text_color":"#27272A"
+            "font_family": "var(--header-font-family)"
           }
-        }
+        },
       },
       "block_order": [
+        "logo",
         "description"
       ]
+    },
+    "new-about-grid": {
+      "type": "section",
+      "name": "About Us",
+      "settings": {
+        "width": "container",
+        "content_width": "block",
+        "flex_direction": "column",
+        "justify_content": "space-between",
+        "enable_padding": true,
+        "gap": 80,
+        "padding_bottom": 80,
+        "custom_css": "@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap:40px!important; } } @media only screen and (max-width: 768px){ >.container>.flex-content{ gap:20px!important; padding-bottom:40px !important; } }"
+      },
+      "blocks": {
+        "card_wraper_1": {
+          "type": "container",
+          "name": "card wraper",
+          "settings": {
+            "width": "container",
+            "content_width": "block",
+            "display_condition": "grid",
+            "columns_number": 12,
+            "justify_content": "space-between",
+            "enable_padding": true,
+            "gapX": 50,
+            "gapY": 100,
+            "padding_top": 80,
+            "custom_css": "border-top: 1px dashed #b6c1b6;  @media screen and (max-width: 1024px) { >.flex-content.container{ padding:40px 20px !important; gap:50px 50px !important;} } @media screen and (max-width: 768px) { >.flex-content.container{ padding:40px 20px 20px !important;  gap: 30px 0px !important; } } "
+          },
+          "blocks": {
+            "image_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 5,
+                "enable_columns": true,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 5,
+                "enable_mobile_settings": true,
+                "mobile_block_columns": 12,
+                "custom_css": "@media screen and (max-width: 768px) { >.flex-content.container{ align-items: flex-start !important; } }"
+              },
+              "blocks": {
+                "image": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify:\/\/shop_images\/about-authenticity.jpg",
+                    "enable_custom_height": true,
+                    "max_height": 540,
+                    "min_height": 540
+                  }
+                },
+              },
+              "block_order": [
+                "image"
+              ]
+            },
+            "content_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 7,
+                "enable_columns": true,
+                "flex_direction": "column",
+                "align_items": "flex-start",
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 7,
+                "enable_mobile_settings": true,
+                "mobile_block_columns": 12,
+                "custom_css": "@media screen and (max-width: 768px) { >.flex-content.container{ gap: 20px !important;} }"
+              },
+              "blocks": {
+                "heading": {
+                  "type": "text",
+                  "name": "card heading",
+                  "settings": {
+                    "text": "<h5>Authenticity<\/h5>",
+                    "line_height": 1.4,
+                    "font_size": "var(--h3-font-size)",
+                    "text_alignment": "center",
+                    "font_family": "var(--header-font-family)"
+                  }
+                },
+                "details_wraper": {
+                  "type": "container",
+                  "name": "details wraper",
+                  "settings": {
+                    "gap": 20,
+                    "custom_css": "@media screen and (max-width: 1024px) { >.flex-content.container{ flex-direction: row !important; gap: 10px !important;} } @media screen and (max-width: 767px) { >.flex-content.container{ align-items: flex-start !important; } }"
+                  },
+                  "blocks": {
+                    "group": {
+                      "type": "group",
+                      "name": "card group",
+                      "settings": {
+                        "border_radius": 50,
+                        "background_type": "color",
+                        "background_color": "#c3ff5c",
+                        "enable_padding": true,
+                        "padding_top": 12,
+                        "padding_bottom": 12,
+                        "padding_left": 20,
+                        "padding_right": 20,
+                        "custom_css": " >.flex-content{max-width: 60px;border-radius: 50%;max-height: 60px;min-width: 60px;min-height: 60px;}"
+                      },
+                      "blocks": {
+                        "number": {
+                          "type": "text",
+                          "name": "card number",
+                          "settings": {
+                            "text": "<h5 >01<\/h5>",
+                            "line_height": 1.4,
+                            "font_size": "var(--p-font-size)",
+                            "text_alignment": "center",
+                            "font_family": "var(--body-font-family)"
+                          }
+                        },
+                      },
+                      "block_order": [
+                        "number"
+                      ]
+                    },
+                    "description": {
+                      "type": "text",
+                      "name": "card description",
+                      "settings": {
+                        "text": "<p>Botanic is your sanctuary for authentic plants, curated to thrive in your space. Our botanical experts ensure each plant is sourced sustainably, bringing nature's serenity into your home. Discover your green oasis with Botanic today.",
+                        "layout_direction": "image_left<\/p>",
+                        "line_height": 1.4,
+                        "font_size": "var(--p-font-size)",
+                        "text_alignment": "left",
+                        "font_family": "var(--body-font-family)"
+                      }
+                    },
+                  },
+                  "block_order": [
+                    "group",
+                    "description"
+                  ]
+                }
+              },
+              "block_order": [
+                "heading",
+                "details_wraper"
+              ]
+            }
+          },
+          "block_order": [
+            "image_Wraper",
+            "content_Wraper"
+          ]
+        },
+        "card_wraper_2": {
+          "type": "container",
+          "name": "card wraper",
+          "settings": {
+            "width": "container",
+            "content_width": "block",
+            "display_condition": "grid",
+            "columns_number": 12,
+            "justify_content": "space-between",
+            "enable_padding": true,
+            "gapX": 50,
+            "gapY": 100,
+            "padding_top": 80,
+            "custom_css": "border-top: 1px dashed #b6c1b6; @media screen and (max-width: 1024px) { >.flex-content.container{ padding:40px 20px !important; gap:50px 50px !important;} } @media screen and (max-width: 768px) { >.flex-content.container>*:nth-child(1){ order:2 } >.flex-content.container>*:nth-child(1){ order:1 } >.flex-content.container{ padding:40px 20px 20px !important; gap: 30px 0px !important; } } "
+          },
+          "blocks": {
+            "image_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 5,
+                "enable_columns": true,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 5,
+                "enable_mobile_settings": true,
+                "mobile_block_columns": 12,
+                "custom_css": "@media screen and (max-width: 768px) { >.flex-content.container{ align-items: flex-start !important; } }"
+              },
+              "blocks": {
+                "image": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify:\/\/shop_images\/about-quality.jpg",
+                    "enable_custom_height": true,
+                    "max_height": 540,
+                    "min_height": 540
+                  }
+                },
+              },
+              "block_order": [
+                "image"
+              ]
+            },
+            "content_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 7,
+                "enable_columns": true,
+                "flex_direction": "column",
+                "align_items": "flex-start",
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 7,
+                "enable_mobile_settings": true,
+                "mobile_block_columns": 12,
+                "custom_css": "@media screen and (max-width: 768px) { >.flex-content.container{ gap: 20px !important;} }"
+              },
+              "blocks": {
+                "heading": {
+                  "type": "text",
+                  "name": "card heading",
+                  "settings": {
+                    "text": "<h5>Quality<\/h5>",
+                    "line_height": 1.4,
+                    "font_size": "var(--h4-font-size)",
+                    "text_alignment": "center",
+                    "font_family": "var(--header-font-family)"
+                  }
+                },
+                "details_wraper": {
+                  "type": "container",
+                  "name": "details wraper",
+                  "settings": {
+                    "gap": 20,
+                    "custom_css": "@media screen and (max-width: 1024px) { >.flex-content.container{ flex-direction: row !important; gap: 10px !important;} } @media screen and (max-width: 767px) { >.flex-content.container{ align-items: flex-start !important; } }"
+                  },
+                  "blocks": {
+                    "group": {
+                      "type": "group",
+                      "name": "card group",
+                      "settings": {
+                        "border_radius": 50,
+                        "background_type": "color",
+                        "background_color": "#c3ff5c",
+                        "enable_padding": true,
+                        "padding_top": 12,
+                        "padding_bottom": 12,
+                        "padding_left": 20,
+                        "padding_right": 20,
+                        "custom_css": " >.flex-content{max-width: 60px;border-radius: 50%;max-height: 60px;min-width: 60px;min-height: 60px;}"
+                      },
+                      "blocks": {
+                        "number": {
+                          "type": "text",
+                          "name": "card number",
+                          "settings": {
+                            "text": "<h5 >02<\/h5>",
+                            "line_height": 1.4,
+                            "font_size": "var(--p-font-size)",
+                            "text_alignment": "center",
+                            "font_family": "var(--body-font-family)"
+                          }
+                        },
+                      },
+                      "block_order": [
+                        "number"
+                      ]
+                    },
+                    "description": {
+                      "type": "text",
+                      "name": "card description",
+                      "settings": {
+                        "text": "<p>Botanic cultivates excellence, offering a premium selection of quality plants. From lush foliage to vibrant blooms, our botanical treasures are nurtured for optimal health and beauty. Elevate your space with Botanic's exquisite plants, where quality meets botanical elegance.<\/p>",
+                        "layout_direction": "image_left",
+                        "line_height": 1.4,
+                        "font_size": "var(--p-font-size)",
+                        "text_alignment": "left",
+                        "font_family": "var(--body-font-family)"
+                      }
+                    },
+                  },
+                  "block_order": [
+                    "group",
+                    "description"
+                  ]
+                }
+              },
+              "block_order": [
+                "heading",
+                "details_wraper"
+              ]
+            }
+          },
+          "block_order": [
+            "content_Wraper",
+            "image_Wraper"
+          ]
+        },
+        "card_wraper_3": {
+          "type": "container",
+          "name": "card wraper",
+          "settings": {
+            "width": "container",
+            "content_width": "block",
+            "display_condition": "grid",
+            "columns_number": 12,
+            "justify_content": "space-between",
+            "enable_padding": true,
+            "gapX": 50,
+            "gapY": 100,
+            "padding_top": 80,
+            "custom_css": "border-top: 1px dashed #b6c1b6; @media screen and (max-width: 1024px) { >.flex-content.container{ padding:40px 20px !important; gap:50px 50px !important;} } @media screen and (max-width: 768px) { >.flex-content.container{ padding:40px 20px 20px !important; gap: 30px 0px !important; } }"
+          },
+          "blocks": {
+            "image_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 5,
+                "enable_columns": true,
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 5,
+                "enable_mobile_settings": true,
+                "mobile_block_columns": 12,
+                "custom_css": "@media screen and (max-width: 768px) { >.flex-content.container{ align-items: flex-start !important; } }"
+              },
+              "blocks": {
+                "image": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify:\/\/shop_images\/about-integrity.jpg",
+                    "enable_custom_height": true,
+                    "max_height": 540,
+                    "min_height": 540
+                  }
+                },
+              },
+              "block_order": [
+                "image"
+              ]
+            },
+            "content_Wraper": {
+              "type": "container",
+              "name": "content wraper",
+              "settings": {
+                "block_columns": 7,
+                "enable_columns": true,
+                "flex_direction": "column",
+                "align_items": "flex-start",
+                "enable_tablet_settings": true,
+                "tablet_block_columns": 7,
+                "enable_mobile_settings": true,
+                "mobile_block_columns": 12,
+                "custom_css": "@media screen and (max-width: 768px) { >.flex-content.container{ gap: 20px !important;} }"
+              },
+              "blocks": {
+                "heading": {
+                  "type": "text",
+                  "name": "card heading",
+                  "settings": {
+                    "text": "<h5>Integrity<\/h5>",
+                    "line_height": 1.4,
+                    "font_size": "var(--h4-font-size)",
+                    "text_alignment": "center",
+                    "font_family": "var(--header-font-family)"
+                  }
+                },
+                "details_wraper": {
+                  "type": "container",
+                  "name": "details wraper",
+                  "settings": {
+                    "gap": 20,
+                    "custom_css": "@media screen and (max-width: 1024px) { >.flex-content.container{ flex-direction: row !important; gap: 10px !important;} } @media screen and (max-width: 767px) { >.flex-content.container{ align-items: flex-start !important; } }"
+                  },
+                  "blocks": {
+                    "group": {
+                      "type": "group",
+                      "name": "card group",
+                      "settings": {
+                        "border_radius": 50,
+                        "background_type": "color",
+                        "background_color": "#c3ff5c",
+                        "enable_padding": true,
+                        "padding_top": 12,
+                        "padding_bottom": 12,
+                        "padding_left": 20,
+                        "padding_right": 20,
+                        "custom_css": " >.flex-content{max-width: 60px;border-radius: 50%;max-height: 60px;min-width: 60px;min-height: 60px;}"
+                      },
+                      "blocks": {
+                        "number": {
+                          "type": "text",
+                          "name": "card number",
+                          "settings": {
+                            "text": "<h5 >03<\/h5>",
+                            "line_height": 1.4,
+                            "font_size": "var(--p-font-size)",
+                            "text_alignment": "center",
+                            "font_family": "var(--body-font-family)"
+                          }
+                        },
+                      },
+                      "block_order": [
+                        "number"
+                      ]
+                    },
+                    "description": {
+                      "type": "text",
+                      "name": "card description",
+                      "settings": {
+                        "text": "<p>Botanic upholds integrity in every gardening product we offer. From organic fertilizers to sustainable tools, our commitment to quality and ethics ensures your garden thrives naturally. Cultivate with confidence, knowing Botanic's products embody integrity at every root.<\/p>",
+                        "line_height": 1.4,
+                        "font_size": "var(--p-font-size)",
+                        "text_alignment": "left",
+                        "font_family": "var(--body-font-family)"
+                      }
+                    },
+                  },
+                  "block_order": [
+                    "group",
+                    "description"
+                  ]
+                }
+              },
+              "block_order": [
+                "heading",
+                "details_wraper"
+              ]
+            }
+          },
+          "block_order": [
+            "image_Wraper",
+            "content_Wraper"
+          ]
+        },
+      },
+      "block_order": [
+        "card_wraper_1",
+        "card_wraper_2",
+        "card_wraper_3"
+      ],
     },
     "new_video": {
       "type": "section",
@@ -117,27 +557,22 @@
         "video": {
           "type": "video",
           "settings": {
-            "video_image": "shopify://shop_images/about-banner.jpg",
+            "video_image": "shopify:\/\/shop_images\/about-banner.jpg",
             "banner_height": 800,
             "padding_top": 80,
             "video_type": "video",
-            "video": "shopify://files/videos/hero_section_video.mp4"
-          }
+            "video": "shopify:\/\/files\/videos\/about-banner-video.mp4"
+          },
         }
       },
       "block_order": [
         "video"
       ]
     },
-     "marquee": {
+    "new-marquee": {
       "type": "section",
-      "name": "Marquee",
-      "settings": {
-        "width":"container-fluid",
-        "flex_direction":"column",
-        "align_items":"flex-start",
-        "gap":20
-      },
+      "name": "Container Wrapper1",
+      "settings": {},
       "blocks": {
         "marquee": {
           "type": "marquee",
@@ -146,54 +581,80 @@
             "enable_desktop": true,
             "enable_mobile": true,
             "enable_tablet": true,
-            "gap":50,
-            "duration": 40,
-            "marquee_style":"rotate"
+            "duration": 40
           },
           "blocks": {
             "marquee-text1": {
               "type": "_marquee-item",
               "name": "Marquee item",
               "settings": {
-                "image": "shopify://shop_images/marquee_vector.svg"
+                "image": "shopify:\/\/shop_images\/pot.png"
               }
             },
             "marquee-text2": {
               "type": "_marquee-item",
               "name": "Marquee item",
               "settings": {
-                "image": "shopify://shop_images/marquee_vector1.svg"
+                "image": "shopify:\/\/shop_images\/pot.png"
               }
             }
           },
-          "block_order": ["marquee-text1", "marquee-text2"]
+          "block_order": [
+            "marquee-text1",
+            "marquee-text2"
+          ]
         },
-        "marquee2": {
-          "type": "marquee",
-          "name": "Marquee",
+      },
+      "block_order": [
+        "marquee"
+      ]
+    },
+    "new-instagram-2": {
+      "type": "section",
+      "name": "instagram section",
+      "settings": {
+        "display_condition": "grid",
+        "columns_number": 12,
+        "enable_margin": true,
+        "margin_top": 80,
+        "margin_bottom": 100,
+        "enable_padding": true,
+        "padding_left": 20,
+        "padding_right": 20,
+        "gapY": 64,
+        "background_type": "image",
+        "background_image": "shopify:\/\/shop_images\/right-to-left-line.svg",
+        "flex_direction": "column",
+        "custom_css": "@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px 20px !important; } }  >.flex-media-wrapper{ max-height: 500px; }"
+      },
+      "blocks": {
+        "image_Wraper": {
+          "type": "container",
+          "name": "image wraper",
           "settings": {
-            "enable_desktop": true,
-            "enable_mobile": true,
-            "enable_tablet": true,
-            "gap":50,
-            "duration": 40,
-            "reverse_direction":true,
-            "margin_bottom":80,
-            "marquee_style":"rotate"
+            "enable_columns": true,
+            "block_columns": 6,
+            "enable_tablet_settings": true,
+            "tablet_block_columns": 12
           },
           "blocks": {
-            "marquee-text1": {
-              "type": "_marquee-item",
-              "name": "Marquee item",
+            "insta_img": {
+              "type": "image",
               "settings": {
-                "image": "shopify://shop_images/marquee_vector.svg"
+                "image": "shopify://shop_images/insta-banner.jpg",
+                "rounded_corner": true,
+                "top_left": 50,
+                "top_right": 50
               }
             },
-            "marquee-text2": {
-              "type": "_marquee-item",
-              "name": "Marquee item",
+            "badge": {
+              "type": "badge",
               "settings": {
-                "image": "shopify://shop_images/marquee_vector1.svg"
+                "position": "absolute",
+                "top": "0px",
+                "left": "0px",
+                "back_image": "shopify://shop_images/insta-back.svg",
+                "middle_image": "shopify://shop_images/insta-logo.png"
               }
             }
           },
@@ -247,144 +708,19 @@
           ]
         }
       },
-      "block_order": ["marquee","marquee2"]
-    },
-    "instagram":{
-      "type": "section",
-      "settings": {
-        "flex_direction":"column",
-        "align_items":"center",
-        "width":"container-fluid",
-        "content_width":"block",
-        "gap":20,
-        "enable_padding":true,
-        "padding_left":20,
-        "padding_right":20,
-        "padding_bottom":80,
-        "custom_css":"@media screen and (max-width:1024px){ .text_el{ margin-bottom:0px !important; } }"
-      },
-      "blocks":{
-        "title":{
-          "type":"text",
-          "settings": {
-            "text":"<h3>Instagram</h3>",
-            "font_size":"var(--h2-font-size)",
-            "font_family":"var(--header-font-family)",
-            "line_height":1,
-            "text_alignment":"center",
-            "margin_bottom":-60
-          },
-        },
-        "container":{
-          "type":"container",
-          "settings": {
-            "width":"container-fluid",
-            "display_condition":"grid",
-            "columns_number":6,
-            "gapX":40,
-            "gapY":40
-          },
-          "blocks":{
-            "item1":{
-              "type":"group",
-              "settings":{
-                "width":"block",
-                "content_width":"block",
-                "enable_columns":true,
-                "block_columns":2,
-                "enable_tablet_settings":true,
-                "tablet_block_columns":6,               
-              },
-              "blocks":{
-                "image":{
-                  "type":"image",
-                  "settings":{
-                    "image":"shopify:\/\/shop_images\/insta_1.jpg",
-                    "width":"100%",
-                    "height":"100%",
-                    "enable_tablet_settings":true,
-                    "enable_custom_height":true,
-                    "tablet_max_height":500,
-                    "hover_effect":"zoom",
-                    "enable_href":true,
-                    "link_href":"www.instagram.com"
-                  }
-                }
-              },
-              "block_order":["image"]
-            },
-             "item2":{
-              "type":"group",
-              "settings":{
-                "width":"block",
-                "content_width":"block",
-                "enable_columns":true,
-                "block_columns":2,
-                "enable_tablet_settings":true,
-                "tablet_block_columns":6,              
-                "enable_margin":true,
-                "margin_top":100,
-                "custom_css":"@media screen and (max-width:1024px){ > .flex-content{ margin-top:0px !important; } }"
-              },
-              "blocks":{
-                "image":{
-                  "type":"image",
-                  "settings":{
-                    "image":"shopify:\/\/shop_images\/insta_2.jpg",
-                    "width":"100%",
-                    "height":"100%",
-                    "enable_tablet_settings":true,
-                     "enable_custom_height":true,
-                    "tablet_max_height":500,
-                    "hover_effect":"zoom",
-                    "enable_href":true,
-                    "link_href":"www.instagram.com"
-                  }
-                }
-              },
-              "block_order":["image"]
-            },
-            "item3":{
-              "type":"group",
-              "settings":{
-                "width":"block",
-                "content_width":"block",
-                "enable_columns":true,
-                "block_columns":2,
-                "enable_tablet_settings":true,
-                "tablet_block_columns":6                
-              },
-              "blocks":{
-                "image":{
-                  "type":"image",
-                  "settings":{
-                    "image":"shopify:\/\/shop_images\/instagram-3.jpg",
-                    "width":"100%",
-                    "height":"100%",
-                    "enable_tablet_settings":true,
-                     "enable_custom_height":true,
-                    "tablet_max_height":500,
-                    "hover_effect":"zoom",
-                    "enable_href":true,
-                    "link_href":"www.instagram.com"
-                  }
-                }
-              },
-              "block_order":["image"]
-            }
-          },
-          "block_order":["item1","item2","item3"]
-        }
-      },
-      "block_order": ["title","container"]
+      "block_order": [
+        "image_Wraper",
+        "content_Wraper"
+      ]
     }
   },
   "order": [
     "breadcrumb",
     "new-about-us",
     "new-title",
+    "new-about-grid",
     "new_video",
-    "marquee",
-    "instagram"
+    "new-marquee",
+    "new-instagram-2"
   ]
 }
