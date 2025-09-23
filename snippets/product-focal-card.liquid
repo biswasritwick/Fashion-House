@@ -66,7 +66,7 @@
       {% endif %}
     </div>
   </div>
-  <div class="flex flex-col gap-1 md:text-right w-full" >
+  <div class="flex flex-col gap-1 md:text-right w-full pt-3" >
     {% if product.price != blank %}
       {% if product.price_varies or product.compare_at_price > product.price %}
         <div
@@ -76,7 +76,7 @@
           {% if settings.theme_style == 'style2' %}
           {% endif %}
           <p class="line-through compared_price">{{ product.compare_at_price_max | money_with_currency }}</p>
-          <p class="font-semibold">
+          <p>
             {{- product.price | money_with_currency }}
           </p>
         </div>
@@ -98,7 +98,7 @@
           </div>
         {% endif %}
       {% else %}
-        <p class="font-semibold md:text-right">
+        <p class="md:text-right">
           {{ product.price | money_with_currency }}
         </p>
       {% endif %}

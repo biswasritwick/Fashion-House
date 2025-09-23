@@ -1,10 +1,14 @@
 {
   "sections": {
+      "breadcrumb":{
+      "type":"breadcrumb"
+    },
     "main_list_collection": {
       "type": "main-list-collections",
       "settings": {
         "enable_banner": false,
-        "section_margin_bottom":100
+        "section_margin_bottom":100,
+        "items_per_page":2
       },
       "blocks": {
         "collection-card": {
@@ -33,5 +37,8 @@
       }
     }
   },
-  "order": ["main_list_collection"]
+  "order": [
+    "breadcrumb",
+    "main_list_collection"
+  ]
 }

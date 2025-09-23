@@ -1802,20 +1802,31 @@ body.global-style1 .collection_card_main .btn-primary .text {
 	z-index: 20;
 }
 
+.btn-secondary{
+	padding: 10px 20px;
+    height: 48px;
+	border-radius: var(--button-radius);
+	position: relative;
+	overflow: hidden;
+}
+
+.btn-secondary *{
+	color: var(--secondary-btn-text) !important;
+	z-index: 20;
+}
+
 .btn-secondary .overlay {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
 	background-color: var(--secondary-btn-bg) !important;
+	z-index: 2;
 }
 
 .btn-secondary:hover .overlay {
 	background-color: var(--secondary-btn-hover) !important;
-}
-
-.global-style1 .btn-secondary:hover .overlay {
-	background-color: var(--secondary-btn-bg) !important;
-}
-
-.global-style1 .btn-secondary:hover .text {
-	opacity: 0.8;
 }
 
 .btn-secondary svg.stroke path {
@@ -5357,8 +5368,8 @@ form .input-option-wrapper:has(input:hover) label svg {
 }
 
 .quantity-counter-drawer .quantity-view {
-	max-width: 150px;
-	width: 150px;
+	max-width: 100%;
+	width: 200px;
 }
 
 .zoom_modal .swiper.product-swiper .base-slider-controls .container .base-slider-controls-right {
