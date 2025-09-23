@@ -34,7 +34,7 @@
   <section id="modal" class="{{ section.id }} z-[9999] w-full h-full fixed bottom-0 right-0 sm:justify-end justify-center sm:items-end items-center p-5">
     <!-- modal section -->
     <div class="h-screen w-full flex justify-center items-center">
-      <div class="flex absolute lg:right-10 lg:bottom-10 justify-center overflow-hidden items-center w-full 2xl:max-w-[490px] md:max-w-[490px] sm:max-w-[60%] max-w-[80%] ml-0 ml-5 mr-5 max-h-[90vh] md:max-h-[548px] mx-auto bg-body z-[99]">
+      <div class="{% if section.settings.theme_value == "style_2" %}w-full max-w-[500px] max-h-[90vh] absolute lg:right-10 lg:bottom-10{% endif %} flex justify-center overflow-hidden items-center bg-body z-[99]">
         {%- if section.settings.enable_overlay == true-%}
           <span
             class="absolute left-0 bottom-0 z-20 w-full h-[50%]"
