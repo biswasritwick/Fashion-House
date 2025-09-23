@@ -8,15 +8,20 @@
       stroke: var(--global-font-color) !important;
     }
     .btn-swiper {
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, var(--body-background) 70%) !important;
+      background: var(--body-background) !important;
     }
   
-    .swiper-button-next .btn-swiper {
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    .swiper-button-next .btn-swiper,
+    .swiper-button-prev .btn-swiper{
+      box-shadow: none;
     }
-  
-    .swiper-button-prev .btn-swiper {
-      box-shadow: 0 -10px 15px -3px rgba(0, 0, 0, 0.1);
+
+    .swiper-button-next:not(.swiper-button-disabled):hover .btn-swiper,
+    .swiper-button-prev:not(.swiper-button-disabled):hover .btn-swiper{
+      box-shadow:0px 0px 8px 2px rgba(0, 0, 0, 0.2);
+    }
+    body.dark__mode .btn-swiper{
+      background-color: var(--body-background) !important;
     }
     {% else %}
     .btn-swiper{
@@ -48,10 +53,10 @@
       fill: transparent !important;
       stroke: var(--theme-primary-color) !important;
     }
-    {% endif %}
-    body.dark__mode .btn-swiper{
+     body.dark__mode .btn-swiper{
       background-color:var(--global-font-color) !important;
     }
+    {% endif %}   
 {% endstyle %}
 <div class="{{ class }} btn-swiper px-2 py-2 lg:px-4 lg:py-4 rounded-full flex items-center justify-center relative group transition duration-300 ease overflow-hidden h-[50px] w-[50px] lg:w-[60px] lg:h-[60px] flex-shrink-0">
   {% render 'icon-swiper',

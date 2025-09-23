@@ -1138,7 +1138,8 @@
           "label": "Hover Effect",
           "options": {
             "zoom": "Zoom Effect",
-            "round": "Rounded Effect"
+            "round": "Rounded Effect",
+            "grayscale": "Grayscale Effect"
           }
         }
       }
@@ -1230,7 +1231,7 @@
         "middle_image": {
           "label": "Middle Image"
         },
-        "enabe_href": {
+        "enable_href": {
           "label": "Enable Href"
         },
         "link_href": {
@@ -1522,9 +1523,9 @@
           "options": {
             "arch": "Grey on Hover",
             "zoom": "Zoom",
-            "carcul": "Circle Radius",
-            "carcul_color": "Circle Grey",
-            "carcul_blur": "Circle Blur"
+            "circle": "Circle Radius",
+            "circle_color": "Circle Grey",
+            "circle_blur": "Circle Blur"
           }
         }
       }
@@ -2132,7 +2133,7 @@
             "inline-block": "Inline Block",
             "block": "Block"
           }
-        },
+        },     
         "content-width": {
           "label": "Content Width",
           "options": {
@@ -2142,6 +2143,12 @@
         },
         "max_width": {
           "label": "Max Width"
+        },
+        "flex": {
+          "label": "Flex value",
+          "tablet": "Tablet flex value",
+          "mobile": "Mobile flex value",
+          "info":"Enter custom css for flex value of this element"
         },
         "height": {
           "label": "Height",
@@ -2645,8 +2652,8 @@
         "image": {
           "label": "image"
         },
-        "enabe_href": {
-          "label": "Enabe link"
+        "enable_href": {
+          "label": "Enable link"
         },
         "link_href": {
           "label": "Link Href"
@@ -2659,7 +2666,9 @@
           }
         },
         "custom_width": {
-          "label": "Custom Width (%)"
+          "label": "Custom Width (%)",
+          "tablet":"Tablet Custom Width(%)",
+          "mobile":"Mobile Custom Width(%)"
         },
         "height": {
           "label": "Height",
@@ -2673,7 +2682,9 @@
           "label": "Enable Custom Height"
         },
         "max_height": {
-          "label": "Max Height"
+          "label": "Max Height",
+          "tablet":"Tablet Max Height",
+          "mobile":"Mobile Max Height"
         },
         "min_height": {
           "label": "Min Height"
@@ -2747,10 +2758,11 @@
           "options": {
             "none": "None",
             "zoom": "Zoom",
-            "arch": "arch",
-            "carcul": "Carcul",
-            "carcul_color": "Carcul With Color Effect",
-            "carcul_blur": "Carcul With Color Blur"
+            "arch": "Arch",
+            "grayscale": "Grayscale effect",
+            "circle": "Rounded",
+            "circle_color": "Rounded With Grayscale Effect",
+            "circle_blur": "Rounded With Blur"
           }
         },
         "rounded_corner": {
@@ -2989,7 +3001,10 @@
           "label": "Gap (PX)"
         },
         "duration": {
-          "label": "Enable marquee on Tablet"
+          "label": "Animation duration"
+        },
+        "reverse_direction": {
+          "label": "Reverse animation direction"
         },
         "justify_content": {
           "label": "Justify Content",
@@ -3948,6 +3963,7 @@
         "slider_height": {
           "label": "Slider Height",
           "options": {
+             "none": "None (0px)",
             "small": "Small (240px)",
             "medium": "Medium (480px)",
             "large": "Large (620px)",
@@ -3957,7 +3973,12 @@
         },
         "margin_bottom": {
           "label": "Margin Bottom",
-          "info": "Margin Bottom"
+        },
+        "padding_top": {
+          "label": "Padding top",
+        },
+        "padding_bottom": {
+          "label": "Padding bottom",
         },
         "defult_btn_style": {
           "label": "Default Btn Style",
@@ -4762,6 +4783,12 @@
         },
         "margin-bottom": {
           "label": "Margin Bottom"
+        },
+        "padding-left": {
+          "label": "Padding left"
+        },
+         "padding-right": {
+          "label": "Padding right"
         },
         "background_image": {
           "label": "Background Iamge",

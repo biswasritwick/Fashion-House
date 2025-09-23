@@ -20,6 +20,11 @@
        width:100% !important;
      }
 
+     #{{ block.id }} .swiper__main{
+      padding-top:{{ block.settings.padding_top }}px !important;
+      padding-bottom:{{ block.settings.padding_bottom }}px !important;
+     }
+
      #{{ block.id }} .swiper-slide > *{
        min-height: {% case block.settings.slider_height %}{% when 'none' %}0px{% when 'small' %}320px{% when 'medium' %}500px{% when 'large' %}650px{% when 'xl' %}720px{% when 'full' %}100vh{% else %}500px{% endcase %} !important;
      }
@@ -62,15 +67,17 @@
    #{{ block.id }} .swiper-button-prev:hover:after {
         color: var(--{{ block.id }}-swiper-accent);
    }
-
-       #{{ block.id }} .swiper-button-prev, #{{ block.id }} .swiper-button-next{
+       {% if settings.theme_style == "style2" %}
+       #{{ block.id }} .swiper-button-prev .btn-swiper, #{{ block.id }} .swiper-button-next .btn-swiper{
          border:1px solid var(--{{ block.id }}-swiper-color);
        }
+       {% endif %}
+       
         #{{ block.id }} .swiper-button-prev:after, #{{ block.id }} .swiper-button-next:after{
          color:var(--{{ block.id }}-swiper-color);
        }
-       #{{ block.id }} .swiper-button-next:hover, #{{ block.id }} .swiper-button-prev:hover{
-      background: var(--{{ block.id }}-swiper-color);
+       #{{ block.id }} .swiper-button-next:hover .btn-swiper, #{{ block.id }} .swiper-button-prev:hover .btn-swiper{
+         background: var(--{{ block.id }}-swiper-color);
        }
        {% endif %}
 {% endstyle %}
@@ -103,6 +110,10 @@
       "id": "slider_height",
       "options": [
         {
+          "value": "none",
+          "label": "t:blocks.slide-show.settings.slider_height.options.none"
+        },
+        {
           "value": "small",
           "label": "t:blocks.slide-show.settings.slider_height.options.small"
         },
@@ -131,10 +142,29 @@
       "id": "margin_bottom",
       "default": 60,
       "label": "t:blocks.slide-show.settings.margin_bottom.label",
-      "info": "t:blocks.slide-show.settings.margin_bottom.info",
       "max": 120,
       "min": 0,
       "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "default": 0,
+      "label": "t:blocks.slide-show.settings.padding_top.label",
+      "max": 140,
+      "min": 0,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "default": 0,
+      "label": "t:blocks.slide-show.settings.padding_bottom.label",
+      "max": 140,
+      "min": 0,
+      "step": 2,
       "unit": "px"
     },
     {
@@ -240,46 +270,8 @@
     },
     {
       "type": "select",
-      "id": "slides_per_view_mobile",
-      "label": "t:blocks.slide-show.settings.slides_per_view_mobile.label",
-      "options": [
-        {
-          "value": "1",
-          "label": "t:blocks.slide-show.settings.slides_per_view_mobile.options.1"
-        },
-        {
-          "value": "2",
-          "label": "t:blocks.slide-show.settings.slides_per_view_mobile.options.2"
-        }
-      ],
-      "default": "1",
-      "visible_if": "{{ block.settings.customize_breakpoints == true }}"
-    },
-    {
-      "type": "select",
-      "id": "slides_per_view_tablet",
-      "label": "t:blocks.slide-show.settings.slides_per_view_tablet.label",
-      "options": [
-        {
-          "value": "1",
-          "label": "t:blocks.slide-show.settings.slides_per_view_tablet.options.1"
-        },
-        {
-          "value": "2",
-          "label": "t:blocks.slide-show.settings.slides_per_view_tablet.options.2"
-        },
-        {
-          "value": "3",
-          "label": "t:blocks.slide-show.settings.slides_per_view_tablet.options.3"
-        }
-      ],
-      "default": "2",
-      "visible_if": "{{ block.settings.customize_breakpoints == true }}"
-    },
-    {
-      "type": "select",
       "id": "slides_per_view_desktop",
-      "label": "t:blocks.Complementary-Products.settings.slides_per_view_mobile.label3",
+      "label": "t:blocks.complimentary-products.settings.slides_per_view_desktop.label",
       "options": [
         {
           "value": "1",
@@ -310,6 +302,45 @@
       "visible_if": "{{ block.settings.customize_breakpoints == true }}"
     },
     {
+      "type": "select",
+      "id": "slides_per_view_tablet",
+      "label": "t:blocks.slide-show.settings.slides_per_view_tablet.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:blocks.slide-show.settings.slides_per_view_tablet.options.1"
+        },
+        {
+          "value": "2",
+          "label": "t:blocks.slide-show.settings.slides_per_view_tablet.options.2"
+        },
+        {
+          "value": "3",
+          "label": "t:blocks.slide-show.settings.slides_per_view_tablet.options.3"
+        }
+      ],
+      "default": "2",
+      "visible_if": "{{ block.settings.customize_breakpoints == true }}"
+    },
+    {
+      "type": "select",
+      "id": "slides_per_view_mobile",
+      "label": "t:blocks.slide-show.settings.slides_per_view_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:blocks.slide-show.settings.slides_per_view_mobile.options.1"
+        },
+        {
+          "value": "2",
+          "label": "t:blocks.slide-show.settings.slides_per_view_mobile.options.2"
+        }
+      ],
+      "default": "1",
+      "visible_if": "{{ block.settings.customize_breakpoints == true }}"
+    },
+
+    {
       "type": "checkbox",
       "id": "slider_loop",
       "label": "t:blocks.slide-show.settings.slider_loop.label",
@@ -325,7 +356,7 @@
       "type": "checkbox",
       "id": "show_slider_loader",
       "label": "t:blocks.slide-show.settings.show_slider_loader.label",
-      "default": true
+      "default": false
     },
     {
       "type": "color",
@@ -351,7 +382,7 @@
       "type": "select",
       "id": "slider_pagination_type",
       "label": "t:blocks.slide-show.settings.slider_pagination_type.label",
-      "default": "fraction",
+      "default": "bullets",
       "options": [
         {
           "value": "bullets",

@@ -59,6 +59,12 @@
      #{{ block.id }} form .input-group__btn svg path{
          stroke:{{ block.settings.input_icon_color }} !important;
      }
+     {%- if block.settings.button == "button" -%}
+      
+       #{{ block.id }} form .input-group__btn .btn-text{
+         color:{{block.settings.button_text_color}};
+        }
+      {%- endif -%}
      #{{ block.id }} form .input-group__btn svg {
          max-width:32px;
          max-height:32px;
@@ -159,7 +165,7 @@
     {% if block.settings.form_type == 'contact' %}
       <button type="submit" class="submit theme-btn button__main" tabindex="0">
         <div class="btn-overlay"></div>
-        <div class="btn-text font-bold">
+        <div class="btn-text font-bold text-white">
           {{ block.settings.submit_text }}
         </div>
       </button>
@@ -307,6 +313,13 @@
       "id": "input_text_color",
       "label": "t:blocks.form.settings.input_text_color.label",
       "default": "#042F2E"
+    },
+       {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF",
+      "visible_if": "{{ block.settings.button == 'button' }}"
     },
     {
       "type": "color",

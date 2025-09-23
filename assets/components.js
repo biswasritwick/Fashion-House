@@ -20,6 +20,7 @@ export class Video extends HTMLElement {
   }
 
   connectedCallback() {
+    if(!this.video) return;
     // Hide controls initially
     if (this.controlsWrapper) {
       this.controlsWrapper.style.display = "none";
@@ -30,6 +31,8 @@ export class Video extends HTMLElement {
     } else {
       this.togglePlay();
     }
+    
+    
 
     // Video events
     this.video.addEventListener("timeupdate", this.updateProgress);
@@ -152,7 +155,9 @@ function adjustVideoLayout() {
     const value = height / 2;
     video_banner.style.top = `calc(100% - ${value}px)`;
     video.style.marginBottom = `${value + 80}px`; // extra space for controls
-    video_control.style.bottom = `${value + 25}px`;
+    if(video_control){
+      video_control.style.bottom = `${value + 25}px`;
+    }
   }
 }
 

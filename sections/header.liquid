@@ -47,6 +47,11 @@
     border-radius: {{ section.settings.header_radius }}px;
     background: var(--header-gradient);
   }
+
+  .mobile_menu_footer{
+     background: var(--header-accent);
+  }
+
   .nav__menu ul > li:hover,
   .nav__menu ul > li.active {
     background-color: var(--header-content);
@@ -444,12 +449,23 @@
        fill:var(--header-content) !important;
     }
 
-    #header_main:not(.search-active, .hamburger-active):hover svg.stroke path,
+    #header_main:not(.search-active, .hamburger-active):hover svg.stroke path,   
     .header_group.sticky-active header:not(.search-active, .hamburger-active) svg.stroke path,
     header.header_2_active svg.stroke path {
       fill: transparent !important;
       stroke: var(--header-accent) !important;
     }
+
+     body.dark__mode.global-style1 #header_main.header_2_active:not(.search-active, .hamburger-active) svg.stroke path{
+       stroke:#fff !important;
+     }
+     body.dark__mode.global-style1 header.header_2_active:not(.search-active,.hamburger-active) *{
+         border-color:#fff !important;
+         color:#fff !important;
+     }
+     body.dark__mode.global-style1 header.header_2_active:not(.search-active,.hamburger-active) .nav-logo{
+       filter:brightness(100%);
+     }
   {% endif %}
 
   @media screen and (min-width: 1280px) {
@@ -597,7 +613,7 @@
       id="nav_mobile"
     >
       <div
-        class="w-full h-full fixed left-0 top-0 pointer-events-none invisible pt-[120px] sm:pt-[140px] xl:pt-20 flex flex-col justify-between overflow-hidden duration-300 ease-in-out"
+        class="nav__links w-full h-full fixed left-0 top-0 pointer-events-none will-change-transform invisible pt-[100px] xl:pt-20 flex flex-col justify-between overflow-hidden duration-300 ease-in-out"
         id="nav_link_list"
       >
         <div class="container header_list mx-auto w-full h-full pb-10 relative">
@@ -608,8 +624,8 @@
             </div>
           </div>
         </div>
-        <div class="mobile_menu_footer flex flex-row items-start gap-4 justify-between w-full">
-          <div class="flex flex-col xl:hidden gap-5 border-t py-6 px-4 w-full global_border_color mobile_menu_footer w-fit">
+        <div class="mobile_menu_footer flex flex-row items-start gap-4 justify-between w-full absolute left-0 bottom-0 max-h-[170px]">
+          <div class="flex flex-col xl:hidden gap-5 border-t py-6 px-4 w-full global_border_color mobile_menu_footer">
             <div class="flex flex-col gap-3 header_social">
               <p>Follow Us:</p>
               <div class="social_icons">
@@ -623,7 +639,7 @@
                     <div class="disclosure w- select relative z-[99] rounded-md">
                       <button
                         type="button"
-                        class="disclosure__button flex items-center justify-between w-full px-4 py-3 gap-4 overflow-hidden relative form-radius"
+                        class="disclosure__button border flex items-center justify-between w-full px-4 py-3 gap-4 overflow-hidden relative form-radius"
                         aria-expanded="false"
                         aria-controls="CountryList"
                       >

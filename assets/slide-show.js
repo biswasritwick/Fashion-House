@@ -4,13 +4,27 @@ class SlideShow extends HTMLElement {
   #controller = new AbortController()
   #circle = null
   #circleMax = 115
-  #circleInterval = null
-  #resizeObserver = null
+  #circleRafId = null
+  #zoomEnabled = false
+  #lastScrollY = window.scrollY
+  #zoomValue = 1
+  #zoomMin = 1
+  #zoomMax = 1.1
+  #isLoaded = false
+  #slides
+  #loader
+
   sliderDirection = null
-  id = null 
+  id = null
   enableThumbs = false
   thumbCols = 3
   thumbDirection = 'horizontal'
+  _isMobile = null
+
+  // wheel control (instance-scoped)
+  _wheelListener = null
+  _wheelLockUntil = 0
+  _edgeScrollLock = false
 
   static #zoomImgStyle = `
     .swiper-slide img {
@@ -19,43 +33,36 @@ class SlideShow extends HTMLElement {
     }
   `
 
-  #zoomEnabled = false
-  #lastScrollY = window.scrollY
-  #zoomValue = 1
-  #zoomMin = 1
-  #zoomMax = 1.1
-  #scrollListener = null
-  #isLoaded = false
-  #slides
-  #loader
-
-  // wheel control (instance-scoped)
-  _wheelListener = null
-  _wheelLock = false
-  _edgeScrollLock = false
-
+  // ===== lifecycle =====
   connectedCallback () {
     const { signal } = this.#controller
     this.#zoomEnabled = this.dataset.zoomEnabled === 'true'
-    this.#loader = this.querySelector(".loader__swiper-div")
+    this.#loader = this.querySelector(":scope > .loader__swiper-div")
     this.#slides = this.querySelectorAll('.swiper-wrapper > *')
-    this.id = this.querySelector(".swiper").getAttribute("id")
-    this.enableThumbs = this.dataset.thumbs || false
+    const swiperEl = this.querySelector(".swiper")
+    if (swiperEl) this.id = swiperEl.getAttribute("id")
+    this.enableThumbs = !!this.dataset.thumbs
     this.#hasAllClass(this.#slides)
-    this.sliderDirection = this.dataset.direction
-    this.#initSwiper()
-    window.addEventListener('resize', this.#handleResize, { signal })
+    this.sliderDirection = this.dataset.direction || 'horizontal'
+    this._isMobile = window.innerWidth <= 768
 
-    this.addEventListener('mouseenter', () =>
-      this.swiperInstance?.autoplay?.stop?.()
-    )
-    this.addEventListener('mouseleave', () =>
-      this.swiperInstance?.autoplay?.start?.()
-    )
+    // init swiper
+    this.#initSwiper()
+
+    // hover autoplay control
+    this._mouseEnter = () => this.swiperInstance?.autoplay?.stop?.()
+    this._mouseLeave = () => {
+      if (this.sliderDirection !== "vertical") this.swiperInstance?.autoplay?.start?.()
+    }
+    this.addEventListener('mouseenter', this._mouseEnter)
+    this.addEventListener('mouseleave', this._mouseLeave)
+
+    // when vertical, ensure autoplay is stopped
+    if (this.sliderDirection === "vertical") this.swiperInstance?.autoplay?.stop?.()
 
     // Circle SVG Animation
     this.#circle = this.querySelector('.circle-svg__circle-1')
-    if (this.#circle) this.#startCircleAnimation()
+    if (this.#circle && this.dataset.autoplay === 'true') this.#startCircleAnimation()
 
     // Inject transition style for smooth zoom (only once)
     if (!document.getElementById('slide-show-zoom-style')) {
@@ -65,9 +72,13 @@ class SlideShow extends HTMLElement {
       document.head.appendChild(style)
     }
 
-    if (this.#zoomEnabled) this.#addScrollZoomListener()
+    // Scroll zoom listener (throttled by RAF)
+    if (this.#zoomEnabled) {
+      this._onScrollZoom = this.#throttleRAF(this.#onScrollZoom.bind(this))
+      window.addEventListener('scroll', this._onScrollZoom, { passive: true })
+    }
 
-    // Bind wheel scroll → slide change if vertical
+    // Wheel for vertical slides
     this.handleScroll(this.sliderDirection)
   }
 
@@ -75,10 +86,26 @@ class SlideShow extends HTMLElement {
     this.#controller.abort()
     this.#destroySwiper()
     this.#stopCircleAnimation()
-    if (this.#zoomEnabled) this.#removeScrollZoomListener()
+
+    // remove mouse listeners
+    this.removeEventListener('mouseenter', this._mouseEnter)
+    this.removeEventListener('mouseleave', this._mouseLeave)
+
+    // remove scroll zoom listener
+    if (this.#zoomEnabled && this._onScrollZoom) {
+      window.removeEventListener('scroll', this._onScrollZoom)
+      this._onScrollZoom = null
+    }
+
     if (this._wheelListener) {
       this.removeEventListener('wheel', this._wheelListener)
       this._wheelListener = null
+    }
+
+    // cancel any RAFs
+    if (this.#circleRafId) {
+      cancelAnimationFrame(this.#circleRafId)
+      this.#circleRafId = null
     }
   }
 
@@ -86,17 +113,21 @@ class SlideShow extends HTMLElement {
     return this.querySelector(`#${this.id}`)
   }
 
-   get swiperThumbs () {
-    return this.querySelector(`#${this.id}-thumbs-swiper`)
+  get swiperThumbs () {
+   return this.querySelector(`#${this.id}-thumbs-swiper`)
   }
 
   #hideLoader () {
-    if (this.#loader) this.#loader.classList.add("hide_loader")
+    if (this.#loader) {
+      this.#loader.classList.add("hide_loader")
+    }
   }
 
+  // ===== Swiper init/destroy =====
   #initSwiper () {
     if (!this.swiperContainer) return
-    const isMobile = window.innerWidth <= 768   
+
+    const isMobile = window.innerWidth <= 768
     const disableMobile = this.dataset.disableOnMobile === 'true'
     const disableDesktop = this.dataset.disableOnDesktop === 'true'
     if ((isMobile && disableMobile) || (!isMobile && disableDesktop)) return
@@ -105,19 +136,28 @@ class SlideShow extends HTMLElement {
       console.error('[slide-show] Swiper not loaded.')
       return
     }
-    const paginationType = this.dataset.paginationType || 'bullets'
 
+    if (this.swiperInstance && this._isMobile === isMobile) {
+      if (this.enableThumbs && !this.swiperThumbsInstance && this.swiperThumbs) {
+        this._initThumbs()
+        this.swiperInstance.thumbs.swiper = this.swiperThumbsInstance
+      }
+      return
+    }
+
+    this._isMobile = isMobile
+
+    const paginationType = this.dataset.paginationType || 'bullets'
     const swiperOptions = {
-      // vertical hero must not loop so that edges can release page scroll
       loop: this.sliderDirection === "vertical" ? false : (this.dataset.loop === 'true'),
-      speed: parseInt(this.dataset.speed || '1200'),
-      spaceBetween: parseInt(this.dataset.spaceBetween || '0'),
-      slidesPerView: this.dataset.slidesPerView || 1,
-      direction: `${this.sliderDirection}`,
+      speed: parseInt(this.dataset.speed || '1200', 10),
+      spaceBetween: parseInt(this.dataset.spaceBetween || '0', 10),
+      slidesPerView: parseFloat(this.dataset.slidesPerView || '1'),
+      direction: this.sliderDirection,
       autoplay:
         this.dataset.autoplay === 'true'
           ? {
-              delay: parseInt(this.dataset.autoplayDelay || '4000'),
+              delay: parseInt(this.dataset.autoplayDelay || '4000', 10),
               disableOnInteraction: false
             }
           : false,
@@ -132,34 +172,152 @@ class SlideShow extends HTMLElement {
       },
       parallax: true,
       on: {
-        slideChange: (e) => {
-          this.#playCurrentSlideVideo(e)
+        slideChange: (s) => {
+          this.#playCurrentSlideVideo(s)
           this.#resetCircle()
           if (this.#zoomEnabled) this.#resetZoom()
         },
-        init: (e) => {
-          this.#playCurrentSlideVideo(e)
+        init: (s) => {
+          this.#playCurrentSlideVideo(s)
           this.#hideLoader()
         }
       },
-      thumbs: this.enableThumbs && this.swiperThumbsInstance ? { swiper: this.swiperThumbsInstance } : false,
+      thumbs: false,
       breakpoints: this.#parseBreakpoints()
     }
-    
-    setTimeout(()=>{     
-       if(this.enableThumbs && this.swiperThumbs){
+
+    this.#destroySwiper()
+
+    if (this.enableThumbs && this.swiperThumbs) {
+      this._initThumbs()
+      swiperOptions.thumbs = { swiper: this.swiperThumbsInstance }
+    }
+
+    const initFn = () => {
+      try {
+        this.swiperInstance = new Swiper(this.swiperContainer, swiperOptions)
+      } catch (err) {
+        console.error('[slide-show] Failed to init Swiper', err)
+      }
+    }
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => initFn(), { timeout: 600 })
+    } else {
+      setTimeout(() => initFn(), 200)
+    }
+  }
+
+  _initThumbs () {
+    if (!this.swiperThumbs || this.swiperThumbsInstance) return
+    try {
       this.swiperThumbsInstance = new Swiper(this.swiperThumbs, {
         slidesPerView: this.thumbCols,
         spaceBetween: 12,
         freeMode: true,
         watchSlidesProgress: true,
       })
-      }  
-      this.swiperInstance = new Swiper(this.swiperContainer, swiperOptions)
-    },600)
+    } catch (err) {
+      console.warn('[slide-show] Failed to init thumbs', err)
+      this.swiperThumbsInstance = null
+    }
   }
-  
-  // === Vertical wheel logic + release to page at edges ===
+
+  #destroySwiper () {
+    if (this.swiperThumbsInstance) {
+      try { this.swiperThumbsInstance.destroy(true, true) } catch(e) {}
+      this.swiperThumbsInstance = null
+    }
+    if (this.swiperInstance) {
+      try { this.swiperInstance.destroy(true, true) } catch(e) {}
+      this.swiperInstance = null
+    }
+  }
+
+  // ===== Custom Breakpoints Logic =====
+  #parseBreakpoints () {
+    const customize = this.dataset.customizeBreakpoints === 'true'
+    if (customize) {
+      const spvMobile = parseInt(this.dataset.slidesPerViewMobile || '1', 10)
+      const spvTablet = parseInt(this.dataset.slidesPerViewTablet || '2', 10)
+      const spvDesktop = parseInt(this.dataset.slidesPerViewDesktop || '3', 10)
+      return {
+        0: { slidesPerView: spvMobile },
+        640: { slidesPerView: spvTablet },
+        1024: { slidesPerView: spvDesktop }
+      }
+    } else {
+      const spvDesktop = parseInt(this.dataset.slidesPerView || '3', 10)
+      return {
+        0: { slidesPerView: 1 },
+        640: { slidesPerView: 1 },
+        1024: { slidesPerView: spvDesktop }
+      }
+    }
+  }
+
+  // ===== Video control (opt) =====
+  #playCurrentSlideVideo (swiperInstance) {
+    if (!swiperInstance || this.id !== "template--19472519397533__new-hero-section-swiper") return
+    try {
+      const activeIndex = swiperInstance.activeIndex
+      const prevIndex = typeof swiperInstance.previousIndex !== 'undefined' ? swiperInstance.previousIndex : null
+      if (prevIndex !== null) {
+        const prevSlideEl = this.querySelectorAll('.swiper-slide')[prevIndex]
+        prevSlideEl?.querySelector('video')?.pause()
+      }
+      const activeSlideEl = this.querySelectorAll('.swiper-slide')[activeIndex]
+      activeSlideEl?.querySelector('video')?.play()?.catch(() => {})
+    } catch (e) {
+      const slides = this.querySelectorAll('.swiper-slide')
+      slides.forEach((slide, index) => {
+        const v = slide.querySelector('video')
+        if (!v) return
+        if (index === swiperInstance.activeIndex) v.play().catch(()=>{})
+        else v.pause()
+      })
+    }
+  }
+
+  // ===== Scroll Zoom Logic (throttled with RAF) =====
+  #onScrollZoom () {
+    if (!this.#isInViewport()) return
+    const currScrollY = window.scrollY
+    const direction = currScrollY > this.#lastScrollY ? 'down' : 'up'
+    this.#lastScrollY = currScrollY
+
+    const activeSlide = this.querySelector('.swiper-slide-active')
+    if (!activeSlide) return
+    const img = activeSlide.querySelector('img')
+    if (!img) return
+
+    img.style.willChange = 'transform'
+    if (direction === 'down') {
+      this.#zoomValue = Math.min(this.#zoomValue + 0.03, this.#zoomMax)
+    } else {
+      this.#zoomValue = Math.max(this.#zoomValue - 0.03, this.#zoomMin)
+    }
+    img.style.transform = `scale(${this.#zoomValue})`
+  }
+
+  #resetZoom () {
+    this.#zoomValue = 1
+    const activeSlide = this.querySelector('.swiper-slide-active')
+    if (activeSlide) {
+      const img = activeSlide.querySelector('img')
+      if (img) {
+        img.style.transform = 'scale(1)'
+        img.style.willChange = 'auto'
+      }
+    }
+  }
+
+  #isInViewport () {
+    const rect = this.getBoundingClientRect()
+    return rect.top < window.innerHeight && rect.bottom > 0
+  }
+
+  // ===== Vertical wheel logic + release to page at edges =====
   handleScroll(direction) {
     if (direction === "vertical") {
       if (this._wheelListener) return
@@ -186,25 +344,23 @@ class SlideShow extends HTMLElement {
         const canSlideNext = !atEnd
         const canSlidePrev = !atBeginning
 
+        const now = performance.now()
+        if (now < this._wheelLockUntil) {
+          e.preventDefault()
+          return
+        }
+
         if ((goingDown && canSlideNext) || (!goingDown && canSlidePrev)) {
           e.preventDefault()
           e.stopPropagation()
-          if (this._wheelLock) return
-          this._wheelLock = true
-
+          const speed = (swiper.params?.speed ?? 1200)
+          this._wheelLockUntil = now + speed + 150
           goingDown ? swiper.slideNext() : swiper.slidePrev()
-
-          const cooldown = (swiper.params?.speed ?? 1200) + 150
-          setTimeout(() => { this._wheelLock = false }, cooldown)
         } else {
           if (this._edgeScrollLock) return
           this._edgeScrollLock = true
 
-          const target =
-            goingDown
-              ? (this.nextElementSibling || null)
-              : (this.previousElementSibling || null)
-
+          const target = goingDown ? (this.nextElementSibling || null) : (this.previousElementSibling || null)
           if (target && typeof target.scrollIntoView === 'function') {
             target.scrollIntoView({
               behavior: 'smooth',
@@ -215,6 +371,11 @@ class SlideShow extends HTMLElement {
         }
       }
       this.addEventListener('wheel', this._wheelListener, { passive: false })
+    } else {
+      if (this._wheelListener) {
+        this.removeEventListener('wheel', this._wheelListener)
+        this._wheelListener = null
+      }
     }
   }
 
@@ -224,111 +385,22 @@ class SlideShow extends HTMLElement {
     if (allHaveClass) this.#isLoaded = true
   }
 
-  #destroySwiper () {
-    if (this.swiperInstance) {
-      this.swiperInstance.destroy(true, true)
-      this.swiperInstance = null
-    }
-  }
-
-  #handleResize = () => {
-    this.#destroySwiper()
-    this.#initSwiper()
-    // rebind wheel if still vertical
-    this.handleScroll(this.sliderDirection)
-  }
-
-  // ===== Custom Breakpoints Logic =====
-  #parseBreakpoints () {
-    const customize = this.dataset.customizeBreakpoints === 'true'
-    if (customize) {
-      const spvMobile = parseInt(this.dataset.slidesPerViewMobile || '1', 10)
-      const spvTablet = parseInt(this.dataset.slidesPerViewTablet || '2', 10)
-      const spvDesktop = parseInt(this.dataset.slidesPerViewDesktop || '3', 10)
-      return {
-        0: { slidesPerView: spvMobile },
-        640: { slidesPerView: spvTablet },
-        1024: { slidesPerView: spvDesktop }
-      }
-    } else {
-      const spvDesktop = parseInt(this.dataset.slidesPerView || '3', 10)
-      return {
-        0: { slidesPerView: 1 },
-        640: { slidesPerView: 1 },
-        1024: { slidesPerView: spvDesktop }
-      }
-    }
-  }
-
-  #playCurrentSlideVideo (e) {   
-    const slides = this.querySelectorAll('.swiper-slide')
-    if(slides && this.id == "template--19472519397533__new-hero-section-swiper"){
-    slides.forEach((slide,index) => {
-       let video = slide.querySelector("video")
-       if(index == e.activeIndex){
-         if (video) video.play().catch(() => {})
-      }else{
-         if (video) video.pause()
-       }
-     })
-    }
-  }
-
-  // ===== Scroll Zoom Logic =====
-  #addScrollZoomListener () {
-    this.#scrollListener = () => {
-      if (!this.#isInViewport()) return
-      const currScrollY = window.scrollY
-      const direction = currScrollY > this.#lastScrollY ? 'down' : 'up'
-      this.#lastScrollY = currScrollY
-
-      const activeSlide = this.querySelector('.swiper-slide-active')
-      if (!activeSlide) return
-      const img = activeSlide.querySelector('img')
-      if (!img) return
-
-      if (direction === 'down') {
-        this.#zoomValue = Math.min(this.#zoomValue + 0.03, this.#zoomMax)
-      } else {
-        this.#zoomValue = Math.max(this.#zoomValue - 0.03, this.#zoomMin)
-      }
-      img.style.transform = `scale(${this.#zoomValue})`
-    }
-    window.addEventListener('scroll', this.#scrollListener, { passive: true })
-  }
-
-  #removeScrollZoomListener () {
-    window.removeEventListener('scroll', this.#scrollListener)
-  }
-
-  #resetZoom () {
-    this.#zoomValue = 1
-    const activeSlide = this.querySelector('.swiper-slide-active')
-    if (activeSlide) {
-      const img = activeSlide.querySelector('img')
-      if (img) img.style.transform = 'scale(1)'
-    }
-  }
-
-  #isInViewport () {
-    const rect = this.getBoundingClientRect()
-    return rect.top < window.innerHeight && rect.bottom > 0
-  }
-  // ===== End Scroll Zoom Logic =====
-
-  // Circle SVG animation
+  // ===== Circle animation (use RAF for smoothness) =====
   #startCircleAnimation () {
+    if (!this.#circle) return
     let offset = this.#circleMax
     this.#circle.setAttribute('stroke-dashoffset', offset)
 
-    this.#circleInterval = setInterval(() => {
+    const step = () => {
       offset--
       if (offset <= 0) {
         offset = this.#circleMax
         this.swiperInstance?.slideNext()
       }
       this.#circle.setAttribute('stroke-dashoffset', offset)
-    }, 40) // Adjust speed here
+      this.#circleRafId = requestAnimationFrame(step)
+    }
+    if (!this.#circleRafId) this.#circleRafId = requestAnimationFrame(step)
   }
 
   #resetCircle () {
@@ -337,7 +409,24 @@ class SlideShow extends HTMLElement {
   }
 
   #stopCircleAnimation () {
-    clearInterval(this.#circleInterval)
+    if (this.#circleRafId) {
+      cancelAnimationFrame(this.#circleRafId)
+      this.#circleRafId = null
+    }
+  }
+
+  // ===== Helpers =====
+  #throttleRAF(fn) {
+    let ticking = false
+    return (...args) => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(() => {
+          fn.apply(this, args)
+          ticking = false
+        })
+      }
+    }
   }
 }
 

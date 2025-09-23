@@ -34,7 +34,12 @@
       .cart_scroll_div{
         height: 45vh;
       }
-     
+      
+      .global-style1 #cartDrawer .quantity-view{
+         border:none !important;
+         background-color:{{ section.settings.cart_content_color | color_modify: 'alpha', 0.1 }};
+      }
+      
       cart-drawer:has(.accordion-drawer) .cart_scroll_div{
         height:40vh !important;
       }
@@ -54,6 +59,7 @@
       }
       .cart-drawer-inner .accordion-drawer textarea{
         color:{{ section.settings.cart_total_bg }};
+        background:{{ section.settings.cart_total_content }};
       }
       .global-style1 .cart-drawer-inner .quantity-counter-bg .inner-wrapper::after{
         background-color:{{ section.settings.cart_scrollbar_bg }};
@@ -112,7 +118,7 @@
       @media screen and (max-width:767px){
         .cart_scroll_div{
           height:auto;
-          max-height: 55vh;
+          max-height: 400px;
         }
         form.cart-drawer-form {
           height: 100%;
@@ -121,7 +127,7 @@
       @media screen and (max-width:540px){
         .cart_scroll_div{
           height:100%;
-          max-height:55vh;
+          max-height:400px;
         }
       }
 
@@ -140,9 +146,9 @@
   <aside class="cart-drawer-inner h-full w-full md:w-[440px] sm:w-[420px] overflow-auto lg:overflow-hidden ml-auto relative ease-in-out duration-500">
     {% if cart.item_count > 0 %}
       <div class="cart-drawer-header px-5 pt-5">
-        <h3 class="h5">
+        <h4 class="!text-[36px]">
           {{ 'cart-drawer.cart' | t }}
-        </h3>
+        </h4>
       </div>
 
       <div class="cart" data-money-format="{{ shop.money_format }}">
@@ -191,7 +197,7 @@
               <!-- product -->
 
               <!-- billing section -->
-              <div class="mb-0 col-span-12 absolute bottom-0 left-0 w-full z-[99]">
+              <div class="mb-0 col-span-12 md:absolute md:bottom-0 md:left-0 w-full z-[99]">
                 <div
                   class="cart-billing py-[20px] px-[30px] {% if section.settings.enable_border == true %} top-border {% endif %} "
                 >

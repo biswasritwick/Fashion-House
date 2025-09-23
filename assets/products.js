@@ -312,15 +312,9 @@ class VariantPicker extends HTMLElement {
           .getComputedStyle(swiper)
           .getPropertyValue('display')
         if (displayEl != 'none') {
-          const firstSlide = swiper.querySelector('.swiper-slide')
-          if (firstSlide) {
-            const img = firstSlide.querySelector('img')
-            if (img) {
-              img.setAttribute('src', variant.featured_image.src)
-              img.setAttribute('alt', variant.featured_image.alt)
-              img.setAttribute('loading', 'lazy')
-              img.removeAttribute('srcset')
-            }
+          const firstSlide = swiper.querySelector('.swiper-slide .variant_slide')
+          if (firstSlide) {              
+              firstSlide.innerHTML = `<img src="${variant.featured_image.src}" alt="${variant.featured_image.alt}" loading="lazy" width="300" height="300" sizes="(min-width: 768px) 100vw, 300px" />`
           }
         } else {
           variantSlide()
@@ -493,7 +487,6 @@ class BuyButtons extends HTMLElement {
       this.buyBtn = this.querySelector('.product-buy')
 
       this.stock_div = wrapper.querySelector('.stock_div')
-      console.log(this.stock_div);
 
       this.buyBtn?.addEventListener('click', e => this.buyNow(e))
       document.addEventListener('variant-change', e => this.onVariantChange(e))
@@ -534,7 +527,7 @@ class BuyButtons extends HTMLElement {
         if (initialVariant) {
           this.variant = initialVariant
           this.setQuantity(initialVariant.id)
-          this.updateButtons()
+          this.updateButtons(initialVariant)
 
           // Set max for quantity picker
           const quantityPicker = this.form.querySelector('quantity-picker')
@@ -561,7 +554,7 @@ class BuyButtons extends HTMLElement {
   onVariantChange(e) {
     this.variant = e.detail.variant || this.product.variants[0]
     this.setQuantity(this.variant.id)
-    this.updateButtons()
+    this.updateButtons(e.detail.variant)
     // Set max for quantity picker
     const quantityPicker = this.form.querySelector('quantity-picker')
     if (quantityPicker) {
@@ -573,9 +566,8 @@ class BuyButtons extends HTMLElement {
     this.quantity = e.detail.quantity
   }
   // update Button text
-  updateButtons() {
-    if (!this.variant) return
-    if (this.variant.available) {
+  updateButtons(variant) {
+    if (variant && variant.available) {
       this.addBtn.querySelector('.btn-text').textContent = 'Add to Cart'
       this.addBtn.disabled = false
       this.buyBtn.querySelector('.btn-text').textContent = 'Buy Now'

@@ -29,12 +29,12 @@
       filter: grayscale(100%);
     {% elsif block.settings.hover_effect == "zoom" %}
       transform: scale(1.1);
-    {% elsif block.settings.hover_effect == "carcul" %}
+    {% elsif block.settings.hover_effect == "circle" %}
       border-radius: 240px;
-    {% elsif block.settings.hover_effect == "carcul_color" %}
+    {% elsif block.settings.hover_effect == "circle_color" %}
       border-radius: 240px;
       filter: grayscale(100%);
-    {% elsif block.settings.hover_effect == "carcul_blur" %}
+    {% elsif block.settings.hover_effect == "circle_blur" %}
       border-radius: 240px;
       filter: blur(5px);
     {% endif %}
@@ -77,8 +77,8 @@
     {%- if image != blank -%}
       {{
         image
-        | image_url: width: image.width, height: image.height
-        | image_tag: class: 'w-full h-full object-center z-10 brightness-75'
+        | image_url: width: image.width
+        | image_tag: widths: '200, 400, 600, 800, 1000', sizes: '(min-width: 768px) 400px, 33vw', class: 'w-full h-full object-center z-10 brightness-75'
       }}
     {% else %}
       {{ 'collection-1' | placeholder_svg_tag: 'w-full h-full z-10 bg-[#ccc]' }}
@@ -218,9 +218,9 @@
       "options": [
         { "value": "arch", "label": "t:blocks.collection-image.settings.hover_effect.options.arch" },
         { "value": "zoom", "label": "t:blocks.collection-image.settings.hover_effect.options.zoom" },
-        { "value": "carcul", "label": "t:blocks.collection-image.settings.hover_effect.options.carcul" },
-        { "value": "carcul_color", "label": "t:blocks.collection-image.settings.hover_effect.options.carcul_color" },
-        { "value": "carcul_blur", "label": "t:blocks.collection-image.settings.hover_effect.options.carcul_blur" }
+        { "value": "circle", "label": "t:blocks.collection-image.settings.hover_effect.options.circle" },
+        { "value": "circle_color", "label": "t:blocks.collection-image.settings.hover_effect.options.circle_color" },
+        { "value": "circle_blur", "label": "t:blocks.collection-image.settings.hover_effect.options.circle_blur" }
       ],
       "default": "arch"
     },

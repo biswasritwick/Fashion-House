@@ -28,13 +28,30 @@
       opacity: 0.8 !important;
       text-decoration: line-through !important;
   }
+   .{{ block.id }} .price-wraper:has(.product-compare-price:empty){
+    gap:0 !important;
+  }
+  .{{ block.id }} .price-wraper{
+       transition: all 0.3s ease-in-out;
+
+  }
+ .{{ block.id }} .price-wraper .product-compare-price:empty{
+
+        transform: rotateX(90deg) translateY(-22px);
+  }
+  
+ .{{ block.id }} .price-wraper .product-compare-price{
+    transition: all 0.5s ease-in-out;
+    transform-origin: 50% 0;
+    transform-style: preserve-3d;
+  }
 {% endstyle %}
 
-<div class="flex flex-col   {% case block.settings.text_alignment %}{% when 'left' %}items-end {% when 'center' %}center{% when 'right' %}items-start{% endcase %} gap-1 md:text-right {% if block.settings.hover_effect == true %}product-details-hover-effect{% endif %} ">
+<div class="{{ block.id }} flex flex-col   {% case block.settings.text_alignment %}{% when 'left' %}items-end {% when 'center' %}center{% when 'right' %}items-start{% endcase %} gap-1 md:text-right {% if block.settings.hover_effect == true %}product-details-hover-effect{% endif %} ">
   {% if product.price != blank %}
     {% if product.price_varies or product.compare_at_price > product.price %}
       <div
-        class="flex flex-wrap items-center pl-2 flex-row md:flex-col lg:flex-row md:justify-end gap-2 md:gap-0 lg:gap-4"
+        class="flex flex-wrap items-center  flex-row md:flex-col lg:flex-row md:justify-end gap-2 md:gap-0 lg:gap-4 price-wraper"
         style="justify-content: {% case settings.product_text_alignment %}{% when 'left' %}flex-end {% when 'center' %}center{% when 'right' %}flex-end{% endcase %};"
       >        
         <p class="line-through compared_price product-compare-price">{{ product.compare_at_price_max | money_with_currency }}</p>

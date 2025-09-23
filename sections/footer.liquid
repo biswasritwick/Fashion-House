@@ -89,7 +89,7 @@
 
        @media screen and (max-width: 350px){
          .footer-ul-list{
-           padding-left: 1.5rem !important;
+           /* padding-left: 1.5rem !important; */
          }
        }
 
@@ -141,6 +141,12 @@
      background-color:var(--body-background);
      color:var(--global-font-color);
    }
+   #{{ section.id }}>.{{ section.id }}{
+
+     {% if section.settings.enable_padding == true %}
+          padding:{{ section.settings.padding_top }}px {{ section.settings.padding_right }}px {{ section.settings.padding_bottom }}px {{ section.settings.padding_left }}px !important;
+     {% endif %}
+   }
 {%- endstyle -%}
 
 <footer
@@ -148,7 +154,7 @@
   id="{{ section.id }}"
 >
   <div
-    class="{% if section.settings.layout == 'container' %} container {% else %} container-fluid {% endif %} mx-auto footer-padding"
+    class="{{ section.id }} {% if section.settings.layout == 'container' %} container {% else %} container-fluid {% endif %} mx-auto footer-padding"
   >
     {% content_for 'blocks' %}
   </div>
@@ -182,6 +188,52 @@
       "min": 0,
       "step": 10,
       "label": "t:sections.footer-new.settings.margin_top.label"
+    },
+       {
+      "type": "checkbox",
+      "id": "enable_padding",
+      "label": "t:blocks.container.settings.enable_padding.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:blocks.container.settings.padding_top.label",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "visible_if": "{{ section.settings.enable_padding == true }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:blocks.container.settings.padding_bottom.label",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "visible_if": "{{ section.settings.enable_padding == true }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "t:blocks.container.settings.padding_right.label",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 20,
+      "visible_if": "{{ section.settings.enable_padding == true }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "t:blocks.container.settings.padding_left.label",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 20,
+      "visible_if": "{{ section.settings.enable_padding == true }}"
     },
     {
       "type": "range",

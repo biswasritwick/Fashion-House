@@ -38,7 +38,7 @@
 <product-sticky-bar
   id="{{ section.id }}-product_sticky_main"
   data-section="{{ section.id }}"
-  class="product_sticky_main fixed flex justify-center items-center py-[10px] bottom-0 right-0 w-full z-[899]"
+  class="product_sticky_main fixed flex justify-center max-md:hidden items-center py-[10px] bottom-0 right-0 w-full z-[899]"
 >
 <div class="product-json">{{ product | json }}</div>
 <span class="absolute left-0 top-0 w-full h-full" style="background-color: {{ section.settings.bar_bg }};"></span>
@@ -82,7 +82,7 @@
             value="{{ product.selected_or_first_available_variant.id }}"
           >
           <div class="relative inline-flex overflow-hidden form-radius down-arrow">
-            <select name="id" class="variant_select_sticky !h-[48px] min-w-[240px] !border-none z-20 relative">
+            <select name="id" class="variant_select_sticky !h-[48px] min-w-[80px] lg:min-w-[240px] !border-none z-20 relative">
               {% for variant in product.variants %}
                 <option
                   value="{{ variant.id }}"
@@ -101,7 +101,7 @@
         </div>
         <div class="quantity_sticky">
           <div class="quantity-counter">
-            <div class="inner-wrapper min-w-[208px] !border-none">
+            <div class="inner-wrapper min-w-[120px] lg:min-w-[200px] !border-none">
               <span class="sticky_content absolute left-0 top-0 w-full h-full"></span>
               <button
                 type="button"

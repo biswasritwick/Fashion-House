@@ -7,19 +7,35 @@
           "type": "group",
           "name": "Image Group",
           "settings": {
-            "max_width": "1000px"
+            "max_width": "1000px",
+            "flex_direction": "column"
           },
           "blocks": {
             "bg_image": {
               "type": "image",
               "name": "Background Image",
               "settings": {
-                "image": "shopify://shop_images/404_img.png"
+                "position": "absolute",
+                "image": "shopify:\/\/shop_images\/404_image.svg",
+                "top": "-30px"
               }
-            }
+            },
+            "Heading": {
+              "type": "text",
+              "name": "Subheading",
+              "settings": {
+                "text": "<h2>404</h2>",
+                "text_alignment": "center",
+                "font_size": "var(--h2-font-size)",
+                "font_family":"var(--header-font-family)",
+                "text_color": "#ffffff",
+                "line_height":1
+              }
+            },
           },
           "block_order": [
-            "bg_image"
+            "bg_image",
+            "Heading"
           ]
         },
         "subheading_block1": {
@@ -42,8 +58,9 @@
             "justify_content": "center"
           },
           "blocks": {
-            "button_block1": {
+             "button_block1": {
               "type": "button",
+              "name": "Button",
               "settings": {
                 "btn_text": "Back To Home",
                 "btn_link": "/",
@@ -61,12 +78,8 @@
                 "has_btn_icon": true,
                 "btn_icon_position": "left",
                 "btn_type": "3",
-                "text_color": "#042f2e",
-                "accent_color": "#c3ff5c",
-                "border_color": "#c3ff5c",
+                "text_color": "#ffffff",
                 "hover_effect": false,
-                "text_hover_color": "#000000",
-                "hover_color": "#a0d448",
                 "latter_case": "capitalize",
                 "font_weight": 600,
                 "btn_icon": "shopify:\/\/shop_images\/cart.svg"
@@ -82,11 +95,10 @@
       "block_order": [
         "image",
         "subheading_block1",
-
         "button_group"
       ],
       "settings": {
-        "width": "container",
+        "width": "container-fluid",
         "content_width": "inline-block",
         "flex_direction": "column",
         "align_items": "center",
@@ -94,7 +106,8 @@
         "min_height": "700px",
         "flex_wrap": "wrap",
         "enable_padding": true,
-        "padding_top": 60,
+        "padding_top": 92,       
+        "enable_overlay":true,
         "padding_bottom": 60,
         "background_type": "color",
         "background_color": "#F7FEE7",

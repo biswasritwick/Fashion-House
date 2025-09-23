@@ -1,23 +1,36 @@
 {%- style -%}
 #{{ block.id }}.stock_div>*{
-  /* opacity: 0; */
-  display:none;
+  opacity: 0;
+    position: absolute;
+}
+#{{ block.id }}.stock_div{
+  min-height:24px;
+  max-height:24px;
+    position: relative;
 }
 #{{ block.id }}.stock_div.has_stock .has-stock,
 #{{ block.id }}.stock_div.out_stock .out-stock{
   opacity: 1;
-  display:flex;
+min-height:24px;
+  max-height:24px;
 }
-
+#{{ block.id }}.stock_div .product_stock{
+      transform: translateX(-10px);
+      transition: all .5s ease-in-out;
+}
+#{{ block.id }}.stock_div.has_stock .has-stock .product_stock,
+#{{ block.id }}.stock_div.out_stock .out-stock .product_stock{
+   transform: translateX(0px);
+}
 {%- endstyle -%}
 
 <div id="{{ block.id }}" class="stock_div ">
   <div class="flex items-center gap-2 has-stock">
     {% render 'icon-stock', class: 'w-5 h-5 stroke' %}
     <span class="product_stock">In Stock</span>
-  </div>
-  <div class="flex items-center gap-2 out-stock">
-    {% render 'emptyStock', class: 'w-5 h-5 stroke' %}
+    </div>
+    <div class="flex items-center gap-2 out-stock">
+      {% render 'emptyStock', class: 'w-5 h-5 stroke' %}
     <span class="product_stock">Out Of Stock</span>
   </div>
 </div>

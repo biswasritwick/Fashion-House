@@ -1,4 +1,13 @@
 {% style %}
+  #shopify-block-{{ block.id }} {
+  flex:{{ block.settings.flex }};
+  }
+
+ #{{ block.id }} > .flex-content > *{
+      display:{{ block.settings.content_width }};
+      width:{% if block.settings.content_width == "inline-block" %}fit-content{% else %}100%{% endif %};
+    }
+
   {% if block.settings.enable_columns == true %}
    #shopify-block-{{ block.id }} {
           grid-column: span {{ block.settings.block_columns }} / span {{ block.settings.block_columns }};
@@ -10,7 +19,8 @@
      @media screen and (max-width: 1024px){
 
      #shopify-block-{{ block.id }} {
-            width:100% !important;
+             flex:{{ block.settings.tablet_flex }};
+             width:100% !important;
              grid-column: span {{ block.settings.tablet_block_columns }} / span {{ block.settings.tablet_block_columns }};
            }
 
@@ -25,18 +35,20 @@
 
     #{{ block.id }} {
       width: 100%;
+      height:{{ block.settings.height }};
        {%- if block.settings.background_type == 'color' -%}
          background-color: {{ block.settings.background_color }};
-
        {%- endif -%}
     }
+
    {% if block.settings.enable_mobile_settings == true %}
      @media screen and (max-width: 767px){
 
        #shopify-block-{{ block.id }} {
+            flex:{{ block.settings.mobile_flex }};
             width:100% !important;
-             grid-column: span {{ block.settings.mobile_block_columns }} / span {{ block.settings.mobile_block_columns }};
-                   border-radius:{{ block.settings.border_radius }}%;
+            grid-column: span {{ block.settings.mobile_block_columns }} / span {{ block.settings.mobile_block_columns }};
+            border-radius:{{ block.settings.border_radius }}%;
            }
 
            #{{ block.id }} .flex-content{
@@ -47,6 +59,11 @@
            }
      }
      {% endif %}
+      
+     #{{ block.id }} > .flex-media-wrapper .flex-bg-image{
+      object-fit:{{ block.settings.background_fit }};
+       object-position:{{ block.settings.background_position }};
+     }
 
         #{{ block.id }}{
         {{ block.settings.custom_css }}
@@ -55,7 +72,7 @@
 
 <div
   id="{{ block.id }}"
-  class="group-container {{ class }} {% if settings.enable_animation %}scrollmagic-element-fade-in-up-3{% endif %} newgrp"
+  class="group-container {{ class }}"
   style="display:{{ block.settings.width }};width:{% if block.settings.width == "inline-block" %}fit-content{% else %}100%{% endif %};max-width:{{ block.settings.max_width }};border-radius:{{ block.settings.border_radius }}%;"
 >
   {%- if block.settings.background_type == 'image' and block.settings.background_image != blank -%}
@@ -64,10 +81,7 @@
         {{
           block.settings.background_image
           | image_url: width: block.settings.background_image.width
-          | image_tag: class: 'flex-bg-image', style: 'object-fit:'
-          | append: block.settings.background_fit
-          | append: '; object-position:'
-          | append: block.settings.background_position
+          | image_tag: widths: '200, 400, 600, 800,1000', sizes: '(max-width: 768px) 400px, 50vw', class: 'flex-bg-image'
         }}
       {% else %}
         {{ 'collection-1' | placeholder_svg_tag: 'placeholder-main' }}
@@ -108,11 +122,30 @@
       margin:{{ block.settings.margin_top }}px {{ block.settings.margin_right }}px {{ block.settings.margin_bottom }}px {{ block.settings.margin_left }}px;
       {%- else -%}
       margin:0 auto;
-
       {% endif %}
       border:{{ block.settings.border_width }}px {{ block.settings.border_style }} {{ block.settings.border_color }};
-
+      border-style:none;
+       {% case block.settings.border_sides %}
+       {% when 'top' %}
+       border-top-style: solid !important;
+       {% when 'left' %}
+       border-left-style: solid !important;
+       {% when 'bottom' %}
+       border-bottom-style: solid !important;
+       {% when 'right' %}
+       border-right-style: solid !important;
+       {% when 'vertical' %}
+       border-top-style: solid !important;
+       border-bottom-style: solid !important;
+       {% when 'horizontal' %}
+       border-left-style: solid !important;
+       border-right-style: solid !important;
+       {% when 'all' %}
+       border-style: solid !important;
+       {% else %}
+       {% endcase %}
       width:{% if block.settings.width == 'inline-flex' %}fit-content{% else %}100%{% endif %};
+      height:{{ block.settings.height }};
       position:relative;
     "
   >
@@ -135,6 +168,26 @@
       ]
     },
     {
+      "type": "select",
+      "id": "content_width",
+      "label": "t:blocks.container.settings.content-width.label",
+      "default": "inline-block",
+      "options": [
+        { "label": "t:blocks.container.settings.content-width.options.inline-block", "value": "inline-block" },
+        { "label": "t:blocks.container.settings.content-width.options.block", "value": "block" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:blocks.group.settings.height.label",
+      "default": "fit-content",
+      "options": [
+        { "label": "t:blocks.group.settings.height.options.fit-content", "value": "fit-content" },
+        { "label": "t:blocks.group.settings.height.options.full", "value": "100%" }
+      ]
+    },
+    {
       "type": "text",
       "id": "max_width",
       "label": "t:blocks.group.settings.max_width.label",
@@ -144,6 +197,13 @@
     {
       "type": "header",
       "content": "t:blocks.header.group-layout"
+    },
+    {
+      "type":"textarea",
+      "id": "flex",
+      "label": "t:blocks.group.settings.flex.label",
+      "info": "t:blocks.group.settings.flex.info",
+      "placeholder": "50%, 200px, 0 0 1, etc."
     },
     {
       "type": "select",
@@ -341,6 +401,42 @@
       "label": "t:blocks.group.settings.border_color.label",
       "default": "#000000"
     },
+        {
+      "type": "select",
+      "id": "border_sides",
+      "label": "t:blocks.container.settings.border_sides.label",
+      "default": "all",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:blocks.container.settings.border_sides.options.top"
+        },
+        {
+          "value": "left",
+          "label": "t:blocks.container.settings.border_sides.options.left"
+        },
+        {
+          "value": "right",
+          "label": "t:blocks.container.settings.border_sides.options.right"
+        },
+        {
+          "value": "bottom",
+          "label": "t:blocks.container.settings.border_sides.options.bottom"
+        },
+        {
+          "value": "vertical",
+          "label": "t:blocks.container.settings.border_sides.options.vertical"
+        },
+        {
+          "value": "horizontal",
+          "label": "t:blocks.container.settings.border_sides.options.horizontal"
+        },
+        {
+          "value": "all",
+          "label": "t:blocks.container.settings.border_sides.options.all"
+        }
+      ]
+    },
     {
       "type": "range",
       "id": "border_radius",
@@ -459,6 +555,14 @@
       "step": 1,
       "visible_if": "{{ block.settings.enable_columns and block.settings.enable_tablet_settings == true }}"
     },
+     {
+      "type":"textarea",
+      "id": "tablet_flex",
+      "label": "t:blocks.group.settings.flex.tablet",
+      "info": "t:blocks.group.settings.flex.info",
+      "placeholder": "50%, 200px, 0 0 1, etc.",
+      "visible_if": "{{ block.settings.enable_tablet_settings == true }}"
+    },
     {
       "type": "select",
       "id": "tablet_flex_direction",
@@ -515,6 +619,14 @@
       "default": 12,
       "step": 1,
       "visible_if": "{{ block.settings.enable_columns == true and block.settings.enable_mobile_settings == true }}"
+    },
+       {
+      "type":"textarea",
+      "id": "mobile_flex",
+      "label": "t:blocks.group.settings.flex.mobile",
+      "info": "t:blocks.group.settings.flex.info",
+      "placeholder": "50%, 200px, 0 0 1, etc.",
+      "visible_if": "{{ block.settings.enable_mobile_settings == true }}"
     },
     {
       "type": "select",

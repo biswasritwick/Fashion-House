@@ -30,7 +30,7 @@
               {% content_for 'block', type: 'product-card', id: 'product-card', closest.product: product %}
         {% endfor %}
       {% endcapture %}
-      <div class="flex justify-start items-center ">
+      <div class=" {% if section.settings.theme_style == 'style2' %} flex justify-start {% endif %}items-center product-recommendations-header">
         <h2 class=" sm:leading-none leading-[1.4] text-center {{ section.settings.font_size }}">
           {{ section.settings.section_title }}
         </h2>

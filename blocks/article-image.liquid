@@ -32,19 +32,23 @@
 
       display: block;
     }
+
+    #{{ block.id }},
+    #{{ block.id }} img{
+      transition:.7s ease;
+    }
+
     {%- if block.settings.hover_effect == "zoom" -%}
-     #{{ block.id }}:hover {
-      transform: scale(1.04);
+     #{{ block.id }}:hover img {
+      transform: scale(1.05);
       }  
-    {%- elsif block.settings.hover_effect =="overlay" -%}
-         #{{ block.id }}:hover img {
-            filter: grayscale(100%);
-         }
-    {%- else -%}
+    {%- elsif block.settings.hover_effect == "grayscale" -%}
+       #{{ block.id }}:hover {
+       filter:grayscale(100%);
+      }
+      {% elsif block.settings.hover_effect == "round" %}
     #{{ block.id }}:hover {
-      border-radius: 100px;
-      overflow: hidden;
-      transition: all 0.3s ease-in-out;
+      border-radius: 80px;
       }
    {%- endif -%}
 
@@ -134,9 +138,8 @@
       "default": "zoom",
       "options": [
         { "label": "t:blocks.article-image.settings.hover_effect.options.zoom", "value": "zoom" },
-        { "label": "t:blocks.article-image.settings.hover_effect.options.round", "value": "round" },
-        { "label": "t:blocks.article-image.settings.hover_effect.options.round", "value": "overlay" }
-
+        { "label": "t:blocks.article-image.settings.hover_effect.options.grayscale", "value": "grayscale" },
+        { "label": "t:blocks.article-image.settings.hover_effect.options.round", "value": "round" }
       ]
     }
   ],

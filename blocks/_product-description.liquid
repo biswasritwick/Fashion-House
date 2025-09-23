@@ -19,28 +19,35 @@
    margin-bottom:8px;
    }
    {%- endif -%}
+
+      {% if block.settings.enable_dark_mode == true %}
+   body.dark__mode #description-{{ block.id }},
+   body.dark__mode #description-{{ block.id }} *{
+    color: var(--title-text-color) !important;
+  }
+  {% endif %}
 {% endstyle %}
 
 {%- if product.description != blank -%}
-<div
-  id="description-{{ block.id }}"
-  class="product-description"
-  {% if block.settings.enable_read_more == true %}
-    data-words="{{ block.settings.truncate_words }}"
-  {% endif %}
-  {{ block.shopify_attributes }}
->
-  {%- if block.settings.heding_enable == true and product.description != blank -%}
-    <p class="heading">{{ block.settings.heading_text }}</p>
-  {%- endif -%}
-  {% if block.settings.enable_truncate == true %}
-    {% assign truncated_text = product.description | truncatewords: block.settings.truncate_words %}
-    {{ truncated_text }}
-  {% else %}
-    {{ product.description }}
-  {% endif %}
-</div>
-  {%- endif -%}
+  <div
+    id="description-{{ block.id }}"
+    class="product-description"
+    {% if block.settings.enable_read_more == true %}
+      data-words="{{ block.settings.truncate_words }}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- if block.settings.heding_enable == true and product.description != blank -%}
+      <p class="heading">{{ block.settings.heading_text }}</p>
+    {%- endif -%}
+    {% if block.settings.enable_truncate == true %}
+      {% assign truncated_text = product.description | truncatewords: block.settings.truncate_words %}
+      {{ truncated_text }}
+    {% else %}
+      {{ product.description }}
+    {% endif %}
+  </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blocks._product-description.name",
@@ -211,8 +218,14 @@
         {
           "value": "var(--header-font-family)",
           "label": "t:blocks.text.settings.font_family.options.header"
-        } 
+        }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_dark_mode",
+      "label": "t:blocks.text.settings.enable_dark_mode.label",
+      "default": false
     }
   ],
   "presets": [

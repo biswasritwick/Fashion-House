@@ -1,15 +1,23 @@
 {
   "sections": {
-    "main_list_collection":{
-      "type":"main-list-collections",
-      "blocks":{
-         "collection-card": {
+      "breadcrumb":{
+      "type":"breadcrumb"
+    },
+    "main_list_collection": {
+      "type": "main-list-collections",
+      "settings": {
+        "enable_banner": false,
+        "section_margin_bottom":100,
+        "items_per_page":2
+      },
+      "blocks": {
+        "collection-card": {
           "type": "collection-card",
-          "id":"collection-card",
-          "static":true,
+          "id": "collection-card",
+          "static": true,
           "name": "Collection card",
           "settings": {
-            "collection": "{{ closest.collection }}",            
+            "collection": "{{ closest.collection }}"
           },
           "blocks": {
             "collection-image": {
@@ -119,9 +127,11 @@
           },
           "block_order": ["heading", "card_button"]
         }
-      },
-      "block_order": ["image_Wraper", "content_Wraper"]
+      }
     }
   },
-  "order": ["main_list_collection", "new-instagram-2"]
+  "order": [
+    "breadcrumb",
+    "main_list_collection"
+  ]
 }

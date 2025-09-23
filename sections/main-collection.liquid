@@ -103,7 +103,7 @@
       style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;"
     >
       <div
-        class="w-full lg:h-fit h-full overflow-y-auto sticky left-0 top=[60px] z-10 p-5 xl:p-0 {% if template.name == 'collection' and request.path != routes.all_products_collection_url %}header_sticky_sidebar{% endif %}"
+        class="w-full lg:h-fit h-full overflow-y-auto sticky left-0 top-[60px] z-10 p-5 xl:p-0 {% if template.name == 'collection' and request.path != routes.all_products_collection_url %}header_sticky_sidebar{% endif %}"
         id="sidebar_inner"
       >
         <div class="filter_inner !w-full flex flex-col gap-7 h-full overflow-y-auto overflow-x-hidden xl:overflow-y-visible !items-start scrollbar-none pr-0 lg:pr-5">
@@ -117,7 +117,7 @@
             </button>
           </div>
 
-          <div class="cont mt-4">
+          <div class="flex flex-col-reverse mt-4">
             {% render 'filter-options', section: section, collection: collection %}
 
             <collection-filters

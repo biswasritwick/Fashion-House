@@ -94,11 +94,10 @@
                     <a href="{{ product.url }}" class="block relative h-full" tabindex="-1">
                       {{
                         image
-                        | image_url: width: image.width, height: image.height
+                        | image_url: width: image.width
                         | image_tag:
                           class: 'relative w-full h-full object-cover bg-[#ECECEC]',
-                          sizes: '(max-width: 960px) 450px, (max-width: 720px) 300px, 600px',
-                          loading: lazy
+                          loading: 'lazy'
                       }}
                       {% if forloop.first %}
                         <div

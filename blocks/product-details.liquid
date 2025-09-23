@@ -7,12 +7,11 @@
 <meta itemprop="url" content="{{ shop.url }}{{ product.url }}">
 <meta itemprop="image" content="{{ product | image_url: 'grande' }}">
 
-
 {% capture children %}
   {% content_for 'blocks', closest.product: product %}
 {% endcapture %}
 
-<div class="product-item-content xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute left-0 w-full bottom-full">
+<div id="{{ block.id }}" class="product-item-content xl:px-12 px-10 xl:py-6 py-4 z-30 background-font-color absolute left-0 w-full bottom-full">
   {% if product.title != blank %}
     <a rel="nofollow" href="{{ product.url }}">
       <h4 class="font-medium body-bg-text product-title">{{ product.title | truncatewords: 8 }}</h4>
@@ -139,9 +138,6 @@
     },
     {
       "type": "_product-sku"
-    },
-    {
-      "type": "_size-chart"
     },
     {
       "type": "_variant-picker"

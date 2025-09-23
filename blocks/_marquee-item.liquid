@@ -1,16 +1,26 @@
 {%- style -%}
+  
+  .global-style1 .marquee-item-image img{
+    min-width: 32px;
+    max-height:60px;
+    max-width:300px;
+    border-radius:none !important;
+    min-height:32px;
+    object-fit:contain;
+  }
+
   .marquee-item-image img {
     border-radius: 100px;
     min-width: 80px;
-    width: 80px;
+    width: fit-content;
     min-height: 80px;
     object-fit: cover;
   }
 {%- endstyle -%}
 
-<div class=" flex items-center justify-center gap-7 flex-shrink-0" {{ block.shopify_attributes }}>
+<div id="{{ block.id }}-marquee" class="marquee__item flex items-center justify-center gap-7 flex-shrink-0" {{ block.shopify_attributes }}>
   <div class="marquee_list flex items-center gap-10">
-    <h3 class="flex-shrink-0 mr-5 marqueeH3">
+    <h3 class="flex-shrink-0 mr-5 marqueeH3 marquee__text">
       {% if block.settings.title != blank %}
         {{ block.settings.title }}
       {% else %}
@@ -34,7 +44,7 @@
     </div>
   </div>
     <div class="marquee_list flex items-center gap-10">
-    <h3 class="flex-shrink-0 mr-5 marqueeH3">
+    <h3 class="flex-shrink-0 mr-5 marqueeH3 marquee__text">
       {% if block.settings.title != blank %}
         {{ block.settings.title }}
       {% else %}

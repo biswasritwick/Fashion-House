@@ -1,4 +1,10 @@
 {% style %}
+{% if block.settings.marquee_style == "rotate" %}
+  #{{ block.id }}{
+      transform:rotate(-3deg);
+  }
+{% endif %}
+
   #{{ block.id }} .new-marquee-main{
     display:flex;
     align-items:center;
@@ -17,13 +23,16 @@
    #{{ block.id }} .new-marquee-main{
     justify-content:{{ block.settings.justify_content }};
     }
-
-   @keyframes {{ block.id }}-newMarquee {
-     100% {
-
+   
+    @keyframes {{ block.id }}-newMarquee {
+      100% {
+         {% if block.settings.reverse_direction == false %}
          transform: translateX(calc(-100% - {{ block.settings.gap }}px));
-     }
-      }
+         {% else %}
+          transform: translateX(calc(100% - {{ block.settings.gap }}px));
+         {% endif %}
+        }
+         }
 
     {% if block.settings.enable_desktop == true %}
     #{{ block.id }} .new-marquee {
@@ -106,7 +115,7 @@
       "type": "range",
       "id": "margin_top",
       "default": 0,
-      "max": 100,
+      "max": 200,
       "min": 0,
       "step": 10,
       "label": "t:blocks.marquee.setting.margin_top.label",
@@ -116,7 +125,7 @@
       "type": "range",
       "id": "margin_bottom",
       "default": 0,
-      "max": 100,
+      "max": 200,
       "min": 0,
       "step": 10,
       "label": "t:blocks.marquee.setting.margin_bottom.label",
@@ -131,6 +140,12 @@
       "step": 2,
       "default": 20
     },
+     {
+        "type": "checkbox",
+        "id": "reverse_direction",
+        "label": "t:blocks.marquee.setting.reverse_direction.label",
+        "default":false
+     },
     {
       "type": "select",
       "id": "justify_content",
@@ -163,7 +178,7 @@
       "type": "range",
       "id": "gap",
       "default": 20,
-      "max": 100,
+      "max": 140,
       "min": 0,
       "step": 10,
       "label": "t:blocks.marquee.setting.gap.label",
@@ -190,6 +205,22 @@
       "id": "enable_mobile",
       "label": "t:blocks.marquee.setting.enable_mobile.label",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "marquee_style",
+      "label": "Marquee style",
+      "options": [
+        {
+          "label": "Default",
+          "value": "default"
+        },
+        {
+          "label": "Rotate",
+          "value": "rotate"
+        }
+      ],
+      "default": "default"
     }
   ],
   "blocks": [
