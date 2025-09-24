@@ -107,6 +107,7 @@ class SearchFilters extends HTMLElement {
         let wrapper = tempDiv.querySelector('.search__main-wrapper')
         if (!wrapper || wrapper.classList.contains('empty_search')) {
           this.searchWrapper.classList.add("empty_search")
+          this.searchWrapper.querySelector(".search__terms").textContent = `"${queryText}"`
         } else {
              this.searchWrapper.classList.remove("empty_search")
              if(wrapper.classList.contains("has__products")){
