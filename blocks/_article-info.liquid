@@ -5,8 +5,10 @@
   #{{ block.id }}{
     width:100%;
     display: flex;
-    align-items: {% case block.settings.text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %};
+    align-items: {% if block.settings.flex_direction == "column" %}{% case block.settings.text_alignment %}{% when 'left' %} flex-start {% when 'center' %} center {%  when 'right' %} flex-end {% endcase %}{% else %}center{% endif %};
     flex-direction:{{ block.settings.flex_direction }};
+    flex-wrap:wrap;
+    gap:8px;
   }
   #{{ block.id }}>*{
     font-size: {{ block.settings.text_size }}px;
@@ -28,12 +30,9 @@
      text-align: left;
      gap: 5px;
     }
-    #{{ block.id }} .article-card__info >*{
-      padding:0 4px !important;
     }
-    }
+
   #{{ block.id }} .article-card__info .circle-divider{
-    padding-right:8px;
     border-right:1px solid var(--primary-font-color);
 
   }
@@ -50,12 +49,7 @@
   {% endif %}
 
    #{{ block.id }} .article-card__info>*:not(.circle-divider){
-    padding:0 8px;
     border-right:1px solid var(--primary-font-color);
-
-  }
-   #{{ block.id }} .comment-count{
-    padding-left:8px;
   }
 {%- endstyle -%}
 <div id="{{ block.id }}">
@@ -71,7 +65,7 @@
   {% if block.settings.show_comments == true %}
     <span class="comment-count">
       {%- if article.comments_count > 0 and blog.comments_enabled? -%}
-        <span class="whitespace-nowrap">Reviews: {{ article.comments_count }}</span>
+        <span class="whitespace-nowrap">Comments: {{ article.comments_count }}</span>
       {%- endif -%}
     </span>
   {%- endif -%}
@@ -103,7 +97,7 @@
       "type": "checkbox",
       "id": "show_comments",
       "label": "t:blocks._article-info.settings.show_comments.label",
-      "default": true
+      "default": false
     },
     {
       "type": "select",

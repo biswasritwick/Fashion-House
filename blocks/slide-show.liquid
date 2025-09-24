@@ -25,6 +25,14 @@
       padding-bottom:{{ block.settings.padding_bottom }}px !important;
      }
 
+#{{ block.id }} .swiper_pagi_bottom:has(.swiper-pagination-el){
+  padding-bottom: 80px !important;
+}
+
+#{{ block.id }} .swiper_pagi_bottom:has(.swiper-pagination-lock){
+  padding-bottom: 0px !important;
+}
+
      #{{ block.id }} .swiper-slide > *{
        min-height: {% case block.settings.slider_height %}{% when 'none' %}0px{% when 'small' %}320px{% when 'medium' %}500px{% when 'large' %}650px{% when 'xl' %}720px{% when 'full' %}100vh{% else %}500px{% endcase %} !important;
      }

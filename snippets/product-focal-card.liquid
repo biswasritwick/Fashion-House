@@ -76,7 +76,7 @@
           {% if settings.theme_style == 'style2' %}
           {% endif %}
           <p class="line-through compared_price">{{ product.compare_at_price_max | money_with_currency }}</p>
-          <p>
+          <p class="font-semibold">
             {{- product.price | money_with_currency }}
           </p>
         </div>
@@ -98,7 +98,7 @@
           </div>
         {% endif %}
       {% else %}
-        <p class="md:text-right">
+        <p class="md:text-right font-semibold">
           {{ product.price | money_with_currency }}
         </p>
       {% endif %}
