@@ -131,7 +131,8 @@
               "type": "group",
               "name": "Details",
               "settings": {
-                "flex_direction": "column"
+                "flex_direction": "column",
+                "align_items":"flex-start"
               },
               "blocks": {
                 "title": {
@@ -144,11 +145,14 @@
                     "font_weight": 500
                   }
                 },
-                "deta_wraper": {
+                "data_wrapper": {
                   "type": "group",
                   "name": "Details",
                   "settings": {
-                    "flex_direction": "row"
+                    "flex_direction": "row",
+                    "enable_tablet_settings":true,
+                    "tablet_flex_direction":"column",
+                    "tablet_align_items":"flex-start"
                   },
                   "blocks": {
                     "details1": {
@@ -232,7 +236,7 @@
               },
               "block_order": [
                 "title",
-                "deta_wraper"
+                "data_wrapper"
               ]
             }
           },

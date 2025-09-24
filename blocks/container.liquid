@@ -125,25 +125,26 @@
        flex-wrap:{{ block.settings.flex_wrap }};
        justify-content:{{ block.settings.justify_content }};
        align-items:{{ block.settings.align_items }};
-       border:{{ block.settings.border_width }}px {{ block.settings.border_style }} {{ block.settings.border_color }};
+       border-width:{{ block.settings.border_width }}px;
+       border-color:{{ block.settings.border_color }};
        border-style:none;
        {% case block.settings.border_sides %}
        {% when 'top' %}
-       border-top-style: solid !important;
+       border-top-style: {{ block.settings.border_style }};
        {% when 'left' %}
-       border-left-style: solid !important;
+       border-left-style: {{ block.settings.border_style }};
        {% when 'bottom' %}
-       border-bottom-style: solid !important;
+       border-bottom-style: {{ block.settings.border_style }};
        {% when 'right' %}
-       border-right-style: solid !important;
+       border-right-style: {{ block.settings.border_style }};
        {% when 'vertical' %}
-       border-top-style: solid !important;
-       border-bottom-style: solid !important;
+       border-top-style: {{ block.settings.border_style }};
+       border-bottom-style: {{ block.settings.border_style }};
        {% when 'horizontal' %}
-       border-left-style: solid !important;
-       border-right-style: solid !important;
+       border-left-style: {{ block.settings.border_style }};
+       border-right-style: {{ block.settings.border_style }};
        {% when 'all' %}
-       border-style: solid !important;
+       border-style: {{ block.settings.border_style }};
        {% else %}
        {% endcase %}
        border-radius:{{ block.settings.border_radius }}px;
