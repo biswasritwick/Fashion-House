@@ -73,20 +73,13 @@
            height:100% !important;
            top: unset;
         {%- endif -%}
-          }
-        #{{ block.id }} .flex-content{
-            {% if block.settings.display_condition == 'grid' %}
-                gap:{{ block.settings.gapX }}px 0px !important;
-                {% else %}
-                gap:{{ block.settings.gap }}px;
-           {% endif %}
-        }
+          }     
      }
 {%- endstyle -%}
 
 <div
   id="{{ block.id }}"
-  class="flex-container {{ class }}"
+  class="flex-container {{ class }}" style="height:{{ block.settings.height }}%;"
 >
   {%- if block.settings.background_type == 'image' -%}
     <div class="flex-media-wrapper">
@@ -159,7 +152,7 @@
           {% if block.settings.display_condition == 'grid' %}
            grid-template-columns: repeat({{ block.settings.columns_number }}, minmax(0, 1fr));
              align-content:{{ block.settings.align_content }};
-           gap:{{ block.settings.gapX }}px {{ block.settings.gapY }}px;
+           gap:{{ block.settings.gapY }}px {{ block.settings.gapX }}px;
            {% else %}
            gap:{{ block.settings.gap }}px;
           {% endif %}

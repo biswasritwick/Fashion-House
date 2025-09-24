@@ -8,6 +8,13 @@
     fill: transparent !important;
    stroke: {{  block.settings.icon_color }} !important;
   }
+.social_menu li a{
+  display:inline-flex;
+  align-items:center;
+}
+  .social_menu li a:hover{
+    transform:scale(1.1);
+  }
 {%- endstyle -%}
 
 <div id="{{ block.id }}" class="social-info social_menu">
@@ -22,7 +29,7 @@
   >
     {%- if settings.social_facebook_link.size > 10 -%}
       <li>
-        <a aria-label="Facebook" href="{{ settings.social_facebook_link }}" target="_blank" rel="nofollow">
+        <a aria-label="Facebook" href="{{ settings.social_facebook_link }}" target="_blank" class="duration-300 ease-in-out" rel="nofollow">
           {% if block.settings.enable_icons == true %}
             {% render 'icon-facebook',
               class: 'w-7 h-7 duration-150 ease-in-out opacity-80 hover:opacity-100 social-icon'
@@ -36,7 +43,7 @@
 
     {% if settings.social_youtube_link != blank %}
       <li>
-        <a href="{{ settings.social_youtube_link }}" rel="nofollow" class="inline-flex">
+        <a aria-label="Youtube" href="{{ settings.social_youtube_link }}" rel="nofollow" class="duration-300 ease-in-out">
           {% render 'icon-youtube',
             class: 'w-7 h-7 duration-150 ease-in-out opacity-80 hover:opacity-100 social-icon'
           -%}
@@ -45,7 +52,7 @@
     {% endif %}
     {% if settings.social_instagram_link != blank %}
       <li>
-        <a href="{{ settings.social_instagram_link }}" rel="nofollow" class="inline-flex">
+        <a aria-label="Instagram" href="{{ settings.social_instagram_link }}" rel="nofollow" class="duration-300 ease-in-out">
           {% render 'icon-instagram',
             class: 'w-7 h-7 duration-150 ease-in-out opacity-80 hover:opacity-100 social-icon'
           %}

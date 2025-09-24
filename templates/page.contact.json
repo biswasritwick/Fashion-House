@@ -24,13 +24,14 @@
         "width": "container-fluid",
         "display_condition": "grid",
         "columns_number": 2,
-        "enable_margin": true,
-        "margin_bottom": 80,
-        "gapY": 88,
+        "gapX": 0,
         "enable_padding": true,
         "padding_left": 20,
         "padding_right": 20,
-        "custom_css": "@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px 20px !important; } }"
+        "border_width":1,
+        "border_color":"#737373",
+        "border_style":"solid",
+        "custom_css": "@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px !important; } }"
       },
       "blocks": {
         "form_wraper": {
@@ -43,7 +44,14 @@
             "tablet_block_columns": 2,
             "content_width": "block",
             "width": "block",
-            "custom_css": "@media screen and (max-width: 1024px) {  >.flex-content{ padding:0 !important; }"
+            "enable_padding":true,
+            "padding_top":40,
+            "padding_bottom":40,
+            "padding_right":60,
+            "border_width":1,
+            "border_color":"#737373",
+            "border_sides":"right",
+            "custom_css": "@media screen and (max-width: 1024px) {  >.flex-content{ border-right:none !important; padding-right:0px !important; }"
           },
           "blocks": {
             "content": {
@@ -118,7 +126,11 @@
             "content_width": "block",
             "width": "block",
             "flex_direction": "column",
-            "custom_css": "@media screen and (max-width: 1024px) { padding-top:40px; } @media screen and (max-width: 640px) { padding-top:10px; }"
+            "enable_padding":true,
+             "padding_top":40,
+            "padding_bottom":40,
+             "padding_left":60,
+            "custom_css": "@media screen and (max-width: 1024px) { > .flex-content{ padding-left:0px !important; } }"
           },
           "blocks": {
             "map": {
