@@ -33,7 +33,7 @@
         "border_width":1,
         "border_color":"#737373",
         "border_style":"solid",
-        "custom_css": "@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px !important; } }"
+        "custom_css": "@media only screen and (max-width: 1024px){ > .section__inner > .flex-content{ gap: 20px !important; margin-bottom:40px !important; } }"
       },
       "blocks": {
         "form_wraper": {
@@ -128,10 +128,11 @@
             "content_width": "block",
             "width": "block",
             "flex_direction": "column",
+            "justify_content":"flex-start",
             "enable_padding":true,
-             "padding_top":40,
+             "padding_top":0,
             "padding_bottom":40,
-             "padding_left":60,
+             "padding_left":0,
             "custom_css": "@media screen and (max-width: 1024px) { > .flex-content{ padding-left:0px !important; } }"
           },
           "blocks": {
@@ -146,7 +147,10 @@
               "name": "Details",
               "settings": {
                 "flex_direction": "column",
-                "align_items":"flex-start"
+                "align_items":"flex-start",
+                "enable_padding":true,
+                "padding_left":20,
+                "padding_right":20
               },
               "blocks": {
                 "title": {
