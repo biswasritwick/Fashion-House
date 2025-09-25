@@ -26,8 +26,9 @@ class SearchFilters extends HTMLElement {
     // Debounce wrapper
     this.debouncedSearch = this._debounce(
       this._fetchSearchResults.bind(this),
-      300
+      600
     )
+
     if (this._input) {
       this._input.addEventListener('keyup', (e) => {
         if(this._input.value != ""){
@@ -105,15 +106,25 @@ class SearchFilters extends HTMLElement {
         tempDiv.innerHTML = html
 
         let wrapper = tempDiv.querySelector('.search__main-wrapper')
+        const searchResults = tempDiv.querySelectorAll('.search__results')
+        if (searchResults) {
+            let curResults = this.searchWrapper.querySelectorAll(".search__results")
+            searchResults.forEach((el,index)=>{
+               curResults[index].innerHTML = el.innerHTML
+            })
+          }
+
+        console.log(wrapper.classList.contains('empty_search'))
+
         if (!wrapper || wrapper.classList.contains('empty_search')) {
           this.searchWrapper.classList.add("empty_search")
-          this.searchWrapper.querySelector(".search__terms").textContent = `"${queryText}"`
         } else {
              this.searchWrapper.classList.remove("empty_search")
              if(wrapper.classList.contains("has__products")){
               this.searchWrapper.classList.add("has__products")
              }else{
               this.searchWrapper.classList.remove("has__products")
+              this.modalClose()
              }
           // Inject updated search grid
           const newGrid = tempDiv.querySelector('.search-grid')

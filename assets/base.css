@@ -962,7 +962,6 @@ body.dark__mode {
 .global-style2 .close_light:not(.askform) svg {
 	height: 18px;
 	width: 18px;
-	filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(14%) hue-rotate(212deg) brightness(104%) contrast(104%);
 }
 
 .global-style1 .close_dark svg,
@@ -972,7 +971,7 @@ body.dark__mode {
 }
 
 .global-style2 .close_dark svg path {
-	stroke: var(--global-font-color) !important;
+	stroke: var(--global-font-color);
 }
 
 .global-style2 .close_dark:hover,
@@ -3385,9 +3384,9 @@ svg.prev-arrow {
 	overflow: hidden;
 }
 
-.global-style2 .product_item_main .product-variant-option label {
+.global-style2 .product_item_main .product-variant-option:not(.product-color) label {
 	padding: 8px;
-	border-radius: 100%;
+	border-radius: var(--variant-pill-radius);
 	height: 36px;
 	width: 36px;
 	display: inline-flex;
