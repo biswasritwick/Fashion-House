@@ -324,7 +324,7 @@ class VariantPicker extends HTMLElement {
       }
     }
     // Update URL
-    if (typeof URLParse !== 'undefined') {
+    if (typeof URLParse !== 'undefined' && this.wrapper.tagName == "PRODUCT-DETAILS") {
       let url = new URLParse(window.location.href, true)
       url.query.variant = variant.id
       window.history.replaceState(null, null, url.toString())

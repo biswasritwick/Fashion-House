@@ -73,20 +73,13 @@
            height:100% !important;
            top: unset;
         {%- endif -%}
-          }
-        #{{ block.id }} .flex-content{
-            {% if block.settings.display_condition == 'grid' %}
-                gap:{{ block.settings.gapX }}px 0px !important;
-                {% else %}
-                gap:{{ block.settings.gap }}px;
-           {% endif %}
-        }
+          }     
      }
 {%- endstyle -%}
 
 <div
   id="{{ block.id }}"
-  class="flex-container {{ class }}"
+  class="flex-container {{ class }}" style="height:{{ block.settings.height }}%;"
 >
   {%- if block.settings.background_type == 'image' -%}
     <div class="flex-media-wrapper">
@@ -125,25 +118,26 @@
        flex-wrap:{{ block.settings.flex_wrap }};
        justify-content:{{ block.settings.justify_content }};
        align-items:{{ block.settings.align_items }};
-       border:{{ block.settings.border_width }}px {{ block.settings.border_style }} {{ block.settings.border_color }};
+       border-width:{{ block.settings.border_width }}px;
+       border-color:{{ block.settings.border_color }};
        border-style:none;
        {% case block.settings.border_sides %}
        {% when 'top' %}
-       border-top-style: solid !important;
+       border-top-style: {{ block.settings.border_style }};
        {% when 'left' %}
-       border-left-style: solid !important;
+       border-left-style: {{ block.settings.border_style }};
        {% when 'bottom' %}
-       border-bottom-style: solid !important;
+       border-bottom-style: {{ block.settings.border_style }};
        {% when 'right' %}
-       border-right-style: solid !important;
+       border-right-style: {{ block.settings.border_style }};
        {% when 'vertical' %}
-       border-top-style: solid !important;
-       border-bottom-style: solid !important;
+       border-top-style: {{ block.settings.border_style }};
+       border-bottom-style: {{ block.settings.border_style }};
        {% when 'horizontal' %}
-       border-left-style: solid !important;
-       border-right-style: solid !important;
+       border-left-style: {{ block.settings.border_style }};
+       border-right-style: {{ block.settings.border_style }};
        {% when 'all' %}
-       border-style: solid !important;
+       border-style: {{ block.settings.border_style }};
        {% else %}
        {% endcase %}
        border-radius:{{ block.settings.border_radius }}px;
@@ -158,7 +152,7 @@
           {% if block.settings.display_condition == 'grid' %}
            grid-template-columns: repeat({{ block.settings.columns_number }}, minmax(0, 1fr));
              align-content:{{ block.settings.align_content }};
-           gap:{{ block.settings.gapX }}px {{ block.settings.gapY }}px;
+           gap:{{ block.settings.gapY }}px {{ block.settings.gapX }}px;
            {% else %}
            gap:{{ block.settings.gap }}px;
           {% endif %}

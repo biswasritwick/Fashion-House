@@ -34,6 +34,7 @@
   #{{ section.id }} .flex-content > *{
     display:{{ section.settings.content_width }};
     width:{%- if section.settings.content_width == "inline-block" -%}fit-content{% else %}100%{%- endif -%};
+    max-width:100%;
   }
   {% if section.settings.enable_tablet_settings == true %}
   @media (max-width: 1024px) {
@@ -106,7 +107,7 @@
         display:{{ section.settings.display_condition }};
         {% if section.settings.display_condition == 'grid' %}
         grid-template-columns: repeat({{ section.settings.columns_number }}, minmax(0, 1fr));
-        gap:{{ section.settings.gapX }}px {{ section.settings.gapY }}px;
+        gap:{{ section.settings.gapY }}px {{ section.settings.gapX }}px;
          justify-content:{{ section.settings.justify_content }};
          align-content:{{ section.settings.align_content }};
         {% else %}
@@ -122,7 +123,8 @@
         {% if section.settings.enable_margin == true %}
         margin:{{ section.settings.margin_top }}px {{ section.settings.margin_right }}px {{ section.settings.margin_bottom }}px {{ section.settings.margin_left }}px;
         {% endif %}
-        border:{{ section.settings.border_width }}px {{ section.settings.border_style }} {{ section.settings.border_color }};
+        border-top:{{ section.settings.border_width }}px {{ section.settings.border_style }} {{ section.settings.border_color }};
+        border-bottom:{{ section.settings.border_width }}px {{ section.settings.border_style }} {{ section.settings.border_color }};
         border-radius:{{ section.settings.border_radius }}px;
         z-index:20;
       "

@@ -23,14 +23,17 @@
       "settings": {
         "width": "container-fluid",
         "display_condition": "grid",
-        "columns_number": 2,
-        "enable_margin": true,
-        "margin_bottom": 80,
+        "columns_number": 2,        
         "gapY": 120,
         "enable_padding": true,
         "padding_left": 20,
         "padding_right": 20,
-        "custom_css": "@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px 20px !important; } }"
+        "enable_margin":true,
+        "margin_bottom":80,
+        "border_width":1,
+        "border_color":"#737373",
+        "border_style":"solid",
+        "custom_css": "@media only screen and (max-width: 1024px){ > .section__inner > .flex-content{ gap: 20px !important; margin-bottom:40px !important; } }"
       },
       "blocks": {
         "form_wraper": {
@@ -117,7 +120,12 @@
             "content_width": "block",
             "width": "block",
             "flex_direction": "column",
-            "custom_css": "@media screen and (max-width: 1024px) { padding-top:40px; } @media screen and (max-width: 640px) { padding-top:10px; }"
+            "justify_content":"flex-start",
+            "enable_padding":true,
+             "padding_top":0,
+            "padding_bottom":40,
+             "padding_left":0,
+            "custom_css": "@media screen and (max-width: 1024px) { > .flex-content{ padding-left:0px !important; } }"
           },
           "blocks": {
             "map": {
@@ -130,7 +138,11 @@
               "type": "group",
               "name": "Details",
               "settings": {
-                "flex_direction": "column"
+                "flex_direction": "column",
+                "align_items":"flex-start",
+                "enable_padding":true,
+                "padding_left":20,
+                "padding_right":20
               },
               "blocks": {
                 "title": {
@@ -142,11 +154,14 @@
                     "text": "<h4>Visit Our Store</h4>"
                   }
                 },
-                "deta_wraper": {
+                "data_wrapper": {
                   "type": "group",
                   "name": "Details",
                   "settings": {
-                    "flex_direction": "row"
+                    "flex_direction": "row",
+                    "enable_tablet_settings":true,
+                    "tablet_flex_direction":"column",
+                    "tablet_align_items":"flex-start"
                   },
                   "blocks": {
                     "details1": {
@@ -226,7 +241,7 @@
               },
               "block_order": [
                 "title",
-                "deta_wraper"
+                "data_wrapper"
               ]
             }
           },

@@ -88,7 +88,9 @@ html {
 	text-transform: uppercase;
 }
 
-
+small{
+	font-size: 0.85rem !important;
+}
 
 .global-style2 .compared_price,
 .global-style2 span.swatch_number {
@@ -2040,6 +2042,32 @@ header.header_container .search_bar_main .search_inner {
 	font-display: swap !important;
 }
 
+.product-json{
+	display: none !important;
+}
+
+/* Search Page */
+
+.search__main-wrapper .empty_results{
+  display: none;
+}
+
+.search__main-wrapper.empty_search .empty_results{
+	display: flex !important;
+}
+
+.search__main-wrapper.empty_search .active__search-wrapper{
+	display: none !important;
+}
+
+.search__main-wrapper .search_filter_btn{
+	display: none;
+}
+
+.search__main-wrapper.has__products .search_filter_btn{
+	display: flex !important;
+}
+
 /* Quick View */
 
 #quickView {
@@ -3289,6 +3317,10 @@ svg.prev-arrow {
 
 .product-variant-option:not(.product-color) label {
 	padding: 6px 26px;
+	min-width: 73px;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
 	border-radius: var(--variant-pill-radius);
 	border: var(--variant-pill-border-thickness) solid var(--form-border-color);
 	cursor: pointer;
@@ -4806,6 +4838,7 @@ product-card .product_item_main>form .variant-picker .single-product-options fie
 
 slide-show {
 	width: 100%;
+	max-width: 100vw;
 	display: block;
 	position: relative;
 	height: 100%;
@@ -5444,6 +5477,17 @@ form .input-option-wrapper:has(input:hover) label svg {
 .single_product_main .mobile_images .mobile_images_slider {
 	padding-bottom: 0 !important;
 	padding-top: 45px !important;
+}
+
+.global-style1 .single_product_main{
+	border-top: 1px solid var(--global-border-color) ;
+	border-bottom: 1px solid var(--global-border-color) ;
+}
+
+@media screen and (min-width:1280px){
+.global-style1 .single_product_main .single_product_grid > *:first-child{
+	border-right: 1px solid var(--global-border-color);
+}
 }
 
 .video-content {

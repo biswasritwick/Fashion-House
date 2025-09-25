@@ -333,11 +333,6 @@ class QuickView extends HTMLElement {
           this.imgEl?.setAttribute('alt', matched.featured_image.alt || '');
         }
 
-        // url param
-        const params = new URLSearchParams(window.location.search);
-        params.set('variant', matched.id);
-        window.history.replaceState(null, null, `${window.location.pathname}?${params.toString()}`);
-
         // price & stock
         this._setPrice(matched.price, matched.compare_at_price);
         this._setStock(matched.available);
