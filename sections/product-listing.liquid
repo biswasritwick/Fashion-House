@@ -364,16 +364,16 @@
         "layout_style": "grid",
         "product_limit": 6
       },
-      "blocks": {
-        "product-card": {
-          "type": "product-card",
-          "name": "Product Card",
+      "blocks": [
+        {
+          "type":"product-card",
+          "id":"product-card",
           "static": true,
           "settings": {
             "product": "{{ closest.product }}"
           },
-          "blocks": {
-            "group1": {
+          "blocks": [
+            {
               "type": "container",
               "name": "Product Group 1",
               "settings": {
@@ -381,25 +381,24 @@
                 "flex_direction": "column",
                 "gap": 0
               },
-              "blocks": {
-                "product-image": {
+              "blocks": [
+               {
                   "type": "product-image",
                   "name": "Product Image",
                   "settings": {
                     "product": "{{ closest.product }}"
                   }
                 },
-                "product-title": {
+                {
                   "type": "product-title",
                   "name": "Product Title",
                   "settings": {
                     "product": "{{ closest.product }}"
                   }
                 }
-              },
-              "block_order": ["product-image", "product-title"]
+              ]
             },
-            "group2": {
+            {
               "type": "group",
               "name": "Product Group 2",
               "settings": {
@@ -408,8 +407,8 @@
                 "enable_margin": true,
                 "margin_top": 20
               },
-              "blocks": {
-                "variant-picker": {
+              "blocks": [
+                {
                   "type": "_variant-picker",
                   "name": "Variant Picker",
                   "settings": {
@@ -418,20 +417,18 @@
                     "selected_option": "Size"
                   }
                 },
-                "product-price": {
+                {
                   "type": "price",
                   "name": "Product Price",
                   "settings": {
                     "product": "{{ closest.product }}"
                   }
                 }
-              },
-              "block_order": ["variant-picker", "product-price"]
+              ]
             }
-          },
-          "block_order": ["group1", "group2"]
+          ]
         }
-      }
+      ]
     }
   ]
 }

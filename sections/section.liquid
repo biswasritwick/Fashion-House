@@ -34,6 +34,7 @@
   #{{ section.id }} .flex-content > *{
     display:{{ section.settings.content_width }};
     width:{%- if section.settings.content_width == "inline-block" -%}fit-content{% else %}100%{%- endif -%};
+    max-width:100%;
   }
   {% if section.settings.enable_tablet_settings == true %}
   @media (max-width: 1024px) {
