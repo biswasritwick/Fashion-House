@@ -449,7 +449,7 @@
        fill:var(--header-content) !important;
     }
 
-    #header_main:not(.search-active, .hamburger-active):hover svg.stroke path,   
+    #header_main:not(.search-active, .hamburger-active):hover svg.stroke path,
     .header_group.sticky-active header:not(.search-active, .hamburger-active) svg.stroke path,
     header.header_2_active svg.stroke path {
       fill: transparent !important;
@@ -653,24 +653,25 @@
                         role="list"
                         class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
                         hidden
+                        data-country-list="true"
+                        data-countries="{{ localization.available_countries | json }}"
+                        data-current-country="{{ localization.country.iso_code }}"
                       >
-                        {% for country in localization.available_countries %}
-                          <li class="disclosure__item" tabindex="-1">
-                            <a
-                              href="#"
-                              class="text-[14px] flex items-baseline"
-                              {% if country.iso_code == localization.country.iso_code %}
-                                aria-current="true"
-                              {% endif %}
-                              data-value="{{ country.iso_code }}"
-                            >
-                              {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
-                              {{- country.currency.iso_code -}}
-                              {{- country.currency.symbol -}}
-                              )
-                            </a>
-                          </li>
-                        {% endfor %}
+                        {% comment %} <li class="disclosure__item" tabindex="-1">
+                          <a
+                            href="#"
+                            class="text-[14px] flex items-baseline"
+                            {% if country.iso_code == localization.country.iso_code %}
+                              aria-current="true"
+                            {% endif %}
+                            data-value="{{ country.iso_code }}"
+                          >
+                            {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
+                            {{- country.currency.iso_code -}}
+                            {{- country.currency.symbol -}}
+                            )
+                          </a>
+                        </li> {% endcomment %}
                       </ul>
                       <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
                     </div>
@@ -1307,6 +1308,36 @@
         let megaIndex = e.target.getAttribute('data-mega');
         item.classList.remove('mega_item_active');
         hoverMegaLinks[megaIndex].classList.remove('active-mega');
+      });
+    });
+  }
+  // Lazy Load Country List (Reduce DOM Size)
+
+  const countryBtn = document.querySelector('[aria-controls="CountryList"]');
+
+  if (countryBtn) {
+    countryBtn.addEventListener('click', function () {
+      const list = document.querySelector('#CountryList');
+
+      if (!list || list.children.length > 0) return;
+
+      const countries = JSON.parse(list.dataset.countries);
+
+      countries.forEach((country) => {
+        const li = document.createElement('li');
+        li.className = 'disclosure__item';
+
+        li.innerHTML = `
+      <a
+        href="#"
+        class="text-[14px] flex items-baseline"
+        data-value="${country.iso_code}"
+      >
+        ${country.name} (${country.currency.iso_code} ${country.currency.symbol})
+      </a>
+    `;
+
+        list.appendChild(li);
       });
     });
   }

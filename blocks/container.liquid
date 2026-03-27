@@ -73,28 +73,52 @@
            height:100% !important;
            top: unset;
         {%- endif -%}
-          }     
+          }
      }
 {%- endstyle -%}
 
 <div
   id="{{ block.id }}"
-  class="flex-container {{ class }}" style="height:{{ block.settings.height }}%;"
+  class="flex-container {{ class }}"
+  style="height:{{ block.settings.height }}%;"
 >
   {%- if block.settings.background_type == 'image' -%}
     <div class="flex-media-wrapper">
       {% if block.settings.background_image != blank %}
         {% assign image_width = block.settings.background_image.width %}
-        {{ block.settings.background_image | image_url: width: image_width | image_tag: widths: '160, 200, 400, 600, 800,1000, 1200', sizes: '(max-width: 540px) 300px, (max-width: 768px) 640px, 100vw', class: 'flex-bg-image' }}
+        {{
+          block.settings.background_image
+          | image_url: width: image_width
+          | image_tag:
+            widths: '160, 200, 400, 600, 800,1000, 1200',
+            sizes: '(max-width: 540px) 300px, (max-width: 768px) 640px, 100vw',
+            class: 'flex-bg-image'
+        }}
       {% else %}
         {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-main' }}
       {% endif %}
     </div>
   {%- elsif block.settings.background_type == 'video' and block.settings.background_video != blank -%}
     <div class="flex-media-wrapper">
+      <img
+        src="{{ block.settings.poster_image | image_url: width: 1800 }}"
+        alt="Hero"
+        class="hero-video-poster"
+        loading="eager"
+        width="1800"
+        height="900"
+      >
+
       {{
         block.settings.background_video
-        | video_tag: class: 'flex-bg-video', autoplay: true, loop: true, muted: true, controls: false, playsinline: true
+        | video_tag:
+          class: 'flex-bg-video',
+          autoplay: true,
+          loop: true,
+          muted: true,
+          controls: false,
+          playsinline: true,
+          preload: 'none'
       }}
     </div>
   {%- endif -%}
@@ -603,6 +627,12 @@
       "visible_if": "{{ block.settings.background_type == 'video' }}"
     },
     {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "Video Poster Image",
+      "visible_if": "{{ block.settings.background_type == 'video' }}"
+    },
+    {
       "type": "color_background",
       "id": "gradient",
       "label": "t:blocks.container.settings.gradient.label",
@@ -727,9 +757,23 @@
     { "type": "_power-by-link" },
     { "type": "social-menu" },
     { "type": "footer-quick-links" },
-    { "type": "_play-button"},
+    { "type": "_play-button" },
     { "type": "_product-question-form" }
   ],
   "presets": [{ "name": "t:blocks.container.name", "category": "Layout" }]
 }
 {% endschema %}
+{%- javascript -%}
+  document.addEventListener('DOMContentLoaded', function () {
+    const video = document.querySelector('.flex-bg-video');
+
+    if (video) {
+      video.setAttribute('preload', 'auto');
+      video.load();
+
+      video.addEventListener('loadeddata', function () {
+        video.classList.add('loaded');
+      });
+    }
+  });
+{%- endjavascript -%}
