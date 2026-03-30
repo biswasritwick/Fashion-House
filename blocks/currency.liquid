@@ -22,29 +22,24 @@
               role="list"
               class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
               hidden
-              data-footer-country-list="true"
-              data-countries="{{ localization.available_countries | json }}"
-              data-current-country="{{ localization.country.iso_code }}"
             >
-              {% comment %}
-                {% for country in localization.available_countries %}
-                  <li class="disclosure__item" tabindex="-1">
-                    <a
-                      href="#"
-                      class="text-[14px] flex items-baseline"
-                      {% if country.iso_code == localization.country.iso_code %}
-                        aria-current="true"
-                      {% endif %}
-                      data-value="{{ country.iso_code }}"
-                    >
-                      {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
-                      {{- country.currency.iso_code -}}
-                      {{- country.currency.symbol -}}
-                      )
-                    </a>
-                  </li>
-                {% endfor %}
-              {% endcomment %}
+              {% for country in localization.available_countries %}
+                <li class="disclosure__item" tabindex="-1">
+                  <a
+                    href="#"
+                    class="text-[14px] flex items-baseline"
+                    {% if country.iso_code == localization.country.iso_code %}
+                      aria-current="true"
+                    {% endif %}
+                    data-value="{{ country.iso_code }}"
+                  >
+                    {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
+                    {{- country.currency.iso_code -}}
+                    {{- country.currency.symbol -}}
+                    )
+                  </a>
+                </li>
+              {% endfor %}
             </ul>
 
             <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
@@ -53,6 +48,7 @@
       </localization-form>
     </div>
   {% endif %}
+
 </div>
 
 {% schema %}
@@ -71,40 +67,3 @@
     });
   }
 </script>
-{% javascript %}
-  // Footer Lazy Country List
-
-  const footerCountryBtn = document.querySelector('[aria-controls="FooterCountryList"]');
-
-  if (footerCountryBtn) {
-    footerCountryBtn.addEventListener('click', function () {
-      const list = document.querySelector('#FooterCountryList');
-
-      if (!list || list.children.length > 0) return;
-
-      const countries = JSON.parse(list.dataset.countries);
-      const currentCountry = list.dataset.currentCountry;
-
-      countries.forEach((country) => {
-        const li = document.createElement('li');
-        li.className = 'disclosure__item';
-        li.setAttribute('tabindex', '-1');
-
-        const isActive = country.iso_code === currentCountry;
-
-        li.innerHTML = `
-        <a
-          href="#"
-          class="text-[14px] flex items-baseline"
-          ${isActive ? 'aria-current="true"' : ''}
-          data-value="${country.iso_code}"
-        >
-          ${country.name} (${country.currency.iso_code} ${country.currency.symbol})
-        </a>
-      `;
-
-        list.appendChild(li);
-      });
-    });
-  }
-{% endjavascript %}
