@@ -35,25 +35,38 @@
                       class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
                       hidden
                     >
-                      {% for country in localization.available_countries %}
-                        <li class="disclosure__item" tabindex="-1">
-                          <a
-                            href="#"
-                            class="text-[14px] flex items-baseline"
-                            {% if country.iso_code == localization.country.iso_code %}
-                              aria-current="true"
-                            {% endif %}
-                            data-value="{{ country.iso_code }}"
-                          >
-                            {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
-                            {{- country.currency.iso_code -}}
-                            {{- country.currency.symbol -}}
-                            )
-                          </a>
-                        </li>
-                      {% endfor %}
+                      {% comment %}
+                        {% for country in localization.available_countries %}
+                          <li class="disclosure__item" tabindex="-1">
+                            <a
+                              href="#"
+                              class="text-[14px] flex items-baseline"
+                              {% if country.iso_code == localization.country.iso_code %}
+                                aria-current="true"
+                              {% endif %}
+                              data-value="{{ country.iso_code }}"
+                            >
+                              {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
+                              {{- country.currency.iso_code -}}
+                              {{- country.currency.symbol -}}
+                              )
+                            </a>
+                          </li>
+                        {% endfor %}
+                      {% endcomment %}
                     </ul>
-
+                    <script type="application/json" id="CountryData">
+                      [
+                      {% for country in localization.available_countries %}
+                      {
+                      "code": "{{ country.iso_code }}",
+                      "name": "{{ country.name }}",
+                      "currency": "{{ country.currency.iso_code }} {{ country.currency.symbol }}",
+                      "flag": "{{ country | image_url: width: 16 }}"
+                      }{% unless forloop.last %},{% endunless %}
+                      {% endfor %}
+                      ]
+                    </script>
                     <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
                   </div>
                 {% endform %}
@@ -150,3 +163,34 @@
   ]
 }
 {% endschema %}
+{%- javascript -%}
+  document.addEventListener('DOMContentLoaded', function () {
+    const countryList = document.getElementById('CountryList');
+    const countryToggle = document.querySelector('.country-toggle');
+
+    let loaded = false;
+
+    countryToggle.addEventListener('click', function () {
+      if (!loaded) {
+        const data = JSON.parse(document.getElementById('CountryData').textContent);
+
+        data.forEach((country) => {
+          const li = document.createElement('li');
+
+          li.innerHTML = `
+          <a href="#" data-value="${country.code}">
+            <img src="${country.flag}" width="16" loading="lazy" />
+            ${country.name} (${country.currency})
+          </a>
+        `;
+
+          countryList.appendChild(li);
+        });
+
+        loaded = true;
+      }
+
+      countryList.hidden = !countryList.hidden;
+    });
+  });
+{%- endjavascript -%}
