@@ -1,61 +1,71 @@
 <!-- collection-filters.liquid (or inside your section) -->
 {%- style -%}
-  .range-input input {
-    -webkit-appearance: none;
-    background: none;
-    pointer-events: none;
-  }
-
-  .range-input input[type='range']::-webkit-slider-thumb {
-    height: 23px;
-    width: 23px;
-    border-radius: 50%;
-    pointer-events: auto;
-    margin-top: -19px;
-    -webkit-appearance: none;
-    background-color: black;
-  }
-
-  .filter_val svg { width: 10px; height: 10px; }
-
-  {%  if settings.theme_style == 'style2' %}
-    .filter_val{
-      width: fit-content;
-      padding: 0 10px;
-      border: 1px solid #95af5f;
-      background: #95af5f73;
-      border-radius: 20px;
-      font-size: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      color: var(--title-text-color);
+    .range-input input {
+      -webkit-appearance: none;
+      background: none;
+      pointer-events: none;
     }
-    .filter_val:hover{ background-color: var(--theme-primary-color); border: 1px solid var(--theme-primary-color); color: #fff; }
-    .filter_val:hover svg path{ stroke: #fff; }
-  {% else %}
-    .filter_val{
-      width: fit-content;
-      padding: 0 10px;
-      border: 1px solid #858585;
-      background: #ededed;
-      border-radius: 20px;
-      font-size: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+
+    .range-input input[type='range']::-webkit-slider-thumb {
+      height: 23px;
+      width: 23px;
+      border-radius: 50%;
+      pointer-events: auto;
+      margin-top: -19px;
+      -webkit-appearance: none;
+      background-color: black;
     }
-    .filter_val:hover{ background-color: transparent; border: 1px solid var(--primary-btn-bg); color: var(--primary-btn-bg); }
-  {% endif %}
 
-  span.price-min input:focus, span.price-max input:focus { border-width: 0px !important; }
-  span.price-min input:hover, span.price-max input:hover { outline: 0px !important; border: none !important; border-inline: none !important; }
+    .filter_val svg { width: 10px; height: 10px; }
 
-  @media screen and (max-width: 980px) {
-    .filter_clear { left: 0; bottom: 0; width: 100%; z-index: 99; }
+    {%  if settings.theme_style == 'style2' %}
+      .filter_val{
+        width: fit-content;
+        padding: 0 10px;
+        border: 1px solid #95af5f;
+        background: #95af5f73;
+        border-radius: 20px;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        color: var(--title-text-color);
+      }
+      .filter_val:hover{ background-color: var(--theme-primary-color); border: 1px solid var(--theme-primary-color); color: #fff; }
+      .filter_val:hover svg path{ stroke: #fff; }
+
+    {% else %}
+      .filter_val{
+        width: fit-content;
+        padding: 0 10px;
+        border: 1px solid #858585;
+        background: #ededed;
+        border-radius: 20px;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .filter_val:hover{ background-color: transparent; border: 1px solid var(--primary-btn-bg); color: var(--primary-btn-bg); }
+    {% endif %}
+  body.dark__mode .filter_val {
+    color: var(--body-background);
+    & svg {filter: brightness(0) saturate(100%) invert(21%) sepia(5%) saturate(26%) hue-rotate(314deg) brightness(80%) contrast(73%);}
+    &:hover{
+      color: var(--global-font-color);
+       background-color: transparent;
+       border: 1px solid var(--global-font-color);
+       & svg {filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(78deg) brightness(102%) contrast(102%);}
+    }
   }
+    span.price-min input:focus, span.price-max input:focus { border-width: 0px !important; }
+    span.price-min input:hover, span.price-max input:hover { outline: 0px !important; border: none !important; border-inline: none !important; }
+
+    @media screen and (max-width: 980px) {
+      .filter_clear { left: 0; bottom: 0; width: 100%; z-index: 99; }
+    }
 {%- endstyle -%}
 
 <!-- Wrap your existing filter UI inside the custom element -->
@@ -87,23 +97,27 @@
                   <ul class="flex {% if filter.label == 'Color' %}flex-row gap-x-[14px] gap-y-[20px]{% else %} flex-col gap-[20px] {% endif %} my-[20px] flex-wrap ">
                     {%- for filter_value in filter.values -%}
                       {%- liquid
-                          if filter_value.swatch.image != blank
+                        if filter_value.swatch.image != blank
                           assign color_swatch = filter_value.swatch.image
-                          elsif filter_value.swatch.color != blank
+                        elsif filter_value.swatch.color != blank
                           assign color_swatch = filter_value.swatch.color
-                          else 
+                        else
                           assign color_swatch = null
-                          endif
-                        -%}
-                      <li class="relative flex items-center gap-3 {% if color_swatch != blank %} color-swatch {% else %}checkbox-filter{% endif %}">                        
+                        endif
+                      -%}
+                      <li class="relative flex items-center gap-3 {% if color_swatch != blank %} color-swatch {% else %}checkbox-filter{% endif %}">
                         <div class="filter-check-box">
                           <input
                             type="checkbox"
                             name="{{ filter_value.param_name }}"
                             value="{{ filter_value.value }}"
                             id="Filter-{{ filter.param_name }}-{{ forloop.index }}"
-                            {% if filter_value.active -%}checked{%- endif -%}
-                            {% if filter_value.count == 0 and filter_value.active == false -%}disabled aria-disabled="true"{%- endif %}
+                            {% if filter_value.active -%}
+                              checked
+                            {%- endif -%}
+                            {% if filter_value.count == 0 and filter_value.active == false -%}
+                              disabled aria-disabled="true"
+                            {%- endif %}
                           >
                           <span
                             data-lazy
@@ -129,10 +143,15 @@
                 {%- when 'price_range' -%}
                   <p class="mt-2">Maximum Price is {{ filter.range_max | money }}</p>
                   <div class="flex flex-col gap-[15px]">
-                    <span class="price-slider" data-max="{{ filter.range_max | money_without_currency | replace: ',', '' }}">
+                    <span
+                      class="price-slider"
+                      data-max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                    >
                       <div class="py-6">
                         <div class="slider h-[5px] rounded-full relative bg-[#ccc]">
-                          <div class="progress h-[5px] rounded-xl absolute z-10 background-font-color left-0 right-0"></div>
+                          <div
+                            class="progress h-[5px] rounded-xl absolute z-10 background-font-color left-0 right-0"
+                          ></div>
                         </div>
                         <div class="range-input relative z-30">
                           <input
@@ -204,7 +223,11 @@
       </div>
 
       <div class="flex flex-col gap-4 items-center py-3 mb-5 lg:mb-10 filter_clear">
-        <a rel="nofollow" href="{{ routes.all_products_collection_url }}?sort_by={{ collection.sort_by }}" class="!m-0 w-full flex flex-row items-center justify-center gap-3 shop-filter btn-secondary">
+        <a
+          rel="nofollow"
+          href="{{ routes.all_products_collection_url }}?sort_by={{ collection.sort_by }}"
+          class="!m-0 w-full flex flex-row items-center justify-center gap-3 shop-filter btn-secondary"
+        >
           <span class="overlay"></span>
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
             <path d="M13.9991 3.50024C13.9913 3.21027 13.9304 3.00255 13.7813 2.83851C13.4741 2.50024 12.9307 2.50024 11.8438 2.50024H4.15622C3.06936 2.50024 2.52593 2.50024 2.21863 2.83851C1.91134 3.17678 1.97874 3.70078 2.11355 4.74878C2.15292 5.05484 2.2184 5.2286 2.41823 5.46602C3.06376 6.23301 4.24601 7.59731 5.90497 8.83764C6.05657 8.95098 6.15606 9.13618 6.17285 9.34118C6.35974 11.6245 6.53095 13.1843 6.62185 13.9521C6.66953 14.3549 7.11607 14.6646 7.484 14.4044C8.10213 13.9673 9.25687 13.4774 9.4094 12.663C9.46573 12.3625 9.5424 11.8871 9.63 11.1669" stroke="black" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round"/>
@@ -226,7 +249,11 @@
               {%- endif -%}
             {%- else -%}
               {%- for filter_value in filter.active_values -%}
-                <a rel="nofollow" class="filter_val flex items-center flex-row gap-2" href="{{ filter_value.url_to_remove }}">
+                <a
+                  rel="nofollow"
+                  class="filter_val flex items-center flex-row gap-2"
+                  href="{{ filter_value.url_to_remove }}"
+                >
                   {{ filter_value.label }}
                   {% render 'icon-close' %}
                 </a>

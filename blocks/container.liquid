@@ -85,7 +85,17 @@
     <div class="flex-media-wrapper">
       {% if block.settings.background_image != blank %}
         {% assign image_width = block.settings.background_image.width %}
-        {{ block.settings.background_image | image_url: width: image_width | image_tag: widths: '160, 200, 400, 600, 800,1000, 1200', sizes: '(max-width: 540px) 300px, (max-width: 768px) 640px, 100vw', class: 'flex-bg-image' }}
+        {% comment %} {{ block.settings.background_image | image_url: width: image_width | image_tag: widths: '160, 200, 400, 600, 800,1000, 1200', sizes: '(max-width: 540px) 300px, (max-width: 768px) 640px, 100vw', class: 'flex-bg-image' }} {% endcomment %}
+        {{
+           block.settings.background_image
+           | image_url: width: block.settings.background_image.width
+           | image_tag:
+             class: 'flex-bg-image',
+             loading: 'lazy',
+             alt: block.settings.background_image.alt,
+             widths: '200, 320, 480, 768, 1024',
+             sizes: '(max-width: 768px) 300px, (max-width: 1024px) 100vw, 50vw'
+         }}
       {% else %}
         {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-main' }}
       {% endif %}

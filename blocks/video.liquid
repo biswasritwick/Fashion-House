@@ -1,32 +1,40 @@
 <link rel="stylesheet" href="{{ 'video-section-2.css' | asset_url }}">
 
 {%- style -%}
-  #shopify-block-{{ block.id }}{
-    width:100% !important;
-  }
+    #shopify-block-{{ block.id }}{
+      width:100% !important;
+    }
 
-  #{{ block.id }} .video-content{
-    padding-top: {{ block.settings.padding_top }}px;
-    padding-bottom: {{ block.settings.padding_bottom }}px;
-    padding-left: {{ block.settings.padding_left }}px;
-    padding-right: {{ block.settings.padding_right }}px;
-  }
+    #{{ block.id }} .video-content{
+      padding-top: {{ block.settings.padding_top }}px;
+      padding-bottom: {{ block.settings.padding_bottom }}px;
+      padding-left: {{ block.settings.padding_left }}px;
+      padding-right: {{ block.settings.padding_right }}px;
+    }
 
-  #{{ block.id }} .video-wrapper video{
-    object-fit: {{ block.settings.object_fit }};
-    width: 100%;
-    height: 100%;
-  }
-  #{{ block.id }} .video_controls{
+    #{{ block.id }} .video-wrapper video{
+      object-fit: {{ block.settings.object_fit }};
+      width: 100%;
+      height: 100%;
+    }
+    #{{ block.id }} .video_controls{
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+      #{{ block.id }} .video_controls.video_controls_active{
+      opacity: 1;
+      pointer-events: all;
+      visibility: visible;
+    }
+    .flex-bg-video {
     opacity: 0;
-    pointer-events: none;
-    visibility: hidden;
-  }
-    #{{ block.id }} .video_controls.video_controls_active{
-    opacity: 1;
-    pointer-events: all;
-    visibility: visible;
-  }
+    transition: opacity .3s ease;
+    }
+
+    .flex-bg-video.loaded {
+      opacity: 1;
+    }
 {%- endstyle -%}
 
 <video-component
@@ -95,13 +103,26 @@
       {% endif %}
     {% elsif block.settings.video_type == 'video' %}
       {%- if block.settings.video != blank -%}
+        {% comment %}
+          {{
+            block.settings.video
+            | video_tag:
+              loop: true,
+              autoplay: true,
+              controls: block.settings.enable_controls,
+              muted: block.settings.mute_video
+          }}
+        {% endcomment %}
         {{
           block.settings.video
           | video_tag:
-            loop: true,
+            class: 'flex-bg-video',
             autoplay: true,
+            loop: true,
+            muted: block.settings.mute_video,
             controls: block.settings.enable_controls,
-            muted: block.settings.mute_video
+            playsinline: true,
+            preload: 'none'
         }}
       {%- endif -%}
     {%- endif -%}
@@ -274,7 +295,7 @@
     }
   ],
   "presets": [
-     {
+    {
       "name": "t:blocks.video.name",
       "category": "General",
       "settings": {
@@ -347,3 +368,12 @@
   ]
 }
 {% endschema %}
+{%- javascript -%}
+  window.addEventListener("load", function() {
+  const video = document.querySelector('.flex-bg-video')
+
+  if(video){
+    video.classList.add("loaded")
+  }
+})
+{%- endjavascript -%}

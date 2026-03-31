@@ -47,6 +47,11 @@
       color:#27272A !important;
 
     }
+    body.dark__mode {
+      #collection-{{ block.id }}.collection__container:has(.flex-media-wrapper.default ) .text_el>*{
+      color:var(--title-text-color) !important;
+
+    }}
    {% endif %}
   {% if block.settings.enable_tablet_settings == true %}
     @media screen and (max-width: 1024px){
@@ -71,7 +76,7 @@
                 display:flex !important;
                 flex-direction: {{ block.settings.mobile_flex_direction }};
           }
-          
+
     }
     {% endif %}
     @media screen and (max-width: 767px){
