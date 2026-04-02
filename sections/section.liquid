@@ -78,7 +78,7 @@
           {{
             section.settings.background_image
             | image_url: width: section.settings.background_image.width,alt:image_alt
-            | image_tag: widths: '200, 400, 600, 800,1000, 1200, 1440', sizes: '(max-width: 768px) 640px, 100vw', class: 'flex-bg-image'
+            | image_tag: widths: '200, 400, 600, 800,1000, 1200, 1440', sizes: '(max-width: 768px) 100vw, 100vw', class: 'flex-bg-image'
           }}
         {% else %}
           {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-main' }}

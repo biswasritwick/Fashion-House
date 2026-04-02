@@ -18,12 +18,13 @@
             </button>
 
             <ul
-              id="FooterCountryList"
-              role="list"
-              class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
-              hidden
-            >
-              {% for country in localization.available_countries %}
+  id="FooterCountryList"
+  role="list"
+  class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
+  hidden
+  data-countries='{{ localization.available_countries | json }}'
+>
+              {% comment %} {% for country in localization.available_countries %}
                 <li class="disclosure__item" tabindex="-1">
                   <a
                     href="#"
@@ -39,7 +40,7 @@
                     )
                   </a>
                 </li>
-              {% endfor %}
+              {% endfor %} {% endcomment %}
             </ul>
 
             <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
@@ -66,4 +67,67 @@
       currencyForm.submit();
     });
   }
+  
+
+  document.addEventListener("DOMContentLoaded", function () {
+
+  const button = document.querySelector('[aria-controls="FooterCountryList"]');
+  const list = document.querySelector('#FooterCountryList');
+  const input = document.querySelector('input[name="country_code"]');
+  const form = document.querySelector('#local_countries_footer');
+  const data = document.getElementById('CountryData');
+
+  if (!button || !list || !data) return;
+
+  // Toggle dropdown
+  button.addEventListener("click", function () {
+    const expanded = button.getAttribute("aria-expanded") === "true";
+
+    button.setAttribute("aria-expanded", !expanded);
+    list.hidden = expanded;
+
+    // Render countries only first time
+    if (list.children.length === 0) {
+
+      const countries = JSON.parse(data.textContent);
+
+      countries.forEach(country => {
+
+        const li = document.createElement("li");
+        li.className = "disclosure__item";
+
+        li.innerHTML = `
+          <a href="#"
+             class="text-[14px] flex items-baseline"
+             data-value="${country.code}">
+             <img src="${country.flag}" width="16" height="16" />
+             ${country.name} (${country.currency})
+          </a>
+        `;
+
+        list.appendChild(li);
+      });
+
+    }
+
+  });
+
+  // Select country
+  list.addEventListener("click", function(e) {
+
+    const link = e.target.closest("a");
+
+    if (!link) return;
+
+    e.preventDefault();
+
+    const value = link.dataset.value;
+
+    input.value = value;
+
+    form.submit();
+
+  });
+
+});
 </script>
