@@ -76,11 +76,16 @@
   style="display:{{ block.settings.width }};width:{% if block.settings.width == "inline-block" %}fit-content{% else %}100%{% endif %};max-width:{{ block.settings.max_width }};border-radius:{{ block.settings.border_radius }}%;"
 >
   {%- if block.settings.background_type == 'image' and block.settings.background_image != blank -%}
+    {% if block.settings.background_image.alt != blank %}
+          {%- assign image_alt = block.settings.background_image.alt -%}
+          {%- else -%}
+          {%- assign image_alt = 'image banner' -%}
+        {% endif %}
     <div class="flex-media-wrapper">
       {% if block.settings.background_image != blank %}
         {{
           block.settings.background_image
-          | image_url: width: block.settings.background_image.width
+          | image_url: width: block.settings.background_image.width,alt:image_alt
           | image_tag: widths: '200, 400, 600, 800,1000', sizes: '(max-width: 768px) 400px, 50vw', class: 'flex-bg-image'
         }}
       {% else %}

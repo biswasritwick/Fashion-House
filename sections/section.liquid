@@ -67,12 +67,17 @@
   style="min-height:{{ section.settings.min_height }};"
 >
   {%- if section.settings.background_type == 'image' -%}
+        {% if section.settings.background_image.alt != blank %}
+          {%- assign image_alt = section.settings.background_image.alt -%}
+          {%- else -%}
+          {%- assign image_alt = 'image banner' -%}
+        {% endif %}
     {%- if section.settings.enable_fixed_background == false -%}
       <div class="flex-media-wrapper">
         {% if section.settings.background_image != blank %}
           {{
             section.settings.background_image
-            | image_url: width: section.settings.background_image.width
+            | image_url: width: section.settings.background_image.width,alt:image_alt
             | image_tag: widths: '200, 400, 600, 800,1000, 1200, 1440', sizes: '(max-width: 768px) 640px, 100vw', class: 'flex-bg-image'
           }}
         {% else %}
@@ -493,7 +498,7 @@
         { "label": "t:sections.section.settings.background_position.options.left-top", "value": "left top" },
         { "label": "t:sections.section.settings.background_position.options.center-top", "value": "center top" },
         { "label": "t:sections.section.settings.background_position.options.right-top", "value": "right top" },
-        { "label": "t:sections.section.settings.background_position.options.left -center", "value": "left center" },
+        { "label": "left-center", "value": "left center" },
         { "label": "t:sections.section.settings.background_position.options.center-center", "value": "center center" },
         { "label": "t:sections.section.settings.background_position.options.right-center", "value": "right center" },
         { "label": "t:sections.section.settings.background_position.options.left-bottom", "value": "left bottom" },
@@ -613,7 +618,7 @@
       "category": "General"
     },
     {
-      "name": "t:new_section.presets.focal_banner",
+      "name": "focal_banner",
       "category": "General",
       "settings": {
         "min_height": "0px",

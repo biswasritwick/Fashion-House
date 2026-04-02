@@ -14,10 +14,10 @@ let darkToggle = document.querySelector("#dark_toggle");
 // Add event listener for toggle switch
 if (darkToggle) {
   darkToggle.addEventListener("click", () => {
-    let checked = darkToggle.getAttribute("aria-checked") === "true";
+    let checked = darkToggle.getAttribute("aria-pressed") === "true";
 
-    // Toggle aria-checked value
-    darkToggle.setAttribute("aria-checked", !checked);
+    // Toggle aria-pressed value
+    darkToggle.setAttribute("aria-pressed", !checked);
 
     // Toggle dark mode class
     document.body.classList.toggle("dark__mode");
