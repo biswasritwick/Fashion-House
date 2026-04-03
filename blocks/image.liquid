@@ -122,7 +122,16 @@
   >
     {% if block.settings.image != blank %}
       <figure class="base-image-block__figure">
-        {{ block.settings.image | image_url: width: block.settings.image.width | image_tag: widths: '160, 200, 400, 600, 800', sizes: '(max-width: 540px) 240px, (max-width: 768px) 300px, 33vw', loading: 'lazy' }}
+        {{
+          block.settings.image
+          | image_url: width: block.settings.image.width
+          | image_tag: alt: block.settings.image_alt
+          | default: block.settings.image.alt
+          | default: shop.name,
+            widths: '160, 200, 400, 600, 800',
+            sizes: '(max-width: 540px) 240px, (max-width: 768px) 300px, 33vw',
+            loading: 'lazy'
+        }}
       </figure>
     {% else %}
       {{ 'product-1' | placeholder_svg_tag: 'placeholder-main' }}
@@ -139,7 +148,16 @@
         data-animation-delay="{{ block.settings.animation_delay }}"
       {% endif %}
     >
-      {{ block.settings.image | image_url: width: block.settings.image.width | image_tag: widths: '160, 200, 400, 600, 800', sizes: '(max-width: 540px) 240px, (max-width: 768px) 300px, 33vw', loading: 'lazy' }}
+      {{
+        block.settings.image
+        | image_url: width: 800
+        | image_tag: alt: block.settings.image_alt
+        | default: block.settings.image.alt
+        | default: shop.name,
+          widths: '160, 240, 320, 480, 640, 800',
+          sizes: '(max-width: 540px) 240px, (max-width: 768px) 300px, 33vw',
+          loading: 'lazy'
+      }}
     </figure>
   {% else %}
     {{ 'product-1' | placeholder_svg_tag: 'placeholder-main' }}
@@ -166,6 +184,13 @@
       "id": "link_href",
       "label": "t:blocks.image.settings.link_href.label",
       "visible_if": "{{ block.settings.enable_href == true }}"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image Alt Text",
+      "default": "image",
+      "info": "Describe the image for SEO and accessibility"
     },
     {
       "type": "select",
@@ -292,7 +317,7 @@
         { "value": "cover", "label": "t:blocks.image.settings.object_fit.options.cover" },
         { "value": "contain", "label": "t:blocks.image.settings.object_fit.options.contain" },
         { "value": "fill", "label": "t:blocks.image.settings.object_fit.options.fill" },
-        { "value": "scale-down", "label": "t:blocks.image.settings.object_fit.options.scale-down" }
+        { "value": "scale-down", "label": "scale-down" }
       ]
     },
     {

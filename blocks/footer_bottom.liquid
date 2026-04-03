@@ -28,32 +28,45 @@
 
                       {% render 'icon-arrow-down', class: 'w-4 h-4' %}
                     </button>
-
                     <ul
                       id="FooterCountryList"
                       role="list"
                       class="disclosure__list select absolute left-0 bottom-[4rem] px-3 py-2 w-full overflow-auto max-h-[200px] translate-y-3 border"
                       hidden
+                      data-countries="{{ localization.available_countries | json }}"
                     >
-                      {% for country in localization.available_countries %}
-                        <li class="disclosure__item" tabindex="-1">
-                          <a
-                            href="#"
-                            class="text-[14px] flex items-baseline"
-                            {% if country.iso_code == localization.country.iso_code %}
-                              aria-current="true"
-                            {% endif %}
-                            data-value="{{ country.iso_code }}"
-                          >
-                            {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
-                            {{- country.currency.iso_code -}}
-                            {{- country.currency.symbol -}}
-                            )
-                          </a>
-                        </li>
-                      {% endfor %}
+                      {% comment %}
+                        {% for country in localization.available_countries %}
+                          <li class="disclosure__item" tabindex="-1">
+                            <a
+                              href="#"
+                              class="text-[14px] flex items-baseline"
+                              {% if country.iso_code == localization.country.iso_code %}
+                                aria-current="true"
+                              {% endif %}
+                              data-value="{{ country.iso_code }}"
+                            >
+                              {{ country | image_url: width: 16 | image_tag: loading: 'lazy' }} - {{ country.name }} (
+                              {{- country.currency.iso_code -}}
+                              {{- country.currency.symbol -}}
+                              )
+                            </a>
+                          </li>
+                        {% endfor %}
+                      {% endcomment %}
                     </ul>
-
+                    <script type="application/json" id="CountryData">
+                      [
+                      {% for country in localization.available_countries %}
+                      {
+                      "code": "{{ country.iso_code }}",
+                      "name": "{{ country.name }}",
+                      "currency": "{{ country.currency.iso_code }} {{ country.currency.symbol }}",
+                      "flag": "{{ country | image_url: width: 16 }}"
+                      }{% unless forloop.last %},{% endunless %}
+                      {% endfor %}
+                      ]
+                    </script>
                     <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
                   </div>
                 {% endform %}
@@ -150,3 +163,67 @@
   ]
 }
 {% endschema %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const button = document.querySelector('[aria-controls="FooterCountryList"]');
+  const list = document.querySelector('#FooterCountryList');
+  const input = document.querySelector('input[name="country_code"]');
+  const form = document.querySelector('#local_countries_footer');
+  const data = document.getElementById('CountryData');
+
+  if (!button || !list || !data) return;
+
+  // Toggle dropdown
+  button.addEventListener("click", function () {
+    const expanded = button.getAttribute("aria-expanded") === "true";
+
+    button.setAttribute("aria-expanded", !expanded);
+    list.hidden = expanded;
+
+    // Render countries only first time
+    if (list.children.length === 0) {
+
+      const countries = JSON.parse(data.textContent);
+
+      countries.forEach(country => {
+
+        const li = document.createElement("li");
+        li.className = "disclosure__item";
+
+        li.innerHTML = `
+          <a href="#"
+             class="text-[14px] flex items-baseline"
+             data-value="${country.code}">
+             <img src="${country.flag}" width="16" height="16" />
+             ${country.name} (${country.currency})
+          </a>
+        `;
+
+        list.appendChild(li);
+      });
+
+    }
+
+  });
+
+  // Select country
+  list.addEventListener("click", function(e) {
+
+    const link = e.target.closest("a");
+
+    if (!link) return;
+
+    e.preventDefault();
+
+    const value = link.dataset.value;
+
+    input.value = value;
+
+    form.submit();
+
+  });
+
+});
+</script>
