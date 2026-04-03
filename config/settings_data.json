@@ -9,27 +9,38 @@
  */
 {
   "current": {
-    "logo_header": "shopify://shop_images/style_couture_white.svg",
+    "logo_header": "shopify://shop_images/botanica-logo.png",
     "container": "full_width",
-    "theme_style": "style1",
+    "theme_style": "style2",
     "type_header_font": "cormorant_n4",
-    "page_title_font_size": 160,
+    "page_title_font_size": 292,
     "section_title_font_size": 72,
-    "heading_font_size": 36,
-    "sub_heading_font_size": 28,
-    "type_body_font": "maven_pro_n4",
+    "heading_font_size": 64,
+    "sub_heading_font_size": 40,
+    "type_body_font": "open_sans_n4",
     "color_scheme": "background-1",
     "search_only": "product_page_article",
     "enable_page_transition": false,
     "loader_opacity": 1,
-    "favicon": "shopify://shop_images/fashionwear-fav-icon.png",
+    "favicon": "shopify://shop_images/fav-icon.png",
     "variant_pills_border_thickness": 2,
-    "sale_badge_color": "#27272A",
+    "share_image": "shopify://shop_images/geometric-glass-city-architecture.jpg",
+    "sale_badge_color": "#042F2E",
     "product_card_style": "slider",
     "enable_swatch": true,
     "enable_product_range": false,
+    "product_title_font_size": 40,
+    "heading_scale": 100,
+    "primary_theme_color": "#E20000",
+    "color_button": "#E20000",
+    "color_button_text": "#FFFFFF",
+    "color_button_two": "#403B3A",
+    "color_button_two_text": "#403B3A",
+    "button_background_color": "#d3e6e6",
+    "border_thickness": 1,
+    "corner_radius": 50,
     "sections": {
-      "main-modal": {
+     "main-modal": {
         "type": "main-modal",
         "blocks": {
           "modal_wraper": {
@@ -38,78 +49,80 @@
             "settings": {
               "content_width": "block",
               "flex_direction": "column",
-              "gap": 24
+              "gap": 40,
+              "enable_padding": true,
+              "padding_top": 20,
+              "padding_bottom": 20,
+              "padding_right": 20,
+              "padding_left": 20,
+              "background_type": "image",
+              "background_image": "shopify://shop_images/modal_image.png",
+              "enable_overlay": true,
+              "overlay_opacity": 0.5,
+              "overlay_gradient": "linear-gradient(to top, #000000, transparent)",
+              "custom_css": ">.flex-media-wrapper>img{bottom:-50%; position:absolute;} .flex-overlay{ height: 50%;top: 50%; }"
             },
             "blocks": {
-              "modal_image": {
-                "type": "image",
-                "name": "Modal Image",
+              "heading": {
+                "type": "text",
+                "name": "Modal Heading",
                 "settings": {
-                  "image": "shopify://shop_images/newsletter.jpg",
-                  "width":"100%"
+                  "text": "<p>Sign Up and Save 10% on your first order</p>",
+                  "text_alignment": "center",
+                  "max_width": 70,
+                  "font_family": "var(--header-font-family)",
+                  "font_size":"var(--h5-font-size)"
                 }
               },
-              "modal_wraper": {
-                "type": "group",
+              "modal_form": {
+                "type": "form",
                 "settings": {
-                  "content_width": "block",
+                  "form_type": "customer",
+                  "button": "text",
+                  "separet_btn": true,
+                  "button_text": "Subscribe",
+                  "form_header_enabled": false,
+                  "input_border_color": "#b6c1b6",
+                  "input_text_color":"#042f2e",
+                  "font_weight": 600
+                }
+              },
+              "wraper": {
+                "type": "group",
+                "name": "social menu",
+                "settings": {
                   "flex_direction": "column",
-                  "gap": 8,
-                  "enable_padding": true,
-                  "padding_bottom": 24,
-                  "padding_left": 20,
-                  "padding_right": 20
+                  "gap": 16
                 },
                 "blocks": {
-                  "heading": {
+                  "social-title": {
                     "type": "text",
                     "name": "Modal Heading",
                     "settings": {
-                      "text": "<h6>Sign Up and save</h6>",
+                      "text": "<p>Follow Us Now</p>",
+                      "text_color": "#FFFFFF",
                       "text_alignment": "center",
-                      "max_width": 70,
-                      "font_family": "var(--header-font-family)",
-                      "font_size": "var(--h6-font-size)",
-                      "text_color": "#27272A"
+                      "font_weight": 600
                     }
                   },
-                  "description": {
-                    "type": "text",
-                    "name": "Modal Description",
+                  "social": {
+                    "type": "social-menu",
+                    "name": "social menu",
                     "settings": {
-                      "text": "<p>Entice customers to sign up for your mailing list with discounts or exclusive offers.</p>",
-                      "text_alignment": "center",
-                      "max_width": 70,
-                      "font_family": "var(--body-font-family)",
-                      "font_size": "var(--p-font-size)",
-                      "text_color": "#27272A"
-                    }
-                  },
-                  "modal_form": {
-                    "type": "form",
-                    "settings": {
-                      "form_type": "customer",
-                      "button": "button",
-                      "separet_btn": true,
-                      "button_text": "Subscribe",
-                      "form_header_enabled": false,
-                      "input_border_color": "#b6c1b6",
-                      "input_text_color": "#27272A",
-                      "font_weight": 600,
-                      "input_focus_color":"#27272A"
+                      "gap": 40
                     }
                   }
                 },
                 "block_order": [
-                  "heading",
-                  "description",
-                  "modal_form"
+                  "social-title",
+                  "social"
                 ]
               }
             },
             "block_order": [
-              "modal_image",
-              "modal_wraper"
+              "heading",
+              "modal_form",
+              "wraper"
             ]
           }
         },
@@ -118,7 +131,10 @@
         ],
         "settings": {
           "enable_modal": true,
+          "image": "shopify://shop_images/modal_image.png",
+          "wave_image": "shopify://shop_images/hero-wave.png",
           "modal_bg": "#042f2e",
+          "theme_value":"style_1",
           "modal_content_color": "#042f2e",
           "modal_icon_color": "#ffffff",
           "overlay_color": "#000000",
@@ -136,21 +152,21 @@
         "settings": {
           "empty_cart_title": "Your cart is empty",
           "banner_button_text": "Add Item",
-          "cart_bg": "#27272A",
-          "cart_border": "#fff",
+          "cart_bg": "#042f2e",
+          "cart_border": "#b6c1b6",
           "cart_content_color": "#ffffff",
-          "cart_total_bg": "#525252",
+          "cart_total_bg": "#042f2e",
           "cart_total_content": "#ffffff",
-          "cart_scrollbar_bg": "#fff",
+          "cart_scrollbar_bg": "#748554",
           "enable_border": true
         }
       },
       "quickview": {
         "type": "quickview",
         "settings": {
-          "bg_color": "#27272A",
-          "content_color": "#fff",
-          "hover_color": "#fff"
+          "bg_color": "#042f2e",
+          "content_color": "#ffffff",
+          "hover_color": "#f7fee7"
         }
       }
     },
@@ -158,20 +174,20 @@
     "color_schemes": {
       "background-1": {
         "settings": {
-          "color_header": "#27272A",
-          "color_body_text": "#27272A",
+          "color_header": "#042f2e",
+          "color_body_text": "#042f2e",
           "color_error_text": "#c2261b",
-          "body_background": "#fff",
+          "body_background": "#f7fee7",
           "background_gradient": "",
-          "primary_theme_color": "#27272A",
-          "secondary_theme_color": "#414145",
-          "primary_button": "#27272A",
-          "primary_button_text": "#fff",
-          "primary_button_hover": "#27272A",
-          "secondary_button": "#FFF0E1",
-          "secondary_button_hover": "#ffe1c2",
-          "secondary_button_text": "#27272A",
-          "color_text_field_text": "#27272A",
+          "primary_theme_color": "#042f2e",
+          "secondary_theme_color": "#95af5f",
+          "primary_button": "#c3ff5c",
+          "primary_button_text": "#042f2e",
+          "primary_button_hover": "#a0d448",
+          "secondary_button": "#c3ff5c",
+          "secondary_button_hover": "#a0d448",
+          "secondary_button_text": "#042f2e",
+          "color_text_field_text": "#042f2e",
           "color_text_field_border": "#b6c1b6",
           "global_border_color": "#b6c1b6"
         }
