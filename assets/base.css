@@ -1678,7 +1678,7 @@ button.button__main,
 	z-index: 2;
 }
 
-.button__main .btn-text{
+.button__main .btn-text {
 	color: var(--primary-btn-text);
 }
 
@@ -1848,8 +1848,13 @@ body.dark__mode .btn-secondary {
 	stroke: var(--secondary-btn-text) !important;
 }
 
+
 .menu_btn {
 	border-radius: var(--button-radius);
+
+	&>h2 {
+		font-size: 32px !important;
+	}
 }
 
 .menu-link .link_text {
@@ -2423,9 +2428,11 @@ body.dark__mode .focal-after {
 	opacity: 0;
 	transition: 0.3s ease;
 }
+
 body.dark__mode .radio_input.color-input:after {
 	background-color: var(--global-font-color);
 }
+
 .radio_input.color-input:has(input:checked):after {
 	transform: translateX(-50%) translateY(0px);
 	opacity: 1;
@@ -3490,6 +3497,7 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 	/* color: var(--body-background) !important; */
 	color: var(--global-font-color) !important;
 }
+
 .product-variant-option label,
 .product-variant-option label {
 	background: transparent !important;
@@ -3509,10 +3517,10 @@ body.dark__mode .single-product-purchase .btn-outline:hover {
 	color: var(--variantTextColor) !important;
 }
 
-.global-style2 .product-variant-option:not(.product-color) input:checked ~ label{
-   /* border-color: var(--theme-secondary-color) !important;
+.global-style2 .product-variant-option:not(.product-color) input:checked~label {
+	/* border-color: var(--theme-secondary-color) !important;
    background: var(--theme-secondary-color) !important; */
-   	background: var(--theme-primary-color) !important;
+	background: var(--theme-primary-color) !important;
 	border-color: var(--global-font-color) !important;
 	color: var(--body-background) !important;
 }
@@ -3877,9 +3885,9 @@ collection-sort select {
 }
 
 @media screen and (max-width: 480px) {
-	.card-box {
+	/* .card-box {
 		padding-inline: 0rem;
-	}
+	} */
 }
 
 .blog_sticky_active .home_blog_left {
@@ -5239,10 +5247,12 @@ buy-buttons .loader-main {
 	top: 0;
 	bottom: 0;
 }
+
 .buy-buttons .button-wrap .product-buy:hover .btn-bg {
 	background-color: var(--theme-secondary-color) !important;
 
 }
+
 .buy-buttons .button-wrap .product-buy .btn-text {
 	z-index: 999;
 	position: absolute;

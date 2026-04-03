@@ -7,11 +7,13 @@
 {% endcapture %}
 
 {%- style -%}
-  .product-badge,.product-badge > *{
-    font-size:16px;
+  .product-badge,
+  .product-badge > * {
+    font-size: 16px;
   }
-  .global-style1 .product-badge,.product-badge > *{
-    font-weight:400 !important;
+  .global-style1 .product-badge,
+  .product-badge > * {
+    font-weight: 400 !important;
   }
 {%- endstyle -%}
 
@@ -84,7 +86,7 @@
                   {{
                     image
                     | image_url: width: image.width
-                    | image_tag: widths: '160, 200, 400, 600, 800', sizes: '(max-width: 540px) 200px, (max-width: 768px) 300px, 20vw', loading: 'lazy', class: 'relative w-full h-full object-cover bg-[#ECECEC]'                                                             
+                    | image_tag: widths: '160, 200, 400, 600, 800,980', sizes: '(max-width: 540px) 200px, (max-width: 768px) 300px, 20vw', loading: 'lazy', class: 'relative w-full h-full object-cover bg-[#ECECEC]'                                                             
                   }}
                   {% if forloop.first %}
                     <div
