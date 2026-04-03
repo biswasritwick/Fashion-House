@@ -77,12 +77,14 @@
         {% if section.settings.background_image != blank %}
           {{
             section.settings.background_image
-            | image_url: width: section.settings.background_image.width, alt: image_alt
+            | image_url: width: section.settings.background_image.width
             | image_tag:
-              loading: 'eager',
+              alt: image_alt,
+              loading: 'lazy',
               fetchpriority: 'high',
+              decoding: 'async',
               widths: '320, 480, 640, 768, 1024, 1280, 1600',
-              sizes: '(max-width: 768px) 100vw,(max-width: 1200px) 100vw, 100vw',
+              sizes: ' 100vw',
               class: 'flex-bg-image'
           }}
         {% else %}

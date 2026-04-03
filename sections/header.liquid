@@ -49,7 +49,7 @@
   }
 
   .mobile_menu_footer{
-     background: var(--header-accent);
+     background: transparent;
   }
 
   .nav__menu ul > li:hover,
@@ -764,12 +764,14 @@
         <button
           type="button"
           aria-label="Navigation Menu"
-          class="cursor-pointer menu_btn border xl:px-4 px-2 xl:py-1 py-2 flex items-center gap-2 aria-hidden"
+          class="cursor-pointer menu_btn border  xl:px-4 px-2 xl:py-1 py-2 flex items-center gap-2 aria-hidden"
           id="nav_mobile_btn"
           aria-controls="nav_link_list"
         >
           {% render 'icon-menu', class: 'w-5 h-5 duration-200 ease-in-out stroke' %}
-          <h2 class="xl:inline-block hidden h4 !text-[1.25rem] lg:!text-[2rem]">{{ 'header.menu' | t }}</h2>
+          <h2 class="xl:inline-block hidden h4 ">
+            {{ 'header.menu' | t }}
+          </h2>
         </button>
         {% if settings.enable_dark_mode_toggle == true %}
           {% render 'dark-toggle' %}

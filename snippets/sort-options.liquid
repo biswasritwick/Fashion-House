@@ -22,7 +22,7 @@
   {% render 'loader' %}
   <div class="relative">
     {% render 'icon-chevron-right', class: 'rotate-90 absolute right-[15px] top-0 h-full w-[8px] stroke pointer-events-none' %}
-  <select id="{{ section.id }}-sort-by" class="sort-by pl-2 !pr-12 py-3" style="padding-right: 40px !important;">
+  <select id="{{ section.id }}-sort-by" class="sort-by pl-2 !pr-12 py-3" >
     {% for option in collection.sort_options %}
       <option
         value="{{ option.value }}"

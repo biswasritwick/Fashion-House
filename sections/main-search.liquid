@@ -79,22 +79,24 @@
           <div class="{% if search.results_count == 0 %}flex{% else %}hidden{% endif %} flex-col items-center gap-[15px] my-[40px] empty_results">
             {% render 'icon-empty-search', class: 'w-[80px] h-auto stroke' %}
             <h3 class="leading-none font-medium !text-[30px] sm:!text-[40px]">{{ 'main-search.not_found' | t }}</h3>
-            <p class="text-center !text-lg">
+            <p class="search__results text-center !text-lg">
               {{ 'main-search.search_term' | t }}
               <span class="search__terms">"{{ search.terms }}"</span>
             </p>
           </div>
 
-          <div class="active__search-wrapper {% if search.results_count == 0 %}hidden{% endif %}">
+          <div class="active__search-wrapper">
             <div class="flex justify-center my-[30px]">
-              <h5 class="!text-[20px] sm:!text-[24px]">
-                {{ search.results.size }}
+              <h5 class="search__results !text-[20px] sm:!text-[24px]">
+                <span class="search__items-size">
+                  {{ search.results.size }}
+                </span>
                 {{ 'main-search.results' | t }}
-                <span>"{{ search.terms }}"</span>
+                <span class="search__terms">"{{ search.terms }}"</span>
               </h5>
             </div>
 
-            <div class="{% if search.results_count == 0 %}flex{% else %}hidden{% endif %} flex-col items-center gap-[15px] my-[40px]">
+            <div class="{% if search.results_count == 0 %}flex{% else %}hidden{% endif %} flex-col items-center gap-[15px] my-[40px] empty_results">
               {% render 'icon-empty-search', class: 'w-[80px] h-auto stroke' %}
               <h3 class="leading-none font-medium !text-[30px] sm:!text-[40px]">{{ 'main-search.not_found' | t }}</h3>
               <p class="text-center !text-lg">

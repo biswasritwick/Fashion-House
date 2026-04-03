@@ -26,7 +26,7 @@
             </span>
           {% elsif product.available != true %}
             <span
-              class="product-badge font-semibold px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
+              class="product-badge font-normal px-[0.5rem] py-[6px] absolute duration-150 ease-in-out text-sm uppercase"
               style="{{ settings.badge_position }}:10px;"
             >
               Sold Out
@@ -49,7 +49,14 @@
           <div class="variant_slide absolute left-0 top-0 w-full h-full flex items-center justify-center z-30"></div>
         </a>
       </figure>
-      
+        <button
+    type="button"
+    data-handle="{{ product.handle }}"
+    aria-controls="quickView"
+    class="absolute right-3 top-3 z-[99] quick_view_btn drop-shadow-md hover:drop-shadow-md"
+  >
+    {% render 'icon-quickview', class: 'w-12 h-12' %}
+  </button>
     </div>
     <div
       class="product-item-content z-50 absolute  bottom-0 left-0 w-full min-h-[155px] flex items-center p-5"

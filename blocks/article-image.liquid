@@ -11,57 +11,57 @@
 {%- endif -%}
 
 {%- style -%}
-    #{{ block.id }}.article-image-figure {
-      width: {{ width }};
-      height: {{ height }}px;
-      margin: 0;
-      overflow: hidden;
-      background: #f6f6f6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 10px rgba(60,60,60,0.04);
-      position: relative;
-    }
-    #{{ block.id }} .article-image {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: {{ block.settings.object_postion }};
-      transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+   #{{ block.id }}.article-image-figure {
+     width: {{ width }};
+     height: {{ height }}px;
+     margin: 0;
+     overflow: hidden;
+     background: #f6f6f6;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     box-shadow: 0 2px 10px rgba(60,60,60,0.04);
+     position: relative;
+   }
+   #{{ block.id }} .article-image {
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     object-position: {{ block.settings.object_postion }};
+     transition: transform 0.3s cubic-bezier(.4,0,.2,1);
 
-      display: block;
-    }
+     display: block;
+   }
 
-    #{{ block.id }},
-    #{{ block.id }} img{
-      transition:.7s ease;
-    }
+   #{{ block.id }},
+   #{{ block.id }} img{
+     transition:.7s ease;
+   }
 
-    {%- if block.settings.hover_effect == "zoom" -%}
-     #{{ block.id }}:hover img {
-      transform: scale(1.05);
-      }  
-    {%- elsif block.settings.hover_effect == "grayscale" -%}
-       #{{ block.id }}:hover {
-       filter:grayscale(100%);
-      }
-      {% elsif block.settings.hover_effect == "round" %}
-    #{{ block.id }}:hover {
-      border-radius: 80px;
-      }
-   {%- endif -%}
+   {%- if block.settings.hover_effect == "zoom" -%}
+    #{{ block.id }}:hover img {
+     transform: scale(1.05);
+     }
+   {%- elsif block.settings.hover_effect == "grayscale" -%}
+      #{{ block.id }}:hover {
+      filter:grayscale(100%);
+     }
+     {% elsif block.settings.hover_effect == "round" %}
+   #{{ block.id }}:hover {
+     border-radius: 80px;
+     }
+  {%- endif -%}
 
 
-    #{{ block.id }} .placeholder-background {
-      width: 100%;
-      height: 100%;
-      background: #ececec;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+   #{{ block.id }} .placeholder-background {
+     width: 100%;
+     height: 100%;
+     background: #ececec;
+     border-radius: 14px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+   }
 {%- endstyle -%}
 
 <figure id="{{ block.id }}" class="article-image-figure">
@@ -72,10 +72,22 @@
       aria-label="{{ article.title }}"
       style="width: 100%; height: 100%; display: block;"
     >
+      {% comment %}
+        {{
+          article.image
+          | image_url: width: article.image.width, height: article.image.height, crop: 'center'
+          | image_tag: loading: 'lazy', class: 'article-image'
+        }}
+      {% endcomment %}
       {{
         article.image
         | image_url: width: article.image.width, height: article.image.height, crop: 'center'
-        | image_tag: loading: 'lazy', class: 'article-image'
+        | image_tag:
+          class: 'article-image',
+          loading: 'lazy',
+          decoding: 'async',
+          widths: '320, 480, 640, 800',
+          sizes: '(max-width: 768px) 100vw, 480px'
       }}
     </a>
   {% else %}

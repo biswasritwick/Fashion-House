@@ -77,6 +77,13 @@
     #{{ block.id }} .product-title > *{
       font-size:30px !important;
     }
+    #{{ block.id }}.product-item-content{
+      {%- if block.settings.background_color == true -%}
+        max-height: 100px;
+        min-height: 100px;
+
+      {%- endif -%}
+    }
    }
     @media only screen and (max-width: 768px){
     #{{ block.id }} .product-title,

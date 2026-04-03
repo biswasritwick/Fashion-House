@@ -24,16 +24,13 @@
         "width": "container-fluid",
         "display_condition": "grid",
         "columns_number": 2,
-        "gapX": 0,
+        "enable_margin": true,
+        "margin_bottom": 80,
+        "gapY": 120,
         "enable_padding": true,
         "padding_left": 20,
         "padding_right": 20,
-        "enable_margin":true,
-        "margin_bottom":80,
-        "border_width":1,
-        "border_color":"#737373",
-        "border_style":"solid",
-        "custom_css": "@media only screen and (max-width: 1024px){ > .section__inner > .flex-content{ gap: 20px !important; margin-bottom:40px !important; } }"
+        "custom_css": "@media only screen and (max-width: 1024px){ >.container>.flex-content{ gap: 20px 20px !important; } }"
       },
       "blocks": {
         "form_wraper": {
@@ -46,14 +43,7 @@
             "tablet_block_columns": 2,
             "content_width": "block",
             "width": "block",
-            "enable_padding":true,
-            "padding_top":40,
-            "padding_bottom":40,
-            "padding_right":60,
-            "border_width":1,
-            "border_color":"#737373",
-            "border_sides":"right",
-            "custom_css": "@media screen and (max-width: 1024px) {  >.flex-content{ border-right:none !important; padding-right:0px !important; }"
+            "custom_css": "@media screen and (max-width: 1024px) {  >.flex-content{ padding:0 !important; } "
           },
           "blocks": {
             "content": {
@@ -65,8 +55,7 @@
                 "input_focus_color": "#042F2E",
                 "input_text_color":"#042F2E",
                 "form_header_description": "<p>We're here to assist you! Whether you have a question about our products, need help with an order, or just want to say hello, we value your communication.</P>",
-                "enable_dark_mode":true,
-                "font_weight": 500
+                "enable_dark_mode":true
               },
               "blocks": {
                 "input_1": {
@@ -75,7 +64,7 @@
                   "settings": {
                     "label": "Name",
                     "input_type": "text",
-                    "placeholder": "Your Name"
+                    "placeholder": "Full Name"
                   }
                 },
                 "input_2": {
@@ -84,7 +73,7 @@
                   "settings": {
                     "label": "Email",
                     "input_type": "email",
-                    "placeholder": "Email Address"
+                    "placeholder": "Email"
                   }
                 },
                 "input_3": {
@@ -93,7 +82,7 @@
                   "settings": {
                     "label": "Phone No.",
                     "input_type": "tel",
-                    "placeholder": "Phone Number"
+                    "placeholder": "Phone No."
                   }
                 },
                 "input_4": {
@@ -128,12 +117,7 @@
             "content_width": "block",
             "width": "block",
             "flex_direction": "column",
-            "justify_content":"flex-start",
-            "enable_padding":true,
-             "padding_top":0,
-            "padding_bottom":40,
-             "padding_left":0,
-            "custom_css": "@media screen and (max-width: 1024px) { > .flex-content{ padding-left:0px !important; } }"
+            "custom_css": "@media screen and (max-width: 1024px) { padding-top:40px; } @media screen and (max-width: 640px) { padding-top:10px; }"
           },
           "blocks": {
             "map": {
@@ -147,30 +131,23 @@
               "name": "Details",
               "settings": {
                 "flex_direction": "column",
-                "align_items":"flex-start",
-                "enable_padding":true,
-                "padding_left":20,
-                "padding_right":20
+                "content_width":"block"
               },
               "blocks": {
                 "title": {
                   "type": "text",
                   "name": "Title",
                   "settings": {
-                    "font_size": "var(--h4-font-size)",
+                    "font_size": "var(--h5-font-size)",
                     "font_family": "var(--header-font-family)",
-                    "text": "<h4>Visit Our Store</h4>",
-                    "font_weight": 500
+                    "text": "<h4>Visit Our Store</h4>"
                   }
                 },
-                "data_wrapper": {
+                "deta_wraper": {
                   "type": "group",
                   "name": "Details",
                   "settings": {
-                    "flex_direction": "row",
-                    "enable_tablet_settings":true,
-                    "tablet_flex_direction":"column",
-                    "tablet_align_items":"flex-start"
+                    "flex_direction": "row"
                   },
                   "blocks": {
                     "details1": {
@@ -191,9 +168,8 @@
                             "btn_link": "http://maps.google.com/?q=915 Heath Dr, Montgomery, AL 36108",
                             "hover_effect": false,
                             "has_btn_icon": true,
-                            "btn_icon": "shopify://shop_images/Default.svg",
-                            "enable_dark_mode":true,
-                            "font_weight": 400
+                            "btn_icon": "shopify://shop_images/location.svg",
+                            "enable_dark_mode":true
                           }
                         },
                         "location_button2": {
@@ -206,9 +182,7 @@
                             "hover_effect": false,
                             "has_btn_icon": true,
                             "btn_icon": "shopify://shop_images/Call.svg",
-                            "enable_dark_mode":true,
-                            "font_weight": 400
-
+                            "enable_dark_mode":true
                           }
                         }
                       },
@@ -221,6 +195,7 @@
                       "type": "group",
                       "name": "Details",
                       "settings": {
+                        "content_width":"block",
                         "flex_direction": "column",
                         "gap": 8
                       },
@@ -254,7 +229,7 @@
               },
               "block_order": [
                 "title",
-                "data_wrapper"
+                "deta_wraper"
               ]
             }
           },

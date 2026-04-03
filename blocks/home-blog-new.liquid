@@ -119,7 +119,7 @@
       <div class="relative {% if block.settings.slider_or_grid == 'grid' %}product-grid-view-inner{% endif %}">
         {% assign item_number = block.settings.post_row_limit | plus: 0 %}
         {% if block.settings.slider_or_grid == 'grid' %}
-          <div class="card-box md:!pl-14 md:pr-14 pr-5 pl-5 {% if block.settings.post_row_limit <= 2 %} w-full 2xl:col-span-6 xl:col-span-7 col-span-12 {% else %} col-span-12 {% endif %} sm:grid flex flex-col gap-5 {% if item_number == 1 %}grid-cols-2 {% elsif item_number == 2 %}sm:grid-cols-2 grid-cols-1 mx-0 {%elsif item_number == 3 %} lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mx-0 {% endif %}">
+          <div class="card-box md:!pl-14 md:pr-14 !pr-5 !pl-5 {% if block.settings.post_row_limit <= 2 %} w-full 2xl:col-span-6 xl:col-span-7 col-span-12 {% else %} col-span-12 {% endif %} sm:grid flex flex-col gap-5 {% if item_number == 1 %}grid-cols-2 {% elsif item_number == 2 %}sm:grid-cols-2 grid-cols-1 mx-0 {%elsif item_number == 3 %} lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mx-0 {% endif %}">
             {% paginate blog.articles by block.settings.product_limit %}
               {{ blog_list }}
             {% endpaginate %}

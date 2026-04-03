@@ -275,8 +275,8 @@
           <!-- billing section -->
           <div class="billing_section">
             <div class=" px-0 lg:pt-6 sm:pt-10 pt-3 border-t global_border_color">
-              <div class="px-5 mb-6 pb-6 border-b global_border_color">
-                <div class="{{ section.settings.layout }} mx-auto flex justify-end">
+              <div class="px-5 mb-6 pb-6 border-b global_border_color flex justify-end ">
+                <div class="{{ section.settings.layout }}  flex justify-end">
                   <div class="flex flex-col gap-5 sm:min-w-[420px] justify-between md:w-auto w-full">
                     <div class="discount cart-total-main flex justify-between gap-5">
                       <p class="data font-semibold">Total Cart Price</p>
@@ -330,7 +330,7 @@
                    {% endif %}                 
                 </div>
                 <div class="sm:min-w-[420px] min-w-full flex flex-col sm:items-start items-center">
-                  <h5 class="!text-[26px] lg:mb-4 mb-2 gap-5{% if settings.theme_style == 'style2' %} font-normal h6 {% endif %}">
+                  <h5 class="!text-[26px] lg:mb-4 mb-2 gap-5{% if settings.theme_style == 'style2' %} font-normal h5 {% endif %}">
                     {% if settings.theme_style == 'style1' %}
                       <strong>{{ 'main-cart-body.total' | t }}:</strong>
                     {% else %}

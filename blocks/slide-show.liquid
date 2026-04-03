@@ -97,7 +97,7 @@
   {% if block.settings.enable_container == true %}
     <div class="container">
   {% endif %}
-  {% render 'slide-show', children: children, data: block, class: block.settings.slider_class %}
+  {% render 'slide-show', children: children, data: block, class: block.settings.slider_class  %}
   {% if block.settings.enable_container == true %}
     </div>
   {% endif %}
@@ -414,7 +414,8 @@
     {
       "type": "text",
       "id": "slider_class",
-      "label": "t:blocks.slide-show.settings.slider_class.label"
+      "label": "t:blocks.slide-show.settings.slider_class.label",
+      "default":"testimonial"
     },
     {
       "type": "select",
