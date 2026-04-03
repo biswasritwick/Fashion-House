@@ -1,64 +1,64 @@
 {%- style -%}
-   #{{ section.id }} {
-     {%- if section.settings.background_type == 'color' -%}
-       background-color: {{ section.settings.background_color }};
-     {%- elsif section.settings.background_type == 'gradient' -%}
-       background: {{ section.settings.gradient }};
-     {%- endif -%}
-         {%- if section.settings.enable_fixed_background == true and section.settings.background_type != 'gradient' -%}
-            background-image: url('{{ section.settings.background_image | image_url: width:  section.settings.background_image.width }}');
-            background-attachment: fixed;
-            background-size: cover;
-            background-position: right 100px;
-            background-repeat: no-repeat;
-          {% endif %}
-   }
-
-#{{ section.id }} .swiper_pagi_bottom:has(.swiper-pagination-el){
-  padding-bottom: 80px !important;
-}
-
-#{{ section.id }} .swiper_pagi_bottom:has(.swiper-pagination-lock){
-  padding-bottom: 0px !important;
-}
-
-   #{{ section.id }} .section__inner{
-    position:relative;
-   }
-
-   #{{ section.id }} img{
-    object-fit:{{ section.settings.background_fit }};
-    object-position:{{ section.settings.background_position }};
-  }
-
-  #{{ section.id }} .flex-content > *{
-    display:{{ section.settings.content_width }};
-    width:{%- if section.settings.content_width == "inline-block" -%}fit-content{% else %}100%{%- endif -%};
-    max-width:100%;
-  }
-  {% if section.settings.enable_tablet_settings == true %}
-  @media (max-width: 1024px) {
-    #{{ section.id }} .flex-content {
-      flex-direction: {{ section.settings.tablet_flex_direction }};
-    }
-  }
-  {% endif %}
-    {% if section.settings.enable_mobile_settings == true %}
-  @media (max-width: 768px) {
-    #{{ section.id }} .flex-content {
-      flex-direction: {{ section.settings.mobile_flex_direction }};
-    }
-  }
-  {% endif %}
-  
-   #{{ section.id }} > .flex-media-wrapper .flex-bg-image{
-      object-fit:{{ section.settings.background_fit }};
-       object-position:{{ section.settings.background_position }};
+     #{{ section.id }} {
+       {%- if section.settings.background_type == 'color' -%}
+         background-color: {{ section.settings.background_color }};
+       {%- elsif section.settings.background_type == 'gradient' -%}
+         background: {{ section.settings.gradient }};
+       {%- endif -%}
+           {%- if section.settings.enable_fixed_background == true and section.settings.background_type != 'gradient' -%}
+              background-image: url('{{ section.settings.background_image | image_url: width:  section.settings.background_image.width }}');
+              background-attachment: fixed;
+              background-size: cover;
+              background-position: right 100px;
+              background-repeat: no-repeat;
+            {% endif %}
      }
 
-   #{{ section.id }}{
-        {{ section.settings.custom_css }}
+  #{{ section.id }} .swiper_pagi_bottom:has(.swiper-pagination-el){
+    padding-bottom: 80px !important;
+  }
+
+  #{{ section.id }} .swiper_pagi_bottom:has(.swiper-pagination-lock){
+    padding-bottom: 0px !important;
+  }
+
+     #{{ section.id }} .section__inner{
+      position:relative;
+     }
+
+     #{{ section.id }} img{
+      object-fit:{{ section.settings.background_fit }};
+      object-position:{{ section.settings.background_position }};
+    }
+
+    #{{ section.id }} .flex-content > *{
+      display:{{ section.settings.content_width }};
+      width:{%- if section.settings.content_width == "inline-block" -%}fit-content{% else %}100%{%- endif -%};
+      max-width:100%;
+    }
+    {% if section.settings.enable_tablet_settings == true %}
+    @media (max-width: 1024px) {
+      #{{ section.id }} .flex-content {
+        flex-direction: {{ section.settings.tablet_flex_direction }};
       }
+    }
+    {% endif %}
+      {% if section.settings.enable_mobile_settings == true %}
+    @media (max-width: 768px) {
+      #{{ section.id }} .flex-content {
+        flex-direction: {{ section.settings.mobile_flex_direction }};
+      }
+    }
+    {% endif %}
+
+     #{{ section.id }} > .flex-media-wrapper .flex-bg-image{
+        object-fit:{{ section.settings.background_fit }};
+         object-position:{{ section.settings.background_position }};
+       }
+
+     #{{ section.id }}{
+          {{ section.settings.custom_css }}
+        }
 {%- endstyle -%}
 
 <section
@@ -67,18 +67,23 @@
   style="min-height:{{ section.settings.min_height }};"
 >
   {%- if section.settings.background_type == 'image' -%}
-        {% if section.settings.background_image.alt != blank %}
-          {%- assign image_alt = section.settings.background_image.alt -%}
-          {%- else -%}
-          {%- assign image_alt = 'image banner' -%}
-        {% endif %}
+    {% if section.settings.background_image.alt != blank %}
+      {%- assign image_alt = section.settings.background_image.alt -%}
+    {%- else -%}
+      {%- assign image_alt = 'image banner' -%}
+    {% endif %}
     {%- if section.settings.enable_fixed_background == false -%}
       <div class="flex-media-wrapper">
         {% if section.settings.background_image != blank %}
           {{
             section.settings.background_image
-            | image_url: width: section.settings.background_image.width,alt:image_alt
-            | image_tag: widths: '200, 400, 600, 800,1000, 1200, 1440', sizes: '(max-width: 768px) 100vw, 100vw', class: 'flex-bg-image'
+            | image_url: width: section.settings.background_image.width, alt: image_alt
+            | image_tag:
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '320, 480, 640, 768, 1024, 1280, 1600',
+              sizes: '(max-width: 768px) 100vw,(max-width: 1200px) 100vw, 100vw',
+              class: 'flex-bg-image'
           }}
         {% else %}
           {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-main' }}
@@ -89,8 +94,15 @@
     <div class="flex-media-wrapper">
       {{
         section.settings.background_video
-        | video_tag: class: 'flex-bg-video', autoplay: true, loop: true, muted: true, controls: false, playsinline: true,width: 1920,
-height: 1080
+        | video_tag:
+          class: 'flex-bg-video',
+          autoplay: true,
+          loop: true,
+          muted: true,
+          controls: false,
+          playsinline: true,
+          width: 1920,
+          height: 1080
       }}
     </div>
   {%- endif -%}
@@ -611,7 +623,7 @@ height: 1080
     { "type": "@app" },
     { "type": "_product-container" },
     { "type": "_collection-container" },
-    {"type": "_collection-banner"}
+    { "type": "_collection-banner" }
   ],
   "presets": [
     {

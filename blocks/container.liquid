@@ -87,7 +87,7 @@
       {% if block.settings.background_image != blank %}
         {% if block.settings.background_image.alt != blank %}
           {%- assign image_alt = block.settings.background_image.alt -%}
-          {%- else -%}
+        {%- else -%}
           {%- assign image_alt = 'image banner' -%}
         {% endif %}
         {% assign image_width = block.settings.background_image.width %}
@@ -97,7 +97,9 @@
           | image_tag: class: 'flex-bg-image', alt: image_alt
           | default: 'iamge banner',
             allow_false: true,
-            widths: '200, 320, 480, 768, 980',
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '320, 480, 640, 768, 1024, 1280, 1600',
             sizes: '(max-width: 768px) 100vw, (max-width: 1024px) 100vw, 100vw'
         }}
       {% else %}
@@ -108,8 +110,15 @@
     <div class="flex-media-wrapper">
       {{
         block.settings.background_video
-        | video_tag: class: 'flex-bg-video', autoplay: true, loop: true, muted: true, controls: false, playsinline: true,width: 1920,
-height: 1080
+        | video_tag:
+          class: 'flex-bg-video',
+          autoplay: true,
+          loop: true,
+          muted: true,
+          controls: false,
+          playsinline: true,
+          width: 1920,
+          height: 1080
       }}
     </div>
   {%- endif -%}
