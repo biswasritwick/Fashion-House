@@ -9,6 +9,9 @@
  */
 {
   "sections": {
+    "breadcrumb":{
+      "type":"breadcrumb"
+    },
     "collection-banner": {
       "type": "section",
       "name": "Collection banner",
@@ -20,9 +23,14 @@
             "flex_direction": "column",
             "align_items": "flex-start",
             "gap": 12,
+            "background_type":"none",
+
             "enable_image": true,
-            "enable_overlay": true,
-            "overlay_opacity": 0.2
+            "enable_overlay": false,
+            "overlay_opacity": 0.2,
+            "custom_image1":"shopify://shop_images/collection-banner-1.jpg",
+            "custom_image2":"shopify://shop_images/collection-banner-2.jpg"
+
           },
           "blocks": {
             "group": {
@@ -34,17 +42,19 @@
                 "enable_padding": true,
                 "padding_left": 20,
                 "padding_right": 20,
-                "width": "block"
+                "width": "block",
+                "content_width":"block"
               },
               "blocks": {
                 "title": {
                   "type": "text",
                   "settings": {
                     "text": "<h2>{{ closest.collection.title }}</h2>",
-                    "font_size": "var(--h3-font-size)",
+                    "font_size": "var(--h2-font-size)",
                     "font_family": "var(--header-font-family)",
-                    "text_color": "#fff",
-                    "text_alignment": "center"
+                    "text_color": "#FFF",
+                    "text_alignment": "center",
+
                   }
                 }
               },
@@ -57,9 +67,7 @@
       "block_order": ["container"],
       "settings": {
         "min_height": "100vh",
-        "width": "container-fluid",
-        "background_type": "image",
-        "background_image": "shopify://shop_images/home-banner.jpg",
+        "width": "container-fluid",      
         "content_width": "block"
       }
     },
@@ -72,9 +80,10 @@
           "settings": {
             "text": "<h2>Shop By Collection</h2>",
             "text_align": "center",
-            "font_size": "var(--h5-font-size)",
-            "font_weight": 400,
-            "font_family": "var(--header-font-family)"
+            "font_size": "var(--h4-font-size)",
+            "font_weight": 500,
+            "font_family": "var(--header-font-family)",
+            "text_color":"#27272A"
           }
         },
         "collection-card": {
@@ -85,7 +94,7 @@
               "type": "collection-card",
               "name": "Collection card",
               "settings": {
-                "collection": "new-accessories",
+                "collection": "bikini",
                 "enable_columns": true
               },
               "blocks": {
@@ -95,7 +104,8 @@
                   "settings": {
                     "collection": "{{ closest.collection }}",
                     "enable_url": true,
-                    "hover_effect": "arch"
+                    "hover_effect": "arch",
+                    "font_size":"var(--h4-font-size)"
                   }
                 }
               },
@@ -105,7 +115,7 @@
               "type": "collection-card",
               "name": "Collection card",
               "settings": {
-                "collection": "work-place-plants",
+                "collection": "lingerie",
                 "enable_columns": true
               },
               "blocks": {
@@ -115,7 +125,9 @@
                   "settings": {
                     "collection": "{{ closest.collection }}",
                     "enable_url": true,
-                    "hover_effect": "arch"
+                    "hover_effect": "arch",
+                    "font_size":"var(--h4-font-size)"
+
                   }
                 }
               },
@@ -125,7 +137,7 @@
               "type": "collection-card",
               "name": "Collection card",
               "settings": {
-                "collection": "house-plants",
+                "collection": "swimwear",
                 "enable_columns": true
               },
               "blocks": {
@@ -135,18 +147,42 @@
                   "settings": {
                     "collection": "{{ closest.collection }}",
                     "enable_url": true,
-                    "hover_effect": "arch"
+                    "hover_effect": "arch",
+                    "font_size":"var(--h4-font-size)"
+
+                  }
+                }
+              },
+              "block_order": ["collection-image"]
+            },
+            "card-4": {
+              "type": "collection-card",
+              "name": "Collection card",
+              "settings": {
+                "collection": "shapewear",
+                "enable_columns": true
+              },
+              "blocks": {
+                "collection-image": {
+                  "type": "collection-image",
+                  "name": "Collection image",
+                  "settings": {
+                    "collection": "{{ closest.collection }}",
+                    "enable_url": true,
+                    "hover_effect": "arch",
+                    "font_size":"var(--h4-font-size)"
+
                   }
                 }
               },
               "block_order": ["collection-image"]
             }
           },
-          "block_order": ["card-1", "card-2", "card-3"],
+          "block_order": ["card-1", "card-2", "card-3", "card-4"],
           "settings": {
-            "slides_per_view": 3,
+            "slides_per_view": 4,
             "slider_loop": false,
-            "show_pagi": false,
+            "show_pagi": true,
             "show_nav": false,
             "autoplay": false,
             "customize_breakpoints": true,
@@ -157,8 +193,9 @@
             "swiper_color": "#c4c4c4",
             "enable_dark_mode": true,
             "defult_btn_style": "style2",
+            "slider_class":"swiper_pagi_bottom",
             "slider_height": "none",
-            "padding_top": 60,
+            "padding_top": 0,
             "padding_left": 20,
             "padding_right": 20,
             "margin_bottom": 60
@@ -173,7 +210,7 @@
         "enable_padding": true,
         "padding_left": 20,
         "padding_right": 20,
-         "custom_css": ">.section__inner .flex-content { border-top: 1px solid #042F2E33 !important; padding-top: 40px !important; margin-top: 40px !important}"
+        "custom_css": ">.section__inner .flex-content { border-top: 1px solid #042F2E33 !important; padding-top: 40px !important; margin-top: 40px !important}"
       }
     },
     "template-collection": {
@@ -182,7 +219,7 @@
         "padding_top": 60,
         "padding_bottom": 60,
         "variant_type": "Size",
-        "sidebar_bg": "#F7FEE7",
+        "sidebar_bg": "#fff",
         "items_page": 12,
         "border_top": true
       },
@@ -215,9 +252,7 @@
                   "type": "product-title",
                   "name": "Product Title",
                   "settings": {
-                    "product": "{{ closest.product }}",
-                    "font_size":"var(--h5-font-size)",
-                    "line_height":1
+                    "product": "{{ closest.product }}"
                   }
                 }
               },
@@ -257,18 +292,8 @@
         }
       }
     },
-
-    "latest-collection": {
+    "Similar": {
       "type": "product-listing",
-      "settings": {
-        "section_title": "<h3>Similar</h3>",
-        "collection": "new-accessories",
-        "layout_style": "slider",
-        "row_limit": 3,
-        "width": "container-fluid",
-        "space_between": 20,
-        "product_limit": 6
-      },
       "blocks": {
         "product-card": {
           "type": "product-card",
@@ -299,8 +324,7 @@
                   "name": "Product Title",
                   "settings": {
                     "product": "{{ closest.product }}",
-                    "font_size":"var(--h5-font-size)",
-                    "line_height":1
+                    "font_size": "var(--h4-font-size)"
                   }
                 }
               },
@@ -310,8 +334,8 @@
               "type": "group",
               "name": "Product Group 2",
               "settings": {
-                "justify_content": "space-between",
                 "width": "block",
+                "justify_content": "space-between",
                 "enable_margin": true,
                 "margin_top": 20
               },
@@ -322,7 +346,7 @@
                   "settings": {
                     "product": "{{ closest.product }}",
                     "enable_selected_option": true,
-                    "selected_option": "Color"
+                    "selected_option": "Size"
                   }
                 },
                 "product-price": {
@@ -338,13 +362,26 @@
           },
           "block_order": ["group1", "group2"]
         }
+      },
+      "settings": {
+        "width": "container-fluid",
+        "section_title": "<h3>Similar</h3>",
+        "collection": "swimwear",
+        "layout_style": "slider",
+        "row_limit": 3,
+        "space_between": 20,
+        "product_limit": 10,
+        "padding_top": 60,
+        "padding_bottom": 0,
+        "customize_breakpoints": true
       }
-    }
+    },
   },
   "order": [
     "collection-banner",
+    "breadcrumb",
     "collection-card",
     "template-collection",
-    "latest-collection"
+    "Similar"
   ]
 }
