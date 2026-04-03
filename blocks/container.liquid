@@ -97,7 +97,7 @@
           | image_tag: class: 'flex-bg-image', alt: image_alt
           | default: 'iamge banner',
             allow_false: true,
-            widths: '200, 320, 480, 768, 1024',
+            widths: '200, 320, 480, 768, 980',
             sizes: '(max-width: 768px) 100vw, (max-width: 1024px) 100vw, 100vw'
         }}
       {% else %}
@@ -108,7 +108,8 @@
     <div class="flex-media-wrapper">
       {{
         block.settings.background_video
-        | video_tag: class: 'flex-bg-video', autoplay: true, loop: true, muted: true, controls: false, playsinline: true
+        | video_tag: class: 'flex-bg-video', autoplay: true, loop: true, muted: true, controls: false, playsinline: true,width: 1920,
+height: 1080
       }}
     </div>
   {%- endif -%}
