@@ -11,22 +11,36 @@ window.addEventListener("load", (e) => {
 // Dark Toggle
 let darkToggle = document.querySelector("#dark_toggle");
 
-// Add event listener for toggle switch
+// Apply saved theme on page load
+if (localStorage.getItem("darkMode") === "enabled") {
+  document.body.classList.add("dark__mode");
+  darkToggle?.setAttribute("aria-pressed", "true");
+}
+
 if (darkToggle) {
   darkToggle.addEventListener("click", () => {
     let checked = darkToggle.getAttribute("aria-pressed") === "true";
 
-    // Toggle aria-pressed value
+    // Toggle aria-pressed
     darkToggle.setAttribute("aria-pressed", !checked);
 
-    // Toggle dark mode class
+    // Toggle class
     document.body.classList.toggle("dark__mode");
+
+    // Save state
+    if (!checked) {
+      localStorage.setItem("darkMode", "enabled");
+    } else {
+      localStorage.setItem("darkMode", "disabled");
+    }
   });
 
-  if(window.matchMedia("(max-width:767px)").matches){
-    document.querySelector("header .mobile_menu_footer .modal-body").append(darkToggle)
+  // Move toggle for mobile
+  if (window.matchMedia("(max-width:767px)").matches) {
+    document
+      .querySelector("header .mobile_menu_footer .modal-body")
+      ?.append(darkToggle);
   }
-
 }
 
 // Format Money

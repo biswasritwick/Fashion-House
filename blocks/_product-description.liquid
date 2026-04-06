@@ -13,6 +13,9 @@
    color: {{ block.settings.text_color }};
    text-align: {{ block.settings.text_alignment }};
    }
+   .dark__mode #description-{{ block.id }}{
+    color: var(--title-text-color) !important;
+   }
    {%- if block.settings.heding_enable == true -%}
    #description-{{ block.id }} .heading{
    font-weight:600;
@@ -213,11 +216,11 @@
       "options": [
         {
           "value": "var(--body-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.body"
+          "label": "body"
         },
         {
           "value": "var(--header-font-family)",
-          "label": "t:blocks.text.settings.font_family.options.header"
+          "label": "header"
         }
       ]
     },
