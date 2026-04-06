@@ -26,12 +26,11 @@
           "settings": {
             "product": "{{ closest.product }}",
             "background_color": false,
-            "text_color": "#27272A",
+            "text_color": "#042f2e",
             "postion": "relative",
-            "font_size": "var(--h4-font-size)",
+            "font_size": "var(--h6-font-size)",
             "font_family": "var(--header-font-family)",
-            "enable_padding": true,
-            "enable_dark_mode": true
+            "enable_padding": true
           }
         },
         "price": {
@@ -40,8 +39,7 @@
           "settings": {
             "product": "{{ closest.product }}",
             "text_alignment": "right",
-            "font_size": "var(--secondary-h5-font-size)",
-            "text_color":"#27272A"
+            "font_size": "var(--secondary-h5-font-size)"
           }
         },
         "variant-picker": {
@@ -69,9 +67,7 @@
             "product": "{{ closest.product }}",
             "enable_read_more": true,
             "heding_enable": true,
-            "truncate_words": 50,
-            "enable_dark_mode":true,
-            "text_color":"#525252"
+            "truncate_words": 50
           }
         },
         "buy-buttons": {
@@ -97,7 +93,8 @@
             "flex_wrap": "wrap",
             "gap": 20,
             "enable_padding": true,
-            "padding_bottom": 24
+            "padding_bottom": 40,
+
           },
           "blocks": {
             "question_button": {
@@ -241,7 +238,7 @@
         "products_per_row": 3,
         "enable_borders": false,
         "enable_sticky_bar": true,
-        "bar_bg": "#27272A",
+        "bar_bg": "#042F2E",
         "bar_content": "#ffffff",
         "enable_zoom_feature": true
       }
@@ -255,9 +252,7 @@
           "settings": {
             "text": "<h3>Work place plants - Up to 30% Off </h3>",
             "text_color": "#ffffff",
-            "font_size": "var(--h3-font-size)",
-            "font_family":"var(--header-font-family)",
-            "text_alignment":"center"
+            "font_size": "var(--h4-font-size)"
           }
         },
         "card_button": {
@@ -266,11 +261,8 @@
           "settings": {
             "btn_text": "Shop Now",
             "btn_link": "shopify://collections/work-place-plants",
-            "btn_type": "3",
-            "has_btn_icon":true,
-            "btn_icon":"shopify:\/\/shop_images\/right-white-arrow.svg",
-            "text_color":"#ffffff",
-            "btn_icon_position":"right"
+            "btn_type": "1",
+            "accent_color": "#c3ff5c"
           }
         }
       },
@@ -284,7 +276,7 @@
         "flex_direction": "column",
         "min_height": "750px",
         "background_type": "image",
-        "background_image": "shopify:\/\/shop_images\/hero_section_image_2.jpg"
+        "background_image": "shopify://shop_images/garden-banner.jpg"
       }
     },
     "product-review": {
@@ -326,7 +318,9 @@
                   "type": "product-title",
                   "name": "Product Title",
                   "settings": {
-                    "product": "{{ closest.product }}"
+                    "product": "{{ closest.product }}",
+                    "font_size":"var(--h5-font-size)",
+                    "line_height":1
                   }
                 }
               },
