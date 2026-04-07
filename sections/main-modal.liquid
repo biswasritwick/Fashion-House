@@ -3,11 +3,9 @@
     .modal-form {
       border: 1px solid var(--form-border-color);
     }
- 
-    .modal_content_wrapper > *{
-      width:100%;
-    }
-    
+
+
+
     #modal{
       pointer-events:none;
       visibility:hidden;
@@ -29,18 +27,29 @@
       .{{ section.id }} *:not(input){
 
         }
+
+            .modal_content_wrapper > *{
+      width:100%;
+      color: var(--global-font-color) !important;
+       .text_el> * {
+      color: var(--global-font-color) !important;
+
+       }
+    }
   {% endstyle %}
 
-  <section id="modal" class="{{ section.id }} z-[9999] w-full h-full fixed bottom-0 right-0 sm:justify-end justify-center sm:items-end items-center p-5">
+  <section
+    id="modal"
+    class="{{ section.id }} z-[9999] w-full h-full fixed bottom-0 right-0 sm:justify-end justify-center sm:items-end items-center p-5"
+  >
     <!-- modal section -->
     <div class="h-screen w-full flex justify-center items-center">
       <div class="{% if section.settings.theme_value == "style_2" %}w-full max-w-[500px] max-h-[90vh] absolute lg:right-10 lg:bottom-10{% endif %} flex justify-center overflow-hidden items-center bg-body z-[99]">
-        {%- if section.settings.enable_overlay == true-%}
+        {%- if section.settings.enable_overlay == true -%}
           <span
             class="absolute left-0 bottom-0 z-20 w-full h-[50%]"
             style="background:linear-gradient(to top, {{ section.settings.overlay_color }}, transparent);opacity:calc({{ section.settings.overlay_opacity }} / 10);"
-          ></span>    
-         
+          ></span>
         {%- endif -%}
         <div class="{% if settings.container == 'boxed' %}container{% else %}container-fluid{% endif %} mx-auto relative flex flex-col !px-[0]">
           <button
@@ -59,7 +68,10 @@
       </div>
     </div>
 
-    <div class="fixed modal-bg top-0 bottom-0 left-0 right-0 w-full h-full" style="background-color:{{ section.settings.modal_bg |  color_modify: 'alpha', 0.3 }};"></div>
+    <div
+      class="fixed modal-bg top-0 bottom-0 left-0 right-0 w-full h-full"
+      style="background-color:{{ section.settings.modal_bg |  color_modify: 'alpha', 0.3 }};"
+    ></div>
   </section>
 {% endif %}
 
@@ -125,8 +137,8 @@
     {
       "type": "checkbox",
       "id": "enable_overlay",
-      "default":false,
-      "label":"Enable Overlay"
+      "default": false,
+      "label": "Enable Overlay"
     },
     {
       "type": "color",
@@ -164,33 +176,43 @@
 {% endschema %}
 
 {% javascript %}
-  const modal = document.querySelector('#modal');
-  const html = document.html;
+const modal = document.querySelector('#modal');
 
-  if (modal) {
-    const closeModalBtn = modal.querySelector('.btn-close');
-    // close modal function
-    const closeModal = function () {
-      modal.classList.remove('active');
-      sessionStorage.setItem('modalStatus', 'hidden');
-    };
+if (modal) {
+  const closeModalBtn = modal.querySelector('.btn-close');
 
-    setTimeout(() => {
-      let status = sessionStorage.getItem('modalStatus');
+  const closeModal = function () {
+    modal.classList.remove('active');
+    sessionStorage.setItem('modalStatus', 'hidden');
+  };
 
-      if (status === 'hidden') {
-        modal.classList.remove('active');
-      } else {
-        modal.classList.add('active');
-      }
-    }, 5000);
+  // function to check scroll %
+  const handleScroll = () => {
+    const scrollTop = window.scrollY;
+    const windowHeight = window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight;
 
-    // close the modal when the close button and overlay is clicked
-    closeModalBtn.addEventListener('click', closeModal);
-    window.addEventListener('keyup', (e) => {
-      if (e.key === 'Escape') {
-        closeModal();
-      }
-    });
-  }
+    const scrollPercent = (scrollTop / (docHeight - windowHeight)) * 100;
+
+    const status = sessionStorage.getItem('modalStatus');
+
+    if (scrollPercent >= 20 && status !== 'hidden') {
+      modal.classList.add('active');
+
+      // remove event after showing once
+      window.removeEventListener('scroll', handleScroll);
+    }
+  };
+
+  window.addEventListener('scroll', handleScroll);
+
+  // close modal
+  closeModalBtn.addEventListener('click', closeModal);
+
+  window.addEventListener('keyup', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+    }
+  });
+}
 {% endjavascript %}
