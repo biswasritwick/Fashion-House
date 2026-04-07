@@ -53,10 +53,13 @@
    color: {{ block.settings.text_color }};
    text-align: {{ block.settings.text_alignment }};
    }
-  
+
    {% if block.settings.enable_dark_mode == true %}
     body.dark__mode #{{ block.id }}.text_el > *{
     color: var(--title-text-color) !important;
+   }
+       body.dark__mode .modal_content_wrapper #{{ block.id }}.text_el > *{
+    color: var(--global-font-color) !important;
    }
   {% endif %}
 
@@ -316,13 +319,11 @@
         {
           "value": "var(--body-font-family)",
           "label": "t:blocks._product-description.settings.font_family.options.body"
-
         },
         {
           "value": "var(--header-font-family)",
           "label": "t:blocks._product-description.settings.font_family.options.header"
-
-        }   
+        }
       ]
     },
     {
