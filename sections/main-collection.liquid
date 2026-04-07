@@ -18,10 +18,7 @@
     background-size:contain;
     background-repeat:no-repeat;
   }
-     body.dark__mode #sidebar_inner,
-  body.dark__mode #sidebar_inner .filter_clear{
-      background-color:#424242;
-    }
+
   @media screen and (max-width:1440px){
     .sidebar-active{
       width:270px;
@@ -74,7 +71,10 @@
     #sidebar_inner .filter_clear{
       background-color:{{ section.settings.sidebar_bg }};
     }
-
+    body.dark__mode #sidebar_inner,
+    body.dark__mode #sidebar_inner .filter_clear{
+      background-color:#424242;
+    }
     .sidebar-active{
       opacity:1;
       visibility:visible;
