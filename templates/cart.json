@@ -1,5 +1,8 @@
 {
   "sections": {
+     "breadcrumb":{
+      "type":"breadcrumb"
+    },
     "cart_body": {
       "type": "main-cart-body",
       "settings": {
@@ -28,16 +31,13 @@
             "content_width": "block",
             "columns_number": 4,
             "enable_columns": true,
-            "gapX": 20,
-            "gapY": 0,
             "background_type": "color",
             "enable_padding": true,
             "padding_top": 40,
             "padding_bottom": 40,
             "padding_left": 20,
             "padding_right": 20,
-            "background_color": "#EAF5D1",
-            "custom_css":"@media screen and (max-width: 1024px){ >.flex-content.container{ gap:20px 250px !important; } } @media screen and (max-width: 640px){ >.flex-content.container{ gap:20px 20px !important; } }",
+            "background_color": "#A3A3A31A",
           },
           "blocks": {
             "item-1": {
@@ -48,15 +48,14 @@
                 "max_width": "100%",
                 "flex_direction": "row",
                 "flex_wrap": "nowrap",
+                "gap":12,
                 "justify_content": "flex-start",
                 "align_items": "center",
                 "enable_columns": true,
                 "block_columns": 1,
-                "gap":20,
                 "enable_tablet_settings": true,
                 "tablet_block_columns": 2,
-                "tablet_flex_direction": "row",
-                "tablet_align_items":"center"
+                "tablet_flex_direction": "row"
               },
               "blocks": {
                 "icon": {
@@ -64,7 +63,7 @@
                   "settings": {
                     "image": "shopify://shop_images/exchange.svg",
                     "width": "fit-content",
-                    "custom_width": 15,
+                    "custom_width": 24,
                     "height": "fit-content",
                     "position": "relative",
                     "object_fit": "scale-down"
@@ -95,13 +94,12 @@
                 "flex_wrap": "nowrap",
                 "justify_content": "flex-start",
                 "align_items": "center",
+                "gap":12,
                 "enable_columns": true,
                 "block_columns": 1,
-                "gap":20,
                 "enable_tablet_settings": true,
                 "tablet_block_columns": 2,
-                "tablet_flex_direction": "row",
-                "tablet_align_items":"center"
+                "tablet_flex_direction": "row"
               },
               "blocks": {
                 "icon": {
@@ -109,7 +107,7 @@
                   "settings": {
                     "image": "shopify://shop_images/return.svg",
                     "width": "fit-content",
-                    "custom_width": 15,
+                    "custom_width": 24,
                     "height": "fit-content",
                     "position": "relative",
                     "object_fit": "scale-down",
@@ -141,13 +139,12 @@
                 "flex_wrap": "nowrap",
                 "justify_content": "flex-start",
                 "align_items": "center",
+                "gap":12,
                 "enable_columns": true,
                 "block_columns": 1,
-                "gap":20,
                 "enable_tablet_settings": true,
                 "tablet_block_columns": 2,
-                "tablet_flex_direction": "row",
-                "tablet_align_items":"center"
+                "tablet_flex_direction": "row"
               },
               "blocks": {
                 "icon": {
@@ -155,7 +152,7 @@
                   "settings": {
                     "image": "shopify://shop_images/ship-ping.svg",
                     "width": "fit-content",
-                    "custom_width": 15,
+                    "custom_width": 24,
                     "height": "fit-content",
                     "position": "relative",
                     "object_fit": "scale-down"
@@ -186,13 +183,12 @@
                 "flex_wrap": "nowrap",
                 "justify_content": "flex-start",
                 "align_items": "center",
+                "gap":12,
                 "enable_columns": true,
                 "block_columns": 1,
-                "gap":20,
                 "enable_tablet_settings": true,
                 "tablet_block_columns": 2,
-                "tablet_flex_direction": "row",
-                "tablet_align_items":"center"
+                "tablet_flex_direction": "row"
               },
               "blocks": {
                 "icon": {
@@ -200,7 +196,7 @@
                   "settings": {
                     "image": "shopify://shop_images/genuine.svg",
                     "width": "fit-content",
-                    "custom_width": 15,
+                    "custom_width": 24,
                     "height": "fit-content",
                     "position": "relative",
                     "object_postion": "center center",
@@ -237,6 +233,7 @@
     }
   },
   "order": [
+    "breadcrumb",
     "cart_body",
     "info-grid"
   ]
