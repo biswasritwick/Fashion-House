@@ -5,7 +5,7 @@
  >
   <button type="button" class="share-button flex items-center gap-2 hover-link">
     {% render 'icon-share-btn' %}
-    {% render 'hover-link', src: 'Share',| class: '!capitalize' %}
+    {% render 'hover-link', src: 'Share', class: '!capitalize' %}
   </button>
 </share-button>
 
@@ -37,3 +37,13 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'hover-link', src: 'Share',| class: '!capitalize' %}"
+  to: "{% render 'hover-link', src: 'Share', class: '!capitalize' %}"
+  position: 270..331
+{% endcomment %}

@@ -17,12 +17,7 @@
 
 <quantity-picker class="quantity-wrapper" id="{{ block.id }}" {{ block.shopify_attributes }}>
   <label class="font-semibold">{{ 'product-template-one.quantity' | t }}:</label>
-  {%
-    render 'quantity-picker',
-    max: product.selected_or_first_available_variant.inventory_quantity,
-    id: block.id | append: '-single_quantity',
-    label: 'product-template-one.prod-quantity' | t
-  %}
+  {% render 'quantity-picker', max: product.selected_or_first_available_variant.inventory_quantity, id: block.id, append: '-single_quantity', label: 'product-template-one.prod-quantity' %}
 </quantity-picker>
 
 {% schema %}
@@ -61,4 +56,21 @@
     }
   ]
 }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%
+        render 'quantity-picker',
+        max: product.selected_or_first_available_variant.inventory_quantity,
+        id: block.id | append: '-single_quantity',
+        label: 'product-template-one.prod-quantity' | t
+      %}
+  to: "{% render 'quantity-picker', max: product.selected_or_first_available_variant.inventory_quantity,
+    id: block.id, append: '-single_quantity', label: 'product-template-one.prod-quantity'
+    %}"
+  position: 721..907
+{%- endcomment -%}

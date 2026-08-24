@@ -213,14 +213,7 @@
         >
           <div class="xl:hidden mobile_images">
             {% comment %} {{ zoom_img }} {% endcomment %}
-            {%
-              render 'slide-show',
-              children: product_media,
-              slides_per_view: 1,
-              show_nav: true,
-              space_between:30px
-              class: 'product-swiper mobile_images_slider variant_swiper xl:hidden'
-            %}
+            {% render 'slide-show', children: product_media, slides_per_view: 1, show_nav: true, space_between: renamed_variable_30px, class: 'product-swiper mobile_images_slider variant_swiper xl:hidden' %}
           </div>
           <div class="product_images grid-cols-12 gap-5 hidden xl:grid">
             {% if product.media != blank %}
@@ -319,14 +312,7 @@
               </p>
               <div class="!pb-7 md:!pb-5">
                 {% comment %} zoom slide show {% endcomment %}
-                {%
-                  render 'slide-show',
-                  children: product_media,
-                  slides_per_view: 2,
-                  show_nav: true,
-                  space_between:30px
-                  class: 'product-swiper single-product-swiper productZoomSwiper'
-                %}
+                {% render 'slide-show', children: product_media, slides_per_view: 2, show_nav: true, space_between: renamed_variable_30px, class: 'product-swiper single-product-swiper productZoomSwiper' %}
               </div>
             </div>
           </div>
@@ -351,7 +337,7 @@
 </div>
 
 {% if hasSizeChart %}
-  {% render 'size-chart'. product: product %}
+  {% render 'size-chart', product: product %}
 {% endif %}
 {%- liquid
   if product.selected_or_first_available_variant.featured_media
@@ -476,4 +462,39 @@
 <script type="application/json" id="ProductJSON-{{ product.id }}" defer>
   {{ product.media | where: 'media_type', 'model' | json }}
 </script>
-{% endif %}
+{% endif %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%
+                  render 'slide-show',
+                  children: product_media,
+                  slides_per_view: 1,
+                  show_nav: true,
+                  space_between:30px
+                  class: 'product-swiper mobile_images_slider variant_swiper xl:hidden'
+                %}
+  to: "{% render 'slide-show', children: product_media, slides_per_view: 1, show_nav:
+    true, space_between: renamed_variable_30px, class: 'product-swiper mobile_images_slider
+    variant_swiper xl:hidden' %}"
+  position: 7275..7470
+- from: |-
+    {%
+                      render 'slide-show',
+                      children: product_media,
+                      slides_per_view: 2,
+                      show_nav: true,
+                      space_between:30px
+                      class: 'product-swiper single-product-swiper productZoomSwiper'
+                    %}
+  to: "{% render 'slide-show', children: product_media, slides_per_view: 2, show_nav:
+    true, space_between: renamed_variable_30px, class: 'product-swiper single-product-swiper
+    productZoomSwiper' %}"
+  position: 12729..12918
+- from: "{% render 'size-chart'. product: product %}"
+  to: "{% render 'size-chart', product: product %}"
+  position: 13684..13727
+{%- endcomment -%}

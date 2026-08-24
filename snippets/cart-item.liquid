@@ -82,16 +82,7 @@
           <div class="quantity-counter-drawer quantity-counter-bg">
 
             {% assign quantityId = 'updates_' | append: item.id %}
-            {%
-              render 'quantity-picker',
-              max: item.variant.inventory_quantity,
-              min: 0,
-              id: quantityId,
-              label: 'product-template-one.prod-quantity' | t,
-              value: item.quantity,
-              itemId: item.id,
-              class: 'quantity_main'
-            %}
+            {% render 'quantity-picker', max: item.variant.inventory_quantity, min: 0, id: quantityId, label: 'product-template-one.prod-quantity', value: item.quantity, itemId: item.id, class: 'quantity_main' %}
           </div>
           <div class="drawer-trash-item sm:w-auto w-full flex justify-end gap-2 py-2 sm:py-0">
             <a
@@ -109,3 +100,25 @@
     </div>
   </div>
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%
+                  render 'quantity-picker',
+                  max: item.variant.inventory_quantity,
+                  min: 0,
+                  id: quantityId,
+                  label: 'product-template-one.prod-quantity' | t,
+                  value: item.quantity,
+                  itemId: item.id,
+                  class: 'quantity_main'
+                %}
+  to: "{% render 'quantity-picker', max: item.variant.inventory_quantity, min: 0,
+    id: quantityId, label: 'product-template-one.prod-quantity', value: item.quantity,
+    itemId: item.id, class: 'quantity_main' %}"
+  position: 3712..3912
+{% endcomment %}

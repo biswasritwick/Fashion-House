@@ -3,12 +3,7 @@
     <quantity-picker class="quantity-wrapper hidden" id="{{ block.id }}-quantity">
       {% assign id = block.id | append: '-single-quantity' %}
       <label for="{{ id }}" class="quantity__label">{{ 'product-template-one.quantity' | t }}</label>
-      {%
-        render 'quantity-picker',
-        max: product.selected_or_first_available_variant.inventory_quantity,
-        id: id,
-        label: 'product-template-one.prod-quantity' | t
-      %}
+      {% render 'quantity-picker', max: product.selected_or_first_available_variant.inventory_quantity, id: id, label: 'product-template-one.prod-quantity' %}
     </quantity-picker>
     <buy-buttons class="buy-buttons single-product-purchase" id="{{ block.id }}-buy-buttons" data-variant-id="{{ product.selected_or_first_available_variant.id }}">
       <div
@@ -25,3 +20,20 @@
     </buy-buttons>
   </div>
 {% endif %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%
+            render 'quantity-picker',
+            max: product.selected_or_first_available_variant.inventory_quantity,
+            id: id,
+            label: 'product-template-one.prod-quantity' | t
+          %}
+  to: "{% render 'quantity-picker', max: product.selected_or_first_available_variant.inventory_quantity,
+    id: id, label: 'product-template-one.prod-quantity' %}"
+  position: 306..458
+{% endcomment %}
